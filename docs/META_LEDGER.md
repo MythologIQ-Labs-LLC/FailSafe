@@ -37648,3 +37648,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 4 of the v6.1.0 embedded governance program plan (#463/#668/#679), by a fresh-context independent Judge (Option B; audit_risk_score option_b_required true; solo, codex-plugin shortfall emitted). V15 and V18 are closed; V16, V17 and V19 are partly closed; V1-V11, V13 and V14 show no regression; V12 is not closed. New grounds: V20 (infrastructure-mismatch) the LD20 strip rule (checksum zeroed, trailing padding removed) cannot reproduce the unsigned launchers: the pinned distlib t64.exe carries PE CheckSum 0x2a492 at offset 0x150 and every launcher ends in zip end-record zero bytes, while the lock holds only whole-manifest digests, so every correctly signed win32 set fails signed-runtime-check and no compliant release exists; V21 (specification-drift) the LD24 require-only-each-other rule and T1.14 contradict LD10 (reuse native-targets.cjs) and LD22 (the release-github.cjs client, which is a private closure and not exported; release-github.cjs undeclared), and releaseArtifacts.test.cjs:378, which the plan keeps unchanged, fails on a ../ require; V22 (feature-test-undeclared) the Feature Inventory still credits T1.6 and T1.10 to embeddedRuntimeBuild.test.cjs and no row names a *.runtime.cjs file; V23 (infrastructure-mismatch) runnerFor's third consumer, integration-contracts.test.cjs:670-679, treats any non-null runner as a CI runner, so a test:runtime file that no CI runs could prove a verified-shipped contract. Shadow Genome Failure Entry #355. /qor-implement not authorized.
 
 ---
+
+### Entry #1014: GATE TRIBUNAL - plan-v610-463-embedded-governance (iteration 5) VETO
+
+**Timestamp**: 2026-11-29T16:05:00Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0731-e7a823`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` (iteration 5, sha256 3929b32daffe48ffd7999d308bec4f7831b81fc53906ab31f72dd60154a6c2ff, equal to plan-iter5.json plan_sha256; baseline main 938ed119, branch HEAD 8e38bf30)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter5.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `C:/dev/mythologiq/failsafe/.failsafe/worktrees/v610emb/.qor/gates/2026-11-26T0731-e7a823/audit-iter5.json` (target_content_hash = plan sha256; copied to audit-iter5.json)
+
+**Content Hash**: `8242578278b987ffa29e0a9f98c06f605f26b574078ab43882dab72992439736`
+**Previous Hash**: `ff9861524317bed454446ad42525a58cff45b7dc1e063132019002ba5d1c9906`
+**Chain Hash (Merkle seal)**: `18727d9daf28ffcd9b57d9bf5de570a539e31f8c292445b7cb2f85202db22e24`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 5 of the v6.1.0 embedded governance program plan (#463/#668/#679), by a fresh-context independent Judge (Option B; audit_risk_score option_b_required true; solo, codex-plugin shortfall emitted). Owner decision 9 (block release) is implemented soundly by LD22: the build-job runtime-release-block precedes the vsix-targets upload, so no consumer job receives a runtime set; verifySet, qualification and provenance unchanged; the LD23 local-runner rule and the LD24 require graph hold against the cited code. V12, V16, V17, V19, V20, V21 and V23 closed; V22 partly closed (T1.6 and T1.10 still listed under embeddedRuntimeBuild.test.cjs); V1-V11, V13-V15 and V18 show no regression. New grounds: V24 (infrastructure-mismatch) package-target.cjs has untraced consumers vsix-proprietary-guardrails.yml:43 and repo-standards-enforcement.yml:70-71 (and prepush-validate.ps1:133), which after PR-1 build the linux-x64 runtime on hosted runners on every pull request and branch push under 10-minute timeouts and validate it against a linux-x64 lock digest the plan does not show will exist; V25 (specification-drift) removing signing left the signed manifest branch undefined: LD10 binds to the lock only when unsigned and defers the signed case to LD20, which defines nothing, so a signed:true manifest skips the only lock binding; V26 (feature-test-undeclared) FX1003 is modified in PR-1, PR-2 and PR-3 without a row, and the LD18 probe and run-runtime-tests.cjs have no failure-detection test; V27 (specification-drift) T1.4 and T1.5 run in test:node on the real 0.176.1 wheel and dist-info, which the repository does not contain and the plan does not source. Shadow Genome Failure Entry #356. /qor-implement not authorized.
+
+---

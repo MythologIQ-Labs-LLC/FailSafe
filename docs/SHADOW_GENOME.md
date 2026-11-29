@@ -3632,3 +3632,24 @@ The strip-equivalence rule was designed and tested against idealized fixtures (c
 
 ### Remediation Attempted
 None by the Judge, who may not edit source or the plan. Required: amend the plan for V20-V23, then re-run /qor-audit as iteration 5.
+
+## Failure Entry #356
+
+**Date**: 2026-11-29T16:05:00Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 5 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter5.md; ledger Entry #1014)
+**Failure Mode**: HALLUCINATION (a changed shared script whose CI callers were never traced; a conditional check whose other branch was deleted with the feature that defined it; test inputs assumed present that the repository does not hold)
+
+### What Failed
+PR-1 makes package-target.cjs build the runtime and validate-vsix.cjs require it, but two per-PR workflows (vsix-proprietary-guardrails.yml:43, repo-standards-enforcement.yml:70-71) call both, so every pull request and branch push would download and build a Linux runtime on hosted runners under 10-minute timeouts and validate it against a lock digest the plan only says is filled on a Linux host. Removing signing left LD10's lock comparison conditional on an unsigned manifest, with the signed branch deferred to an LD20 that now defines nothing, so a signed:true manifest escapes the only lock binding. FX1003 is changed in three PRs without a Feature Inventory row, and the new probe has no failure-detection test. T1.4 and T1.5 run in test:node against a real wheel the repository does not contain.
+
+### Why It Failed
+The release-path rewrite was checked only against the release workflows the earlier audits named, not against every caller of the scripts it changes. Text that referred to the deleted signing design was trimmed, but the conditional it guarded was not re-derived. Real-artifact test inputs were declared by content, not by source.
+
+### Pattern to Avoid
+- When a shared script gains a heavy or networked step, grep every workflow, tool and hook that invokes it and state the consequence for each (budget, timeout, cache, required data).
+- When a feature is removed, re-read every conditional that branched on it; an undefined branch of a verification predicate is a fail-open.
+- A test that needs a real upstream artifact must name where the artifact comes from in CI and must fail, not skip, when it is absent.
+- A change to a guard's rule is a change to that guard's feature row.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V24-V27 and the V22 residual, then re-run /qor-audit as iteration 6.
