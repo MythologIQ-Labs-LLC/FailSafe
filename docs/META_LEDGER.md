@@ -37808,3 +37808,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 6 of the standalone PR-1 plan of #463, by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). V39 closed (the TAP-count rule is replaced by a runner-owned evidence file; on Node 22.23.5 and 24.19.0, direct and nested under node --test with NODE_TEST_CONTEXT deleted, zero-test, skip-only, describe-skipped and never-recording files each fail; 8 concurrent test-file processes appending up to 70 KB lines never interleaved; the recorded file equals path.resolve of the argument with drive and name case preserved). N27-N29 closed (createDefaults(run = runNode) names the hoisted runNode at package-all-targets.cjs:29; heading corrected; TAP pass-through declared and tested). No regression. New ground: V40 (infrastructure-mismatch: the plan says a todo-only file records nothing, but Node runs todo bodies and exits 0 when they throw, so a todo-only fixture that follows the recording convention makes the runner return 0 and T1.16's todo case cannot pass as specified; the rule is per file and never reads the recorded name, so in the single real runtime file holding T1.6, T1.10, T1.17 and T1.21 one recording test vouches for skipped, todo-and-failing or unregistered siblings, measured returning 0, while D4 claims all four pass). /qor-implement not authorized; Shadow Genome Failure Entry #363.
 
 ---
+
+### Entry #1022: GATE TRIBUNAL - plan-v610-463-pr1-embedded-runtime (iteration 7) VETO
+
+**Timestamp**: 2026-11-29T17:38:55Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 7, sha256 5eec16141dffebb83db55336988124e9241104cb1ae1a2c6dd23de5cbe7d0153, equal to plan-iter7.json plan_sha256; baseline main 938ed119, branch HEAD 47557b02)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter7.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/audit-iter7.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `1035da49ffa030a8d8b115bf954d01bcfe7dc80a66c6dff378df15e19ab69da0`
+**Previous Hash**: `06b76ba5e6f3d526aae8fb688c365b0b7dce61e67e5ef959990e01dbe0fe54f0`
+**Chain Hash (Merkle seal)**: `921e0bdf3a7290a5eeef3e9d4f77123c4a43a84b8de78c11d8a8cda1d786ca88`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 7 of the standalone PR-1 plan of #463, by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Step 0.5 cycle-count and session-total escalation to /qor-remediate fired (signature 978ceefca32dc245, count 3); surfaced to the operator, no override recorded. V40 closed (per-test expectation list measured on Node 22.23.5 and 24.19.0, direct and nested under node --test: skip, todo-throw, false condition, missing sibling, zero tests, never-recording and unexpected pairs fail; todo-pass accepted; require-time call and unset FAILSAFE_RUNTIME_ASSERTIONS throw). N30-N32 closed. No regression except a partial V39 regression folded into the new ground. New ground: V41 (specification-drift: LD17 fixes the list to the committed src/test/runtime-expected.json and the locked runRuntimeTests signature takes no list, so T1.16's fixture files outside src/test cannot get a fixture expectation list; measured, T1.16's passing and todo-pass fixtures return non-zero under the committed list; and iteration 6's every-testFiles-entry rule was dropped, so with list {} or a list omitting a discovered file, a skip-only, zero-test or todo-throwing file returns 0). /qor-implement not authorized; Shadow Genome Failure Entry #364.
+
+---

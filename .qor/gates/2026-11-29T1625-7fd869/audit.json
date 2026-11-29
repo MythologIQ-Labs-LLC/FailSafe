@@ -1,14 +1,14 @@
 {
   "phase": "audit",
   "session_id": "2026-11-29T1625-7fd869",
-  "ts": "2026-11-29T17:28:52Z",
+  "ts": "2026-11-29T17:38:55Z",
   "target": ".failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md",
   "verdict": "VETO",
-  "report_path": ".failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter6.md",
+  "report_path": ".failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter7.md",
   "risk_grade": "L3",
-  "target_content_hash": "55d38c23c2c2f8c956c017d25073d3733c7b2bc61a93157761623605f80e679a",
+  "target_content_hash": "5eec16141dffebb83db55336988124e9241104cb1ae1a2c6dd23de5cbe7d0153",
   "findings_categories": [
-    "infrastructure-mismatch"
+    "specification-drift"
   ],
   "ai_provenance": {
     "system": "Qor-logic",
@@ -16,6 +16,6 @@
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "veto",
-    "ts": "2026-11-29T17:30:15Z"
+    "ts": "2026-11-29T17:40:29Z"
   }
 }

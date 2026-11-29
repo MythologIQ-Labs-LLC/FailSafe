@@ -3795,3 +3795,23 @@ The V39 fix measured zero-test and skip-only files and generalized todo into the
 
 ### Remediation Attempted
 None by the Judge, who may not edit source or the plan. Required: amend the plan for V40 and re-run /qor-audit as iteration 7.
+
+## Failure Entry #364
+
+**Date**: 2026-11-29T17:38:55Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 7 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter7.md; ledger Entry #1022)
+**Failure Mode**: GHOST_PATH (a declared test seam that the locked signature does not provide, and a coverage rule dropped while replacing it)
+
+### What Failed
+LD17 now checks evidence per test against a committed expectation list, src/test/runtime-expected.json, and the runner returns 0 only if every listed (file, name) pair recorded and no unlisted pair did. The design works: on Node 22.23.5 and 24.19.0, directly and nested under node --test, skip, todo-throw, false-condition, missing-sibling, zero-test, never-recording and unexpected-pair fixtures each fail, todo-pass is accepted, and require-time or unset-environment calls throw. But LD17 binds the runner to the committed file, and the locked signature runRuntimeTests({ lockPath, runtimeDir, testFiles, cacheDir, offline, spawn }) has no input for another list, while T1.16 runs fixture files in a temp dir outside src/test 'with a fixture expectation list'. Under the committed list, T1.16's passing fixture and its todo-pass fixture each returned non-zero (the four real pairs missing, the fixture pair unexpected). The rewrite also dropped iteration 6's rule that every testFiles entry must have evidence: with list {} or a list omitting a discovered file, a skip-only, zero-test or todo-throwing file returned 0.
+
+### Why It Failed
+The V40 fix moved the source of truth from the test files to a committed data file but kept the runner signature that V37 had fixed for the lock, without adding the matching input for the new data. Replacing the per-file rule with a per-pair rule also removed the check that tied the evidence to the discovered file set, because the new rule only iterates the list.
+
+### Pattern to Avoid
+- When a runner gains a new source of truth, every test that drives the runner with fixtures needs a declared seam for it; check each fixture-driven test case against the locked signature.
+- When strengthening a rule, keep the old invariants it subsumed: a per-pair rule must still require that the expectation keys equal the discovered files, and that an empty or missing list fails.
+- Run the positive cases of a fixture test against the real configuration, not just the negative ones; a rule that rejects everything passes every negative case.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V41 and re-run /qor-audit as iteration 8, or take the Step 0.5 escalation to /qor-remediate (operator decision).
