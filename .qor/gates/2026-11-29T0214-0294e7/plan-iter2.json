@@ -1,0 +1,54 @@
+{
+  "phase": "plan",
+  "session_id": "2026-11-29T0214-0294e7",
+  "ts": "2026-11-29T02:32:31Z",
+  "plan_path": ".failsafe/governance/plans/plan-731-g4-modular-record-publication.md",
+  "phases": [
+    "Integrate the modular candidate (no behavioral edits)",
+    "Production-entrypoint stage-substitution suite",
+    "Operations documentation"
+  ],
+  "open_questions": [],
+  "doc_tier": "minimal",
+  "terms": [],
+  "change_class": "hotfix",
+  "originating_remediation": "FailSafe #660",
+  "boundaries": {
+    "limitations": [
+      "recoverable on ordinary failure, not crash-atomic across three files",
+      "pathname/inode guard, not race-free against a concurrent same-user process",
+      "local OpenSSL test TSA and software keys only",
+      "symlink case skips where the OS denies file symlinks",
+      "G4_WITNESS_OPERATIONS.md is a document outside the code Razor",
+      "no Windows installed-host or crash/restart evidence",
+      "g4TsaOwnership cases run twice under test:node",
+      "inherited: ino Number precision on NTFS; cleanup error replaces original"
+    ],
+    "non_goals": [
+      "key enrollment, revocation, recovery or release operations",
+      "verifier changes",
+      "TPM workbench operation",
+      "--force or automatic stale-lock removal"
+    ],
+    "exclusions": []
+  },
+  "feature_inventory_touches": [],
+  "ci_commands": [
+    "node --test src/test/scripts/g4RecordAtomicity.test.cjs",
+    "node --test src/test/scripts/g4KeyTransition.test.cjs",
+    "npm run compile && npm run bundle && npm run test:node",
+    "actionlint .github/workflows/cross-platform-compile.yml"
+  ],
+  "iteration": 2,
+  "supersedes_plan_sha256": "4495233d132f322bde858c34b0a5798dc9bc7eed5de315c34b17fa1c61cb7a05",
+  "source_revision": "bcc1a9a26d1610e55fbd722f563d8dc1b2dc9b6b",
+  "plan_sha256": "875ba242f899c5cac74cc7b7cb2340206da54d16caac10863103d98383306fda",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-11-29T02:32:31Z"
+  }
+}

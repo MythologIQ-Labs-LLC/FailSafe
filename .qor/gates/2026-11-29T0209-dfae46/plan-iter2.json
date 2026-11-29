@@ -1,0 +1,43 @@
+{
+  "phase": "plan",
+  "session_id": "2026-11-29T0209-dfae46",
+  "ts": "2026-11-29T02:15:42Z",
+  "plan_path": ".failsafe/governance/plans/plan-739-dependency-review-action-5-0-1.md",
+  "phases": [
+    "The Dependabot change (no edits)"
+  ],
+  "open_questions": [],
+  "doc_tier": "minimal",
+  "terms": [],
+  "change_class": "governance",
+  "originating_remediation": "FailSafe PR #739",
+  "boundaries": {
+    "limitations": [
+      "executed bundle dist/index.js and dist/licenses.txt not reviewed line by line; src/ changes reviewed (LD3b)",
+      "actionlint without shellcheck/pyflakes"
+    ],
+    "non_goals": [
+      "other workflow content",
+      "other action pins",
+      "fail-on-severity policy"
+    ],
+    "exclusions": []
+  },
+  "feature_inventory_touches": [],
+  "ci_commands": [
+    "actionlint .github/workflows/dependency-review.yml",
+    "git diff --stat origin/main HEAD"
+  ],
+  "iteration": 2,
+  "supersedes_plan_sha256": "8b3274f11d7efe3033e3b91ea14387fe430500ab687636464d722e0bd4a7b116",
+  "source_revision": "cabef6167267f4b78dc0181ff93f8088cf7ee012",
+  "plan_sha256": "cc0192d08ced48afcb77ac980c06fb29529e54943ac980697e9a553180c7f682",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-11-29T02:15:42Z"
+  }
+}

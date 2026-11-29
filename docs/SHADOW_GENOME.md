@@ -3488,8 +3488,70 @@ None by the Judge, who may not edit source or the plan. Required: correct LD2 an
 
 ## Failure Entry #349
 
+**Date**: 2026-11-29T02:13:12Z
+**Verdict ID**: GATE TRIBUNAL plan-739-dependency-review-action-5-0-1 iteration 1 VETO (session 2026-11-29T0209-dfae46; report .failsafe/governance/evidence/issue-739/AUDIT-PLAN-iter1.md; ledger Entry #1001)
+**Failure Mode**: HALLUCINATION (a residual-risk disclosure that names an upstream directory, lib/, which does not exist in the pinned action; the executed bundle is dist/index.js)
+
+### What Failed
+The plan's only limitation said the action's bundled `lib/` JavaScript (58 commits, 23 files) was not reviewed. The action at bbc44d14 has no lib/; action.yml runs dist/index.js, and 58/23 is the whole compare. The src behavior deltas in the compare (403 handler removed, on-failure comment update) were not disclosed or assessed in the plan.
+
+### Why It Failed
+package.json `main: lib/main.js` (the TypeScript build output, not shipped) was taken as the runtime entry instead of reading action.yml `runs.main`; compare totals were attached to the bundle without reading the file list.
+
+### Pattern to Avoid
+- For an action pin bump, name the executed entry from action.yml `runs.main`, not package.json `main`.
+- Read the compare file list: separate bundle (dist/), source (src/), tests and upstream CI, and state each src behavior delta and its effect on this workflow's inputs and permissions.
+- A limitation is a claim; its paths must exist at the pinned SHA.
+
+### Remediation Attempted
+None by the Judge, who may not edit the plan. Required: amend the limitation and LD3 per V1 (and D3 per N2), new plan gate, re-run /qor-audit as iteration 2.
+
+## Failure Entry #350
+
+**Date**: 2026-11-29T02:25:08Z
+**Verdict ID**: GATE TRIBUNAL plan-731-g4-modular-record-publication iteration 1 VETO (session 2026-11-29T0214-0294e7; report .failsafe/governance/evidence/issue-660/AUDIT-PLAN-iter1.md; ledger Entry #1005)
+**Failure Mode**: COMPLEXITY_VIOLATION (nested ternaries frozen by a byte-identical mandate); HALLUCINATION (cited helper lacks the claimed behavior); specification drift (acceptance proof cites a doc that states its own qualification is outstanding)
+
+### What Failed
+The plan to integrate the owner-supplied modular #731 G4 record-publication candidate (10 files) and add a production-entrypoint stage-substitution suite. The candidate itself reproduced exactly and its security behavior held under execution (original records.cjs 3/6, candidate 6/6).
+
+### Why It Failed
+- Phase 1 required the candidate to be committed byte-identical, but record-io.cjs:35-39 and g4TsaOwnership.test.cjs:30 contain nested ternaries, which docs/ARCHITECTURE_PLAN.md:91 forbids. LD7 checked only line counts.
+- E1-E3 named ts.tokenInfo as the imprint check; tokenInfo returns granted/hashAlgorithm/genTime/text and compares no imprint (ts.verifyToken does).
+- Acceptance row A5 cited G4_WITNESS_OPERATIONS.md:34-42 as proof while that section omits the new TSA-await stage guarantee and still lists Windows installed-host and crash/restart qualification the plan does not deliver.
+
+### Pattern to Avoid
+- A byte-identical custody mandate does not exempt the bytes from the binding Razor; measure every Razor dimension (lines, function length, nesting, nested ternaries) on external input before freezing it.
+- When a test assertion names a helper, read the helper's return shape; name the primitive that actually performs the comparison.
+- A doc cited as acceptance proof must describe the guarantee being delivered and must not state qualification the plan leaves undone.
+
+### Remediation Attempted
+None by the Judge. Required: amend the plan to authorize a declared Razor-only edit with recorded new sha256 values, replace the tokenInfo clause with ts.verifyToken against base.tsa.rootPath, and either revise G4_WITNESS_OPERATIONS.md (Affected Files) or move the unqualified items to Not claimed; then re-run /qor-audit.
+
+## Failure Entry #351
+
+**Date**: 2026-11-29T02:37:46Z
+**Verdict ID**: GATE TRIBUNAL plan-731-g4-modular-record-publication iteration 2 VETO (session 2026-11-29T0214-0294e7; report .failsafe/governance/evidence/issue-660/AUDIT-PLAN-iter2.md; ledger Entry #1006, branch-local #977)
+**Failure Mode**: specification drift (planned doc text misstates an error code; governance re-numbering scoped to one of two append-only records)
+
+### What Failed
+Iteration 2 of the #731 modular G4 record-publication plan. All three iteration-1 grounds were closed and held under execution; two new plan-text defects were introduced by the amendments.
+
+### Why It Failed
+- Phase 3 planned operations-doc text says a replaced output directory, lock or stage refuses RECORD_BUSY; the output-directory guard refuses RECORD_PATH (measured).
+- LD8 re-chains branch-local META_LEDGER entries after main's but leaves docs/SHADOW_GENOME.md Failure Entry #337 colliding with main's #337 and citing a ledger number that names a different entry on main.
+
+### Pattern to Avoid
+- Doc text that names error codes must be checked against every guard it summarizes, not the dominant one.
+- A renumbering rule for one append-only governance record must cover every record that carries branch-local numbers or cross-references to them.
+
+### Remediation Attempted
+None by the Judge. Required: correct the Phase 3 code wording (RECORD_BUSY for lock/stage, RECORD_PATH for output directory/ancestors) and extend LD8 to SHADOW_GENOME.md with updated cross-references recorded in LEDGER-RECHAIN.md; then re-run /qor-audit.
+
+## Failure Entry #352
+
 **Date**: 2026-11-26T07:47:17Z
-**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 1 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter1.md; ledger Entry #1001)
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 1 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter1.md; ledger Entry #1010)
 **Failure Mode**: COMPLEXITY_VIOLATION (properties of the frozen package and host tooling assumed rather than exercised: guardrail patterns, child-process isolation, launcher argument parsing, transport type)
 
 ### What Failed

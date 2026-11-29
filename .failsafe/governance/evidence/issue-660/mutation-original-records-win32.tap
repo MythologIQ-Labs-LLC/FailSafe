@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: G4 \#660 entrypoint notice: publishes a verifiable record and refuses an identical retry
+ok 1 - G4 \#660 entrypoint notice: publishes a verifiable record and refuses an identical retry
+  ---
+  duration_ms: 1387.1306
+  type: 'test'
+  ...
+# Subtest: G4 \#660 entrypoint notice: a stage replaced during the TSA request receives no reply and no record is published
+not ok 2 - G4 \#660 entrypoint notice: a stage replaced during the TSA request receives no reply and no record is published
+  ---
+  duration_ms: 625.1682
+  type: 'test'
+  location: 'C:\\dev\\mythologiq\\failsafe\\.failsafe\\worktrees\\scratch731m\\FailSafe\\extension\\src\\test\\scripts\\g4RecordEntrypoints.cjs:24:26'
+  failureType: 'testCodeFailure'
+  error: |-
+    no reply.tsr in the foreign directory
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\dev\mythologiq\failsafe\.failsafe\worktrees\scratch731m\FailSafe\extension\src\test\scripts\g4RecordEntrypoints.cjs:116:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: G4 \#660 entrypoint rotation: publishes a verifiable record and refuses an identical retry
+ok 3 - G4 \#660 entrypoint rotation: publishes a verifiable record and refuses an identical retry
+  ---
+  duration_ms: 630.9969
+  type: 'test'
+  ...
+# Subtest: G4 \#660 entrypoint rotation: a stage replaced during the TSA request receives no reply and no record is published
+not ok 4 - G4 \#660 entrypoint rotation: a stage replaced during the TSA request receives no reply and no record is published
+  ---
+  duration_ms: 553.7618
+  type: 'test'
+  location: 'C:\\dev\\mythologiq\\failsafe\\.failsafe\\worktrees\\scratch731m\\FailSafe\\extension\\src\\test\\scripts\\g4RecordEntrypoints.cjs:24:26'
+  failureType: 'testCodeFailure'
+  error: |-
+    no reply.tsr in the foreign directory
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\dev\mythologiq\failsafe\.failsafe\worktrees\scratch731m\FailSafe\extension\src\test\scripts\g4RecordEntrypoints.cjs:116:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: G4 \#660 entrypoint recovery: publishes a verifiable record and refuses an identical retry
+ok 5 - G4 \#660 entrypoint recovery: publishes a verifiable record and refuses an identical retry
+  ---
+  duration_ms: 650.4611
+  type: 'test'
+  ...
+# Subtest: G4 \#660 entrypoint recovery: a stage replaced during the TSA request receives no reply and no record is published
+not ok 6 - G4 \#660 entrypoint recovery: a stage replaced during the TSA request receives no reply and no record is published
+  ---
+  duration_ms: 919.3794
+  type: 'test'
+  location: 'C:\\dev\\mythologiq\\failsafe\\.failsafe\\worktrees\\scratch731m\\FailSafe\\extension\\src\\test\\scripts\\g4RecordEntrypoints.cjs:24:26'
+  failureType: 'testCodeFailure'
+  error: |-
+    no reply.tsr in the foreign directory
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\dev\mythologiq\failsafe\.failsafe\worktrees\scratch731m\FailSafe\extension\src\test\scripts\g4RecordEntrypoints.cjs:116:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 3
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8216.1087
