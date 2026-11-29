@@ -142,3 +142,7 @@ Thumbs.db
 # Generated governance tracker sidecar (GH #194) — projection artifact, never committed
 docs/roadmap/programs.generated.yaml
 .gemini/
+
+# Embedded Qor-logic runtime build output and download cache (#463 PR-1)
+FailSafe/extension/runtime/
+FailSafe/extension/.runtime-cache/

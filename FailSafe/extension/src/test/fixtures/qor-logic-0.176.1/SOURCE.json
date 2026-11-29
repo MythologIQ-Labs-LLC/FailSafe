@@ -1,0 +1,14 @@
+{
+ "wheel": {
+  "name": "qor_logic-0.176.1-py3-none-any.whl",
+  "sha256": "dd6eec66ce54b3f13f19b6af2cd802b02dde1787142b2f81a27a7ba8ee5c0e31"
+ },
+ "members": {
+  "qor_logic-0.176.1.dist-info/METADATA": "516d1e21a6f914a7d5e350e30fa667f69ec1e045f7dd99427961aee24abf3fad",
+  "qor_logic-0.176.1.dist-info/RECORD": "2f0606688e82669630169d7f35bf8dcdfc1e7f80607b1c1c605cac926ec9ec99",
+  "qor_logic-0.176.1.dist-info/WHEEL": "61532836a2b3111b7ec23519c09df7c41180c27165fb872a6d8913b566b88ad1",
+  "qor_logic-0.176.1.dist-info/entry_points.txt": "7cf01b433ddbcb63ebb56663ae28206c5fbb0ee4b0ba629217c26cfb4a4b241b",
+  "qor_logic-0.176.1.dist-info/licenses/LICENSE": "13302812315282df9ba60a9537fa02f4bae304f1d1ae2d41b953d67e740c51a4",
+  "qor_logic-0.176.1.dist-info/top_level.txt": "d80c86f111200a41bb8e087ecd2d8d99e844ed8f27eee9f24d24ee470ae5939c"
+ }
+}

@@ -106,6 +106,7 @@ Command Center browser surface
 3. Playwright exercises real Chromium Command Center surfaces.
 4. Binding Razor checks enforce 250 physical lines per touched file, 40 effective lines per function, nesting depth three, and no nested ternaries.
 5. Documentation, whitespace, intent-lock, gate, and Merkle checks complete substantiation.
+6. Platform packaging (#463 PR-1): `scripts/package-all-targets.cjs` packages each target with `scripts/package-target.cjs --with-runtime`, which builds the embedded Qor-logic 0.176.1 runtime from `scripts/embedded-runtime/runtime-lock.json` (pinned python-build-standalone CPython 3.11.18, wheels and allowlist; no target interpreter is executed), and validates it with `validate-vsix.cjs --require-runtime`. `scripts/embedded-runtime/probe-runtime.cjs` runs the 13-step runtime probe locally and on every target in `native-vsix-qualification.yml`. `release-artifacts.cjs runtime-release-block` refuses every release set containing the runtime until the release-integration plan adds signing and the qualification gate (owner decision 9).
 
 ## Physical Isolation
 

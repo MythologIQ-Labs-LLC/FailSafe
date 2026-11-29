@@ -82,6 +82,10 @@ The artifact is kept for 90 days. After that, an interrupted release can only be
 
 Never delete `release.yml` runs for a tag. Their history is what tells the build job that publishing already started, and unlike a marketplace answer it does not lag.
 
+## When a job stops at "Refuse a release set that contains the embedded runtime"
+
+From #463 PR-1 (owner decision 9) the platform VSIXs carry the embedded Qor-logic runtime, and the release pipeline refuses every such set: the build job before it uploads `vsix-targets`, each marketplace job and the GitHub Release job before they act, and `release-artifacts.cjs publish-release` (the manual attach path above) before anything else. This is intentional, not a failure to recover from. No release can ship until the release-integration plan lands; that plan adds Windows signing of the runtime binaries, signed-file verification and the 8-target qualification gate, and it replaces this block. Do not bypass the step.
+
 ## Checking a finished release
 
 ```

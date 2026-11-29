@@ -121,6 +121,7 @@ jobs:
           - { os: ubuntu-latest, target: linux-x64 }
           - { os: ubuntu-24.04-arm, target: linux-arm64 }
           - { os: ubuntu-latest, target: alpine-x64, docker: "node:22-alpine" }
+          - { os: ubuntu-24.04-arm, target: alpine-arm64, docker: "node:22-alpine" }
           - { os: windows-latest, target: win32-x64 }
           - { os: windows-11-arm, target: win32-arm64 }
           - { os: macos-15-intel, target: darwin-x64 }
@@ -152,3 +153,17 @@ jobs:
           version=$(jq -r .version vsix/targets.json)
           docker run --rm -v "$PWD:/w" -w /w "${{ matrix.docker }}" \
             node FailSafe/extension/scripts/smoke-packaged-sqlite.cjs "vsix/mythologiq-failsafe-${version}-${{ matrix.target }}.vsix"
+      # #463 PR-1 (owner decision 7): the 13-step embedded-runtime probe, run from the VSIX on
+      # this target's own runner (in the musl container for the alpine legs).
+      - name: Probe the embedded runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(jq -r .version vsix/targets.json)
+          vsix="vsix/mythologiq-failsafe-${version}-${{ matrix.target }}.vsix"
+          probe=FailSafe/extension/scripts/embedded-runtime/probe-runtime.cjs
+          if [ -n "${{ matrix.docker }}" ]; then
+            docker run --rm -v "$PWD:/w" -w /w "${{ matrix.docker }}" node "$probe" "$vsix"
+          else
+            node "$probe" "$vsix"
+          fi

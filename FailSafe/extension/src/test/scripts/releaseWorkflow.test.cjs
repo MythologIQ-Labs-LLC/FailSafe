@@ -129,3 +129,23 @@ test("#616 native release rehearsal includes mandatory PDF before verify/rehears
   assert.ok(runOf(pkg[render]).includes("playwright install"));
   assert.ok(pkg[render].if === undefined && pkg[render]["continue-on-error"] === undefined);
 });
+
+test("#463 PR-1: every job that uploads, publishes or attaches refuses a set with the embedded runtime first", () => {
+  const block = (s) => runOf(s).includes("release-artifacts.cjs runtime-release-block");
+  const verify = (s) => runOf(s).includes("release-artifacts.cjs verify-set");
+  const upload = indexOf("build", (s) => String(s.uses ?? "").startsWith("actions/upload-artifact@") && s.with?.name === "vsix-targets");
+  const b = indexOf("build", block);
+  assert.ok(b > indexOf("build", verify) && b < upload && unconditional(steps("build")[b]), `build: block ${b}, upload ${upload}`);
+  for (const job of ["publish-vscode", "publish-openvsx", "github-release"]) {
+    const i = indexOf(job, block);
+    const act = indexOf(job, (s) => s.name === PUBLISH_STEP || runOf(s).includes("publish-release"));
+    assert.ok(i > indexOf(job, verify) && i < act && unconditional(steps(job)[i]), `${job}: block ${i}, act ${act}`);
+  }
+});
+
+test("#463 PR-1: the qualification workflow probes the embedded runtime on all 8 targets", () => {
+  const legs = qual.jobs.smoke.strategy.matrix.include.map((l) => l.target).sort();
+  assert.deepEqual(legs, ["alpine-arm64", "alpine-x64", "darwin-arm64", "darwin-x64", "linux-arm64", "linux-x64", "win32-arm64", "win32-x64"]);
+  const probe = steps("smoke", qual).find((s) => runOf(s).includes("embedded-runtime/probe-runtime.cjs"));
+  assert.ok(probe && unconditional(probe), "an unconditional probe-runtime step");
+});
