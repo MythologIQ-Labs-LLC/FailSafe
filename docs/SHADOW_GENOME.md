@@ -3569,3 +3569,24 @@ The evidence was gathered for the facts the plan wanted (digests, line citations
 
 ### Remediation Attempted
 None by the Judge, who may not edit source or the plan. Required: amend the plan for V1-V10 (with owner decisions for V1, V7 and V9), then re-run /qor-audit as iteration 2.
+
+## Failure Entry #353
+
+**Date**: 2026-11-29T07:59:23Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 2 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter2.md; ledger Entry #1011)
+**Failure Mode**: GHOST_PATH (a capability bound to a CLI form that cannot deny; release tooling with no publishing consumer; a PATH contribution broader than stated; feature rows left undeclared)
+
+### What Failed
+The plan bound the `policy-evaluate` capability to bare `qor-logic policy`. That command prints help and exits 0, and the plan maps exit 0 to ALLOW, so every policy request would be allowed. The real evaluator, `policy check <request>`, exits 2 on DENY, and no test exercised a denying request. LD20 added release-only signing to `package-target.cjs`, but the only publishing workflow, `release.yml`, rebuilds every target on ubuntu-24.04, where SignTool and the Artifact Signing dlib cannot run. Nothing gated publication on signatures or on the 8-target qualification. The POSIX launchers share `runtime/bin` with `python3.11`, which is then prepended to every VS Code terminal PATH, while LD11 says no python name is installed. Verified features whose implementation and tests are deleted or rewritten (FX944, FX993 and others) were left out of the Feature Inventory.
+
+### Why It Failed
+Iteration 2 fixed the iteration-1 grounds precisely, but the new and carried surfaces were not exercised end to end. Nobody ran the CLI form the provider would actually spawn, against a denying input. Nobody traced the release path from the tag to the published bytes. Nobody listed the PATH-contributed directory per target, and nobody searched FEATURE_INDEX for every row that names a deleted module or test.
+
+### Pattern to Avoid
+- Before mapping an exit code to ALLOW, run the exact argv against an input that must be denied, and test that case.
+- A release-time control is real only when the workflow that publishes invokes it and fails closed without it; trace tag -> build host -> published bytes.
+- A PATH contribution must be verified per target by listing the directory, not inferred from the launcher names.
+- When deleting a module or test, grep FEATURE_INDEX for every row citing it and declare each in Feature Inventory Touches.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V11-V14 (V12 and V13 may need owner decisions), then re-run /qor-audit as iteration 3.

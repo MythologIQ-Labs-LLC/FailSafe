@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-11-26T0731-e7a823",
-  "ts": "2026-11-29T07:48:16Z",
+  "ts": "2026-11-29T08:06:33Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-embedded-governance.md",
   "phases": [
     "Reproducible trimmed runtime, launchers, packaging, validation, license, SBOM, target probe (PR-1)",
@@ -45,7 +45,7 @@
       "PATH launcher reaches only shells under VS Code's environment collection",
       "skill text using bare python -c needs a system Python",
       "Windows launcher stub accepts at most 64 KiB after its zip; larger release signature is a release failure",
-      "release signing needs an owner-chosen identity; none is created",
+      "release signing needs an owner-chosen identity; none is created, and the LD22 gates refuse every release until signed Windows VSIXs and an 8-leg qualification run exist",
       "cold start compiles sources in memory (no bytecode); measured, not optimized"
     ],
     "non_goals": [
@@ -109,11 +109,72 @@
       "operation": "MODIFIED",
       "test_path": "src/test/qorlogic/QorLogicSkillIngestor.test.ts",
       "test_descriptor": "codex scaffold installed through the embedded runtime writes a receipt that verifies"
+    },
+    {
+      "entry_id": "FX944",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/embeddedRuntime.test.cjs",
+      "test_descriptor": "version boundary moves to embeddedRuntime.ts status: frozen, minReadable, testedAgainst, matchesTested (T2.9); probe and diagnostics FX944 cases kept"
+    },
+    {
+      "entry_id": "FX993",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/pythonSafePath.test.cjs",
+      "test_descriptor": "every Qor-logic spawn is the verified embedded interpreter with -I -B and the isolation environment; planted child module cannot load"
+    },
+    {
+      "entry_id": "FX1000",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/pythonResolution.adversarial.test.cjs",
+      "test_descriptor": "POSIX attacker-writable folder rule guards the embedded runtime root (rewritten T13)"
+    },
+    {
+      "entry_id": "FX165",
+      "operation": "MODIFIED",
+      "test_path": "src/test/roadmap/governanceReadiness.test.cjs",
+      "test_descriptor": "bootstrap banner becomes the governance readiness panel driven by payload state"
+    },
+    {
+      "entry_id": "FX710",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/substrate/QorScriptInvoker.test.ts",
+      "test_descriptor": "invoker takes an EmbeddedRuntime: argv -I -B, isolation env, unverified runtime yields spawn-error without spawning"
+    },
+    {
+      "entry_id": "FX863",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/shadow-genome-client.test.ts",
+      "test_descriptor": "run command comes from the embedded runtime; graph parsing unchanged"
+    },
+    {
+      "entry_id": "FX004",
+      "operation": "MODIFIED",
+      "test_path": "src/test/extension/installSkillsHandler.test.ts",
+      "test_descriptor": "default-host install runs through the embedded runtime with no wheel dialog"
+    },
+    {
+      "entry_id": "FX234",
+      "operation": "MODIFIED",
+      "test_path": "src/test/extension/installSkillsHandler.test.ts",
+      "test_descriptor": "Skills card shows runtime state and per-host classification"
+    },
+    {
+      "entry_id": "FX374",
+      "operation": "MODIFIED",
+      "test_path": "src/test/extension/installSkillsHandler.test.ts",
+      "test_descriptor": "one host's failed embedded install does not stop the other hosts"
+    },
+    {
+      "entry_id": "FX1006",
+      "operation": "MODIFIED",
+      "test_path": "src/test/roadmap/installAuthorization.routes.test.ts",
+      "test_descriptor": "scaffold-skills consent names the embedded runtime and the backup; bound-operation behavior unchanged"
     }
   ],
   "ci_commands": [
     "npm run compile && npm run bundle",
     "npm run test:node",
+    "npm run test:runtime",
     "node scripts/package-target.cjs win32-x64 --out <tmp>/failsafe-win32-x64.vsix; node scripts/validate-vsix.cjs <tmp>/failsafe-win32-x64.vsix win32-x64",
     "node scripts/embedded-runtime/probe-runtime.cjs <tmp>/failsafe-win32-x64.vsix",
     "npm test",
@@ -121,16 +182,16 @@
     "native-vsix-qualification.yml (owner-dispatched only)",
     "qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-embedded-governance.md"
   ],
-  "iteration": 2,
-  "supersedes_plan_sha256": "d0b16b1f47d4d3e840afeba0d44dc79cd81b1bb6f82a7800b1bfae367bfd8fc8",
-  "source_revision": "2a2588d5b30ad579ec08934bf6ebc9e7f8d2b181",
-  "plan_sha256": "c0a9750bccc367fb65a91ea7f30a44a7a0f2027ead86b1eddbb111dce5bab53b",
+  "iteration": 3,
+  "supersedes_plan_sha256": "c0a9750bccc367fb65a91ea7f30a44a7a0f2027ead86b1eddbb111dce5bab53b",
+  "source_revision": "4974478a500fb2e978b781aaeaca3f5c90ee000f",
+  "plan_sha256": "ef341cd5bcbf96d7e89b96c9785eca0577cf8063743d146a8997ac5966e2c196",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-11-29T07:48:16Z"
+    "ts": "2026-11-29T08:06:33Z"
   }
 }

@@ -37588,3 +37588,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for the v6.1.0 embedded governance program plan (#463/#668/#679), by a fresh-context independent Judge (Option B; audit_risk_score option_b_required true; solo, codex-plugin shortfall emitted). Verified: all 8 LD1 python-build-standalone digests and sizes; PyPI cp311 wheel availability (rpds-py 8/8, PyYAML 7/8, no win_arm64); all 12 git show cabef616 grep citations. Grounds: V1 infrastructure-mismatch (workflow has 6 grep -i patterns, not 4; frozen wheel path qor/scripts/configure_pypi_environment.py matches .env, so the LD9 rule refuses every target); V2 security-l3 (qor/cli.py:286 re-spawns sys.executable -m without -I -B; empirical cwd hijack; child bytecode writes break manifest verification); V3 owasp A03 (.cmd launcher on PATH: empirical injection via quote-ampersand argument); V4 infrastructure-mismatch (McpClientHost is stdio-only; hosted Qortara transport, egress site and contract unlisted for PR-3); V5 infrastructure-mismatch (uncovered callers incl. qorHostInstallOutput.ts:8 and 7 tests; integration-contracts.test.cjs:67 and qor-logic-consumer.md citations break test:node in PR-2); V6 feature-test-undeclared (FX361/362/363/369/370 mis-keyed); V7 specification-drift (#463 gates 1 and 4 vs MIN removal and LD15 enum; no external-install detection); V8 specification-drift (Proprietary License classifier kept; grant-required SBOM absent); V9 coverage-gap (single Windows-host allowlist closure misses codecs, POSIX lazy imports, runpy; 3-command probe; untested targets shippable with no fallback; zip modes unchecked); V10 razor-overage (validate-vsix.cjs 298, main.ts 508 touched). Notes N1-N9. Next: Governor amends plan text, re-run /qor-audit iteration 2; /qor-implement not authorized.
 
 ---
+
+### Entry #1011: GATE TRIBUNAL - plan-v610-463-embedded-governance (iteration 2) VETO
+
+**Timestamp**: 2026-11-29T07:59:23Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0731-e7a823`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` (iteration 2, sha256 c0a9750bccc367fb65a91ea7f30a44a7a0f2027ead86b1eddbb111dce5bab53b, equal to plan-iter2.json plan_sha256; baseline main 938ed119, branch HEAD 4974478a)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter2.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-26T0731-e7a823/audit-iter2.json` (also audit.json; target_content_hash = plan sha256)
+
+**Content Hash**: `2105433193efb194a94f982ee7225781d15de0a76a369d7777b638d914a694b7`
+**Previous Hash**: `4c81992a16f10d8c7491c88c97a3d5096285ec2d311805fc5f5df4c495815e05`
+**Chain Hash (Merkle seal)**: `fd26bfd79cb305e7d22ce0b6ddcd703fb34a749eff9a969c94a66b2acdf34ec1`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 2 of the v6.1.0 embedded governance program plan (#463/#668/#679), by a fresh-context independent Judge (Option B; audit_risk_score option_b_required true; solo, codex-plugin shortfall emitted). Iteration-1 grounds V1-V10 are closed: the frozen wheel has exactly one six-pattern hit (configure_pypi_environment.py, owner decision 6, LD8a); the LD7 isolation environment blocked a planted parent and child in a re-run experiment; the pinned distlib t64.exe stub forwarded quote-and-ampersand arguments verbatim, also from a path with a space; the callers, Feature Inventory keys, version semantics, license metadata, SBOM, per-target probe and Razor dispositions are addressed. New grounds: V11 (security-l3, OWASP A04) policy-evaluate maps to bare `qor-logic policy`, which prints help and exits 0, so every request maps to ALLOW; V12 (infrastructure-mismatch) owner decisions 8 and 7 have no implementation on release.yml, which builds all targets on ubuntu-24.04 with no signing or qualification gate; V13 (specification-drift) the POSIX runtime/bin that is prepended to PATH also holds the un-isolated python3.11; V14 (feature-test-undeclared) FX944, FX993, FX1000, FX165, FX710, FX863, FX004, FX234, FX374 and FX1006 are touched but undeclared. Shadow Genome Failure Entry #353. /qor-implement not authorized.
+
+---
