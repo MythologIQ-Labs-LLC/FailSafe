@@ -3611,3 +3611,24 @@ The fix for V12 was checked only against the workflow that publishes, not agains
 
 ### Remediation Attempted
 None by the Judge, who may not edit source or the plan. Required: amend the plan for V15-V19 (V15 and V18 change protected workflows and need owner GO at merge), then re-run /qor-audit as iteration 4.
+
+## Failure Entry #355
+
+**Date**: 2026-11-29T09:05:00Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 4 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter4.md; ledger Entry #1013)
+**Failure Mode**: GHOST_PATH (a signed-release verifier that real signed bytes can never satisfy; a dependency rule that contradicts the module graph it governs; feature rows and a guard consumer left pointing at the old test shape)
+
+### What Failed
+LD20 verifies a signed Windows runtime by stripping each signed PE back to its unsigned bytes and comparing the rebuilt manifest with the lock. The rule zeroes the PE checksum and drops trailing padding. The pinned distlib t64.exe stub, which every win32-x64 launcher starts with, has CheckSum 0x2a492, and every launcher ends with zip end-record zero bytes that padding removal cannot distinguish. The lock holds only a whole-manifest digest, so no real signed set can ever match, and the tests use synthetic fixtures that hide this. LD24 and T1.14 restrict the no-npm-ci scripts to requiring each other, while LD10 reuses native-targets.cjs and LD22 reads runs through a release-github.cjs client that is not exported. The existing built-ins walk in releaseArtifacts.test.cjs fails on the cross-directory require the design needs. The Feature Inventory still credits the launcher and isolation proofs to the old test file. runnerFor gained a local-only runner without tracing integration-contracts.test.cjs, which reads any runner as CI.
+
+### Why It Failed
+The strip-equivalence rule was designed and tested against idealized fixtures (checksum 0, aligned length) instead of the real pinned stub bytes the build produces. The fix for the previous dependency ground was written as a closed list without walking the actual require graph of the listed modules. A shared helper's meaning changed (runner means CI runner) without finding every consumer.
+
+### Pattern to Avoid
+- Test a byte-level reversal (strip, unpack, normalize) against the real pinned input bytes, not only synthetic fixtures; check checksum fields, alignment and trailing data.
+- When a reversal is lossy, bind the lost facts (original size, checksum, digest) in trusted data; a whole-set digest cannot recover per-file facts.
+- A closed dependency rule must be checked against the real require graph of every module it names, including existing tests that already walk that graph.
+- When a shared predicate gains a new value, grep every consumer and decide what the value means to each one.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V20-V23, then re-run /qor-audit as iteration 5.

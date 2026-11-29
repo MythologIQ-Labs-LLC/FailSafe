@@ -37628,3 +37628,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 3 of the v6.1.0 embedded governance program plan (#463/#668/#679), by a fresh-context independent Judge (Option B; audit_risk_score option_b_required true; solo, codex-plugin shortfall emitted). V11 (policy-evaluate dropped), V13 (runtime/launchers only on PATH) and V14 (ten feature rows) are closed; V1-V10 show no regression; V12 is not closed: the LD22 gates fail closed but no compliant release path exists. New grounds: V15 (infrastructure-mismatch) native-vsix-qualification.yml:76 runs the default verify-set, which after PR-1 refuses the unsigned win32 VSIXs the qualification builds, so all 8 probe legs are skipped and qualification-check can never pass; V16 (specification-drift) the PR-1 signed-runtime gate and T1.12 need the Authenticode strip check declared NEW only in PR-4, and release-artifacts-cli.cjs (command table, verify-set argv) is undeclared; V17 (infrastructure-mismatch) probe-runtime.cjs needs the TypeScript verifyHostInstallReceipt and mode-preserving extraction on sparse, uncompiled qualification legs, and the gates run in publish jobs with no npm ci (Node built-ins only, release-artifacts.cjs:9) with no stated constraint; V18 (feature-test-undeclared) FX974, FX950 and FX911 are touched but undeclared, and the LD20 job graph breaks releaseWorkflow.test.cjs and leaves the github-release artifact unspecified; V19 (specification-drift) LD23 *.runtime.cjs placement contradicts the phase test lists, no runtime file or runner is declared, and the #404 runner-coverage guard cannot see that file shape (iteration-2 N2 not closed). Shadow Genome Failure Entry #354. /qor-implement not authorized.
 
 ---
+
+### Entry #1013: GATE TRIBUNAL - plan-v610-463-embedded-governance (iteration 4) VETO
+
+**Timestamp**: 2026-11-29T09:05:00Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0731-e7a823`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` (iteration 4, sha256 a3dbff22ca52c9aa33c6eab776dc9d0624fef7c1fe4f0f7ee043a5c1fd71f482, equal to plan-iter4.json plan_sha256; baseline main 938ed119, branch HEAD 48733a53)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter4.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `C:/dev/mythologiq/failsafe/.failsafe/worktrees/v610emb/.qor/gates/2026-11-26T0731-e7a823/audit-iter4.json` (target_content_hash = plan sha256; copied to audit-iter4.json)
+
+**Content Hash**: `b15d4c194f95ab2d6f5a5cf813790128f69645641bbb56ff0a9e4882ecfd6035`
+**Previous Hash**: `5e9043a6ae7d2cb544565d6ad0541cb38b5c12c377ef3653856aa8a0fe2df115`
+**Chain Hash (Merkle seal)**: `ff9861524317bed454446ad42525a58cff45b7dc1e063132019002ba5d1c9906`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 4 of the v6.1.0 embedded governance program plan (#463/#668/#679), by a fresh-context independent Judge (Option B; audit_risk_score option_b_required true; solo, codex-plugin shortfall emitted). V15 and V18 are closed; V16, V17 and V19 are partly closed; V1-V11, V13 and V14 show no regression; V12 is not closed. New grounds: V20 (infrastructure-mismatch) the LD20 strip rule (checksum zeroed, trailing padding removed) cannot reproduce the unsigned launchers: the pinned distlib t64.exe carries PE CheckSum 0x2a492 at offset 0x150 and every launcher ends in zip end-record zero bytes, while the lock holds only whole-manifest digests, so every correctly signed win32 set fails signed-runtime-check and no compliant release exists; V21 (specification-drift) the LD24 require-only-each-other rule and T1.14 contradict LD10 (reuse native-targets.cjs) and LD22 (the release-github.cjs client, which is a private closure and not exported; release-github.cjs undeclared), and releaseArtifacts.test.cjs:378, which the plan keeps unchanged, fails on a ../ require; V22 (feature-test-undeclared) the Feature Inventory still credits T1.6 and T1.10 to embeddedRuntimeBuild.test.cjs and no row names a *.runtime.cjs file; V23 (infrastructure-mismatch) runnerFor's third consumer, integration-contracts.test.cjs:670-679, treats any non-null runner as a CI runner, so a test:runtime file that no CI runs could prove a verified-shipped contract. Shadow Genome Failure Entry #355. /qor-implement not authorized.
+
+---
