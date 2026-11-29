@@ -1,0 +1,46 @@
+{
+  "phase": "implement",
+  "session_id": "2026-11-29T0214-0294e7",
+  "ts": "2026-11-29T04:58:49Z",
+  "files_touched": [
+    ".github/workflows/cross-platform-compile.yml",
+    "FailSafe/extension/scripts/lib/g4/record-cleanup.cjs",
+    "FailSafe/extension/scripts/lib/g4/record-io.cjs",
+    "FailSafe/extension/scripts/lib/g4/record-paths.cjs",
+    "FailSafe/extension/scripts/lib/g4/record-transaction.cjs",
+    "FailSafe/extension/scripts/lib/g4/records.cjs",
+    "FailSafe/extension/src/test/scripts/g4KeyTransition.test.cjs",
+    "FailSafe/extension/src/test/scripts/g4RecordAtomicity.part1.cjs",
+    "FailSafe/extension/src/test/scripts/g4RecordAtomicity.part2.cjs",
+    "FailSafe/extension/src/test/scripts/g4RecordAtomicity.part3.cjs",
+    "FailSafe/extension/src/test/scripts/g4RecordAtomicity.test.cjs",
+    "FailSafe/extension/src/test/scripts/g4RecordEntrypoints.cjs",
+    "FailSafe/extension/src/test/scripts/g4TsaOwnership.test.cjs",
+    "docs/releases/G4_WITNESS_OPERATIONS.md"
+  ],
+  "commits": [
+    "83afba61",
+    "fb13827c88330e785fda765d2c393852ea3d22b4"
+  ],
+  "test_summary": {
+    "command": "node --test g4RecordAtomicity.test.cjs; g4KeyTransition; npm run test:node",
+    "passed": 1230,
+    "failed": 0,
+    "skipped": 11,
+    "full_gate": "g4RecordAtomicity 35 pass 1 skip; g4KeyTransition 19 pass; test:node 1230 pass 0 fail; actionlint 0; mutation E4-E6 fail on original"
+  },
+  "source_revision": "fb13827c88330e785fda765d2c393852ea3d22b4",
+  "audited_source_revision": "fb13827c88330e785fda765d2c393852ea3d22b4",
+  "plan_sha256": "fdf8722f972cda2739519e4bd27ac97276f9672752d6deba2e788838269b2efb",
+  "report_path": ".failsafe/governance/evidence/issue-660/IMPLEMENTATION.md",
+  "report_content_hash": "790c1448d3d62357ab68f46b23dd30e7a45ee2e7668692c5707b326393ec78dc",
+  "delivery_status": "implemented; not sealed, merged or released",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-11-29T04:58:49Z"
+  }
+}
