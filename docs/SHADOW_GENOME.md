@@ -3735,3 +3735,23 @@ Three audits flagged T1.16's positive case one missing seam at a time: what veri
 
 ### Remediation Attempted
 None by the Judge, who may not edit source or the plan. Required: amend the plan for V37 and re-run /qor-audit as iteration 4.
+
+## Failure Entry #361
+
+**Date**: 2026-11-29T17:08:56Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 4 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter4.md; ledger Entry #1019)
+**Failure Mode**: HALLUCINATION (an uncited behavioral-semantics claim about a child process's exit code that is false in the environment the plan declares for its own test)
+
+### What Failed
+LD17 says runRuntimeTests runs node --test on exactly testFiles and returns that exit code, and T1.16, run by test:node, says a failing fixture file returns the real exit code of node --test. test:node is itself node --test, so the T1.16 process carries NODE_TEST_CONTEXT; a node --test child that inherits it hits Node's recursion guard, runs no file and exits 0. An empty testFiles list makes node --test fall back to default discovery or exit 0. Either way the runner reports success without running the runtime tests, contradicting fails-never-skips, and the plan declares neither behavior although the repository already handles both.
+
+### Why It Failed
+Four audits narrowed T1.16 by inputs (what verified means, the lock, the test files). Each answer added a seam without checking what the child test runner does in the parent test runner's environment. The repository precedent (delete env.NODE_TEST_CONTEXT, and a guard for an empty file list) was not consulted.
+
+### Pattern to Avoid
+- When a test runner spawns node --test from code that may itself run under node --test, remove NODE_TEST_CONTEXT from the child environment and cite the precedent.
+- Refuse an empty file list explicitly; node --test with no file arguments discovers files on its own or exits 0.
+- Cite upstream source or in-repo precedent for every claim about a child process's exit code, and verify it in the environment where the test will run.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V38 and re-run /qor-audit as iteration 5.

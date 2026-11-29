@@ -37748,3 +37748,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 3 of the standalone PR-1 plan of #463, by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). V35 closed (the four packageAllTargets.test.ts call sites :80, :107, :124, :140 inject a null reader; T1.24 tests the default reader's manifest, null and unreadable behaviors; T1.22 drives the createDefaults packager and validator through a spy runNode). V36 closed (the three-function split was prototyped at 26/19/8 lines with 0 nested ternaries under the AST razor tool, and a 200000-case differential fuzz against the original with the local runner rule found 0 differences). N13 closed. No regression: only the declared text changed. New ground: V37 (test-failure: T1.16's positive case cannot test exit-code propagation, because run-runtime-tests.cjs discovers only src/test, whose sole runtime file is the real suite, and no file-selection seam is declared; the N16 lock seam is an environment override the CLI honors on every run, so any test:runtime run can redefine the verified runtime that D4's local evidence rests on). /qor-implement not authorized; Shadow Genome Failure Entry #360.
 
 ---
+
+### Entry #1019: GATE TRIBUNAL - plan-v610-463-pr1-embedded-runtime (iteration 4) VETO
+
+**Timestamp**: 2026-11-29T17:08:56Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 4, sha256 4cdb620f89911861866a236abde077f82811b70b43b5dd0c7922558d700da9c0, equal to plan-iter4.json plan_sha256; baseline main 938ed119, branch HEAD c1566eb2)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter4.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/audit-iter4.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `f6d3473e6261c2fdd17a755159bad6b165c5c5876f8fe7e4ff2c4e5945563a9b`
+**Previous Hash**: `8fbfa0f60b3e8ad000428f1218ef300f5762578cd0158d4987a3123c19026f24`
+**Chain Hash (Merkle seal)**: `1dc47fab24b41f92dc92a2ffacb0e61613041c82381b372d9d4378d27e67f4ae`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 4 of the standalone PR-1 plan of #463, by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). V37 closed (runRuntimeTests is a function taking lockPath and testFiles; the CLI has no lock override and prints the lock and manifest lines; T1.16 uses fixture files outside src/test). N19-N23 closed in text (citations verified at 938ed119; the reader returns the raw-bytes manifest sha256; residue N24 on createDefaults() parameter defaults). No regression: only the declared lines changed. New ground: V38 (infrastructure-mismatch: a node --test child that inherits NODE_TEST_CONTEXT hits Node's recursion guard, runs no file and exits 0 (runner.js v20.x :581-585, v22.x :710-714, reproduced on v24.19.0), so T1.16's failing-file case under test:node cannot return non-zero as specified and the CLI fails open in any node-test context; node --test with an empty file list falls back to default discovery or exits 0; the plan declares neither, though the repo handles both at pythonResolution.tempHygiene.test.cjs:54 and run-node-tests.cjs:20-23). /qor-implement not authorized; Shadow Genome Failure Entry #361.
+
+---
