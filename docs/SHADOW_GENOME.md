@@ -3755,3 +3755,23 @@ Four audits narrowed T1.16 by inputs (what verified means, the lock, the test fi
 
 ### Remediation Attempted
 None by the Judge, who may not edit source or the plan. Required: amend the plan for V38 and re-run /qor-audit as iteration 5.
+
+## Failure Entry #362
+
+**Date**: 2026-11-29T17:18:20Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 5 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter5.md; ledger Entry #1020)
+**Failure Mode**: HALLUCINATION (an uncited claim that a TAP summary count can show that no test ran, false on the Node lines the plan declares)
+
+### What Failed
+LD17 says runRuntimeTests returns 0 only if the child exits 0 and its TAP summary reports at least one test and no failure, with embedded-runtime-no-tests-ran for a zero count, and T1.16 says a fixture file containing zero tests returns non-zero with that reason. On Node 22.23.5 and 24.19.0, node --test --test-reporter=tap reports a file that registers no tests as one passing test (ok 1 - <file>, # tests 1, # pass 1, exit 0) and a skip-only file as # tests 1, # fail 0, # skipped 1, exit 0, directly and nested with NODE_TEST_CONTEXT deleted. For any non-empty file list the count is at least the number of files, so the zero-count branch never fires, T1.16's zero-test case cannot pass as specified, and test:runtime can still report success with no runtime assertion run.
+
+### Why It Failed
+The V38 fix added a count check to catch the runner running nothing, but chose a lower bound of one on the total test count without measuring what Node reports for a file with no tests or only skipped tests. The cited precedent asserts exact counts (tests, pass, skipped), which is what makes it sound; the plan took the mechanism (delete NODE_TEST_CONTEXT, parse the TAP summary) without the exactness.
+
+### Pattern to Avoid
+- Before relying on a test runner's summary to prove that tests ran, measure the summary for an empty file, a skip-only file and a todo-only file on the runtime CI pins.
+- node --test counts a file with no tests as one passing test, and counts skipped and todo tests in # tests; a lower bound on # tests or # pass does not show that an assertion ran.
+- When copying an in-repo precedent, copy its strength (exact expected counts), not only its mechanism.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V39 and re-run /qor-audit as iteration 6.

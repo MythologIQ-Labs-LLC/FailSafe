@@ -37768,3 +37768,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 4 of the standalone PR-1 plan of #463, by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). V37 closed (runRuntimeTests is a function taking lockPath and testFiles; the CLI has no lock override and prints the lock and manifest lines; T1.16 uses fixture files outside src/test). N19-N23 closed in text (citations verified at 938ed119; the reader returns the raw-bytes manifest sha256; residue N24 on createDefaults() parameter defaults). No regression: only the declared lines changed. New ground: V38 (infrastructure-mismatch: a node --test child that inherits NODE_TEST_CONTEXT hits Node's recursion guard, runs no file and exits 0 (runner.js v20.x :581-585, v22.x :710-714, reproduced on v24.19.0), so T1.16's failing-file case under test:node cannot return non-zero as specified and the CLI fails open in any node-test context; node --test with an empty file list falls back to default discovery or exits 0; the plan declares neither, though the repo handles both at pythonResolution.tempHygiene.test.cjs:54 and run-node-tests.cjs:20-23). /qor-implement not authorized; Shadow Genome Failure Entry #361.
 
 ---
+
+### Entry #1020: GATE TRIBUNAL - plan-v610-463-pr1-embedded-runtime (iteration 5) VETO
+
+**Timestamp**: 2026-11-29T17:18:20Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 5, sha256 85e45825a246710c777dd74fafa69bc72eab4f72b68f4357666b542ee5de7d59, equal to plan-iter5.json plan_sha256; baseline main 938ed119, branch HEAD 732c08bf)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter5.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/audit-iter5.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `3538517b4188ffc7918298a14711deada3b0ed62c564f126ed8fd98976401bd9`
+**Previous Hash**: `1dc47fab24b41f92dc92a2ffacb0e61613041c82381b372d9d4378d27e67f4ae`
+**Chain Hash (Merkle seal)**: `1784bb15a20a5715b78472f86f2c2b9e699a668a6336402b3f2711748f69b656`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 5 of the standalone PR-1 plan of #463, by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). V38 closed (the node --test child is spawned with NODE_TEST_CONTEXT deleted, reproduced on Node 22.23.5 and 24.19.0: the failing fixture exits 1; an empty testFiles is refused with embedded-runtime-no-test-files; precedent 938ed119 pythonResolution.tempHygiene.test.cjs:54 verified). N24-N26 closed in text (createDefaults parameter defaults, the spy writes the VSIX; T1.22 and T1.24 in NEW packageAllTargetsRuntime.test.ts, collected by the default vscode-test configuration; the CLI child case fails embedded-runtime-unverified with no network). No regression: only the declared lines changed. New ground: V39 (infrastructure-mismatch: the pass rule 'TAP summary reports at least one test and no failure' cannot detect that no test ran; on Node 22.23.5 and 24.19.0 a file that registers no tests is reported as ok 1 - <file> with # tests 1 # pass 1 and exit 0, and a skip-only file as # tests 1 # fail 0 # skipped 1 and exit 0, so embedded-runtime-no-tests-ran is unreachable for any non-empty list, T1.16's zero-test case cannot pass as specified, and test:runtime can report success with zero runtime assertions run). /qor-implement not authorized; Shadow Genome Failure Entry #362.
+
+---
