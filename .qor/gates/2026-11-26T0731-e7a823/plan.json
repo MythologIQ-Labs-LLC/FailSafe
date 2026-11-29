@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-11-26T0731-e7a823",
-  "ts": "2026-11-29T08:06:33Z",
+  "ts": "2026-11-29T08:20:11Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-embedded-governance.md",
   "phases": [
     "Reproducible trimmed runtime, launchers, packaging, validation, license, SBOM, target probe (PR-1)",
@@ -169,6 +169,24 @@
       "operation": "MODIFIED",
       "test_path": "src/test/roadmap/installAuthorization.routes.test.ts",
       "test_descriptor": "scaffold-skills consent names the embedded runtime and the backup; bound-operation behavior unchanged"
+    },
+    {
+      "entry_id": "FX974",
+      "operation": "MODIFIED",
+      "test_path": "src/test/scripts/releaseWorkflow.test.cjs",
+      "test_descriptor": "release set published or attached only after signed-runtime-check in each consumer job and qualification-check in the build job; verifySet unchanged"
+    },
+    {
+      "entry_id": "FX950",
+      "operation": "MODIFIED",
+      "test_path": "src/test/scripts/packageAllTargets.test.ts",
+      "test_descriptor": "platform packaging adds the target runtime and records its manifest digest and sizes"
+    },
+    {
+      "entry_id": "FX911",
+      "operation": "MODIFIED",
+      "test_path": "src/test/scripts/validateVsixRuntime.test.cjs",
+      "test_descriptor": "packaged-hygiene gate also requires runtime set equal to manifest, no guardrail match, 24 MiB budget"
     }
   ],
   "ci_commands": [
@@ -182,16 +200,16 @@
     "native-vsix-qualification.yml (owner-dispatched only)",
     "qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-embedded-governance.md"
   ],
-  "iteration": 3,
-  "supersedes_plan_sha256": "c0a9750bccc367fb65a91ea7f30a44a7a0f2027ead86b1eddbb111dce5bab53b",
-  "source_revision": "4974478a500fb2e978b781aaeaca3f5c90ee000f",
-  "plan_sha256": "ef341cd5bcbf96d7e89b96c9785eca0577cf8063743d146a8997ac5966e2c196",
+  "iteration": 4,
+  "supersedes_plan_sha256": "ef341cd5bcbf96d7e89b96c9785eca0577cf8063743d146a8997ac5966e2c196",
+  "source_revision": "a0eeb4db83e99f4d3427fa97f31fcc09151f5f82",
+  "plan_sha256": "a3dbff22ca52c9aa33c6eab776dc9d0624fef7c1fe4f0f7ee043a5c1fd71f482",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-11-29T08:06:33Z"
+    "ts": "2026-11-29T08:20:11Z"
   }
 }
