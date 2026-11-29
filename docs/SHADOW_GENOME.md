@@ -3815,3 +3815,23 @@ The V40 fix moved the source of truth from the test files to a committed data fi
 
 ### Remediation Attempted
 None by the Judge, who may not edit source or the plan. Required: amend the plan for V41 and re-run /qor-audit as iteration 8, or take the Step 0.5 escalation to /qor-remediate (operator decision).
+
+## Failure Entry #365
+
+**Date**: 2026-11-29T17:53:02Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 8 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter8.md; ledger Entry #1023)
+**Failure Mode**: GHOST_PATH (two replacement checks bound to committed or pinned data with no declared seam for the fixture tests that must pass them)
+
+### What Failed
+Iteration 8 removed the test:runtime runner (owner decision 11) cleanly and moved its checks into probe steps 11-13 and a buildRuntime fixture comparison. Steps 11-12 work on the real pinned win32-x64 runtime (measured). But step 13 requires Windows launchers to begin with the pinned distlib stub bytes and POSIX launchers to have mode 0755, while T1.15 must build a well-behaved stand-in fixture that passes all 13 steps in test:node on this Windows host. On win32 Node reports 0666 for files chmod-ed 0755 or 0644, so a POSIX-target fixture fails and the 0644 case cannot be produced; a Windows-target fixture needs the real t64.exe, which is not committed, and probeRuntime({ runtimeDir, spawn }) takes no lock or stub. Separately, buildRuntime now compares the committed src/test/fixtures/qor-logic-0.176.1/ and its SOURCE.json (which records the real wheel sha256) against the pinned wheel, with no fixture-directory input; T1.17 rejects a wheel whose sha256 differs from SOURCE.json, which every fixture wheel does, so T1.3, T1.4 and T1.17's own positive case cannot get past the new step.
+
+### Why It Failed
+Moving a real-runtime test into a production check makes the production check's data sources part of every unit test that drives it. The plan added the data dependency (pinned stub bytes, host file modes, committed fixtures and SOURCE.json) without adding the matching inputs to the locked signatures or declaring the fixtures that satisfy it, the same shape as V41.
+
+### Pattern to Avoid
+- When folding a test into a production step, re-run every existing fixture test of that unit against the new step: a check placed before later stages blocks every test of those stages.
+- A check that reads host file modes must state the host condition; Windows has no POSIX execute bits.
+- A probe that compares against pinned bytes must name the source and length of those bytes, and the tests must have a declared way to supply them that the real run cannot use.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V42 and V43 and re-run /qor-audit as iteration 9.

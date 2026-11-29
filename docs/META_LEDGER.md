@@ -37828,3 +37828,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 7 of the standalone PR-1 plan of #463, by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Step 0.5 cycle-count and session-total escalation to /qor-remediate fired (signature 978ceefca32dc245, count 3); surfaced to the operator, no override recorded. V40 closed (per-test expectation list measured on Node 22.23.5 and 24.19.0, direct and nested under node --test: skip, todo-throw, false condition, missing sibling, zero tests, never-recording and unexpected pairs fail; todo-pass accepted; require-time call and unset FAILSAFE_RUNTIME_ASSERTIONS throw). N30-N32 closed. No regression except a partial V39 regression folded into the new ground. New ground: V41 (specification-drift: LD17 fixes the list to the committed src/test/runtime-expected.json and the locked runRuntimeTests signature takes no list, so T1.16's fixture files outside src/test cannot get a fixture expectation list; measured, T1.16's passing and todo-pass fixtures return non-zero under the committed list; and iteration 6's every-testFiles-entry rule was dropped, so with list {} or a list omitting a discovered file, a skip-only, zero-test or todo-throwing file returns 0). /qor-implement not authorized; Shadow Genome Failure Entry #364.
 
 ---
+
+### Entry #1023: GATE TRIBUNAL - plan-v610-463-pr1-embedded-runtime (iteration 8) VETO
+
+**Timestamp**: 2026-11-29T17:53:02Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 8, sha256 3c74e45c4ef2d0f407d19d69ff554955634b68bcf688d9a9a6d94ac0958a52d3, equal to plan-iter8.json plan_sha256; baseline main 938ed119, branch HEAD ee0b22ea)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter8.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/audit-iter8.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `5074ea76c3db6f8225ed00ea3edd76d5c8bbd9bda6d4f39b52d018e1d7d3e79b`
+**Previous Hash**: `921e0bdf3a7290a5eeef3e9d4f77123c4a43a84b8de78c11d8a8cda1d786ca88`
+**Chain Hash (Merkle seal)**: `4dda81eee23c7a738e66e909674079a6e5ddf25f113708e82e9c70668873b6e3`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 8 of the standalone PR-1 plan of #463, by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Step 0.5 escalation suppressed by the owner's recorded orchestration_override (PSG 6d4bb3c2..., owner decision 11: remove the test:runtime runner); not re-litigated. Removal complete: no reference to test:runtime, run-runtime-tests, *.runtime.cjs, the evidence helper, the expectation list, test-file-discovery, featureStateProblems, integration-contracts, FX1003 or T1.6/T1.10/T1.16/T1.21 remains outside history. V41 and N33-N35 closed (moot); V36-V40 moot; no regression. Probe steps 11-12 measured on the real pinned win32-x64 interpreter through an LD11-shaped launcher built from the pinned t64.exe: arguments verbatim, isolated=1, dont_write_bytecode=1, exactly the four LD7 variables under a polluted parent environment. New grounds: V42 (specification-drift/infrastructure-mismatch: step 13 and T1.15 cannot be met by a stand-in runtime on win32; Node reports mode 0666 for 0755 and 0644 files, so a POSIX-target pass fixture fails and the 0644 case is indistinguishable; a Windows-target pass fixture needs the pinned stub bytes, which are not committed, and probeRuntime({ runtimeDir, spawn }) takes no lock or stub; the plan never states how the probe identifies the pinned stub). V43 (specification-drift: the new buildRuntime fixture-drift comparison is fixed to the committed src/test/fixtures/qor-logic-0.176.1/ and SOURCE.json with no seam; T1.17's wheel-sha-vs-SOURCE.json clause rejects every fixture wheel, contradicting T1.3, T1.4 and T1.17's own positive case, or, read as members only, silently requires every fixture wheel to embed the real dist-info). /qor-implement not authorized; Shadow Genome Failure Entry #365.
+
+---
