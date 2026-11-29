@@ -1,6 +1,6 @@
 # SYSTEM STATE
 
-**Last Updated:** 2026-11-23 (#707 browser voice vendoring isolation sealed on PR #712 at ledger #975, not merged or released; historical release events remain in their dated sections below).
+**Last Updated:** 2026-11-26 (#708 PR workflow job timeouts sealed on PR #738 at ledger #1000, not merged or released; earlier, #696 G4 CLI witness fixtures sealed on PR #737 at ledger #995; #722/#702 Tier-1 currency, publication census and glossary fence sealed on PR #721 at ledger #991, and #703 Delivery review form and refresh races sealed on PR #706 at ledger #984; historical release events remain in their dated sections below).
 **Current development:** v6.1.0 is planned and in progress under [#679](https://github.com/MythologIQ-Labs-LLC/FailSafe/issues/679), with the published v6.0.13 baseline unchanged. The root [Architecture Index](../ARCHITECTURE_INDEX.md) remains the design-authority entry point; the [Governance Index](GOVERNANCE_INDEX.md) governs artifact tiers and freshness. No v6.1.0 release or skill cutover is authorized by this status snapshot.
 **Live pull-request queue:** [GitHub's open PR list](https://github.com/MythologIQ-Labs-LLC/FailSafe/pulls?q=is%3Apr+is%3Aopen) is authoritative. This document deliberately does not label historical PR numbers or local branch names as currently open; earlier #442–#447 and September sprint references belong to historical context.
 **Current Release:** v6.0.13 (2026-11-13): sealed (#968) and G4-witnessed (genesis `g4-000001`, release verification PASS on H and M), published 2026-11-13 (tag `v6.0.13` object `62a28fc1` on `26c1161a`, release run 43337880053; VS Code Marketplace, Open VSX and GitHub Release verified byte-identical; ledger #969). Previous published release: v6.0.12 (2026-11-10, tag `v6.0.12` on `0e70e539`, release run 42842387243).
@@ -12,6 +12,33 @@
 **Doctrine additions since 2026-05-22:** `feedback_no_pipeline_reshape_for_marketplace_issues` (2026-05-27, v5.2.2 hold-pat precedent) · `feedback_verify_external_names_at_plan_time` (2026-05-27, Citation Inventory Pass — broke 4-cycle Plan-Time Hallucination loop at Entry #405)
 
 ---
+
+## 2026-11-26 - #708 PR workflow job timeouts (SESSION SEAL #1000; PR #738, not merged)
+
+- PR #738 (`fix/708-ci-job-timeouts`) is sealed against `plan-708-ci-job-timeouts.md` iteration 3: audit VETOs #996-#997, audit PASS L2 #998, implementation #999 (commit 5d8d8e1c, the cherry-pick of the existing candidate b1874170), substantiation PASS #1000. It is not merged or released, and no version bump or tag was made (governance class).
+- Three PR workflow jobs gain a job-level `timeout-minutes`: `pr-full-test.yml` `full-test` 30, `repo-standards-enforcement.yml` `standards` 10, `vsix-proprietary-guardrails.yml` `verify-vsix-guardrails` 10. No trigger, matrix, concurrency, draft skip, permission or step changed. The `full-test` budget is 1.18x the observed maximum successful job execution and its transport-retry path is unmeasured; after adoption, `timed_out` conclusions of these jobs are to be reported on #708 with run ids.
+- Evidence (actionlint record, job-duration snapshot with run lists and script, audits, substantiation): `.failsafe/governance/evidence/issue-708/`.
+
+## 2026-11-26 - #696 G4 CLI witness fixtures (SESSION SEAL #995; PR #737, not merged)
+
+- PR #737 (`fix/696-g4-witness-fixtures`) is sealed against `plan-696-g4-witness-fixtures.md` iteration 2: audit VETO #992, audit PASS L3 #993, implementation #994 (commit e32bb62f, the byte-identical cherry-pick of 83460701), substantiation PASS #995. It is not merged or released, and no version bump or tag was made.
+- `FailSafe/extension/src/test/scripts/g4Witness.test.cjs` no longer assumes the real repository has no witness (false since `g4-000001`): the real verifier CLI is run against two disposable `g4Scenario` fixtures, unwitnessed (`BLOCKED NO_CHECKPOINTS`, exit 2) and witnessed (diagnostic `PASS OK`, exit 0, `NOT release evidence`), with a guarded teardown of the scenario's own temp root. The verifier, library, witness evidence and owner-key tooling are unchanged.
+- Evidence (Node 22.23.5 red/green and clone-depth matrix, mutation map, teardown probe, historical local-line copies): `.failsafe/governance/evidence/issue-696/`.
+
+## 2026-11-25 - #722 Tier-1 currency and publication census; #702 glossary fence (SESSION SEAL #991; PR #721, not merged)
+
+- PR #721 (`fix/702-close-sentry-glossary-fence-20261118`), reconciled onto main 7863a29e by the merge bc3786a5, is sealed against `plan-721-governance-currency-glossary.md` iteration 4: three audit VETOs (#985-#987), audit PASS #988 with record correction #989, implementation #990 (commit 71edad8f, the audited `candidate-iter4.patch` byte-for-byte), substantiation PASS #991. It is not merged or released, and no version bump or tag was made.
+- `qor/references/glossary.md` closes the YAML block after `Quarantined change set`, so the frozen Qor-logic parser now sees 17 entries including `Sentry import outcome` (16 on main).
+- `FailSafe/extension/scripts/check-governance-currency.cjs` (new) compares the explicit current-release markers (newest CHANGELOG heading, SYSTEM_STATE and ARCHITECTURE_PLAN `**Current Release:**`, the first Governance Index `**Last Reviewed**`, the Tier-1 version-authority row, the Feature Index lead) with `FailSafe/extension/package.json`, refuses (exit 2) on malformed or ambiguous input and exits 1 under `--enforce` on any error. The Governance Index readers moved to `governanceIndexReaders.cjs`; four governance suites (publication 3, census 7, currency 12, refusals 9) run in Repo Standards Enforcement; workflow triggers unchanged.
+- Tier-1 freshness (plan LD7): ARCHITECTURE_PLAN, ARCHITECTURE_INDEX and the FEATURE_INDEX lead re-dated 2026-11-25; the eight Tier-1 instruction and genesis files without a freshness marker are outside #722 by owner decision 2026-11-25. Evidence: `.failsafe/governance/evidence/issue-722/`.
+
+## 2026-11-25 — #703 Delivery review form, refresh and result attribution races (SESSION SEAL #984; PR #706, not merged)
+
+- PR #706 (`fix/703-delivery-review-note-refresh-race`) is sealed against `plan-703-delivery-review-refresh-race.md` iteration 7: six audit VETOs (#976-#981, with a `/qor-remediate` that closed the claim surface into the table R1-R15), audit PASS #982, implementation #983 (commit 71d3a1c5, the audited `candidate-iter7.patch` byte-for-byte), substantiation PASS #984. It is not merged or released, and no version bump or tag was made.
+- The Delivery review form is kept on the renderer, not in the DOM: the picked commit and rework picks per intent (`reviewForm`) and the unsent note per intent and commit (`reviewNoteDraft`) survive repaints; one review request is in flight at a time; an obsolete refresh stops at its first stale response; completion messages are shown only on the intent that started them. The server review lock (FX1010) remains the authority.
+- `delivery-assessment-renderer.js` is split: `delivery-review-controls.js` (review controls) and `delivery-dom.js` (`el`, `button`); the jsdom tests move into a shared `deliveryRendererFixture.ts` and three new suites (refresh, review, switch), and seven fixed sleeps become deterministic waits. FX589 (Bicameral Advanced tools) waits for the server `running` state after a delayed connect.
+- Evidence: `.failsafe/governance/evidence/issue-703/` (mutation map 109 killed, 10 recorded survivors; installed Windows VSIX acceptance). Exact-head CI at e13cc15a passed.
+
 
 ## 2026-11-23 — #707 browser voice vendoring isolated from core npm ci (SESSION SEAL #975; PR #712, not merged)
 
