@@ -37688,3 +37688,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 6 of the v6.1.0 embedded governance program plan (#463/#668/#679), by a fresh-context independent Judge (Option B; audit_risk_score option_b_required true; solo, codex-plugin shortfall emitted). Step 0.5 cycle-count and session-total escalation fired (/qor-remediate, signature 5ec662d5567d387f, count 3); no override was recorded by the Judge, the operator must resolve it. V22 and V25 are closed; V24, V26 and V27 are partly closed; V1-V21 and V23 show no regression. New grounds: V28 (infrastructure-mismatch: per-PR callers repo-standards-enforcement.yml:70-71 and prepush-validate.ps1:133/142 package without the runtime and then run validate-vsix, which LD10 makes require runtime/MANIFEST.json unconditionally; the plan's own CI command packages without --with-runtime yet validates and probes a runtime VSIX), V29 (specification-drift: the FX1000 row refuses group-writable runtime directories while LD7 keeps trustedExecutable.ts:273 'Group-writable is allowed'; real POSIX archive modes are 0664/0775; createManifest(dir, meta) cannot see tar modes on the Windows host; verifyTree mode comparison undefined), V30 (coverage-gap: T1.15 has no damaged-ledger case and the publish-release block has no test), V31 (test-failure: the four committed wheel members cannot support T1.5's every-RECORD-row rule over 813 rows or T1.4's built-tree clause). /qor-implement not authorized; Shadow Genome Failure Entry #357.
 
 ---
+
+### Entry #1016: GATE TRIBUNAL - plan-v610-463-pr1-embedded-runtime (iteration 1) VETO
+
+**Timestamp**: 2026-11-29T16:36:53Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 1, sha256 1099943f1d179f797ff2e43e034c4833340675fbcd5979db439e214f0b48d836, equal to plan-iter1.json plan_sha256; baseline main 938ed119, branch HEAD 0fbc9c86)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter1.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/audit-iter1.json` (target_content_hash = plan sha256; singleton audit.json is a copy)
+
+**Content Hash**: `3a5ee20d15b2f588a89d4bbcde56c2e60283a8b06ca2ef49207acdfb47980fe8`
+**Previous Hash**: `3ee1b1a13499310f478f8ec11aa6f945eff6a0b04575d20ddb052603eaf89161`
+**Chain Hash (Merkle seal)**: `3e83a1c62256dd4d5e588183369bf666c22d41e98269b8b3f20c8fca7f9120b8`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 1 of the standalone PR-1 plan of #463 (embedded Qor-logic 0.176.1 runtime), split from the program plan under owner decision 10, by a fresh-context independent Judge (Option B; audit_risk_score option_b_required true; solo, codex-plugin shortfall emitted). Step 0.5 escalation not fired in the new session. Program-plan grounds V28, V29 and V30 are closed and V31 is closed in substance; V1-V27 show no regression (V18 reopened as V32 for FX950). New grounds: V32 (feature-test-undeclared: the FX950 row names packageAllTargets.test.ts, which the plan does not touch and which stubs out the default packager and validator that gain --with-runtime and --require-runtime; no case proves the targets.json runtime fields), V33 (infrastructure-mismatch: core.autocrlf=true on this host and no .gitattributes rule for the byte-pinned wheel fixtures, allowlist or probe fixtures, so T1.17 byte identity fails on a CRLF checkout and the lock's allowlist sha and an Apache LICENSE sourced from the CRLF checkout differ across hosts; .gitattributes not in Affected Files), V34 (specification-drift: the standalone plan cites LD18, LD22 and LD23, which it does not define, including in LD3 and Open Questions, and asserts FX1003 at depth node, which is not in DEPTHS). /qor-implement not authorized; Shadow Genome Failure Entry #358.
+
+---

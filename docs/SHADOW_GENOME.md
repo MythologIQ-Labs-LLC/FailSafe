@@ -3674,3 +3674,24 @@ Each iteration-5 ground was answered at the point it was raised (the packaging c
 
 ### Remediation Attempted
 None by the Judge, who may not edit source or the plan. Required: the operator resolves the Step 0.5 escalation; then amend the plan for V28-V31 and re-run /qor-audit as iteration 7.
+
+## Failure Entry #358
+
+**Date**: 2026-11-29T16:36:53Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 1 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter1.md; ledger Entry #1016)
+**Failure Mode**: HALLUCINATION (a feature row whose named test never runs the changed code; byte-pinned inputs assumed stable across checkouts on a host that converts line endings; a split plan that still cites its parent's decision numbers)
+
+### What Failed
+The FX950 row claims platform packaging passes --with-runtime and --require-runtime and records runtime fields in targets.json, but its test file packageAllTargets.test.ts is not in the plan and always injects stub packageOne/validateOne, so the changed defaults are never exercised. The wheel-member fixtures (byte-identical, T1.17), the allowlist sha in the lock and the Apache-2.0 text placed in the runtime are read from git checkouts with no .gitattributes rule, while this host sets core.autocrlf=true and checks FailSafe/extension/LICENSE out as CRLF. The standalone plan cites LD18, LD22 and LD23, which it does not define, and a depth (node) that the closed DEPTHS enum lacks.
+
+### Why It Failed
+The split copied the program plan's Phase-1 text and renumbered the decisions without re-walking the references or the rows that name existing test files. Cross-host reproducibility was reasoned from the archive bytes only, not from the repository bytes the build and tests also hash.
+
+### Pattern to Avoid
+- A feature-row test_path that already exists must be in Affected Files with a declared case that runs the changed code path, not a stub of it.
+- Every committed file whose bytes are hashed or compared must carry a .gitattributes -text/binary rule; check git config core.autocrlf on the build host.
+- After splitting or renumbering a plan, grep every LDn/Tn reference against the definitions it now contains.
+- Check closed-enum values a test cites against the enum in code.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V32-V34 and re-run /qor-audit as iteration 2.
