@@ -3695,3 +3695,23 @@ The split copied the program plan's Phase-1 text and renumbered the decisions wi
 
 ### Remediation Attempted
 None by the Judge, who may not edit source or the plan. Required: amend the plan for V32-V34 and re-run /qor-audit as iteration 2.
+
+## Failure Entry #359
+
+**Date**: 2026-11-29T16:49:58Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 2 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter2.md; ledger Entry #1017)
+**Failure Mode**: COMPLEXITY_VIOLATION (code moved verbatim from a grandfathered oversize file into a new file inherits no exemption) and HALLUCINATION (an existing test file assumed to pass unchanged under a new default that it cannot satisfy)
+
+### What Failed
+The plan gives package-all-targets.cjs a default readRuntimeManifest that reads the VSIX with zip-read.cjs, while declaring that the existing packageAllTargets.test.ts stub cases pass unchanged; those cases write 24-byte non-zip files and inject no reader, so three of five would throw. T1.22 asserts exported argv builders rather than the default packager and validator. The plan also moves the 46-line featureStateProblems function, with a four-arm nested ternary, verbatim into a NEW file, where the Razor binds without the oversize-file exemption.
+
+### Why It Failed
+The V32 answer was written from the plan's own design without re-reading the existing test's call sites, and the Razor exemption was reasoned per file (the old file shrinks) rather than per function (the moved function is new code in a new file).
+
+### Pattern to Avoid
+- When adding a default dependency to a function that existing tests call without injection, re-read every existing call site and state what the default does on their inputs.
+- A test of an exported argv builder does not prove the default caller uses it; test the caller through an injected seam.
+- Code moved into a new file is measured against the Razor as new code; measure function length and ternary nesting before declaring a verbatim move.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V35 and V36 and re-run /qor-audit as iteration 3.
