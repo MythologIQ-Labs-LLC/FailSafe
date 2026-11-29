@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-11-29T1625-7fd869",
-  "ts": "2026-11-29T16:25:55Z",
+  "ts": "2026-11-29T16:41:38Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md",
   "phases": [
     "Runtime build, launchers, packaging, validation, license, SBOM, probe, release block"
@@ -55,7 +55,7 @@
       "entry_id": "FX950",
       "operation": "MODIFIED",
       "test_path": "src/test/scripts/packageAllTargets.test.ts",
-      "test_descriptor": "platform packaging adds the target runtime and records its manifest digest and sizes"
+      "test_descriptor": "default packager passes --with-runtime, default validator --require-runtime, targets.json records manifest digest and sizes (T1.22)"
     },
     {
       "entry_id": "FX911",
@@ -73,6 +73,7 @@
   "ci_commands": [
     "npm run compile",
     "npm run test:node",
+    "npm test",
     "npm run test:runtime",
     "node scripts/package-target.cjs win32-x64 --with-runtime --out <tmp>/failsafe-win32-x64.vsix; node scripts/validate-vsix.cjs <tmp>/failsafe-win32-x64.vsix --require-runtime",
     "node scripts/embedded-runtime/probe-runtime.cjs <tmp>/failsafe-win32-x64.vsix",
@@ -80,15 +81,16 @@
     "native-vsix-qualification.yml (owner-dispatched only)",
     "qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md"
   ],
-  "iteration": 1,
-  "source_revision": "5f2dbeeecf997d9ec065aac2e1d7d3947c3fd85c",
-  "plan_sha256": "1099943f1d179f797ff2e43e034c4833340675fbcd5979db439e214f0b48d836",
+  "iteration": 2,
+  "supersedes_plan_sha256": "1099943f1d179f797ff2e43e034c4833340675fbcd5979db439e214f0b48d836",
+  "source_revision": "154a640791509c5943e97c8780726f73c58c02a2",
+  "plan_sha256": "e9903cdbaed14a5da1d8570eaadf9d4b9dcc1b1242b78827d502b591f1620de7",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-11-29T16:25:55Z"
+    "ts": "2026-11-29T16:41:38Z"
   }
 }
