@@ -1,14 +1,14 @@
 {
   "phase": "plan",
   "session_id": "2026-11-26T0731-e7a823",
-  "ts": "2026-11-29T08:20:11Z",
+  "ts": "2026-11-29T15:56:46Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-embedded-governance.md",
   "phases": [
     "Reproducible trimmed runtime, launchers, packaging, validation, license, SBOM, target probe (PR-1)",
     "Embedded discovery and verification replaces external provisioning (PR-2)",
     "Bundled skills through native host mechanisms (PR-2)",
     "Governance-provider interface and gated native Qortara route (PR-3)",
-    "Installed qualification, conformance, release signing support, documentation (PR-4)"
+    "Installed qualification, conformance, documentation (PR-4)"
   ],
   "open_questions": [],
   "doc_tier": "system",
@@ -45,7 +45,7 @@
       "PATH launcher reaches only shells under VS Code's environment collection",
       "skill text using bare python -c needs a system Python",
       "Windows launcher stub accepts at most 64 KiB after its zip; larger release signature is a release failure",
-      "release signing needs an owner-chosen identity; none is created, and the LD22 gates refuse every release until signed Windows VSIXs and an 8-leg qualification run exist",
+      "no VSIX containing the runtime is released by this program (owner decision 9); main cannot release until the release-integration plan lands",
       "cold start compiles sources in memory (no bytecode); measured, not optimized"
     ],
     "non_goals": [
@@ -174,7 +174,7 @@
       "entry_id": "FX974",
       "operation": "MODIFIED",
       "test_path": "src/test/scripts/releaseWorkflow.test.cjs",
-      "test_descriptor": "release set published or attached only after signed-runtime-check in each consumer job and qualification-check in the build job; verifySet unchanged"
+      "test_descriptor": "no release set containing the embedded runtime is uploaded, published or attached (runtime-release-block in build and each consumer job); verifySet unchanged"
     },
     {
       "entry_id": "FX950",
@@ -200,16 +200,16 @@
     "native-vsix-qualification.yml (owner-dispatched only)",
     "qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-embedded-governance.md"
   ],
-  "iteration": 4,
-  "supersedes_plan_sha256": "ef341cd5bcbf96d7e89b96c9785eca0577cf8063743d146a8997ac5966e2c196",
-  "source_revision": "a0eeb4db83e99f4d3427fa97f31fcc09151f5f82",
-  "plan_sha256": "a3dbff22ca52c9aa33c6eab776dc9d0624fef7c1fe4f0f7ee043a5c1fd71f482",
+  "iteration": 5,
+  "supersedes_plan_sha256": "a3dbff22ca52c9aa33c6eab776dc9d0624fef7c1fe4f0f7ee043a5c1fd71f482",
+  "source_revision": "75541363a9997f93ea315483a923a8534b5a677c",
+  "plan_sha256": "3929b32daffe48ffd7999d308bec4f7831b81fc53906ab31f72dd60154a6c2ff",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-11-29T08:20:11Z"
+    "ts": "2026-11-29T15:56:46Z"
   }
 }
