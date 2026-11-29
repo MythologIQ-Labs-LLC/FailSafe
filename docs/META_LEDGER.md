@@ -37868,3 +37868,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 9 of the standalone PR-1 plan of #463, by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Step 0.5 escalation suppressed by the owner's recorded override (PSG 6d4bb3c2..., owner decision 11); not re-litigated. Measured on win32 with the real pinned interpreter and LD11-shaped launchers built from the pinned t64.exe: the sha256 of a launcher's first 108032 bytes equals the pinned stub digest; zip external attributes read back 755 and 644; step-11 arguments arrive verbatim through qor-python; qor-logic --version -- <args> exits 0 (0.176.1 argparse version action); both injection arguments create SENTINEL under cmd.exe (quoted form) and sh controls, and neither through the launchers. V43 and N36-N39 closed, N40 accepted, no regression. New grounds: V44 (specification-drift/infrastructure-mismatch: V42 partly open; the T1.15 host-mismatch case 'POSIX-target runtime directory probed on win32' cannot be produced on ubuntu-24.04, where test:node runs via test:all in pr-full-test.yml and release.yml, and probeRuntime has no host seam nor is the case declared host-conditional; step 13 reads POSIX modes only from VSIX zip entries, so a POSIX-target directory source on a POSIX host has no declared mode source). V45 (specification-drift: fixtureDir is src/test/fixtures/qor-logic-0.176.1/, which holds SOURCE.json, and T1.17 rejects 'a fixture file missing from the wheel', so every real --with-runtime build refuses with embedded-runtime-fixture-drift naming SOURCE.json, contradicting D4). /qor-implement not authorized; Shadow Genome Failure Entry #366.
 
 ---
+
+### Entry #1025: GATE TRIBUNAL - plan-v610-463-pr1-embedded-runtime (iteration 10) PASS
+
+**Timestamp**: 2026-11-29T18:10:46Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 10, sha256 e30281d445abb2aff15f28ec7d7f343dd0b85fd86702d949784a5e308c2296a3, equal to plan-iter10.json plan_sha256; baseline main 938ed119, branch HEAD 99c18e92)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter10.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/audit-iter10.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `9438770f8b0ea362acdd2f5a2f48e1a06a67fd000d95b55ee8f16ed7a818d1b8`
+**Previous Hash**: `a735fb17a79548d295942539467ff2004c84eb6a78b52709a02194bc3bab3bf8`
+**Chain Hash (Merkle seal)**: `9724a0768793eb92d6642106fd3f2ccc5d8ab67ab354e8ccb048628f651a78a2`
+
+**Decision**: GATE TRIBUNAL PASS for iteration 10 of the standalone PR-1 plan of #463, by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Step 0.5 escalation suppressed by the owner's recorded override (PSG 6d4bb3c2..., owner decision 11); not re-litigated. V44 closed: probeRuntime takes host (default process.platform, never set by the CLI) and stat; T1.15 passes host explicitly, so the host-mismatch case runs on the Linux test:node host; step 13 reads POSIX modes from zip attributes for a VSIX (vsce 3.9.2 -> yazl takes fs.stat modes, yazl/index.js:34) and from stat for a directory on a POSIX host. V45 closed: checkFixtureDrift compares exactly SOURCE.json members (the pinned wheel, sha256 dd6eec66..., has six dist-info members) and excludes SOURCE.json by name; T1.17 proves the exclusion. N41-N43 closed; no regression (word diff confined to the answers). Measured on win32: files chmod-ed 0755 report 0666. Non-blocking notes N44-N48 for the implement record (one-sided directory-stat case, step 10 checkModes keying, host-mismatch reporting, no MANIFEST target cross-check, history signature). /qor-implement authorized; protected workflow edits need owner GO at merge.
+
+---
