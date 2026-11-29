@@ -3775,3 +3775,23 @@ The V38 fix added a count check to catch the runner running nothing, but chose a
 
 ### Remediation Attempted
 None by the Judge, who may not edit source or the plan. Required: amend the plan for V39 and re-run /qor-audit as iteration 6.
+
+## Failure Entry #363
+
+**Date**: 2026-11-29T17:28:52Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 6 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter6.md; ledger Entry #1021)
+**Failure Mode**: HALLUCINATION (an uncited claim that a node:test todo test records nothing, false on the Node lines the plan declares, and a per-file proof rule standing in for a per-test claim)
+
+### What Failed
+LD17 now proves that runtime assertions ran with an evidence file: every *.runtime.cjs test calls recordRuntimeAssertion(name) after its last assertion, and the runner returns 0 only if the child exits 0 and every test file appears in at least one evidence line. The plan states that a file whose tests are skipped, todo-only or absent records nothing and fails, and T1.16 requires a todo-only fixture to return non-zero. On Node 22.23.5 and 24.19.0, directly and nested under node --test, node:test runs a todo test's body and exits 0 even when it throws, so a todo-only test that follows the convention records a line and the runner returns 0 (# todo 1, # pass 0). The rule never reads the recorded name, so in the one real runtime file, which holds T1.6, T1.10, T1.17 and T1.21, a run where one test records while a sibling is todo with a failing assertion, another is never registered and another is skipped returned 0, while D4 claims all four pass.
+
+### Why It Failed
+The V39 fix measured zero-test and skip-only files and generalized todo into the same bucket without running it: skip suppresses the body, todo does not. The proof was also placed at file granularity because V39 was stated per file, while the claim it backs (D4) is per test and all four cited tests share one file.
+
+### Pattern to Avoid
+- Measure each node:test directive separately (skip, todo, describe-skip, only, conditional registration); todo runs the body and never fails the run.
+- A proof-of-execution record must be checked at the granularity of the claim it supports; if the record carries a test name, the pass rule must consume it.
+- When one file holds every cited test, a per-file rule proves only that one of them ran.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V40 and re-run /qor-audit as iteration 7.
