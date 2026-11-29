@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-11-29T1625-7fd869",
-  "ts": "2026-11-29T17:02:53Z",
+  "ts": "2026-11-29T17:12:36Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md",
   "phases": [
     "Runtime build, launchers, packaging, validation, license, SBOM, probe, release block"
@@ -54,7 +54,7 @@
     {
       "entry_id": "FX950",
       "operation": "MODIFIED",
-      "test_path": "src/test/scripts/packageAllTargets.test.ts",
+      "test_path": "src/test/scripts/packageAllTargetsRuntime.test.ts",
       "test_descriptor": "default packager passes --with-runtime, default validator --require-runtime, targets.json records manifest digest and sizes (T1.22)"
     },
     {
@@ -81,16 +81,16 @@
     "native-vsix-qualification.yml (owner-dispatched only)",
     "qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md"
   ],
-  "iteration": 4,
-  "supersedes_plan_sha256": "1f5e17ca0425e7fc52e1ae30a0e287415f4f7781796f87d5a40e4bfe9e613013",
-  "source_revision": "3068ea34a89e2011d2d7073a147eb6bd1671de5a",
-  "plan_sha256": "4cdb620f89911861866a236abde077f82811b70b43b5dd0c7922558d700da9c0",
+  "iteration": 5,
+  "supersedes_plan_sha256": "4cdb620f89911861866a236abde077f82811b70b43b5dd0c7922558d700da9c0",
+  "source_revision": "ffe5ced86751e80c920d6e9d7487e6567a43e4a0",
+  "plan_sha256": "85e45825a246710c777dd74fafa69bc72eab4f72b68f4357666b542ee5de7d59",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-11-29T17:02:53Z"
+    "ts": "2026-11-29T17:12:36Z"
   }
 }
