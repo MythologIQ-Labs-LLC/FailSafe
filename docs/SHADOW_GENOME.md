@@ -3590,3 +3590,24 @@ Iteration 2 fixed the iteration-1 grounds precisely, but the new and carried sur
 
 ### Remediation Attempted
 None by the Judge, who may not edit source or the plan. Required: amend the plan for V11-V14 (V12 and V13 may need owner decisions), then re-run /qor-audit as iteration 3.
+
+## Failure Entry #354
+
+**Date**: 2026-11-29T08:16:25Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 3 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter3.md; ledger Entry #1012)
+**Failure Mode**: GHOST_PATH (a release gate whose required evidence the qualification workflow can no longer produce; a PR-1 gate built on PR-4 code; probe and gate prerequisites absent from the jobs that run them; feature rows and test files left undeclared)
+
+### What Failed
+LD22 made the default `verify-set` refuse unsigned Windows runtimes and listed the release.yml callers that keep the default, but `native-vsix-qualification.yml:76` also runs the default `verify-set` on the unsigned set it builds. After PR-1, its `package-all` job fails, all 8 probe legs are skipped, and the 8-leg run that `qualification-check` and owner decision 7 require can never exist. The PR-1 signed-runtime gate and T1.12 need the Authenticode strip check, which the plan schedules as NEW in PR-4. The probe needs the TypeScript `verifyHostInstallReceipt` and mode-preserving extraction on legs that check out only `scripts/` and never compile. The gates run in publish jobs that have no `node_modules`. FX974, FX950 and FX911 were touched but undeclared, and the LD20 job graph would break FX974's workflow test. LD23 moved the real-runtime cases to `*.runtime.cjs` in prose, while the phase lists kept them in `.test.cjs` files that test:node runs, and the #404 runner guard cannot see the new shape.
+
+### Why It Failed
+The fix for V12 was checked only against the workflow that publishes, not against every caller of the function it changed. Each gate and probe was specified by what it checks, not by where it runs: the job's checkout, installed dependencies and compiled sources. The phase split was not re-checked after LD22 moved a dependency on PR-4 tooling into PR-1.
+
+### Pattern to Avoid
+- When a gate changes the default behavior of a shared command, grep every caller across all workflows, tests and recovery documents, and disposition each one.
+- For every script a workflow job runs, list what that job actually provides (checkout scope, `npm ci`, compile, container) and constrain the script to it.
+- When a later PR's module is needed by an earlier PR's test, move the module or the test; never leave the dependency implicit.
+- A new test-file shape must be claimed by the runner-ownership map, or #404 treats it as covered while nothing runs it.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V15-V19 (V15 and V18 change protected workflows and need owner GO at merge), then re-run /qor-audit as iteration 4.

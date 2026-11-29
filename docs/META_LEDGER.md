@@ -37608,3 +37608,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 2 of the v6.1.0 embedded governance program plan (#463/#668/#679), by a fresh-context independent Judge (Option B; audit_risk_score option_b_required true; solo, codex-plugin shortfall emitted). Iteration-1 grounds V1-V10 are closed: the frozen wheel has exactly one six-pattern hit (configure_pypi_environment.py, owner decision 6, LD8a); the LD7 isolation environment blocked a planted parent and child in a re-run experiment; the pinned distlib t64.exe stub forwarded quote-and-ampersand arguments verbatim, also from a path with a space; the callers, Feature Inventory keys, version semantics, license metadata, SBOM, per-target probe and Razor dispositions are addressed. New grounds: V11 (security-l3, OWASP A04) policy-evaluate maps to bare `qor-logic policy`, which prints help and exits 0, so every request maps to ALLOW; V12 (infrastructure-mismatch) owner decisions 8 and 7 have no implementation on release.yml, which builds all targets on ubuntu-24.04 with no signing or qualification gate; V13 (specification-drift) the POSIX runtime/bin that is prepended to PATH also holds the un-isolated python3.11; V14 (feature-test-undeclared) FX944, FX993, FX1000, FX165, FX710, FX863, FX004, FX234, FX374 and FX1006 are touched but undeclared. Shadow Genome Failure Entry #353. /qor-implement not authorized.
 
 ---
+
+### Entry #1012: GATE TRIBUNAL - plan-v610-463-embedded-governance (iteration 3) VETO
+
+**Timestamp**: 2026-11-29T08:16:25Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0731-e7a823`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` (iteration 3, sha256 ef341cd5bcbf96d7e89b96c9785eca0577cf8063743d146a8997ac5966e2c196, equal to plan-iter3.json plan_sha256; baseline main 938ed119, branch HEAD fe97f2a9)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter3.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-26T0731-e7a823/audit-iter3.json` (also audit.json; target_content_hash = plan sha256)
+
+**Content Hash**: `d927723cf4b2d9cbe6dce076db6bb7f56a18012678c426bd1e9863413a3539d1`
+**Previous Hash**: `fd26bfd79cb305e7d22ce0b6ddcd703fb34a749eff9a969c94a66b2acdf34ec1`
+**Chain Hash (Merkle seal)**: `5e9043a6ae7d2cb544565d6ad0541cb38b5c12c377ef3653856aa8a0fe2df115`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 3 of the v6.1.0 embedded governance program plan (#463/#668/#679), by a fresh-context independent Judge (Option B; audit_risk_score option_b_required true; solo, codex-plugin shortfall emitted). V11 (policy-evaluate dropped), V13 (runtime/launchers only on PATH) and V14 (ten feature rows) are closed; V1-V10 show no regression; V12 is not closed: the LD22 gates fail closed but no compliant release path exists. New grounds: V15 (infrastructure-mismatch) native-vsix-qualification.yml:76 runs the default verify-set, which after PR-1 refuses the unsigned win32 VSIXs the qualification builds, so all 8 probe legs are skipped and qualification-check can never pass; V16 (specification-drift) the PR-1 signed-runtime gate and T1.12 need the Authenticode strip check declared NEW only in PR-4, and release-artifacts-cli.cjs (command table, verify-set argv) is undeclared; V17 (infrastructure-mismatch) probe-runtime.cjs needs the TypeScript verifyHostInstallReceipt and mode-preserving extraction on sparse, uncompiled qualification legs, and the gates run in publish jobs with no npm ci (Node built-ins only, release-artifacts.cjs:9) with no stated constraint; V18 (feature-test-undeclared) FX974, FX950 and FX911 are touched but undeclared, and the LD20 job graph breaks releaseWorkflow.test.cjs and leaves the github-release artifact unspecified; V19 (specification-drift) LD23 *.runtime.cjs placement contradicts the phase test lists, no runtime file or runner is declared, and the #404 runner-coverage guard cannot see that file shape (iteration-2 N2 not closed). Shadow Genome Failure Entry #354. /qor-implement not authorized.
+
+---
