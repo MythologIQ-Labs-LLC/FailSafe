@@ -75,9 +75,10 @@ function excludedDir(rel, allowlist) {
 }
 
 /** Allowlisted archive members (root `python/` stripped) as runtime entries. */
-function selectArchiveMembers(members, fam, allowlist) {
+function selectArchiveMembers(members, fam, allowlist, target) {
   const byPath = new Map(members.map((m) => [m.name.replace(/^python\//, ""), m]));
-  const wanted = [...fam.files];
+  const skip = (allowlist.targetExclude && allowlist.targetExclude[target]) || [];
+  const wanted = fam.files.filter((f) => !skip.includes(f));
   for (const n of allowlist.stdlib) {
     const file = `${fam.stdlibRoot}/${n}.py`;
     const dir = `${fam.stdlibRoot}/${n}/`;
@@ -150,9 +151,9 @@ function checkCheckoutInputs(lock, allowlistBytes, apacheText) {
   }
 }
 
-async function gatherEntries(t, fam, lock, allowlist, cacheDir, offline) {
+async function gatherEntries(target, t, fam, lock, allowlist, cacheDir, offline) {
   const shas = { cpython: t.archive.sha256 };
-  const entries = selectArchiveMembers(readTarGz(await fetchInput(t.archive, cacheDir, offline)), fam, allowlist);
+  const entries = selectArchiveMembers(readTarGz(await fetchInput(t.archive, cacheDir, offline)), fam, allowlist, target);
   for (const w of [...lock.pure, ...t.wheels]) {
     entries.push(...wheelEntries(w.name, await fetchInput(w, cacheDir, offline), fam, w.component));
     shas[w.component] = w.sha256;
@@ -189,7 +190,7 @@ async function buildRuntime({ target, lock, allowlistBytes, apacheText, cacheDir
     await fetchInput(qor, cacheDir, offline);
     checkFixtureDrift({ ...fixtureCheck, wheelPath: path.join(cacheDir, qor.name) });
   }
-  const gathered = await gatherEntries(t, fam, lock, allowlist, cacheDir, offline);
+  const gathered = await gatherEntries(target, t, fam, lock, allowlist, cacheDir, offline);
   let entries = applyLicense(gathered.entries, fam, apacheText);
   const bad = entries.filter((e) => prohibitedMatches(vsixForm(e.path)).length);
   if (bad.length) refuse("embedded-runtime-prohibited-path", bad.map((e) => e.path).join(","));

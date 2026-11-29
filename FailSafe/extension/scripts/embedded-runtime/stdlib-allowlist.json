@@ -3,6 +3,10 @@
  "derivedWith": "derive-stdlib-allowlist.py under the pinned CPython 3.11.18 win32-x64 interpreter with the pinned wheels: 516 modules imported, 0 failures; reviewed 2026-11-29. OpenSSL (ssl, _ssl, _hashlib) excluded: the closure imports with 0 failures without it and hashlib uses the built-in hashes.",
  "excludeDirs": ["__pycache__", "test", "tests", "idle_test"],
  "stdlib": ["__future__", "_collections_abc", "_compression", "_sitebuiltins", "_weakrefset", "abc", "argparse", "ast", "asyncio", "base64", "bisect", "bz2", "calendar", "codecs", "collections", "concurrent", "contextlib", "contextvars", "copy", "copyreg", "csv", "dataclasses", "datetime", "decimal", "difflib", "dis", "email", "encodings", "enum", "fnmatch", "fractions", "functools", "genericpath", "gettext", "hashlib", "heapq", "hmac", "http", "importlib", "inspect", "io", "ipaddress", "json", "keyword", "linecache", "locale", "logging", "lzma", "ntpath", "nturl2path", "numbers", "opcode", "operator", "os", "pathlib", "pkgutil", "platform", "posixpath", "pprint", "quopri", "random", "re", "reprlib", "runpy", "secrets", "selectors", "shutil", "signal", "site", "socket", "stat", "statistics", "string", "struct", "subprocess", "tempfile", "textwrap", "threading", "token", "tokenize", "tomllib", "traceback", "types", "typing", "unittest", "urllib", "uuid", "warnings", "weakref", "zipfile", "zipimport"],
+ "targetExclude": {
+  "win32-arm64": ["vcruntime140_1.dll"]
+ },
+ "targetExcludeReason": "python-build-standalone 20261124 aarch64-pc-windows-msvc ships an x64 vcruntime140_1.dll that no arm64 binary in the runtime imports (measured 2026-11-29); it would fail the architecture check.",
  "families": {
   "windows": {
    "stdlibRoot": "Lib",

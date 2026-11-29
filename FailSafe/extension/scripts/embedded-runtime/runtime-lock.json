@@ -4,7 +4,7 @@
  "qorLogic": "0.176.1",
  "pbsRelease": "20261124",
  "checkoutInputs": {
-  "allowlist": "8ccf67527549a7c2640219929c19268a5aefb0e66c06b734949d5695cd0e56cc",
+  "allowlist": "8818c963001f9a65cff5573ec02e9d1a671f089575b8126f6ce05da4b08070b3",
   "apacheLicense": "e72da1dac6532c1623b86e0a341a4bc43681f4ad9afcba280aa3e6bc8ba47ffe",
   "launchers": {
    "win/qor-logic/__main__.py": "be4a041a073a392752d33c0d6c95f04204f9d5a6a5ea663df02ebd70f6a3c9a3",
@@ -205,7 +205,7 @@
     }
    ],
    "yamlFromSdist": true,
-   "manifestSha256": "5a047117f2290b2a028de6647148a807afbeef7abab2eb0164cb5a50a7c6cfc1",
+   "manifestSha256": "98ecea0e42a89cf5c0a4db55a79d9ad80287105329e48a2fed788d09caee458e",
    "stub": "windows-arm64"
   },
   "linux-x64": {
