@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-11-29T1625-7fd869",
-  "ts": "2026-11-29T17:22:14Z",
+  "ts": "2026-11-29T17:32:59Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md",
   "phases": [
     "Runtime build, launchers, packaging, validation, license, SBOM, probe, release block"
@@ -81,16 +81,16 @@
     "native-vsix-qualification.yml (owner-dispatched only)",
     "qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md"
   ],
-  "iteration": 6,
-  "supersedes_plan_sha256": "85e45825a246710c777dd74fafa69bc72eab4f72b68f4357666b542ee5de7d59",
-  "source_revision": "eebc2e8101176b9d23f73fe2d02592454f3752ac",
-  "plan_sha256": "55d38c23c2c2f8c956c017d25073d3733c7b2bc61a93157761623605f80e679a",
+  "iteration": 7,
+  "supersedes_plan_sha256": "55d38c23c2c2f8c956c017d25073d3733c7b2bc61a93157761623605f80e679a",
+  "source_revision": "e1a607f47296f16440ed316a0e912fe4fd0f2679",
+  "plan_sha256": "5eec16141dffebb83db55336988124e9241104cb1ae1a2c6dd23de5cbe7d0153",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-11-29T17:22:14Z"
+    "ts": "2026-11-29T17:32:59Z"
   }
 }
