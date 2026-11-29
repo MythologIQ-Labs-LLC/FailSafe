@@ -37888,3 +37888,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL PASS for iteration 10 of the standalone PR-1 plan of #463, by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Step 0.5 escalation suppressed by the owner's recorded override (PSG 6d4bb3c2..., owner decision 11); not re-litigated. V44 closed: probeRuntime takes host (default process.platform, never set by the CLI) and stat; T1.15 passes host explicitly, so the host-mismatch case runs on the Linux test:node host; step 13 reads POSIX modes from zip attributes for a VSIX (vsce 3.9.2 -> yazl takes fs.stat modes, yazl/index.js:34) and from stat for a directory on a POSIX host. V45 closed: checkFixtureDrift compares exactly SOURCE.json members (the pinned wheel, sha256 dd6eec66..., has six dist-info members) and excludes SOURCE.json by name; T1.17 proves the exclusion. N41-N43 closed; no regression (word diff confined to the answers). Measured on win32: files chmod-ed 0755 report 0666. Non-blocking notes N44-N48 for the implement record (one-sided directory-stat case, step 10 checkModes keying, host-mismatch reporting, no MANIFEST target cross-check, history signature). /qor-implement authorized; protected workflow edits need owner GO at merge.
 
 ---
+
+### Entry #1026: IMPLEMENT - plan-v610-463-pr1-embedded-runtime (iteration 10); not sealed
+
+**Timestamp**: 2026-11-29T19:07:08Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 10, sha256 e30281d445abb2aff15f28ec7d7f343dd0b85fd86702d949784a5e308c2296a3)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR1.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/implement.json`
+
+**Content Hash**: `77a47a607c63fab0336bbfc4229bde51cee40e7fe3baf8012250c8df3eff4681`
+**Previous Hash**: `9724a0768793eb92d6642106fd3f2ccc5d8ab67ab354e8ccb048628f651a78a2`
+**Chain Hash (Merkle seal)**: `b5f4e5048fc63ee7deebc60a94432816fca257365d12097478cb60c273abc4f0`
+
+**Decision**: IMPLEMENT record for #463 PR-1 after audit PASS L3 (Entry #1025). Commit 4ede0c14: the reproducible embedded Qor-logic 0.176.1 runtime (lock with all 8 manifest digests reproduced on this host), license reconciliation under the #463 grant, CycloneDX SBOM, THIRD_PARTY_NOTICES.md, PE and sh launchers with inherited isolation, opt-in --with-runtime packaging, VSIX runtime validation, the 13-step probe and the release block (owner decision 9), plus the protected release.yml and native-vsix-qualification.yml edits. Evidence: test:node 1269 pass 0 fail; vscode-test 6232 passing 0 failing; real win32-x64 VSIX 15.5 MB validates and passes probe 13/13. Outstanding: owner-dispatched 8-leg qualification run, independent seal, exact-head CI and owner GO. This entry is not a seal, merge or release.
+
+---
