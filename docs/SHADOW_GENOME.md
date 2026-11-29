@@ -3653,3 +3653,24 @@ The release-path rewrite was checked only against the release workflows the earl
 
 ### Remediation Attempted
 None by the Judge, who may not edit source or the plan. Required: amend the plan for V24-V27 and the V22 residual, then re-run /qor-audit as iteration 6.
+
+## Failure Entry #357
+
+**Date**: 2026-11-29T16:17:34Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 6 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter6.md; ledger Entry #1015)
+**Failure Mode**: HALLUCINATION (a fix that made a step optional without re-deriving the downstream check that assumed it; a feature row and a locked decision that state opposite rules for the same guard; test fixtures sized for the assertion's name rather than its content)
+
+### What Failed
+Runtime packaging became opt-in, but validate-vsix still requires runtime/MANIFEST.json unconditionally, so repo-standards-enforcement.yml:71 and prepush-validate.ps1:142, which validate the runtime-free VSIX they just packaged, fail on every PR and pre-push; the plan's own real-artifact command omits --with-runtime. The FX1000 row refuses group-writable runtime directories while LD7 keeps trustedExecutable.ts:273, which allows them, and the real archive modes (0664/0775) and the Windows-host manifest source leave mode verification undefined. T1.15 claims every probe step but omits the damaged-ledger decision; the publish-release block has no test. T1.5 asserts every RECORD row (813) hashes to its file against a 4-file fixture.
+
+### Why It Failed
+Each iteration-5 ground was answered at the point it was raised (the packaging caller, the signed branch, the row list, the fixture source) without walking the next consumer of the changed contract: the validator after the packager, the verifier after the manifest, the assertions after the fixture.
+
+### Pattern to Avoid
+- When a producer step becomes optional, re-derive every consumer that assumed its output and define the absent branch explicitly, with a test for each branch.
+- A feature-row descriptor is a specification: check it against the locked decision and the guard code it names before submitting.
+- When a manifest records file modes, state the source of the modes on every build host and whether each verifier compares them under the installer's umask.
+- A fixture must contain every input its assertion reads; a test named 'every row matches its file' needs every file or a restated rule.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: the operator resolves the Step 0.5 escalation; then amend the plan for V28-V31 and re-run /qor-audit as iteration 7.

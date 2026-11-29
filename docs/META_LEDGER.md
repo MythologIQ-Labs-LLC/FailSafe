@@ -37668,3 +37668,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 5 of the v6.1.0 embedded governance program plan (#463/#668/#679), by a fresh-context independent Judge (Option B; audit_risk_score option_b_required true; solo, codex-plugin shortfall emitted). Owner decision 9 (block release) is implemented soundly by LD22: the build-job runtime-release-block precedes the vsix-targets upload, so no consumer job receives a runtime set; verifySet, qualification and provenance unchanged; the LD23 local-runner rule and the LD24 require graph hold against the cited code. V12, V16, V17, V19, V20, V21 and V23 closed; V22 partly closed (T1.6 and T1.10 still listed under embeddedRuntimeBuild.test.cjs); V1-V11, V13-V15 and V18 show no regression. New grounds: V24 (infrastructure-mismatch) package-target.cjs has untraced consumers vsix-proprietary-guardrails.yml:43 and repo-standards-enforcement.yml:70-71 (and prepush-validate.ps1:133), which after PR-1 build the linux-x64 runtime on hosted runners on every pull request and branch push under 10-minute timeouts and validate it against a linux-x64 lock digest the plan does not show will exist; V25 (specification-drift) removing signing left the signed manifest branch undefined: LD10 binds to the lock only when unsigned and defers the signed case to LD20, which defines nothing, so a signed:true manifest skips the only lock binding; V26 (feature-test-undeclared) FX1003 is modified in PR-1, PR-2 and PR-3 without a row, and the LD18 probe and run-runtime-tests.cjs have no failure-detection test; V27 (specification-drift) T1.4 and T1.5 run in test:node on the real 0.176.1 wheel and dist-info, which the repository does not contain and the plan does not source. Shadow Genome Failure Entry #356. /qor-implement not authorized.
 
 ---
+
+### Entry #1015: GATE TRIBUNAL - plan-v610-463-embedded-governance (iteration 6) VETO
+
+**Timestamp**: 2026-11-29T16:17:34Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0731-e7a823`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` (iteration 6, sha256 b438aed5ef0937c73914783377aaba5ae187a3ccb0d52a649624f4bd443c25c3, equal to plan-iter6.json plan_sha256; baseline main 938ed119, branch HEAD 34bb4e5a)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter6.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `C:/dev/mythologiq/failsafe/.failsafe/worktrees/v610emb/.qor/gates/2026-11-26T0731-e7a823/audit-iter6.json` (target_content_hash = plan sha256; singleton audit.json is a copy)
+
+**Content Hash**: `7639d243763ed0b61b4d5380181c2145e1eca24c24c291f5d3235ef09c011b95`
+**Previous Hash**: `18727d9daf28ffcd9b57d9bf5de570a539e31f8c292445b7cb2f85202db22e24`
+**Chain Hash (Merkle seal)**: `3ee1b1a13499310f478f8ec11aa6f945eff6a0b04575d20ddb052603eaf89161`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 6 of the v6.1.0 embedded governance program plan (#463/#668/#679), by a fresh-context independent Judge (Option B; audit_risk_score option_b_required true; solo, codex-plugin shortfall emitted). Step 0.5 cycle-count and session-total escalation fired (/qor-remediate, signature 5ec662d5567d387f, count 3); no override was recorded by the Judge, the operator must resolve it. V22 and V25 are closed; V24, V26 and V27 are partly closed; V1-V21 and V23 show no regression. New grounds: V28 (infrastructure-mismatch: per-PR callers repo-standards-enforcement.yml:70-71 and prepush-validate.ps1:133/142 package without the runtime and then run validate-vsix, which LD10 makes require runtime/MANIFEST.json unconditionally; the plan's own CI command packages without --with-runtime yet validates and probes a runtime VSIX), V29 (specification-drift: the FX1000 row refuses group-writable runtime directories while LD7 keeps trustedExecutable.ts:273 'Group-writable is allowed'; real POSIX archive modes are 0664/0775; createManifest(dir, meta) cannot see tar modes on the Windows host; verifyTree mode comparison undefined), V30 (coverage-gap: T1.15 has no damaged-ledger case and the publish-release block has no test), V31 (test-failure: the four committed wheel members cannot support T1.5's every-RECORD-row rule over 813 rows or T1.4's built-tree clause). /qor-implement not authorized; Shadow Genome Failure Entry #357.
+
+---
