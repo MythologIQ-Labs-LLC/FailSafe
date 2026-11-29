@@ -37848,3 +37848,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 8 of the standalone PR-1 plan of #463, by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Step 0.5 escalation suppressed by the owner's recorded orchestration_override (PSG 6d4bb3c2..., owner decision 11: remove the test:runtime runner); not re-litigated. Removal complete: no reference to test:runtime, run-runtime-tests, *.runtime.cjs, the evidence helper, the expectation list, test-file-discovery, featureStateProblems, integration-contracts, FX1003 or T1.6/T1.10/T1.16/T1.21 remains outside history. V41 and N33-N35 closed (moot); V36-V40 moot; no regression. Probe steps 11-12 measured on the real pinned win32-x64 interpreter through an LD11-shaped launcher built from the pinned t64.exe: arguments verbatim, isolated=1, dont_write_bytecode=1, exactly the four LD7 variables under a polluted parent environment. New grounds: V42 (specification-drift/infrastructure-mismatch: step 13 and T1.15 cannot be met by a stand-in runtime on win32; Node reports mode 0666 for 0755 and 0644 files, so a POSIX-target pass fixture fails and the 0644 case is indistinguishable; a Windows-target pass fixture needs the pinned stub bytes, which are not committed, and probeRuntime({ runtimeDir, spawn }) takes no lock or stub; the plan never states how the probe identifies the pinned stub). V43 (specification-drift: the new buildRuntime fixture-drift comparison is fixed to the committed src/test/fixtures/qor-logic-0.176.1/ and SOURCE.json with no seam; T1.17's wheel-sha-vs-SOURCE.json clause rejects every fixture wheel, contradicting T1.3, T1.4 and T1.17's own positive case, or, read as members only, silently requires every fixture wheel to embed the real dist-info). /qor-implement not authorized; Shadow Genome Failure Entry #365.
 
 ---
+
+### Entry #1024: GATE TRIBUNAL - plan-v610-463-pr1-embedded-runtime (iteration 9) VETO
+
+**Timestamp**: 2026-11-29T18:01:24Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 9, sha256 1b275fe66db8c7ac432a6433cbce234e36907e178b85b8d6ea37f54bafa6efcf, equal to plan-iter9.json plan_sha256; baseline main 938ed119, branch HEAD 3ab14692)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter9.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/audit-iter9.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `1ea88b17c76b1a47f5067bc27e20f55cc15b40a85ffb59f316c582706200b788`
+**Previous Hash**: `4dda81eee23c7a738e66e909674079a6e5ddf25f113708e82e9c70668873b6e3`
+**Chain Hash (Merkle seal)**: `a735fb17a79548d295942539467ff2004c84eb6a78b52709a02194bc3bab3bf8`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 9 of the standalone PR-1 plan of #463, by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Step 0.5 escalation suppressed by the owner's recorded override (PSG 6d4bb3c2..., owner decision 11); not re-litigated. Measured on win32 with the real pinned interpreter and LD11-shaped launchers built from the pinned t64.exe: the sha256 of a launcher's first 108032 bytes equals the pinned stub digest; zip external attributes read back 755 and 644; step-11 arguments arrive verbatim through qor-python; qor-logic --version -- <args> exits 0 (0.176.1 argparse version action); both injection arguments create SENTINEL under cmd.exe (quoted form) and sh controls, and neither through the launchers. V43 and N36-N39 closed, N40 accepted, no regression. New grounds: V44 (specification-drift/infrastructure-mismatch: V42 partly open; the T1.15 host-mismatch case 'POSIX-target runtime directory probed on win32' cannot be produced on ubuntu-24.04, where test:node runs via test:all in pr-full-test.yml and release.yml, and probeRuntime has no host seam nor is the case declared host-conditional; step 13 reads POSIX modes only from VSIX zip entries, so a POSIX-target directory source on a POSIX host has no declared mode source). V45 (specification-drift: fixtureDir is src/test/fixtures/qor-logic-0.176.1/, which holds SOURCE.json, and T1.17 rejects 'a fixture file missing from the wheel', so every real --with-runtime build refuses with embedded-runtime-fixture-drift naming SOURCE.json, contradicting D4). /qor-implement not authorized; Shadow Genome Failure Entry #366.
+
+---

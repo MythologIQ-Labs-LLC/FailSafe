@@ -3835,3 +3835,23 @@ Moving a real-runtime test into a production check makes the production check's 
 
 ### Remediation Attempted
 None by the Judge, who may not edit source or the plan. Required: amend the plan for V42 and V43 and re-run /qor-audit as iteration 9.
+
+## Failure Entry #366
+
+**Date**: 2026-11-29T18:01:24Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 9 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter9.md; ledger Entry #1024)
+**Failure Mode**: GHOST_PATH (a test case bound to one host with no declared host condition, one declared input kind with no defined check, and a fixture tree that fails its own completeness rule)
+
+### What Failed
+Iteration 9 added probeRuntime({ source, target, stub, spawn }) and checkFixtureDrift with an opt-in fixtureCheck. The stub-prefix and zip-mode reads work on win32 (measured), and the fixture seam is sound. But T1.15 added 'a POSIX-target runtime directory probed on win32' refusing with embedded-runtime-probe-host-mismatch, while test:node also runs on ubuntu-24.04 (test:all in pr-full-test.yml and release.yml) and the probe has no host input, so the case cannot be produced there and is not declared host-conditional. Step 13 reads POSIX modes only from VSIX zip entries, yet the probe accepts runtime directories and refuses them only on win32, leaving a POSIX directory on a POSIX host undefined. And checkFixtureDrift compares 'each fixture file' under src/test/fixtures/qor-logic-0.176.1/, which also holds SOURCE.json; T1.17's own rule rejects a fixture file missing from the wheel, so every real build refuses naming SOURCE.json.
+
+### Why It Failed
+Each correction was written for the case that prompted it (win32, VSIX sources, fixture members) without re-walking the other hosts that run the tests, the other source kind the CLI accepts, and the other files in the compared tree.
+
+### Pattern to Avoid
+- Before adding a host-specific test case, list every host that runs the suite (check test:all callers in workflows) and declare the case's host condition or a host seam.
+- When a function accepts N input kinds, state each check's data source for every kind, or refuse the kinds it cannot check.
+- A rule over 'each file' in a directory must name the files it excludes; metadata stored beside the compared files is itself a file.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V44 and V45 and re-run /qor-audit as iteration 10.
