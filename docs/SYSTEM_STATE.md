@@ -1,6 +1,6 @@
 # SYSTEM STATE
 
-**Last Updated:** 2026-11-29 (PR #739 actions/dependency-review-action v5.0.1 pin sealed at ledger #1004, not merged or released; earlier, #708 PR workflow job timeouts sealed on PR #738 at ledger #1000; #696 G4 CLI witness fixtures sealed on PR #737 at ledger #995; #722/#702 Tier-1 currency, publication census and glossary fence sealed on PR #721 at ledger #991, and #703 Delivery review form and refresh races sealed on PR #706 at ledger #984; historical release events remain in their dated sections below).
+**Last Updated:** 2026-11-29 (#660 G4 modular record publication sealed on PR #731 at ledger #1009, not merged or released; earlier, PR #739 actions/dependency-review-action v5.0.1 pin sealed at ledger #1004; #708 PR workflow job timeouts sealed on PR #738 at ledger #1000; #696 G4 CLI witness fixtures sealed on PR #737 at ledger #995; #722/#702 Tier-1 currency, publication census and glossary fence sealed on PR #721 at ledger #991, and #703 Delivery review form and refresh races sealed on PR #706 at ledger #984; historical release events remain in their dated sections below).
 **Current development:** v6.1.0 is planned and in progress under [#679](https://github.com/MythologIQ-Labs-LLC/FailSafe/issues/679), with the published v6.0.13 baseline unchanged. The root [Architecture Index](../ARCHITECTURE_INDEX.md) remains the design-authority entry point; the [Governance Index](GOVERNANCE_INDEX.md) governs artifact tiers and freshness. No v6.1.0 release or skill cutover is authorized by this status snapshot.
 **Live pull-request queue:** [GitHub's open PR list](https://github.com/MythologIQ-Labs-LLC/FailSafe/pulls?q=is%3Apr+is%3Aopen) is authoritative. This document deliberately does not label historical PR numbers or local branch names as currently open; earlier #442–#447 and September sprint references belong to historical context.
 **Current Release:** v6.0.13 (2026-11-13): sealed (#968) and G4-witnessed (genesis `g4-000001`, release verification PASS on H and M), published 2026-11-13 (tag `v6.0.13` object `62a28fc1` on `26c1161a`, release run 43337880053; VS Code Marketplace, Open VSX and GitHub Release verified byte-identical; ledger #969). Previous published release: v6.0.12 (2026-11-10, tag `v6.0.12` on `0e70e539`, release run 42842387243).
@@ -12,6 +12,12 @@
 **Doctrine additions since 2026-05-22:** `feedback_no_pipeline_reshape_for_marketplace_issues` (2026-05-27, v5.2.2 hold-pat precedent) · `feedback_verify_external_names_at_plan_time` (2026-05-27, Citation Inventory Pass — broke 4-cycle Plan-Time Hallucination loop at Entry #405)
 
 ---
+
+## 2026-11-29 - #660 G4 modular record publication (SESSION SEAL #1009; PR #731, not merged)
+
+- PR #731 (`fix/660-g4-exclusive-record-publication`) is sealed against `plan-731-g4-modular-record-publication.md` iteration 3: audit VETOs #1005-#1006, audit PASS L3 #1007, implementation #1008 (commit fb13827c), substantiation PASS #1009. It is not merged or released, and no version bump or tag was made (hotfix; no root version manifest, the v6.1.0 cycle decides).
+- `FailSafe/extension/scripts/lib/g4/records.cjs` now delegates to `record-paths.cjs`, `record-io.cjs`, `record-transaction.cjs` and `record-cleanup.cjs`. The record writer re-checks the output directory, lock and stage identity after the TSA request returns and before writing `reply.tsr`, so a stage replaced mid-request never receives the reply or a final record. Tests: `g4RecordAtomicity.test.cjs` entrypoint (parts 1-3, `g4TsaOwnership.test.cjs`, `g4RecordEntrypoints.cjs`), 36 cases, run on ubuntu, windows and macos by the protected `cross-platform-compile.yml` step.
+- Not provided: Windows installed-host (TPM) evidence and crash/restart evidence; no three-file crash atomicity is claimed (`docs/releases/G4_WITNESS_OPERATIONS.md`). Evidence: `.failsafe/governance/evidence/issue-660/`.
 
 ## 2026-11-29 - PR #739 dependency-review-action v5.0.1 (SESSION SEAL #1004; not merged)
 
