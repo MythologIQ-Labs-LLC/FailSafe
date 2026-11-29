@@ -3715,3 +3715,23 @@ The V32 answer was written from the plan's own design without re-reading the exi
 
 ### Remediation Attempted
 None by the Judge, who may not edit source or the plan. Required: amend the plan for V35 and V36 and re-run /qor-audit as iteration 3.
+
+## Failure Entry #360
+
+**Date**: 2026-11-29T16:59:38Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 3 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter3.md; ledger Entry #1018)
+**Failure Mode**: GHOST_PATH (a declared test case whose fixture input has no declared path into the unit, so it can only observe the real suite and cannot distinguish propagation from a constant exit code) and a trust-anchor seam exposed through the environment
+
+### What Failed
+T1.16 says that with a valid fixture runtime, run-runtime-tests.cjs runs the *.runtime.cjs files and propagates their exit code. The runner discovers runtime test files only under src/test, where the only one is the real suite, and the plan declares no seam for other files. The real suite always fails on a fixture runtime, as do all the negative cases, so a runner that always exited 1 would pass T1.16. The N16 answer added only a lock seam, as an environment variable the CLI honors on every run, so a test:runtime run can treat a runtime the committed lock never pinned as verified, and the cited run log need not show it.
+
+### Why It Failed
+Three audits flagged T1.16's positive case one missing seam at a time: what verified means, then the lock. Each answer closed the named item without asking what inputs the positive case needs end to end: lock, runtime, test files and cache. The lock seam took the repository's usual environment-override shape, which the prior note had asked to avoid for this anchor.
+
+### Pattern to Avoid
+- For a runner test that asserts it propagates child exit codes, declare controlled child test files with known pass and fail outcomes, and a seam that selects them instead of the real suite.
+- When a note names one missing seam, enumerate every input the test case needs before answering.
+- Do not expose a verification trust anchor (the lock that defines a verified runtime) as an environment override on the production CLI path; take it as a function argument, or log the effective anchor and its digest in the evidence.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V37 and re-run /qor-audit as iteration 4.
