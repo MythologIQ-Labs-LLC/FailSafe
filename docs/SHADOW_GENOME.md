@@ -4068,3 +4068,25 @@ The fixtures had two entries, so "highest OK entry" and "above the boundary" cou
 
 ### Remediation Attempted
 None by the Judge, who may not edit plans. Required: amend the plan for V69-V73 and re-run /qor-audit as iteration 11.
+
+---
+
+## Failure Entry #377
+
+**Date**: 2026-11-30T19:35:00Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 11 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter11.md; ledger Entry #1040)
+**Failure Mode**: HALLUCINATION (an adapter rule that depends on the SDK's later intent, which the adapter cannot observe when the request is made) with specification-drift (a locked decision's route rows left stale after a later locked decision replaced the invocation)
+
+### What Failed
+Iteration 11 closed V73 by refusing the client-registration POST outside activation, which is sound. It also refused "authorization-server metadata other than the one the in-call refresh needs". SDK auth() fetches that metadata before it decides whether to register or refresh, and the request is byte-identical in both cases, so the adapter cannot apply the rule. Read literally (T4.25), the rule breaks the in-call and proactive refresh (T4.21, V46) whenever no discoveryState cache exists. Separately, LD12's route rows still name the qor-logic launcher subcommands that LD33 replaced with module invocations through embeddedArgv.
+
+### Why It Failed
+The remediation traced the request named in the ground (registration) without re-walking the whole auth() sequence that comes before it. Each later locked decision was edited where the ground pointed, not in every earlier locked decision that states the same fact.
+
+### Pattern to Avoid
+- An egress rule must be decidable from the request alone (method, origin, path, body, state known before the request). A rule that depends on what the SDK will do with the response is not a rule.
+- Before refusing any SDK request, list every SDK path that issues that exact request and check that each one still works.
+- When a locked decision replaces an invocation, grep every locked decision, Affected Files entry and test for the old invocation.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V74-V75 and re-run /qor-audit as iteration 12.
