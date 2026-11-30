@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-11-26T0731-e7a823",
-  "ts": "2026-11-30T17:43:34Z",
+  "ts": "2026-11-30T18:16:24Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-embedded-governance.md",
   "phases": [
     "Reproducible trimmed runtime, launchers, packaging, validation, license, SBOM, target probe (PR-1)",
@@ -11,7 +11,7 @@
     "Installed qualification, conformance, documentation (PR-4)"
   ],
   "open_questions": [],
-  "doc_tier": "system",
+  "doc_tier": "standard",
   "terms": [
     {
       "term": "embedded governance runtime",
@@ -223,27 +223,26 @@
     }
   ],
   "ci_commands": [
-    "npm run compile && npm run bundle",
-    "npm run test:node",
-    "npm run test:runtime",
-    "node scripts/package-target.cjs win32-x64 --out <tmp>/failsafe-win32-x64.vsix; node scripts/validate-vsix.cjs <tmp>/failsafe-win32-x64.vsix win32-x64",
-    "node scripts/embedded-runtime/probe-runtime.cjs <tmp>/failsafe-win32-x64.vsix",
-    "npm test",
-    "node scripts/qor-conformance-probe.cjs --embedded runtime",
-    "native-vsix-qualification.yml (owner-dispatched only)",
-    "per-surface Qortara qualification records (native and hosted, independently; LD13)",
-    "qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-embedded-governance.md"
+    "`npm run compile && npm run bundle` (in `FailSafe/extension`) - TypeScript and bundle",
+    "`npm run test:node` - test:node suites including the T1-T5 `.test.cjs`",
+    "`npm run test:runtime` - real-runtime cases (LD23) on the offline qualification VM with `FAILSAFE_TEST_RUNTIME_DIR` and `FAILSAFE_RUNTIME_OFFLINE=1` (owner decision 14); fails without a verified runtime",
+    "`node scripts/package-target.cjs win32-x64 --with-runtime --out <tmp>/failsafe-win32-x64.vsix` then `node scripts/validate-vsix.cjs <tmp>/failsafe-win32-x64.vsix --require-runtime` - real VSIX with runtime, LD10 checks (the PR-1 plan's form, owner decision 10)",
+    "`node scripts/embedded-runtime/probe-runtime.cjs <tmp>/failsafe-win32-x64.vsix` - LD18 probe on win32-x64, on the offline qualification VM (owner decision 14); on the Smart App Control host it records the policy block only",
+    "`npm test` (extension host) - updated install and bootstrap suites (Phase 2)",
+    "`node scripts/qor-conformance-probe.cjs --embedded runtime` - conformance at 0.176.1 (Phase 5)",
+    "`native-vsix-qualification.yml` - owner-dispatched only, at the exact head of PR-1 and PR-4 (Q9)",
+    "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-embedded-governance.md`"
   ],
-  "iteration": 8,
-  "supersedes_plan_sha256": "47325c4284f3ce878c5578660b44668e42b32d02bdc97a45acbe72560a1bc88b",
-  "source_revision": "82ad8453a6cc3d49ab005d3d5a844cc616cf72f2",
-  "plan_sha256": "687283c71e6db89174dce3839c3e505f100ca92ec885fff5f1e1f925a19f9b15",
+  "iteration": 9,
+  "supersedes_plan_sha256": "687283c71e6db89174dce3839c3e505f100ca92ec885fff5f1e1f925a19f9b15",
+  "source_revision": "6b1b46c811188bf9bb39cd2b38807bd69a36d25a",
+  "plan_sha256": "6e5fca447aacd51919f21ce50af77fa00499df85d72c3b7da23eb8e95e30032b",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-11-30T17:43:34Z"
+    "ts": "2026-11-30T18:16:24Z"
   }
 }

@@ -1,0 +1,93 @@
+{
+  "phase": "plan",
+  "session_id": "2026-11-29T1625-7fd869",
+  "ts": "2026-11-30T18:16:11Z",
+  "plan_path": ".failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md",
+  "phases": [
+    "Runtime build, launchers, packaging, validation, license, SBOM, probe, release block"
+  ],
+  "open_questions": [],
+  "doc_tier": "standard",
+  "terms": [
+    {
+      "term": "embedded governance runtime",
+      "home": "docs/ARCHITECTURE_PLAN.md"
+    },
+    {
+      "term": "runtime lock",
+      "home": "FailSafe/extension/scripts/embedded-runtime/runtime-lock.json"
+    },
+    {
+      "term": "runtime integrity manifest",
+      "home": "FailSafe/extension/scripts/embedded-runtime/runtime-manifest.cjs"
+    }
+  ],
+  "change_class": "feature",
+  "originating_remediation": "FailSafe #463 (program plan iteration 6 split, owner decision 10)",
+  "boundaries": {
+    "limitations": [
+      "runtime built, validated and probed; no extension code uses it until PR-2; no release ships it (owner decision 9)",
+      "reviewed stdlib allowlist verified per target on its runner; an unprobed path importing an omitted module fails",
+      "Windows launcher stub accepts at most 64 KiB after its zip; later signing must respect it",
+      "POSIX modes verified only on POSIX hosts and in POSIX VSIX entries",
+      "glossary entries in qor/references/glossary.md (LD20); system doc tier not satisfiable in this repo (owner decision 15)",
+      "local Windows real-runtime evidence on the offline qualification VM (LD21, owner decision 14)"
+    ],
+    "non_goals": [
+      "extension runtime changes (PR-2)",
+      "skill exposure (PR-2)",
+      "provider interface (PR-3)",
+      "qualification records and docs (PR-4)",
+      "signing and release qualification gate (release-integration plan)",
+      "modifying Qor-logic upstream or editing the frozen wheel's code (one owner-approved omission)",
+      "raising the 30 MiB ceiling",
+      "initiating a release"
+    ],
+    "exclusions": []
+  },
+  "feature_inventory_touches": [
+    {
+      "entry_id": "FX974",
+      "operation": "MODIFIED",
+      "test_path": "src/test/scripts/releaseWorkflow.test.cjs",
+      "test_descriptor": "no release set containing the embedded runtime is uploaded, published or attached; verifySet unchanged; qualification_only skips only the rehearsal published lookup (T1.25)"
+    },
+    {
+      "entry_id": "FX950",
+      "operation": "MODIFIED",
+      "test_path": "src/test/scripts/packageAllTargetsRuntime.test.ts",
+      "test_descriptor": "default packager passes --with-runtime, default validator --require-runtime, targets.json records manifest digest and sizes (T1.22)"
+    },
+    {
+      "entry_id": "FX911",
+      "operation": "MODIFIED",
+      "test_path": "src/test/scripts/validateVsixRuntime.test.cjs",
+      "test_descriptor": "hygiene gate checks a present runtime and leaves runtime-less VSIXs as today"
+    }
+  ],
+  "ci_commands": [
+    "npm run compile",
+    "npm run test:node",
+    "npm test",
+    "node scripts/package-target.cjs win32-x64 --with-runtime --out <tmp>/failsafe-win32-x64.vsix; node scripts/validate-vsix.cjs <tmp>/failsafe-win32-x64.vsix --require-runtime",
+    "node scripts/embedded-runtime/probe-runtime.cjs <tmp>/failsafe-win32-x64.vsix (on the LD21 VM; once on the dev host as the Smart App Control result)",
+    "npm run test:node on the LD21 VM",
+    "doc_integrity strict check at standard (seal Step 4.7)",
+    "node scripts/package-target.cjs linux-x64 --out <tmp>/plain.vsix; node scripts/validate-vsix.cjs <tmp>/plain.vsix",
+    "native-vsix-qualification.yml (owner-dispatched only; qualification_only=true while the version is published)",
+    "actionlint (pinned scratchpad binary) on native-vsix-qualification.yml and release.yml",
+    "qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md"
+  ],
+  "iteration": 13,
+  "supersedes_plan_sha256": "6c58ca2b5be712850815197dcf722aaadeee108ba828ab88dde6f7f24e178a9e",
+  "source_revision": "6b1b46c811188bf9bb39cd2b38807bd69a36d25a",
+  "plan_sha256": "d5bf61d8c009959d920978b35d3f14fee3d0903c04a0cddf68be6548118a019c",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-11-30T18:16:11Z"
+  }
+}

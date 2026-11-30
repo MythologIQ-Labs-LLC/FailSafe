@@ -38029,3 +38029,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for PR-1 plan iteration 12 (#463), the scoped amendment for owner decisions 14 and 15 after substantiation VETO #1030, by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Verified: a Judge re-run of seal Step 4.7 on the unmodified gate with the candidate glossary entries in a temporary copy passes at standard, fails S2 without them, and fails S1 at system either way; resolve_architecture_authority raises multiple authorities (ARCHITECTURE_INDEX.md, ARCHITECTURE_PLAN.md) and docs/lifecycle.md, operations.md, policies.md are absent; LD21 follows the offline-hyperv-qual-vm skill and states that D4 is not met until the VM exists; the diff is confined to the declared areas. Three grounds: V56 LD21 builds the VSIX on the development host while recorded decision 14 puts build and validation on the VM, and D4, the real-artifact checks and CI Commands name no host or evidence for build and validation; V57 LD20 cites consumers (ARCHITECTURE_PLAN.md, FEATURE_INDEX.md) and a home that contain none of the terms; V58 the system-tier drift report has no deliverable, and decision 15 is recorded as covering later per-PR plans. Notes N72-N81 (N72: Step 0 session_id() rotated .qor/session/current; restored from git at once, no gate written under the rotated id). /qor-implement not authorized for iteration 12.
 
 ---
+
+### Entry #1033: GATE TRIBUNAL - plan-v610-463-pr1-embedded-runtime (iteration 13) VETO
+
+**Timestamp**: 2026-11-30T18:25:00Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 13, sha256 d5bf61d8c009959d920978b35d3f14fee3d0903c04a0cddf68be6548118a019c, equal to plan-iter13.json plan_sha256; baseline main 938ed119, branch HEAD fc2624d4)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter13.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/audit-iter13.json` (target_content_hash omitted; see report N90)
+
+**Content Hash**: `5c223519b0d04ddfbcf0a4afd0967ba04fe2c2f159a2197080b33b4cdaa95527`
+**Previous Hash**: `a410dff062517410ce34d4cb4fa10001530550e7a460ff35d7ee239c04452da7`
+**Chain Hash (Merkle seal)**: `32992f1501c9f811395b0a57437b84d9a68e2e80f379957b7be20eff11d4a028`
+
+**Decision**: GATE TRIBUNAL VETO for PR-1 plan iteration 13 (#463) by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). V57 closed: a Judge re-run of strict seal Step 4.7 with the iteration-13 candidate entries in a temporary relative-path glossary passes at standard (drift and cross-doc empty), fails S2 without them and S1 at system; every referenced_by file and home is true once ARCHITECTURE_PLAN.md step 6 is reworded (docs/* lies outside the strict scan). V58 closed: one comment on open issue #463 plus the seal record is a D3 deliverable, and decision 15 is PR-1 only (program plan lines 151-152 agree). V56 partly closed: host build and validation are consistent with decision 14 as worded, and the guest sha256 recomputation and VSIX-to-head record are present. Two grounds: V59 LD21 says the build and Node-only validation are out of Smart App Control's reach, but the host path executes unsigned esbuild.exe (vsce prepublish) and, when on PATH, unsigned unzip.exe (validate-vsix), which SAC evaluates and currently allows by reputation, and the measured SEAL-PR1 evidence is not cited; V60 the real-artifact checks line still names no host, as V56 required. Notes N82-N90 (N82: Step 0.5 session-total escalation fired, signature ebde687b6b884205, count 3; no override recorded; the owner decides). /qor-implement not authorized for iteration 13.
+
+---

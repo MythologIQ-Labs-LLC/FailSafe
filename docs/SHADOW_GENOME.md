@@ -3941,3 +3941,23 @@ The amendment was shaped to pass the mechanical check (which only needs a home t
 
 ### Remediation Attempted
 None by the Judge, who may not edit plans or the glossary. Required: amend the plan for V56-V58 and re-run /qor-audit as iteration 13.
+
+## Failure Entry #371
+
+**Date**: 2026-11-30T18:25:00Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 13 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter13.md; ledger Entry #1033)
+**Failure Mode**: HALLUCINATION (an execution-environment claim asserted as structural without measuring what the path executes) with specification-drift (a named remediation item left unapplied)
+
+### What Failed
+Iteration 13 closed V57 and V58, and kept build and validation on the development host consistently with decision 14. But LD21 justifies that with "the build executes no target interpreter and validation is Node only, so Smart App Control does not reach them". The host path actually executes unsigned esbuild.exe (vsce prepublish -> bundle.cjs) and, when on PATH, unsigned unzip.exe (validate-vsix.cjs); SAC evaluates both and currently allows them by reputation. The real-artifact checks line that V56 named for host annotation was left unchanged.
+
+### Why It Failed
+The reason was reasoned from the plan's own LD6 (no target interpreter) instead of tracing the child processes package-target.cjs and validate-vsix.cjs spawn and checking their signatures. The measured evidence that supports the decision (SEAL-PR1: host build and validation passed under enforcement) existed and was not cited. The remediation list was applied to D4 and CI Commands but not to the third named location.
+
+### Pattern to Avoid
+- Before claiming an OS execution policy does not reach a step, enumerate every binary the step spawns (including toolchain children such as vsce prepublish and esbuild) and check each signature; cite measured runs, not design intent.
+- A reputation-allowed unsigned binary is reached by Smart App Control; say what happens if the verdict changes.
+- When a VETO names N locations to amend, diff each one.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend LD21, the iteration-12 V56 disposition and the real-artifact checks line for V59-V60; the owner decides the session-total escalation (N82); then re-run /qor-audit as iteration 14.
