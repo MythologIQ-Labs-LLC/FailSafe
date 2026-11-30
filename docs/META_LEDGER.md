@@ -38069,3 +38069,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 9 of the v6.1.0 embedded governance program plan (#463/#668/#679), by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Step 0.5 did not fire; owner override 2c8a58bf stands. V52, V53 and V55 closed: the authorization lifecycle matches the SDK's only tools/call re-send (streamableHttp.js:352; the 403 upscope re-send at :379 is unreachable) and the scope pin covers auth.js:299 -> :1038/:834; every new SDK citation reproduces. Three grounds: V61 the V54 witnesses cannot be produced: qor-logic governance-health has no --format option (cli.py:222-224, 87-90; measured exit 2 usage, so always ERROR), and verify-ledger --post-anchor exit 0 always prints `post-anchor clean (boundary=#N)` and `DISCLOSED_PRE_ANCHOR BREAK` lines (ledger_hash.py:935, 941; measured on this ledger at boundary 382), so the ALLOW witness never holds and is vacuous for a ledger with zero entries; V62 the N71 launch-refused split is absent from T2.10, T4.23 (self-contradictory), Feature Inventory row 568 and the readiness panel; V63 line 152 calls decision 15 the owner's words (N84 upheld), and the Phase 2-5 D4, LD23 and CI clauses cite owner decision 14 as authority for what line 151 calls a planning choice. Notes N91-N95. /qor-implement not authorized for Phases 2-5.
 
 ---
+
+---
+
+### Entry #1035: GATE TRIBUNAL - plan-v610-463-pr1-embedded-runtime (iteration 14) VETO
+
+**Timestamp**: 2026-11-30T18:53:09Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 14, sha256 86d9a4f65a910fbfb07d2ae8a863e0ed61de9483dd3cb847187e45017c247a7a, equal to plan-iter14.json plan_sha256; baseline main 938ed119, branch HEAD dc5ebe28)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter14.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/audit-iter14.json` (target_content_hash = plan sha256)
+
+**Content Hash**: `060664fdb140118f743281fd2a126adefabd3e4c002947c70ec5c0b095b5f20c`
+**Previous Hash**: `78a2c2758955bebf690abb1616777c5f429758afbe9c00d61bb891cb71a99e12`
+**Chain Hash (Merkle seal)**: `c6c86a3203e9a012da1c5d3a872ade9bec326e5ef959915c51c0ee4fbceb24e8`
+
+**Decision**: GATE TRIBUNAL VETO for PR-1 plan iteration 14 (#463) by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Step 0.5 did not fire; the owner's 2026-11-30 decline of the session-total escalation (override 925402bb) is noted and not re-escalated. V59 closed: esbuild.exe (vsce prepublish via bundle.cjs) and Git unzip.exe (validate-vsix) are NotSigned, VerifiedAndReputablePolicyState = 1, and the Code Integrity log since 2026-11-24 holds 0 of 423 3033/3076/3077 events naming either; SEAL-PR1 records the host build and validation passing; the host-block-leaves-D4-unmet rule matches D4. V60 closed: the real-artifact checks line names hosts matching LD21, D4 and CI Commands. One ground: V64 LD21 lets an existing project's VM be used from an owner-named checkpoint, which the offline-hyperv-qual-vm skill forbids (never start, sign in to or stage into another project's VM), which contradicts LD21's FailSafe-owned, skill-created, owner-installed VM, and which does not protect that VM's current state (applying a checkpoint discards it). Notes N96-N100. /qor-implement not authorized for iteration 14.

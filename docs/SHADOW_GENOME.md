@@ -3982,3 +3982,23 @@ The cross-check went one layer deeper into the SDK but stopped at the qor module
 
 ### Remediation Attempted
 None by the Judge, who may not edit plans. Required: amend the plan for V61-V63 and re-run /qor-audit as iteration 10.
+
+## Failure Entry #373
+
+**Date**: 2026-11-30T18:53:09Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 14 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter14.md; ledger Entry #1035)
+**Failure Mode**: specification-drift (a sentence added to absorb an owner offer contradicts the governing skill and the locked decision it was added to)
+
+### What Failed
+Iteration 14 closed V59 and V60 with measured facts. It also added to LD21 a VM-designation sentence permitting "an existing project's VM ... from a checkpoint the owner names, with its own checkpoints left intact". The offline-hyperv-qual-vm skill forbids starting, signing in to or staging into another project's VM. The same LD21 requires a FailSafe-owned VM created by the skill with an owner-installed OS. Applying a checkpoint discards the other VM's current state.
+
+### Why It Failed
+The owner's informal offer of "several VMs at various snapshots" was folded into the plan as a usage rule without re-reading the skill the plan cites, and without walking what applying a checkpoint and staging do to a VM another project depends on.
+
+### Pattern to Avoid
+- When a plan cites an operating skill, re-read its ownership and scope rules before adding any exception; an owner offer is not a designation.
+- Reuse of shared infrastructure must state the ownership transfer or copy step, and which creation-time conditions are re-verified.
+- "Checkpoints left intact" does not protect a VM's current state.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend LD21 for V64 and re-run /qor-audit as iteration 15.
