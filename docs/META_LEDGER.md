@@ -38009,3 +38009,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 8 of the v6.1.0 embedded governance program plan (#463/#668/#679), by a fresh-context independent Judge (Option B; audit_risk_score option_b_required true; solo, codex-plugin shortfall emitted). Step 0.5 did not fire; owner override 2c8a58bf stands and is not re-escalated. V46-V51 answers each hold alone and every new SDK 1.32.0 and qor-logic 0.176.1 citation reproduces (streamableHttp.js 78/321/332/352/356, auth.js 211/376/388/413, client/index.js 304, stdio.js 0, protocol.js 228, transport.js 100; governance_health.py 283/285, ledger_hash.py 667/947). Four grounds: V52 the SDK 401 retry (streamableHttp.js:352) re-sends the same tools/call body after the adapter consumed the single-use authorization, so T4.21 in-call refresh cannot return a result; two hosted Feature Inventory rows describe superseded behavior; V53 OAuth scope is server-selected (auth.js:299 WWW-Authenticate or scopes_supported before clientMetadata.scope) and never bounded to qortara.mcp.read in registration, authorization URL or token response; V54 LD33 exits 1/2 are not decision-unique (cli.py raise SystemExit(main()) with no handler: uncaught exception exits 1, argparse exits 2, both mapped BLOCK); V55 LD23 still runs test:runtime on the Smart App Control host that LD33 and Entry #1030 S3 measured as blocked. Notes N62-N71. /qor-implement not authorized for Phases 2-5; PR-1 stays governed by its own plan (Entries #1027, #1030).
 
 ---
+
+### Entry #1032: GATE TRIBUNAL - plan-v610-463-pr1-embedded-runtime (iteration 12) VETO
+
+**Timestamp**: 2026-11-30T18:40:00Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 12, sha256 6c58ca2b5be712850815197dcf722aaadeee108ba828ab88dde6f7f24e178a9e, equal to plan-iter12.json plan_sha256; baseline main 938ed119, branch HEAD 9e94a7bb)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter12.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/audit-iter12.json` (target_content_hash = plan sha256)
+
+**Content Hash**: `33270e71756f58bc5fa64048158221a19f64e7663b70321491b507eebd069ea0`
+**Previous Hash**: `f1da66d4e77e45da74890f20139e4c8dd79241fbc8b54e3247a935fafc5d91c9`
+**Chain Hash (Merkle seal)**: `a410dff062517410ce34d4cb4fa10001530550e7a460ff35d7ee239c04452da7`
+
+**Decision**: GATE TRIBUNAL VETO for PR-1 plan iteration 12 (#463), the scoped amendment for owner decisions 14 and 15 after substantiation VETO #1030, by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Verified: a Judge re-run of seal Step 4.7 on the unmodified gate with the candidate glossary entries in a temporary copy passes at standard, fails S2 without them, and fails S1 at system either way; resolve_architecture_authority raises multiple authorities (ARCHITECTURE_INDEX.md, ARCHITECTURE_PLAN.md) and docs/lifecycle.md, operations.md, policies.md are absent; LD21 follows the offline-hyperv-qual-vm skill and states that D4 is not met until the VM exists; the diff is confined to the declared areas. Three grounds: V56 LD21 builds the VSIX on the development host while recorded decision 14 puts build and validation on the VM, and D4, the real-artifact checks and CI Commands name no host or evidence for build and validation; V57 LD20 cites consumers (ARCHITECTURE_PLAN.md, FEATURE_INDEX.md) and a home that contain none of the terms; V58 the system-tier drift report has no deliverable, and decision 15 is recorded as covering later per-PR plans. Notes N72-N81 (N72: Step 0 session_id() rotated .qor/session/current; restored from git at once, no gate written under the rotated id). /qor-implement not authorized for iteration 12.
+
+---

@@ -3920,3 +3920,24 @@ Each VETO ground was closed by a local fix and a test for that fix. The fixes we
 
 ### Remediation Attempted
 None by the Judge, who may not edit source or the plan. Required: amend the plan for V52-V55 and re-run /qor-audit as iteration 9.
+
+## Failure Entry #370
+
+**Date**: 2026-11-30T18:40:00Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 12 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter12.md; ledger Entry #1032)
+**Failure Mode**: HALLUCINATION (glossary consumers and home asserted without grep) with specification-drift (an owner decision recorded one way and implemented another; a drift report promised with no deliverable)
+
+### What Failed
+Iteration 12 correctly moved PR-1 to doc_tier standard and its candidate glossary entries pass seal Step 4.7 (re-run by the Judge), and LD21 follows the offline VM skill. But LD21 builds the VSIX on the development host although the plan's own record of decision 14 puts build and validation on the VM, and D4 names no host or evidence for those clauses; LD20 names ARCHITECTURE_PLAN.md and FEATURE_INDEX.md as consumers of terms neither file contains; and the system-tier gap is "reported as drift" by nothing in the plan, while decision 15 is recorded as covering later plans.
+
+### Why It Failed
+The amendment was shaped to pass the mechanical check (which only needs a home that exists and a non-empty referenced_by or a matching introduced_in_plan) rather than to be true; consumer lists were written from intent, not grep. The owner decision text and the locked decision were drafted separately and never compared clause by clause.
+
+### Pattern to Avoid
+- Before naming a glossary home or consumer, grep the file for the exact term with word boundaries; a path or a near-synonym is not a use.
+- When recording an owner decision, diff each of its clauses against the locked decision and DoD that implement it.
+- A promise to "report as drift" needs a named place and a DoD item, or it is a silent reconciliation.
+- Record owner decisions at the scope the owner gave; do not extend them to future plans.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans or the glossary. Required: amend the plan for V56-V58 and re-run /qor-audit as iteration 13.
