@@ -37946,3 +37946,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for #463 PR-1 iteration 11 after audit PASS L3 (Entry #1027). Commit 84eb4d64: native-vsix-qualification.yml gains the boolean qualification_only dispatch input (default false); the published-lookup rehearsal is skipped only on a dispatch that sets it true, and a complementary step records that the run is not release evidence; release.yml, the release block, the smoke/probe job and version 6.0.13 unchanged (owner decision 12, LD19). T1.25 red then green; releaseWorkflow 13/13; actionlint 0 findings. test:node 1268 pass, 2 fail, 11 skipped: both failures are one host cause, Windows Smart App Control enforcing on this host and blocking unsigned pip.exe/pip3.exe (Code Integrity 3077); the same policy now blocks the unsigned embedded runtime (python311.dll, launchers) in the local probe, a finding for owner decision 8 signing. Outstanding: one owner-authorized qualification_only dispatch, independent seal, exact-head CI, owner GO. Not a seal, merge or release.
 
 ---
+
+### Entry #1029: GATE TRIBUNAL - plan-v610-463-embedded-governance (iteration 7) VETO
+
+**Timestamp**: 2026-11-30T17:21:04Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0731-e7a823`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` (iteration 7, sha256 47325c4284f3ce878c5578660b44668e42b32d02bdc97a45acbe72560a1bc88b, equal to plan-iter7.json plan_sha256; baseline main 938ed119, branch HEAD 9ba4c49e)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter7.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-26T0731-e7a823/audit-iter7.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `aabe55aceeb3fcb68a0a944d1f44d6f71c8798370d9e504ce3b55eb479410826`
+**Previous Hash**: `3b36f42a9b99581f669e0fa162c2342bb156dbaf9e3506758daee476a49b168f`
+**Chain Hash (Merkle seal)**: `f8ca1ed0d6e75eb13f155cd26e687e1de6ff4fdaec50b6f08eb9c4ae9ebb80a0`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 7 of the v6.1.0 embedded governance program plan (#463/#668/#679; owner decision 13, native and hosted Qortara Logic surfaces), by a fresh-context independent Judge (Option B; audit_risk_score option_b_required true; solo, codex-plugin shortfall emitted). Step 0.5 did not fire; the owner-directed orchestration override 2c8a58bf was recorded before the audit and is noted, not re-escalated. Decision 13 is recorded and items 1, 2, 5, 6 and 7 are satisfied; the LD25 publication race (McpClientHost.ts:140 before :148/:154) is real and its fix sound; every new 938ed119 citation reproduces; SDK 1.32.0 has redirectPolicy, maxRetries, the 405 GET rule and OAuth through the supplied fetch. Six grounds: V46 token refresh unreachable as success (SDK refreshes only after a 401, and LD30 revokes on the 401 and on the own Secret Storage write); V47 negotiated protocolVersion not readable by postConnectAssertion(client) (no Client getter; stdio transport lacks setProtocolVersion); V48 exact-bytes egress contradicts SDK serialization of the JSON-RPC message (streamableHttp.js:321) and protocol/OAuth egress is unlisted; V49 credentialRedaction replaces whole stored values, so tokens inside the one JSON value are not redacted; V50 T4.13/T4.17 cannot reach a local fake server through guardedLookup public, https and default TLS with no declared seam; V51 Smart App Control limitation says UNAVAILABLE while embeddedQorProvider maps exit 0xC0E90002 to BLOCK. Notes N53-N61. /qor-implement not authorized for Phases 2-5; PR-1 stays governed by Entry #1027.
+
+---

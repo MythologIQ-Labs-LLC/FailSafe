@@ -3855,3 +3855,25 @@ Each correction was written for the case that prompted it (win32, VSIX sources, 
 
 ### Remediation Attempted
 None by the Judge, who may not edit source or the plan. Required: amend the plan for V44 and V45 and re-run /qor-audit as iteration 10.
+
+## Failure Entry #367
+
+**Date**: 2026-11-30T17:21:04Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 7 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter7.md; ledger Entry #1029)
+**Failure Mode**: HALLUCINATION (SDK behavior assumed rather than read: refresh timing, negotiated-protocol access and request serialization) with SECURITY_STUB-adjacent custody gap (redaction that cannot match the stored token)
+
+### What Failed
+Iteration 7 added a hosted Qortara surface (owner decision 13) with a concrete transport, OAuth custody, egress contract and session generation. Each piece was sound alone, but the pieces were not walked against each other or against the installed MCP SDK 1.32.0: the SDK refreshes tokens only after a 401, and LD30 revokes the session on that 401 and on the refreshed token's own Secret Storage write, so LD28's allowed refresh can never succeed; LD26 pins a negotiated protocolVersion that postConnectAssertion(client) cannot read (no Client getter, no stdio setProtocolVersion); LD29 says the transport sends the authorizer's exact bytes while the SDK serializes the whole JSON-RPC message itself; credentialRedaction replaces whole stored values, so tokens inside the one JSON value are never matched; the hosted tests need a local fake server the guarded transport refuses by design; and the new Smart App Control limitation (UNAVAILABLE) contradicts the embedded mapping (non-zero exit -> BLOCK).
+
+### Why It Failed
+The design cited existing infrastructure by location (file and line) and SDK options by name, and stopped there; it did not trace the runtime sequence (401 -> refresh -> save -> retry) through its own generation rule, nor the data flow from authorizer to wire through the SDK, nor the redaction function's matching rule against the new value shape.
+
+### Pattern to Avoid
+- For every third-party SDK path a control depends on, read the installed implementation of that path (not only the type name) and write the event sequence into the plan.
+- When a new rule reacts to an event (Secret Storage change, 401), list every producer of that event, including the plan's own writes.
+- A control that claims exact bytes must sit at the last layer that sees the bytes.
+- When reusing a matcher (redaction), check it against the new value shape, not only the call site.
+- A test that must pass through a guard needs a declared seam that keeps the guard on the tested path.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V46-V51 and re-run /qor-audit as iteration 8.
