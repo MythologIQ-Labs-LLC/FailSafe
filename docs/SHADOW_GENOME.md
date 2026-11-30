@@ -4043,3 +4043,28 @@ The remediation edited the long operative clause and did not re-read the short a
 
 ### Remediation Attempted
 None by the Judge, who may not edit plans. Required: replace or delete the decision-16 annotation for V68 and re-run /qor-audit as iteration 17.
+
+---
+
+## Failure Entry #376
+
+**Date**: 2026-11-30T19:20:00Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 10 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter10.md; ledger Entry #1039)
+**Failure Mode**: HALLUCINATION (a measured witness rule generalized beyond the cases measured; an SDK absolute asserted from the provider's side without reading the path that precedes the provider call) with specification-drift (a locked decision restated in tests and inventory but not in the implementing file's Affected Files entry; a qualification VM precondition contradicting the sibling plan's VM)
+
+### What Failed
+Iteration 10 measured the LD33 witnesses on the two-entry fixtures and the cases it thought of. The resulting auto-boundary rule (no workspace declaration, B equals the highest OK entry) is satisfied by an ancestor .qorlogic declaring the highest entry: a ledger broken at entry 2 exits 0 with `OK Entry #3` and `post-anchor clean (boundary=#3)`, a false ALLOW. The CLI prints `OK Entry` for pre-boundary entries too. The governance-health disclosed-reason rule depends on verify-ledger output that governance-health never emits. The embeddedQorProvider.ts Affected Files line still classified by exit code and sent launch-refused to ERROR. Q1 requires a Python-free VM but names the evidence VM that PR-1 decision 16 makes a toolchain clone with Python. N93 says no registration request occurs in a governed call, but the SDK sends the registration POST on an issuer-mismatched stored client before saveClientInformation is called.
+
+### Why It Failed
+The fixtures had two entries, so "highest OK entry" and "above the boundary" could not be told apart, and no case put the break below a later valid entry or put the declaration on an ancestor. The SDK claim reasoned from what FailSafe's provider methods do, not from what the SDK does before it calls them. The V62 grep covered the places the ground named, not every place that states the classification.
+
+### Pattern to Avoid
+- Measure a witness rule on fixtures with at least three entries, with the break below a valid later entry, and with declarations in the workspace, in an ancestor and in a subdirectory.
+- Do not read a line's label (`(post-anchor)`) as its semantics; check which entries it is printed for.
+- A rule's inputs must exist in the output of the command the rule classifies.
+- For every "the SDK cannot do X" claim, trace each network call that precedes the provider hook that throws.
+- When a locked decision changes, grep the Affected Files entries, not only tests and inventory rows.
+- Check qualification preconditions against the sibling plan's actual host.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V69-V73 and re-run /qor-audit as iteration 11.

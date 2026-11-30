@@ -38149,3 +38149,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Chain Hash (Merkle seal)**: `9f352a595507fcf929cc3e4005666a85e9a06c5a49f503d21e268c5200fe1c78`
 
 **Decision**: GATE TRIBUNAL PASS for PR-1 plan iteration 17 (#463) by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Step 0.5 did not fire; owner override 925402bb (session-total escalation declined) is noted and not re-escalated. V68 closed: the decision-16 note now matches LD21 (the agent byte-copies the DPAPI credential file and never reads, types, prints or decrypts the password outside Connect-QualVm.ps1); no statement giving the copy to the owner remains. N106-N108 closed in LD21; N109 unchanged. Final end-to-end consistency pass: the credential step, failsafe-qual as the only evidence VM, hosts per step, D3, D4, LD17, LD20, LD21, decisions 14-16, the CI Commands and the gate payload (terms, doc_tier standard, boundaries, ci_commands) agree. Read-only Hyper-V re-check: failsafe-qual absent, ggcore-qual checkpoints fresh-os and toolchains Off, one credential file name, C:\Hyper-V absent, 506.2 GB free. Notes N110-N113 (unhosted CI lines, history anachronism, unchanged lint WARNs, implement-record bindings). /qor-implement authorized for iteration 17.
+
+### Entry #1039: GATE TRIBUNAL - plan-v610-463-embedded-governance (iteration 10) VETO
+
+**Timestamp**: 2026-11-30T19:20:00Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0731-e7a823`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` (iteration 10, sha256 2064c748609474bc6891bc106893856a1e42bfaf24da6db3bd60dde23b90cc3f, equal to plan-iter10.json plan_sha256; baseline main 938ed119, branch HEAD ee1c681f)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter10.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-26T0731-e7a823/audit-iter10.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `7021ae7328d694f712beea2c233a6128945317d9658063efb83eb7180985c8e6`
+**Previous Hash**: `9f352a595507fcf929cc3e4005666a85e9a06c5a49f503d21e268c5200fe1c78`
+**Chain Hash (Merkle seal)**: `9479f7cff75b7d686a0d0bd8758645723c9e183df4622cba602011a847b65658`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 10 of the v6.1.0 embedded governance program plan (#463/#668/#679), by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Step 0.5 did not fire; owner override 2c8a58bf stands. LD33 witnesses re-run on qor-logic 0.176.1 against copies of the PR-1 fixtures (intact, altered, empty, workspace declarations 1/2/999, ancestor declaration): V61 closed in its own terms, V63 closed, V62 closed at T2.10, T4.23, inventory and panel; N91, N92, N94, N95 reproduce on SDK 1.32.0. Five grounds: V69 an ancestor .qorlogic boundary equal to the highest entry yields exit 0 `OK Entry #3` `post-anchor clean (boundary=#3)` on a ledger with entry 2 altered, which the LD33 auto rule maps to ALLOW (governance-health on the same workspace exits 2 damaged); V70 the governance-health disclosed-residuals rule has no defined input (measured exit 0, overall ok, with a 999 declaration on the altered ledger); V71 the embeddedQorProvider.ts Affected Files entry still classifies by exit code alone and sends spawn EACCES/EPERM/UNKNOWN to ERROR; V72 Q1 requires a VM with no Python but names the evidence VM, which PR-1 iteration 17 LD21/decision 16 makes failsafe-qual (toolchains checkpoint with Python, plus staged Python 3.11); V73 N93 claims no registration request inside a governed call, but auth.js:287-349 re-registers on an issuer-mismatched stored client before saveClientInformation throws. Notes N114-N117. /qor-implement not authorized for Phases 2-5.
+
+---
