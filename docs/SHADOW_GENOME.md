@@ -3877,3 +3877,25 @@ The design cited existing infrastructure by location (file and line) and SDK opt
 
 ### Remediation Attempted
 None by the Judge, who may not edit source or the plan. Required: amend the plan for V46-V51 and re-run /qor-audit as iteration 8.
+
+## Failure Entry #368
+
+**Date**: 2026-11-30T17:45:00Z
+**Verdict ID**: SUBSTANTIATE plan-v610-463-pr1-embedded-runtime iteration 11 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/SEAL-PR1.md; ledger Entry #1030)
+**Failure Mode**: documentation-integrity ABORT (system-tier topology and undeclared glossary homes); an audit-printed Documentation Drift item carried to seal unremediated, the same pattern as Failure Entry #336; plus a Definition of Done clause (local test:node 0 failures and local 13/13 probe at the exact head) that the host can no longer produce
+
+### What Failed
+The session seal for #463 PR-1 (draft PR #740). The implementation matches the plan under execution: every planned file exists, the release block refuses runtime sets, all 8 lock digests reproduce on Linux, all 8 native legs pass the 13-step probe at 39042745 (run 46471074706), Razor holds, and the ledger chain is clean.
+
+### Why It Failed
+- Skill Step 4.7 strict doc_integrity raises ValueError twice for this doc_tier system plan: (1) topology, "multiple registered architecture authorities: ARCHITECTURE_INDEX.md, ARCHITECTURE_PLAN.md" (pre-existing at main 938ed119; GOVERNANCE_INDEX registers both and both are architecture-stemmed); (2) glossary, "Declared term 'embedded governance runtime' has no entry", because the plan declares three terms whose homes it defers to PR-2. Step 4.7 has no waiver path.
+- Audits iter1, iter10 and iter11 printed both items in Documentation Drift as advisory. No plan item or implement step resolved them before the seal.
+- DoD D4 requires test:node with 0 failures and a local 13/13 probe at the exact head. Since 2026-11-30 Windows Smart App Control enforces on the host: test:node gives 2 failures (pip3.exe/pip.exe blocked; untouched pre-existing suite) and the local win32-x64 probe fails 10 of 13 steps with 0xC0E90002 (unsigned python311.dll and launchers). The source is not at fault, but the clause as written is not met.
+
+### Pattern to Avoid
+- A Documentation Drift item on a system-tier plan is a seal obligation: run strict doc_integrity at plan time and either fix the index, add glossary entries and homes in the same PR, or declare `terms: []` and a tier the repo can satisfy.
+- Do not declare terms whose homes a later PR writes; the seal checks the terms now.
+- Write host-dependent DoD clauses with a fallback evidence path (for example a clean hosted runner at the exact head) that the owner has accepted in advance.
+
+### Remediation Attempted
+None by the Judge, who may not edit source, plans or governance indexes beyond its own records. Required: amend the plan (owner decision) to resolve the two Step 4.7 errors and the D4 host clause, re-audit, then re-run /qor-substantiate.

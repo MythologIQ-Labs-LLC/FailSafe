@@ -37966,3 +37966,26 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 7 of the v6.1.0 embedded governance program plan (#463/#668/#679; owner decision 13, native and hosted Qortara Logic surfaces), by a fresh-context independent Judge (Option B; audit_risk_score option_b_required true; solo, codex-plugin shortfall emitted). Step 0.5 did not fire; the owner-directed orchestration override 2c8a58bf was recorded before the audit and is noted, not re-escalated. Decision 13 is recorded and items 1, 2, 5, 6 and 7 are satisfied; the LD25 publication race (McpClientHost.ts:140 before :148/:154) is real and its fix sound; every new 938ed119 citation reproduces; SDK 1.32.0 has redirectPolicy, maxRetries, the 405 GET rule and OAuth through the supplied fetch. Six grounds: V46 token refresh unreachable as success (SDK refreshes only after a 401, and LD30 revokes on the 401 and on the own Secret Storage write); V47 negotiated protocolVersion not readable by postConnectAssertion(client) (no Client getter; stdio transport lacks setProtocolVersion); V48 exact-bytes egress contradicts SDK serialization of the JSON-RPC message (streamableHttp.js:321) and protocol/OAuth egress is unlisted; V49 credentialRedaction replaces whole stored values, so tokens inside the one JSON value are not redacted; V50 T4.13/T4.17 cannot reach a local fake server through guardedLookup public, https and default TLS with no declared seam; V51 Smart App Control limitation says UNAVAILABLE while embeddedQorProvider maps exit 0xC0E90002 to BLOCK. Notes N53-N61. /qor-implement not authorized for Phases 2-5; PR-1 stays governed by Entry #1027.
 
 ---
+
+### Entry #1030: SUBSTANTIATE - plan-v610-463-pr1-embedded-runtime (iteration 11) VETO; not sealed
+
+**Timestamp**: 2026-11-30T17:41:58Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Entry ID**: `923d188a5f4b`
+**Target**: draft PR #740 (`feat/463-embedded-governance`), pushed head 39042745af3eada7ae08c7a6eca033d8dac95756 (local HEAD ddaed29f adds records only), against `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 11, sha256 c1a5893efc32fd1e921c1a4a93467562a5112b5288bd469ff9dafe8397034db2; audit PASS L3 #1025 and #1027; implement #1026 and #1028)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR1.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/substantiate.json` (verdict FAIL, sealed false)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1, RV.1.2
+**Feature Inventory**: Total: 809 / verified: 769 / unverified: 0 / n/a: 40
+
+**Content Hash**: `23266e698e60f43f7190d2f5c8cf4f778ade333420982770c88cde087cbed9fc`
+**Previous Hash**: `f8ca1ed0d6e75eb13f155cd26e687e1de6ff4fdaec50b6f08eb9c4ae9ebb80a0`
+**Chain Hash (Merkle seal)**: `93005c06c39360e4e774a4a2fdf6bf172e2561ea111504f790fac732628e8023`
+
+**Decision**: SUBSTANTIATE VETO for #463 PR-1 plan iteration 11, by a fresh-context independent Judge; the session is NOT sealed. Reality matches Promise for the code: all 36 Affected Files exist (UNPLANNED, disclosed: embeddedRuntimeFixtures.cjs test helper; docs/ARCHITECTURE_PLAN.md packaging paragraph); TS-AST Razor max function 31, nesting 3, no nested ternary; no stubs; LD15 runtime-release-block re-run refuses a runtime set (exit 1) and passes a runtime-less set; release.yml has the four block steps and no qualification_only. Run 46471074706 verified independently with gh: head 39042745, 9/9 success, all 8 manifest digests equal the lock, all 8 VSIXs validated, 104 PASS step lines and 0 FAIL, 8 summaries 13/13. Local at HEAD: compile 0, lint 0 errors, actionlint 0 findings, win32-x64 build reproduces dda0dcc4 and validates, per-PR path passes, verify-ledger post-anchor clean, ledger-fork 0, intent lock VERIFIED (after restoring the captured iter-11 audit text to .agent/staging/AUDIT_REPORT.md; the program VETO it displaced is byte-identical to AUDIT-PLAN-iter7.md). Blocking: S1 skill Step 4.7 strict doc_integrity raises on doc_tier system: multiple registered architecture authorities (ARCHITECTURE_INDEX.md, ARCHITECTURE_PLAN.md), pre-existing at main 938ed119; S2 the same call raises on the declared term 'embedded governance runtime' (homes deferred to PR-2); both were printed as advisory Documentation Drift by audits iter1, iter10 and iter11 (pattern of Shadow Genome #336); S3 DoD D4 not met as written: test:node 1281/1268 pass/2 fail (pythonResolution.adversarial T13(g) and LD20 wrapper; pip3.exe blocked by Smart App Control, reproduced) and the local probe at HEAD fails 10 of 13 steps with 0xC0E90002, while the 77978fc2 local 13/13 (same manifest, no runtime source change since) and the CI win32 legs at 39042745 support the clause in substance; substituting them needs an owner decision. npm test: 6228 passing, 34 pending, 4 failing outside PR-1 (two Voice Pack GNU-tar PATH cases, two Bicameral no-trusted-pip cases), architecture 19; T1.22 and T1.24 pass. Not claimed: seal, D4, behavior on Smart App Control or WDAC Windows hosts (unsigned runtime PE files and launchers; owner decision 8). SKIP: version bump, stamp and tag (no root manifest; seal refused). Shadow Genome #368. No commit, push, dispatch, merge or release.
+
+---
