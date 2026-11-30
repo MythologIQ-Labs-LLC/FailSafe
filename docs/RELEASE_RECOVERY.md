@@ -98,7 +98,7 @@ Every check reports pass, fail or inconclusive. The exit code is:
 - `1`: a check failed;
 - `3`: nothing failed, but something could not be confirmed yet.
 
-The release-candidate rehearsal (`native-vsix-qualification.yml`) also runs these lookups for its own version and requires nothing to be published yet. It fails by design once that version has shipped.
+The release-candidate rehearsal (`native-vsix-qualification.yml`) also runs these lookups for its own version and requires nothing to be published yet. It fails by design once that version has shipped. To qualify the targets of a version that has already shipped, the owner dispatches it with `qualification_only` set to true, which skips only those published lookups (#463 PR-1, owner decision 12); such a run is not release evidence, and `release.yml` keeps its own unconditional guard.
 
 
 
