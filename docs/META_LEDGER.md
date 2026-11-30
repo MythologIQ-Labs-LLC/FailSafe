@@ -37927,3 +37927,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL PASS for iteration 11 of the standalone PR-1 plan of #463 (owner decision 12, LD19, T1.25), by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Scope limited to the amendment; decisions 1-11 and iteration-10 content byte-unchanged. LD19 truth table verified: the lookup if (event != dispatch || !inputs.qualification_only) runs on push (inputs null; precedent release.yml:56), on an omitted or false dispatch, and skips only on true; the scope step is its exact complement; inputs.* is boolean, the string form github.event.inputs would have skipped on every default dispatch and T1.25 pins the exact strings. No release-eligibility path: release.yml:115 guard unconditional with default checks history,vscode,openvsx,release (release-artifacts-cli.cjs:54), history reads only release.yml runs (release-github.cjs:162,173), artifacts only from its own vsix-targets; LD15 block and production environments untouched. No new trigger type or concurrency, permission, runner or timeout change. T1.25 is a functionality test feasible with js-yaml in test:node. The two new grep-lint WARNs (native-vsix-qualification.yml:95, docs/RELEASE_RECOVERY.md:101) reproduce by hand: lint false positives. Notes N49-N53 (concurrency cancel interplay, 6.0.13-labeled rehearsal artifact, grep-lint, evaluator fidelity, no duplicate-gate residue). /qor-implement authorized for the amendment; protected workflow edit needs owner GO at merge.
 
 ---
+
+### Entry #1028: IMPLEMENT - plan-v610-463-pr1-embedded-runtime (iteration 11); not sealed
+
+**Timestamp**: 2026-11-30T17:13:53Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 11, sha256 c1a5893efc32fd1e921c1a4a93467562a5112b5288bd469ff9dafe8397034db2)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR1-iter11.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/implement.json`
+
+**Content Hash**: `aab41365dc8d2dd222db9bfc81b0b86acd3ac5f99be26028feae0350503d53d3`
+**Previous Hash**: `149beedeb7952cb41773aa5aa7c448a4944e04331be10d280340face85231ffc`
+**Chain Hash (Merkle seal)**: `3b36f42a9b99581f669e0fa162c2342bb156dbaf9e3506758daee476a49b168f`
+
+**Decision**: IMPLEMENT record for #463 PR-1 iteration 11 after audit PASS L3 (Entry #1027). Commit 84eb4d64: native-vsix-qualification.yml gains the boolean qualification_only dispatch input (default false); the published-lookup rehearsal is skipped only on a dispatch that sets it true, and a complementary step records that the run is not release evidence; release.yml, the release block, the smoke/probe job and version 6.0.13 unchanged (owner decision 12, LD19). T1.25 red then green; releaseWorkflow 13/13; actionlint 0 findings. test:node 1268 pass, 2 fail, 11 skipped: both failures are one host cause, Windows Smart App Control enforcing on this host and blocking unsigned pip.exe/pip3.exe (Code Integrity 3077); the same policy now blocks the unsigned embedded runtime (python311.dll, launchers) in the local probe, a finding for owner decision 8 signing. Outstanding: one owner-authorized qualification_only dispatch, independent seal, exact-head CI, owner GO. Not a seal, merge or release.
+
+---

@@ -1,67 +1,28 @@
 {
   "phase": "implement",
   "session_id": "2026-11-29T1625-7fd869",
-  "ts": "2026-11-29T19:07:08Z",
+  "ts": "2026-11-30T17:13:53Z",
   "files_touched": [
-    ".agent/staging/AUDIT_REPORT.md",
-    ".gitattributes",
     ".github/workflows/native-vsix-qualification.yml",
-    ".github/workflows/release.yml",
-    ".gitignore",
-    "FailSafe/extension/.vscodeignore",
-    "FailSafe/extension/THIRD_PARTY_NOTICES.md",
-    "FailSafe/extension/scripts/embedded-runtime/build-runtime.cjs",
-    "FailSafe/extension/scripts/embedded-runtime/derive-stdlib-allowlist.py",
-    "FailSafe/extension/scripts/embedded-runtime/fixtures/META_LEDGER.altered.md",
-    "FailSafe/extension/scripts/embedded-runtime/fixtures/plan.md",
-    "FailSafe/extension/scripts/embedded-runtime/guardrail-paths.cjs",
-    "FailSafe/extension/scripts/embedded-runtime/launchers.cjs",
-    "FailSafe/extension/scripts/embedded-runtime/license-reconcile.cjs",
-    "FailSafe/extension/scripts/embedded-runtime/probe-runtime.cjs",
-    "FailSafe/extension/scripts/embedded-runtime/probe-steps.cjs",
-    "FailSafe/extension/scripts/embedded-runtime/runtime-lock.json",
-    "FailSafe/extension/scripts/embedded-runtime/runtime-manifest.cjs",
-    "FailSafe/extension/scripts/embedded-runtime/sbom.cjs",
-    "FailSafe/extension/scripts/embedded-runtime/stdlib-allowlist.json",
-    "FailSafe/extension/scripts/embedded-runtime/validate-runtime.cjs",
-    "FailSafe/extension/scripts/embedded-runtime/zip-read.cjs",
-    "FailSafe/extension/scripts/package-all-targets.cjs",
-    "FailSafe/extension/scripts/package-target.cjs",
-    "FailSafe/extension/scripts/release-artifacts-cli.cjs",
-    "FailSafe/extension/scripts/release-runtime-gates.cjs",
-    "FailSafe/extension/scripts/validate-vsix.cjs",
-    "FailSafe/extension/src/test/fixtures/qor-logic-0.176.1/SOURCE.json",
-    "FailSafe/extension/src/test/fixtures/qor-logic-0.176.1/qor_logic-0.176.1.dist-info/METADATA",
-    "FailSafe/extension/src/test/fixtures/qor-logic-0.176.1/qor_logic-0.176.1.dist-info/RECORD",
-    "FailSafe/extension/src/test/fixtures/qor-logic-0.176.1/qor_logic-0.176.1.dist-info/WHEEL",
-    "FailSafe/extension/src/test/fixtures/qor-logic-0.176.1/qor_logic-0.176.1.dist-info/licenses/LICENSE",
-    "FailSafe/extension/src/test/scripts/embeddedRuntimeBuild.test.cjs",
-    "FailSafe/extension/src/test/scripts/embeddedRuntimeFixtures.cjs",
-    "FailSafe/extension/src/test/scripts/packageAllTargets.test.ts",
-    "FailSafe/extension/src/test/scripts/packageAllTargetsRuntime.test.ts",
-    "FailSafe/extension/src/test/scripts/probeRuntime.test.cjs",
-    "FailSafe/extension/src/test/scripts/releaseRuntimeGates.test.cjs",
     "FailSafe/extension/src/test/scripts/releaseWorkflow.test.cjs",
-    "FailSafe/extension/src/test/scripts/validateVsixRuntime.test.cjs",
-    "docs/ARCHITECTURE_PLAN.md",
-    "docs/FEATURE_INDEX.md",
-    "docs/RELEASE_RECOVERY.md"
+    "docs/RELEASE_RECOVERY.md",
+    "docs/FEATURE_INDEX.md"
   ],
   "commits": [
-    "4ede0c148daf71dcbeb4aa31905f6afc2fd1947b"
+    "84eb4d64ded73d58c858df8669e50cb3c1a183dc"
   ],
   "test_summary": {
-    "command": "npm run test:node; npm test (PowerShell); probe-runtime.cjs on the real win32-x64 VSIX",
-    "passed": 1269,
-    "failed": 0,
+    "command": "node --test releaseWorkflow.test.cjs; npm run test:node (PowerShell); actionlint 1.7.12",
+    "passed": 1268,
+    "failed": 2,
     "skipped": 11,
-    "full_gate": "test:node 1280 (1269 pass, 0 fail, 11 skip); vscode-test 6232 passing 0 failing + 19 architecture; PR-1 suites 37/37; real VSIX validate --require-runtime PASS; probe 13/13; all 8 lock digests reproduced; lint 0 errors; actionlint 0"
+    "full_gate": "releaseWorkflow 13/13 incl. T1.25; test:node 1281 (1268 pass, 2 fail, 11 skipped): both failures are pythonResolution.adversarial T13(g) and its LD20 wrapper, caused by host Smart App Control blocking unsigned pip.exe/pip3.exe (Code Integrity 3077); actionlint 0 findings; lint 0 errors"
   },
-  "source_revision": "4ede0c148daf71dcbeb4aa31905f6afc2fd1947b",
-  "audited_source_revision": "4ede0c148daf71dcbeb4aa31905f6afc2fd1947b",
-  "plan_sha256": "e30281d445abb2aff15f28ec7d7f343dd0b85fd86702d949784a5e308c2296a3",
-  "report_path": ".failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR1.md",
-  "report_content_hash": "77a47a607c63fab0336bbfc4229bde51cee40e7fe3baf8012250c8df3eff4681",
+  "source_revision": "84eb4d64ded73d58c858df8669e50cb3c1a183dc",
+  "audited_source_revision": "1f7e5c44",
+  "plan_sha256": "c1a5893efc32fd1e921c1a4a93467562a5112b5288bd469ff9dafe8397034db2",
+  "report_path": ".failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR1-iter11.md",
+  "report_content_hash": "aab41365dc8d2dd222db9bfc81b0b86acd3ac5f99be26028feae0350503d53d3",
   "delivery_status": "implemented; not sealed, merged or released",
   "ai_provenance": {
     "system": "Qor-logic",
@@ -69,6 +30,6 @@
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-11-29T19:07:08Z"
+    "ts": "2026-11-30T17:13:53Z"
   }
 }
