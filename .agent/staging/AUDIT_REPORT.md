@@ -1,15 +1,14 @@
 # AUDIT REPORT
 
-**Tribunal Date**: 2026-11-30T18:25:00Z
-**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 13, sha256 d5bf61d8c009959d920978b35d3f14fee3d0903c04a0cddf68be6548118a019c)
-**Plan binding**: the raw sha256 of the plan file equals `plan_sha256` in `.qor/gates/2026-11-29T1625-7fd869/plan-iter13.json`, which is JSON-identical to the working-tree `plan.json` (updated, uncommitted). The gate records `iteration` 13, `source_revision` 6b1b46c8, `doc_tier` standard and `supersedes_plan_sha256` 6c58ca2b... (iteration 12). `git diff 6b1b46c8 fc2624d4` touches only `plan-gate-iter9.py`.
-**Baseline**: protected `main@938ed119`. Worktree `.failsafe/worktrees/v610emb`, branch `feat/463-embedded-governance`, HEAD `fc2624d4`.
-**Session**: `2026-11-29T1625-7fd869`, passed explicitly everywhere (N83).
-**Prior**: iteration 12 VETO V56-V58 (Entry #1032, `AUDIT-PR1-PLAN-iter12.md`, SG #370).
-**Owner decisions**: 14 and 15 are not reopened. The audit checks whether the plan carries them out correctly.
+**Tribunal Date**: 2026-11-30T18:31:01Z
+**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` (iteration 9, sha256 6e5fca447aacd51919f21ce50af77fa00499df85d72c3b7da23eb8e95e30032b)
+**Plan binding**: the raw sha256 of the plan equals `plan_sha256` in `.qor/gates/2026-11-26T0731-e7a823/plan-iter9.json` (iteration 9, `source_revision` 6b1b46c8, `supersedes_plan_sha256` 687283c7... = iteration 8). Its 9 `ci_commands` equal the plan's CI Commands section line for line (N67).
+**Baseline**: protected `main@938ed119`. Worktree `.failsafe/worktrees/v610emb`, branch `feat/463-embedded-governance`, HEAD `72736120`, clean tree.
+**Session**: `2026-11-26T0731-e7a823`, passed explicitly. `.qor/session/current` stayed `2026-11-29T1625-7fd869` throughout; `session_id()` was not called.
+**Prior**: iteration 8 VETO V52-V55, notes N62-N71, Entry #1031, SG #369, report `AUDIT-PLAN-iter8.md`.
 **Risk Grade**: L3
-**Auditor**: the Qor-logic Judge, a fresh-context subagent that did not write the plan. `audit_risk_score` reports `option_b_required: true` (high-citation-surface), and this dispatch is the Option B review. The Codex plugin is unavailable, so this is a solo audit; a `codex-plugin` shortfall was emitted (c02c3214...).
-**Tooling**: qor-logic 0.176.1 (`python -m qor...`), `QOR_SKILL_ACTIVE=audit`, `QOR_MODEL_FAMILY=claude`.
+**Auditor**: the Qor-logic Judge, a fresh-context subagent that did not write the plan. `audit_risk_score` reports `option_b_required: true` (high-citation-surface), and this dispatch is the Option B review. Solo mode; a `codex-plugin` capability shortfall was emitted for the session.
+**Sources read**: the installed `@modelcontextprotocol/sdk` 1.32.0 `dist/cjs` under `FailSafe/extension/node_modules`, and the installed qor-logic 0.176.1 package (`importlib.metadata` reports 0.176.1). The Judge also ran the qor-logic 0.176.1 CLI.
 
 ---
 
@@ -19,105 +18,117 @@
 
 ### Executive Summary
 
-V57 and V58 are closed. The Judge's re-run of strict Step 4.7, using the iteration-13 candidate entries, passes at `standard`. Every `referenced_by` file and home holds up once step 6 is reworded. The drift report has a place (one comment on open issue #463, repeated in the seal record) and is a D3 deliverable. Decision 15 is restricted to PR-1.
+Iteration 9 closes V52, V53 and V55 against the SDK and the owner record. The V52 authorization lifecycle matches the only path where the SDK re-sends a `tools/call` body. The V53 scope pin covers every point where `auth.js` puts a scope on the wire. Every new SDK citation reproduces at its stated line.
 
-V56 is only partly closed. Keeping build and validation on the development host is consistent with decision 14 as the owner worded it. The guest sha256 recomputation, the VSIX-to-head record, and the host annotations in D4 and the CI Commands are present. But LD21 justifies the host choice with a claim that is false. It also left the real-artifact checks line, which V56 explicitly named, without host annotations.
+The V54 remediation does not survive contact with the CLI it cites. `qor-logic governance-health` has no `--format` option and exits 2 with a usage line, so the planned witness can never be produced. When `verify-ledger --post-anchor` exits 0, it always prints `post-anchor clean (boundary=#N)`, and it prints disclosed breaks as `DISCLOSED_PRE_ANCHOR BREAK ...`. The planned ALLOW witness therefore fails on any intact ledger, including this repository's own ledger. The plan's iteration-9 cross-check traced the SDK but not the CLI.
+
+The N71 split was applied to LD33 but not to T2.10, T4.23, the Feature Inventory row or the readiness panel. Line 152 says decision 15 was recorded in the owner's words, which is wrong.
 
 ### Preflight and Step 0
 
 | Step | Result |
 |---|---|
 | governance-health (skill-entry) | 8/8 OK |
-| Step 0 prior artifact (session explicit; `session_id()` not called) | found, valid |
+| Step 0 prior artifact | `plan-iter9.json` present; `plan_sha256` = target sha |
 | 0.3 `plan_iteration_status_lint` | rc 0 |
-| 0.4 unchanged-plan | `should_skip` false |
-| 0.5 escalation | `check` None; `check_session_total` **fired**: signature ebde687b6b884205, count 3, `/qor-remediate` (N82) |
-| 0.6 lints | test, enumeration, text-consistency, delivery-branch, signature-widening, data-round-trip, feature-TDD and gate-schema-freeze clean; `plan_grep_lint` 16 WARN (N89); `ci_coverage_lint` 1 pre-existing WARN (semgrep) |
-| Prompt injection | rc 0; 4 pre-existing `<script` code-span WARNs in META_LEDGER |
-| Version applicability | SKIP (no pyproject.toml; same as #1030/#1032) |
+| 0.4 unchanged-plan | sha differs from iteration 8 (687283c7...); no short-circuit |
+| 0.5 escalation | `check` None, `check_session_total` None: the escalation did not fire. Owner override 2c8a58bf stands. |
+| 0.6 lints (WARN-only) | text-consistency clean; `plan_grep_lint` 28 WARNs, the known false-positive class (N53/N70) |
+| Prompt injection | rc 0; 4 `<script` code-span WARNs in META_LEDGER only |
+| Version applicability | `validate()` needs `pyproject.toml`, which this Node repository does not have, so it SKIPs for the missing prerequisite. Manual check: v6.1.0 > tag v6.0.13 = package 6.0.13 |
 
-### Diff scope
+### Empirical verification performed by the Judge
 
-`diff pr1-plan-iter12.md <plan>` touches only the iteration number, the iteration-12 history block, decisions 14-15, LD20, LD21, one Affected File (`docs/ARCHITECTURE_PLAN.md` step 6), D3, D4 and one CI Command. No test, Razor, workflow, source or dependency decision changed. The Security, OWASP, Ghost UI, Razor, Dependency, Macro, Orphan, Test Functionality and Feature Test passes from iteration 11 (PASS #1027) still apply. The new Affected File is a documentation edit with no orphan risk.
+- `python -m qor.cli governance-health --format json` (empty scratch dir): `qor-logic: error: unrecognized arguments: --format json`, exit 2.
+- `python -m qor.cli governance-health` (same dir): prose lines, exit 1.
+- `python -m qor.cli scripts governance_health --format json`: one JSON object with `"profile": null`.
+- `python -m qor.cli verify-ledger --post-anchor --boundary 382` on this repository: exit 0. Last lines: `DISCLOSED_PRE_ANCHOR BREAK Entry #382: ...` and `post-anchor clean (boundary=#382)`.
+- SDK: `streamableHttp.js` 37, 78, 114, 321, 332, 334, 339, 352, 356, 379; `auth.js` 211-227, 299, 376-400, 413, 563, 584, 664-704, 834, 932-936, 985-989, 1038; `client/index.js` 282, 304; `protocol.js` 228; `transport.js` 100; `stdio.js` has 0 occurrences of `setProtocolVersion`.
+- CLI: `cli.py` 87-90, 222-224 and the closing `raise SystemExit(main())`; `governance_health.py` 283, 285, 296-320; `ledger_hash.py` 667, 876-880, 883-947.
 
-### V56 verification
+### Grounds
 
-- **Decision 14 consistency.** The owner's words move "the local probe and test:node" to the VM and say nothing about build or validation. Leaving those on the host, where iterations 1-11 put them, is consistent with that answer. LD17 (a), LD21, D4 and CI Commands lines 271-273 agree.
-- **Evidence and binding.** LD21 records the host build, the reproduction build, the validation output, the manifest digest equal to the lock, and the VSIX sha256 with the head commit. The guest recomputes the sha256 before probing. Present.
-- **What the host path executes (checked).** See V59: Smart App Control does reach this path.
-- **Annotations.** D4 and the CI Commands are annotated. The real-artifact checks line (line 241) is not (V60).
+**V61 (infrastructure-mismatch): the LD33/V54 decision witnesses cannot be obtained from the CLI as specified.**
 
-### V57 verification (Step 4.7 simulation)
+1. **governance-health.** LD12 routes embedded `governance-health` to `qor-logic governance-health`, and LD33 runs `governance-health --format json`. The CLI subparser defines only `--repo-root` and `--profile` (`cli.py:222-224`), and `_do_governance_health` passes only those two to `gh.main` (`cli.py:87-90`). The call above exits 2 with a usage line, which LD33 maps to `ERROR`, so the capability can never return `ALLOW` or `BLOCK`. `--format` exists only in `qor.scripts.governance_health.main` (`:301`). That entry point defaults to profile `None`, while the CLI defaults to `skill-entry`, so changing the invocation also changes the set of required artifacts.
+2. **verify-ledger ALLOW witness.** LD33 says exit 0 needs "only `OK Entry #<n>` and `DISCLOSED_PRE_ANCHOR Entry #<n>` lines". The real output breaks that rule in three ways:
+   - every exit-0 run ends with `post-anchor clean (boundary=#N)` (`ledger_hash.py:941`);
+   - disclosed breaks print as `DISCLOSED_PRE_ANCHOR BREAK Entry #n` (`:935`);
+   - ladder-verified entries print their own wording (`:890`).
 
-Script: `<scratchpad>/judge463-pr1-iter13/jsim.py`. It loads `plan-iter13.json` unmodified (adding only `plan_slug`, as at seal) and appends the iteration-13 candidate entries to a glossary copy under gitignored `.failsafe/judge-sim/`, with a relative path. The entries have definitions limited to PR-1, `referenced_by` set to THIRD_PARTY_NOTICES for the first term and ARCHITECTURE_PLAN for the other two, and the LD20 homes. The directory was deleted afterwards and verified absent.
+   So the witness fails on every intact ledger (measured above), and the Phase 4 D4 real `ALLOW` cannot be met. The rule is also vacuous for a ledger with zero entries, which exits 0 with only the clean line (`:875`, boundary 0). If the rule were loosened, an empty or unparseable ledger would become `ALLOW`, a case the plan itself records upstream exits 0 on.
+3. **verify-ledger BLOCK witness.** With no boundary declared (`:876-880`), a failure prints an indented refusal block, and a ledger that fails only by a break or a duplicate prints no `FAIL Entry #<n>:` line. These cases fall to `ERROR`, which is fail-closed, but the plan names neither the boundary source nor how the line pattern is anchored.
 
-| Tier | Entries | Result |
-|---|---|---|
-| standard | appended | **PASS**; lenient drift and cross-doc findings `[]` |
-| standard | absent | FAIL S2 |
-| system | either | FAIL S1 (two registered architecture authorities) |
-| later seal (other plan slug) | appended | orphan check PASS via `referenced_by` |
+T4.23 uses outputs invented for the fake `run`, so no planned test exposes any of this. The SG #367/#369 pattern recurs, this time in the CLI layer.
 
-`docs/ARCHITECTURE_PLAN.md` lies outside the strict scan, because `_excluded_by_scope_fence` treats non-living `docs/*` as archive. So no temporary copy of that file was needed. The step-6 rewording is a truth requirement, not a mechanical one. Truth check:
+**Remediation:**
+- Name the exact governance-health invocation and profile, with a measured run on the pinned wheel.
+- Define the verify-ledger witness from the actual grammar in `ledger_hash.py:883-947`, including the terminal line, at least one `OK Entry`, and the boundary source.
+- Copy the T4.23 fixtures from captured real output.
+- Add a real-runtime `governance-health` decision case.
 
-- `THIRD_PARTY_NOTICES.md:4` contains "embedded governance runtime".
-- After the planned rewording, ARCHITECTURE_PLAN.md contains all three terms. Today it contains none (`git show 6354d9a2:... | grep -c` = 0, as cited).
-- All three homes exist.
-- `runtime-manifest.cjs:37` carries `signed: false`, as cited.
-- No in-scope `.md` file uses any of the terms.
+**V62 (specification-drift): the N71 split was not propagated.** LD33 gives `EACCES`, `EPERM` and `UNKNOWN` the reason `embedded-runtime-launch-refused`. The rest of the plan still disagrees:
+- T4.23 maps those same three errors to `embedded-runtime-blocked-by-policy`, and the same bullet later maps `EACCES` to `launch-refused`, which contradicts itself.
+- T2.10 maps `EPERM` to `blocked-by-policy`.
+- The Feature Inventory row (line 568) says a refused launch is `embedded-runtime-blocked-by-policy`.
+- LD33 and Phase 2 show the readiness panel giving the definite "blocked by Windows code integrity policy" line for "the same state", although LD33 itself says the cause of a refused launch is uncertain.
 
-V57 is closed.
+**Remediation:** make T2.10, T4.23, row 568 and the Phase 2 panel text carry the two LD33 reasons and their distinct wording.
 
-### V58 verification
+**V63 (specification-drift): owner-decision provenance is misstated.**
+- Line 152 says decision 15 is "recorded with the owner's words in the PR-1 plan". PR-1 plan line 131 is a restatement ("Owner's answer for PR-1: reclassify ..."), not a quotation. N84 is upheld.
+- Line 151 correctly calls the Phase 2-5 evidence host "this program plan's own planning choice". But Phase 2-3 D4 (line 505), LD23 "Where they run (owner decision 14, V55)" and CI Commands line 578 (`test:runtime`, which decision 14's quoted words do not cover) still give "owner decision 14" as their authority.
 
-- LD20 and D3 name one comment on #463 (open; checked with `gh issue view`) and require the seal record to repeat it. Decision 15 reads "It covers PR-1 only". The program plan's lines 151-152 record 14 and 15 as "PR-1 only", which is all PR-1 depends on.
-- **Notes**: N72 is recorded, and N76 and N77 are handled (N87). V58 is closed.
+**Remediation:** describe decision 15 as an accepted restatement, and label each Phase 2-5 use as the plan's application of decision 14.
 
----
+### Prior ground dispositions
 
-## Grounds
+V52 closed (N91). V53 closed (N92). V54 open as V61. V55 closed: decision 14 is quoted in PR-1 plan line 130 and recorded here as PR-1 only, with the planning-choice disclaimer; the labelling issue is part of V63.
 
-### V59 - infrastructure-mismatch: LD21's reason that Smart App Control does not reach build and validation is false
+### Note dispositions (N62-N71)
 
-LD21 (line 165) and the V56 disposition (line 96) say: "the build executes no target interpreter (LD6) and validation is Node only, so Smart App Control does not reach them". Measured on the development host (`VerifiedAndReputablePolicyState` = 1):
+- N62-N65 verified at `protocol.js:228`, `index.js:282`, `auth.js:563/584/664-704`.
+- N66: the split into three files is declared in Affected Files and LD27, each file under 250 lines.
+- N67: verified.
+- N68 and N70: accepted.
+- N69: accepted, apart from V63.
+- N71: carried as V62.
 
-- `package-target.cjs:92` spawns `npx.cmd` through a shell, which runs `vsce package`. That runs `vscode:prepublish` -> `build:package` (`package.json:817-818`) -> `bundle.cjs:1` `require("esbuild")`, which executes `node_modules/@esbuild/win32-x64/esbuild.exe`. `Get-AuthenticodeSignature`: **NotSigned**.
-- `validate-vsix.cjs:14-24,134-147` spawns `unzip` when it is on PATH (Git's `usr/bin/unzip.exe`: **NotSigned**), and falls back to `tar` (Microsoft-signed). Validation is not Node only.
-- Smart App Control evaluates these binaries. They ran at #1030 only because SAC currently allows them by reputation: SEAL-PR1 "Local real artifact at HEAD" passed under enforcement, and the Code Integrity log has no 3077 event for esbuild or unzip.
+### Audit Results
 
-The decision is defensible, but the plan's stated reason is false and uncited, while the measured evidence that would support it exists in the repo and is not cited (NR-002). The plan also does not say what happens if SAC later blocks a host step. That evidence is what decision 8 (signing) relies on.
+| Pass | Result |
+|---|---|
+| Security (L3) | No stubs, credentials or bypasses. The V61 failure is fail-closed (ERROR), never ALLOW. |
+| OWASP | A03/A04/A05/A08: no violation found |
+| Ghost UI | No ghost UI. The panel wording is covered by V62. |
+| Razor | Every new file is under 250 lines; LD21 dispositions are unchanged |
+| Test functionality | T4.23 invokes the unit, but against fabricated CLI output (V61) |
+| Dependency | No new dependency |
+| Macro architecture / orphans | Every new module is connected (Phase 4 Affected Files) |
+| Infrastructure alignment | **VETO: V61** |
+| Plan consistency | **VETO: V62, V63** |
+| Owner decision 13 | Satisfied: native and hosted surfaces, embedded default, no fallback, no lifecycle mutation |
+| Delivery | Four PRs, the #682 dependency and decisions 9/10/11 are preserved |
 
-**Required next action:** Governor: amend LD21 and the line-96 disposition. Replace the claim with the measured fact: host build and validation passed under SAC enforcement at #1030 (cite SEAL-PR1), and the host path executes unsigned `esbuild.exe` and, if on PATH, `unzip.exe`, which SAC currently allows. Add the host's SAC state and Code Integrity log for those steps to the LD21 evidence. State that a host block leaves D4 unmet, or name the fallback. Re-run `/qor-audit`.
+### Non-blocking notes
 
-### V60 - specification-drift: the real-artifact checks line still names no host
-
-V56's remediation required annotating "the CI Commands, line 233 and D4". Line 241 (formerly 233) is unchanged. It lists build, validation, probe and the second build as one sequence, "local at the exact head". Under LD17 (a), "local" means the LD21 host, but LD21 splits those steps between the development host and the VM.
-
-**Required next action:** Governor: annotate line 241 with the host of each step, matching LD21, D4 and CI Commands lines 271-273. Re-run `/qor-audit`.
-
----
-
-## Notes (non-blocking)
-
-- **N82** Step 0.5 `check_session_total` fired (signature ebde687b6b884205, 3 cumulative, `/qor-remediate`), while the consecutive `check` returned None. The Judge cannot obtain the owner's decline, so no override was recorded. The owner must choose `/qor-remediate` or decline (recorded through `orchestration_override.record`) before iteration 14 is audited.
-- **N83** `session_id()` was not called, and `.qor/session/current` was unchanged throughout (`2026-11-29T1625-7fd869`).
-- **N84** Decision 15 is a restatement of the proposal the owner accepted, labelled "Owner's answer for PR-1", not a quotation. The content matches. The program plan's line 152 says 15 is "recorded with the owner's words in the PR-1 plan", which is inaccurate. That belongs to the program-plan audit.
-- **N85** The host runs Node v24.19.0, so LD21's "npm ci under Node 22 on the host" needs Node 22 installed there. A guest `npm run compile` before `test:node` is still unstated (carried from N76).
-- **N86** Two host builds are made, but LD21 does not say which VSIX is staged. Only the manifest, not the VSIX bytes, is required to reproduce.
-- **N87** N76 (Node 22 for native modules) and N77 (definitions limited to PR-1) are handled.
-- **N88** The PR-1 plan header still cites program plan iteration 6. This is pre-existing.
-- **N89** `plan_grep_lint`: 14 WARNs are pre-existing. Two are new: `RELEASE_RECOVERY.md:101` and `THIRD_PARTY_NOTICES.md:4`. Both citations were verified true by the Judge. Force-add `plan-iter13.json` and `plan.json` with the gate records (N78).
-- **N90** The Judge's `audit-iter13.json` payload omitted `target_content_hash`. The plan sha256 is in this report and in the ledger entry. The Judge did not rewrite the gate, because a second write would create `audit-iter14.json` and a second history line, which would inflate the session-total count. Effect: Step 0.4 cannot short-circuit a byte-identical resubmission, so such a resubmission gets a full re-audit (fail-safe).
+- **N91** The V52 binding is sound against the SDK. The only re-send is `streamableHttp.js:352`. The 403 upscope re-send (`:379`) cannot be reached because the adapter throws on `insufficient_scope`. SSE resumption uses GET, which the adapter answers locally. The `_hasCompletedAuthFlow` breaker (`:334`) makes a second 401 throw. The lifecycle does not say what state an authorization is in after the adapter throws (deadline, abort, size cap) before any response. No SDK path re-sends in that case, but the PR-3 plan should make the lifecycle total.
+- **N92** The scope reaches the wire only through `:299` -> `:1038`/`:834`. `fetchToken` passes `clientMetadata.scope` to `prepareTokenRequest` (`:985-989`), so the PR-3 provider must not implement that hook, or the egress table must refuse it.
+- **N93** The cross-check leaves out `auth()`'s own recovery (`auth.js:211-227`). On `InvalidClientError`, `invalidateCredentials('all')` is followed by a dynamic registration and a `saveClientInformation` write inside a governed call, outside activation. The outcome is still UNAVAILABLE, because the identity bump revokes and the redirect throws. The PR-3 plan should state whether the provider implements `invalidateCredentials` and whether registration is refused outside activation.
+- **N94** The refresh x scope trace (`auth.js:376-413`) is correct. In the 401 branch, `_scope` takes the server's scope (`streamableHttp.js:339`), and the authorization-URL check rejects it either way.
+- **N95** The LD25 (f) wrapper does not forward `finishAuth`. Activation has to keep the inner transport to call it.
 
 ## Documentation Drift
 
-Non-VETO advisory. `render_drift_section` on the iteration-13 gate reports: "Declared term 'embedded governance runtime' has no entry in qor\references\glossary.md." This is expected until the LD20 entries land, and the seal blocks on it.
+None new. The `system`-tier gap is reported on #463 under PR-1 (decision 15).
 
 ## Process Pattern Advisory
 
 <!-- qor:veto-pattern-advisory -->
-No repeated-VETO pattern detected in the last 2 sealed phases.
+`veto_pattern.check`: No repeated-VETO pattern detected in the last 2 sealed phases.
 
-## Disposition
+Judge observation: iterations 7, 8 and 9 were all vetoed for the same reason: a remediation was checked against one layer but not the next (SG #367, #369). The owner override 2c8a58bf covers the cycle count.
 
-VETO. `/qor-implement` is not authorized for iteration 13. The owner decides N82. The Governor amends the plan for V59 and V60 and re-runs `/qor-audit` as iteration 14. The Judge did not edit any plan, glossary, workflow or source file, and made no commit, push or dispatch.
+### Next action
+
+Governor: amend the plan text for V61-V63, then re-run `/qor-audit` as iteration 10. `/qor-implement` is not authorized for Phases 2-5.

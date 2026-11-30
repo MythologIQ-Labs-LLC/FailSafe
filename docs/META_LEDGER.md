@@ -38049,3 +38049,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for PR-1 plan iteration 13 (#463) by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). V57 closed: a Judge re-run of strict seal Step 4.7 with the iteration-13 candidate entries in a temporary relative-path glossary passes at standard (drift and cross-doc empty), fails S2 without them and S1 at system; every referenced_by file and home is true once ARCHITECTURE_PLAN.md step 6 is reworded (docs/* lies outside the strict scan). V58 closed: one comment on open issue #463 plus the seal record is a D3 deliverable, and decision 15 is PR-1 only (program plan lines 151-152 agree). V56 partly closed: host build and validation are consistent with decision 14 as worded, and the guest sha256 recomputation and VSIX-to-head record are present. Two grounds: V59 LD21 says the build and Node-only validation are out of Smart App Control's reach, but the host path executes unsigned esbuild.exe (vsce prepublish) and, when on PATH, unsigned unzip.exe (validate-vsix), which SAC evaluates and currently allows by reputation, and the measured SEAL-PR1 evidence is not cited; V60 the real-artifact checks line still names no host, as V56 required. Notes N82-N90 (N82: Step 0.5 session-total escalation fired, signature ebde687b6b884205, count 3; no override recorded; the owner decides). /qor-implement not authorized for iteration 13.
 
 ---
+
+### Entry #1034: GATE TRIBUNAL - plan-v610-463-embedded-governance (iteration 9) VETO
+
+**Timestamp**: 2026-11-30T18:31:01Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0731-e7a823`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` (iteration 9, sha256 6e5fca447aacd51919f21ce50af77fa00499df85d72c3b7da23eb8e95e30032b, equal to plan-iter9.json plan_sha256; baseline main 938ed119, branch HEAD 72736120)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter9.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-26T0731-e7a823/audit-iter9.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `2ef9a34ae07396f2757f7af9bfc8e8de196b051c8ec1fd49a2ebc315e26afee0`
+**Previous Hash**: `32992f1501c9f811395b0a57437b84d9a68e2e80f379957b7be20eff11d4a028`
+**Chain Hash (Merkle seal)**: `78a2c2758955bebf690abb1616777c5f429758afbe9c00d61bb891cb71a99e12`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 9 of the v6.1.0 embedded governance program plan (#463/#668/#679), by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Step 0.5 did not fire; owner override 2c8a58bf stands. V52, V53 and V55 closed: the authorization lifecycle matches the SDK's only tools/call re-send (streamableHttp.js:352; the 403 upscope re-send at :379 is unreachable) and the scope pin covers auth.js:299 -> :1038/:834; every new SDK citation reproduces. Three grounds: V61 the V54 witnesses cannot be produced: qor-logic governance-health has no --format option (cli.py:222-224, 87-90; measured exit 2 usage, so always ERROR), and verify-ledger --post-anchor exit 0 always prints `post-anchor clean (boundary=#N)` and `DISCLOSED_PRE_ANCHOR BREAK` lines (ledger_hash.py:935, 941; measured on this ledger at boundary 382), so the ALLOW witness never holds and is vacuous for a ledger with zero entries; V62 the N71 launch-refused split is absent from T2.10, T4.23 (self-contradictory), Feature Inventory row 568 and the readiness panel; V63 line 152 calls decision 15 the owner's words (N84 upheld), and the Phase 2-5 D4, LD23 and CI clauses cite owner decision 14 as authority for what line 151 calls a planning choice. Notes N91-N95. /qor-implement not authorized for Phases 2-5.
+
+---

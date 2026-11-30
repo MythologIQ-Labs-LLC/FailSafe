@@ -3961,3 +3961,24 @@ The reason was reasoned from the plan's own LD6 (no target interpreter) instead 
 
 ### Remediation Attempted
 None by the Judge, who may not edit plans. Required: amend LD21, the iteration-12 V56 disposition and the real-artifact checks line for V59-V60; the owner decides the session-total escalation (N82); then re-run /qor-audit as iteration 14.
+
+## Failure Entry #372
+
+**Date**: 2026-11-30T18:31:01Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 9 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter9.md; ledger Entry #1034)
+**Failure Mode**: HALLUCINATION (CLI flags and output grammar assumed from a module's source rather than from the entry point actually invoked) with specification-drift (a note's remediation applied to one locked decision but not to its tests, inventory row and UI text; owner-decision provenance misstated)
+
+### What Failed
+Iteration 9 closed V52, V53 and V55 against the installed SDK. But the V54 decision witnesses cite `governance_health.py:310` and `ledger_hash.py:892` and are never run: `qor-logic governance-health` has no `--format` option (exit 2 usage, so ERROR on every call), and `verify-ledger --post-anchor` exit 0 always prints `post-anchor clean (boundary=#N)` and `DISCLOSED_PRE_ANCHOR BREAK` lines, so the "only OK/DISCLOSED lines" ALLOW witness fails on every intact ledger and is vacuous for an empty one. The N71 launch-refused reason exists in LD33 only; T2.10, T4.23, the inventory row and the panel still say blocked-by-policy. Decision 15 is called the owner's words; it is a restatement.
+
+### Why It Failed
+The cross-check went one layer deeper into the SDK but stopped at the qor module function for the CLI: it read the function that prints JSON, not the argparse subparser that the planned command reaches, and read one print statement instead of the whole output path. Test fixtures were to be authored, not captured, so nothing would catch it.
+
+### Pattern to Avoid
+- Before specifying a CLI witness, run the exact planned command on the pinned build and capture every output line, stdout and stderr, for both outcomes and for an empty input.
+- Read the entry point's parser, not only the module the handler delegates to; flags on a module main are not flags on the CLI subcommand.
+- When a note splits one state into two, grep every test, inventory row and UI string that named the old state.
+- Quote owner decisions only where the record quotes them.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V61-V63 and re-run /qor-audit as iteration 10.
