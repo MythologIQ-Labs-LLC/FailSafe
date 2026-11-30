@@ -3899,3 +3899,24 @@ The session seal for #463 PR-1 (draft PR #740). The implementation matches the p
 
 ### Remediation Attempted
 None by the Judge, who may not edit source, plans or governance indexes beyond its own records. Required: amend the plan (owner decision) to resolve the two Step 4.7 errors and the D4 host clause, re-audit, then re-run /qor-substantiate.
+
+## Failure Entry #369
+
+**Date**: 2026-11-30T17:50:23Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 8 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter8.md; ledger Entry #1031)
+**Failure Mode**: HALLUCINATION (remediations verified one at a time, not against each other or one layer deeper into the SDK and CLI) with a least-privilege gap (server-selected OAuth scope)
+
+### What Failed
+Iteration 8 answered V46-V51 with correct, reproducible SDK citations, but four defects sit between or beneath the answers: the V46 in-call refresh relies on the SDK re-sending the same tools/call message after a 401 (streamableHttp.js:352), which the V48 single-use authorization refuses as a replay; the plan pins scope qortara.mcp.read while the SDK chooses scope from WWW-Authenticate or scopes_supported first (auth.js:299) and nothing bounds it; LD33 treats exit codes 1 and 2 as decision-only although qor-logic's CLI exits 1 on any uncaught exception and 2 on argparse errors; and LD23 still runs the real-runtime tests on the host LD33 itself measures as blocked by Smart App Control.
+
+### Why It Failed
+Each VETO ground was closed by a local fix and a test for that fix. The fixes were not composed (refresh path through the new authorizer), the SDK function that consumed the plan's own value (scope) was not read past its call site, an exit code was treated as a contract without checking what else produces it, and a fact the plan newly recorded (the host block) was not propagated to the older locked decision it invalidates.
+
+### Pattern to Avoid
+- After answering several grounds, trace each new control through every other new control on the same request path (retry, refresh, replay).
+- For every value the plan pins (scope, protocol, origin), find where the SDK computes the value actually sent and enforce the pin there.
+- An exit code is a decision contract only if no other path (interpreter crash, argument parser) can produce it; otherwise require a structured witness.
+- When a plan records a new environmental fact, grep its own locked decisions and DoD for clauses that fact falsifies.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V52-V55 and re-run /qor-audit as iteration 9.

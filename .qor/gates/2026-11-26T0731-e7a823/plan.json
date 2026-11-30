@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-11-26T0731-e7a823",
-  "ts": "2026-11-30T17:15:47Z",
+  "ts": "2026-11-30T17:43:34Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-embedded-governance.md",
   "phases": [
     "Reproducible trimmed runtime, launchers, packaging, validation, license, SBOM, target probe (PR-1)",
@@ -234,16 +234,16 @@
     "per-surface Qortara qualification records (native and hosted, independently; LD13)",
     "qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-embedded-governance.md"
   ],
-  "iteration": 7,
-  "supersedes_plan_sha256": "b438aed5ef0937c73914783377aaba5ae187a3ccb0d52a649624f4bd443c25c3",
-  "source_revision": "9ba4c49e61ca093fc38265abd09763a07043d150",
-  "plan_sha256": "47325c4284f3ce878c5578660b44668e42b32d02bdc97a45acbe72560a1bc88b",
+  "iteration": 8,
+  "supersedes_plan_sha256": "47325c4284f3ce878c5578660b44668e42b32d02bdc97a45acbe72560a1bc88b",
+  "source_revision": "82ad8453a6cc3d49ab005d3d5a844cc616cf72f2",
+  "plan_sha256": "687283c71e6db89174dce3839c3e505f100ca92ec885fff5f1e1f925a19f9b15",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-11-30T17:15:47Z"
+    "ts": "2026-11-30T17:43:34Z"
   }
 }
