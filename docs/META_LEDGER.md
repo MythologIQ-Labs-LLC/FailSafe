@@ -38129,3 +38129,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Chain Hash (Merkle seal)**: `ad4bc17807d53204e4cd1a54aedbab8b4e0b31ef4ebf6870a4f98281d8d3e106`
 
 **Decision**: GATE TRIBUNAL VETO for PR-1 plan iteration 16 (#463) by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Step 0.5 did not fire; owner override 925402bb (session-total escalation declined) is noted and not re-escalated. V65 closed (designation sentence deleted; failsafe-qual is the only evidence VM). V67 closed: Export-VMSnapshot (-Name, -VMName, -Path), Import-VM Copy set (-Copy, -GenerateNewId and all four destination paths; outputs VirtualMachine, so VMId is capturable), Rename-VM -VM (Get-VM -Id) and the uniqueness check all exist as used; the toolchains checkpoint state is Off with 0 adapters, so the copy arrives Off; the chain is 38.2 GB and C: has 506.2 GB free. V66 closed in LD21 only. N101 closed (gate ci_commands). One ground: V68 the decision-16 annotation (line 150, unchanged) still says the credential copy is the owner's own step, contradicting LD21 and the V66 disposition. Notes N106-N109. /qor-implement not authorized for iteration 16.
+
+---
+
+### Entry #1038: GATE TRIBUNAL - plan-v610-463-pr1-embedded-runtime (iteration 17) PASS
+
+**Timestamp**: 2026-11-30T19:10:26Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 17, sha256 5074b21fb9a1a2fb09e211bc4bd38c4f0968d297ea587c7b2db719eccf1ddda8, equal to plan-iter17.json plan_sha256; baseline main 938ed119, branch HEAD bac645d2)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter17.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/audit-iter17.json` (target_content_hash = plan sha256)
+
+**Content Hash**: `aa377a6b21c831b9dc8a284d701816609163e212bc1c3063f46c0a68937ef585`
+**Previous Hash**: `ad4bc17807d53204e4cd1a54aedbab8b4e0b31ef4ebf6870a4f98281d8d3e106`
+**Chain Hash (Merkle seal)**: `9f352a595507fcf929cc3e4005666a85e9a06c5a49f503d21e268c5200fe1c78`
+
+**Decision**: GATE TRIBUNAL PASS for PR-1 plan iteration 17 (#463) by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Step 0.5 did not fire; owner override 925402bb (session-total escalation declined) is noted and not re-escalated. V68 closed: the decision-16 note now matches LD21 (the agent byte-copies the DPAPI credential file and never reads, types, prints or decrypts the password outside Connect-QualVm.ps1); no statement giving the copy to the owner remains. N106-N108 closed in LD21; N109 unchanged. Final end-to-end consistency pass: the credential step, failsafe-qual as the only evidence VM, hosts per step, D3, D4, LD17, LD20, LD21, decisions 14-16, the CI Commands and the gate payload (terms, doc_tier standard, boundaries, ci_commands) agree. Read-only Hyper-V re-check: failsafe-qual absent, ggcore-qual checkpoints fresh-os and toolchains Off, one credential file name, C:\Hyper-V absent, 506.2 GB free. Notes N110-N113 (unhosted CI lines, history anachronism, unchanged lint WARNs, implement-record bindings). /qor-implement authorized for iteration 17.
