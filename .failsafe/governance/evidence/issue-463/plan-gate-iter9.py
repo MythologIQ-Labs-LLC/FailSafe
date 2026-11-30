@@ -8,8 +8,7 @@ B = "docs/architecture/integrations/governance-provider.md"
 fit = lambda eid, op, tp, td: {"entry_id": eid, "operation": op, "test_path": tp, "test_descriptor": td}
 import re
 _t = open(p, encoding="utf-8").read()
-_sec = _t.split("## CI Commands", 1)[1].split("
-## ", 1)[0]
+_sec = _t.split("## CI Commands", 1)[1].split(chr(10) + "## ", 1)[0]
 CI = [m.group(1).strip() for m in re.finditer(r"^- (.+)$", _sec, re.M)]
 assert CI, "no CI commands"
 payload = {"ts": shadow_process.now_iso(), "plan_path": p,
