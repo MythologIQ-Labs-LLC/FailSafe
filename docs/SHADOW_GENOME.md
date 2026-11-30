@@ -4002,3 +4002,23 @@ The owner's informal offer of "several VMs at various snapshots" was folded into
 
 ### Remediation Attempted
 None by the Judge, who may not edit plans. Required: amend LD21 for V64 and re-run /qor-audit as iteration 15.
+
+## Failure Entry #374
+
+**Date**: 2026-11-30T19:00:00Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 15 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter15.md; ledger Entry #1036)
+**Failure Mode**: specification-drift and infrastructure-mismatch (a remediation added new text but left the cited text in place, paraphrased an owner decision against its words, and named cmdlets without walking their effects)
+
+### What Failed
+Iteration 15 added a faithful clone clause for owner decision 16 but kept the V64 sentence ("an existing project's VM is used only from a checkpoint the owner names") in the same LD21. It annotated the owner's "You copy its saved credential" as "the owner's own step". It named Export-VMSnapshot and Import-VM -Copy -GenerateNewId as producing "failsafe-qual" in "a new FailSafe folder", but Import-VM has no name parameter and defaults to the host's Hyper-V paths, so the clone first appears as a second VM named ggcore-qual.
+
+### Why It Failed
+The remediation was written additively, without deleting the cited sentence. The credential step was reconciled to the skill's default rule rather than to the owner's explicit direction. The cmdlet sequence was not walked to its resulting VM state.
+
+### Pattern to Avoid
+- When closing a ground, delete or rewrite the cited text itself; adding a contradicting clause beside it does not close it.
+- Never annotate an owner quote with a reassignment it does not contain; ask for a new decision instead.
+- For infrastructure operations, walk each cmdlet to the resulting state (name, IDs, paths) and address shared-name objects by ID.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend LD21 and the decision-16 annotation for V65-V67 and re-run /qor-audit as iteration 16.
