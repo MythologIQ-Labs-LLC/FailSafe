@@ -37907,3 +37907,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for #463 PR-1 after audit PASS L3 (Entry #1025). Commit 4ede0c14: the reproducible embedded Qor-logic 0.176.1 runtime (lock with all 8 manifest digests reproduced on this host), license reconciliation under the #463 grant, CycloneDX SBOM, THIRD_PARTY_NOTICES.md, PE and sh launchers with inherited isolation, opt-in --with-runtime packaging, VSIX runtime validation, the 13-step probe and the release block (owner decision 9), plus the protected release.yml and native-vsix-qualification.yml edits. Evidence: test:node 1269 pass 0 fail; vscode-test 6232 passing 0 failing; real win32-x64 VSIX 15.5 MB validates and passes probe 13/13. Outstanding: owner-dispatched 8-leg qualification run, independent seal, exact-head CI and owner GO. This entry is not a seal, merge or release.
 
 ---
+
+### Entry #1027: GATE TRIBUNAL - plan-v610-463-pr1-embedded-runtime (iteration 11) PASS
+
+**Timestamp**: 2026-11-30T17:06:44Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 11, sha256 c1a5893efc32fd1e921c1a4a93467562a5112b5288bd469ff9dafe8397034db2, equal to plan-iter11.json plan_sha256; branch HEAD 1f7e5c44)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter11.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/audit-iter11.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `be7acbb48e9848d2a3d26b7ca37b609ae09f03b161ef69458f537b58e4753737`
+**Previous Hash**: `b5f4e5048fc63ee7deebc60a94432816fca257365d12097478cb60c273abc4f0`
+**Chain Hash (Merkle seal)**: `149beedeb7952cb41773aa5aa7c448a4944e04331be10d280340face85231ffc`
+
+**Decision**: GATE TRIBUNAL PASS for iteration 11 of the standalone PR-1 plan of #463 (owner decision 12, LD19, T1.25), by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Scope limited to the amendment; decisions 1-11 and iteration-10 content byte-unchanged. LD19 truth table verified: the lookup if (event != dispatch || !inputs.qualification_only) runs on push (inputs null; precedent release.yml:56), on an omitted or false dispatch, and skips only on true; the scope step is its exact complement; inputs.* is boolean, the string form github.event.inputs would have skipped on every default dispatch and T1.25 pins the exact strings. No release-eligibility path: release.yml:115 guard unconditional with default checks history,vscode,openvsx,release (release-artifacts-cli.cjs:54), history reads only release.yml runs (release-github.cjs:162,173), artifacts only from its own vsix-targets; LD15 block and production environments untouched. No new trigger type or concurrency, permission, runner or timeout change. T1.25 is a functionality test feasible with js-yaml in test:node. The two new grep-lint WARNs (native-vsix-qualification.yml:95, docs/RELEASE_RECOVERY.md:101) reproduce by hand: lint false positives. Notes N49-N53 (concurrency cancel interplay, 6.0.13-labeled rehearsal artifact, grep-lint, evaluator fidelity, no duplicate-gate residue). /qor-implement authorized for the amendment; protected workflow edit needs owner GO at merge.
+
+---
