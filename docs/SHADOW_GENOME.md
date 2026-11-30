@@ -4022,3 +4022,24 @@ The remediation was written additively, without deleting the cited sentence. The
 
 ### Remediation Attempted
 None by the Judge, who may not edit plans. Required: amend LD21 and the decision-16 annotation for V65-V67 and re-run /qor-audit as iteration 16.
+
+---
+
+## Failure Entry #375
+
+**Date**: 2026-11-30T20:00:00Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 16 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter16.md; ledger Entry #1037)
+**Failure Mode**: specification-drift (a remediation fixed one of the two cited locations and left the other contradicting it)
+
+### What Failed
+V66 required restating both LD21 and the decision-16 annotation as the owner worded them. Iteration 16 rewrote LD21 (the agent byte-copies the DPAPI credential file) but left the annotation under the owner's quote unchanged: "The credential copy is the owner's own step (LD21); the agent never handles the password." The V66 disposition claims closure.
+
+### Why It Failed
+The remediation edited the long operative clause and did not re-read the short annotation that the same ground named. The disposition was written from the intended change, not from the diff.
+
+### Pattern to Avoid
+- When a ground names several locations, diff each one before writing the disposition.
+- An annotation directly under an owner quote must match the operative clause it points to; grep the plan for every statement of the same step.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: replace or delete the decision-16 annotation for V68 and re-run /qor-audit as iteration 17.

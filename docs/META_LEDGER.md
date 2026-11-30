@@ -38109,3 +38109,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Chain Hash (Merkle seal)**: `9c787989cdd6b0f885d9eaec70b13081ed980514720eb676b606bac98526160a`
 
 **Decision**: GATE TRIBUNAL VETO for PR-1 plan iteration 15 (#463) by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Step 0.5 did not fire; owner override 925402bb (session-total escalation declined) is noted and not re-escalated. Decision 16 (clone ggcore-qual's toolchains checkpoint as failsafe-qual) is quoted verbatim and not reopened; read-only Hyper-V inspection confirms the source has zero adapters, no GPU partition, Secure Boot on and a toolchains checkpoint (2026-11-23, parent fresh-os). Three grounds: V65 LD21 still carries the exact V64 sentence permitting an existing project's VM from an owner-named checkpoint, contradicting decision 16 and the skill; V66 the plan reassigns decision 16's credential copy ("You copy") to the owner, against the quoted words, although a byte copy of the DPAPI file never reads the password; V67 Import-VM cannot set a name, so the clone is a second VM named ggcore-qual with no rename-by-VMId step, no explicit FailSafe destination paths, and an uncited "export only reads" claim. N96-N100 dispositions verified (gate ci_commands not updated, N101). Notes N101-N105. /qor-implement not authorized for iteration 15.
+
+---
+
+### Entry #1037: GATE TRIBUNAL - plan-v610-463-pr1-embedded-runtime (iteration 16) VETO
+
+**Timestamp**: 2026-11-30T20:00:00Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 16, sha256 472c3bbae12b5493baddc402908ebe826e0745c6bba3c22d0b4a6bf9743ea4da, equal to plan-iter16.json plan_sha256; baseline main 938ed119, branch HEAD 7a63bd02)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter16.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/audit-iter16.json` (target_content_hash = plan sha256)
+
+**Content Hash**: `2713b92a392346897cabe9aec66726b7916dadf2044b3623bc02d4285cb9592f`
+**Previous Hash**: `9c787989cdd6b0f885d9eaec70b13081ed980514720eb676b606bac98526160a`
+**Chain Hash (Merkle seal)**: `ad4bc17807d53204e4cd1a54aedbab8b4e0b31ef4ebf6870a4f98281d8d3e106`
+
+**Decision**: GATE TRIBUNAL VETO for PR-1 plan iteration 16 (#463) by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Step 0.5 did not fire; owner override 925402bb (session-total escalation declined) is noted and not re-escalated. V65 closed (designation sentence deleted; failsafe-qual is the only evidence VM). V67 closed: Export-VMSnapshot (-Name, -VMName, -Path), Import-VM Copy set (-Copy, -GenerateNewId and all four destination paths; outputs VirtualMachine, so VMId is capturable), Rename-VM -VM (Get-VM -Id) and the uniqueness check all exist as used; the toolchains checkpoint state is Off with 0 adapters, so the copy arrives Off; the chain is 38.2 GB and C: has 506.2 GB free. V66 closed in LD21 only. N101 closed (gate ci_commands). One ground: V68 the decision-16 annotation (line 150, unchanged) still says the credential copy is the owner's own step, contradicting LD21 and the V66 disposition. Notes N106-N109. /qor-implement not authorized for iteration 16.
