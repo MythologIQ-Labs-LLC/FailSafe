@@ -36711,3 +36711,860 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: SESSION SEAL for the v6.0.13 release, plan-v6013-release-governance.md iteration 1 (content hash = the audited plan at S; independent PASS #967). Reality = Promise, with disclosures. Sealed commit S 589b515734182a0b94b0713e7557eac123b0fb29 on release/v6.0.13-rc1 (PR #663), base main 23e254d956f83b12d336df649301b85d927c0d5f; sealed scope v6.0.12..589b515734182a0b94b0713e7557eac123b0fb29; FailSafe/extension subtree 6263c6d041643e1d84e0ee0fd3cab2c146327b41. Every planned change exists and was qualified at S: version 6.0.13; CHANGELOG [6.0.13] identical in both files; the What's New and Current Release markers; the corrected Continue and Aider README rows; SYSTEM_STATE, BACKLOG, COMPONENT_HELP and PROCESS_GUIDE markers; release-neutral Continue and Aider catalog hints. The only shipped behaviour change since v6.0.12 is the Statewright website handoff (#652, PASS #946). Local qualification at S on the owner workstation: tsc and eslint clean; test:node 1146 pass with only the junction-caused bundleDeps failure; test:ui 263 passed; docs 145 of 145; g4 163 of 163; release-gate preflight 9 of 9; docs coherence passed; local eight-target rehearsal build, all eight VSIX validated, with the branded FailSafe-v6.0.13-Release-Notes.pdf (sha256 fbdb6684e807bc722f8f06cfd0b3e76aa75f1c38c2533d9f9d10516c084885b7), rehearsal SHA256SUMS.txt sha256 f4b3898bdc6a781667c2132e876c686689c8e7524d73a4a3650b3ebf72f19db9; these rehearsal bytes are not the release artifacts, which the tag workflow builds from M. Pre-seal G4 inputs on main and in S: owner certificate tools/g4/keys/a50c00715e7275a86fad338c80ceacd161da02bdf2b75c60b1082eb518265d8b.cer (PASS #966), FreeTSA root and single-root policy (PASS #958), archived CRL valid to 2027-09-18, revocations.json version 1, the TPM scripts as fixed by #666 (PASS #965), the verifier (PASS #963). Commits after S may touch governance paths only, plus exactly one genesis checkpoint g4-000001 attesting this seal-record commit R, created only after separate owner authorization, its head retained offline by the owner before it is committed. Disclosures: #660, #505, #476, #475 and #463 remain open and are listed as known limitations; #659 is not included; the CHANGELOG and README statement that the release ledger is witnessed becomes true only after genesis, and the release must not be tagged if G4 is not completed. Prior VETOs #956 to #962 and #964 remain on record. Publication is not authorized: tagging and publication require the release verification on H and M with owner-held trust inputs, the rule suite result=pass, and a separate explicit owner release GO.
 
 ---
+
+### Entry #969: RELEASE - FailSafe v6.0.13 published (tag 62a28fc1 -> 26c1161a, run 43337880053)
+
+**Timestamp**: 2026-11-13T01:13:25Z
+**Phase**: RELEASE
+**Author**: Judge
+**Session**: `2026-11-12T2324-8d58c3`
+**Risk Grade**: L2
+**Verdict**: PUBLISHED
+**Target**: `v6.0.13` -> `26c1161adc440c00ee29c6b053bb5953d27e8a38`
+**Report**: published `SHA256SUMS.txt` (GitHub Release v6.0.13), copy at `.failsafe/governance/evidence/v6013-release/published/SHA256SUMS.txt`
+**Gate**: release run 43337880053
+
+**Content Hash**: `b9f8d9355fe10fa6f94446139d4de3580b935f96b5945d62c5825c91fa4f4dc0`
+**Previous Hash**: `ea8c9230b102faa6074b4543bdf8a537a8a5fd977adf908660f65f0170aecc54`
+**Chain Hash (Merkle seal)**: `9aecdbf5f3650ebce54675fbdccfecc2874347076821883cbe892081c367ffc9`
+
+**Decision**: RELEASE RECORD for FailSafe v6.0.13. Owner release GO 2026-11-12. Annotated tag v6.0.13 object 62a28fc12679a816d8a3307a280d6aa0b8421140 on release commit M 26c1161adc440c00ee29c6b053bb5953d27e8a38 (parents 23e254d9 and qualified head H a7839b75; M tree equals H tree 89dee954; FailSafe/extension subtree 6263c6d041643e1d84e0ee0fd3cab2c146327b41 equals sealed S 589b5157). Rule suite 5085534132 for 23e254d9 -> 26c1161a: result=pass. Release run 43337880053: SemVer gate, Build & Test, Publish to VS Code Marketplace, Publish to Open VSX and Create GitHub Release all succeeded; production environment approved by the owner. GitHub Release https://github.com/MythologIQ-Labs-LLC/FailSafe/releases/tag/v6.0.13 published 2026-11-13T01:09:48Z with eight VSIX targets, FailSafe-v6.0.13-Release-Notes.pdf (sha256 1b179d725f37e113fa35b9f3d804326636cd27fcc2ca345dfb26c46e06b30c80) and SHA256SUMS.txt (sha256 b9f8d9355fe10fa6f94446139d4de3580b935f96b5945d62c5825c91fa4f4dc0, the content hash of this entry). Verified on the owner workstation: all nine published files match SHA256SUMS.txt; every VSIX reports version 6.0.13, carries the v6.0.13 README markers and only its own target's native prebuild; verify-release-provenance reported 16 of 16 marketplace packages (VS Code Marketplace and Open VSX, all eight targets) byte-identical to the published set, independently of the release run, which reported the same. No GitHub artifact attestation exists or is claimed. G4: first witnessed release; owner key FailSafe-G4-Ledger-Witness, certificate fingerprint a50c00715e7275a86fad338c80ceacd161da02bdf2b75c60b1082eb518265d8b; genesis g4-000001 attesting seal record R 9defb9510ffd91e405ffb108d34f33594fc36e8c, trusted head g4-000001:8089c1827434dda60d6ed485e708fce755b8b17e3976c5fbbe1b722dcb14edc4, FreeTSA token 2026-11-13T00:01:49Z; release-mode verification PASS OK with no limitation on fresh full clones of H and M using the owner's independently retained values, which verifiers must take from an independent source, not from this entry. Native darwin-arm64 load qualified by supplementary run 43336186066 on macos-15-arm64 for the identical extension subtree; the cancelled original job on H is not recorded as passed; #669 stays open. Record: .failsafe/governance/evidence/v6013-release/published/POST_PUBLICATION_RECORD.md.
+
+---
+
+### Entry #970: GATE TRIBUNAL - plan-707-voice-dependency-isolation (iteration 1) VETO
+
+**Timestamp**: 2026-11-23T03:54:10Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-23T0340-d5e334`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-707-voice-dependency-isolation.md` (iteration 1, sha256 283c74365940e83fa321a3c6606eb1d0b08d36e5b9835fa71dead7e605f0fc60)
+**Report**: `.failsafe/governance/evidence/issue-707/AUDIT-PLAN-iter1.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-23T0340-d5e334/audit-iter1.json`
+
+**Content Hash**: `d8918b322d732d117a27606930e75c385a24826af64fe90ec581c10f1115ac1b`
+**Previous Hash**: `9aecdbf5f3650ebce54675fbdccfecc2874347076821883cbe892081c367ffc9`
+**Chain Hash (Merkle seal)**: `2ab41b3864fe196e163c5500e13bbdbf96d5b74bedd4549424693f7132ee8949`
+
+**Decision**: GATE TRIBUNAL VETO for plan-707-voice-dependency-isolation.md iteration 1 (PR #712 head a465bd85249862a9e355ad584a338ca6fc9aeb25, merge base 0c0e30e042f628455c2a7f4d1287b5efd9d3ecfc, plus fix.patch sha256 2ff29ced70c74795f0c3a9c0393a710c201308b78315ff41fe69ddd07ada8458), by a fresh-context independent auditor, solo mode; risk grade L3. Eight grounds. V1 test-failure: the patch test "refused without reading" counts io.openSync on a copied fs object, cannot see io.readFileSync, and a mutant restoring the unbounded read before the size check still passes it. V2 coverage-gap: verify:voice-pins exits 1 at head on a default Windows checkout (core.autocrlf=true, no .gitattributes rule for the vendor assets; piper.min.js and transformers.min.js check out CRLF), and no CI command or DoD item runs it. V3 coverage-gap: package-voice-pack.cjs failure cleanup accepts only X.Y.Z (line 64) while readVersion accepts prereleases (line 84); untested. V4 razor-overage: vendor-voice.cjs main nesting 4 is kept, a 44-line test body (603-646) is moved verbatim, and LD5 is incomplete. V5 specification-drift: the exclusion says bundle.cjs is untouched, but the planned diff grows it from 313 to 323 lines. V6 orphan-file: scripts/vendor-piper.cjs has no remaining caller. V7 coverage-gap: the Phase 2 proof compares test names only, 7 of 28 tests are pending on Windows, and no POSIX run is required. V8 specification-drift: the patch refuses an empty existing asset that bundle.cjs:38 tells the operator to repair with vendor:voice; undisclosed. Verified clean: all LD citations reproduce; git apply --check passes; SHA-512 pins match the live registry tarballs; the lock is consistent (npm ls offline) with no onnxruntime, sharp or @img entries; the patched suite passes on Windows (23 passing, 7 pending with bsdtar); the red run fails as planned. Required next actions: Governor amends the plan (V1, V3, V5, V7, V8); /qor-debug (V2); /qor-refactor (V4); /qor-organize (V6); re-run /qor-audit.
+
+---
+
+### Entry #971: GATE TRIBUNAL - plan-707-voice-dependency-isolation (iteration 2) VETO
+
+**Timestamp**: 2026-11-23T04:06:37Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-23T0340-d5e334`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-707-voice-dependency-isolation.md` (iteration 2, sha256 c27e11615904a7294f5347452a3608afd286b0772caba26fb2ce36569c40bc82)
+**Report**: `.failsafe/governance/evidence/issue-707/AUDIT-PLAN-iter2.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-23T0340-d5e334/audit-iter2.json`
+
+**Content Hash**: `cb39080f3cebba200146787bc63661d68b437fb6694bc596bf589f9053d4b585`
+**Previous Hash**: `2ab41b3864fe196e163c5500e13bbdbf96d5b74bedd4549424693f7132ee8949`
+**Chain Hash (Merkle seal)**: `4ff8115bb0a67c152fc5a344da777a1492c1bf0fa207994d82a21a1190663295`
+
+**Decision**: GATE TRIBUNAL VETO for plan-707-voice-dependency-isolation.md iteration 2 (PR #712 head a465bd85249862a9e355ad584a338ca6fc9aeb25, merge base 0c0e30e042f628455c2a7f4d1287b5efd9d3ecfc, plus fix.patch sha256 2ff29ced70c74795f0c3a9c0393a710c201308b78315ff41fe69ddd07ada8458), by a fresh-context independent auditor (Option B), solo mode; risk grade L3. Iteration 1 grounds answered and verified by execution: V1 (a scratch model of the Phase 1b assertion passes on the patched source and fails under the recorded mutation and at the baseline), V2 (in a core.autocrlf=true scratch clone the -text rule yields w/lf attr/-text, git check-attr prints text: unset for all 8 paths, and vendor-voice.cjs --verify exits 0), V4, V6 (LD10 empty). Four grounds remain. V1 test-failure: the planned prerelease cleanup test (missing asset) passes on the unfixed baseline, because package-voice-pack.cjs:41-42 removes stale artifacts before the line-116 failure (executed at a465bd85); the changed catch-path branch (62-72) is never reached. V2 specification-drift: the boundary claims the build message tells the operator to remove an over-75-MiB asset, but the moved check (bundle.cjs:37) has no upper bound and no oversized test is planned. V3 coverage-gap: the Linux run that is the sole evidence for 7 symlink tests and C1's Linux half has no named source; the host has no WSL or Docker, and plan:34 excludes CI as native acceptance; C1's Linux verify:voice-pins is not in the DoD. V4 specification-drift: bundle.cjs main must be at most 93 lines, it is measured at 94, and Phase 2 prescribes only a call substitution. All LD1-LD10 citations reproduce; the Entry #970 chain recomputes. Required next action: Governor amends the plan text (V1-V4) and re-runs /qor-audit.
+
+---
+
+### Entry #972: GATE TRIBUNAL - plan-707-voice-dependency-isolation (iteration 3) PASS
+
+**Timestamp**: 2026-11-23T04:21:43Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-23T0340-d5e334`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-707-voice-dependency-isolation.md` (iteration 3, sha256 6191b7a3218fd639b0925ceffcb0e00f65a58ea9ce48176f5470a520776bfbe7)
+**Report**: `.failsafe/governance/evidence/issue-707/AUDIT-PLAN-iter3.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-23T0340-d5e334/audit-iter3.json` (singleton `audit.json` identical)
+
+**Content Hash**: `90b1c15fd3bbed068fc6380ff95536660942de5e8752f90816c421a3ab75c1ac`
+**Previous Hash**: `4ff8115bb0a67c152fc5a344da777a1492c1bf0fa207994d82a21a1190663295`
+**Chain Hash (Merkle seal)**: `8cd8b4b6f0859b44d559f2df0f6a11309604fa9bd3e9b35a6991880495b9d2c8`
+
+**Decision**: GATE TRIBUNAL PASS for plan-707-voice-dependency-isolation.md iteration 3 (PR #712 head a465bd85249862a9e355ad584a338ca6fc9aeb25, merge base 0c0e30e042f628455c2a7f4d1287b5efd9d3ecfc, plus fix.patch sha256 2ff29ced70c74795f0c3a9c0393a710c201308b78315ff41fe69ddd07ada8458), by a fresh-context independent auditor (Option B), solo mode; risk grade L3. All iteration 2 grounds answered and checked by execution or recomputation. V1: a scratch model of packageVoicePack(repoRoot, run) removes the partial 6.1.0-rc.1 archive, leaves it when the baseline stable-only guard is restored (test fails), passes 6.1.0 both ways, and its CLI path reproduces the baseline producer and stale-repack results. V2: assertCommittedVoiceAssets refuses assets over MAX_ASSET with the remove-then-revendor message; a 75 MiB+1 truncated file stats as a regular oversized file; the largest committed asset is 46656168 bytes. V3: LD11 run 44988318243 (merge of a465bd85 into its merge base) lists 28 vendor and 11 packaging tests passing, none pending; LD12 run 44694011230 (head 22fc2837 = 7278ffdc plus a CI-only workflow step, conclusion cancelled after the verify step succeeded) used pins and verify functions byte-identical to a465bd85, with six identical asset blobs; PR Full Test runs on draft PRs, so the post-split source exists. V4: bundle.cjs:139 is inside main (94 lines), so removing it gives 93. Phases 1, 1b and 1c are unchanged; no iteration 1 answer regressed. LD1-LD12 re-walked and reproduced; Entries #970 and #971 recompute. Notes: N1 Windows pending count is 11, not 9; N2 LD12 record imprecise; N3 plan:14 still says 314; N4 LD11 is pre-patch (28, not 30). Binding implementation conditions C1-C8 (Linux record identities, post-split log record, helper digest unit, single repoRoot trusted root and cleanup ordering, LD1 refusal, non-vacuous prerelease test, bundle wiring record, exact Windows pending set). Next: /qor-implement.
+
+---
+
+### Entry #973: IMPLEMENT - plan-707-voice-dependency-isolation (iteration 3); not sealed
+
+**Timestamp**: 2026-11-23T05:26:06Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-11-23T0340-d5e334`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-707-voice-dependency-isolation.md` (iteration 3, sha256 6191b7a3218fd639b0925ceffcb0e00f65a58ea9ce48176f5470a520776bfbe7)
+**Report**: `.failsafe/governance/evidence/issue-707/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-23T0340-d5e334/implement.json`
+
+**Content Hash**: `a701b695710c3cab25ae22fefff312e35e3bd641a061875505ff87c285b86de8`
+**Previous Hash**: `8cd8b4b6f0859b44d559f2df0f6a11309604fa9bd3e9b35a6991880495b9d2c8`
+**Chain Hash (Merkle seal)**: `77d3bfc13666326cd8d9f9afd8bc18021c3fe09f828bb55075195a8ea9d78108`
+
+**Decision**: IMPLEMENT record for plan-707 iteration 3 after independent PASS L3 Entry #972; the iteration 1 and 2 VETOs (Entries #970, #971) stand. Commits 477955a7, 3d73c539, 4c49f98c, 04c69c85, b7c3cd0b on fix/707-isolate-optional-voice-vendoring over audited source a465bd85. Phase 1 applied fix.patch verbatim (sha256 2ff29ced70c74795f0c3a9c0393a710c201308b78315ff41fe69ddd07ada8458) after the LD1 checks. Phase 1b: the strengthened oversized-asset test fails under the recorded readFileSync mutation and against the baseline source. Phase 1c: .gitattributes -text for the piper and whisper vendor directories; check-attr red then green; verify:voice-pins exit 0 on Windows. Phase 2: vendor-voice split into four modules plus the CLI, tests into five files plus support; body-digest inventory 30 names, 29 test and 3 helper digests equal, one declared exception; packageVoicePack(repoRoot, run) seam with prerelease cleanup (red, green, guard mutation fails); assertCommittedVoiceAssets refuses oversized assets; vendor-piper.cjs deleted. Razor: every Phase 2 file at most 198 lines, no function or test body over 40, bundle.cjs main 93 and file 297. Windows focused run 36 passing, 11 pending (the 11 win32-skipped tests), 0 failing. Full gate: lint 0 errors, test:ui 264, build:package 6 assets, test:node one fixed citation and the pre-existing g4Witness failure, npm test 4 Windows-host timeouts in #532 suites that #712 does not touch. Outstanding: condition C2 (post-split Linux run) and substantiation. This entry is not a seal, merge or release.
+
+---
+
+### Entry #974: SUBSTANTIATE - plan-707-voice-dependency-isolation (iteration 3) VETO; not sealed
+
+**Timestamp**: 2026-11-23T06:10:24Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-11-23T0340-d5e334`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Entry ID**: `95ae924f0724`
+**Target**: PR #712, origin/main 0c0e30e042f628455c2a7f4d1287b5efd9d3ecfc ... f4251d8908e27d5ad088a7150b21d1c69afe7521, against `.failsafe/governance/plans/plan-707-voice-dependency-isolation.md` (iteration 3, sha256 6191b7a3218fd639b0925ceffcb0e00f65a58ea9ce48176f5470a520776bfbe7)
+**Report**: `.failsafe/governance/evidence/issue-707/SUBSTANTIATE.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-23T0340-d5e334/substantiate.json` (verdict FAIL)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1
+
+**Content Hash**: `d53edc5973afd55701d2a066fb637c2ff335a6c6c570e1163bddf389a83a7f77`
+**Previous Hash**: `77d3bfc13666326cd8d9f9afd8bc18021c3fe09f828bb55075195a8ea9d78108`
+**Chain Hash (Merkle seal)**: `81dba9657d2bff4d9e45f4ebf07d016ca75f9472e038228cab33d26cb964467e`
+
+**Decision**: SUBSTANTIATE VETO for plan-707 iteration 3 (PASS #972, IMPLEMENT #973), by a fresh-context independent Judge; the session is NOT sealed. Reality matches Promise for the #707 change, verified by execution. fix.patch (sha256 2ff29ced70c74795f0c3a9c0393a710c201308b78315ff41fe69ddd07ada8458, archive 89e9f70ac7ed174941c9c05630595b937663a7f967fb2f7180733233373e5377) applied to the a465bd85 blobs is blob-identical to 477955a7. Phase 1b, prerelease and oversized-bound mutations each fail their test, and the baseline red run fails. The TS-AST body digests give 30 names, 29 equal test bodies, the 1 declared exception with its assertion lines unchanged, and 3 equal helpers. Every #712 function and test body is 40 lines or fewer with nesting at most 3; bundle.cjs main is 93 and the file is 296 lines. Focused Windows run: 36 passing, 11 pending (exactly C8), 0 failing. verify:voice-pins exits 0 on Windows. Lint has 0 errors. Local test:node: 1160 pass and 1 fail, the pre-existing g4Witness full-clone premise, which passes on the depth-1 CI checkout. C2: run 45118465441 at f4251d89 checked out merge f01c36c9 (parents 0c0e30e0 and f4251d89, tree equal to the head tree) and ran 35 vendor and 12 packaging tests, all passing and none pending; the extension host ran 6215 passing and 15 pending, and the two #532 suites passed 10/10 and 71/71. Conditions C1-C8 are met. The intent lock is VERIFIED. Ledger post-anchor is clean, and the #970-#973 hashes recompute. Blocking (S1): skill Step 4.7 strict doc_integrity raises ValueError, an ABORT with no waiver path: the 'Vacuous pass' glossary home (qor/references/glossary.md:111) names a gitignored RESEARCH_BRIEF that is absent on this host. This is pre-existing at origin/main and was flagged by audit #972, and it is the only 4.7 error. Disclosed: publication_boundary_lint rc 1 (528 at origin/main; #712 records add 9 generic OS-path findings); the secret_scanner pre-existing ledger fixture will block a staging that includes META_LEDGER.md unless the fixture token is allowlisted; doc currency WARN (README/CHANGELOG, no release in scope); UNPLANNED: docs/architecture/integrations/acp-devin.md citation rebind in 04c69c85, forced by the bundle.cjs line shift and verified by FX1003; planned files missing: none; Step 7.5/7.6/9.5.5 SKIP (no root version manifest; the plan forbids bump, tag or release). Required next action: point the glossary home at an existing tracked file (recorded as UNPLANNED), prepare the allowlist, and re-run /qor-substantiate. No commit, tag, release or PR state change was made.
+
+---
+
+### Entry #975: SESSION SEAL - plan-707-voice-dependency-isolation (iteration 3)
+
+**Timestamp**: 2026-11-23T06:38:28Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-11-23T0340-d5e334`
+**Risk Grade**: L3
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Entry ID**: `e40d415e2c32`
+**Plan**: `.failsafe/governance/plans/plan-707-voice-dependency-isolation.md` (iteration 3, sha256 6191b7a3218fd639b0925ceffcb0e00f65a58ea9ce48176f5470a520776bfbe7; audit PASS #972, implement #973, substantiate VETO #974)
+**Target**: PR #712, origin/main 0c0e30e042f628455c2a7f4d1287b5efd9d3ecfc ... 6c7f8b2292ec32859eb6aaedb69b36c9ec2c0f47, plus the supplied bounded-read patch
+**Report**: `.failsafe/governance/evidence/issue-707/SUBSTANTIATE-iter2.md`
+**Gate**: `.qor/gates/2026-11-23T0340-d5e334/substantiate.json` (iteration 2, verdict PASS)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1, RV.1.2
+**Feature Inventory**: Total: 805 / verified: 765 / unverified: 0 / n/a: 40
+**Newly unverified**: none (no prior snapshot under .qor/feature_index_snapshots, so the regression diff cannot run)
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `6191b7a3218fd639b0925ceffcb0e00f65a58ea9ce48176f5470a520776bfbe7`
+**Previous Hash**: `81dba9657d2bff4d9e45f4ebf07d016ca75f9472e038228cab33d26cb964467e`
+**Chain Hash (Merkle seal)**: `b9571093ac543c0e291850bfe05627da2e4e2e8cfbd584a68a60c9f031413510`
+
+**Decision**: SESSION SEAL for plan-707 iteration 3, by a fresh-context independent Judge, at a /qor-substantiate re-run after the #974 VETO. Reality = Promise, with disclosures. The only #974 blocking ground (S1) is closed: strict doc_integrity (skill Step 4.7) passes on the real worktree with no placeholder, and reverting only qor/references/glossary.md:111 in a scratch export reproduces exactly the S1 ValueError. Source and tests are unchanged since f4251d89 (git diff f4251d89 HEAD touches no path under FailSafe/), so C2 holds: PR Full Test run 45118465441 at f4251d89 checked out merge f01c36c9 (parents 0c0e30e0 and f4251d89, tree e8dd4dd7 equal to the f4251d89 tree; origin/main is still 0c0e30e0), with extension host 6215 passing and 15 pending, test:node 1170 tests, 1135 pass, 0 fail, and the 35 vendor and 12 packaging tests passing. Re-executed here: plan hash equal; intent_lock VERIFIED; fix.patch sha256 2ff29ced70c74795f0c3a9c0393a710c201308b78315ff41fe69ddd07ada8458 is inside archive 89e9f70ac7ed174941c9c05630595b937663a7f967fb2f7180733233373e5377, and applied to the a465bd85 blobs it gives blobs 49399337 and b4d30c50, identical to 477955a7; hashExistingVendorAsset is textually identical at 477955a7 and in vendor-voice-fs.cjs:66 at HEAD. The focused Windows mocha run gives 36 passing, 11 pending (exactly the C8 set) and 0 failing. In a scratch copy, the Phase 1b mutation (readFileSync, and separately createReadStream, of the rejected original) and the prerelease mutation (restoring the release-only guard in cleanupAfterFailure) each fail their test, and the restored files compare equal. TS-AST Razor: no #712 function or test body over 36 lines, nesting at most 3, no nested ternary; the bundle.cjs main 93 and bundlePattern exclusions are unchanged. C1 (eol attributes and verify:voice-pins exit 0 on Windows), C4, C7 and D1-D4 were re-checked. C3 is carried from #974 (unchanged bytes). Conditions C1-C8 are met. Ledger: #970-#974 content and chain hashes recompute; verify-ledger --post-anchor --boundary 382 is clean. UNPLANNED (WARNING), owner-authorized commit 6c7f8b22: (U1) qor/references/glossary.md:111, the 'Vacuous pass' home now points at docs/SYSTEM_STATE.md (tracked; its 2026-09-03 section documents the same five controls), replacing the gitignored brief; (U2) new .qor/secret-scanner-allowlist with a single token, the fake Slack-format fixture quoted in the ledger since 7e3c35be (also integration-health.test.ts:94). Without it, secret_scanner on META_LEDGER.md BLOCKs (1 slack-token); with it, rc 0. Both are one-purpose, minimal, honestly described, and pre-existing on origin/main. Also UNPLANNED: docs/architecture/integrations/acp-devin.md (04c69c85, a citation shift forced by bundle.cjs). Planned files missing: none. Disclosures carried from #974 and re-verified where relied on: N1 publication_boundary_lint rc 1, scope structural, 537 findings at HEAD and at f4251d89, 528 at origin/main; the 9 added are generic OS install paths in #712 records, none of them a doctrine-prohibited workspace or repository reference; 6c7f8b22 and 7003e07e add 0. N2 is resolved by U2. N3 Phase 1b counts openSync, readFileSync and createReadStream, not readSync. N4 cleanupAfterFailure drops the duplicate warning for an unreadable package.json. N5 three asset-name lists can drift. N6 pre-existing nesting 4 at dependencyFloor.test.cjs:125-146 and bundlePattern. N7 g4Witness.test.cjs:110 fails in a full clone (local test:node 1160 pass, 1 fail, 9 skipped) and passes on the depth-1 CI checkout; pre-existing. N8 the #532 Windows timeouts are not attributable to #712. N9 doc currency WARN: README.md and CHANGELOG.md are untouched for a feature class with no release in scope. N10 install_drift_check OK may be vacuous. N11 acp-devin.md as above. New: N12 secret_scanner reports the ledger finding at line 30367; the physical line is 32531. N13 substantiate_gates passes (10 gates, order verified) only when given the installed SKILL.md via --skill, and substantiate-capability crashes (SKIP). N14 SKIP or inapplicable: version_applicability (needs pyproject.toml) and Step 7.5/7.6/9.5.5, because there is no root manifest and the plan non_goals forbid any bump, tag or release (feature class; FailSafe/extension/package.json 6.0.13 equals tag v6.0.13; nothing was bumped, stamped or tagged); seal_entry_check (no numeric phase in this ledger dialect, per the #601 precedent, so the chain, plan binding and ASCII were verified directly); seal_artifacts (.claude/agents absent); gate_chain_completeness (0 sessions inspected; the four session gate artifacts were verified directly); data_api_acl_lint (no migrations; a disclosed-skip event was emitted and closed at emission by permanent_skips); dist_compile (no qor/skills in this consumer; a real run would write into the frozen install). N15 the GOVERNANCE_INDEX Tier 4 archive-at-seal rule is not performed, matching #968, because the ledger, intent lock and gates cite the plan path. Acceptance-criteria close guard: no closing references in the PR #712 body. BACKLOG has no open Security or Development Blockers. Not merged, released or tagged; no version bump.
+
+---
+
+### Entry #976: GATE TRIBUNAL - plan-703-delivery-review-refresh-race (iteration 1) VETO
+
+**Timestamp**: 2026-11-24T19:18:46Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-24T1904-4e594e`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-703-delivery-review-refresh-race.md` (iteration 1, sha256 80bd7180578e38f8a72b7d7dd1877513b604e6816400a44013647164cdeed9d9)
+**Report**: `.failsafe/governance/evidence/issue-703/AUDIT-PLAN-iter1.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-24T1904-4e594e/audit-iter1.json` (also audit.json)
+
+**Content Hash**: `d40c94874b21debb370f4c68a95ac78f188ff5b778e8a37e89918461ac2bc23a`
+**Previous Hash**: `b9571093ac543c0e291850bfe05627da2e4e2e8cfbd584a68a60c9f031413510`
+**Chain Hash (Merkle seal)**: `ae062a3f91d8a3e039a3d1001ec0b6b2fa35a366f83ca39568adc07c0effcb88`
+
+**Decision**: GATE TRIBUNAL VETO for plan-703-delivery-review-refresh-race.md iteration 1 (PR #706 head c38f970d045bb0fddad53bcd5436f4c642690f23, merge base b03e47b75a1e0c5f486e3b0a3051005e8719dd55, plus the planned Phase 2 refactor), by a fresh-context independent auditor (the Option B review that audit_risk_score requires), solo mode; risk grade L2. Verified by execution in a scratch copy (nothing written under FailSafe/): head 25 passing; the origin/main renderer fails exactly the ten #703 cases. Four grounds. V1 coverage-gap (code defect, /qor-debug): a repaint still loses operator review input. reviewControls forces the newest commit (renderer:379) and restores the note only for the selected commit (387), so selecting an older linked commit, typing a note and repainting leaves the picker on the newest commit and the note empty (probe reproduced). Rework picks also reset (421-439). D1 says the note survives any repaint, and the limitations do not disclose this. V2 test-failure: the plan's own mutation M3 (delete the generation check after the detail GET, renderer:229) survives all 25 tests, so D4 is unachievable as written; checks 222, 231 and 239 also survive individually, and only the catch check 234 is killed alone. V3 coverage-gap: draft intent and commit scoping (M9), draft restore on commit change (M8) and intent-scoped link messages (M12) survive, so the LD4, LD5 and D1 claims are unproven. V4 razor-overage (/qor-refactor): the plan's scope grows the test file from 380 to 691 lines and the renderer from 482 to 522; the exclusion covers only pre-existing findings and does not disclose the growth or the 577-line suite callback. Verified clean: LD1, LD2, LD5, LD6, LD8 and LD9 reproduce exactly; LD3 and LD4 are abridged; LD7 is off by one on three functions under 40 lines; M1, M2 and M4 are killed as planned; security, OWASP, ghost-UI, dependency, orphan and macro passes PASS; ledger post-anchor clean. Required next actions: /qor-debug (V1); Governor amends the plan (V2, V3); /qor-refactor (V4); re-run /qor-audit.
+
+---
+
+### Entry #977: GATE TRIBUNAL - plan-703-delivery-review-refresh-race (iteration 2) VETO
+
+**Timestamp**: 2026-11-24T19:52:25Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-24T1904-4e594e`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-703-delivery-review-refresh-race.md` (iteration 2, sha256 59b15b1c2cbc0429d21e49bf3c45c9bff8a4d0abc9a38b46480e039b28cae485; candidate patch sha256 6dfac518c6226ad2677e6edc41668f1bd44bc54da972c689ca7e69609559d0ed)
+**Report**: `.failsafe/governance/evidence/issue-703/AUDIT-PLAN-iter2.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-24T1904-4e594e/audit-iter2.json` (also audit.json)
+
+**Content Hash**: `c6d1036d870b2f6ecd198faa8dd5c2fc16516bc7fb553c0c19f37d52171621da`
+**Previous Hash**: `ae062a3f91d8a3e039a3d1001ec0b6b2fa35a366f83ca39568adc07c0effcb88`
+**Chain Hash (Merkle seal)**: `bc2097d92361ebe6e1ab824a27901ab8f3a4a13c4b3728df5704fc8f47f51a44`
+
+**Decision**: GATE TRIBUNAL VETO for plan-703-delivery-review-refresh-race.md iteration 2 (PR #706 head c38f970d045bb0fddad53bcd5436f4c642690f23 plus the Phase 2 candidate patch), by a second fresh-context independent auditor (the Option B review that audit_risk_score requires), solo mode; risk grade L2. Verified by execution in the Judge's own scratch worktree (nothing written under FailSafe/ in the main tree): the candidate applies cleanly, 32 passing; red-first reproduces (c38f970d renderer 1 failing, origin/main renderer exactly the 17 #703 cases failing); tsc rc 0; npm run lint 0 errors; 8 ms and 40 ms injected fetch latency both 32 passing; the author's 18 mutants K1-K16 are all killed. Iteration-1 grounds V2, V3 and V4 (and note N3) are closed. V1 is closed in code (PROBE-A passes) but not in proof. Three grounds. V1 coverage-gap: removing the commit-pick change listener (J2, delivery-review-controls.js:106) restores the exact iteration-1 V1 reproduction and all 32 cases pass, because the only picked-commit test also changes a rework pick, which re-records the commit. V2 coverage-gap: locked LD10 and LD4 behaviours lack a killing test: the fallback when the picked commit is no longer linked (J1, controls:25, reachable through Unlink), rework picks kept per VETO id (J5, controls:63, every fixture has one VETO), and the draft-clear scoping that stops a review of one commit from erasing the unsent note kept for another (J16, renderer:358-359, PROBE-C). V3 infrastructure-mismatch: LD8 cites src/test/shared/governedCommitApprovalFixture.ts, which exists nowhere in the tree. Security, OWASP, ghost-UI, Razor (renderer 433, old test 296, new files under 250, suite callbacks disclosed), dependency, orphan, macro and filter-order passes PASS; ledger post-anchor clean. No code defect found. Required next action: Governor amends the plan and the candidate tests (V1-V3), re-records the patch sha256 and re-runs /qor-audit.
+
+---
+
+### Entry #978: GATE TRIBUNAL - plan-703-delivery-review-refresh-race (iteration 3) VETO
+
+**Timestamp**: 2026-11-24T20:15:08Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-24T1904-4e594e`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-703-delivery-review-refresh-race.md` (iteration 3, sha256 427eab02b2af1926b92df990ce32908a6bb8b73ecd6fdf3147eacc48b8c3deb3; candidate patch sha256 ee8f30c38acb911924b18d77f6450378e3b60bf5da6a962752fc9003b53ad7f3)
+**Report**: `.failsafe/governance/evidence/issue-703/AUDIT-PLAN-iter3.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-24T1904-4e594e/audit-iter3.json` (also audit.json)
+
+**Content Hash**: `85b30a359ee4ee3d4f5b0d5a2a2e23ddca61f003421a36453fefe3c65e1dcd45`
+**Previous Hash**: `bc2097d92361ebe6e1ab824a27901ab8f3a4a13c4b3728df5704fc8f47f51a44`
+**Chain Hash (Merkle seal)**: `2762f6968608ad6d3e682f56664bfdeb947b3fc20cbd3fb6e6ffed9940980b33`
+
+**Decision**: GATE TRIBUNAL VETO for plan-703-delivery-review-refresh-race.md iteration 3 (PR #706 head c38f970d045bb0fddad53bcd5436f4c642690f23 plus the Phase 2 candidate patch), issued by a third fresh-context independent auditor (the Option B review that audit_risk_score requires) in solo mode; risk grade L2. Verified by execution in the Judge's own scratch worktree (nothing written under FailSafe/ in the main tree). The candidate passes 35 of 35 cases. Red-first gives 2 failures on the c38f970d renderer and 19 on origin/main; the assertion inventory gives 106 / 128 with 4 recorded renames. All iteration-1 grounds (V1-V4) and iteration-2 grounds (V1-V3) are closed: K1-K16, J1-J12, J16 and J17 are killed and J13-J15 are equivalent; the LD8 precedent exists; the full LD1-LD10 re-walk reproduces. No code defect was found. New grounds, both coverage-gap. V1: LD4 "cleared only on HTTP 200" is unproven; dropping the status clause (renderer:358) or clearing the note on a network failure (renderer:365) passes all 35 cases, so a refused or failed review erases the operator's unsent note. V2: rework picks are not proven to survive a commit change made after them; a commit-pick listener that discards the rework picks (controls:103-106) passes all 35 cases. Judge probes kill all three mutants (X1-X3). Required next action: Governor amends the plan and the candidate tests for V1 and V2, re-records the patch sha256, and re-runs /qor-audit. Shadow Genome Failure Entry #339.
+
+---
+
+### Entry #979: GATE TRIBUNAL - plan-703-delivery-review-refresh-race (iteration 4) VETO
+
+**Timestamp**: 2026-11-24T20:42:15Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-24T1904-4e594e`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-703-delivery-review-refresh-race.md` (iteration 4, sha256 7cf505cd00e3e6f41e96208424d2ca5065f5910fc28a0cd0e59be722d283ec92; candidate patch sha256 fe1b63e90d1c95f2e9b5939846265a8f1b00ad95d8d45e72272699cacd351c21)
+**Report**: `.failsafe/governance/evidence/issue-703/AUDIT-PLAN-iter4.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-24T1904-4e594e/audit-iter4.json` (also audit.json)
+
+**Content Hash**: `1de2ce45908ac0cd896de1d1903233d187fdf55e5bee14ca195d40e6752c0d18`
+**Previous Hash**: `2762f6968608ad6d3e682f56664bfdeb947b3fc20cbd3fb6e6ffed9940980b33`
+**Chain Hash (Merkle seal)**: `5ef487766ea9e2dd46a1b00724de4044718e57df2f00a9016e37c417856c2064`
+
+**Decision**: GATE TRIBUNAL VETO for plan-703-delivery-review-refresh-race.md iteration 4 (PR #706 head c38f970d045bb0fddad53bcd5436f4c642690f23 plus the Phase 2 candidate patch), issued by a fourth fresh-context independent auditor (the Option B review that audit_risk_score requires) in solo mode; risk grade L2. Verified by execution in the Judge's own scratch worktree (nothing written under FailSafe/ in the main tree). The candidate passes 36 of 36 cases. Red-first gives 2 failures on the c38f970d renderer and 20 on origin/main. The assertion inventory gives 106 / 130 with 5 recorded replacements. tsc rc 0, lint 0 errors, and the FX589 and workspace-delivery Playwright specs pass (5). All iteration-1, -2 and -3 grounds are closed: K1-K16, J1-J12, J16, J17 and X1-X7, X9-X12, X15-X18 are killed, and J13-J15, X13 and X14 are equivalent. The full LD1-LD10 re-walk reproduces. No code defect was found. New grounds, both coverage-gap, each confirmed by a Judge probe that the candidate passes. V1: LD10 restores each rework pick by VETO id even when the picked commit falls back. Coupling the rework restore to the form's commit still being linked (Y13, controls:63) passes all 36 cases, so an Unlink of the reviewed commit resets the operator's rework picks. V2: D1 says an older GET never changes the selected intent or replaces a newer view. D4 records X8 (listing check moved below the selection write, renderer:212-217) as surviving, giving a reason the Judge's probes falsify: a stale listing that is invalid or empty repaints the newer view, and one that lacks the selection rewrites selectedId after the newer refresh has finished. Judge mutants Y1-Y20 and probes are in the evidence folder. Required next action: Governor amends the plan and the candidate tests for V1 and V2, re-records the patch sha256, and re-runs /qor-audit. Shadow Genome Failure Entry #340.
+
+---
+
+### Entry #980: GATE TRIBUNAL - plan-703-delivery-review-refresh-race (iteration 5) VETO
+
+**Timestamp**: 2026-11-24T21:16:39Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-24T1904-4e594e`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-703-delivery-review-refresh-race.md` (iteration 5, sha256 d1e14594f7d76611fb21a5948ec2f63d61b84b7536a7fa41030cb3888302b47f; candidate patch sha256 c3ae5645f1e4f7db2576c976c1565f12abcf513a34359ef737af0568cfb9ae9c)
+**Report**: `.failsafe/governance/evidence/issue-703/AUDIT-PLAN-iter5.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-24T1904-4e594e/audit-iter5.json` (also audit.json)
+
+**Content Hash**: `05519fc4d6446bc204a08792449da9caeac043717ef1a773c4af9a3f4fcefad6`
+**Previous Hash**: `5ef487766ea9e2dd46a1b00724de4044718e57df2f00a9016e37c417856c2064`
+**Chain Hash (Merkle seal)**: `7826a8a574c63a95173e42fbe85a923cb0166455cca27599ee3b89d6de34efcd`
+
+**Decision**: GATE TRIBUNAL VETO for plan-703-delivery-review-refresh-race.md iteration 5 (PR #706 head c38f970d045bb0fddad53bcd5436f4c642690f23 plus the Phase 2 candidate patch), issued by a fifth fresh-context independent auditor (the Option B review that audit_risk_score requires) in solo mode; risk grade L2. Verified by execution in the Judge's own scratch worktree (nothing written under FailSafe/ in the main tree). The candidate passes 39 of 39 cases. Red-first gives 3 failures on the c38f970d renderer and 24 on origin/main. The assertion inventory gives 106 / 131 with 5 recorded replacements. tsc rc 0. The full LD1-LD10 re-walk reproduces, and no code defect was found. Both iteration-4 grounds are closed (Y13 and X8 killed), as is every earlier ground except the iteration-3 X14 equivalence, which is reopened. K1-K16, J1-J12, J16, J17, X1-X12, X15-X18 and Y1-Y5, Y7, Y8, Y10-Y17, Y19, Y20 are killed. New grounds, all coverage-gap, each confirmed by a Judge probe that the candidate passes and the mutant fails. V1: the picked-commit restore is proven only on intents with a VETO; Z14 and Z21 (restore or listeners gated on rework picks, controls:25, :106) pass all 39 cases. V2: the rework restore by VETO id is proven only for a stable VETO set; Z8 (restore by position, controls:63) passes all 39 cases. V3: D4 records X14 as equivalent, but during a pending intent switch (renderer:280, :258) a note typed or a commit picked on the still-shown panel is tagged with the other intent under X14 and Z2 (controls:42, :104), and no planned test fails. Judge mutants Z1-Z21 and probes are in the evidence folder. This is the third consecutive {coverage-gap} VETO in the session, so the cycle-count escalator applies and the legal next action is /qor-remediate. After that, the Governor amends the plan and the candidate tests for V1-V3, re-records the patch sha256, and re-runs /qor-audit. Disclosure: the gate payload ts and the report's Tribunal Date read 2026-11-24T21:40:00Z, a value entered before the write and later than the actual write time; ai_provenance.ts 2026-11-24T21:16:39Z is the actual time. Shadow Genome Failure Entry #341.
+
+---
+
+### Entry #981: GATE TRIBUNAL - plan-703-delivery-review-refresh-race (iteration 6) VETO
+
+**Timestamp**: 2026-11-24T22:37:47Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-24T1904-4e594e`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-703-delivery-review-refresh-race.md` (iteration 6, sha256 eaceb5df6f33ff26c1987f05d32e7e90960f95b4e3e029350a2da9754170d649; candidate patch sha256 dc1adb1b7bce9f8bae9cc670ae0184854f865c78c83670d217957dd12b4b19b7; plan gate plan.json = plan-iter7.json, payload iteration 6)
+**Report**: `.failsafe/governance/evidence/issue-703/AUDIT-PLAN-iter6.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-24T1904-4e594e/audit-iter6.json` (also audit.json), reviews_remediate_gate `.qor/gates/2026-11-24T1904-4e594e/remediate.json`
+
+**Content Hash**: `e49ad941acba85242a2cc9d2f4d4ad69823f308b6fa2937ae1c819fe1b627ded`
+**Previous Hash**: `7826a8a574c63a95173e42fbe85a923cb0166455cca27599ee3b89d6de34efcd`
+**Chain Hash (Merkle seal)**: `7f07c0e611d2ddd71e12eb26c992e31d2788a91d87da06d6720b9867fc3a927d`
+
+**Decision**: GATE TRIBUNAL VETO for plan-703-delivery-review-refresh-race.md iteration 6 (PR #706 head c38f970d045bb0fddad53bcd5436f4c642690f23 plus the Phase 2 candidate patch), the final audit named by the /qor-remediate proposal (skill arg reviews-remediate:.qor/gates/2026-11-24T1904-4e594e/remediate.json), issued by a sixth fresh-context independent auditor (Option B) in solo mode; risk grade L2. Audited under the remediation's bounded-claim rule (closed claim table R1-R15). Verified by execution in the Judge's own scratch worktrees (nothing written under FailSafe/ in the main tree). The candidate passes 46 of 46 cases. Red-first gives 6 failures on the c38f970d renderer and 29 on origin/main. The assertion inventory gives 106 / 143 with 5 recorded replacements. tsc rc 0. The LD1-LD10 re-walk reproduces, and no code defect was found. All six earlier mutant scripts reproduce mutation-map-iter6.txt (89 KILLED; 7 SURVIVED: J13-J15, X13, Y9, Y18, Z19, each re-verified equivalent). Every mutant listed in R1-R14 is killed by a test its row lists, and every ground of Entries #976-#980 is closed. New grounds, all coverage-gap, from Judge mutants W1-W24 (wmut-iter6-auditor.py), each confirmed by a Judge probe (probe-iter6-auditor.test.ts) that the candidate passes and the mutant fails. V1 (R11 "kept per VETO id"): W11, a restore not keyed by VETO id (controls:63), survives; a VETO left at none beside a picked VETO receives the other's pick, and PASS posts an unchosen rework. V2 (R13 "PASS and VETO are disabled, also on a repainted panel"): W1 (delete controls:85) survives. V3 (R12 "not cleared by a completed review"): W23 (clear the form after a 200 PASS) survives; the only test reads the form after a VETO. The remediation's closed table is sound and hides no behaviour #703 needs, but its closure enforcer (/qor-audit Step 3) failed on R11-R13. The Step 4.2 review-pass flip (remediate_mark_addressed.mark_addressed) was NOT performed, and the 10 capability_shortfall events stay unaddressed. Required next action: the Governor adopts PROBE-W1, PROBE-W11 and PROBE-W23 as named tests (or narrows R11-R13), re-records the patch sha256 and mutation map, and re-runs /qor-audit. The cycle-count escalator remains at /qor-remediate (signature d3d29c40b9855932); the remediation has run, so the next step is the operator's decision. Report Tribunal Date 2026-11-24T22:35:43Z (composition); gate ts 2026-11-24T22:37:47Z (write). Shadow Genome Failure Entry #342.
+
+---
+
+### Entry #982: GATE TRIBUNAL - plan-703-delivery-review-refresh-race (iteration 7) PASS
+
+**Timestamp**: 2026-11-25T06:06:14Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-24T1904-4e594e`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-703-delivery-review-refresh-race.md` (iteration 7, sha256 49980f13e4891b166d1305108456aed7d07d59b4d59719501b352fa92a5a7891; candidate patch sha256 34fc82e83db985c0434dfecf2d018f91289ce542b2898fd61f301f9acff8b7e5; plan gate plan.json = plan-iter8.json, payload iteration 7)
+**Report**: `.failsafe/governance/evidence/issue-703/AUDIT-PLAN-iter7.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-24T1904-4e594e/audit-iter7.json` (also audit.json), reviews_remediate_gate `.qor/gates/2026-11-24T1904-4e594e/remediate.json`
+
+**Content Hash**: `d68be3fedec7870247d6a6fbe330129dee9513dc60242e61a5f8e37f2879d735`
+**Previous Hash**: `7f07c0e611d2ddd71e12eb26c992e31d2788a91d87da06d6720b9867fc3a927d`
+**Chain Hash (Merkle seal)**: `9a80ca5d98931df582aea6581cbf7bafeb86b7b37a8f9c720fe3a477c428a433`
+
+**Decision**: GATE TRIBUNAL PASS for plan-703-delivery-review-refresh-race.md iteration 7 (PR #706 head c38f970d045bb0fddad53bcd5436f4c642690f23 plus the Phase 2 candidate patch), a closure re-check of the iteration-6 grounds (Entry #981) by the same auditor, by operator decision 2026-11-25; escalator recommendation (/qor-remediate, signature d3d29c40b9855932, cycle_count 4) overridden with orchestration_override event 05e2ca3b598324cac2f1012b0743d5654ade4a1c3982104c808804083140dfcd because the remediation for this loop had already run. Verified by execution in the Judge's own scratch worktrees (nothing written under FailSafe/ in the main tree). src/roadmap/ is byte-identical to iteration 6. The candidate passes 49 of 49 cases (52 with the Judge's probes). Red-first gives 9 failures on the c38f970d renderer and 32 on origin/main. The assertion inventory gives 106 / 151 with the same 5 replacements. tsc rc 0; eslint 0 errors. All seven mutant scripts (K, J, J2, X, Y, Z, W) reproduce mutation-map-iter7.txt: 109 KILLED; 10 SURVIVED (J13-J15, X13, Y9, Y18, Z19 and W8, all equivalent; W6 and W7, unclaimed insertions after R5 was narrowed). A mechanical check of the Judge's run gives three results: every killed mutant is listed in exactly one R row; each listed mutant is killed by a test that row names; no killed mutant is unlisted. Grounds closed: V1 (W11), killed by the new "a VETO left at none stays none ..." test (R11, R14); V2 (W1), killed by the repainted-PASS assertion (R13); V3 (W23), killed by "a successful PASS keeps the picked commit ..." (R12). Notes closed: N2 (R5 narrowed to the error panel), N3 (W13 and W14 killed by the picker round-trip test), N4 (unlink messages not claimed). No earlier ground reopened. Fresh Judge mutants A1 and A2 were killed. Step 4.2 review-pass flip performed: remediate_mark_addressed.mark_addressed(10 addressed_event_ids, closure_enforcer "/qor-audit Step 3", review_pass_artifact_path .qor/gates/2026-11-24T1904-4e594e/audit.json) returned MarkResult(changed=10, missing=[], skipped=[]). Next phase: /qor-implement (apply candidate-iter7.patch byte-for-byte after the LD1 checks); D4 C3 (full suites without skip flags, installed Windows VSIX observation) remains for substantiation. Report Tribunal Date 2026-11-25T06:05:06Z (composition); gate ts 2026-11-25T06:06:14Z (write).
+
+---
+
+### Entry #983: IMPLEMENT - plan-703-delivery-review-refresh-race (iteration 7); not sealed
+
+**Timestamp**: 2026-11-25T17:19:19Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-11-24T1904-4e594e`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-703-delivery-review-refresh-race.md` (iteration 7, sha256 49980f13e4891b166d1305108456aed7d07d59b4d59719501b352fa92a5a7891)
+**Report**: `.failsafe/governance/evidence/issue-703/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-24T1904-4e594e/implement.json`
+
+**Content Hash**: `4f2cd1c4b5401db391efdd7ea2d0a6a272d7594f047012490bb630b00eab072b`
+**Previous Hash**: `9a80ca5d98931df582aea6581cbf7bafeb86b7b37a8f9c720fe3a477c428a433`
+**Chain Hash (Merkle seal)**: `da6b48d319f8c81869dd81262bc175a6f48b2d9df583f8ddd04bb4d52c45a75b`
+
+**Decision**: IMPLEMENT record for plan-703 iteration 7 after audit PASS Entry #982 (closure re-check by the iteration-6 auditor, operator decision 2026-11-25); the VETOs of Entries #976-#981 stand; remediation REMEDIATE-703.md reviewed and flipped (MarkResult changed 10). Commit 71d3a1c5 on fix/703-delivery-review-note-refresh-race over audited source c38f970d applies candidate-iter7.patch (sha256 34fc82e83db985c0434dfecf2d018f91289ce542b2898fd61f301f9acff8b7e5) byte-for-byte after the LD1 checks; verdict_reconcile 0 findings; intent lock captured. Focused jsdom 49 passing. Full local gate (prepush-validate, no skip flags, after npm ci): lint 0 errors; npm test 6230 passing, 34 pending, 0 failing; architecture host 19; test:node 1160 pass, 1 fail, 9 skipped, the failure g4Witness.test.cjs:110, pre-existing in a full clone (Entry #975 N7); then test:ui 264 passed, 4 skipped; package-target and validate-vsix PASS. Two local environment defects found and fixed outside the change: a pre-rule CRLF checkout of two committed voice assets (re-checked out) and stale node_modules (npm ci). Installed Windows VSIX acceptance (VSIX sha256 e82522332f2ea6669d258d1d1d57f81d640ba18d3d3a5821645516555f881323; VS Code 1.147.0, Electron 43.8.9, Node 24.22.1; owner operated the native dialog): refused, not-confirmed and confirmed PASS gave POSTs 409, 409, 200, exactly one DELIVERY_REVIEWED row and one REVIEWED line; picked commit and note survived repaints; completion messages shown once on their own intent. FEATURE_INDEX FX1010 updated. Outstanding: substantiation, exact-head CI on the pushed head, owner source-bound GO. This entry is not a seal, merge or release.
+
+---
+
+### Entry #984: SESSION SEAL - plan-703-delivery-review-refresh-race (iteration 7)
+
+**Timestamp**: 2026-11-25T17:40:09Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-11-24T1904-4e594e`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Entry ID**: `fee3e54430d6`
+**Plan**: `.failsafe/governance/plans/plan-703-delivery-review-refresh-race.md` (iteration 7, sha256 49980f13e4891b166d1305108456aed7d07d59b4d59719501b352fa92a5a7891; VETO #976-#981, audit PASS #982, implement #983)
+**Target**: PR #706 (issue #703), origin/main b03e47b75a1e0c5f486e3b0a3051005e8719dd55 ... e13cc15a50d158e91b3b1e566128d437556831b2 (implementation 71d3a1c5e78822ac18918803c08ae7b4a7ef1ed9)
+**Report**: `.failsafe/governance/evidence/issue-703/SUBSTANTIATE.md`
+**Gate**: `.qor/gates/2026-11-24T1904-4e594e/substantiate.json` (verdict PASS)
+**SSDF Practices**: PS.2.1, RV.1.1, RV.1.2, RV.2.1
+**Feature Inventory**: Total: 805 / verified: 765 / unverified: 0 / n/a: 40
+**Newly unverified**: none (no prior snapshot under .qor/feature_index_snapshots, so the regression diff cannot run)
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `49980f13e4891b166d1305108456aed7d07d59b4d59719501b352fa92a5a7891`
+**Previous Hash**: `da6b48d319f8c81869dd81262bc175a6f48b2d9df583f8ddd04bb4d52c45a75b`
+**Chain Hash (Merkle seal)**: `46a75e877e065d9908cd99331cd7f0668f1230a0b695bd2bbd2a9a0d925fedc1`
+
+**Decision**: SESSION SEAL for plan-703 iteration 7, by a fresh-context independent Judge. Reality = Promise, with disclosures. Patch custody: candidate-iter7.patch (sha256 34fc82e83db985c0434dfecf2d018f91289ce542b2898fd61f301f9acff8b7e5) applied to a clean c38f970d gives tree aced858b236538a148f984fddcb5c850020fd803, equal to the 71d3a1c5 tree; 71d3a1c5 has the single parent c38f970d; e13cc15a changes no path under FailSafe/. LD1 blobs equal. Every planned file exists; no unplanned source; ledger_commitment OK. D4 C1: the seven mutant scripts in the evidence folder, re-run on the Judge's e13cc15a worktree, give 119 mutants, 109 KILLED, 10 SURVIVED (J13, J14, J15, X13, Y9, Y18, Z19, W8 equivalent; W6, W7 unclaimed insertions), 0 apply failures, with verdicts identical to mutation-map-iter7.txt; the R1-R14 Mutants column lists exactly the 109 killed, none twice, none unkilled. C2: asserts703.py gives 106 baseline and 151 new assertions, only the five recorded replacements and the two parameterised names. C3: focused jsdom 49 passing; red-first 9 failing on the c38f970d renderer and 32 failing on the origin/main renderer (17 passing = 15 pre-#703 + 2). TS-AST Razor: every added or changed function and test body is 40 lines or fewer, nesting at most 3; only suite and describe callbacks exceed 40 (containers); renderer 433 and old test file 296 lines equal the D2 caps (declared pre-existing excess, both reduced from 482 and 380); nested ternaries 2 at origin/main and 2 now. No TODO, stub or console.log added. CI at e13cc15a (read only): PR Full Test 45664170653 success on merge 0fd939a (tree equal to the head tree), extension host 6249 passing 15 pending, architecture 19, test:node 1170 tests 1135 pass 0 fail 35 skipped, test:ui 264 passed 4 skipped, all 34 #703 cases passing by name; Dependency Review, OSS SAST, VSIX Proprietary Guardrails, Repo Standards and Cross-platform compile success. The local g4Witness.test.cjs:110 failure is pre-existing: the same assertion fails in a full origin/main worktree (the CLI reports the v6.0.13 witness g4-000001 and exits 0), no g4 path changed, and it passes on the CI depth-1 checkout. Installed-host record HOST-ACCEPTANCE-WINDOWS.md is consistent and scoped: the VSIX sha256 e82522332f2ea6669d258d1d1d57f81d640ba18d3d3a5821645516555f881323 matches the file, it postdates 71d3a1c5, and its three Delivery UI modules are byte-equal to 71d3a1c5; it claims only R5, R6, R8, R9, R10 and R13 on one Windows host and discloses its limits. Gates: governance-health 8/8 OK; intent_lock VERIFIED; skill_admission ADMITTED; gate_skill_matrix 0 broken; secret_scanner rc 0; procedural_fidelity, dod_check, merge_velocity (healthy) rc 0; skill_size_budget WARN only; data_api_acl SKIP with a disclosed-skip event closed at emission; install_drift OK; strict doc_integrity PASS; governance-index enforce rc 0; doc currency no warnings; ac_close_guard no closing references; ledger post-anchor clean and #974-#983 recompute. Disclosures: N1 publication_boundary_lint rc 1, 538 findings at origin/main and at this tree, identical lists, #703 adds 0. N2 g4Witness as above. N3 substantiate_gates needs --skill. N4 plan D3 says two new suites; three were added, and FEATURE_INDEX FX1010 correctly lists three plus the fixture. N5 the Judge relied on CI and the implementer's local record for the full Windows npm test, prepush gate and installed host. N6 the uncommitted .qor/session/current and the untracked scripts/FailSafe-v6.1-Dependency-Audit-ReadOnly.ps1 are not part of this seal. N7 two protocol events appended to PROCESS_SHADOW_GENOME.md (data_api_acl skip, FX922 surface lint). N8 the Tier 4 archive-at-seal rule is not performed, as at #968 and #975. N9 the intent lock head c38f970d verifies by ancestry. SKIP or inapplicable: version_applicability (needs pyproject.toml) and Step 7.5/7.6/9.5.5 (no root version manifest; hotfix, plan non_goals forbid any bump, tag or release; package.json 6.0.13 equals tag v6.0.13); seal_artifacts (no numeric phase; hotfix exempt from --check); dist_compile (no qor/skills in this consumer). BACKLOG has no open Security or Development Blockers. Not merged, released or tagged; no version bump. Owner source-bound GO remains outstanding.
+
+---
+
+### Entry #985: GATE TRIBUNAL - plan-721-governance-currency-glossary (iteration 1) VETO
+
+**Timestamp**: 2026-11-25T20:31:20Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-25T1958-4f4867`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-721-governance-currency-glossary.md` (iteration 1, sha256 3fee335b07e9bb805f0eed1596af9fbe6fb1239c0f0ffc029cee6b02f0407534; baseline bc3786a5d4d123375d2fd86e6ba967dfe95ef78f = merge of PR #721 head d208937c235567b4f05982859e94ecc882f78b24 and origin/main 7863a29e15a4ef06c185b6ba34a1a2053a7bfd8a; candidate patch sha256 f6178e2327d677ef0cc2044c92b9f3080dad1b10e564f9b866bc4bf9e9096b86)
+**Report**: `.failsafe/governance/evidence/issue-722/AUDIT-PLAN-iter1.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-25T1958-4f4867/audit-iter1.json` (also audit.json)
+
+**Content Hash**: `10d259809ad32599adaec2b24ab8d6a4ee5b6a3501553879f1c39e09dbef95f2`
+**Previous Hash**: `46a75e877e065d9908cd99331cd7f0668f1230a0b695bd2bbd2a9a0d925fedc1`
+**Chain Hash (Merkle seal)**: `36d17bd80730bc4e8447ab63ebc048f5fb04310282a115e45a4950f102daaa30`
+
+**Decision**: GATE TRIBUNAL VETO for plan-721 iteration 1 (#722, #702; PR #721 reconciled onto main), fresh-context independent Judge, solo mode, risk grade L2. Verified in the Judge's own scratch worktrees: frozen parse_glossary 16 on main, 17 on bc3786a5 and candidate; check_orphans and strict run_all_checks_from_plan PASS on all three; census 111 = 79 + 15 + 17, 0 unexplained; Tier 1 19 paths; LD3 facts reproduce; mutants721.py reproduces mutation-map-721.txt exactly (36 KILLED, C22 and C23 surviving, both equivalences hold); Razor OK; test:node failure set identical to bc3786a5. Grounds: V1 (specification-drift) the candidate OPTIONS table is indexed without an own-key guard, so constructor, toString, hasOwnProperty and valueOf are accepted as options with exit 0 (bc3786a5 refuses), contradicting G3 and "same accepted grammar and refusals". V2 (coverage-gap) Judge mutants J1 (unchecked second census total, G6), J2/J2b (Tier-1 real-tree proof vacuous when the repository git read returns null, G5), J5b (real-tree census vacuous, G6/G7) and J7 (FC006 substring match accepts a different path, G2) survive and are shown non-equivalent. V3 (coverage-gap) the claim table omits #722's Tier-1 freshness census against the last sealed ledger entry (ARCHITECTURE_INDEX 2026-10-20, ARCHITECTURE_PLAN 2026-11-20 "review pending", both older than seal #984) and the ARCHITECTURE_PLAN Risk Grade removed while GOVERNANCE_INDEX:108 registers it. V4 (specification-drift, self-application) the FX939 row states 19 currency cases; the suite has 20. Judge script: jmut721-iter1-auditor.py. Required next action: Governor amends plan and candidate for V1-V4, re-records patch hash and mutation map, re-runs /qor-audit. The historical local governance line is not relied on; this entry continues main's chain from #984. Shadow Genome Failure Entry #343.
+
+---
+
+### Entry #986: GATE TRIBUNAL - plan-721-governance-currency-glossary (iteration 2) VETO
+
+**Timestamp**: 2026-11-25T21:41:00Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-25T1958-4f4867`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-721-governance-currency-glossary.md` (iteration 2, sha256 cc06448456946dfff09782493e5abd31f6c73e5b5adf6d30503eb60d4124e118; baseline bc3786a5d4d123375d2fd86e6ba967dfe95ef78f; candidate-iter2.patch sha256 97096e8a2c2e86014f13dc9f885a760ea7208cc7cf00bf92abba4a72449fee03; iteration 1 preserved as plan-iter1.md 3fee335b...)
+**Report**: `.failsafe/governance/evidence/issue-722/AUDIT-PLAN-iter2.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-25T1958-4f4867/audit-iter2.json` (also audit.json)
+
+**Content Hash**: `d685fce8db7b87717e062d15834f8cf372e6e2d0a57240816b671837f78e536e`
+**Previous Hash**: `36d17bd80730bc4e8447ab63ebc048f5fb04310282a115e45a4950f102daaa30`
+**Chain Hash (Merkle seal)**: `dd784c44a9cae36608ad07ffd0218d245cd4a94cc1579eea8fff57e78cea29ce`
+
+**Decision**: GATE TRIBUNAL VETO for plan-721 iteration 2, closure re-check of Entry #985 by the same Judge, solo mode, bounded-claim rule; risk grade L2. Re-executed in a fresh scratch worktree: suites 31 tests (30 pass, 1 Windows file-symlink skip; census 7, currency 21); frozen glossary 17, orphans and strict PASS; currency CLI 0/0; inherited option names all rc 2; mutants721.py 41 KILLED with C22/C23 equivalent and jmut721-iter1-auditor.py 10 KILLED, J11 SURVIVED, J2/J5/J5b APPLY-FAIL, both byte-identical to the recorded maps; mechanical row cross-check clean; census 111 = 79 + 15 + 17; check-architecture-index PASS; Razor OK; test:node failure set identical to the bc3786a5 baseline. Iteration-1 grounds closed: V1 (Object.hasOwn; C26, K1, K2 killed), V2 (R14, R15, R16, J1, J2b, C27/J7 killed; Judge K3/K4 silent non-Git results killed), V3 (LD7 freshness census re-measured; ARCHITECTURE_PLAN Risk Grade restored, #707 L3 and #703 L2 confirmed in the ledger; eight markerless files narrowed by the recorded owner decision of 2026-11-25, which the Judge relies on as recorded), V4 (21 and 7 measured). New ground W1 (coverage-gap): Judge mutant K6 (check:111 exact comparison made a prefix match) survives all 31 cases; a Tier-1 cell `FailSafe/extension/package.json` and `package.json` (root) gives FC006 on the candidate and none under K6, violating G2 "exactly one row naming exactly FailSafe/extension/package.json". Judge script jmut721-iter2-auditor.py. Required next action: Governor adds a trailing-path FC006 case (or narrows G2), lists K6 in G2, re-records patch hash and maps, re-runs /qor-audit. Shadow Genome Failure Entry #344.
+
+---
+
+### Entry #987: GATE TRIBUNAL - plan-721-governance-currency-glossary (iteration 3) VETO
+
+**Timestamp**: 2026-11-25T21:49:36Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-25T1958-4f4867`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-721-governance-currency-glossary.md` (iteration 3, sha256 d4328dade44a9dead8c4d1e794e9df5843e7097d9047e359530db9e1f1d0f1a3; baseline bc3786a5d4d123375d2fd86e6ba967dfe95ef78f; candidate-iter3.patch sha256 bd2b0267bbdbbd22361968aded2ae4b322a262e12bba99f699159bac2bca7219; iteration 2 preserved as plan-iter2.md cc064484...)
+**Report**: `.failsafe/governance/evidence/issue-722/AUDIT-PLAN-iter3.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-25T1958-4f4867/audit-iter3.json` (also audit.json)
+
+**Content Hash**: `c005a4a4cecc5a06f89dcec9518c7420d1e7d9ebefc014bd98e99e7f6a276c3d`
+**Previous Hash**: `dd784c44a9cae36608ad07ffd0218d245cd4a94cc1579eea8fff57e78cea29ce`
+**Chain Hash (Merkle seal)**: `e1250f4bcf4e60fb217ff841673ba60ac776c50465e401c14c69f29ea041859c`
+
+**Decision**: GATE TRIBUNAL VETO for plan-721 iteration 3, closure re-check of Entry #986 by the same Judge, solo mode, bounded-claim rule; risk grade L2. Re-executed in a fresh scratch worktree: suites 31 tests (30 pass, 1 Windows file-symlink skip; census 7, currency 21); frozen glossary 17, orphans and strict PASS; currency CLI 0/0; all three mutant maps byte-identical to the recorded iteration-3 maps (57 KILLED; C22/C23 equivalent; J11 note; J2/J5/J5b not applicable); mechanical row cross-check clean; Razor OK; architecture index PASS. Closed: W1 (K6/C28 killed by the trailing-path FC006 case) and N7 (marker reworded). New ground W2 (coverage-gap): Judge mutants L1 (suffix match), L2 (case-insensitive) and L4 (whitespace-insensitive) of the FC006 comparison at check:111 survive all 31 cases; probes give FC006 on the candidate and none under the mutant for `package.json` (root) and `FailSafe/extension/package.json`, `failsafe/extension/package.json` and `FailSafe/extension/ package.json`, violating G2 "naming exactly". L3 is killed. Auditor disclosure: the iteration-2 required action named only the trailing side. Workflow reviewed structurally only; running the offered actionlint binary was denied by the host permission system and was not worked around. Judge script jmut721-iter3-auditor.py. Required next action: one table-driven FC006 case over leading, trailing, inner, case and whitespace near misses (or narrow G2), list L1, L2, L4 in G2, re-record patch hash and maps, re-run /qor-audit. Shadow Genome Failure Entry #345.
+
+---
+
+### Entry #988: GATE TRIBUNAL - plan-721-governance-currency-glossary (iteration 4) PASS
+
+**Timestamp**: 2026-11-25T22:00:17Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-25T1958-4f4867`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-721-governance-currency-glossary.md` (iteration 4, sha256 7db0173ed2b634fd01b001b3ff0ea0d66debf81deb6eea2655cdad50a8d1fd69; baseline bc3786a5d4d123375d2fd86e6ba967dfe95ef78f; candidate-iter4.patch sha256 7fd46c9b7f6a0bd03f3d0c4e79c28a79dfa3a5ffbfa0a2471e87c1151845ebaa; iteration 3 preserved as plan-iter3.md d4328dad...)
+**Report**: `.failsafe/governance/evidence/issue-722/AUDIT-PLAN-iter4.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-25T1958-4f4867/audit-iter4.json` (also audit.json)
+
+**Content Hash**: `7b5582f97e778c2eb154f3ddc5838ad9f225a993efbcd163c69c1791e38234af`
+**Previous Hash**: `e1250f4bcf4e60fb217ff841673ba60ac776c50465e401c14c69f29ea041859c`
+**Chain Hash (Merkle seal)**: `9e432df444685614fec4992e76069dafcded0adf1faefe0e7116062a62b903ed`
+
+**Decision**: GATE TRIBUNAL PASS for plan-721 iteration 4 (#722, #702; PR #721 reconciled onto main), closure re-check of Entry #987 by the same Judge, solo mode, bounded-claim rule; risk grade L2. Re-executed in fresh scratch worktrees: four suites 31 tests (30 pass, 1 Windows file-symlink skip; census 7, currency 12, refusals 9, publication 3, as FX939 states); the split is behaviour-preserving (21 iteration-3 tests present by name, 20 byte-identical, the FC006 test changed only by the W2 table; fixture moved unchanged); frozen glossary 17, orphans and strict PASS; currency CLI 0/0; all four mutant maps byte-identical to map-*-iter4.txt (61 KILLED; C22/C23 equivalent; J11 note; J2/J5/J5b not applicable); the coordinator's edit to the Judge scripts is the SUITES entry only; mechanical row cross-check clean; fresh Judge mutants M1, M2 killed and M3 equivalent; Razor OK; test:node 118 suites with the baseline failure set; architecture index PASS. W2 closed: L1-L4 killed by the seven-class FC006 near-miss table. No non-equivalent survivor violates a listed row; no #722/#702 acceptance item omitted without the recorded owner narrowing. Workflow reviewed structurally; the actionlint result is the coordinator's observation. Notes: N11 G3 proof cites the refusal suite while C19 is killed by currency-suite tests; N12 full local gate not run by the Judge; N13 D4 C1-C3 and owner GO remain. Next: /qor-implement applies candidate-iter4.patch byte-for-byte to bc3786a5.
+
+---
+
+### Entry #989: RECORD CORRECTION - plan-721-governance-currency-glossary audit report (iteration 4); verdict unchanged
+
+**Timestamp**: 2026-11-25T22:03:06Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-25T1958-4f4867`
+**Risk Grade**: L2
+**Verdict**: PASS (unchanged from Entry #988)
+**Target**: `.failsafe/governance/plans/plan-721-governance-currency-glossary.md` (iteration 4, sha256 7db0173ed2b634fd01b001b3ff0ea0d66debf81deb6eea2655cdad50a8d1fd69)
+**Report**: `.failsafe/governance/evidence/issue-722/AUDIT-PLAN-iter4.md` (Content Hash = SHA256, LF-normalized, of the corrected report)
+**Gate**: `.qor/gates/2026-11-25T1958-4f4867/audit-iter4.json` (also audit.json), unchanged
+
+**Content Hash**: `42a6251a315698db4f2ae7be82b6445e02908d0813b5ffa1747f00ad1f068243`
+**Previous Hash**: `9e432df444685614fec4992e76069dafcded0adf1faefe0e7116062a62b903ed`
+**Chain Hash (Merkle seal)**: `4c1787f2059cdf0d434f58c6ac4bb3119f610c25a01fdaff483566679969e5e1`
+
+**Decision**: Record correction only. The iteration-4 audit report as sealed in Entry #988 (content hash 7b5582f97e778c2eb154f3ddc5838ad9f225a993efbcd163c69c1791e38234af) had a **Target** line with a period after the closing backtick, which qor.scripts.verdict_dialect.read_target cannot parse, so verdict_reconcile reported report-unreadable and /qor-implement Step 2 would ABORT. The Judge reformatted that one line to the parseable form `<path>` (iteration 4, ...) and appended a correction note to the report; verdict, findings and evidence are unchanged. Entry #988 is left as written (append-only). The gate artifact records the plan hash (target_content_hash 7db0173e...), not the report hash, so it is unchanged. After the correction, verdict_reconcile against audit.json (with --plan-digest 7db0173e...) and against audit-iter4.json returns 0 findings, and read_verdict reads PASS. Iteration 1-3 reports parse correctly and are not changed.
+
+---
+
+### Entry #990: IMPLEMENT - plan-721-governance-currency-glossary (iteration 4); not sealed
+
+**Timestamp**: 2026-11-25T22:34:42Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-11-25T1958-4f4867`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-721-governance-currency-glossary.md` (iteration 4, sha256 7db0173ed2b634fd01b001b3ff0ea0d66debf81deb6eea2655cdad50a8d1fd69)
+**Report**: `.failsafe/governance/evidence/issue-722/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-25T1958-4f4867/implement.json`
+
+**Content Hash**: `052122683aa95520924ddce24780de6129feb3f1f7fce1b2ed9b27d6eefde996`
+**Previous Hash**: `4c1787f2059cdf0d434f58c6ac4bb3119f610c25a01fdaff483566679969e5e1`
+**Chain Hash (Merkle seal)**: `1fa9ec6cf0fe4e0ff1b0447e6eb3173133accc8feb71176506b477ee99c4a705`
+
+**Decision**: IMPLEMENT record for plan-721 iteration 4 after audit PASS Entry #988 (record correction #989); the VETOs of Entries #985-#987 stand. Commit 71edad8f on fix/702-close-sentry-glossary-fence-20261118 over audited source bc3786a5 (PR #721 d208937c merged with main 7863a29e) applies candidate-iter4.patch (sha256 7fd46c9b7f6a0bd03f3d0c4e79c28a79dfa3a5ffbfa0a2471e87c1151845ebaa) byte-for-byte; verdict_reconcile 0 findings; intent lock captured. Four governance suites 30 pass, 1 skip. Full local gate after npm ci in the worktree: lint 0 errors; npm test 6228 passing, 34 pending, 2 failing (bicameral install-handler cases rejecting every pip candidate because the worktree path contains the excluded .failsafe/ folder; environmental, unrelated to this change and green in the main checkout the same day); architecture host 19; test:node 1187 pass, 1 fail (pre-existing g4Witness, #696), 10 skipped; test:ui 264 passed; package-target and validate-vsix PASS. Currency check --enforce exit 0; architecture index PASS (49 rows); frozen glossary parser 17 entries with strict doc_integrity PASS; actionlint 1.7.12 exit 0 on the workflow. Mutation maps identical on the committed tree. Outstanding: substantiation, exact-head CI, owner GO including the protected workflow step. This entry is not a seal, merge or release.
+
+---
+
+### Entry #991: SESSION SEAL - plan-721-governance-currency-glossary (iteration 4)
+
+**Timestamp**: 2026-11-25T22:55:37Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-11-25T1958-4f4867`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Entry ID**: `bcf6b78dbb67`
+**Plan**: `.failsafe/governance/plans/plan-721-governance-currency-glossary.md` (iteration 4, sha256 7db0173ed2b634fd01b001b3ff0ea0d66debf81deb6eea2655cdad50a8d1fd69; VETO #985-#987, audit PASS #988, record correction #989, implement #990)
+**Target**: PR #721 (issues #722, #702), origin/main 7863a29e15a4ef06c185b6ba34a1a2053a7bfd8a ... f174926213784cd1438406b8265c9fa140ad6eb2 (baseline bc3786a5d4d123375d2fd86e6ba967dfe95ef78f, implementation 71edad8f7d74f44ffeea4bf418d7d4294755536e)
+**Report**: `.failsafe/governance/evidence/issue-722/SUBSTANTIATE.md`
+**Gate**: `.qor/gates/2026-11-25T1958-4f4867/substantiate.json` (verdict PASS)
+**SSDF Practices**: PS.2.1, RV.2.1
+**Feature Inventory**: Total: 805 / verified: 765 / unverified: 0 / n/a: 40
+**Newly unverified**: none (no prior snapshot under .qor/feature_index_snapshots, so the regression diff cannot run)
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `7db0173ed2b634fd01b001b3ff0ea0d66debf81deb6eea2655cdad50a8d1fd69`
+**Previous Hash**: `1fa9ec6cf0fe4e0ff1b0447e6eb3173133accc8feb71176506b477ee99c4a705`
+**Chain Hash (Merkle seal)**: `e13a6e28f56e2b3bd3a5d61506a3bbfcc12dca28b5e62fd9c3f56b4d8a0ba3e7`
+
+**Decision**: SESSION SEAL for plan-721 iteration 4, by a fresh-context independent Judge. Reality = Promise, with disclosures. Patch custody: candidate-iter4.patch (sha256 7fd46c9b7f6a0bd03f3d0c4e79c28a79dfa3a5ffbfa0a2471e87c1151845ebaa) applied to a clean bc3786a5 gives tree f7a0b7254ef088f65cacfc00675fe68db64e3911, equal to the 71edad8f tree; 71edad8f has the single parent bc3786a5; f1749262 changes only records. Every planned file exists; no unplanned source; ledger_commitment OK (12). D1: the four mutant scripts re-run on the Judge's own f1749262 worktree (own npm ci) give 42/10/5/4 KILLED with output identical to the four map-*-iter4.txt files; the G1-G9 Mutants column lists exactly the 61 killed (C5 twice by design); survivors only C22, C23 (equivalent) and J11 (note); J2, J5, J5b not applicable. G1: frozen parse_glossary 16 on main, 17 at HEAD including Sentry import outcome; check_orphans and strict run_all_checks_from_plan PASS. G4: check-governance-currency.cjs --enforce v6.0.13 0 errors 0 warnings exit 0 (also after this seal's edits). G8: only one step added to repo-standards-enforcement.yml, triggers unchanged; actionlint 1.7.12 exit 0. G9 readback holds (v6.0.13 10 assets, 8 VSIX; .nvmrc 20.18.1 vs Node 22; bicameral-mcp>=0.14,<0.16; AGENT_OS_CONTAINMENT_AVAILABLE false; FEATURE_INDEX 823 rows). LD7 Tier-1 freshness holds, with the eight markerless instruction and genesis files narrowed out by owner decision 2026-11-25. check-architecture-index PASS (49 rows). Four suites 31 tests, 30 pass, 1 Windows file-symlink skip. Razor (TS AST): every function and test body 40 lines or fewer, nesting at most 3, only describe callbacks over 40 (containers), every code file at most 250 lines, no nested ternary, no stub or console.log added; the LD6 breaches at bc3786a5 are gone. Ledger #985-#990 chain hashes recompute; post-anchor clean. Exact-head CI at f1749262 (read only), all success: PR Full Test 45714871613 on merge a5618f2 (7863a29e is an ancestor, so the merged tree is the head tree), extension host 6249 passing 15 pending, architecture 19, test:node 1198 tests 1163 pass 0 fail 35 skipped, test:ui 264 passed 4 skipped, both Bicameral install-handler cases passing; Repo Standards 45714871716 and push run 45714865754 (governance step 31/31), Cross-platform compile 45714871630, OSS SAST 45714871693, Dependency Review 45714871607, VSIX Proprietary Guardrails 45714871722. Gates: governance-health 8/8 OK; intent_lock VERIFIED; skill_admission ADMITTED; gate_skill_matrix 0 broken; secret_scanner rc 0; procedural_fidelity, dod_check, merge_velocity (healthy) rc 0; skill_size_budget WARN only; data_api_acl SKIP with a disclosed-skip event closed at emission; install_drift OK; governance-index enforce rc 0; doc currency no warnings; ac_close_guard WARN only. Disclosures: N1 publication_boundary_lint rc 1, 538 at origin/main and 558 here, the 20 added all foreign repository URL links to this repository's own issues and to the upstream Bicameral repositories in #721's audited documentation. N2 g4Witness.test.cjs:110 fails identically in a full origin/main worktree and passes in CI. N3 the two local install-handler failures are environmental (no probeable trusted pip on the host: the Judge reproduced them outside any .failsafe/ path, so the implementer's stated cause is unconfirmed); no Bicameral or trusted-executable code changed and both pass in CI. N4 plan says the publication test is 79 lines; it is 77. N5 substantiate_gates needs --skill. N6 the Judge relied on CI and the implementer's record for full npm test and prepush. N7 uncommitted .qor/session/current. N8 two PROCESS_SHADOW_GENOME events (FX922 surface lint, data_api_acl skip). N9 Tier 4 archive-at-seal not performed, as at #968, #975, #984. N10 intent lock head bc3786a5 verifies by ancestry. N11 the protected workflow step still needs owner GO. SKIP or inapplicable: version_applicability (needs pyproject.toml) and Step 7.5/7.6/9.5.5 (no root version manifest; hotfix; package.json 6.0.13 equals tag v6.0.13); seal_artifacts (no numeric phase; hotfix exempt); dist_compile (no qor/skills in this consumer). BACKLOG has no open Security or Development Blockers. Not merged, released or tagged; no version bump. Owner source-bound GO remains outstanding.
+
+---
+
+### Entry #992: GATE TRIBUNAL - plan-696-g4-witness-fixtures (iteration 1) VETO
+
+**Timestamp**: 2026-11-25T23:55:45Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-25T2335-247ff7`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-696-g4-witness-fixtures.md` (iteration 1, sha256 2c6de0dea600f054b41ab9af15fcaed9d9ade9567f13f9b2c7a06ad29617dc5e; baseline origin/main 0550c4135c1d6d29aa03b2107f7b16aa78d08422; candidate e32bb62f6f373a9eb4dab872d45b720f0ca5baf0 = cherry-pick -x of 834607018a3166a59351f59261d67cbbb7c6ef98)
+**Report**: `.failsafe/governance/evidence/issue-696/AUDIT-PLAN-iter1.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-25T2335-247ff7/audit-iter1.json` (also audit.json; findings_categories coverage-gap)
+
+**Content Hash**: `5ec1ed9a58f581aa422fddf5199ad16963b19bd8a55ba7a3b6a69bd9f88aa620`
+**Previous Hash**: `e13a6e28f56e2b3bd3a5d61506a3bbfcc12dca28b5e62fd9c3f56b4d8a0ba3e7`
+**Chain Hash (Merkle seal)**: `77b5a1bf8dd4ad597ef7d8aaafc4514e34da6a8a484fbd2e8fd7954b4b96def1`
+
+**Decision**: GATE TRIBUNAL VETO for plan-696 iteration 1 (#696), fresh-context independent Judge, solo mode, bounded-claim rule; risk grade L3. The candidate holds: LD1 recovery exact (test blob ba8e5de7 -> 59abc40d, verifier/lib/g4Scenario/g4TestPki unchanged since 83460701^, one file +32/-6); red on 0550c413 (10/9/1, stale real-repo test sees PASS OK g4-000001) and green on e32bb62f (11/11) on this host (Node v24.19.0, OpenSSL 3.5.7); both new tests run the real CLI on disposable fixtures (unwitnessed BLOCKED NO_CHECKPOINTS exit 2, witnessed PASS OK exit 0 with the diagnostic NOT-release-evidence mode line); mutants696.py M1-M7 KILLED, map identical; Judge mutants J1-J6, J9, J10 KILLED, J7, J8, J11 survive g4Witness alone (no listed row) and are KILLED by the full G4 suite; teardown decoys (outside root, wrong prefix, junction escape) refused with sentinel kept, control deleted; Razor OK; all sources restored byte-exact. Grounds (plan-text, coverage-gap): V1 #696 step 5 'approved Node22 environment' unbound (H3 says same host; LD2 records no Node version; host is Node 24); V2 #696 step 1 'reliable teardown on Windows' is design prose only, no claim row/proof (buildBase-failure leak unaddressed); V3 #696 step 4 determinism across clean/shallow/complete history and OSes unclaimed (only witness-state independence in H3). No owner narrowing recorded for any. Next: Governor amends the plan, re-runs /qor-audit (iteration 2); no source change required.
+
+---
+
+### Entry #993: GATE TRIBUNAL - plan-696-g4-witness-fixtures (iteration 2) PASS
+
+**Timestamp**: 2026-11-26T00:09:13Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-25T2335-247ff7`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-696-g4-witness-fixtures.md` (iteration 2, sha256 49019d3a53590799959d0ce005fd28edc66abc7decf880b4915a0a07ddbff50d; supersedes iteration 1 2c6de0de..., preserved as evidence/issue-696/plan-iter1.md; baseline 0550c4135c1d6d29aa03b2107f7b16aa78d08422; candidate e32bb62f6f373a9eb4dab872d45b720f0ca5baf0 unchanged)
+**Report**: `.failsafe/governance/evidence/issue-696/AUDIT-PLAN-iter2.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-25T2335-247ff7/audit-iter2.json` (also audit.json)
+
+**Content Hash**: `e6512f3517d9928dfd3f1d1f1068ab42b2953c944f9e87e1edac57826cbbd9c6`
+**Previous Hash**: `77b5a1bf8dd4ad597ef7d8aaafc4514e34da6a8a484fbd2e8fd7954b4b96def1`
+**Chain Hash (Merkle seal)**: `3034f2b4f072f9667b37c412dd74a2c610bbb83f52ebbc3ba3faf2429b2ce4df`
+
+**Decision**: GATE TRIBUNAL PASS for plan-696 iteration 2 (#696), closure re-check of Entry #992 by the same Judge, solo mode, bounded-claim rule; risk grade L3. V1 closed: Node v22.23.5 provenance re-verified (zip 4a191082... = nodejs.org SHASUMS256; node.exe 247e9693... = zip member); Judge re-ran red on 0550c413 (10/9/1) and green on e32bb62f (11/11) on that binary. V2 closed: H5 probe identical to the Judge's iteration-1 script; T1-T3 refused, T4 deleted; Judge guard mutants G1 (dirname assertion dropped) and G2 (prefix assertion dropped) KILLED, G3 (no realpath) equivalent for the safety claim (rmSync removes only the junction; outside contents kept); buildBase leak under Not claimed. V3 closed: H6 depth-1 candidate clone 11/11 under Node 22; main tree identity 981740d6 for the matrix's depth-1 row; Linux leg a D4 condition; macOS not claimed. N1 closed: REFUSED behaviour not claimed. Candidate unchanged; sources restored byte-exact. Notes N5-N7 (realpath not separately observable on this host; probe uses PATH node; Linux CI and full local gate owed at substantiation). Next: /qor-implement records e32bb62f unchanged; D4 and owner GO remain.
+
+---
+
+### Entry #994: IMPLEMENT - plan-696-g4-witness-fixtures (iteration 2); not sealed
+
+**Timestamp**: 2026-11-26T00:36:54Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-11-25T2335-247ff7`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-696-g4-witness-fixtures.md` (iteration 4, sha256 49019d3a53590799959d0ce005fd28edc66abc7decf880b4915a0a07ddbff50d)
+**Report**: `.failsafe/governance/evidence/issue-696/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-25T2335-247ff7/implement.json`
+
+**Content Hash**: `41bcf78a0b670c16fd984e8ce4d5b4be670c4b191f9d4bb13fbda4dd8320c65d`
+**Previous Hash**: `3034f2b4f072f9667b37c412dd74a2c610bbb83f52ebbc3ba3faf2429b2ce4df`
+**Chain Hash (Merkle seal)**: `2230077dd50499dfde405446695c401fa25eab69366e43c34a2759f108f6f381`
+
+**Decision**: IMPLEMENT record for plan-696 iteration 2 after audit PASS L3 Entry #993; the VETO of Entry #992 stands. No new source commit: the audited candidate e32bb62f on fix/696-g4-witness-fixtures (parent main 0550c413) is the cherry-pick of the historically qualified 83460701 (blob 59abc40d); verdict_reconcile 0 findings; intent lock captured. g4Witness 11/11 under Node 22.23.5 (checksum-verified) and 24.19.0; red on main 9/1. Full local gate: lint 0 errors; npm test 6228 passing, 34 pending, 2 failing (bicameral install-handler cases failing only because this host's pip.exe cannot be executed; unrelated, green in CI); architecture host 19; test:node 1189 pass, 0 fail, 10 skipped (the g4Witness full-clone failure on main is gone); test:ui 264 passed; package-target and validate-vsix PASS. Outstanding: substantiation (H6 Linux CI leg), owner GO. This entry is not a seal, merge or release.
+
+---
+
+### Entry #995: SESSION SEAL - plan-696-g4-witness-fixtures (iteration 2)
+
+**Timestamp**: 2026-11-26T00:53:13Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-11-25T2335-247ff7`
+**Risk Grade**: L3
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Entry ID**: `1b3ec379e80e`
+**Plan**: `.failsafe/governance/plans/plan-696-g4-witness-fixtures.md` (iteration 2, sha256 49019d3a53590799959d0ce005fd28edc66abc7decf880b4915a0a07ddbff50d; VETO #992, audit PASS L3 #993, implement #994)
+**Target**: draft PR #737 (issue #696), origin/main 0550c4135c1d6d29aa03b2107f7b16aa78d08422 ... 939a53b9515cc26bb85b334cfab7399cf0d94248 (implementation e32bb62f6f373a9eb4dab872d45b720f0ca5baf0, cherry-pick -x of 834607018a3166a59351f59261d67cbbb7c6ef98)
+**Report**: `.failsafe/governance/evidence/issue-696/SUBSTANTIATE.md`
+**Gate**: `.qor/gates/2026-11-25T2335-247ff7/substantiate.json` (verdict PASS)
+**SSDF Practices**: PS.2.1, RV.2.1
+**Feature Inventory**: Total: 805 / verified: 765 / unverified: 0 / n/a: 40
+**Newly unverified**: none (feature_index_verify --snapshot 2026-11-25T1958-4f4867 rc 0)
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `49019d3a53590799959d0ce005fd28edc66abc7decf880b4915a0a07ddbff50d`
+**Previous Hash**: `2230077dd50499dfde405446695c401fa25eab69366e43c34a2759f108f6f381`
+**Chain Hash (Merkle seal)**: `2d777ace1916aadeaee236cfefeafee9091d0233c003e2c2edc802cdd3aa0da8`
+
+**Decision**: SESSION SEAL for plan-696 iteration 2 (#696), by a fresh-context independent Judge. Reality = Promise, with disclosures. Custody: e32bb62f (single parent 0550c413) changes only g4Witness.test.cjs (+32/-6, blob 59abc40d = 83460701's); 939a53b9 changes no source. H3: Node v22.23.5 zip 4a191082... equals the freshly downloaded nodejs.org SHASUMS256 line and node.exe 247e9693... equals the zip member; fresh full clone main 0550c413 RED 10/9/1 (stale real-repo case sees PASS OK g4-000001), candidate GREEN 11/11, head worktree 11/11. H1/H2: the two CLI fixture cases pass; mutants696.py M1-M7 KILLED under Node 22, map identical; verifier, library and g4Scenario sha256 unchanged after mutants and probe, git status clean. H5: teardown probe T1-T3 refused with sentinel kept, T4 deleted, identical to the record; junction removed without following, leaked work dirs removed, temp dir back to its pre-run state. H6: depth-1 main 10/10 (masked), depth-1 head 11/11; Linux exact-head PR Full Test 45730044400 success on depth-1 merge 1fb4547 (ok 533, ok 534, not skipped). H4: no change under scripts/, g4Scenario, g4TestPki, tools/g4 or witness evidence. Razor: 163-line file, added bodies 2-8 lines, nesting 1, no nested ternary, stub or console.log. Ledger #992-#994 recompute. Local test:node under Node 22 1199/1189 pass/0 fail/10 skipped. Exact-head CI at 939a53b9, all seven runs success: PR Full Test (extension host 6249 passing 15 pending, architecture 19, test:node 1164 pass 0 fail 35 skipped, test:ui 264 passed), Repo Standards pull_request and push, Cross-platform compile, OSS SAST, Dependency Review, VSIX Proprietary Guardrails. Gates: governance-health 8/8 OK; intent_lock VERIFIED; skill_admission ADMITTED; gate_skill_matrix 0 broken; secret_scanner, procedural_fidelity, dod_check, merge_velocity (strained) rc 0; skill_size_budget WARN only; data_api_acl SKIP with a disclosed-skip event; install_drift OK; doc_integrity strict PASS; governance-index enforce rc 0; doc currency no warnings; ledger_commitment OK; ac_close_guard WARN only. Disclosures: N1 publication_boundary_lint rc 1, 558 at main and 565 here, the 7 added absolute local paths in the pushed teardown696.txt (pre-existing class); N2 Entry #994 Target says iteration 4 for iteration 2; N3 Judge relied on CI for npm test and prepush; N4 release-mode and installed-host verification not claimed by the audited plan; N5 substantiate_gates needs --skill and the plan path was passed explicitly; N6 two PROCESS_SHADOW_GENOME events; N7 uncommitted .qor/session/current; N8 Node 22 put first on PATH for the scripts. SKIP or inapplicable: version_applicability and Steps 7.5/7.6/9.5.5 (no root manifest; hotfix), seal_artifacts, dist_compile, continuity_gate. BACKLOG has no open blockers. Not merged, released or tagged; no version bump. Owner GO remains outstanding.
+
+---
+
+### Entry #996: GATE TRIBUNAL - plan-708-ci-job-timeouts (iteration 1) VETO
+
+**Timestamp**: 2026-11-26T02:16:07Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0210-e0eb44`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-708-ci-job-timeouts.md` (iteration 1, sha256 4cf9368435f5029e34f48b61c09dd44884a9268fe64c72c2d6d91bafc0f44abe; baseline origin/main 50a943c7d60c6b1f020014f1c28b2354ba827c76; candidate 5d8d8e1cc86ea414cdce0009e7440689b94a4fdd = cherry-pick -x of b18741701384c08f179444fb344e6d3c841d602e, not pushed)
+**Report**: `.failsafe/governance/evidence/issue-708/AUDIT-PLAN-iter1.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-26T0210-e0eb44/audit-iter1.json` (also audit.json; findings_categories specification-drift, infrastructure-mismatch, coverage-gap)
+
+**Content Hash**: `e7c15bb2040ef74866e789394b7e1a4ac272443ef83982cfdf9486a4ffd10854`
+**Previous Hash**: `2d777ace1916aadeaee236cfefeafee9091d0233c003e2c2edc802cdd3aa0da8`
+**Chain Hash (Merkle seal)**: `7876b63910a3601142e73fffa878c8006536a5f9c2628ab2abba2c7525bfb3ac`
+
+**Decision**: GATE TRIBUNAL VETO for plan-708 iteration 1 (#708), fresh-context independent Judge, solo mode, bounded-claim rule; risk grade L2. The candidate holds: origin/main..5d8d8e1c is 3 files, 3 insertions, 0 deletions (pr-full-test.yml:30 timeout-minutes 30, repo-standards-enforcement.yml:27 10, vsix-proprietary-guardrails.yml:22 10, job level after runs-on); triggers, concurrency, permissions, env and steps unchanged; #721 step kept (repo-standards-enforcement.yml:51-56); actionlint 1.7.12 exit 0, no findings, on baseline and candidate; CLAUDE.md Actions-budget rules respected (owner-approved, nothing pushed). Grounds (plan-text): V1 specification-drift, change_class hotfix (plan:3, gate) contradicts #708 'governance-class' and plan:22; V2 infrastructure-mismatch, LD2/T4 claim >=1.8x over an observed max of 966 s, but the 100 latest successful PR Full Test runs reach 1531 s (45221551410, job 25.43 min; 1.18x), as #708 itself records; V3 coverage-gap, the one-retry full-suite envelope (pr-full-test.yml:42-60), long-tail sensitivity and post-adoption timed_out monitoring recorded in #708 are neither claimed nor disclosed. Values 30/10/10 not disputed (owner-approved). Next: Governor amends plan text, re-runs /qor-audit (iteration 2); no source change required. Shadow Genome #347.
+
+---
+
+### Entry #997: GATE TRIBUNAL - plan-708-ci-job-timeouts (iteration 2) VETO
+
+**Timestamp**: 2026-11-26T02:20:43Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0210-e0eb44`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-708-ci-job-timeouts.md` (iteration 2, sha256 30f2a5e9b21456dae858c664409d9823cfcac13845d572fef2445700c725597d; supersedes iteration 1 4cf93684...; baseline origin/main 50a943c7d60c6b1f020014f1c28b2354ba827c76; candidate 5d8d8e1cc86ea414cdce0009e7440689b94a4fdd unchanged)
+**Report**: `.failsafe/governance/evidence/issue-708/AUDIT-PLAN-iter2.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-26T0210-e0eb44/audit-iter2.json` (also audit.json; findings_categories infrastructure-mismatch)
+
+**Content Hash**: `b16b3323235a7bc22b4c3e7416b2e0fdf2869cf90f8519cf376ffe8be0163c9a`
+**Previous Hash**: `7876b63910a3601142e73fffa878c8006536a5f9c2628ab2abba2c7525bfb3ac`
+**Chain Hash (Merkle seal)**: `c72187c79aeb76b3ec6104564c8cda3d55752b43a727422b4c4a8e8ca71e7693`
+
+**Decision**: GATE TRIBUNAL VETO for plan-708 iteration 2 (#708), closure re-check of Entry #996 by the same Judge, solo mode, bounded-claim rule; risk grade L2. V1 closed (change_class governance in plan:3 and gate, no bump). V3 closed (retry .github/workflows/pr-full-test.yml:42-60, thin tail, unmeasured retry, push/workflow_dispatch scope in limitations and gate; T6 timed_out monitoring; Not claimed 'cannot time out'). N1, N2, N4 closed. V2 partly closed: T4 maxima and ratios true (1531 s 1.18x, 150 s 4.0x, 116 s 5.2x). New ground V4 infrastructure-mismatch: LD2/limitations state PR Full Test p95 1150 s (1.57x) and median 914, but the stated gh run list -L 100 over the stated window (46 successes) gives p95 1028 nearest-rank (1023 inclusive, 1295 exclusive) and median 911.5; the single window label is wrong for Repo Standards (from 2026-11-21T17:33:13Z) and VSIX (to 2026-11-26T02:10:06Z). Candidate unchanged (3 files +3/-0), actionlint 1.7.12 exit 0. Next: Governor corrects LD2 and limitations, re-runs /qor-audit (iteration 3); no source change required. Shadow Genome #348.
+
+---
+
+### Entry #998: GATE TRIBUNAL - plan-708-ci-job-timeouts (iteration 3) PASS
+
+**Timestamp**: 2026-11-26T02:27:00Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0210-e0eb44`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-708-ci-job-timeouts.md` (iteration 3, sha256 4b025dc6c63dcdf2cf10485a170630546afc2a089f0a9ffe238e052fbda124c4; supersedes iteration 2 30f2a5e9...; baseline origin/main 50a943c7d60c6b1f020014f1c28b2354ba827c76; candidate 5d8d8e1cc86ea414cdce0009e7440689b94a4fdd unchanged)
+**Report**: `.failsafe/governance/evidence/issue-708/AUDIT-PLAN-iter3.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-26T0210-e0eb44/audit-iter3.json` (also audit.json)
+
+**Content Hash**: `8a5fbcf25d5568951dd5bb2c0405949ea0363f16555507dc27d4eec4c41c8325`
+**Previous Hash**: `c72187c79aeb76b3ec6104564c8cda3d55752b43a727422b4c4a8e8ca71e7693`
+**Chain Hash (Merkle seal)**: `b758fa510a129220749bd7afcbe9cde2412d64c0393310bb9522e025f20413e0`
+
+**Decision**: GATE TRIBUNAL PASS for plan-708 iteration 3 (#708), closure re-check of Entry #997 by the same Judge, solo mode, bounded-claim rule; risk grade L2. V4 closed: LD2 now uses job execution time (started_at to completed_at, latest attempt) from job-durations-snapshot.json with named conventions (nearest-rank p95, mean-of-middle-two median) and a window per workflow; the Judge's own script reproduced every figure (full-test n46 787/900/1024/1526, 1.18x; standards n96 78/125/138/145, 4.14x; vsix n96 33/73.5/94/111, 5.41x), the snapshot run sets equal the committed run lists' successes, which equal live gh run list -L 100, and nine rows (min, p95, max, attempt-2 re-run 44726195838) match the live jobs API. V1-V3 and N1/N2/N4 remain closed; candidate 3 files +3/-0, actionlint 1.7.12 exit 0. Note N8: .failsafe/ is git-ignored, so the snapshot and evidence must be force-added (verify at substantiation). Next: /qor-implement records 5d8d8e1c unchanged; D4/T5 exact-head CI, T6 after adoption and owner GO remain.
+
+---
+
+### Entry #999: IMPLEMENT - plan-708-ci-job-timeouts (iteration 3); not sealed
+
+**Timestamp**: 2026-11-26T02:27:53Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-11-26T0210-e0eb44`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-708-ci-job-timeouts.md` (iteration 3, sha256 4b025dc6c63dcdf2cf10485a170630546afc2a089f0a9ffe238e052fbda124c4)
+**Report**: `.failsafe/governance/evidence/issue-708/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-26T0210-e0eb44/implement.json`
+
+**Content Hash**: `ae3b55b7e41475578f6d5384d4336d2dfc6a0aedb8fff811e83bb6a3b9e3e3cb`
+**Previous Hash**: `b758fa510a129220749bd7afcbe9cde2412d64c0393310bb9522e025f20413e0`
+**Chain Hash (Merkle seal)**: `66aeb59b159df5295defc3abc7b80d9945f844d87e495f3c486a1a4ad1c6859c`
+
+**Decision**: IMPLEMENT record for plan-708 iteration 3 after audit PASS L2 Entry #998; the VETOs of Entries #996-#997 stand. No new source commit: the audited candidate 5d8d8e1c on fix/708-ci-job-timeouts (parent main 50a943c7) is the existing candidate b1874170 cherry-picked and rebased; three job-level timeout-minutes lines (30, 10, 10). verdict_reconcile 0 findings; intent lock captured; actionlint 1.7.12 exit 0 with no findings on the committed head. Job-duration evidence is the committed snapshot named in LD2. Outstanding: exact-head CI under the new limits (T5), seal, owner GO, and the post-adoption timed_out watch (T6). This entry is not a seal, merge or release.
+
+---
+
+### Entry #1000: SESSION SEAL - plan-708-ci-job-timeouts (iteration 3)
+
+**Timestamp**: 2026-11-26T02:51:15Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-11-26T0210-e0eb44`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Entry ID**: `07d407ee49aa`
+**Plan**: `.failsafe/governance/plans/plan-708-ci-job-timeouts.md` (iteration 3, sha256 4b025dc6c63dcdf2cf10485a170630546afc2a089f0a9ffe238e052fbda124c4; VETO #996, VETO #997, audit PASS L2 #998, implement #999)
+**Target**: draft PR #738 (issue #708), origin/main 50a943c7d60c6b1f020014f1c28b2354ba827c76 ... 19767723d865cd25b48766b3fc6f76417e4e5713 (implementation 5d8d8e1cc86ea414cdce0009e7440689b94a4fdd, cherry-pick -x of b18741701384c08f179444fb344e6d3c841d602e)
+**Report**: `.failsafe/governance/evidence/issue-708/SUBSTANTIATE.md`
+**Gate**: `.qor/gates/2026-11-26T0210-e0eb44/substantiate.json` (verdict PASS)
+**SSDF Practices**: PS.2.1, RV.2.1
+**Feature Inventory**: Total: 805 / verified: 765 / unverified: 0 / n/a: 40
+**Newly unverified**: none (feature_index_verify --snapshot 2026-11-25T2335-247ff7 rc 0)
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `4b025dc6c63dcdf2cf10485a170630546afc2a089f0a9ffe238e052fbda124c4`
+**Previous Hash**: `66aeb59b159df5295defc3abc7b80d9945f844d87e495f3c486a1a4ad1c6859c`
+**Chain Hash (Merkle seal)**: `d6f4979f41add36c897ca853a4809a8c3234065df601527c2453f89e60586b90`
+
+**Decision**: SESSION SEAL for plan-708 iteration 3 (#708), by a fresh-context independent Judge. Reality = Promise, with disclosures. Custody: 5d8d8e1c (parent 50a943c7) adds exactly three job-level lines (pr-full-test.yml:30 timeout-minutes 30 under full-test; repo-standards-enforcement.yml:27 timeout-minutes 10 under standards; vsix-proprietary-guardrails.yml:22 timeout-minutes 10 under verify-vsix-guardrails), 3 files +3/-0; 19767723 changes no workflow or product source. T1/T2 readback and diff hold (no trigger, matrix, concurrency, draft skip, permission or step change; pre-existing cross-platform-compile and oss-sast timeouts unchanged). T3: actionlint 1.7.12 (exe sha256 54ca21be...) exit 0, no findings, at the head and at main 50a943c7. T4 recomputed from the committed snapshot and run lists (row sets equal each success set; seconds = completed - started; nearest-rank p95, median of middle two): full-test n=46 min 787 median 900 p95 1024 max 1526 (1.18x, thin, disclosed); standards n=96 max 145 (4.14x); VSIX n=96 max 111 (5.41x); six rows match the live jobs API. T5: exact-head CI at 19767723 all success (merge c8f67df1 tree = head tree, so the new limits applied): PR Full Test 45743739447 full-test 737 s of 1800 s, no transport retry (6249 passing, 15 pending; 19; test:node 1199/1164 pass/0 fail/35 skipped; test:ui 264 passed); Repo Standards standards 95 s (pull_request 45743739537) and 116 s (push 45743732222) of 600 s; VSIX Guardrails 45743739416 76 s of 600 s; Cross-platform compile, OSS SAST, Dependency Review success. T6 recorded as a post-merge condition: timed_out conclusions of the three jobs are watched and reported on #708 with run ids, not silently re-run. Ledger #996-#999 recompute. Gates: governance-health 8/8 OK; intent_lock VERIFIED; skill_admission ADMITTED; gate_skill_matrix 0 broken; secret_scanner, procedural_fidelity, dod_check, continuity_gate rc 0; merge_velocity rc 0 (strained); skill_size_budget WARN only; data_api_acl SKIP with disclosed-skip event ecb62a05; install_drift OK; doc_integrity strict PASS; governance-index enforce rc 0; doc currency no warnings; ledger_commitment OK; ac_close_guard WARN only. Disclosures: N1 publication_boundary_lint rc 1, 565 pre-existing, none added; N2 ACTIONLINT-708.md table covers 7863a29e/b1874170 trees, not 50a943c7/5d8d8e1c, and its Limits sentence keeps superseded maxima 141/103/966 s (Judge re-ran actionlint on both trees); N3 ssdf_tagger refuses change class governance, run as hotfix; N4 plan Candidate line still says not pushed; N5 substantiate_gates needs --skill and the plan path was passed explicitly; N6 two PROCESS_SHADOW_GENOME events; N7 uncommitted .qor/session/current; N8 full-test budget thin and retry path unmeasured (plan limitations; T6 load-bearing). SKIP or inapplicable: version bump, CHANGELOG stamp and tag (governance class), seal_artifacts, dist_compile. BACKLOG has no open blockers. Not merged, released or tagged. Owner GO remains outstanding.
+
+---
+
+### Entry #1001: GATE TRIBUNAL - plan-739-dependency-review-action-5-0-1 (iteration 1) VETO
+
+**Timestamp**: 2026-11-29T02:13:12Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T0209-dfae46`
+**Risk Grade**: L1
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-739-dependency-review-action-5-0-1.md` (iteration 1, sha256 8b3274f11d7efe3033e3b91ea14387fe430500ab687636464d722e0bd4a7b116, equal to plan-iter1.json plan_sha256; baseline main cabef6167267f4b78dc0181ff93f8088cf7ee012; candidate f070825b9d8f6276a73b8a9f8157fd10f7a7b106, PR #739)
+**Report**: `.failsafe/governance/evidence/issue-739/AUDIT-PLAN-iter1.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T0209-dfae46/audit-iter1.json` (also audit.json; findings_categories infrastructure-mismatch)
+
+**Content Hash**: `a1fbecdfbf7bc8c66eacc465fdeeace588f945f9306358a2253737d0bd9ee650`
+**Previous Hash**: `d6f4979f41add36c897ca853a4809a8c3234065df601527c2453f89e60586b90`
+**Chain Hash (Merkle seal)**: `543eee9aebdfbf00ab50fe72909f8bfa9445e4b2c2612a6ad477ddb34ca9dc97`
+
+**Decision**: GATE TRIBUNAL VETO for plan-739 iteration 1 (PR #739, Dependabot bump of actions/dependency-review-action v5.0.0 -> v5.0.1), fresh-context independent Judge, solo mode, bounded-claim rule; risk grade L1. The change holds: cabef616..f070825b is 1 file, +1/-1, dependency-review.yml:24 a1d282b3 -> bbc44d14; permissions contents: read and fail-on-severity: high unchanged; tag v5.0.1 -> commit bbc44d14 (lightweight), release immutable=true published 2026-11-17T22:04:02Z, commit verified=true reason valid committer GitHub, ancestor of upstream main; action.yml blob 5f6cf73d identical at both SHAs (node24, dist/index.js); actionlint 1.7.12 (exe sha256 54ca21be...) exit 0; six exact-head runs success, Dependency Review 45858415344 log downloads bbc44d14. Upstream src deltas (main.ts 403 handler removed but still setFailed; comment-pr on-failure update inert here) weaken no control. V1 infrastructure-mismatch (plan-text): the limitation names the action's bundled `lib/` JavaScript, but the action has no lib/ at bbc44d14; the executed bundle is dist/index.js (+42708/-35241), 58 commits/23 files is the whole compare, and the src behavior deltas are not disclosed. Required: name dist/index.js and dist/licenses.txt, split LD3 interface from behavior and record the src deltas and their inert or fail-closed effect, mirror in the plan gate boundaries, re-audit as iteration 2. Notes: N1 plan_grep_lint false positive at plan:24; N2 D3 promises a plan ledger entry that does not exist; N3 dependency-review job has no timeout-minutes (pre-existing, out of scope); N4 current_phase_plan_path interdicts on the Dependabot branch, plan path passed explicitly; N5 pre-existing lint findings; N6 release age 11 days. verdict_reconcile: only verdict-not-pass (expected on VETO), no target or digest mismatch. veto_pattern: none detected. Shadow Genome Failure Entry #349. Not committed, pushed or merged.
+
+---
+
+### Entry #1002: GATE TRIBUNAL - plan-739-dependency-review-action-5-0-1 (iteration 2) PASS
+
+**Timestamp**: 2026-11-29T02:16:46Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T0209-dfae46`
+**Risk Grade**: L1
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-739-dependency-review-action-5-0-1.md` (iteration 2, sha256 cc0192d08ced48afcb77ac980c06fb29529e54943ac980697e9a553180c7f682; supersedes iteration 1 8b3274f1..., preserved at evidence/issue-739/plan-iter1.md; baseline main cabef6167267f4b78dc0181ff93f8088cf7ee012; candidate f070825b9d8f6276a73b8a9f8157fd10f7a7b106 unchanged)
+**Report**: `.failsafe/governance/evidence/issue-739/AUDIT-PLAN-iter2.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T0209-dfae46/audit-iter2.json` (also audit.json; verdict PASS)
+
+**Content Hash**: `fba8383a922f5342cc4897f8604dbb2dc377cc8051fd3a80934dba65bfaa7374`
+**Previous Hash**: `543eee9aebdfbf00ab50fe72909f8bfa9445e4b2c2612a6ad477ddb34ca9dc97`
+**Chain Hash (Merkle seal)**: `541b7c0fa6f4487d244bba2d5e079e3902518f15b1b13e1ab30d347d9fea6c7d`
+
+**Decision**: GATE TRIBUNAL PASS for plan-739 iteration 2 (PR #739), closure re-check of Entry #1001 by the same Judge, solo mode, bounded-claim rule, full LD re-walk; risk grade L1. V1 closed: the limitation names dist/index.js (action.yml runs.main, +42708/-35241) and dist/licenses.txt, both present at bbc44d14; LD3a (action.yml blob 5f6cf73d identical, inputs/node24/dist/index.js unchanged, 58 commits/23 files as compare totals) and LD3b (main.ts 403 branch removed, falls through to setFailed, run() still invoked; comment-pr on-failure update inert with no comment-summary-in-pr and contents: read; other src type/style only; remaining-file partition complete) match the upstream compare; plan-iter2.json boundaries mirror it; P3 and Not-claimed true. N2 closed: D3 states no separate plan entry, as in #708. LD1, LD2, LD4, LD5 re-verified live (1 file +1/-1; tag bbc44d14, release immutable, commit verified; actionlint 1.7.12 exit 0; six exact-head runs success). Lints clean except the plan_grep_lint false positive at plan:28. verdict_reconcile 0 findings rc 0. veto_pattern none. Notes: N1 dist/sourcemap-register.js (required by dist/index.js, +1/-1) is not named, but dist/ is classed unreviewed and nothing claims it reviewed; N2 LD3b omits type-only main.ts edits (export run, removed RepoWithPrivate); N3 carried-over pre-existing items and gitignored evidence paths. Next: /qor-implement (no edits beyond f070825b), /qor-substantiate; merge needs owner GO. Not committed, pushed or merged.
+
+---
+
+### Entry #1003: IMPLEMENT - plan-739-dependency-review-action-5-0-1 (iteration 2); not sealed
+
+**Timestamp**: 2026-11-29T02:18:28Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-11-29T0209-dfae46`
+**Risk Grade**: L1
+**Target**: `.failsafe/governance/plans/plan-739-dependency-review-action-5-0-1.md` (iteration 2, sha256 cc0192d08ced48afcb77ac980c06fb29529e54943ac980697e9a553180c7f682)
+**Report**: `.failsafe/governance/evidence/issue-739/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T0209-dfae46/implement.json`
+
+**Content Hash**: `afae7c29cb51481f1ee63ad656fc207f17b18043d6559360114f20c97da96ad0`
+**Previous Hash**: `541b7c0fa6f4487d244bba2d5e079e3902518f15b1b13e1ab30d347d9fea6c7d`
+**Chain Hash (Merkle seal)**: `3fae68ae15ee6cab5136246c571c06e6d42ceb4ee4da2c35e473f39df98d4632`
+
+**Decision**: IMPLEMENT record for plan-739 iteration 2 after audit PASS L1 Entry #1002; the VETO of Entry #1001 stands. No new source commit: the audited candidate is Dependabot commit f070825b (parent main cabef616), one pin line in .github/workflows/dependency-review.yml (actions/dependency-review-action v5.0.0 a1d282b3 -> v5.0.1 bbc44d14, immutable release, GitHub-verified commit). verdict_reconcile 0 findings; intent lock captured; actionlint 1.7.12 exit 0; six exact-head workflows green. Outstanding: seal and owner GO. This entry is not a seal, merge or release.
+
+---
+
+### Entry #1004: SESSION SEAL - plan-739-dependency-review-action-5-0-1 (iteration 2)
+
+**Timestamp**: 2026-11-29T02:21:38Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-11-29T0209-dfae46`
+**Risk Grade**: L1
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Entry ID**: `31338d99bb9b`
+**Plan**: `.failsafe/governance/plans/plan-739-dependency-review-action-5-0-1.md` (iteration 2, sha256 cc0192d08ced48afcb77ac980c06fb29529e54943ac980697e9a553180c7f682; VETO #1001, audit PASS L1 #1002, implement #1003)
+**Target**: PR #739 (Dependabot), main cabef6167267f4b78dc0181ff93f8088cf7ee012 ... 9a5d3ddb (code commit f070825b9d8f6276a73b8a9f8157fd10f7a7b106; records commit 9a5d3ddb local, not pushed)
+**Report**: `.failsafe/governance/evidence/issue-739/SUBSTANTIATE.md`
+**Gate**: `.qor/gates/2026-11-29T0209-dfae46/substantiate.json` (verdict PASS)
+**SSDF Practices**: PS.2.1, RV.2.1
+**Feature Inventory**: Total: 805 / verified: 765 / unverified: 0 / n/a: 40
+**Newly unverified**: none (feature_index_verify --snapshot 2026-11-26T0210-e0eb44 rc 0)
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `cc0192d08ced48afcb77ac980c06fb29529e54943ac980697e9a553180c7f682`
+**Previous Hash**: `3fae68ae15ee6cab5136246c571c06e6d42ceb4ee4da2c35e473f39df98d4632`
+**Chain Hash (Merkle seal)**: `0957b01c2a42f908450acb1186115369bac3aa04459e9dff71ed55c64021eeec`
+
+**Decision**: SESSION SEAL for plan-739 iteration 2 (PR #739), by an independent Judge that authored neither the plan nor the implementation record. Reality = Promise, with disclosures. P1: git diff cabef616 f070825b is one file, +1/-1, dependency-review.yml line 24 a1d282b3 (v5.0.0) -> bbc44d14 (v5.0.1); f070825b parent is cabef616 = origin/main; git diff f070825b 9a5d3ddb -- .github FailSafe is empty (records commit touches only plan, evidence, gates, intent lock, session pointer, META_LEDGER, SHADOW_GENOME). P2 (gh api, live): tag v5.0.1 -> commit bbc44d14, v5.0.0 -> a1d282b3; release v5.0.1 published 2026-11-17T22:04:02Z immutable=true; commit verification verified=true reason valid committer GitHub. P3: action.yml blob 5f6cf73d at both pins; compare 58 ahead / 0 behind / 23 files, action.yml not among them; src/main.ts 403 special case removed and falls to core.setFailed (fail-closed); src/comment-pr.ts on-failure update path inert here (no comment-summary-in-pr input, permissions contents: read). P4: actionlint 1.7.12 (exe sha256 54ca21be..., equal to ACTIONLINT-708.md on main) -shellcheck= -pyflakes= exit 0, no output. P5: gh run list --commit f070825b: six runs completed success (45858415250, 45858415254, 45858415303, 45858415344, 45858415404, 45858415176); read only. Exact-head CI at the final pushed records head is not yet available and MUST be re-checked green before merge (the .github and FailSafe trees equal f070825b). Ledger #1001-#1003 recompute. Gates: governance-health 8/8 OK; intent_lock VERIFIED; skill_admission ADMITTED; gate_skill_matrix 0 broken; substantiate_gates 10 parsed, order verified; secret_scanner, procedural_fidelity, dod_check, continuity_gate, session_id_lint rc 0; merge_velocity rc 0 (strained); skill_size_budget WARN only; data_api_acl SKIP with disclosed-skip event 6b26bc32; install_drift OK; doc_integrity strict PASS; governance-index enforce rc 0; doc currency no warnings; ledger_commitment OK; ac_close_guard no closing refs. Disclosures: N1 Entry #1003 and IMPLEMENTATION.md say intent lock captured, but the lock was captured at 2026-11-29T02:18:41Z, 13 s after the #1003 timestamp (first capture call used a wrong module path); the lock binds the same plan hash cc0192d0, audit hash fba8383a and head f070825b, no source changed in between, and it verifies; non-blocking, a sequencing misstatement in an immutable entry, corrected here. N2 dist/ bundle (dist/index.js, dist/sourcemap-register.js, dist/licenses.txt, dist/index.js.map) not reviewed line by line (plan limitation; audit N1). N3 ssdf_tagger refuses change class governance, run as hotfix. N4 current_phase_plan_path interdicts on the Dependabot branch; plan path passed explicitly. N5 PR #739 is not draft (Dependabot-opened). N6 two PROCESS_SHADOW_GENOME events (data_api_acl skip, FX922 surface lint). N7 publication_boundary_lint rc 1, 565 findings, the same count as the #1000 seal tree now on main; none in this cycle's files. SKIP or inapplicable: version bump, CHANGELOG stamp and tag (governance class), seal_artifacts, dist_compile. BACKLOG has no open blockers. Not merged, released or tagged. Owner GO remains outstanding.
+
+---
+
+### Entry #1005: GATE TRIBUNAL - plan-731-g4-modular-record-publication (iteration 1) VETO
+
+**Timestamp**: 2026-11-29T02:25:08Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T0214-0294e7`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-731-g4-modular-record-publication.md` (iteration 1, sha256 4495233d132f322bde858c34b0a5798dc9bc7eed5de315c34b17fa1c61cb7a05)
+**Report**: `.failsafe/governance/evidence/issue-660/AUDIT-PLAN-iter1.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T0214-0294e7/audit-iter1.json` (singleton `audit.json` identical)
+
+**Content Hash**: `950d125848e6ba324caf26240682bb632ca3b3e91cfbbf9cf59fdf35e31637fa`
+**Previous Hash**: `0957b01c2a42f908450acb1186115369bac3aa04459e9dff71ed55c64021eeec`
+**Chain Hash (Merkle seal)**: `f4c1608887b1ac2d5c6a7c59bb3da84e43cd09c7130e45fa66f29367887db3bc`
+
+**Decision**: GATE TRIBUNAL VETO for plan-731-g4-modular-record-publication.md iteration 1 (PR #731 head bcc1a9a26d1610e55fbd722f563d8dc1b2dc9b6b, main cabef6167267f4b78dc0181ff93f8088cf7ee012, modular candidate from owner comment 7248882566), by a fresh-context independent Judge, solo mode; risk grade L3. Independently reproduced: payload sha256 48919fe9..., blobs bf95438e/76a41b79, all 10 candidate sha256 and line counts, 30/29/1-skip and 19/19 on Node 22.23.5 Windows, the 25 original test names and bodies preserved, and LD5 natively (original records.cjs 3/6 failing 'no reply.tsr in the foreign directory', candidate 6/6). Security, OWASP, orphan, macro and filter-order passes clean. V1 razor-overage: nested ternaries at candidate record-io.cjs:35-39 and g4TsaOwnership.test.cjs:30 while Phase 1 mandates byte-identical integration (ARCHITECTURE_PLAN.md:91). V2 infrastructure-mismatch: E1-E3 imprint check names ts.tokenInfo, which returns no imprint (timestamp.cjs:67-76); use ts.verifyToken against base.tsa.rootPath. V3 specification-drift: A5 cites G4_WITNESS_OPERATIONS.md:34-42, which omits the TSA-await stage-identity guarantee and still lists Windows installed-host and crash/restart qualification the plan neither produces nor amends. Notes N1-N11 (test:node double-run of g4TsaOwnership, undeclared scratch entrypoint draft, workflow comment now inaccurate, Windows ino precision, ledger renumbering vs main). Next: Governor amends plan, re-run /qor-audit.
+
+---
+
+### Entry #1006: GATE TRIBUNAL - plan-731-g4-modular-record-publication (iteration 2) VETO
+
+**Timestamp**: 2026-11-29T02:37:46Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T0214-0294e7`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-731-g4-modular-record-publication.md` (iteration 2, sha256 875ba242f899c5cac74cc7b7cb2340206da54d16caac10863103d98383306fda)
+**Report**: `.failsafe/governance/evidence/issue-660/AUDIT-PLAN-iter2.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T0214-0294e7/audit-iter2.json` (singleton `audit.json` identical)
+
+**Content Hash**: `dec352c0593990703a2027a2c3fc40ee69c687b19fbbff70fa9be3d2d1790bb9`
+**Previous Hash**: `f4c1608887b1ac2d5c6a7c59bb3da84e43cd09c7130e45fa66f29367887db3bc`
+**Chain Hash (Merkle seal)**: `97c750f47c471e49043d022fda3758a8f08b68b6522fe00e45a44e17e02bb1e6`
+
+**Decision**: GATE TRIBUNAL VETO for plan-731-g4-modular-record-publication.md iteration 2 (PR #731 head bcc1a9a26d1610e55fbd722f563d8dc1b2dc9b6b, main cabef6167267f4b78dc0181ff93f8088cf7ee012, LD1a candidate set plus staged suite sha256 32a220a5...), closure re-check by the iteration-1 Judge, solo mode; risk grade L3. Iteration-1 grounds closed under execution: V1 the two nested ternaries replaced by behavior-preserving table lookups (diff limited to the declared expressions, hashes 43b47da4/619ee259, Razor measured equal to LD7); V2 E1-E3 use ts.verifyToken against base.tsa.rootPath; V3 Phase 3 doc revision with installed-host and crash/restart moved to Not claimed. Scratch: entrypoint 36 tests 35 pass 1 skip, g4KeyTransition 19/19, mutation on original records.cjs 3/6 (E4-E6 fail on no reply.tsr in the foreign directory). New grounds: V1 specification-drift, Phase 3 doc text says replacement refuses RECORD_BUSY but output-directory replacement refuses RECORD_PATH (record-paths.cjs:52-60, measured); V2 specification-drift, LD8 re-chain omits docs/SHADOW_GENOME.md where branch Failure Entry #337 duplicates main's #337 and cites ledger Entry #976, which on main is a different entry. Notes N1-N7 (workflow file absent from Affected Files, optional negative verifyToken control, CRLF working copies vs committed LF blobs, test:node CI command unexercised). Next: Governor amends plan, re-run /qor-audit.
+
+---
+
+### Entry #1007: GATE TRIBUNAL - plan-731-g4-modular-record-publication (iteration 3) PASS
+
+**Timestamp**: 2026-11-29T04:45:45Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T0214-0294e7`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-731-g4-modular-record-publication.md` (iteration 3, sha256 fdf8722f972cda2739519e4bd27ac97276f9672752d6deba2e788838269b2efb)
+**Report**: `.failsafe/governance/evidence/issue-660/AUDIT-PLAN-iter3.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T0214-0294e7/audit-iter3.json` (singleton `audit.json` identical)
+
+**Content Hash**: `a3fd4a8ad214fdf4607ecb9fdd64595ba67fedd41f276be56e386a72a9d239dd`
+**Previous Hash**: `97c750f47c471e49043d022fda3758a8f08b68b6522fe00e45a44e17e02bb1e6`
+**Chain Hash (Merkle seal)**: `efc2e64cac64a0313dd1e4504522669729addf62e99b8fa721f0b2719956306e`
+
+**Decision**: GATE TRIBUNAL PASS for plan-731-g4-modular-record-publication.md iteration 3 (PR #731 head bcc1a9a26d1610e55fbd722f563d8dc1b2dc9b6b, main cabef6167267f4b78dc0181ff93f8088cf7ee012, LD1a candidate set plus staged suite sha256 32a220a5...), closure re-check by the Judge of iterations 1-2, solo mode; risk grade L3. Iteration-2 grounds closed: Phase 3 wording now names RECORD_BUSY for lock or stage replacement and RECORD_PATH for the output directory or ancestors, matching record-paths.cjs and the measured probe; LD8 now re-chains both META_LEDGER.md and SHADOW_GENOME.md with cross-references updated and every move recorded in LEDGER-RECHAIN.md, and the unchanged claim is narrowed to report Content Hash and Decision text. The workflow file is in Phase 1 Affected Files (comment line, owner GO) and committed hashes are the LF Git blobs. Candidate and suite unchanged since the iteration-2 audit (11/11 hashes), so its results stand: entrypoint 36 tests 35 pass 1 skip, g4KeyTransition 19/19, mutation on the original records.cjs 3/6. All passes clean. Binding conditions C1-C6: exact LD1/LD1a set with LF blob hashes; post-merge verify_post_anchor and governance:ledger-fork recorded; mutation record; workflow change limited to the LD6 comment with owner GO; per-leg CI counts and local test:node before push; Phase 3 text and Not-claimed items as planned. Next: /qor-implement.
+
+---
+
+### Entry #1008: IMPLEMENT - plan-731-g4-modular-record-publication (iteration 3); not sealed
+
+**Timestamp**: 2026-11-29T04:58:49Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-11-29T0214-0294e7`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-731-g4-modular-record-publication.md` (iteration 3, sha256 fdf8722f972cda2739519e4bd27ac97276f9672752d6deba2e788838269b2efb)
+**Report**: `.failsafe/governance/evidence/issue-660/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T0214-0294e7/implement.json`
+
+**Content Hash**: `790c1448d3d62357ab68f46b23dd30e7a45ee2e7668692c5707b326393ec78dc`
+**Previous Hash**: `efc2e64cac64a0313dd1e4504522669729addf62e99b8fa721f0b2719956306e`
+**Chain Hash (Merkle seal)**: `f760e6080b75f3427f67b2943eb55b61464909898f27bcf973a88ca92bc582e2`
+
+**Decision**: IMPLEMENT record for plan-731 iteration 3 after audit PASS L3 (Entry #1003); the VETOs of Entries #1001-#1002 stand (re-chained after the merge of main, LEDGER-RECHAIN.md). Commits 83afba61 (merge of main cabef616) and fb13827c: the owner's modular #660 candidate (10 files, eight byte-identical, two Razor-only edits), the production-entrypoint suite g4RecordEntrypoints.cjs, the G4_WITNESS_OPERATIONS.md qualification revision and the protected workflow comment line. Committed blobs equal the audited set 11/11. Windows: atomicity 35 pass 1 skip, key transition 19 pass, test:node 1230 pass 0 fail; mutation E4-E6 fail on the original records.cjs. Outstanding: three-OS exact-head CI, seal, owner GO. This entry is not a seal, merge or release.
+
+---
+
+### Entry #1009: SESSION SEAL - plan-731-g4-modular-record-publication (iteration 3)
+
+**Timestamp**: 2026-11-29T05:16:53Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-11-29T0214-0294e7`
+**Risk Grade**: L3
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Entry ID**: `cab454fad4cb`
+**Plan**: `.failsafe/governance/plans/plan-731-g4-modular-record-publication.md` (iteration 3, sha256 fdf8722f972cda2739519e4bd27ac97276f9672752d6deba2e788838269b2efb; VETOs #1005-#1006, audit PASS L3 #1007, implement #1008)
+**Target**: PR #731 (`fix/660-g4-exclusive-record-publication`), pushed head a1922f6ba7f7867c61766f4da01ff0ac3d60e03b over main 33e8262ba69456496bd62a3884b2935c5f796a3d (implementation commit fb13827c; merges 83afba61, a1922f6b; records 0f0b2be9)
+**Report**: `.failsafe/governance/evidence/issue-660/SUBSTANTIATE.md`
+**Gate**: `.qor/gates/2026-11-29T0214-0294e7/substantiate.json` (verdict PASS)
+**SSDF Practices**: PS.2.1, RV.2.1
+**Feature Inventory**: Total: 805 / verified: 765 / unverified: 0 / n/a: 40
+**Newly unverified**: none (feature_index_verify --snapshot 2026-11-29T0209-dfae46 rc 0)
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `fdf8722f972cda2739519e4bd27ac97276f9672752d6deba2e788838269b2efb`
+**Previous Hash**: `f760e6080b75f3427f67b2943eb55b61464909898f27bcf973a88ca92bc582e2`
+**Chain Hash (Merkle seal)**: `ba23433aa49e187f4f2950667acc4d384a9cd8b36e030d07acdd7d1f90cd049e`
+
+**Decision**: SESSION SEAL for plan-731 iteration 3 (#660, PR #731) by an independent Judge that authored neither the plan, the audits nor the implementation. Reality = Promise, with disclosures. C1: payload re-derived from owner comment 7248882566 (gzip sha256 48919fe9..., 10/10 outputs, LD1a edits 43b47da4 and 619ee259); committed blobs at a1922f6b equal candidate-razor-sha256.txt 11/11; entrypoint differs from the payload by one require and its comment. C2: verify-ledger --post-anchor --boundary 382 post-anchor clean; check-ledger-fork rc 0 (1026 entries); #1005-#1008 recompute from main's #1004 chain 0957b01c with each report's content hash; LEDGER-RECHAIN.md plus LEDGER-RECHAIN-R2.md compose to resolve the round-1 numbers cited in IMPLEMENTATION.md and #1008 (#1003 = #1007, #1001-#1002 = #1005-#1006). C3: committed g4RecordEntrypoints.cjs against the original records.cjs bf95438e in scratch731m: E1-E3 pass, E4-E6 fail on no reply.tsr in the foreign directory. C4: workflow diff vs main is the existing #660 step only, and vs bcc1a9a2 only the LD6 comment line; actionlint 1.7.12 exit 0. C5: local Windows Node 22.23.5 atomicity 36 tests 35 pass 1 skip (file symlink), g4KeyTransition 19/19, compile+bundle+test:node 1241 tests 1230 pass 0 fail 11 skip; exact-head CI at a1922f6b eight runs success, Cross-platform compile g4 step ubuntu 36/36, windows 36/36, macos 36/36, 0 fail, 0 skip. C6: G4_WITNESS_OPERATIONS.md codes match record-paths.cjs (RECORD_BUSY lock/stage, RECORD_PATH output directory/ancestors) and records.cjs assertStage points; installed-host and crash/restart evidence listed as not provided. Security: every original check retained; new post-await stage guards and fd-bound TSA temp identity; no regression. Razor: max file 195, max function 29, nesting 3, no nested ternary. Gates: governance-health 8/8 OK; intent_lock VERIFIED; skill_admission ADMITTED; gate_skill_matrix 0 broken; substantiate_gates 10 parsed; secret_scanner 0 findings (staged and 66 branch files); procedural_fidelity, dod_check, continuity_gate, session_id_lint rc 0; merge_velocity strained rc 0; skill_size_budget WARN only; data_api_acl SKIP with event 609b66b6; install_drift OK; ledger_commitment OK; doc_integrity strict PASS; doc currency no warnings; governance-index enforce rc 0; ac_close_guard WARN no machine-checkable criteria; seal_entry_check rc 1 no parseable latest entry (non-phase-tagged plan, as at #995-#1004), verified directly (content = plan hash, previous = #1008 chain, chain recomputed, previous unique); gate_chain_completeness rc 0 vacuous, this session's four gate artifacts present; publication_boundary_lint rc 1, 602 findings = 565 baseline + 37 absolute local paths in the already-pushed evidence local-test-node-win32.txt (N6). Findings: F1 hotfix is a release class but no root version manifest exists, so the version bump, CHANGELOG stamp and tag record SKIP; FailSafe/extension/package.json stays 6.0.13 and [Unreleased] has no #660 line; left to the owner (v6.1.0 cycle). N1 R2 map column labelled branch-local holds round-1 numbers. N2 implement.json files_touched lists g4KeyTransition.test.cjs, unchanged this cycle. N3 plan path and skill path passed explicitly. N4 g4TsaOwnership runs twice in test:node. N5 events 0d5c45b6 (FX922) and 609b66b6. N6 local-test-node-win32.txt (commit 0f0b2be9) records local temp and worktree paths including the user profile directory; disclosed as at #995, redaction optional before merge. Merge conditions: owner GO for the protected cross-platform-compile.yml change; owner acceptance that Windows installed-host (TPM) and crash/restart evidence are outside #660 before closing #660; exact-head CI green at the final pushed records head. Not committed, merged, released or tagged by the Judge.
+
+---

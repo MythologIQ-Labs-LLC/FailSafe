@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: rotation signed by the old key: continuity verified, release PASS with no limitation
+ok 1 - rotation signed by the old key: continuity verified, release PASS with no limitation
+  ---
+  duration_ms: 4417.3812
+  type: 'test'
+  ...
+# Subtest: the genesis pin still decides: pinning the new key instead is refused
+ok 2 - the genesis pin still decides: pinning the new key instead is refused
+  ---
+  duration_ms: 2632.1644
+  type: 'test'
+  ...
+# Subtest: control: a hand-made record with every binding right passes
+ok 3 - control: a hand-made record with every binding right passes
+  ---
+  duration_ms: 3189.9085
+  type: 'test'
+  ...
+# Subtest: refused: a rotation bound to another manifest of the previous checkpoint (audit \#959 N2)
+ok 4 - refused: a rotation bound to another manifest of the previous checkpoint (audit \#959 N2)
+  ---
+  duration_ms: 5279.3284
+  type: 'test'
+  ...
+# Subtest: refused: a rotation signed by the new key instead of the old one
+ok 5 - refused: a rotation signed by the new key instead of the old one
+  ---
+  duration_ms: 5175.9923
+  type: 'test'
+  ...
+# Subtest: refused: a rotation naming the wrong previous checkpoint
+ok 6 - refused: a rotation naming the wrong previous checkpoint
+  ---
+  duration_ms: 5360.89
+  type: 'test'
+  ...
+# Subtest: refused: a rotation to a different key than the one that signs next
+ok 7 - refused: a rotation to a different key than the one that signs next
+  ---
+  duration_ms: 5359.9939
+  type: 'test'
+  ...
+# Subtest: refused: a rotation for another repository
+ok 8 - refused: a rotation for another repository
+  ---
+  duration_ms: 5574.7088
+  type: 'test'
+  ...
+# Subtest: refused: a rotation record without its token
+ok 9 - refused: a rotation record without its token
+  ---
+  duration_ms: 8353.2531
+  type: 'test'
+  ...
+# Subtest: release mode refuses a committed transition missing its signature
+ok 10 - release mode refuses a committed transition missing its signature
+  ---
+  duration_ms: 4104.1198
+  type: 'test'
+  ...
+# Subtest: refused: a rotation record edited after it was signed
+ok 11 - refused: a rotation record edited after it was signed
+  ---
+  duration_ms: 4267.3886
+  type: 'test'
+  ...
+# Subtest: refused: a rotation away from a key already revoked
+ok 12 - refused: a rotation away from a key already revoked
+  ---
+  duration_ms: 8765.1739
+  type: 'test'
+  ...
+# Subtest: refused: a third key reached by no record
+ok 13 - refused: a third key reached by no record
+  ---
+  duration_ms: 3783.2676
+  type: 'test'
+  ...
+# Subtest: recovery: refused until acknowledged; accepted only with the limitation that continuity is NOT verified
+ok 14 - recovery: refused until acknowledged; accepted only with the limitation that continuity is NOT verified
+  ---
+  duration_ms: 18736.3449
+  type: 'test'
+  ...
+# Subtest: recovery: refused while the lost key is not revoked
+ok 15 - recovery: refused while the lost key is not revoked
+  ---
+  duration_ms: 4317.2886
+  type: 'test'
+  ...
+# Subtest: recovery: refused when the revocation is backdated but timestamped after the record (audit \#959 N1)
+ok 16 - recovery: refused when the revocation is backdated but timestamped after the record (audit \#959 N1)
+  ---
+  duration_ms: 10973.495
+  type: 'test'
+  ...
+# Subtest: refused: a rotation signed after the old key's certificate expired (audit \#959 V2)
+ok 17 - refused: a rotation signed after the old key's certificate expired (audit \#959 V2)
+  ---
+  duration_ms: 19456.8834
+  type: 'test'
+  ...
+# Subtest: recovery: a record signed by the old key instead of the new one is refused
+ok 18 - recovery: a record signed by the old key instead of the new one is refused
+  ---
+  duration_ms: 10318.018
+  type: 'test'
+  ...
+# Subtest: the record builder refuses a signer that does not match the kind, and never replaces a record
+ok 19 - the record builder refuses a signer that does not match the kind, and never replaces a record
+  ---
+  duration_ms: 696.7027
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 134197.7788

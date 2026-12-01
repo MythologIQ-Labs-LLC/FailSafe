@@ -2,13 +2,15 @@
 
 **Published release:** use the [repository README](../README.md) and linked GitHub Releases page as the source for the current published version. A new commit on `main` or an open PR is **not** automatically a published VSIX.
 
+**v6.0.13 documentation:** [Versioned, branded release-notes PDF](https://github.com/MythologIQ-Labs-LLC/FailSafe/releases/download/v6.0.13/FailSafe-v6.0.13-Release-Notes.pdf) · [Extension changelog](extension/CHANGELOG.md) · [Statewright website handoff instructions](extension/README.md#use-the-statewright-website-handoff). The Statewright card opens the provider's website and does not establish an embedded API connection or pull workflow data into FailSafe.
+
 This directory contains the source for the **single FailSafe VS Code/Cursor extension** under [`extension/`](extension/). The old v4.x split-build diagrams formerly carried in this README (`Antigravity/`, `VSCode/`, `Claude/`, `PROD-Extension/` and separate marketplace build variants) are obsolete. Do not use them as build instructions or architectural authority; historical text remains in Git history.
 
 ## Actual entry points
 
 - [Extension README](extension/README.md): supported user flows, optional integrations, shipped version and limitations.
 - [Root README](../README.md): product positioning, release links and accurate capability boundaries.
-- [Architecture Index](../docs/ARCHITECTURE_INDEX.md): **canonical** architecture/design document authority.
+- [Architecture Index](../ARCHITECTURE_INDEX.md): **canonical** architecture/design document authority.
 - [Governance Index](../docs/GOVERNANCE_INDEX.md): governance artifact authority and historical evidence.
 - [Integration Portfolio](../docs/architecture/INTEGRATION_PORTFOLIO.md): **canonical** feature states, egress, test depth, and outstanding integration defects.
 - [Release verification tooling](../tools/release-verification/README.md): platform and artifact evidence.
@@ -36,4 +38,4 @@ The shared MCP client transport currently serves Bicameral and Open Design. Fail
 
 Marketplace installs are disabled pending isolation and scanner acceptance. GitHub's user-facing check command sends a neutral manual advisory, not a verified SHIELD PASS. Read the [extension README](extension/README.md) and [integration portfolio](../docs/architecture/INTEGRATION_PORTFOLIO.md) before making a feature, availability or security claim.
 
-**Do not revive the obsolete v4.x deployment recipes from repository history.** `docs/ARCHITECTURE_INDEX.md` and current tested scripts take precedence.
+**Do not revive the obsolete v4.x deployment recipes from repository history.** `ARCHITECTURE_INDEX.md` and current tested scripts take precedence.

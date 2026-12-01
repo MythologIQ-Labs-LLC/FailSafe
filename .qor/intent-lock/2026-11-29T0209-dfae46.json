@@ -1,0 +1,9 @@
+{
+  "session": "2026-11-29T0209-dfae46",
+  "plan_path": ".failsafe/governance/plans/plan-739-dependency-review-action-5-0-1.md",
+  "plan_hash": "cc0192d08ced48afcb77ac980c06fb29529e54943ac980697e9a553180c7f682",
+  "audit_path": ".failsafe/governance/evidence/issue-739/AUDIT-PLAN-iter2.md",
+  "audit_hash": "fba8383a922f5342cc4897f8604dbb2dc377cc8051fd3a80934dba65bfaa7374",
+  "head_commit": "f070825b9d8f6276a73b8a9f8157fd10f7a7b106",
+  "captured_ts": "2026-11-29T02:18:41.657026Z"
+}

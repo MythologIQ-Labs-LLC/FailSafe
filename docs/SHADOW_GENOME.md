@@ -3154,3 +3154,396 @@ For security verifiers, accept a check only when a mutation that deletes it make
 ### Remediation
 
 Iteration 2 (PASS #931) adds isolated attacks for every surviving check. The auditor's own 32 mutations are now all caught. The only survivor is the token `granted` check, which `openssl ts -verify` already makes impossible to exercise; it is documented as defense in depth.
+
+## Failure Entry #334
+
+**Date**: 2026-11-23T03:54:10Z
+**Verdict ID**: GATE TRIBUNAL plan-707-voice-dependency-isolation iteration 1 VETO (session 2026-11-23T0340-d5e334; report .failsafe/governance/evidence/issue-707/AUDIT-PLAN-iter1.md)
+**Failure Mode**: COMPLEXITY_VIOLATION; GHOST_PATH (untested qualification path); ORPHAN
+
+### What Failed
+The native plan for PR #712 (#707 voice dependency isolation) together with the supplied bounded-read patch.
+
+### Why It Failed
+- A regression test claimed "refused without reading" but spied on io.openSync, which fs.readFileSync never calls. A mutant that restores the exact defect passes it.
+- The new read-only release-integrity command (verify:voice-pins) compares working-tree bytes with no .gitattributes protection, so it fails on every default Windows checkout. The plan never ran it.
+- The plan's Razor measurements were incomplete: it kept a nesting-4 main and moved a 44-line test body "verbatim". Its exclusion text called a file it modifies untouched.
+- Behaviour-preservation of a module split was "proved" by test names only, on a host where 7 of 28 tests skip.
+- A legacy wrapper (vendor-piper.cjs) was left with no caller.
+- The packaging failure cleanup's version guard is narrower than the accepted version format.
+- The patch silently removed the documented repair path for an empty existing asset.
+
+### Pattern to Avoid
+- A spy must intercept the code path the defect actually uses. Prove each regression test with a mutant that reintroduces the defect.
+- Any byte-equality check against the working tree must account for line-ending conversion, or the files must be marked -text/binary as the G4 files are.
+- A "verbatim move" claim must be reconciled with the Razor limits before the plan asserts compliance.
+- Prove a split by body digests on a host where the moved logic actually executes.
+- Boundary text must not call a file untouched when the scoped diff changes it.
+
+### Remediation Attempted
+None yet. VETO issued; the Governor must amend the plan, and the defects route to /qor-debug (V2), /qor-refactor (V4) and /qor-organize (V6).
+
+## Failure Entry #335
+
+**Date**: 2026-11-23T04:06:37Z
+**Verdict ID**: GATE TRIBUNAL plan-707-voice-dependency-isolation iteration 2 VETO (session 2026-11-23T0340-d5e334; report .failsafe/governance/evidence/issue-707/AUDIT-PLAN-iter2.md)
+**Failure Mode**: GHOST_PATH (test that cannot reach the changed branch); specification drift; unsourced evidence
+
+### What Failed
+Iteration 2 of the native plan for PR #712 (#707). Most of the iteration 1 grounds were answered, and the answers held when executed (Phase 1b mutation detection, the .gitattributes -text rule, verify:voice-pins exit 0 on Windows, the 30-test map, the vendor-piper.cjs deletion).
+
+### Why It Failed
+- The test added to prove the prerelease failure-cleanup fix seeds a missing asset. package-voice-pack.cjs removes stale same-version artifacts on the normal path (lines 41-42) before that failure (line 116), so the test passes on the unfixed baseline (executed). The changed catch-path branch (lines 62-72) is never reached.
+- The V8 answer covered empty and wrong-type assets but not over-75-MiB ones, while the boundary text claimed the build message covers both. The moved check has no upper size bound.
+- The Linux run became the sole evidence for 7 symlink tests and for half of a condition, but no Linux source was named. The host has no WSL or Docker, and the plan itself excludes CI as native acceptance.
+- A Razor cap (bundle.cjs main at most 93) was set against a measured 94 with no prescribed change that reaches it.
+
+### Pattern to Avoid
+- Prove a fix with a red run against the unfixed code before declaring the test, and make sure the fixture reaches the changed branch, not an earlier path with the same outcome.
+- When answering a prior ground, answer every case the ground names ("the same applies to ...").
+- Every evidence requirement must name where it will be executed and whether that source counts as acceptance.
+- A numeric cap below the measured baseline needs a named change that reaches it.
+
+### Remediation Attempted
+Iteration 2 amendment (answers to V1, V2, V4, V6 held under execution). VETO issued on four plan-text grounds; the Governor amends the plan and re-runs /qor-audit.
+
+## Failure Entry #336
+
+**Date**: 2026-11-23T06:10:24Z
+**Verdict ID**: SUBSTANTIATE plan-707-voice-dependency-isolation iteration 3 VETO (session 2026-11-23T0340-d5e334; report .failsafe/governance/evidence/issue-707/SUBSTANTIATE.md; ledger Entry #974)
+**Failure Mode**: documentation-integrity ABORT (orphan glossary home); a known pre-seal blocker carried to seal unremediated
+
+### What Failed
+The session seal for PR #712 (#707 voice dependency isolation). The implementation itself matched the plan under execution (patch custody, mutations, body digests, Razor, conditions C1-C8, Linux run 45118465441).
+
+### Why It Failed
+- Skill Step 4.7 strict doc_integrity raised ValueError: the 'Vacuous pass' glossary term (qor/references/glossary.md:111) names a home, .failsafe/governance/RESEARCH_BRIEF_qor169-alignment-2026-09-03.md, that is gitignored and absent on this host. The skill gives this ABORT no waiver path.
+- The defect is pre-existing at origin/main. Audit #972 printed it in its Documentation Drift section as one that "would hard-block at /qor-substantiate", and nobody acted on it before the seal.
+- Earlier seals passed the gate by supplying the gitignored brief from a local copy, so the gate's result depended on one workstation's untracked files.
+
+### Pattern to Avoid
+- A Documentation Drift item that an audit marks as substantiate-blocking is a seal obligation. Remediate it in the implement phase, or record a plan item for it, before claiming readiness to seal.
+- A glossary home must be a tracked file. A home that exists only in a gitignored local file passes on one machine and fails on every fresh checkout.
+- Before sealing, check that every ABORT-class gate passes in a fresh checkout, not only in a workspace with local leftovers.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or governance. Required: point the glossary home at an existing tracked file (recorded as UNPLANNED in the seal entry), add the pre-existing ledger fixture token to .qor/secret-scanner-allowlist before staging, and re-run /qor-substantiate.
+
+## Failure Entry #337
+
+**Date**: 2026-11-24T19:18:46Z
+**Verdict ID**: GATE TRIBUNAL plan-703-delivery-review-refresh-race iteration 1 VETO (session 2026-11-24T1904-4e594e; report .failsafe/governance/evidence/issue-703/AUDIT-PLAN-iter1.md; ledger Entry #976)
+**Failure Mode**: GHOST_PATH (claimed behaviour with no killing test); COMPLEXITY_VIOLATION (file growth past the Razor under a pre-existing exclusion)
+
+### What Failed
+The native plan for PR #706 (#703 Delivery review note, refresh and result attribution races; FX589 readiness wait), covering the committed source at c38f970d and a planned Phase 2 Razor refactor.
+
+### Why It Failed
+- The fix restored the note only for the commit selected at paint time, while every paint resets the commit picker to the newest commit. An operator who reviews an older linked commit still loses the typed note (and the commit choice) on a repaint, which is the defect class the issue fixes. The plan claimed the note "survives any repaint".
+- The plan predicted that a mutation (deleting one of five layered generation checks) would fail a named test. It survives, because a later check catches the same stale completion. The prediction was written, not run.
+- Behaviours locked as decisions (draft scoping by intent and commit, intent-scoped link and unlink messages) had no test that a mutant could fail.
+- The plan excluded the "pre-existing" over-limit file lengths while its own scope grew the test file from 380 to 691 lines.
+
+### Pattern to Avoid
+- When a fix preserves one piece of operator input across a repaint, check every input the same repaint resets (selection, related pickers) and test with more than one option present.
+- Run each mutation before naming it as evidence. With layered guards, a mutant that removes one layer is often equivalent; either kill each layer with its own test or claim only the layers proven.
+- Every Locked Decision behaviour needs a test that fails when that behaviour alone is removed.
+- An exclusion for pre-existing Razor findings must disclose any growth the plan itself adds to those files.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: /qor-debug (V1), the Governor amends the plan (V2, V3), /qor-refactor (V4), then re-run /qor-audit.
+
+## Failure Entry #338
+
+**Date**: 2026-11-24T19:52:25Z
+**Verdict ID**: GATE TRIBUNAL plan-703-delivery-review-refresh-race iteration 2 VETO (session 2026-11-24T1904-4e594e; report .failsafe/governance/evidence/issue-703/AUDIT-PLAN-iter2.md; ledger Entry #977)
+**Failure Mode**: GHOST_PATH (claimed behaviour with no killing test); HALLUCINATION (cited precedent file that does not exist)
+
+### What Failed
+Iteration 2 of the native plan for PR #706 (#703 Delivery review form, refresh and result attribution races), with a Phase 2 candidate patch that keeps the review form (picked commit, rework picks) on the renderer across repaints.
+
+### Why It Failed
+- The fix for the iteration-1 defect (a repaint resets the picked older commit and hides its note) is correct in code, but its only test changes a rework pick after the commit pick, and that second change re-records the commit. Removing the commit-pick listener brings the original defect back with every test passing. The author's own mutant deleted the restore step, not the recording step.
+- Three other locked behaviours had no test that fails when they alone are removed: the fallback when the picked commit is unlinked, rework picks kept per VETO id (the fixture has one VETO), and the draft-clear check that keeps another commit's unsent note after a review.
+- A locked decision cited a precedent file path that does not exist in the repository.
+
+### Pattern to Avoid
+- When state is saved by several listeners, mutate each listener (the write side), not only the read or restore side. A test that triggers two writers cannot prove either one.
+- Test the original defect's exact reproduction as its own case, without extra interactions that mask it.
+- For every clause of a locked decision ("still linked", "per VETO id", "same commit"), name the mutant that drops that clause and the test that kills it; fixtures need at least two of whatever the clause distinguishes.
+- Re-run a citation before writing it; never cite a precedent path from memory.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: the Governor amends the plan and the candidate tests (kill J1, J2, J5 and J16 or narrow the claims; correct the LD8 citation), re-records the patch sha256, then re-runs /qor-audit.
+
+## Failure Entry #339
+
+**Date**: 2026-11-24T20:15:08Z
+**Verdict ID**: GATE TRIBUNAL plan-703-delivery-review-refresh-race iteration 3 VETO (session 2026-11-24T1904-4e594e; report .failsafe/governance/evidence/issue-703/AUDIT-PLAN-iter3.md; ledger Entry #978)
+**Failure Mode**: GHOST_PATH (claimed behaviour with no killing test)
+
+### What Failed
+Iteration 3 of the native plan for PR #706 (#703 Delivery review form, refresh and result attribution races). It closed every ground of iterations 1 and 2 by adding tests for the mutants those auditors named, but the claims were still not enumerated clause by clause.
+
+### Why It Failed
+- LD4 locks "the draft is cleared only on HTTP 200", but no test types a note before a refused (409) or rejected review. Dropping the status clause, or clearing the note in the network-failure catch, passes every case, so an async completion can erase the operator's unsent note before the promised retry: the #703 defect class.
+- D1 and LD10 lock that rework picks survive any repaint, but every test that keeps a rework pick changes the commit before the rework, never after. A commit-pick listener that discards the rework picks passes every case. This is iteration-2 V1 (J2) with the order reversed.
+
+### Pattern to Avoid
+- Answering a VETO by killing exactly the named mutants leaves the neighbouring ones alive. For each locked clause ("only on HTTP 200", "rework picks survive"), derive the mutants yourself: delete the clause, take the failure path (HTTP refusal and network rejection), and reverse the order of the interactions that write the state.
+- When one listener writes several fields, test each order of the inputs that trigger it, so that no single interaction re-records the field under test.
+- A failure-path test that asserts only the message and the re-enabled button does not prove the operator's input survived; assert the input too.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: the Governor amends the plan and the candidate tests so that X1, X2 and X3 are each killed by a named test (or narrows LD4, LD10 and D1), re-records the patch sha256, then re-runs /qor-audit.
+
+## Failure Entry #340
+
+**Date**: 2026-11-24T20:42:15Z
+**Verdict ID**: GATE TRIBUNAL plan-703-delivery-review-refresh-race iteration 4 VETO (session 2026-11-24T1904-4e594e; report .failsafe/governance/evidence/issue-703/AUDIT-PLAN-iter4.md; ledger Entry #979)
+**Failure Mode**: GHOST_PATH (claimed behaviour with no killing test; a surviving mutant disclosed with an unverified reason)
+
+### What Failed
+Iteration 4 of the native plan for PR #706 (#703 Delivery review form, refresh and result attribution races). It killed the three mutants iteration 3 named (X1-X3) and recorded the remaining survivors in D4, but one survivor's recorded reason was never checked, and one more writer interaction was never tested.
+
+### Why It Failed
+- LD10 restores each rework pick by its VETO id even when the picked commit is no longer linked and falls back to the newest. The fallback test has no VETO and the rework test never unlinks, so coupling the rework restore to the commit's link state (dropping the picks on fallback) passes every case. An Unlink then resets the operator's "Reworked by" picks on the next repaint.
+- D4 accepted X8 (the stale-listing check moved below the selection write) as surviving because the difference is "overwritten by the newer refresh". Probes show otherwise. A stale listing that is invalid or empty repaints the newer view, and one that lacks the selection rewrites selectedId after the newer refresh has finished. The only stale-listing test serves a listing identical to the current one, so it cannot separate the two orders.
+
+### Pattern to Avoid
+- Before recording a survivor as harmless or equivalent, write the probe that would distinguish it and run it. A reason that has not been executed is a claim, not evidence.
+- A stale-response test whose stale payload equals the fresh payload cannot prove a guard's position. Vary the stale content (invalid, empty, missing the current selection) so that every branch after the guard is reachable.
+- For state that one value carries several fields of (a commit pick and rework picks), test every writer against every field: the change listeners, the fallback, and the unlink path.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: the Governor amends the plan and the candidate tests so that Y13 and X8 are each killed by a named test (or narrows LD10, D1 and the D4 sentence accurately), re-records the patch sha256, then re-runs /qor-audit.
+
+## Failure Entry #341
+
+**Date**: 2026-11-24T21:16:39Z
+**Verdict ID**: GATE TRIBUNAL plan-703-delivery-review-refresh-race iteration 5 VETO (session 2026-11-24T1904-4e594e; report .failsafe/governance/evidence/issue-703/AUDIT-PLAN-iter5.md; ledger Entry #980)
+**Failure Mode**: GHOST_PATH (claimed behaviour with no killing test; a surviving mutant recorded as equivalent without a distinguishing probe)
+
+### What Failed
+Iteration 5 of the native plan for PR #706 (#703 Delivery review form, refresh and result attribution races). It killed the two mutants iteration 4 named (Y13, X8) and nothing more. Three further variations of the same form state remained unproven, and one inherited equivalence claim (X14) was false.
+
+### Why It Failed
+- Every test of "the picked commit survives a repaint" configures a trusted VETO. Gating the commit restore, or the form's change listeners, on rework picks existing (Z14, Z21) passes every case, so the ordinary pre-review path is unproven.
+- The only multi-VETO test keeps the same VETO set in the same order. Restoring rework picks by position instead of by VETO id (Z8) passes every case, although a VETO can leave the list (for example, when its row stops verifying) while another stays.
+- X14 (note draft tagged with selectedId) was recorded as "equivalent in every reachable state" across two audits. The intent picker writes selectedId before the refresh, and the old panel stays editable until the new view paints. Input in that window is misattributed under X14 and under its form sibling Z2. The intent-scoping test awaits every switch before typing, so it cannot separate the two.
+
+### Pattern to Avoid
+- Answering only the named mutants of a VETO invites the next auditor to find the next unenumerated variation. Enumerate every writer of each piece of state and every input variation (with and without a VETO; a stable and a changing VETO set; shown intent equal to and different from selectedId), then record each pair as killed or equivalent with an executed probe.
+- An equivalence claim inherited from an earlier audit is still a claim. Re-probe it, especially when it depends on two values (selectedId and the shown intent) always being equal.
+- A test that awaits a navigation before interacting cannot prove behaviour during the navigation. Hold the navigation's request and interact in the window.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: /qor-remediate (third consecutive same-signature VETO), then the Governor amends the plan and the candidate tests so that Z14, Z21, Z8, X14 and Z2 are each killed by a named test (or narrows D1, LD4, LD10 and the limitations accurately), re-records the patch sha256, and re-runs /qor-audit.
+
+## Failure Entry #342
+
+**Date**: 2026-11-24T22:37:47Z
+**Verdict ID**: GATE TRIBUNAL plan-703-delivery-review-refresh-race iteration 6 VETO (session 2026-11-24T1904-4e594e; report .failsafe/governance/evidence/issue-703/AUDIT-PLAN-iter6.md; ledger Entry #981; reviews-remediate gate .qor/gates/2026-11-24T1904-4e594e/remediate.json, flip not performed)
+**Failure Mode**: GHOST_PATH (a closed claim row whose wording is wider than its tests: the row names two subjects or a general class, the tests exercise one member)
+
+### What Failed
+Iteration 6 applied the /qor-remediate closed claim table (R1-R15). Every mutant the table lists is killed by a listed test, and every earlier ground is closed. Three rows still claim more than their tests prove:
+- R11 "kept per VETO id": W11 (restore not keyed by id) survives because no test has an unpicked VETO beside a picked one across a repaint.
+- R13 "PASS and VETO are disabled, also on a repainted panel": W1 (delete the PASS line) survives because only the repainted VETO is asserted.
+- R12 "not cleared by a completed review": W23 (clear after a 200 PASS) survives because only a VETO completion is followed by a read of the form.
+
+### Why It Failed
+The table was built by mapping the existing mutant sets onto rows, not by checking each clause of each row against a mutant of its own. Row text then kept plural or general wording ("PASS and VETO", "a completed review", "per VETO id") while the tests cover one member, or one arrangement in which the general rule and a narrower rule agree.
+
+### Pattern to Avoid
+- When writing a claim row, split every conjunction and every general noun in it, and name for each part a mutant that breaks only that part, with the test that kills it. "PASS and VETO" needs a PASS mutant and a VETO mutant; "a completed review" needs PASS and VETO completions; "per id" needs a case where an id-keyed and a non-id-keyed restore disagree (mixed picked and unpicked entries that both remain listed).
+- A test fixture where every entry has a value cannot distinguish keyed lookup from any other lookup that returns a value. Leave at least one entry at its default.
+- Narrowing the row is an equally valid fix; the bound only helps if row text and tests match clause for clause.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: the Governor adopts PROBE-W1, PROBE-W11 and PROBE-W23 (.failsafe/governance/evidence/issue-703/probe-iter6-auditor.test.ts) as named tests, or narrows R11-R13 and the plan:12 limitation, adds W1, W11 and W23 to the rows, re-records the patch sha256 and the mutation map (with wmut-iter6-auditor.py), and re-runs /qor-audit.
+
+## Failure Entry #343
+
+**Date**: 2026-11-25T20:31:20Z
+**Verdict ID**: GATE TRIBUNAL plan-721-governance-currency-glossary iteration 1 VETO (session 2026-11-25T1958-4f4867; report .failsafe/governance/evidence/issue-722/AUDIT-PLAN-iter1.md; ledger Entry #985)
+**Failure Mode**: GHOST_PATH (closed claim rows proven by tests that can pass vacuously or skip a clause; a refactor that silently widened accepted input; an acceptance item omitted from the closed table)
+
+### What Failed
+- The option-table refactor of check-governance-currency.cjs indexed a plain object with user input, so inherited keys (constructor, toString, hasOwnProperty, valueOf) became accepted options with exit 0.
+- G5 and G6 rest on real-tree tests that return early when the git read yields null, so the claims can pass without checking anything; G6's second stated total and G2's exact-path equality had no test.
+- The closed claim table left out #722's Tier-1 freshness census against the last sealed ledger entry and the ARCHITECTURE_PLAN Risk Grade registration.
+- A case count written into the Tier-1 Feature Index (19) did not match the suite (20).
+
+### Why It Failed
+The mutation map was built from the author's own mutants of each branch, which does not cover inherited-key lookups, early-return guards or the secondary consistency checks. The acceptance list was read for the defects already fixed rather than item by item.
+
+### Pattern to Avoid
+- Never index a plain object with untrusted keys; use Object.hasOwn or a null-prototype map, and test an inherited name.
+- A real-tree test with an "environment absent" early return is a Vacuous pass unless that skip is disclosed or made to fail loudly.
+- Give every consistency check in a claimed reader its own mutant; give every exact-match claim a near-miss input.
+- Map each acceptance item of the issue to a claim row or an explicit owner-authorized exclusion.
+- Recount any number written into a Tier-1 document from the source at the final head.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required actions V1-V4 are in the report.
+
+## Failure Entry #344
+
+**Date**: 2026-11-25T21:41:00Z
+**Verdict ID**: GATE TRIBUNAL plan-721-governance-currency-glossary iteration 2 VETO (session 2026-11-25T1958-4f4867; report .failsafe/governance/evidence/issue-722/AUDIT-PLAN-iter2.md; ledger Entry #986)
+**Failure Mode**: GHOST_PATH (an exact-match claim proven with a near-miss input that differs at both ends, so a one-sided match survives)
+
+### What Failed
+G2 claims the Tier-1 version authority row names exactly `FailSafe/extension/package.json`. The iteration-2 near-miss test uses `legacy/FailSafe/extension/package.json.bak`, which kills a substring match but not a prefix match. Judge mutant K6 (startsWith) survives; a cell naming the nested manifest followed by the phantom root `package.json` passes FC006 under it.
+
+### Why It Failed
+The iteration-1 lesson ("give every exact-match claim a near-miss input") was applied with a single input that is wrong on both sides. One input cannot separate equality from prefix, suffix and substring matches at once.
+
+### Pattern to Avoid
+- For an exact-match claim, use at least one near-miss per side: the exact value with a leading addition, the exact value with a trailing addition, and a value containing it inside.
+- Prefer the original defect's own shape as a fixture (here: the nested manifest plus a root manifest in the same cell).
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: add the trailing-path FC006 case (or narrow G2), list K6 in G2, re-record the patch sha256 and maps, re-run /qor-audit.
+
+## Failure Entry #345
+
+**Date**: 2026-11-25T21:49:36Z
+**Verdict ID**: GATE TRIBUNAL plan-721-governance-currency-glossary iteration 3 VETO (session 2026-11-25T1958-4f4867; report .failsafe/governance/evidence/issue-722/AUDIT-PLAN-iter3.md; ledger Entry #987)
+**Failure Mode**: GHOST_PATH (an exact-match claim closed one near-miss at a time, so each round leaves another comparison class unproven)
+
+### What Failed
+G2 claims the version-authority cell names exactly `FailSafe/extension/package.json`. Iteration 2 closed the substring class, iteration 3 the prefix class; the suffix (leading addition), case-insensitive and whitespace-insensitive comparisons still pass every test (L1, L2, L4).
+
+### Why It Failed
+Both the Judge's required actions and the Governor's fixes were phrased per mutant rather than per comparison class. The Judge's iteration-2 action named only the trailing side, although the recorded pattern (#344) named both.
+
+### Pattern to Avoid
+- For an exact-equality claim, enumerate the comparison classes once (substring, prefix, suffix, case, whitespace or normalisation, first-token-only) and prove all of them with one table-driven case.
+- A Judge's required action should name the whole class set, not only the surviving mutant, so that closure does not take one round per class.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: the table-driven FC006 case (or a narrowed G2), L1, L2 and L4 listed in G2, re-recorded patch sha256 and maps, re-run /qor-audit.
+
+## Failure Entry #346
+
+**Date**: 2026-11-25T23:55:45Z
+**Verdict ID**: GATE TRIBUNAL plan-696-g4-witness-fixtures iteration 1 VETO (session 2026-11-25T2335-247ff7; report .failsafe/governance/evidence/issue-696/AUDIT-PLAN-iter1.md; ledger Entry #992)
+**Failure Mode**: GHOST_PATH (a closed claim table that silently drops acceptance-criterion qualifiers: the environment, teardown and clone-depth elements of #696 are neither claimed nor narrowed)
+
+### What Failed
+The plan's H1-H4 prove the CLI behaviour well, but omit three #696 acceptance elements: red/green on the approved Node22 environment (step 5), reliable Windows teardown (step 1), and determinism across shallow/complete history and OSes (step 4). The historical plan bound Node 22.23.5; the recovery plan dropped it while the host moved to Node 24.
+
+### Why It Failed
+Recovering a previously audited change invites restating the owner instruction in shorter words ("one environment") and copying the mechanism into Affected Files prose, rather than re-deriving the claim table from the issue's acceptance list.
+
+### Pattern to Avoid
+- Derive a closed claim table from the issue's acceptance criteria line by line; every qualifier (runtime version, OS, clone depth, teardown) becomes a row or an explicit "Not claimed" with a recorded owner narrowing.
+- When the defect's own shape is environmental (here clone depth), the environment must be a claimed row.
+- Record the exact runtime (`node --version`) beside every red/green claim.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V1-V3 (or record owner narrowings), re-run /qor-audit as iteration 2.
+
+## Failure Entry #347
+
+**Date**: 2026-11-26T02:16:07Z
+**Verdict ID**: GATE TRIBUNAL plan-708-ci-job-timeouts iteration 1 VETO (session 2026-11-26T0210-e0eb44; report .failsafe/governance/evidence/issue-708/AUDIT-PLAN-iter1.md; ledger Entry #996)
+**Failure Mode**: HALLUCINATION (a headroom claim computed from a small, unnamed sample that the issue's own recorded evidence contradicts; plus a change class that contradicts the issue)
+
+### What Failed
+The plan claimed every timeout leaves >=1.8x headroom over the observed maximum, citing PR Full Test up to 966 s. The 100 latest successful runs reach 1531 s (job 25.43 min), and #708 had already recorded that tail and the one-retry envelope risk. The plan also declared change_class hotfix although #708 and the plan's own Authority section call it governance-class.
+
+### Why It Failed
+Recovering a small, previously reviewed change invites re-measuring with a default-size query (gh run list returns 20) and summarizing the issue body while skipping its later qualifying comments.
+
+### Pattern to Avoid
+- Name the sample window for every duration claim and use a window at least as large as the one the issue already cites.
+- Re-read every issue comment for conditions (tail risk, retry envelope, monitoring) and carry each into a claim row or an explicit Not claimed / limitation.
+- Copy the change class from the issue's governance statement; a protected-workflow change is `governance`, not a release class.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend plan V1-V3 (values 30/10/10 unchanged), re-run /qor-audit as iteration 2.
+
+## Failure Entry #348
+
+**Date**: 2026-11-26T02:20:43Z
+**Verdict ID**: GATE TRIBUNAL plan-708-ci-job-timeouts iteration 2 VETO (session 2026-11-26T0210-e0eb44; report .failsafe/governance/evidence/issue-708/AUDIT-PLAN-iter2.md; ledger Entry #997)
+**Failure Mode**: HALLUCINATION (a remediation that adds summary statistics which the stated command and window do not reproduce)
+
+### What Failed
+Iteration 2 fixed the maxima and T4 but added a PR Full Test p95 of 1150 s (1.57x) and a median of 914. The stated sample (46 successes in the stated window) gives p95 1028 nearest-rank and median 911.5; no standard percentile method gives 1150. One window label was applied to three workflows whose 100-run windows differ.
+
+### Why It Failed
+When answering a VETO about wrong numbers, the remedy added more numbers than the ground required, without naming the computation or re-deriving each figure from the recorded command output.
+
+### Pattern to Avoid
+- Every statistic in a locked decision names its method (nearest-rank, inclusive, exclusive) and is computed from the exact recorded output, not estimated.
+- Give each sample its own window; do not reuse one workflow's window for another.
+- Add only the figures the ground needs; each added figure is a new claim.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: correct LD2 and limitations (V4), re-run /qor-audit as iteration 3.
+
+## Failure Entry #349
+
+**Date**: 2026-11-29T02:13:12Z
+**Verdict ID**: GATE TRIBUNAL plan-739-dependency-review-action-5-0-1 iteration 1 VETO (session 2026-11-29T0209-dfae46; report .failsafe/governance/evidence/issue-739/AUDIT-PLAN-iter1.md; ledger Entry #1001)
+**Failure Mode**: HALLUCINATION (a residual-risk disclosure that names an upstream directory, lib/, which does not exist in the pinned action; the executed bundle is dist/index.js)
+
+### What Failed
+The plan's only limitation said the action's bundled `lib/` JavaScript (58 commits, 23 files) was not reviewed. The action at bbc44d14 has no lib/; action.yml runs dist/index.js, and 58/23 is the whole compare. The src behavior deltas in the compare (403 handler removed, on-failure comment update) were not disclosed or assessed in the plan.
+
+### Why It Failed
+package.json `main: lib/main.js` (the TypeScript build output, not shipped) was taken as the runtime entry instead of reading action.yml `runs.main`; compare totals were attached to the bundle without reading the file list.
+
+### Pattern to Avoid
+- For an action pin bump, name the executed entry from action.yml `runs.main`, not package.json `main`.
+- Read the compare file list: separate bundle (dist/), source (src/), tests and upstream CI, and state each src behavior delta and its effect on this workflow's inputs and permissions.
+- A limitation is a claim; its paths must exist at the pinned SHA.
+
+### Remediation Attempted
+None by the Judge, who may not edit the plan. Required: amend the limitation and LD3 per V1 (and D3 per N2), new plan gate, re-run /qor-audit as iteration 2.
+
+## Failure Entry #350
+
+**Date**: 2026-11-29T02:25:08Z
+**Verdict ID**: GATE TRIBUNAL plan-731-g4-modular-record-publication iteration 1 VETO (session 2026-11-29T0214-0294e7; report .failsafe/governance/evidence/issue-660/AUDIT-PLAN-iter1.md; ledger Entry #1005)
+**Failure Mode**: COMPLEXITY_VIOLATION (nested ternaries frozen by a byte-identical mandate); HALLUCINATION (cited helper lacks the claimed behavior); specification drift (acceptance proof cites a doc that states its own qualification is outstanding)
+
+### What Failed
+The plan to integrate the owner-supplied modular #731 G4 record-publication candidate (10 files) and add a production-entrypoint stage-substitution suite. The candidate itself reproduced exactly and its security behavior held under execution (original records.cjs 3/6, candidate 6/6).
+
+### Why It Failed
+- Phase 1 required the candidate to be committed byte-identical, but record-io.cjs:35-39 and g4TsaOwnership.test.cjs:30 contain nested ternaries, which docs/ARCHITECTURE_PLAN.md:91 forbids. LD7 checked only line counts.
+- E1-E3 named ts.tokenInfo as the imprint check; tokenInfo returns granted/hashAlgorithm/genTime/text and compares no imprint (ts.verifyToken does).
+- Acceptance row A5 cited G4_WITNESS_OPERATIONS.md:34-42 as proof while that section omits the new TSA-await stage guarantee and still lists Windows installed-host and crash/restart qualification the plan does not deliver.
+
+### Pattern to Avoid
+- A byte-identical custody mandate does not exempt the bytes from the binding Razor; measure every Razor dimension (lines, function length, nesting, nested ternaries) on external input before freezing it.
+- When a test assertion names a helper, read the helper's return shape; name the primitive that actually performs the comparison.
+- A doc cited as acceptance proof must describe the guarantee being delivered and must not state qualification the plan leaves undone.
+
+### Remediation Attempted
+None by the Judge. Required: amend the plan to authorize a declared Razor-only edit with recorded new sha256 values, replace the tokenInfo clause with ts.verifyToken against base.tsa.rootPath, and either revise G4_WITNESS_OPERATIONS.md (Affected Files) or move the unqualified items to Not claimed; then re-run /qor-audit.
+
+## Failure Entry #351
+
+**Date**: 2026-11-29T02:37:46Z
+**Verdict ID**: GATE TRIBUNAL plan-731-g4-modular-record-publication iteration 2 VETO (session 2026-11-29T0214-0294e7; report .failsafe/governance/evidence/issue-660/AUDIT-PLAN-iter2.md; ledger Entry #1006, branch-local #977)
+**Failure Mode**: specification drift (planned doc text misstates an error code; governance re-numbering scoped to one of two append-only records)
+
+### What Failed
+Iteration 2 of the #731 modular G4 record-publication plan. All three iteration-1 grounds were closed and held under execution; two new plan-text defects were introduced by the amendments.
+
+### Why It Failed
+- Phase 3 planned operations-doc text says a replaced output directory, lock or stage refuses RECORD_BUSY; the output-directory guard refuses RECORD_PATH (measured).
+- LD8 re-chains branch-local META_LEDGER entries after main's but leaves docs/SHADOW_GENOME.md Failure Entry #337 colliding with main's #337 and citing a ledger number that names a different entry on main.
+
+### Pattern to Avoid
+- Doc text that names error codes must be checked against every guard it summarizes, not the dominant one.
+- A renumbering rule for one append-only governance record must cover every record that carries branch-local numbers or cross-references to them.
+
+### Remediation Attempted
+None by the Judge. Required: correct the Phase 3 code wording (RECORD_BUSY for lock/stage, RECORD_PATH for output directory/ancestors) and extend LD8 to SHADOW_GENOME.md with updated cross-references recorded in LEDGER-RECHAIN.md; then re-run /qor-audit.
