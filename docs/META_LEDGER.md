@@ -38715,3 +38715,27 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for the #463 PR-2 substantiation VETO fixes (Entry #1065), plan iteration 8 unchanged. Commit ad30c375: S1 detectExternalInstall nesting 4 -> 2 via installFor helper; S2 substrate-command.test.cjs 267 -> 250 lines (net -4 from d851947c) via the shared fakeEmbeddedSpawner; S3 function-metrics table recorded; restore re-hashes each written file against the manifest digest (seal warning, LD5) with a new T2.8 case. test:node 1301 (1290 pass, 0 fail); vscode-test 6228 passing 0 failing; lint 0 errors; max-depth 3 on changed sources 0 errors. Not a seal, merge or release.
 
 ---
+
+### Entry #1067: SESSION SEAL - plan-v610-463-pr2-embedded-consumption (iteration 8)
+
+**Timestamp**: 2026-12-02T06:49:19Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Entry ID**: `93f421e0c645`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD b64c7e01328437bfb596e6d038dfda2162d8a55b (base main d851947c), against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 8, sha256 2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af; audit PASS L3 #1063; implement #1064, #1066; prior substantiate VETO #1065)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2-iter2.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict PASS, sealed true; copy substantiate-iter2.json)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1
+**Feature Inventory**: Total: 814 / verified: 774 / unverified: 0 / n/a: 40
+**Newly unverified**: none
+
+**Content Hash**: `03a862859d8f4d4306d4dd2d32f0e050fd0b71fc3be0cf04cb394f1d3339e71f`
+**Previous Hash**: `82509f0c87459456d7de56118e4d688682e1295f9f0872715d17cd981d41af83`
+**Chain Hash (Merkle seal)**: `897e5017172e28b2b912d121cb91470070a3ecd97dff564048c1d2e784ddc07f`
+
+**Decision**: SESSION SEAL for #463 PR-2 plan iteration 8 by a fresh-context independent Judge that authored neither the plan, the audits, the implementation nor the fixes, after the #1065 VETO and implement record #1066 (fix commit ad30c375). Prior grounds closed by measurement: S1 ESLint 8.57.1 --no-eslintrc --no-inline-config max-depth 3 and no-nested-ternary over all 63 added/modified src files (six UI .js modules included): 0 errors in 61; the 23 errors in integration-contracts.test.cjs and installAuthorization.routes.test.ts are identical at d851947c (one data line changed in each); detectExternalInstall depth 2, installFor 7/2. S2 substrate-command.test.cjs numstat +13/-17, 254 -> 250. S3 fix1 metrics table matched by the Judge's TS-AST count (532 functions in 33 changed sources): no new or changed function over 40 lines or depth 3; the eight over-40 functions are pre-existing and none grew (bootstrapServers 306->277, activate 235, registerSubstrateCommand 59->58, invoke 54->51, buildApiRouteDeps 69->67, operationLines 65, parseGenomeGraph 42, setupConsoleRoutes 42). Restore re-hash: writeRestored re-hashes the destination; new T2.8 case passes and fails when the compiled comparison is mutated to return true. LD12 file bounds all met. Security properties unchanged: four embeddedArgv sites, -I -B -X utf8, PYTHON* stripped case-insensitively plus PR-1 ISOLATION, shell false, createEmbeddedRun only at activation, no -P; the fix touches no spawn/readiness/verify/PATH module. Gate at b64c7e01: compile 0; lint 0 errors 136 warnings; test:node 1301 tests 1290 pass 0 fail 11 skipped; vscode-test (PowerShell, System32 tar) 6228 passing 34 pending 0 failing census 591/591, architecture 19 (5/5); runner-coverage PASS 781; strict Step 4.7 doc_integrity PASS at standard; verify-ledger post-anchor clean; ledger-fork rc 0 (1084 entries); intent lock VERIFIED; governance-health 8/8; skill_admission ADMITTED; gate_skill_matrix 0 broken; substantiate_gates 10 ordered; secret_scanner staged and files, procedural_fidelity, dod_check, merge_velocity, session_id_lint, ledger_commitment, plan_text_consistency_lint rc 0; skill_size_budget WARN only; data_api_acl SKIP; install_drift OK; doc currency WARN README/CHANGELOG (no release in scope); feature_index surface lint WARN FX922. UNPLANNED (WARNING): fakeEmbeddedSpawner.ts (disclosed); src/test/qorlogic/embeddedRuntimeFixtures.cjs, a 43-line test helper added by PR-2 commit adc96932 (not the PR-1 file src/test/scripts/embeddedRuntimeFixtures.cjs), still undisclosed by #1064/#1066 and recorded here. Notes: one presence assertion removed from the hostile-restore T2.8 case (refusal reason and tree hash still asserted); FX165 Test cell drift remains. SKIP: version bump, CHANGELOG stamp and tag (no root manifest; owner decisions 9 and 12), seal_artifacts (no .claude/agents root), dist_compile, session rotation. Not claimed: exact-head CI, Codex review, merge, release, signing, Smart App Control or WDAC host behavior beyond the #1065 LD10 re-run. No commit, push, dispatch, comment, merge or release by the Judge.
+
+---

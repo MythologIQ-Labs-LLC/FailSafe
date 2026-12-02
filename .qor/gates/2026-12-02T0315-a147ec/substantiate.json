@@ -1,11 +1,11 @@
 {
   "phase": "substantiate",
   "session_id": "2026-12-02T0315-a147ec",
-  "ts": "2026-12-02T06:08:04Z",
-  "verdict": "FAIL",
-  "merkle_seal": "477c74d18aa2079dbefc80c4a1544b0cd9e5bb6f07fa5980d1b46b1877371c71",
-  "content_hash": "a2bf7efa5e883598218d0d3d58bac71c6f777f4c51084c133ebbdc59906b039a",
-  "ledger_entry": 1065,
+  "ts": "2026-12-02T06:49:19Z",
+  "verdict": "PASS",
+  "merkle_seal": "897e5017172e28b2b912d121cb91470070a3ecd97dff564048c1d2e784ddc07f",
+  "content_hash": "03a862859d8f4d4306d4dd2d32f0e050fd0b71fc3be0cf04cb394f1d3339e71f",
+  "ledger_entry": 1067,
   "reality_check": {
     "missing": [],
     "unplanned": [
@@ -16,17 +16,17 @@
   },
   "intent_lock_state": "verified",
   "boundary_scope": "structural",
-  "report_path": ".failsafe/governance/evidence/issue-463/SEAL-PR2.md",
-  "source_revision": "99a45870d8e5b59bfe03606a06138e1044ef7268",
+  "report_path": ".failsafe/governance/evidence/issue-463/SEAL-PR2-iter2.md",
+  "source_revision": "b64c7e01328437bfb596e6d038dfda2162d8a55b",
   "plan_sha256": "2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af",
-  "abort_step": "5 Section 4 Razor: legacyInstalls.ts detectExternalInstall nesting depth 4 (LD12 limit 3); substrate-command.test.cjs +13 against LD12 +3 bound; implement record lacks LD12 function metrics",
-  "sealed": false,
+  "entry_id": "93f421e0c645",
+  "sealed": true,
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
-    "human_oversight": "veto",
-    "ts": "2026-12-02T06:08:04Z"
+    "human_oversight": "pass",
+    "ts": "2026-12-02T06:50:01Z"
   }
 }
