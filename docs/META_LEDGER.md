@@ -38189,3 +38189,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 11 of the v6.1.0 embedded governance program plan (#463/#668/#679), by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Step 0.5 fired (cycle-count and session-total, 3); owner override 2c8a58bf covers it. Re-measured on qor-logic 0.176.1 with explicit --boundary (intact, altered, empty, declarations 1/2/999, three-entry ledger, ancestor declaration, true/999.0): V69, V70, V71, V72 closed; N114-N117 confirmed; V73 registration refusal confirmed against auth.js:287/304/189-197/342/349. Two grounds: V74 the V73 activation-window rule refuses authorization-server metadata "other than the one the in-call refresh needs", but SDK auth() fetches that metadata (auth.js:268, :721) before choosing register (:342) or refresh (:379), so the adapter cannot tell them apart; refusing it breaks the refresh unless discoveryState caches the metadata (auth.js:231, :246), measured with the real auth() (refused, no cache: throws, no token stored; cached: token POST only), contradicting T4.21/V46; V75 LD12 still routes embedded governance-health/ledger-verify to the qor-logic launcher subcommands that LD33 and N116 forbid. Notes N118-N122. /qor-implement not authorized for Phases 2-5.
 
 ---
+
+### Entry #1041: GATE TRIBUNAL - plan-v610-463-embedded-governance (iteration 12) VETO
+
+**Timestamp**: 2026-11-30T19:45:13Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0731-e7a823`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` (iteration 12, sha256 37ff269bccf85824dc62cf6559158520f97b70a48d42b27bb5a6d3cbe1cfd2b0, equal to plan-iter12.json plan_sha256; baseline main 938ed119, branch HEAD 18177cf7)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter12.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-26T0731-e7a823/audit-iter12.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `5751cd7fe2fd725a9f76b9e3a0e7466b3ab44b378645f1e51628279b8153c273`
+**Previous Hash**: `369f8311b7beeb4446d888ae119826dc977948b3d53743b9f344719573cc8310`
+**Chain Hash (Merkle seal)**: `6373d95704314d3621f9c85d8fc223e0e24d9a42d406e0f06ffe9f914652c1bf`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 12 of the v6.1.0 embedded governance program plan (#463/#668/#679), by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Step 0.5 fired (cycle-count and session-total, 4); owner override 2c8a58bf covers it. V74 closed: re-measured with the real SDK 1.32.0 auth() and the real StreamableHTTPClientTransport in-call 401 path against a stub fetch applying exactly the LD29 outside-activation rule (cold refresh: PRM GET, AS GET, refresh POST, token stored, tool result returned; issuer-mismatch: registration POST refused, nothing stored; headers, body keys and redirect: 'manual' match the rule). V75 launcher finding closed; N118-N122 closed. One ground: V76 LD12's restated embedded ledger-verify argv omits --ledger, so it is not LD33's invocation; without it qor-logic resolves the ledger from QOR_ROOT or cwd (qor/cli.py:66-67, workdir.root), which isolatedPythonEnv does not strip; measured false ALLOW (post-anchor clean, exit 0) for an altered workspace ledger with QOR_ROOT naming an intact tree, while the LD33 form gives DIRTY exit 1. Notes N123-N127. /qor-implement not authorized for Phases 2-5.
+
+---

@@ -4090,3 +4090,25 @@ The remediation traced the request named in the ground (registration) without re
 
 ### Remediation Attempted
 None by the Judge, who may not edit plans. Required: amend the plan for V74-V75 and re-run /qor-audit as iteration 12.
+
+---
+
+## Failure Entry #378
+
+**Date**: 2026-11-30T19:45:13Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 12 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter12.md; ledger Entry #1041)
+**Failure Mode**: specification-drift (a restatement of a locked decision's invocation that drops an argument the source carries, with a fail-open consequence)
+
+### What Failed
+Iteration 12 answered V75 by restating LD33's embedded invocations in LD12 and recorded "each embedded capability has exactly one invocation". LD12's ledger-verify row omits LD33's `--ledger <workspace>/docs/META_LEDGER.md`. Without it qor-logic 0.176.1 verifies the ledger under `$QOR_ROOT` or the cwd (`qor/cli.py:66-67`, `workdir.root()`), and `isolatedPythonEnv` strips only `PYTHON*`. Measured: an altered workspace ledger with `QOR_ROOT` naming an intact tree gives `post-anchor clean (boundary=#0)`, exit 0, a false ALLOW; the LD33 form gives DIRTY, exit 1.
+
+### Why It Failed
+The restatement was checked for the token the prior ground named (the launcher subcommand) rather than diffed against its source argument by argument; the cross-check asserted equality without comparing the strings. Defaults of omitted CLI arguments were not traced to the environment they read.
+
+### Pattern to Avoid
+- When one locked decision restates another, copy the invocation verbatim or reference it; never paraphrase argv.
+- For every CLI argument a classification depends on, trace what the CLI does when it is omitted, including environment variables (`QOR_ROOT`) the isolation environment does not remove.
+- A cross-check line claiming two statements are identical must be backed by a literal comparison.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V76 and re-run /qor-audit as iteration 13.
