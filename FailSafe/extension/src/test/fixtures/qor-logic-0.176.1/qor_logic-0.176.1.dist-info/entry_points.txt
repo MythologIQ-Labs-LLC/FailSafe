@@ -1,0 +1,3 @@
+[console_scripts]
+qor-logic = qor.cli:main
+qorlogic = qor.cli:main

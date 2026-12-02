@@ -1,0 +1,38 @@
+import hashlib, subprocess, sys
+from qor.scripts import gate_chain, shadow_process, ai_provenance, session
+sid = sys.argv[1] if len(sys.argv) > 1 else session.rotate()
+p = ".failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md"
+h = hashlib.sha256(open(p, "rb").read()).hexdigest()
+A = "docs/ARCHITECTURE_PLAN.md"; RL = "FailSafe/extension/scripts/embedded-runtime/runtime-lock.json"; RM = "FailSafe/extension/scripts/embedded-runtime/runtime-manifest.cjs"
+fit = lambda eid, op, tp, td: {"entry_id": eid, "operation": op, "test_path": tp, "test_descriptor": td}
+rev = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+import re
+_t = open(p, encoding="utf-8").read()
+_sec = _t.split("## CI Commands", 1)[1].split(chr(10) + "## ", 1)[0]
+CI = [m.group(1).strip() for m in re.finditer(r"^- (.+)$", _sec, re.M)]
+assert CI
+payload = {"ts": shadow_process.now_iso(), "plan_path": p,
+  "phases": ["Runtime build, launchers, packaging, validation, license, SBOM, probe, release block"],
+  "open_questions": [], "doc_tier": "standard",
+  "terms": [{"term": "embedded governance runtime", "home": A}, {"term": "runtime lock", "home": RL},
+            {"term": "runtime integrity manifest", "home": RM}],
+  "change_class": "feature", "originating_remediation": "FailSafe #463 (program plan iteration 6 split, owner decision 10)",
+  "boundaries": {"limitations": [
+      "runtime built, validated and probed; no extension code uses it until PR-2; no release ships it (owner decision 9)",
+      "reviewed stdlib allowlist verified per target on its runner; an unprobed path importing an omitted module fails",
+      "Windows launcher stub accepts at most 64 KiB after its zip; later signing must respect it",
+      "POSIX modes verified only on POSIX hosts and in POSIX VSIX entries",
+      "glossary entries in qor/references/glossary.md (LD20); system doc tier not satisfiable in this repo (owner decision 15)", "Windows probe and test:node evidence reused from runs 46471074706 and 46471074112 at code identical to the candidate (LD22, owner decision 19)"],
+    "non_goals": ["extension runtime changes (PR-2)", "skill exposure (PR-2)", "provider interface (PR-3)",
+      "qualification records and docs (PR-4)", "signing and release qualification gate (release-integration plan)",
+      "modifying Qor-logic upstream or editing the frozen wheel's code (one owner-approved omission)",
+      "raising the 30 MiB ceiling", "initiating a release"],
+    "exclusions": []},
+  "feature_inventory_touches": [
+    fit("FX974", "MODIFIED", "src/test/scripts/releaseWorkflow.test.cjs", "no release set containing the embedded runtime is uploaded, published or attached; verifySet unchanged; qualification_only skips only the rehearsal published lookup (T1.25)"),
+    fit("FX950", "MODIFIED", "src/test/scripts/packageAllTargetsRuntime.test.ts", "default packager passes --with-runtime, default validator --require-runtime, targets.json records manifest digest and sizes (T1.22)"),
+    fit("FX911", "MODIFIED", "src/test/scripts/validateVsixRuntime.test.cjs", "hygiene gate checks a present runtime and leaves runtime-less VSIXs as today")],
+  "ci_commands": CI,
+  "iteration": 21, "supersedes_plan_sha256": "965d20d802defce3c7cf6aa81fd66ead892f7a6b7bf9fb32bedc5ba27d682c52", "source_revision": rev, "plan_sha256": h}
+m = ai_provenance.build_manifest("plan", human_oversight=ai_provenance.HumanOversight.ABSENT)
+print(sid, gate_chain.write_gate_artifact(phase="plan", payload=payload, session_id=sid, ai_provenance=m), h)

@@ -4,6 +4,7 @@
 const path = require("path");
 const { execFileSync } = require("child_process");
 const { ghClient, liveLookups, rehearseRelease } = require("./release-github.cjs");
+const { runtimeReleaseBlock } = require("./release-runtime-gates.cjs");
 
 const lsRemote = (t) => execFileSync("git", ["ls-remote", "origin", `refs/tags/${t}`, `refs/tags/${t}^{}`], { encoding: "utf8" });
 
@@ -30,6 +31,7 @@ async function publishReleaseCommand(argv, { verifySet, checkRemoteTag, publishR
   // --sha is the documented manual recovery (docs/RELEASE_RECOVERY.md): the
   // tag commit the operator approved, checked against the remote as in CI.
   const sha = arg(argv, "--sha") ?? process.env.GITHUB_SHA;
+  const blocked = runtimeReleaseBlock(path.resolve(dir)); if (blocked.length) throw stop(blocked.join("; ")); // #463 LD15
   const errors = verifySet(path.resolve(dir), tag.replace(/^v/, ""));
   if (errors.length) throw stop(`release artifact set rejected: ${errors.join("; ")}`);
   checkRemoteTag({ refType: arg(argv, "--sha") ? "tag" : process.env.GITHUB_REF_TYPE, tag, sha }, lsRemote);
@@ -75,6 +77,14 @@ async function rehearseCommand(argv, { publishRelease, expectedAssets }) {
   return 0;
 }
 
+/** #463 PR-1 (LD15): refuse a release set that contains the embedded runtime. */
+function runtimeReleaseBlockCommand(argv) {
+  const problems = runtimeReleaseBlock(path.resolve(argv[1]));
+  for (const p of problems) console.error(`[FAIL] ${p}`);
+  if (!problems.length) console.log(`[PASS] no release VSIX in ${argv[1]} contains the embedded runtime`);
+  return problems.length ? 1 : 0;
+}
+
 /** The command table; `core` is release-artifacts.cjs's exports. */
 function commands(core) {
   return {
@@ -84,6 +94,7 @@ function commands(core) {
     "already-published": (argv) => alreadyPublishedCommand(argv, core),
     "history-check": (argv) => historyCheckCommand(argv),
     "rehearse": (argv) => rehearseCommand(argv, core),
+    "runtime-release-block": (argv) => runtimeReleaseBlockCommand(argv),
   };
 }
 

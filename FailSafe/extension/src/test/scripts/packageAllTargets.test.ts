@@ -78,7 +78,7 @@ suite('package-all-targets (FX950, #502)', () => {
     try {
       const written: Record<string, Buffer> = {};
       const { manifest } = packageAllTargets({
-        version: '9.9.9', outDir: dir, packageOne: writingPackager(written), validateOne: () => true,
+        version: '9.9.9', outDir: dir, packageOne: writingPackager(written), validateOne: () => true, readRuntimeManifest: () => null,
       });
       assert.deepEqual(manifest.map((m: { target: string }) => m.target).sort(), [...ALL_TARGETS].sort());
       const json = JSON.parse(fs.readFileSync(path.join(dir, 'targets.json'), 'utf8'));
@@ -106,7 +106,7 @@ suite('package-all-targets (FX950, #502)', () => {
       assert.throws(
         () => packageAllTargets({
           version: '9.9.9', outDir: dir, packageOne: writingPackager({}),
-          validateOne: (_file: string, target: string) => target !== 'darwin-x64',
+          validateOne: (_file: string, target: string) => target !== 'darwin-x64', readRuntimeManifest: () => null,
         }),
         /darwin-x64/,
       );
@@ -123,7 +123,7 @@ suite('package-all-targets (FX950, #502)', () => {
       assert.throws(
         () => packageAllTargets({
           version: '9.9.9', outDir: dir, targets: ALL_TARGETS.filter((t) => t !== 'win32-arm64'),
-          packageOne: writingPackager({}), validateOne: () => true,
+          packageOne: writingPackager({}), validateOne: () => true, readRuntimeManifest: () => null,
         }),
         /differ/,
       );
@@ -137,7 +137,7 @@ suite('package-all-targets (FX950, #502)', () => {
     const dir = mkTempDir('fs-pat-nofile-');
     try {
       assert.throws(
-        () => packageAllTargets({ version: '9.9.9', outDir: dir, packageOne: () => true, validateOne: () => true }),
+        () => packageAllTargets({ version: '9.9.9', outDir: dir, packageOne: () => true, validateOne: () => true, readRuntimeManifest: () => null }),
         /packaging failed for/,
       );
     } finally {

@@ -3,13 +3,17 @@
  * #502 (FX950): package a platform-targeted VSIX carrying exactly that platform's
  * better-sqlite3 N-API prebuild.
  *
- *   node scripts/package-target.cjs <vsce-target> [--out <file.vsix>]
+ *   node scripts/package-target.cjs <vsce-target> [--out <file.vsix>] [--with-runtime]
  *   node scripts/package-target.cjs --host [--out <file.vsix>]   (this machine's target)
  *
  * The base .vscodeignore ships no native binary. This writes a temporary ignore
  * file that re-includes only `prebuilds/<prebuild>.node` for the target and runs
  * `vsce package --target <target> --ignoreFile <tmp>`. Validate the result with
  * `node scripts/validate-vsix.cjs <file.vsix>`.
+ *
+ * #463 PR-1 (LD6): `--with-runtime` first builds the target's embedded Qor-logic runtime
+ * into runtime/ from the committed lock (and checks the committed wheel fixtures against
+ * the pinned wheel), then re-includes `runtime/**`. Without it, nothing changes.
  */
 
 "use strict";
@@ -19,6 +23,7 @@ const os = require("os");
 const path = require("path");
 const { spawnSync } = require("child_process");
 const { NATIVE_TARGETS } = require("./native-targets.cjs");
+const { buildRuntime } = require("./embedded-runtime/build-runtime.cjs");
 
 const root = path.resolve(__dirname, "..");
 
@@ -42,29 +47,52 @@ function parseArgs(argv) {
   const outIndex = argv.indexOf("--out");
   const out = outIndex >= 0 ? argv[outIndex + 1] : undefined;
   if (!target || !NATIVE_TARGETS[target]) {
-    die(`usage: package-target.cjs <target>|--host [--out file.vsix]; got ${target}; target is one of ${Object.keys(NATIVE_TARGETS).join(", ")}`);
+    die(`usage: package-target.cjs <target>|--host [--out file.vsix] [--with-runtime]; got ${target}; target is one of ${Object.keys(NATIVE_TARGETS).join(", ")}`);
   }
-  return { target, out };
+  return { target, out, withRuntime: argv.includes("--with-runtime") };
 }
 
-function main() {
-  const { target, out } = parseArgs(process.argv.slice(2));
+/** #463 PR-1 (LD6): build the target's runtime into runtime/ from the committed lock. */
+async function buildTargetRuntime(target) {
+  if (!target.startsWith("win32-") && process.platform === "win32") {
+    die(`embedded-runtime-host-mode-unsupported: package ${target} with --with-runtime on a POSIX host`);
+  }
+  const er = path.join(root, "scripts", "embedded-runtime");
+  const fixtureDir = path.join(root, "src", "test", "fixtures", "qor-logic-0.176.1");
+  const result = await buildRuntime({
+    target,
+    lock: JSON.parse(fs.readFileSync(path.join(er, "runtime-lock.json"), "utf8")),
+    allowlistBytes: fs.readFileSync(path.join(er, "stdlib-allowlist.json")),
+    apacheText: fs.readFileSync(path.join(er, "LICENSE-Apache-2.0.txt")),
+    cacheDir: path.join(root, ".runtime-cache"),
+    outDir: path.join(root, "runtime"),
+    offline: process.env.FAILSAFE_RUNTIME_OFFLINE === "1",
+    fixtureCheck: { fixtureDir, sourceJson: path.join(fixtureDir, "SOURCE.json") },
+  });
+  console.log(`[PASS] Embedded runtime ${target}: manifest ${result.manifestSha256}, ${(result.bytes / 1e6).toFixed(1)} MB`);
+}
+
+async function main() {
+  const { target, out, withRuntime } = parseArgs(process.argv.slice(2));
   const { prebuild } = NATIVE_TARGETS[target];
   const prebuildRel = `node_modules/better-sqlite3/prebuilds/${prebuild}.node`;
   if (!fs.existsSync(path.join(root, prebuildRel))) {
     die(`${prebuildRel} not found; run npm ci with better-sqlite3 >=13 first.`);
   }
+  if (withRuntime) await buildTargetRuntime(target);
 
   const base = fs.readFileSync(path.join(root, ".vscodeignore"), "utf8");
   const ignoreFile = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "failsafe-vsix-")), ".vscodeignore");
-  fs.writeFileSync(ignoreFile, `${base.trimEnd()}\n\n# package-target.cjs: ${target}\n!${prebuildRel}\n`);
+  const runtimeRule = withRuntime ? "!runtime/**\n" : "";
+  fs.writeFileSync(ignoreFile, `${base.trimEnd()}\n\n# package-target.cjs: ${target}\n!${prebuildRel}\n${runtimeRule}`);
 
   const vsceArgs = ["@vscode/vsce", "package", "--target", target, "--ignoreFile", ignoreFile];
   if (out) vsceArgs.push("--out", out);
   const npx = process.platform === "win32" ? "npx.cmd" : "npx";
   const result = spawnSync(npx, vsceArgs, { cwd: root, stdio: "inherit", shell: process.platform === "win32" });
   fs.rmSync(path.dirname(ignoreFile), { recursive: true, force: true });
+  if (withRuntime) fs.rmSync(path.join(root, "runtime"), { recursive: true, force: true });
   if (result.status !== 0) die(`vsce package --target ${target} failed (exit ${result.status}).`);
 }
 
-main();
+main().catch((e) => die(e.message));

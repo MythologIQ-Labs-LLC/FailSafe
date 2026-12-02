@@ -98,7 +98,7 @@ test("the rehearsal proves the guard's lookups on real data before any tag exist
   assert.equal(argAfter(runOf(history), "--self-step"), history.name);
   assert.match(runOf(history), /--ref "\$\{GITHUB_REF_NAME\}"/);
   const lookups = steps("package-all", qual).find((s) => runOf(s).includes("release-artifacts.cjs already-published"));
-  assert.ok(lookups && unconditional(lookups));
+  assert.ok(lookups && lookups["continue-on-error"] === undefined, "the published lookup is conditional only through LD19 (T1.25)");
   assert.equal(argAfter(runOf(lookups), "--checks"), "vscode,openvsx,release");
 });
 
@@ -128,4 +128,63 @@ test("#616 native release rehearsal includes mandatory PDF before verify/rehears
   assert.ok(runOf(pkg[render]).includes("pdfRequired"));
   assert.ok(runOf(pkg[render]).includes("playwright install"));
   assert.ok(pkg[render].if === undefined && pkg[render]["continue-on-error"] === undefined);
+});
+
+test("#463 PR-1: every job that uploads, publishes or attaches refuses a set with the embedded runtime first", () => {
+  const block = (s) => runOf(s).includes("release-artifacts.cjs runtime-release-block");
+  const verify = (s) => runOf(s).includes("release-artifacts.cjs verify-set");
+  const upload = indexOf("build", (s) => String(s.uses ?? "").startsWith("actions/upload-artifact@") && s.with?.name === "vsix-targets");
+  const b = indexOf("build", block);
+  assert.ok(b > indexOf("build", verify) && b < upload && unconditional(steps("build")[b]), `build: block ${b}, upload ${upload}`);
+  for (const job of ["publish-vscode", "publish-openvsx", "github-release"]) {
+    const i = indexOf(job, block);
+    const act = indexOf(job, (s) => s.name === PUBLISH_STEP || runOf(s).includes("publish-release"));
+    assert.ok(i > indexOf(job, verify) && i < act && unconditional(steps(job)[i]), `${job}: block ${i}, act ${act}`);
+  }
+});
+
+test("#463 PR-1: the qualification workflow probes the embedded runtime on all 8 targets", () => {
+  const legs = qual.jobs.smoke.strategy.matrix.include.map((l) => l.target).sort();
+  assert.deepEqual(legs, ["alpine-arm64", "alpine-x64", "darwin-arm64", "darwin-x64", "linux-arm64", "linux-x64", "win32-arm64", "win32-x64"]);
+  const probe = steps("smoke", qual).find((s) => runOf(s).includes("embedded-runtime/probe-runtime.cjs"));
+  assert.ok(probe && unconditional(probe), "an unconditional probe-runtime step");
+});
+
+// T1.25 (#463 PR-1, LD19, owner decision 12): a qualification_only dispatch
+// skips only the rehearsal's published lookup; nothing else in either workflow
+// depends on it, so it cannot make a run release evidence.
+const LOOKUP_IF = "${{ github.event_name != 'workflow_dispatch' || !inputs.qualification_only }}";
+const SCOPE_IF = "${{ github.event_name == 'workflow_dispatch' && inputs.qualification_only }}";
+// Evaluates the two LD19 conditions, which use only ==, !=, ||, && and ! over
+// github.event_name and inputs.qualification_only, as the Actions runner would.
+const evaluate = (expr, github, inputs) => {
+  const body = /^\$\{\{ (.+) \}\}$/.exec(expr)?.[1];
+  assert.ok(body && /^[\w.!=|&' ]+$/.test(body), `unexpected expression ${expr}`);
+  return Boolean(new Function("github", "inputs", `return (${body});`)(github, inputs));
+};
+const CASES = [
+  ["push", { event_name: "push" }, {}],
+  ["dispatch default", { event_name: "workflow_dispatch" }, { qualification_only: false }],
+  ["dispatch qualification_only", { event_name: "workflow_dispatch" }, { qualification_only: true }],
+];
+
+test("T1.25 qualification_only skips only the published lookup and never reaches the release workflow", () => {
+  assert.deepEqual(qual.on.workflow_dispatch.inputs.qualification_only, {
+    description: qual.on.workflow_dispatch.inputs.qualification_only.description,
+    type: "boolean", required: false, default: false,
+  });
+  assert.deepEqual(qual.on.push.branches, ["release/v*-rc*"]);
+  const pkg = steps("package-all", qual);
+  const lookup = pkg.find((s) => runOf(s).includes("release-artifacts.cjs already-published"));
+  const scope = pkg.find((s) => s.name === "Record the qualification-only scope");
+  assert.equal(lookup.if, LOOKUP_IF);
+  assert.equal(scope.if, SCOPE_IF);
+  assert.deepEqual(CASES.map(([, g, i]) => evaluate(lookup.if, g, i)), [true, true, false]);
+  assert.deepEqual(CASES.map(([, g, i]) => evaluate(scope.if, g, i)), [false, false, true]);
+  assert.deepEqual(pkg.filter((s) => s.if !== undefined), [lookup, scope], "no other package-all step is conditional");
+  assert.ok(!/already-published|gh |curl /.test(runOf(scope)), "the scope step only reports");
+  assert.ok(!JSON.stringify(qual.jobs.smoke).includes("qualification_only"));
+  assert.ok(!fs.readFileSync(path.join(REPO, ".github", "workflows", "release.yml"), "utf8").includes("qualification_only"));
+  const guard = steps("build").find((s) => runOf(s).includes("release-artifacts.cjs already-published"));
+  assert.ok(guard && unconditional(guard) && !runOf(guard).includes("--checks"));
 });
