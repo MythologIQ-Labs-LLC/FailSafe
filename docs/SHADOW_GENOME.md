@@ -4268,3 +4268,25 @@ Each ground was answered at the point it named (the runtime field, the bootstrap
 None by the Judge, who may not edit plans. Required: amend V6-V8 and re-run /qor-audit as iteration 3.
 
 ---
+
+## Failure Entry #386
+
+**Date**: 2026-12-02T03:43:08Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 16 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter16.md; ledger Entry #1054)
+**Failure Mode**: infrastructure-mismatch (a bootstrap-constructed instance returned for consumers whose declared signatures and data sources cannot receive it), coverage-gap (a declared recording behaviour on every window clear with no asserting test)
+
+### What Failed
+The V89 remediation named the recorder, the DID, the stub check and the GovernanceAdapter delegation, and had bootstrapQorLogic construct FailoverState and return it on QorLogicSubstrate "for the router and hub-payload-assembler". But route(routes, providers, req) takes no failover state, the assembler reads only HubPayloadSource (built by ConsoleServer through main.ts), and the revoke and generation-change paths that end windows hold no reference. The N157 answer declared end rows for six causes, but only the reset-elapsed end is tested; T4.27 points at T4.26 for the rest, and T4.26 has no such assertion.
+
+### Why It Failed
+The fix traced the call chain backward from the ledger to the composition root and stopped there, without tracing forward from the composition root to each consumer's declared signature. A cross-reference between tests was written without checking that the target test holds the assertion.
+
+### Pattern to Avoid
+- An instance built at the composition root must be traced to every consumer's declared parameter or data source; "returned for X" is not wiring.
+- Pure functions cannot consult a stateful instance unless the signature carries it.
+- When one test defers an assertion to another, read the other test's text and confirm it is there.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V90-V91 and re-run /qor-audit as iteration 17.
+
+---

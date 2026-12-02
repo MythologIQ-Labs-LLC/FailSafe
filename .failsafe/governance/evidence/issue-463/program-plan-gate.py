@@ -1,6 +1,6 @@
 """Write the plan gate for the #463 program plan from the plan file's own fields.
 
-Usage: python pr2-plan-gate.py <iteration> <supersedes_sha256|-> [session_id]
+Usage: python program-plan-gate.py <iteration> <supersedes_sha256|-> [session_id]
 With no session_id a new session is rotated (first iteration only).
 """
 import hashlib, re, subprocess, sys
@@ -13,7 +13,16 @@ text = open(P, encoding="utf-8").read()
 h = hashlib.sha256(open(P, "rb").read()).hexdigest()
 header = text.split("## Iteration history", 1)[0]
 terms = [{"term": t, "home": hm} for t, hm in re.findall(r"^- term: (.+)\n  home: (.+)$", header, re.M)]
-bound = lambda key: [x.strip() for x in re.search(rf"^- {key}: (.*)$", header, re.M).group(1).split(";") if x.strip() and x.strip() != "none"]
+def split_top(t):
+    out, depth, cur = [], 0, ""
+    for ch in t:
+        depth += ch in "(["; depth -= ch in ")]"
+        if ch == ";" and depth == 0:
+            out.append(cur); cur = ""
+        else:
+            cur += ch
+    return [x.strip() for x in out + [cur] if x.strip() and x.strip() != "none"]
+bound = lambda key: split_top(re.search(rf"^- {key}: (.*)$", header, re.M).group(1))
 phases = [m.group(1).strip() for m in re.finditer(r"^## Phase \d+: (.+)$", text, re.M)]
 fi_sec = text.split("## Feature Inventory Touches", 1)[1].split("\n## ", 1)[0]
 fit = []
