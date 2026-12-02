@@ -82,23 +82,10 @@ function fakeBus() {
   };
 }
 
-const { createRuntimeReadiness } = require(path.resolve(
-  __dirname, '..', '..', '..', 'out', 'qorlogic', 'embeddedReadiness.js',
-));
-
-// #463 PR-2: a fake EmbeddedSpawner with no verified runtime, so every
-// QorScriptInvoker.invoke is refused by spawnerUnavailable before any spawn.
-// The runner still completes; modules return ok=false with empty findings.
+// #463 PR-2: a fake EmbeddedSpawner with no verified runtime; spawnerUnavailable refuses every invoke.
+const { fakeSpawner: makeSpawner } = require(path.resolve(__dirname, '..', '..', '..', 'out', 'test', 'qorlogic', 'fakeEmbeddedSpawner.js'));
 const spawnCalls = [];
-function fakeSpawner() {
-  const readiness = createRuntimeReadiness();
-  readiness.fromResolution({ ok: false, reason: 'embedded-runtime-missing' });
-  return {
-    runtime: undefined,
-    readiness,
-    run: async (cmd, args) => { spawnCalls.push([cmd, args]); return { stdout: '', stderr: '', code: 0, timedOut: false }; },
-  };
-}
+function fakeSpawner() { const f = makeSpawner(undefined, { unavailable: true }); spawnCalls.push(f.calls); return f.spawner; }
 
 describe('failsafe.substrate.run command (FX715)', () => {
   beforeEach(() => {
@@ -142,12 +129,8 @@ describe('failsafe.substrate.run command (FX715)', () => {
       assert.ok(outputChannelLines.some((l) => /secret_scanner/.test(l)), 'secret_scanner line missing');
       assert.ok(outputChannelLines.some((l) => /feature_index_verify/.test(l)), 'feature_index_verify line missing');
       assert.ok(outputChannelLines.some((l) => /model_pinning_lint/.test(l)), 'model_pinning_lint line missing');
-      // The unavailable embedded runtime is named on both spawning modules; nothing spawned.
-      for (const mod of ['secret_scanner', 'model_pinning_lint']) {
-        assert.ok(outputChannelLines.some((l) => l.includes(mod) && l.includes('embedded-runtime-unavailable:embedded-runtime-missing')),
-          `${mod} line must carry the unavailable marker`);
-      }
-      assert.equal(spawnCalls.length, 0);
+      for (const mod of ['secret_scanner', 'model_pinning_lint']) assert.ok(outputChannelLines.some((l) => l.includes(mod) && l.includes('embedded-runtime-unavailable:embedded-runtime-missing')), `${mod} marker`);
+      assert.equal(spawnCalls.flat().length, 0, 'nothing spawned');
       // Exactly one transparency event emitted.
       assert.equal(bus.calls.length, 1);
       assert.equal(bus.calls[0][0], 'substrate.run.complete');

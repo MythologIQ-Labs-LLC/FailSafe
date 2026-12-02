@@ -100,7 +100,7 @@ No base ref: every direct dependency is treated as new (unverified as to intent;
 
 Scenario: add a dependency whose version was published three days ago, seal a cycle, and read one `within-cooling-window` WARN in the "FailSafe Substrate" channel; add an override line to the ledger and the next run has none `FailSafe/extension/src/qorlogic/substrate/DependencyAdmissionLintModule.ts:207-212` (`entry to docs/META_LEDGER.md to admit it.`).
 Metric: one finding per in-window bump without override, zero with override (threshold: exact counts) `FailSafe/extension/src/test/qorlogic/substrate/DependencyAdmissionLintModule.test.ts:61-75` (`freshly-added dep within window`).
-Existing tests: `FailSafe/extension/src/test/qorlogic/substrate/DependencyAdmissionLintModule.test.ts:11-12` (`No git, no network`) (unit); `FailSafe/extension/src/test/extension/substrate-command.test.cjs:222` (`a new SESSION SEAL entry`) (unit).
+Existing tests: `FailSafe/extension/src/test/qorlogic/substrate/DependencyAdmissionLintModule.test.ts:11-12` (`No git, no network`) (unit); `FailSafe/extension/src/test/extension/substrate-command.test.cjs:205` (`a new SESSION SEAL entry`) (unit).
 Installed-extension test: none exercises a live registry lookup (unverified).
 
 ## Recommended disposition

@@ -200,12 +200,20 @@ export function restoreBackup(workspaceRoot: string, host: QorLogicHost, dir: st
   try { checked = verifyRestore(workspaceRoot, host, dir); } catch { checked = 'unreadable'; }
   if (typeof checked === 'string') return { ok: false, error: `skill-restore-refused:${checked}` };
   const { hostRoot, m } = checked;
-  for (const f of m.files) {
-    const dest = path.join(hostRoot, ...f.rel.split('/'));
+  for (const [i, f] of m.files.entries()) {
+    if (!writeRestored(hostRoot, dir, f)) return { ok: false, error: `skill-restore-failed:written-digest-mismatch:${f.rel} (${i} of ${m.files.length} restored)` };
+  }
+  return { ok: true, restored: m.files.length };
+}
+
+/** LD5: temp file then rename, then re-hash the written destination against the manifest digest. */
+function writeRestored(hostRoot: string, dir: string, f: BackupEntry): boolean {
+  const dest = path.join(hostRoot, ...f.rel.split('/'));
+  try {
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     const tmp = `${dest}.failsafe-restore-${process.pid}`;
     fs.writeFileSync(tmp, fs.readFileSync(path.join(dir, ...f.rel.split('/'))));
     fs.renameSync(tmp, dest);
-  }
-  return { ok: true, restored: m.files.length };
+    return sha(fs.readFileSync(dest)) === f.sha256;
+  } catch { return false; }
 }

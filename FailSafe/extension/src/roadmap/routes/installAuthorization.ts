@@ -83,8 +83,7 @@ function operationLines(op: InstallOperation): { title: string; approveLabel: st
           `Hosts (as requested): ${op.hosts.join(", ")}`,
           `Scope (as requested): ${op.scope}`,
           ...op.hosts.map((h) => `Skills for ${h}: ${op.skillFilter?.[h]?.length ? list(op.skillFilter[h]) : "all"}`),
-          "FailSafe runs qor install for each host with the verified qor-logic 0.176.1 runtime bundled with the extension.",
-          "Existing skill files listed in each host's install receipt are backed up under .failsafe/backups/qor-skills first.",
+          "FailSafe runs qor install for each host with the verified qor-logic 0.176.1 runtime bundled with the extension, after backing up the receipt-listed skill files under .failsafe/backups/qor-skills.",
         ],
       };
     case "qorlogic-skills-prompt":

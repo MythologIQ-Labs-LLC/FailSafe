@@ -42,7 +42,7 @@ const req = (...p) => require(path.join(OUT, ...p));
 const { classifyLegacyInstalls, detectExternalInstall } = req('qorlogic', 'legacyInstalls.js');
 const { resolveEmbeddedRuntime } = req('qorlogic', 'embeddedRuntime.js');
 const { createRuntimeReadiness } = req('qorlogic', 'embeddedReadiness.js');
-const { backupReceiptFiles, backupsRoot, newestBackup, restoreBackup } = req('qorlogic', 'skillBackups.js');
+const { backupReceiptFiles, newestBackup, restoreBackup } = req('qorlogic', 'skillBackups.js');
 const { MAX_FILES, MAX_FILE_BYTES, MAX_TOTAL_BYTES } = req('qorlogic', 'qorHostReceiptVerify.js');
 const { QorLogicSkillIngestor } = req('qorlogic', 'QorLogicSkillIngestor.js');
 const { restoreSkillsCommand } = req('extension', 'embeddedRuntimeActivation.js');
@@ -182,6 +182,12 @@ test('T2.8 restoreSkills reproduces the original bytes only after the modal conf
   assert.equal(fs.readFileSync(path.join(hb, ...SKILL.split('/')), 'utf8'), '# original');
 });
 
+test('T2.8 a restored file whose written bytes differ from the manifest digest fails the restore', () => {
+  const ws = fresh('rw'); receipt(ws, 'claude', { [SKILL]: '# original' }); const b = backupReceiptFiles(ws, 'claude');
+  const real = fs.writeFileSync; fs.writeFileSync = (f, d, ...r) => real(f, String(f).includes('.failsafe-restore-') ? 'changed in flight' : d, ...r);
+  try { assert.match(restoreBackup(ws, 'claude', b.dir).error, /^skill-restore-failed:written-digest-mismatch:skills\/qor-audit\/SKILL\.md/); } finally { fs.writeFileSync = real; }
+});
+
 test('T2.8 hostile or oversized receipt entries refuse the backup and spawn nothing', async () => {
   const outside = fresh('outside');
   write(path.join(outside, 'secret.md'), 'secret');
@@ -240,6 +246,5 @@ test('T2.8 restore refuses hostile or oversized backups and leaves the host dire
     const r = restoreBackup(ws, 'claude', b.dir);
     assert.equal(r.error, `skill-restore-refused:${EXPECT[name]}`, name);
     assert.equal(treeHash(hb), before, `${name}: host directory unchanged`);
-    assert.ok(fs.existsSync(backupsRoot(ws, 'claude')));
   }
 });

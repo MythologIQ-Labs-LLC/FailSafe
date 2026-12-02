@@ -51,6 +51,15 @@ function readMetadataVersion(sitePackages: string): string | undefined {
   return undefined;
 }
 
+/** The install an existing entry point belongs to, from the site-packages beside it. */
+function installFor(entry: string): ExternalInstall {
+  for (const sp of sitePackagesCandidates(path.dirname(fs.realpathSync(entry)))) {
+    const version = readMetadataVersion(sp);
+    if (version) return { path: entry, version, sitePackages: sp };
+  }
+  return { path: entry, version: 'unknown' };
+}
+
 /** First `qor-logic` entry point on PATH (or beside the pythonPath hint), never executed. */
 export function detectExternalInstall(opts: DetectOptions = {}): ExternalInstall | null {
   const platform = opts.platform ?? process.platform;
@@ -58,16 +67,8 @@ export function detectExternalInstall(opts: DetectOptions = {}): ExternalInstall
   const dirs = (opts.pathEnv ?? process.env.PATH ?? '').split(platform === 'win32' ? ';' : ':').filter(Boolean);
   if (opts.pythonPathHint) dirs.push(path.dirname(opts.pythonPathHint));
   for (const dir of dirs) {
-    for (const name of names) {
-      const entry = path.join(dir, name);
-      if (!fs.existsSync(entry)) continue;
-      const real = fs.realpathSync(entry);
-      for (const sp of sitePackagesCandidates(path.dirname(real))) {
-        const version = readMetadataVersion(sp);
-        if (version) return { path: entry, version, sitePackages: sp };
-      }
-      return { path: entry, version: 'unknown' };
-    }
+    const name = names.find((n) => fs.existsSync(path.join(dir, n)));
+    if (name) return installFor(path.join(dir, name));
   }
   return null;
 }
