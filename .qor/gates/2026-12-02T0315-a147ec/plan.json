@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-02T0315-a147ec",
-  "ts": "2026-12-02T22:55:41Z",
+  "ts": "2026-12-02T23:14:48Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md",
   "phases": [
     "embedded discovery, isolated spawns, legacy installs, readiness panel and bundled-skill PATH (program Phases 2 and 3)"
@@ -37,7 +37,8 @@
       "a hard link (iteration 14, V26) is refused when present at planning or at the (6a) re-check (`nlink` greater than 1), but a hard link to an outside file created at a destination or at the receipt path after the (6a) re-check lies in the same window",
       "from iteration 15 (N72) it is detected after the write, when the post-install check finds a receipt-listed file with `nlink` greater than 1 and fails the host with `skill-install-hardlinked-write:<rel>`, but the outside file has by then been overwritten",
       "from iteration 16 every write site checks containment through one primitive (LD18) before its first mutation, again immediately after each directory it creates and, for the installer, at step (6a)",
-      "a link, junction (volume-GUID junctions included) or hard link created after the last such check and before the write it guards lies in that same window, which the primitive narrows but cannot close"
+      "a link, junction (volume-GUID junctions included) or hard link created after the last such check and before the write it guards lies in that same window, which the primitive narrows but cannot close",
+      "from iteration 17 the post-install check is the primitive's S3/S4-post call point (LD18), which detects such a write only after it happens"
     ],
     "non_goals": [
       "the governance-provider interface, routing and any Qortara surface (PR-3)",
@@ -262,16 +263,16 @@
     "exact-head `pr-full-test.yml` (`test:all`) after the final push",
     "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md`"
   ],
-  "iteration": 16,
-  "source_revision": "daa39b925f078d0a79358014bdf0f5c7c11d85d1",
-  "plan_sha256": "07c55a8e6e34b7bb80762d06565654273929b5d224916e6715ff1c4fa60c7c2b",
-  "supersedes_plan_sha256": "1a8c8dc740eb50937c132ccdafa500c934e375dc504775d04ef8911d7d99ee47",
+  "iteration": 17,
+  "source_revision": "71a2d14798248610445578ed6c4ff9c43a6ed263",
+  "plan_sha256": "c6468a83d90cc5c0c374f1b2944fae78375d34ff665957ce9dcf680882aca4f8",
+  "supersedes_plan_sha256": "07c55a8e6e34b7bb80762d06565654273929b5d224916e6715ff1c4fa60c7c2b",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-02T22:55:41Z"
+    "ts": "2026-12-02T23:14:48Z"
   }
 }
