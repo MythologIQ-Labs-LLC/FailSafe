@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-02T0315-a147ec",
-  "ts": "2026-12-02T22:40:55Z",
+  "ts": "2026-12-02T22:55:41Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md",
   "phases": [
     "embedded discovery, isolated spawns, legacy installs, readiness panel and bundled-skill PATH (program Phases 2 and 3)"
@@ -35,7 +35,9 @@
       "the external installer (`qor.cli install`) is authorized from its predicted destination set before it starts and its receipt is compared with that set afterwards (LD15), so a write the embedded child makes without listing it in its receipt is not observed, and the runtime integrity verification and the TOCTOU limitation above remain the controls for that child",
       "the installer's destinations are link-checked with `lstat` at planning and again immediately before the spawn (LD15, iteration 13), so the remaining destination-side window runs from that pre-spawn re-check to the child's own writes (process start plus the copy loop, no evaluation in between): a process in the workspace that replaces a host directory with a link or junction, or plants a link at a destination, inside that window can redirect the child's writes, and only the later `verifyHostInstallReceipt` (`linked file`) detects it after the write",
       "a hard link (iteration 14, V26) is refused when present at planning or at the (6a) re-check (`nlink` greater than 1), but a hard link to an outside file created at a destination or at the receipt path after the (6a) re-check lies in the same window",
-      "from iteration 15 (N72) it is detected after the write, when the post-install check finds a receipt-listed file with `nlink` greater than 1 and fails the host with `skill-install-hardlinked-write:<rel>`, but the outside file has by then been overwritten"
+      "from iteration 15 (N72) it is detected after the write, when the post-install check finds a receipt-listed file with `nlink` greater than 1 and fails the host with `skill-install-hardlinked-write:<rel>`, but the outside file has by then been overwritten",
+      "from iteration 16 every write site checks containment through one primitive (LD18) before its first mutation, again immediately after each directory it creates and, for the installer, at step (6a)",
+      "a link, junction (volume-GUID junctions included) or hard link created after the last such check and before the write it guards lies in that same window, which the primitive narrows but cannot close"
     ],
     "non_goals": [
       "the governance-provider interface, routing and any Qortara surface (PR-3)",
@@ -238,6 +240,12 @@
       "test_descriptor": "the installer's predicted destination set is link-checked and evaluated before the spawn, and a receipt listing an unauthorized path fails the host (T2.17)"
     },
     {
+      "entry_id": "NEW (containment primitive)",
+      "operation": "NEW",
+      "test_path": "src/test/qorlogic/containmentMatrix.test.cjs",
+      "test_descriptor": "every write site and the reads that feed a write decide containment through one primitive; the attack-vector by site matrix (symlink, junction, volume-GUID junction, dangling link, hard link, 8.3 alias, subst drive, case variant) refuses every applicable cell with no evaluation, spawn or change (T2.21)"
+    },
+    {
       "entry_id": "NEW (read-only Qor-logic CLI runner)",
       "operation": "NEW",
       "test_path": "src/test/qorlogic/writeAuthorization.test.cjs",
@@ -246,7 +254,7 @@
   ],
   "ci_commands": [
     "`npm run compile` (in `FailSafe/extension`)",
-    "`npm run test:node` - unit cases, including T2.1-T2.6, T2.8-T2.20, T3.1-T3.2 and the `no-bare-exec` inventory",
+    "`npm run test:node` - unit cases, including T2.1-T2.6, T2.8-T2.21, T3.1-T3.2 and the `no-bare-exec` inventory",
     "`npm test` (vscode-test) - extension-host suites",
     "`npm run lint`",
     "LD10 (2): `node scripts/package-target.cjs win32-x64 --with-runtime --out <tmp>/failsafe-win32-x64.vsix`, then the `QorScriptInvoker` fixture run through `resolveEmbeddedRuntime` on the development host at the exact head (completed, or `blocked-by-policy` with its Code Integrity event)",
@@ -254,16 +262,16 @@
     "exact-head `pr-full-test.yml` (`test:all`) after the final push",
     "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md`"
   ],
-  "iteration": 15,
-  "source_revision": "7c9e573372b290922975722d4a20768b818c2bcf",
-  "plan_sha256": "1a8c8dc740eb50937c132ccdafa500c934e375dc504775d04ef8911d7d99ee47",
-  "supersedes_plan_sha256": "70fdc60f1e790eaac72af51351c51274e186dcc1910b2e1e69c8bb56ce451cf7",
+  "iteration": 16,
+  "source_revision": "daa39b925f078d0a79358014bdf0f5c7c11d85d1",
+  "plan_sha256": "07c55a8e6e34b7bb80762d06565654273929b5d224916e6715ff1c4fa60c7c2b",
+  "supersedes_plan_sha256": "1a8c8dc740eb50937c132ccdafa500c934e375dc504775d04ef8911d7d99ee47",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-02T22:40:55Z"
+    "ts": "2026-12-02T22:55:41Z"
   }
 }
