@@ -38574,3 +38574,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 5 of the #463 PR-2 plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). 71 of 72 grep citations reproduce at d851947c (the 72nd is a parser artifact; plan_grep_lint's 8 WARNs are false positives). V13 closed (QorScriptInvoker(spawner) replaces :42 and the :40 fallback; ingestor (workspaceRoot, spawner, rescan, output) replaces :65-:70; resolver calls :77/:92/:163 and checkFrozenQorPackage :159/:193 removed). V14 closed (per-site unavailable values in InvokeResult :18-25, failAll :196, HostInstallError :50-57, runQorlogicCli :16, ShadowGenomeResult :135-141 after :155; backup only inside runQorInstall after both checks). N21-N25 closed. V15 infrastructure-mismatch: ConfigLike, exported only by the deleted PythonInterpreterResolver.ts, types the config parameter that createSubstrateRunner (:55) and registerSubstrateCommand (:86) keep (T2.13, the seven FX715 call sites), with no disposition; the parameter is also dead after the resolver goes. V16 feature-test-undeclared: FX715 asserts all three module lines carry embedded-runtime-unavailable, but feature_index_verify is a TS-local adapter with no invoker; only secret_scanner and model_pinning_lint can. Notes N27-N30. Next: Governor amends V15-V16, /qor-audit iteration 6.
 
 ---
+
+### Entry #1060: GATE TRIBUNAL - plan-v610-463-embedded-governance (iteration 19) PASS
+
+**Timestamp**: 2026-12-02T04:18:26Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0731-e7a823`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` (iteration 19, sha256 c5cfc68d64dda953f0da5aeaf45d2696bd3cdd9dbda28b073c743392fb4302f6, equal to plan-iter19.json; baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter19.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-26T0731-e7a823/audit-iter19.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `3991c4d9e97feee915d5f2652a76347638969e1e342b54905936d9b789351967`
+**Previous Hash**: `069731c2a5b6c7475fcd3c7c2121837b735879bb892e141c2b457958924d32bb`
+**Chain Hash (Merkle seal)**: `28c632f8c8d58cd19b84c4d08d87d628011370b230ae0f00d7247aa031d9ac0a`
+
+**Decision**: GATE TRIBUNAL PASS for iteration 19 of the #463 program plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). Diff against plan-iter18.md is confined to the history paragraph, the LD34 payload sentence, the tile and assembler rows, O1, O4, new O6, T4.29 and T4.24; decisions 1-20 not reopened. V94 closed: hub-payload-assembler.ts:106 emits qorLogicInstall whole at d851947c, the assembler is unchanged, one copy at bootstrapState.qorLogicInstall.governanceProvider. V95 closed: O1 provider is ProviderId (embedded-qor) and failover is a per-(surface, capability) array; tile and T4.24 render every entry. N169 -> O6, N170 -> T4.29 deep-equal. Notes N172-N174 (O1 singular residue, readiness panel singular line, Codex shortfall and override 2c8a58bf). Next: /qor-implement; the PR-3 plan must satisfy O1-O6.
+
+---

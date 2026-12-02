@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-02T0315-a147ec",
-  "ts": "2026-12-02T04:08:51Z",
+  "ts": "2026-12-02T04:17:17Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md",
   "phases": [
     "embedded discovery, isolated spawns, legacy installs, readiness panel and bundled-skill PATH (program Phases 2 and 3)"
@@ -129,7 +129,7 @@
       "entry_id": "FX715",
       "operation": "MODIFIED",
       "test_path": "src/test/extension/substrate-command.test.cjs",
-      "test_descriptor": "`failsafe.substrate.run` takes the activation's `EmbeddedSpawner`; with no verified runtime the manual run still writes its start, complete and three module lines, each module line carrying `embedded-runtime-unavailable`, emits one `substrate.run.complete` event and starts no process; registration, the no-workspace warning and the seal-watcher cases are unchanged"
+      "test_descriptor": "`failsafe.substrate.run` takes the activation's `EmbeddedSpawner`; with no verified runtime the manual run still writes its start, complete and three module lines, the `secret_scanner` and `model_pinning_lint` lines carrying `embedded-runtime-unavailable` (V16), emits one `substrate.run.complete` event and starts no process; registration, the no-workspace warning and the seal-watcher cases are unchanged"
     },
     {
       "entry_id": "FX863",
@@ -214,16 +214,16 @@
     "exact-head `pr-full-test.yml` (`test:all`) after the final push",
     "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md`"
   ],
-  "iteration": 5,
-  "source_revision": "2d80393c6da5e84fe1e29359745c371e337188d2",
-  "plan_sha256": "59bce3c083ab1ab984f3ca9ff2599565f143674334196bd90605b6ea13d9b2f6",
-  "supersedes_plan_sha256": "c68fec539c3de09debb674f01e98ed615b8faf7c4eae960b20c576d7784dffae",
+  "iteration": 6,
+  "source_revision": "fd520957a4e9550aff89be9732a035b47f2f4e3c",
+  "plan_sha256": "1858809d94b8080ee33bf0675ac90c299af7d095d7ef5bf5180eae40b74710bc",
+  "supersedes_plan_sha256": "59bce3c083ab1ab984f3ca9ff2599565f143674334196bd90605b6ea13d9b2f6",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-02T04:08:51Z"
+    "ts": "2026-12-02T04:17:17Z"
   }
 }
