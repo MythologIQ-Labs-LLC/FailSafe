@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-11-29T1625-7fd869",
-  "ts": "2026-12-02T01:34:59Z",
+  "ts": "2026-12-02T01:41:44Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md",
   "phases": [
     "Runtime build, launchers, packaging, validation, license, SBOM, probe, release block"
@@ -71,23 +71,23 @@
     "npm test",
     "node scripts/package-target.cjs win32-x64 --with-runtime --out <tmp>/failsafe-win32-x64.vsix; node scripts/validate-vsix.cjs <tmp>/failsafe-win32-x64.vsix --require-runtime (development host, twice, VSIX sha256 bound to head)",
     "node scripts/embedded-runtime/probe-runtime.cjs <tmp>/failsafe-win32-x64.vsix (on the LD21 VM; once on the dev host as the Smart App Control result)",
-    "npm run test:node on the LD21 VM at the exact head, and once on the development host (Smart App Control result)",
+    "npm run compile, npm run bundle, then npm run test:node on the LD21 VM at the exact head; npm run test:node once on the development host (Smart App Control result)",
     "doc_integrity strict check at standard (seal Step 4.7)",
     "node scripts/package-target.cjs linux-x64 --out <tmp>/plain.vsix; node scripts/validate-vsix.cjs <tmp>/plain.vsix",
     "native-vsix-qualification.yml (owner-dispatched only; qualification_only=true while the version is published)",
     "actionlint (pinned scratchpad binary) on native-vsix-qualification.yml and release.yml",
     "qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md"
   ],
-  "iteration": 19,
-  "supersedes_plan_sha256": "900449ccd8f10b95e163c5dfe623a8d34648adfcb882bf7573fad4ee551eb986",
-  "source_revision": "2b5b3eec38aee96f895580a68519502ce6d69072",
-  "plan_sha256": "7c20bc8534a4ee75bbdba1f39529e942ec2c13ffee90a9cae084afa2e9599d44",
+  "iteration": 20,
+  "supersedes_plan_sha256": "7c20bc8534a4ee75bbdba1f39529e942ec2c13ffee90a9cae084afa2e9599d44",
+  "source_revision": "08d1851e07969546ba1c7e742d996c8920013a31",
+  "plan_sha256": "965d20d802defce3c7cf6aa81fd66ead892f7a6b7bf9fb32bedc5ba27d682c52",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-02T01:34:59Z"
+    "ts": "2026-12-02T01:41:44Z"
   }
 }

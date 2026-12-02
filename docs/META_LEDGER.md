@@ -38269,3 +38269,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for PR-1 plan iteration 19 (#463), by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted; the owner's GitHub Codex PR reviewer is to be requested on PR #740). Step 0.5: check None; check_session_total fired (count 4); owner override 925402bb declines it. Diff against pr1-plan-iter18.md is confined to LD21 and the history paragraph. V77's literal defect is fixed (reset reverts to failsafe-credential; older reverts need the credential reset; ggcore-qual.xml never used); N131, N132, N134 closed. Read-only Hyper-V: only failsafe-baseline exists; failsafe-qual.xml still equals ggcore-qual.xml (18DC842ED48D). Three grounds: V78 no order puts the revert to failsafe-baseline before the owner's password change, so failsafe-credential would hold the ee1c681f-a1 diagnostic staging or lose the new password; V79 the reset rearms on failsafe-credential below failsafe-toolchains, which every evidence run applies, undoing the rearm, and no retake of failsafe-toolchains is stated; V80 the locked better-sqlite3 13.0.3 has gypfile false, no install script and ships prebuilds/win32-x64.node, so the node-gyp claim is wrong and the new evidence item proves nothing, while keytar 7.9.0 (prebuild-install or node-gyp) is unchecked. Notes N136-N140. /qor-implement not authorized for the iteration-19 changes.
 
 ---
+
+### Entry #1045: GATE TRIBUNAL - plan-v610-463-pr1-embedded-runtime (iteration 20) PASS
+
+**Timestamp**: 2026-12-02T01:46:30Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 20, sha256 965d20d802defce3c7cf6aa81fd66ead892f7a6b7bf9fb32bedc5ba27d682c52, committed at 08d1851e)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter20.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/audit-iter20.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `1cd67ea9eb937316c9162fcb8cf18f72399a54184a9ddfb43c9c264b9f8886cd`
+**Previous Hash**: `8574fd9a53631c4f989fc756dbb94d310225b79c065c7d4c67311e236ac3ad41`
+**Chain Hash (Merkle seal)**: `1b22053d80ed25f9114088b975c63c7e00e107a9bc6478cc6630dcdd63ecfdf1`
+
+**Decision**: GATE TRIBUNAL PASS for PR-1 plan iteration 20 (#463), by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted; the owner's GitHub Codex PR reviewer is to be requested on PR #740 at the final head). Step 0.5: check None; check_session_total fired (count 4); owner override 925402bb declines it. Diff against pr1-plan-iter19.md is confined to LD21, CI Commands line 313 (mirrored in gate ci_commands), the iteration number and the history paragraph. V78 closed: ordered lifecycle (apply failsafe-baseline, owner password and credential save, one connection recording slmgr /dli and /dlv, failsafe-credential, failsafe-toolchains) matches the offline-hyperv-qual-vm skill. V79 closed: reset reverts to the pre-rearm failsafe-credential, rearms, reinstalls toolchains and retakes failsafe-toolchains. V80 closed by measurement: npm-ci-longpath-2026-11-30.log lines 687 (better-sqlite3 node-gyp rebuild), 762 (code 1, 260-character MSBuild error at 735/744), 775 (keytar code 0); the 13.0.3 tarball has binding.gyp and no install or preinstall script; the new check (both install scripts code 0, keytar.node present) is behavioural. Read-only Hyper-V: only failsafe-baseline exists; failsafe-qual.xml still equals ggcore-qual.xml (18DC842ED48D). Notes N141-N145 (N141: the tarball sets gypfile false, which is why the lock has no install script; npm ci runs node-gyp because lock metadata omits gypfile). /qor-implement authorized for PR-1 at iteration 20.
+
+---
