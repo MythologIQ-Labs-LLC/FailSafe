@@ -39037,3 +39037,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: SUBSTANTIATE VETO for #463 PR-2 plan iteration 10 (restore authorization 06417080) and the merge of main ad94b9dd (#682), by a fresh-context independent Judge; the session is NOT sealed. Ground S1 (Step 4.6, policy ABORT): intent_lock verify exits 1 with DRIFT plan; the session lock binds plan iteration 8 (2ec39ffc) and AUDIT-PR2-PLAN-iter8.md, and iteration 10 was implemented without the qor-implement Step 5.5 re-capture. No actual intent drift: the plan is unchanged since ae35664f and equals the audit and implement gate hashes. All other checks passed. Item 1: rel never reaches the EnforcementEngine action or any decision (label only); the evaluated path is the real written path (real host root, link-refusing parents at check and write); no gate, throw, rejection, timeout, BLOCK, ESCALATE and malformed verdicts refuse; authorized set must equal the re-verified set; five compiled-module mutations each red. Observation: a BLOCK or ESCALATE without its text field would authorize, unreachable through the production engine (typed required strings, every constructor sets one). Item 2: #1056-#1079 recomputed from main #1055 (404c6f50), Content Hash and body unchanged versus 06417080, R2 table matches, SG #383-#396 shifted exactly once, report hashes #1056-#1080 resolve. Item 3: every #682 source path identical to ad94b9dd; release.yml identical with four runtime-release-block steps. Item 4: N49 install gap adequately recorded in-repo (plan line 208, fix4 record, this report); GitHub tracking note remains an owner/Governor action. Gate: compile 0; lint 0 errors 137 warnings; test:node 1316 tests 1305 pass 0 fail 11 skipped; runner-coverage PASS 785; integration-contracts 91/91; Razor 0; doc_integrity strict PASS; feature_index_verify rc 0; verify-ledger post-anchor clean; ledger-fork rc 0. Required: Governor captures the intent lock for iteration 10 (AUDIT-PR2-PLAN-iter10.md), records the late capture in an implement addendum, re-runs /qor-substantiate. Shadow Genome #397. No push, dispatch, comment, merge or release by the Judge.
 
 ---
+
+### Entry #1082: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 11) PASS
+
+**Timestamp**: 2026-12-02T20:23:34Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 11, sha256 bee0c1790d85a1ed778951dce33e5abd85e86e285b4a641ad09424fc99b99ce8)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter11.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit.json`
+
+**Content Hash**: `3ffd114d3cb894bc836d63c6d74bf5f4e5efa50b1a171649d08fae2accb34b22`
+**Previous Hash**: `86387444c08b8cc4a48bce96a6da98b8f029b176e9233b10ba173301787793e9`
+**Chain Hash (Merkle seal)**: `7ad524bd827c1bbf6c62bf4c046bdbd02875c376fb68bafa65a35a8b009e1143`
+
+**Decision**: Independent fresh-context L3 audit of #463 PR-2 plan iteration 11 at HEAD 8557166c: PASS, no grounds. Scope is exactly the seal #1081 response: S1 intent lock capture at implement start (D3, Step 5.5 against this report, VERIFIED, iteration-10 miss disclosed in IMPLEMENTATION-PR2-fix5.md); O1 fail-closed restore verdicts in restoreAuthorization.ts (only status exactly ALLOW authorizes; BLOCK/ESCALATE with missing or blank text refuse as verdict-malformed; other status refuses as evaluation-failed); T2.15 (h)-(j) with red-first and mutation evidence; O2 install-gap wording (not tracked on GitHub). Cited lines 50-51 reproduce at 35ecaf8f; rel stays label-only, not in the ProposedAction, any decision or the authorized set; no new fail-open path. All other plan text identical to iteration 10. Lints clean except the 8 known plan_grep_lint false positives; verify-ledger post-anchor clean; ledger-fork rc 0. Step 0.5 session-total check did not fire: signature 31501b86 count 3 suppressed by owner override e0024901. Notes N53-N57. No push, comment, implementation or plan edit by the Judge.
+
+---
