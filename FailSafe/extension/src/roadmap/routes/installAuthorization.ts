@@ -83,7 +83,7 @@ function operationLines(op: InstallOperation): { title: string; approveLabel: st
           `Hosts (as requested): ${op.hosts.join(", ")}`,
           `Scope (as requested): ${op.scope}`,
           ...op.hosts.map((h) => `Skills for ${h}: ${op.skillFilter?.[h]?.length ? list(op.skillFilter[h]) : "all"}`),
-          "FailSafe runs qor install for each host with the verified Qor-logic runtime bundled with the extension.",
+          "FailSafe runs qor install for each host with the verified qor-logic 0.176.1 runtime bundled with the extension.",
           "Existing skill files listed in each host's install receipt are backed up under .failsafe/backups/qor-skills first.",
         ],
       };
@@ -92,7 +92,7 @@ function operationLines(op: InstallOperation): { title: string; approveLabel: st
         title: "Install Qor-logic skills?", approveLabel: "Continue",
         lines: [
           "You choose the hosts and the scope next, in VS Code.",
-          "Skills install with the verified Qor-logic runtime bundled with FailSafe; existing skill files are backed up first.",
+          "Skills install with the verified qor-logic 0.176.1 runtime bundled with FailSafe; existing skill files are backed up first.",
         ],
       };
     case "adapter-install":
