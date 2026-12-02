@@ -14,6 +14,7 @@ import * as path from 'path';
 import { HOST_INSTALL_LAYOUTS, type QorLogicHost } from './hostLayouts';
 import { loadReceipt, within, MAX_FILES, MAX_FILE_BYTES, MAX_TOTAL_BYTES } from './qorHostReceiptVerify';
 import { makeDirs, mkdirOne, realDirChain, removeIfPresent, writeExclusive } from './skillBackupFs';
+import type { RestoreDestination } from './restoreAuthorization';
 
 export interface BackupEntry { rel: string; size: number; sha256: string }
 export interface BackupManifest { host: string; base: string; files: BackupEntry[]; manifestSha256: string }
@@ -184,19 +185,40 @@ function verifyRestore(workspaceRoot: string, host: QorLogicHost, dir: string): 
   return m.files.every((f) => digestMatches(dir, f)) ? { hostRoot, m } : 'digest-mismatch';
 }
 
-/** Test seam: the temp-name suffix source (default: 96 random bits). */
-export interface RestoreOptions { tempSuffix?: () => string }
+/** Test seam: the temp-name suffix source (default: 96 random bits); `authorized`: the evaluated destination set. */
+export interface RestoreOptions { tempSuffix?: () => string; authorized?: ReadonlySet<string> }
+export type RestorePlan = { ok: true; destinations: RestoreDestination[] } | { ok: false; error: string };
 const randomSuffix = (): string => randomBytes(12).toString('hex');
+
+function verifiedRestore(workspaceRoot: string, host: QorLogicHost, dir: string): { hostRoot: string; m: BackupManifest } | string {
+  try { return verifyRestore(workspaceRoot, host, dir); } catch { return 'unreadable'; }
+}
+
+const destinationsOf = (hostRoot: string, m: BackupManifest): RestoreDestination[] => m.files.map((f) => {
+  const dest = path.join(hostRoot, ...f.rel.split('/'));
+  return { path: dest, exists: fs.existsSync(dest), rel: f.rel };
+});
+
+/** The re-verified destination set must equal the evaluated set (it may not change between authorization and write). */
+const sameSet = (authorized: ReadonlySet<string>, dests: RestoreDestination[]): boolean =>
+  new Set(dests.map((d) => d.path)).size === authorized.size && dests.every((d) => authorized.has(d.path));
+
+/** LD5 Restore authorization: verify (no write) and list each absolute destination in manifest order. */
+export function planRestore(workspaceRoot: string, host: QorLogicHost, dir: string): RestorePlan {
+  const checked = verifiedRestore(workspaceRoot, host, dir);
+  if (typeof checked === 'string') return { ok: false, error: `skill-restore-refused:${checked}` };
+  return { ok: true, destinations: destinationsOf(checked.hostRoot, checked.m) };
+}
 
 /**
  * Restore a backup after verifying everything; writes nothing on any refusal.
  * The receipt is the manifest's last entry, so it is restored after every skill file.
  */
 export function restoreBackup(workspaceRoot: string, host: QorLogicHost, dir: string, opts: RestoreOptions = {}): RestoreResult {
-  let checked: ReturnType<typeof verifyRestore>;
-  try { checked = verifyRestore(workspaceRoot, host, dir); } catch { checked = 'unreadable'; }
+  const checked = verifiedRestore(workspaceRoot, host, dir);
   if (typeof checked === 'string') return { ok: false, error: `skill-restore-refused:${checked}` };
   const { hostRoot, m } = checked;
+  if (opts.authorized && !sameSet(opts.authorized, destinationsOf(hostRoot, m))) return { ok: false, error: 'skill-restore-refused:unauthorized-destination' };
   const suffix = opts.tempSuffix ?? randomSuffix;
   for (const [i, f] of m.files.entries()) {
     const bad = writeRestored(hostRoot, dir, f, suffix());

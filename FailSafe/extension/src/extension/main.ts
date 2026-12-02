@@ -56,7 +56,7 @@ import { bootstrapCredentials } from "./credentials-command";
 import { notifierConfig, notifyFailureText } from "../integrations/credentials/credentialGates";
 import { SlackNotifier } from "../integrations/slack/SlackNotifier";
 import { TeamsNotifier } from "../integrations/teams/TeamsNotifier";
-import { activateEmbeddedRuntime, deactivateEmbeddedRuntime } from "./embeddedRuntimeActivation";
+import { activateEmbeddedRuntime, deactivateEmbeddedRuntime, setEmbeddedRestoreGate } from "./embeddedRuntimeActivation";
 import { disposeResources } from "./disposeResources";
 import { buildTeardownResources } from "./teardownResources";
 
@@ -162,6 +162,7 @@ export async function activate(
 
     // 2. Governance
     const gov = await bootstrapGovernance(context, core, logger);
+    setEmbeddedRestoreGate({ evaluateAction: (a) => gov.enforcementEngine.evaluateAction(a), getActiveIntentId: async () => (await gov.intentService.getActiveIntent())?.id ?? null });
     governanceStatusBar = gov.governanceStatusBar;
 
     // 3. QorLogic

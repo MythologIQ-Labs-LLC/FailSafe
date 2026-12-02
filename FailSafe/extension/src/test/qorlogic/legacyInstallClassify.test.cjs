@@ -45,7 +45,7 @@ const { createRuntimeReadiness } = req('qorlogic', 'embeddedReadiness.js');
 const { backupReceiptFiles, newestBackup, restoreBackup } = req('qorlogic', 'skillBackups.js');
 const { MAX_FILES, MAX_FILE_BYTES, MAX_TOTAL_BYTES } = req('qorlogic', 'qorHostReceiptVerify.js');
 const { QorLogicSkillIngestor } = req('qorlogic', 'QorLogicSkillIngestor.js');
-const { restoreSkillsCommand } = req('extension', 'embeddedRuntimeActivation.js');
+const { restoreSkillsCommand, setEmbeddedRestoreGate } = req('extension', 'embeddedRuntimeActivation.js');
 const { makeRuntime } = require('./embeddedRuntimeFixtures.cjs');
 
 const WIN = process.platform === 'win32';
@@ -175,10 +175,16 @@ test('T2.8 restoreSkills reproduces the original bytes only after the modal conf
   vscodeStub.workspace.workspaceFolders = [{ uri: { fsPath: ws } }];
   confirmAnswer = undefined;
   const before = treeHash(hb);
-  await restoreSkillsCommand();
-  assert.equal(treeHash(hb), before, 'declined: nothing written');
-  confirmAnswer = 'Restore';
-  await restoreSkillsCommand();
+  const evaluated = []; // LD5: a recording all-ALLOW RestoreGate, cleared afterwards
+  setEmbeddedRestoreGate({ evaluateAction: async (a) => { evaluated.push(a.targetPath); return { status: 'ALLOW', reason: 'ok', intentId: 'i' }; }, getActiveIntentId: async () => 'i' });
+  try {
+    await restoreSkillsCommand();
+    assert.equal(treeHash(hb), before, 'declined: nothing written');
+    assert.equal(evaluated.length, 0, 'declined: nothing evaluated');
+    confirmAnswer = 'Restore';
+    await restoreSkillsCommand();
+  } finally { setEmbeddedRestoreGate(undefined); }
+  assert.equal(evaluated.length, 2, 'the skill and the receipt were each evaluated');
   assert.equal(fs.readFileSync(path.join(hb, ...SKILL.split('/')), 'utf8'), '# original');
 });
 

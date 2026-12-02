@@ -2,6 +2,8 @@
  * #463 PR-2 (LD5) T2.8 restore hardening: written-file re-hash, exclusive
  * unpredictable temp files (no planted path is followed), and the host
  * receipt restored with the skills so the previous install verifies again.
+ * T2.15 (E1): restore asks EnforcementEngine (a fake RestoreGate here) about
+ * every destination and writes nothing unless every verdict is ALLOW.
  * Runs after `npm run compile`: node --test src/test/qorlogic/skillBackupRestore.test.cjs
  */
 'use strict';
@@ -14,7 +16,8 @@ const os = require('os');
 const path = require('path');
 
 const OUT = path.resolve(__dirname, '..', '..', '..', 'out', 'qorlogic');
-const { backupReceiptFiles, restoreBackup } = require(path.join(OUT, 'skillBackups.js'));
+const { backupReceiptFiles, planRestore, restoreBackup } = require(path.join(OUT, 'skillBackups.js'));
+const { authorizeRestore } = require(path.join(OUT, 'restoreAuthorization.js'));
 const { verifyHostInstallReceipt } = require(path.join(OUT, 'qorHostReceiptVerify.js'));
 const { classifyLegacyInstalls } = require(path.join(OUT, 'legacyInstalls.js'));
 
@@ -118,4 +121,92 @@ test('T2.8 a pre-existing backup directory with a planted link or file is refuse
     assert.deepEqual(fs.readdirSync(outside), [], `${kind}: nothing written through the link`);
     if (kind === 'file') assert.equal(fs.readFileSync(path.join(ts, 'skills', 'qor-audit', 'SKILL.md'), 'utf8'), 'planted');
   }
+});
+
+const NOW = () => '2026-12-02T12:00:00.000Z';
+const ALLOW = async () => ({ status: 'ALLOW', reason: 'in scope', intentId: 'i' });
+/** A recording fake RestoreGate; `verdictFor(i)` answers the i-th evaluation, and the intent id changes per read. */
+function fakeGate(verdictFor, readIntent = async (i) => `intent-${i}`) {
+  const gate = { reads: 0, actions: [] };
+  gate.getActiveIntentId = () => readIntent(gate.reads++);
+  gate.evaluateAction = (a) => { gate.actions.push(a); return verdictFor(gate.actions.length - 1); };
+  return gate;
+}
+const hostState = (hb) => `${skillOf(hb)}
+${fs.readFileSync(path.join(hb, RECEIPT), 'utf8')}`;
+/** A verified backup whose host files were reinstalled afterwards, so any restore write shows. */
+function changedBackup(tag) {
+  const ws = fresh(tag); const hb = install(ws, '# original'); const { dir } = backupReceiptFiles(ws, 'claude');
+  install(ws, '# reinstalled');
+  return { ws, hb, dir, before: hostState(hb) };
+}
+/** The restore command's sequence after its confirmation: plan, authorize, restore the authorized set. */
+async function gatedRestore(gate, ws, dir, timeoutMs) {
+  const plan = planRestore(ws, 'claude', dir);
+  if (!plan.ok) return plan;
+  const auth = await authorizeRestore(gate, plan.destinations, NOW, timeoutMs);
+  return auth.ok ? restoreBackup(ws, 'claude', dir, { authorized: auth.authorized }) : auth;
+}
+const refused = (rel, why) => `skill-restore-refused:enforcement:${rel}:${why}`;
+
+test('T2.15 (a) no restore gate refuses with enforcement-unavailable and writes nothing', async () => {
+  const { ws, hb, dir, before } = changedBackup('ga');
+  assert.equal((await gatedRestore(undefined, ws, dir)).error, 'skill-restore-refused:enforcement-unavailable');
+  assert.equal(hostState(hb), before);
+});
+
+test('T2.15 (b) a BLOCK on the second destination refuses naming it and the violation; nothing is written', async () => {
+  const { ws, hb, dir, before } = changedBackup('gb');
+  const gate = fakeGate((i) => (i === 1 ? Promise.resolve({ status: 'BLOCK', violation: 'Axiom 2: out of scope', axiomViolated: 2, remediation: 'r' }) : ALLOW()));
+  assert.equal((await gatedRestore(gate, ws, dir)).error, refused(RECEIPT, 'Axiom 2: out of scope'));
+  assert.equal(gate.actions.length, 2);
+  assert.equal(hostState(hb), before, 'the first destination is not written either');
+});
+
+test('T2.15 (c) an ESCALATE refuses with its reason; nothing is written', async () => {
+  const { ws, hb, dir, before } = changedBackup('gc');
+  const gate = fakeGate(async () => ({ status: 'ESCALATE', escalationTo: 'HUMAN_REVIEW', reason: 'needs review' }));
+  assert.equal((await gatedRestore(gate, ws, dir)).error, refused(SKILL, 'needs review'));
+  assert.equal(gate.actions.length, 1, 'stops at the first non-ALLOW');
+  assert.equal(hostState(hb), before);
+});
+
+test('T2.15 (d) a rejecting or throwing evaluation, or intent read, refuses with evaluation-failed; nothing is written', async () => {
+  const { ws, hb, dir, before } = changedBackup('gd');
+  const gates = [
+    fakeGate(async () => { throw new Error('engine down'); }),
+    fakeGate(() => { throw new Error('sync throw'); }),
+    fakeGate(ALLOW, async () => { throw new Error('intent store unreadable'); }), // N47
+  ];
+  for (const gate of gates) assert.equal((await gatedRestore(gate, ws, dir)).error, refused(SKILL, 'evaluation-failed'));
+  assert.equal(hostState(hb), before);
+});
+
+test('T2.15 (e) all ALLOW: each destination evaluated once in order, with a fresh intent read, then restored', async () => {
+  const { ws, hb, dir } = changedBackup('ge');
+  fs.rmSync(path.join(hb, ...SKILL.split('/'))); // missing destination -> file_create
+  const gate = fakeGate(ALLOW);
+  assert.equal((await gatedRestore(gate, ws, dir)).ok, true);
+  const action = (rel, type, i) => ({ type, targetPath: path.join(hb, ...rel.split('/')), intentId: `intent-${i}`, proposedAt: NOW(), proposedBy: 'vscode-user' });
+  assert.deepEqual(gate.actions, [action(SKILL, 'file_create', 0), action(RECEIPT, 'file_write', 1)]);
+  assert.equal(gate.reads, 2, 'one intent read per evaluation (V22)');
+  assert.equal(skillOf(hb), '# original');
+});
+
+test('T2.15 (f) restoreBackup refuses an authorized set missing a destination; nothing is written', () => {
+  const { ws, hb, dir, before } = changedBackup('gf');
+  const plan = planRestore(ws, 'claude', dir);
+  assert.equal(plan.destinations.length, 2);
+  const authorized = new Set(plan.destinations.slice(1).map((d) => d.path));
+  assert.equal(restoreBackup(ws, 'claude', dir, { authorized }).error, 'skill-restore-refused:unauthorized-destination');
+  assert.equal(hostState(hb), before);
+});
+
+test('T2.15 (g) an evaluation or intent read that never settles refuses with evaluation-timeout; nothing is written', { timeout: 5000 }, async () => {
+  const { ws, hb, dir, before } = changedBackup('gg');
+  const hang = () => new Promise(() => {});
+  for (const gate of [fakeGate(hang), fakeGate(ALLOW, hang)]) {
+    assert.equal((await gatedRestore(gate, ws, dir, 20)).error, refused(SKILL, 'evaluation-timeout'));
+  }
+  assert.equal(hostState(hb), before);
 });

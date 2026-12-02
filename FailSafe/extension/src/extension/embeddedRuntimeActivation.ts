@@ -12,12 +12,14 @@ import { resolveEmbeddedRuntime, type EmbeddedRuntime, type ExtensionModeName } 
 import { createRuntimeReadiness } from '../qorlogic/embeddedReadiness';
 import { createEmbeddedRun, type EmbeddedSpawner } from '../qorlogic/embeddedRun';
 import { applyRuntimePath } from '../qorlogic/runtimePathContribution';
-import { newestBackup, restoreBackup } from '../qorlogic/skillBackups';
+import { newestBackup, planRestore, restoreBackup, type RestoreResult } from '../qorlogic/skillBackups';
+import { authorizeRestore, type RestoreGate } from '../qorlogic/restoreAuthorization';
 import { HOST_INSTALL_LAYOUTS, type QorLogicHost } from '../qorlogic/hostLayouts';
 
 const DEPRECATION_SHOWN_KEY = 'failsafe.qorlogic.pythonPathDeprecationNoticeShown';
 let activeContext: vscode.ExtensionContext | undefined;
 let hubRefresh: ((reason: string) => void) | undefined;
+let restoreGate: RestoreGate | undefined;
 
 function modeName(mode: vscode.ExtensionMode): ExtensionModeName {
   if (mode === vscode.ExtensionMode.Development) return 'development';
@@ -72,10 +74,16 @@ export function setEmbeddedHubRefresh(cb: (reason: string) => void): void {
   hubRefresh = cb;
 }
 
+/** main.ts sets this once bootstrapGovernance returns; until then restore is refused (LD5). */
+export function setEmbeddedRestoreGate(gate: RestoreGate | undefined): void {
+  restoreGate = gate;
+}
+
 export function deactivateEmbeddedRuntime(): void {
   if (activeContext) applyRuntimePath(activeContext.environmentVariableCollection, undefined);
   activeContext = undefined;
   hubRefresh = undefined;
+  restoreGate = undefined; // N44
 }
 
 function hostsWithBackups(workspaceRoot: string): { host: QorLogicHost; dir: string; timestamp: string; fileCount: number }[] {
@@ -106,13 +114,21 @@ export async function restoreSkillsCommand(): Promise<void> {
     'Restore',
   );
   if (confirmed !== 'Restore') return;
-  const result = restoreBackup(workspaceRoot, pick.host, pick.dir);
+  const result = await authorizedRestore(workspaceRoot, pick.host, pick.dir);
   if (!result.ok) {
     void vscode.window.showErrorMessage(`FailSafe: restore refused (${result.error}). Nothing was written.`);
     return;
   }
   void vscode.window.showInformationMessage(`FailSafe: restored ${result.restored} file(s) for ${pick.host}.`);
   hubRefresh?.('skills-restored');
+}
+
+/** LD5 Restore authorization: plan (verify, no write), ask EnforcementEngine about every destination, then restore exactly that set. */
+async function authorizedRestore(workspaceRoot: string, host: QorLogicHost, dir: string): Promise<RestoreResult> {
+  const plan = planRestore(workspaceRoot, host, dir);
+  if (!plan.ok) return plan;
+  const auth = await authorizeRestore(restoreGate, plan.destinations, () => new Date().toISOString());
+  return auth.ok ? restoreBackup(workspaceRoot, host, dir, { authorized: auth.authorized }) : auth;
 }
 
 async function pickHost<T extends { host: string; timestamp: string }>(candidates: T[]): Promise<T | undefined> {
