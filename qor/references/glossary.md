@@ -397,3 +397,15 @@ introduced_in_plan: plan-v610-463-pr1-embedded-runtime
 referenced_by:
   - docs/ARCHITECTURE_PLAN.md
 ```
+
+```yaml
+term: admitted MCP session
+definition: |
+  An MCP stdio session that McpClientHost has published: connect, tool discovery, negotiated protocol capture
+  and the optional postConnectAssertion all succeeded for the current generation. Only an admitted session is
+  visible to isConnected, getCapabilities and callRaw; a pending, failed or superseded session is never seen.
+home: FailSafe/extension/src/integrations/mcp/McpClientHost.ts
+introduced_in_plan: plan-v610-682-mcp-admission
+referenced_by:
+  - FailSafe/extension/src/integrations/mcp/README.md
+```

@@ -208,6 +208,10 @@ suite('integrations/open-design OpenDesignMcpClient', () => {
     await c.connect();
     await assert.rejects(c.executeApprovedCreateArtifact({ name: 'hero.svg' }), /WRITE_TOOL_NOT_APPROVED/);
     await assert.rejects(c.callRaw('create_artifact', { name: 'hero.svg' }), /WRITE_TOOL_NOT_APPROVED/);
+    // #682 LD7: a claimed approval field changes nothing on either entry point.
+    const claimed = { name: 'hero.svg', approval: 'granted' };
+    await assert.rejects(c.executeApprovedCreateArtifact(claimed as never), /WRITE_TOOL_NOT_APPROVED/);
+    await assert.rejects(c.callRaw('create_artifact', claimed), /WRITE_TOOL_NOT_APPROVED/);
     assert.equal(calls.length, 0, 'missing real L3 receipt must never reach transport');
   });
 

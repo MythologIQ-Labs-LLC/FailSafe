@@ -38374,3 +38374,133 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: SESSION SEAL for #463 PR-1 plan iteration 22 by a fresh-context independent Judge that authored neither the plan, the audits nor the implementation. #1030 grounds closed: S1 by owner decision 15 (doc_tier standard, LD20) and S2 by the three glossary entries and step 6 wording; strict Step 4.7 doc_integrity PASS at standard (system still raises two registered architecture authorities, pre-existing, reported as D3 drift); S3 by owner decision 19 (LD22). Code identity: git diff --name-only 39042745 HEAD lists only docs/ARCHITECTURE_PLAN.md, qor/references/glossary.md and governance records; nothing under FailSafe/, .github/ or tools/. Run 46471074706 (gh, full log): head 39042745, workflow_dispatch, 9/9 success, 8 manifest digests equal the lock (byte-identical at 39042745 and HEAD), 8 VSIXs validated, 8 probe summaries 13/13 incl. win32-x64 and win32-arm64. Run 46471074112: head 39042745, test:all success, test:node 1281 tests 0 fail 35 skipped, T1.22 T1.24 T1.25 pass, UI 264 passed. Dev host at sealed head (Smart App Control enforcing): compile 0; test:node 1281 tests, 1270 pass, 0 fail, 11 skipped (D4 allowance unused); lint 0 errors 138 warnings; actionlint 1.7.12 clean on both workflows. Release block re-run refuses a runtime set (exit 1), passes a runtime-less set; release.yml four block steps, no qualification_only. verify-ledger post-anchor clean; ledger-fork rc 0; intent lock VERIFIED; governance-health 8/8; skill_admission ADMITTED; gate_skill_matrix 0; substantiate_gates 10 ordered; secret_scanner, procedural_fidelity, dod_check, merge_velocity, session_id_lint, ledger_commitment, plan_text_consistency_lint rc 0; skill_size_budget WARN only; data_api_acl SKIP; install_drift OK; doc currency WARN README/CHANGELOG (no release in scope). UNPLANNED (disclosed since #1026): embeddedRuntimeFixtures.cjs. D4 PENDING clause: the exact-head pr-full-test.yml test:all at the pushed head runs after this seal is pushed and must pass before merge evidence is presented. N1 #1048 heading says iteration 11 but binds the iteration-22 sha. N3 version bump, CHANGELOG stamp and tag SKIP (no root manifest; owner decisions 9 and 12). Not claimed: merge, release, signing, Smart App Control or WDAC host behavior (owner decision 8). The D3 drift comment on #463 is drafted in the report for the Governor. No commit, push, dispatch, comment, merge or release by the Judge.
 
 ---
+
+### Entry #1050: GATE TRIBUNAL - plan-v610-682-mcp-admission (iteration 1) VETO
+
+**Timestamp**: 2026-12-02T04:46:28Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0439-1cb474`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-682-mcp-admission.md` (iteration 1, sha256 68fb3fed9095218cb222f854ff3f7558ed047009e422db5370e190b79ef35772, committed at 03f9343d)
+**Report**: `.failsafe/governance/evidence/issue-682/AUDIT-PLAN-iter1.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0439-1cb474/audit-iter1.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `ed86fde7dab10bf2706e447db0164a8fd59290006b11c4a67197a40352ad25b1`
+**Previous Hash**: `9ce4c1214563bf8683a8aaac53e18ae204c7f1a9c1f0ddbaa9d3affc1bcfb450`
+**Chain Hash (Merkle seal)**: `4ea42dd773192432561c9e05c3dba6c2c48ce0a68f6d064029dc84d1343b0323`
+
+**Decision**: GATE TRIBUNAL VETO for the #682 shared MCP admission correction plan iteration 1, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted; the owner reports a GitHub Codex review of #682 with no major findings, not re-verified here). Audited against main d851947c and the installed MCP SDK 1.32.0: every source, SDK, lockfile and FEATURE_INDEX citation reproduces (the 5 plan_grep_lint WARNs are false positives); candidate hash d0ff58c4 LF-normalized verified; the scope split (no Qortara adapter, routing, hosted transport or catalog pins) and the ledger coordination (a1922f6b precedent) are legitimate. V1 (security-l3): LD6 passes the same mutable args reference through the async authorizeCall hook to callTool, so authorized and dispatched arguments can differ (pilot: immutable admitted arguments). V2 (specification-drift): new default deadlines (15/10/10/30 s) tighten Bicameral and Open Design below the SDK's 60 s default without evidence, contradicting LD7. V3 (specification-drift): LD9/D2 require all 16 ported cases red on baseline while line 21 records 6 pass; the pilot's six Codex probes are unmapped. V4 (coverage-gap): no-fixed-sleep rule absent, slow fixture behaviours undefined, slow-list unused, no real-SDK initialize-phase or list-deadline case. V5 (infrastructure-mismatch): FX1003 contract citations McpClientHost.ts:44-46 and :193 in bicameral.md and open-design.md will break; those files are not in Affected Files. V6 (infrastructure-mismatch): the Open Design case duplicates the existing FX806 test (OpenDesignMcpClient.test.ts:201-212) and is filed under FX722. Notes N1-N9. verify-ledger post-anchor clean; ledger-fork not run (no node_modules in this worktree). Ledger coordination: if #463 PR-2 merges first, this entry is re-chained by this lane. Required: amend plan text and re-run /qor-audit as iteration 2. No commit, push, dispatch or plan edit by the Judge.
+
+---
+
+### Entry #1051: GATE TRIBUNAL - plan-v610-682-mcp-admission (iteration 2) PASS
+
+**Timestamp**: 2026-12-02T04:56:50Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0439-1cb474`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-682-mcp-admission.md` (iteration 2, sha256 4b9dd2a5e0d16be6b7ef3bfccc2656e1db649947ef5a83cd07b4538467a50fcb, committed at 37729c0b; supersedes iteration 1 VETO #1050)
+**Report**: `.failsafe/governance/evidence/issue-682/AUDIT-PLAN-iter2.md` (Content Hash = SHA256, LF-normalized; staging copy identical)
+**Gate**: `.qor/gates/2026-12-02T0439-1cb474/audit-iter2.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `b189cdffce6eecca08775f33d4ef4087f0fe6cfad187bf62e9ba8b446eaa9c62`
+**Previous Hash**: `4ea42dd773192432561c9e05c3dba6c2c48ce0a68f6d064029dc84d1343b0323`
+**Chain Hash (Merkle seal)**: `7591d2597c9ded9a2ee5b991672b24ba4f82939693d94ea3b1ae7bd032106d77`
+
+**Decision**: GATE TRIBUNAL PASS for the #682 shared MCP admission correction plan iteration 2, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). All six iteration-1 grounds closed and verified against main d851947c and the locked MCP SDK 1.32.0: V1 one deep-frozen structuredClone snapshot taken synchronously before authorizeCall is the only value given to the hook and to callTool (SDK adds _meta by spread, never mutates params; QST-32 mutation case); V2 legacy consumers keep the SDK default 60000 ms (protocol.js:12, :744) for connect, list and call, shorter deadlines strict-only (QST-35a); V3 candidate harness re-run: original (LF sha equal to d851947c McpClientHost.ts) 6 pass / 10 fail with A1-A7, A9-A11 red and A8, A12-A16 green, candidate 16/16, matching LD9, six pilot behaviours mapped; V4 no-fixed-sleep rule, release-file holds, three new real-SDK cases; V5 FX1003 anchor check is a substring within L-3..M+2, the callRaw prefix holds in v6.0.8 and in a one-line new signature, open-design.md:116 unaffected; V6 FX806 test at OpenDesignMcpClient.test.ts:201 extended, FEATURE_INDEX 1029/1051 reproduce. Notes N10 mcp/README.md drift (Files list, 220 LoC line, teardown prose), N11 ported A4/A11 fake must chain onclose as the SDK does, N12 single-line signature for the FX1003 anchor, N13 no strict-default deadline case, N14 probe enumeration not re-queried, N15 ledger-fork not run. verify-ledger post-anchor clean. Ledger coordination: if #463 PR-2 merges first, this entry is re-chained by this lane. Next: /qor-implement. No commit, push, dispatch or plan edit by the Judge.
+
+---
+
+### Entry #1052: IMPLEMENT - plan-v610-682-mcp-admission (iteration 2); not sealed
+
+**Timestamp**: 2026-12-02T05:39:28Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0439-1cb474`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-682-mcp-admission.md` (iteration 2, sha256 4b9dd2a5e0d16be6b7ef3bfccc2656e1db649947ef5a83cd07b4538467a50fcb)
+**Report**: `.failsafe/governance/evidence/issue-682/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0439-1cb474/implement.json`
+
+**Content Hash**: `774ce833944cc9641667603c9a577c9b56ba66e13e98c9adb127a0983f4a52af`
+**Previous Hash**: `7591d2597c9ded9a2ee5b991672b24ba4f82939693d94ea3b1ae7bd032106d77`
+**Chain Hash (Merkle seal)**: `557a9aa6affc5a932687ca7bc4fc7c8a2454aadea2c865c225edea5981e128f3`
+
+**Decision**: IMPLEMENT record for the #682 shared MCP admission correction (plan iteration 2, audit PASS #1051 on this branch). Commits 954ec908, ce87d606, 2b48befe, 2eb2e464: atomic admission, generation-owned teardown with the SDK close handler chained, protocol capture, opt-in strict discovery, deadlines (60 s legacy, shorter only in strict mode), generation-checked calls on a frozen argument snapshot taken before authorizeCall, no retry. A1-A16 red/green as planned (6 pass, 10 fail on the original host; 16/16 after); real-SDK stdio QST-35 8/8; vscode-test 6267 passing 0 failing; test:node 0 failures; Bicameral and Open Design unchanged and green, create_artifact refused on both entry points. FEATURE_INDEX FX1023-FX1024 (renumbered to avoid #463 PR-2 FX1017-FX1022). Branch-local ledger; whichever of #682 and #463 PR-2 merges second re-chains. Not a seal, merge or release.
+
+---
+
+### Entry #1053: SESSION SEAL - plan-v610-682-mcp-admission (iteration 2)
+
+**Timestamp**: 2026-12-02T06:06:45Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0439-1cb474`
+**Risk Grade**: L3
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Entry ID**: `aea659a0daa7`
+**Plan**: `.failsafe/governance/plans/plan-v610-682-mcp-admission.md` (iteration 2, sha256 4b9dd2a5e0d16be6b7ef3bfccc2656e1db649947ef5a83cd07b4538467a50fcb; audit PASS L3 #1051; implement #1052)
+**Target**: branch `plan/v610-668-qortara-native-status-pilot` (draft #682), sealed head 9ade9962 (base main d851947c)
+**Report**: `.failsafe/governance/evidence/issue-682/SEAL.md`
+**Gate**: `.qor/gates/2026-12-02T0439-1cb474/substantiate.json` (verdict PASS)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1
+**Feature Inventory**: Total: 811 / verified: 771 / unverified: 0 / n/a: 40
+**Newly unverified**: none (feature_index_verify --snapshot 2026-11-29T1625-7fd869 rc 0)
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `4b9dd2a5e0d16be6b7ef3bfccc2656e1db649947ef5a83cd07b4538467a50fcb`
+**Previous Hash**: `557a9aa6affc5a932687ca7bc4fc7c8a2454aadea2c865c225edea5981e128f3`
+**Chain Hash (Merkle seal)**: `a3fcbc621b2bd361356f1473da95a2fc72bd1e625c735dcc262cac1d0b834c06`
+
+**Decision**: SESSION SEAL for the #682 shared MCP admission correction (plan iteration 2) by a fresh-context independent Judge that authored neither the plan, the audits nor the implementation. Reality = Promise: all Phase 1 files present (McpClientHost.ts 249 lines; new mcpSession 93, mcpDiscovery 87, mcpDeadline 53, protocolCaptureTransport 41; admission suite 27 cases; real-SDK suite 8 cases on the locked @modelcontextprotocol/sdk 1.32.0 with real Client, StdioClientTransport, Server and StdioServerTransport, no mock; fixture 70 lines, release-file holds, no fixed sleeps); consumers and idle-scheduler.ts unchanged; Razor clean (max function 25 lines, nesting 3, no nested ternary). Judge red-first replay against the d851947c host: A1-A7, A9-A11 fail and A8, A12-A16 pass, exactly LD9; head 42/42. Dev host: compile 0; lint 0 errors 139 warnings; test:node 1281 tests, 1270 pass, 0 fail, 11 skipped (FX1003 pass); vscode-test 6267 passing, 34 pending, 0 failing (FX800 15/15, admission 16/16, QST 11/11, real-SDK QST-35 8/8, Bicameral and Open Design suites green; a first run under a Git Bash PATH failed two #707 voice tar tests on GNU tar, PATH artifact, re-run clean); runner-coverage PASS 783 files. Open Design create_artifact refused on both entry points with zero dispatch incl. claimed approval (FX806); Bicameral protocol floor 5/5. Strict Step 4.7 doc_integrity PASS (standard; glossary term admitted MCP session, home McpClientHost.ts). verify-ledger post-anchor clean; ledger-fork rc 0; intent lock VERIFIED; governance-health 8/8; gate ladder rc 0 (skill_size_budget WARN, data_api_acl SKIP, doc currency WARN README/CHANGELOG, no release). Six disclosed departures accepted (idleFactory seam, abort in withDeadline, empty legacy declarations, either-message deadline assertions, FX1023-FX1024 numbering, two pre-existing oversize test files +4). O1: a pre-aborted signal leaves the SDK request rejection unhandled in withDeadline (reproduced; no LD violated, no consumer passes a signal); fix before the first signal consumer. O3: seal_artifacts layout unresolvable, SKIP with gate_skipped_prerequisite_absent. Version bump, CHANGELOG stamp and tag SKIP (no root manifest, no release). Pending: exact-head CI on draft #682 (D4). Branch-local ledger; whichever of #682 and #463 PR-2 merges second re-chains. No commit, push, dispatch, comment, merge or release by the Judge.
+
+---
+
+### Entry #1054: IMPLEMENT - plan-v610-682-mcp-admission (iteration 2); not sealed
+
+**Timestamp**: 2026-12-02T06:45:15Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0439-1cb474`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-682-mcp-admission.md` (iteration 2, sha256 4b9dd2a5e0d16be6b7ef3bfccc2656e1db649947ef5a83cd07b4538467a50fcb)
+**Report**: `.failsafe/governance/evidence/issue-682/IMPLEMENTATION-fix1.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0439-1cb474/implement.json`
+
+**Content Hash**: `e51e793ff69d8fa38f6d34b1f65740bba3e470a6018bd03bc4fe5488e8d119ab`
+**Previous Hash**: `a3fcbc621b2bd361356f1473da95a2fc72bd1e625c735dcc262cac1d0b834c06`
+**Chain Hash (Merkle seal)**: `7198c7cb4562668ddd349e3abe62571a1ce4da7b75bde55238785be8ab06269c`
+
+**Decision**: IMPLEMENT record for the #682 post-seal fix (plan iteration 2 unchanged). Commit 30d557ce: withDeadline attaches the work handlers before the already-aborted check, so an aborted call no longer leaves an unhandled SDK rejection (GitHub Codex P2 on 42410fd3; seal observation O1; LD6). New mcpDeadline.abort.test.cjs red then green. test:node 1283 (1272 pass, 0 fail); vscode-test 6267 passing 0 failing; runner-coverage PASS. Not a seal, merge or release.
+
+---
+
+### Entry #1055: SESSION SEAL - plan-v610-682-mcp-admission (iteration 2), re-seal after post-seal fix
+
+**Timestamp**: 2026-12-02T06:57:30Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0439-1cb474`
+**Risk Grade**: L3
+**Verdict**: PASS (Reality = Promise)
+**Entry ID**: `406d27b7e2d8`
+**Plan**: `.failsafe/governance/plans/plan-v610-682-mcp-admission.md` (iteration 2, sha256 4b9dd2a5e0d16be6b7ef3bfccc2656e1db649947ef5a83cd07b4538467a50fcb; audit PASS L3 #1051; implement #1052, fix #1054; prior seal #1053)
+**Target**: branch `plan/v610-668-qortara-native-status-pilot` (draft #682), sealed head 8db00760 (base main d851947c, equal to current origin/main)
+**Report**: `.failsafe/governance/evidence/issue-682/SEAL-iter2.md`
+**Gate**: `.qor/gates/2026-12-02T0439-1cb474/substantiate.json` (verdict PASS)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1, RV.1.2
+**Feature Inventory**: Total: 811 / verified: 771 / unverified: 0 / n/a: 40
+**Newly unverified**: none (feature_index_verify --snapshot 2026-11-29T1625-7fd869 rc 0)
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `4b9dd2a5e0d16be6b7ef3bfccc2656e1db649947ef5a83cd07b4538467a50fcb`
+**Previous Hash**: `7198c7cb4562668ddd349e3abe62571a1ce4da7b75bde55238785be8ab06269c`
+**Chain Hash (Merkle seal)**: `404c6f50b7595155495f38681c14badd08fbcaddaadbd729800c8f8f6a6ef8b9`
+
+**Decision**: Re-seal of the #682 shared MCP admission correction after the post-seal fix, by a fresh-context independent Judge that authored none of the plan, audits, implementation or fix. Diff 42410fd3..HEAD touches only mcpDeadline.ts (+3/-2), the new mcpDeadline.abort.test.cjs and governance records; every other #1053 finding stands. Fix 30d557ce attaches the work handlers before the already-aborted check; finish() still settles once; no other behaviour change; closes seal O1 and Codex P2. Judge replay: abort test 1 pass / 1 fail against the reverted 42410fd3 module, 2/2 on head. compile 0; lint 0 errors 139 warnings; test:node 1283 tests, 1272 pass, 0 fail, 11 skipped; vscode-test (PowerShell, System32 first) 6267 passing, 34 pending, 0 failing, architecture configuration 19 passing; runner-coverage PASS 784 files; strict Step 4.7 PASS; verify-ledger post-anchor clean; ledger-fork rc 0; intent lock VERIFIED; #1054 hashes reproduce. Six Codex threads (five P1 from 89962fd8, P2 from 42410fd3) each addressed with evidence in the report; the outdated Open Design oracle thread is covered by FX806. O3/O5 SKIPs from #1053 unchanged. Version bump, CHANGELOG stamp and tag SKIP (no release). Pending: exact-head CI on draft #682. Branch-local ledger; whichever of #682 and #463 PR-2 merges second re-chains. No commit, push, dispatch, comment, merge or release by the Judge.
+
+---
