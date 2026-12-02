@@ -26,27 +26,17 @@ node --version
 
 If using VS Code with a different Node version, the extension will attempt to download pre-built binaries automatically.
 
-#### "Python not found for qor-logic installation"
+#### "The embedded governance runtime is unavailable"
 
-The installer probes for Python in this order:
+FailSafe runs Qor-logic only with the Python runtime bundled with the extension, so no system Python is needed and `failsafe.qorlogic.pythonPath` is ignored. The readiness panel names the reason:
 
-1. `failsafe.qorlogic.pythonPath` setting
-2. VS Code Python extension's configured interpreter
-3. System `python3` / `python` / `py -3`
+- `missing`, `corrupt` or built for a different platform: reinstall the FailSafe extension.
+- blocked by Windows code integrity policy (Smart App Control): the runtime must be signed; use a signed FailSafe release.
+- launch refused by Windows: check code integrity policy and file permissions.
 
-Fix: Set the path explicitly:
+#### "Skill installation timeout"
 
-```json
-{
-  "failsafe.qorlogic.pythonPath": "/usr/bin/python3"
-}
-```
-
-#### "pip install timeout during skill installation"
-
-The installer has built-in timeouts:
-- `pip install`: 120 seconds
-- `qorlogic install` per host: 180 seconds
+`qorlogic install` has a built-in timeout of 180 seconds per host.
 
 For slow connections, retry. If persistent, check network/firewall settings.
 
@@ -72,7 +62,7 @@ The Command Center reads workspace truth from:
 If these don't exist, bootstrap the workspace first:
 
 ```
-FailSafe: Bootstrap Workspace (install qor-logic + scaffold)
+FailSafe: Bootstrap Workspace (verify governance runtime + scaffold)
 ```
 
 #### "ConsoleServer 404 on static assets"

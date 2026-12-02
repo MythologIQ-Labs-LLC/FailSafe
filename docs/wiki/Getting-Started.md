@@ -86,7 +86,7 @@ The Command Center provides the full governance surface: Overview, Skills, Gover
 ### 3. Bootstrap Your Workspace
 
 ```
-FailSafe: Bootstrap Workspace (install qor-logic + scaffold)
+FailSafe: Bootstrap Workspace (verify governance runtime + scaffold)
 ```
 
 This command:
