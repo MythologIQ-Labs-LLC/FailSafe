@@ -38654,3 +38654,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL PASS for iteration 8 of the #463 PR-2 plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). The diff against iteration 7 covers only the header, the history paragraph, the two caller entries and T2.4. V19 closed: a whole-plan search for loadShadowGenome( and genomePath? finds only the LD2 union, the disabled call, T2.4's enabled call with an explicit spawner, a citation of today's :291 call and the history quote. N34 closed (grep prints 25, 27, 43, 55, 86). N35 closed. In the end-to-end consistency read, signatures, readiness rules, Razor bounds, D4 and the CI Commands agree across sections. Notes N37-N39 (main.ts comment block spans 224-228). Next: /qor-implement.
 
 ---
+
+### Entry #1064: IMPLEMENT - plan-v610-463-pr2-embedded-consumption (iteration 8); not sealed
+
+**Timestamp**: 2026-12-02T05:51:18Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 8, sha256 2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/implement.json`
+
+**Content Hash**: `4bfcd36eafa415dbb655e4e706f1fffc65c168d53e28aee356023f66811d5e7d`
+**Previous Hash**: `ff1a2cfeebca08e336c602d0cf424f16866de6e2080f213734f579d57ed00817`
+**Chain Hash (Merkle seal)**: `cffea8d7778a55665058a6fed705595c01484dfa2d71f9a63f676c0a857ca2e7`
+
+**Decision**: IMPLEMENT record for #463 PR-2 (plan iteration 8, audit PASS #1063). Commits adc96932, 4cc8af4d, 99444444, 7b74766e, 0e5fe90b, d0b9030a: embedded runtime resolution and verification, one readiness-bound EmbeddedSpawner at every Qor-logic spawn site with spawnerUnavailable first, the two Smart App Control readiness states, legacy install classification, contained and bounded skill backup and restore, PATH launcher contribution; six resolver/installer modules deleted. test:node 0 failures; vscode-test 6228 passing 0 failing; strict Step 4.7 PASS; LD10 dev-host runtime verified 0.176.1, spawn exit 0. Disclosed: several T2.x tests written after their units; substrate-command.test.cjs +13 against a +3 bound; doc re-anchoring and wiki sync outside the plan list. FEATURE_INDEX FX1017-FX1022. Not a seal, merge or release.
+
+---
