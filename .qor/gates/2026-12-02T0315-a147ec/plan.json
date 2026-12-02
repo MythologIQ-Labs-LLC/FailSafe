@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-02T0315-a147ec",
-  "ts": "2026-12-02T21:58:57Z",
+  "ts": "2026-12-02T22:17:03Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md",
   "phases": [
     "embedded discovery, isolated spawns, legacy installs, readiness panel and bundled-skill PATH (program Phases 2 and 3)"
@@ -32,7 +32,8 @@
       "real-runtime evidence follows owner decision 11 (no custom runtime runner) and reuses the PR-1 probe evidence for interpreter isolation (LD10)",
       "the three declared terms keep the glossary homes PR-1 gave them",
       "this repository cannot satisfy Qor-logic's `system` doc tier (PR-1 owner decision 15, drift reported on #463), so this plan is `standard`",
-      "the external installer (`qor.cli install`) is authorized from its predicted destination set before it starts and its receipt is compared with that set afterwards (LD15), so a write the embedded child makes without listing it in its receipt is not observed, and the runtime integrity verification and the TOCTOU limitation above remain the controls for that child"
+      "the external installer (`qor.cli install`) is authorized from its predicted destination set before it starts and its receipt is compared with that set afterwards (LD15), so a write the embedded child makes without listing it in its receipt is not observed, and the runtime integrity verification and the TOCTOU limitation above remain the controls for that child",
+      "the installer's destinations are link-checked with `lstat` at planning and again immediately before the spawn (LD15, iteration 13), so the remaining destination-side window runs from that pre-spawn re-check to the child's own writes (process start plus the copy loop, no evaluation in between): a process in the workspace that replaces a host directory with a link or junction, or plants a link at a destination, inside that window can redirect the child's writes, and only the later `verifyHostInstallReceipt` (`linked file`) detects it after the write"
     ],
     "non_goals": [
       "the governance-provider interface, routing and any Qortara surface (PR-3)",
@@ -213,14 +214,14 @@
     {
       "entry_id": "FX711",
       "operation": "MODIFIED",
-      "test_path": "src/test/qorlogic/substrate/secretScannerOutput.test.cjs",
-      "test_descriptor": "the secret scanner writes its findings to a private temporary directory outside the workspace, removed after each run, and never reads `dist/secrets.findings.json` (T2.18)"
+      "test_path": "src/test/qorlogic/substrate/SecretScannerModule.test.ts",
+      "test_descriptor": "the five cases run with a fake invoker that writes to the `--out` it receives, with unchanged parsing assertions and no `<ws>/dist`; the secret scanner writes its findings to a private temporary directory outside the workspace, removed after each run, refuses a temporary directory inside the workspace and never reads `dist/secrets.findings.json` (T2.18 in `src/test/qorlogic/substrate/secretScannerOutput.test.cjs`)"
     },
     {
       "entry_id": "FX1025",
       "operation": "MODIFIED",
       "test_path": "src/test/qorlogic/writeAuthorization.test.cjs",
-      "test_descriptor": "restore authorization runs on the generalized write gate (`authorizeWrites`, operation `skill-restore`) with unchanged refusal codes; empty, relative or duplicate destination sets refuse before any evaluation (T2.20)"
+      "test_descriptor": "restore authorization runs on the generalized write gate (`authorizeWrites`, operation `skill-restore`) with unchanged refusal codes; empty, relative or duplicate destination sets refuse before any evaluation, and `restoreBackup` without an authorized set refuses with nothing written (T2.20)"
     },
     {
       "entry_id": "NEW (skill backup authorization)",
@@ -251,16 +252,16 @@
     "exact-head `pr-full-test.yml` (`test:all`) after the final push",
     "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md`"
   ],
-  "iteration": 12,
-  "source_revision": "58a11e2d5552a2762715bab589f1dddac7f1cf6e",
-  "plan_sha256": "0810fbbf10f93d020fd720fc3d4d421788ecfaafc7b36d50df0f0a28dda880fd",
-  "supersedes_plan_sha256": "bee0c1790d85a1ed778951dce33e5abd85e86e285b4a641ad09424fc99b99ce8",
+  "iteration": 13,
+  "source_revision": "d48b43cd5f82ec7a1fe7bd56fe42b3cf24c867bb",
+  "plan_sha256": "32201162193f834c5622ca2056ae79e2f653925e6f0d3440f7a5afe4db9b03dc",
+  "supersedes_plan_sha256": "0810fbbf10f93d020fd720fc3d4d421788ecfaafc7b36d50df0f0a28dda880fd",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-02T21:58:57Z"
+    "ts": "2026-12-02T22:17:03Z"
   }
 }
