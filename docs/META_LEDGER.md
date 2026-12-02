@@ -38459,3 +38459,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: SESSION SEAL for the #682 shared MCP admission correction (plan iteration 2) by a fresh-context independent Judge that authored neither the plan, the audits nor the implementation. Reality = Promise: all Phase 1 files present (McpClientHost.ts 249 lines; new mcpSession 93, mcpDiscovery 87, mcpDeadline 53, protocolCaptureTransport 41; admission suite 27 cases; real-SDK suite 8 cases on the locked @modelcontextprotocol/sdk 1.32.0 with real Client, StdioClientTransport, Server and StdioServerTransport, no mock; fixture 70 lines, release-file holds, no fixed sleeps); consumers and idle-scheduler.ts unchanged; Razor clean (max function 25 lines, nesting 3, no nested ternary). Judge red-first replay against the d851947c host: A1-A7, A9-A11 fail and A8, A12-A16 pass, exactly LD9; head 42/42. Dev host: compile 0; lint 0 errors 139 warnings; test:node 1281 tests, 1270 pass, 0 fail, 11 skipped (FX1003 pass); vscode-test 6267 passing, 34 pending, 0 failing (FX800 15/15, admission 16/16, QST 11/11, real-SDK QST-35 8/8, Bicameral and Open Design suites green; a first run under a Git Bash PATH failed two #707 voice tar tests on GNU tar, PATH artifact, re-run clean); runner-coverage PASS 783 files. Open Design create_artifact refused on both entry points with zero dispatch incl. claimed approval (FX806); Bicameral protocol floor 5/5. Strict Step 4.7 doc_integrity PASS (standard; glossary term admitted MCP session, home McpClientHost.ts). verify-ledger post-anchor clean; ledger-fork rc 0; intent lock VERIFIED; governance-health 8/8; gate ladder rc 0 (skill_size_budget WARN, data_api_acl SKIP, doc currency WARN README/CHANGELOG, no release). Six disclosed departures accepted (idleFactory seam, abort in withDeadline, empty legacy declarations, either-message deadline assertions, FX1023-FX1024 numbering, two pre-existing oversize test files +4). O1: a pre-aborted signal leaves the SDK request rejection unhandled in withDeadline (reproduced; no LD violated, no consumer passes a signal); fix before the first signal consumer. O3: seal_artifacts layout unresolvable, SKIP with gate_skipped_prerequisite_absent. Version bump, CHANGELOG stamp and tag SKIP (no root manifest, no release). Pending: exact-head CI on draft #682 (D4). Branch-local ledger; whichever of #682 and #463 PR-2 merges second re-chains. No commit, push, dispatch, comment, merge or release by the Judge.
 
 ---
+
+### Entry #1054: IMPLEMENT - plan-v610-682-mcp-admission (iteration 2); not sealed
+
+**Timestamp**: 2026-12-02T06:45:15Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0439-1cb474`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-682-mcp-admission.md` (iteration 2, sha256 4b9dd2a5e0d16be6b7ef3bfccc2656e1db649947ef5a83cd07b4538467a50fcb)
+**Report**: `.failsafe/governance/evidence/issue-682/IMPLEMENTATION-fix1.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0439-1cb474/implement.json`
+
+**Content Hash**: `e51e793ff69d8fa38f6d34b1f65740bba3e470a6018bd03bc4fe5488e8d119ab`
+**Previous Hash**: `a3fcbc621b2bd361356f1473da95a2fc72bd1e625c735dcc262cac1d0b834c06`
+**Chain Hash (Merkle seal)**: `7198c7cb4562668ddd349e3abe62571a1ce4da7b75bde55238785be8ab06269c`
+
+**Decision**: IMPLEMENT record for the #682 post-seal fix (plan iteration 2 unchanged). Commit 30d557ce: withDeadline attaches the work handlers before the already-aborted check, so an aborted call no longer leaves an unhandled SDK rejection (GitHub Codex P2 on 42410fd3; seal observation O1; LD6). New mcpDeadline.abort.test.cjs red then green. test:node 1283 (1272 pass, 0 fail); vscode-test 6267 passing 0 failing; runner-coverage PASS. Not a seal, merge or release.
+
+---
