@@ -4176,3 +4176,35 @@ Iteration 21 reused run 46471074112's test:node result for D4 on the ground that
 None by the Judge, who may not edit plans. Required: amend D4/LD22 for V81 and the boundaries line for V82, then re-run /qor-audit as iteration 22.
 
 ---
+
+## Failure Entry #382
+
+**Date**: 2026-12-02T04:46:28Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-682-mcp-admission iteration 1 VETO (session 2026-12-02T0439-1cb474; report .failsafe/governance/evidence/issue-682/AUDIT-PLAN-iter1.md; ledger Entry #1050)
+**Failure Mode**: security-l3 (authorization hook checks a mutable argument reference), specification-drift (consumer timeouts tightened while claiming preservation; red/green accounting contradicting the plan's own measurement), coverage-gap (no-fixed-sleep rule and real-SDK initialize/list cases missing) and infrastructure-mismatch (undeclared contract citations; duplicated test under the wrong feature id)
+
+### What Failed
+The plan ported a tested candidate and added deadlines, a protocol wrapper and an authorization hook. Six things went wrong:
+- LD6 passes the caller's own args object through an async authorizeCall to callTool, so the arguments can be mutated after authorization (V1).
+- New default deadlines of 15/10/10/30 s apply to Bicameral and Open Design, which today get the SDK's 60 s default (V2).
+- LD9 and D2 say all 16 ported cases are red on baseline, although the plan records 6 passing; the pilot's six Codex probes are not mapped (V3).
+- The pilot's no-fixed-sleep rule and the real-SDK initialize-phase and list-deadline cases are missing (V4).
+- The canonical integration contracts cite McpClientHost.ts by line and anchor, FX1003 enforces those anchors, and the contracts are not in Affected Files (V5).
+- The "new" Open Design refusal case already exists as FX806 and is filed under FX722 (V6).
+
+### Why It Failed
+- The new hook was reviewed for ordering (rechecks after each await) but not for the identity of its inputs across the await.
+- New defaults were chosen for the strict consumer and applied to every consumer without comparison against current effective behaviour.
+- The plan inherited the candidate's "red before, green after" phrase without reconciling it with its own measurement.
+- No one searched the repository for documents that cite the file being restructured, or for tests that already cover the claimed new case.
+
+### Pattern to Avoid
+- An authorization hook must receive, and the transport must send, one immutable snapshot taken before the hook runs. Never pass a caller-owned mutable reference across an await.
+- When adding defaults to a shared substrate, list each existing consumer's current effective value; keep it in legacy mode or declare the change as a non-preserved behaviour.
+- State red/green expectations per case: which cases are security cases (red before) and which are compatibility cases (green both).
+- Before restructuring a file, grep docs/ for path:line citations to it; before adding a test, grep the suite for the same assertion and use the feature id that owns the behaviour.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend LD5-LD9, Phase 1 Affected Files, Unit Tests and the Feature Inventory for V1-V6, then re-run /qor-audit as iteration 2.
+
+---
