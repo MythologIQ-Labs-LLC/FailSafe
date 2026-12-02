@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-02T0315-a147ec",
-  "ts": "2026-12-02T20:18:29Z",
+  "ts": "2026-12-02T21:58:57Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md",
   "phases": [
     "embedded discovery, isolated spawns, legacy installs, readiness panel and bundled-skill PATH (program Phases 2 and 3)"
@@ -31,7 +31,8 @@
       "no release ships the runtime (owner decision 9, the PR-1 release block stays)",
       "real-runtime evidence follows owner decision 11 (no custom runtime runner) and reuses the PR-1 probe evidence for interpreter isolation (LD10)",
       "the three declared terms keep the glossary homes PR-1 gave them",
-      "this repository cannot satisfy Qor-logic's `system` doc tier (PR-1 owner decision 15, drift reported on #463), so this plan is `standard`"
+      "this repository cannot satisfy Qor-logic's `system` doc tier (PR-1 owner decision 15, drift reported on #463), so this plan is `standard`",
+      "the external installer (`qor.cli install`) is authorized from its predicted destination set before it starts and its receipt is compared with that set afterwards (LD15), so a write the embedded child makes without listing it in its receipt is not observed, and the runtime integrity verification and the TOCTOU limitation above remain the controls for that child"
     ],
     "non_goals": [
       "the governance-provider interface, routing and any Qortara surface (PR-3)",
@@ -208,11 +209,41 @@
       "operation": "NEW",
       "test_path": "src/test/qorlogic/runtimePathContribution.test.cjs",
       "test_descriptor": "PATH prepend and clear (T3.1-T3.2)"
+    },
+    {
+      "entry_id": "FX711",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/substrate/secretScannerOutput.test.cjs",
+      "test_descriptor": "the secret scanner writes its findings to a private temporary directory outside the workspace, removed after each run, and never reads `dist/secrets.findings.json` (T2.18)"
+    },
+    {
+      "entry_id": "FX1025",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/writeAuthorization.test.cjs",
+      "test_descriptor": "restore authorization runs on the generalized write gate (`authorizeWrites`, operation `skill-restore`) with unchanged refusal codes; empty, relative or duplicate destination sets refuse before any evaluation (T2.20)"
+    },
+    {
+      "entry_id": "NEW (skill backup authorization)",
+      "operation": "NEW",
+      "test_path": "src/test/qorlogic/skillBackupAuthorization.test.cjs",
+      "test_descriptor": "a consented reinstall evaluates every backup destination through EnforcementEngine before the first mkdir and writes no backup unless every verdict is ALLOW (T2.16)"
+    },
+    {
+      "entry_id": "NEW (skill install authorization)",
+      "operation": "NEW",
+      "test_path": "src/test/qorlogic/skillInstallAuthorization.test.cjs",
+      "test_descriptor": "the installer's predicted destination set is link-checked and evaluated before the spawn, and a receipt listing an unauthorized path fails the host (T2.17)"
+    },
+    {
+      "entry_id": "NEW (read-only Qor-logic CLI runner)",
+      "operation": "NEW",
+      "test_path": "src/test/qorlogic/writeAuthorization.test.cjs",
+      "test_descriptor": "the Console CLI runner starts only the read-only `list` and `info` subcommands (T2.19)"
     }
   ],
   "ci_commands": [
     "`npm run compile` (in `FailSafe/extension`)",
-    "`npm run test:node` - unit cases, including T2.1-T2.6, T2.8-T2.15, T3.1-T3.2 and the `no-bare-exec` inventory",
+    "`npm run test:node` - unit cases, including T2.1-T2.6, T2.8-T2.20, T3.1-T3.2 and the `no-bare-exec` inventory",
     "`npm test` (vscode-test) - extension-host suites",
     "`npm run lint`",
     "LD10 (2): `node scripts/package-target.cjs win32-x64 --with-runtime --out <tmp>/failsafe-win32-x64.vsix`, then the `QorScriptInvoker` fixture run through `resolveEmbeddedRuntime` on the development host at the exact head (completed, or `blocked-by-policy` with its Code Integrity event)",
@@ -220,16 +251,16 @@
     "exact-head `pr-full-test.yml` (`test:all`) after the final push",
     "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md`"
   ],
-  "iteration": 11,
-  "source_revision": "35ecaf8f24e58b98c373e5e5cb56d50e73f21b0d",
-  "plan_sha256": "bee0c1790d85a1ed778951dce33e5abd85e86e285b4a641ad09424fc99b99ce8",
-  "supersedes_plan_sha256": "c1ed83b1ad08ea7d3ff0dac5f29973bb08e44b9e3810e3fe4f037b4241c7918a",
+  "iteration": 12,
+  "source_revision": "58a11e2d5552a2762715bab589f1dddac7f1cf6e",
+  "plan_sha256": "0810fbbf10f93d020fd720fc3d4d421788ecfaafc7b36d50df0f0a28dda880fd",
+  "supersedes_plan_sha256": "bee0c1790d85a1ed778951dce33e5abd85e86e285b4a641ad09424fc99b99ce8",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-02T20:18:29Z"
+    "ts": "2026-12-02T21:58:57Z"
   }
 }
