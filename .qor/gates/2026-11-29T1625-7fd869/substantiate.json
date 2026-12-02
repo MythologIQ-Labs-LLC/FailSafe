@@ -1,33 +1,42 @@
 {
   "phase": "substantiate",
   "session_id": "2026-11-29T1625-7fd869",
-  "ts": "2026-11-30T17:41:58Z",
-  "verdict": "FAIL",
-  "merkle_seal": "93005c06c39360e4e774a4a2fdf6bf172e2561ea111504f790fac732628e8023",
-  "content_hash": "23266e698e60f43f7190d2f5c8cf4f778ade333420982770c88cde087cbed9fc",
-  "ledger_entry": 1030,
+  "ts": "2026-12-02T02:13:28Z",
+  "verdict": "PASS",
+  "merkle_seal": "9ce4c1214563bf8683a8aaac53e18ae204c7f1a9c1f0ddbaa9d3affc1bcfb450",
+  "content_hash": "d19675709fdff4ebd811ea25aa86efe16743f7d77acc7bc2144300bb9cecea76",
+  "previous_hash": "a3a98ac57a5403b1876b8f7a90185ccf10658a306c4bb145c4a875156c4f2d93",
+  "ledger_entry": 1049,
   "reality_check": {
     "missing": [],
     "unplanned": [
-      "FailSafe/extension/src/test/scripts/embeddedRuntimeFixtures.cjs",
-      "docs/ARCHITECTURE_PLAN.md"
+      "FailSafe/extension/src/test/scripts/embeddedRuntimeFixtures.cjs"
     ],
     "matches": 36
   },
   "intent_lock_state": "verified",
   "boundary_scope": "structural",
-  "report_path": ".failsafe/governance/evidence/issue-463/SEAL-PR1.md",
-  "source_revision": "39042745af3eada7ae08c7a6eca033d8dac95756",
-  "plan_sha256": "c1a5893efc32fd1e921c1a4a93467562a5112b5288bd469ff9dafe8397034db2",
-  "abort_step": "4.7 doc_integrity strict: multiple registered architecture authorities (ARCHITECTURE_INDEX.md, ARCHITECTURE_PLAN.md); declared term 'embedded governance runtime' has no glossary entry; DoD D4 local test:node and local probe clauses not met (Smart App Control)",
+  "report_path": ".failsafe/governance/evidence/issue-463/SEAL-PR1-iter22.md",
+  "source_revision": "6179fad65a1c0feb15ecac46da142889797456e1",
+  "pushed_head": "39042745af3eada7ae08c7a6eca033d8dac95756",
+  "plan_sha256": "d19675709fdff4ebd811ea25aa86efe16743f7d77acc7bc2144300bb9cecea76",
   "qualification_run": "46471074706",
-  "sealed": false,
+  "full_test_run": "46471074112",
+  "dev_host_test_node": {
+    "tests": 1281,
+    "pass": 1270,
+    "fail": 0,
+    "skipped": 11,
+    "head": "6179fad6"
+  },
+  "pending": "exact-head pr-full-test.yml test:all at the pushed head; required before merge evidence",
+  "sealed": true,
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
-    "human_oversight": "veto",
-    "ts": "2026-11-30T17:42:35Z"
+    "human_oversight": "pass",
+    "ts": "2026-12-02T02:16:05Z"
   }
 }

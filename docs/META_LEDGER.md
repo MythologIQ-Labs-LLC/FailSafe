@@ -38348,3 +38348,29 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for #463 PR-1 iterations 12-22 after audit PASS L3 (Entry #1047). Commit ee1c681f (LD20, owner decision 15): three glossary entries and the step 6 wording; the strict Step 4.7 doc_integrity check now passes at doc_tier standard. No file under FailSafe/, .github/ or tools/ changed after 39042745 (LD22 code identity). D4 evidence per LD22 (owner decision 19): run 46471074706 (probe 13/13 on all 8 legs incl. win32-x64 and win32-arm64), run 46471074112 (test:all success, test:node 0 failures), dev-host builds at ee1c681f reproducing manifest dda0dcc4 with no Code Integrity event (HOSTBUILD-PR1-ee1c681f.md); dev-host test:node at 964bea88 1270 pass 0 fail. The dev-host unsigned-runtime probe (3/13 under Smart App Control) is the owner decision 8 input. Outstanding: seal, push, exact-head pr-full-test, Codex request, #463 drift comment, owner GO. Not a seal, merge or release.
 
 ---
+
+### Entry #1049: SESSION SEAL - plan-v610-463-pr1-embedded-runtime (iteration 22)
+
+**Timestamp**: 2026-12-02T02:13:28Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Entry ID**: `3ffe6f430066`
+**Plan**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 22, sha256 d19675709fdff4ebd811ea25aa86efe16743f7d77acc7bc2144300bb9cecea76; audit PASS L3 #1047; implement #1026, #1028, #1048; prior substantiation VETO #1030)
+**Target**: draft PR #740 (`feat/463-embedded-governance`), sealed local head 6179fad65a1c0feb15ecac46da142889797456e1; pushed head 39042745af3eada7ae08c7a6eca033d8dac95756 (code identical, LD22)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR1-iter22.md`
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/substantiate.json` (verdict PASS)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1, RV.1.2
+**Feature Inventory**: Total: 809 / verified: 769 / unverified: 0 / n/a: 40
+**Newly unverified**: none (feature_index_verify --snapshot 2026-11-29T0214-0294e7 rc 0)
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `d19675709fdff4ebd811ea25aa86efe16743f7d77acc7bc2144300bb9cecea76`
+**Previous Hash**: `a3a98ac57a5403b1876b8f7a90185ccf10658a306c4bb145c4a875156c4f2d93`
+**Chain Hash (Merkle seal)**: `9ce4c1214563bf8683a8aaac53e18ae204c7f1a9c1f0ddbaa9d3affc1bcfb450`
+
+**Decision**: SESSION SEAL for #463 PR-1 plan iteration 22 by a fresh-context independent Judge that authored neither the plan, the audits nor the implementation. #1030 grounds closed: S1 by owner decision 15 (doc_tier standard, LD20) and S2 by the three glossary entries and step 6 wording; strict Step 4.7 doc_integrity PASS at standard (system still raises two registered architecture authorities, pre-existing, reported as D3 drift); S3 by owner decision 19 (LD22). Code identity: git diff --name-only 39042745 HEAD lists only docs/ARCHITECTURE_PLAN.md, qor/references/glossary.md and governance records; nothing under FailSafe/, .github/ or tools/. Run 46471074706 (gh, full log): head 39042745, workflow_dispatch, 9/9 success, 8 manifest digests equal the lock (byte-identical at 39042745 and HEAD), 8 VSIXs validated, 8 probe summaries 13/13 incl. win32-x64 and win32-arm64. Run 46471074112: head 39042745, test:all success, test:node 1281 tests 0 fail 35 skipped, T1.22 T1.24 T1.25 pass, UI 264 passed. Dev host at sealed head (Smart App Control enforcing): compile 0; test:node 1281 tests, 1270 pass, 0 fail, 11 skipped (D4 allowance unused); lint 0 errors 138 warnings; actionlint 1.7.12 clean on both workflows. Release block re-run refuses a runtime set (exit 1), passes a runtime-less set; release.yml four block steps, no qualification_only. verify-ledger post-anchor clean; ledger-fork rc 0; intent lock VERIFIED; governance-health 8/8; skill_admission ADMITTED; gate_skill_matrix 0; substantiate_gates 10 ordered; secret_scanner, procedural_fidelity, dod_check, merge_velocity, session_id_lint, ledger_commitment, plan_text_consistency_lint rc 0; skill_size_budget WARN only; data_api_acl SKIP; install_drift OK; doc currency WARN README/CHANGELOG (no release in scope). UNPLANNED (disclosed since #1026): embeddedRuntimeFixtures.cjs. D4 PENDING clause: the exact-head pr-full-test.yml test:all at the pushed head runs after this seal is pushed and must pass before merge evidence is presented. N1 #1048 heading says iteration 11 but binds the iteration-22 sha. N3 version bump, CHANGELOG stamp and tag SKIP (no root manifest; owner decisions 9 and 12). Not claimed: merge, release, signing, Smart App Control or WDAC host behavior (owner decision 8). The D3 drift comment on #463 is drafted in the report for the Governor. No commit, push, dispatch, comment, merge or release by the Judge.
+
+---
