@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-11-26T0731-e7a823",
-  "ts": "2026-12-02T03:10:44Z",
+  "ts": "2026-12-02T03:18:47Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-embedded-governance.md",
   "phases": [
     "Reproducible trimmed runtime, launchers, packaging, validation, license, SBOM, target probe (PR-1)",
@@ -233,16 +233,16 @@
     "`native-vsix-qualification.yml` - owner-dispatched only, at the exact head of PR-1 and PR-4 (Q9)",
     "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-embedded-governance.md`"
   ],
-  "iteration": 14,
-  "supersedes_plan_sha256": "b1f80dbf5039a3929c1c731daa52bc400da690179718546b57f749cb252290b4",
-  "source_revision": "afc682487f3da476fd66fc77d24db3c73d0ab4e1",
-  "plan_sha256": "cab58c8d3c1a4ea9e43143dd9e35edcf6519f2903ecf0a1539ecefdf17fb4077",
+  "iteration": 15,
+  "supersedes_plan_sha256": "cab58c8d3c1a4ea9e43143dd9e35edcf6519f2903ecf0a1539ecefdf17fb4077",
+  "source_revision": "02022db565465433a7d0a2db7ec43c2d26f02527",
+  "plan_sha256": "a0747fedfc60118bf0692ed6cca26bf1b3aecced98620b14c373e90922b37566",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-02T03:10:44Z"
+    "ts": "2026-12-02T03:18:48Z"
   }
 }

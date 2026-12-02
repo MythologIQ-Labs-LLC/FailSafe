@@ -1,88 +1,68 @@
 # AUDIT REPORT
 
-**Date**: 2026-12-02T03:13:15Z
-**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` iteration 14 (sha256 cab58c8d3c1a4ea9e43143dd9e35edcf6519f2903ecf0a1539ecefdf17fb4077, equal to plan-iter14.json plan_sha256)
-**Session**: `2026-11-26T0731-e7a823`
+**Date**: 2026-12-02
+**Phase**: GATE (/qor-audit)
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` iteration 1 (sha256 b16cd34b5226db04545ced245d7ae79191b41ad864dc4599b112fcfd09d1b498, equal to `.qor/gates/2026-12-02T0315-a147ec/plan-iter1.json` `plan_sha256`; branch `feat/463-pr2-embedded-consumption` HEAD 13b219c6, baseline `main@d851947c`)
+**Session**: `2026-12-02T0315-a147ec`
 **Risk Grade**: L3
-**Mode**: fresh-context independent Judge (Option B; audit_risk_score option_b_required: true, high-citation-surface). Solo: Codex not installed on this host; codex-plugin capability shortfall emitted.
+**Mode**: fresh-context independent Judge (Option B satisfied; `audit_risk_score` option_b_required: true, flag high-citation-surface). Solo: Codex is not installed on this host (codex-plugin capability shortfall emitted); the owner uses the GitHub Codex PR reviewer at the final head.
 
 ## Verdict: VETO
 
-Categories: specification-drift, test-failure, infrastructure-mismatch, ghost-ui.
+## Preflight and lints
 
-## Preflight and step results
+- governance-health `--profile skill-entry`: all OK. Step 0 prior artifact found and valid. Step 0.3 iteration lint: pass. Step 0.5 cycle-count and session-total: no escalation. Prompt-injection canaries: WARN only (`<script` code spans in T2.12 and the ledger), exit 0.
+- `plan_text_consistency_lint`, `plan_test_lint`, `plan_feature_tdd_lint`, `plan_enumeration_lint`: no findings. `plan_grep_lint`: 7 WARNs on LD citations; each was reproduced manually with `git show d851947c:<path> | grep -n` and holds (N1).
+- Gate payload: phases, doc_tier, terms, boundaries (limitations split per clause), 25 Feature Inventory rows, CI commands, iteration and sha all agree with the plan text.
 
-- governance-health skill-entry: 8/8 OK.
-- Step 0.3 plan_iteration_status_lint: rc 0.
-- Step 0.4: plan hash differs from iteration 13 (b1f80dbf...), so no short-circuit.
-- Step 0.5: `check` None; `check_session_total` fired (session-total, count 4). Owner override 2c8a58bf covers this plan's cycle count.
-- Prompt injection: rc 0. Three pre-existing `<script` code-span WARNs in docs/META_LEDGER.md; the plan has none.
-- Diff against plan-iter13.md: confined to the iteration number, non_goals, the history paragraph, open question (h), decisions 17-20, LD12, LD23, LD30, LD34, T4.26, Q1, the Phase 1/2/4 D4 clauses, four Feature Inventory rows and two CI Commands lines. Nothing else changed. Decisions 1-20 are not reopened.
+## Verified at d851947c (confirmations)
 
-## Findings
+Every LD1-LD11 line citation reproduces: allowlist interpreters (14, 23), `native-targets.cjs:20`, `runtime-manifest.cjs:57/65` (exports `createManifest`, `verifyTree`), `.vscodeignore:28`, `tsconfig.json:8`, `launchers.cjs:14` (exports `ISOLATION`), `QorLogicPackageInstaller.ts:194/208`, the four `-P` sites, `no-bare-exec.test.cjs:57/132`, resolver `:110`, `installSkillsHandler.ts:53`, `bootstrapWorkspace.ts:124`, `installAuthorization.ts:86/94`, `qorLogicInstallRecord.ts:41`, `bootstrapServers.ts:170/320-337`, `hostLayouts.ts:80/83/103`, `hub-payload-assembler.ts:102`, `tickers.js:26/40`, `package.json:215/406` (scope `machine`), `integration-contracts.test.cjs:67`. All 19 FEATURE_INDEX rows exist at the cited lines with the cited ids. Glossary homes exist and `qor/references/glossary.md` carries all three terms. Every importer of the six deleted modules (`git grep` over `src`, `scripts`, including multi-line `from` lines and `.cjs` `req(...)` loads) is in the caller dispositions; `unknownVersionStatus` and `defaultRun` have no caller outside those files. Security of the spawn path is sound as written: `-I -B` only via `embeddedArgv`, `PYTHON*` stripped then the PR-1 values set, caller env cannot re-add `PYTHON*`, `checkTrustedPath` before each spawn, manifest verification once per activation with TOCTOU stated, no fallback interpreter, Smart App Control mapped to readiness states never decisions. PATH contribution is `launcherDir` only. Scope matches program Phases 2-3; no provider, Qortara, conformance, release or workflow item.
 
-### V83 (specification-drift): the evidence-host amendment is incomplete and contradicts itself
-The history paragraph says "LD23 and the Phase 2-5 evidence clauses below follow" decision 19. Three passages do not:
-- (a) Decision 16 still says "This program plan uses `failsafe-qual` for the Windows real-runtime evidence of Phases 2-4 as its own planning choice". PR-1 decision 19 supersedes "the VM-evidence parts of decisions 14, 16, 17 and 18".
-- (b) The Phase 4 "Real-runtime evidence (owner decision 11)" bullet still names the host: "`failsafe-qual`, decision 16, on the branch that has the staged Python". This is the same pattern as PR-1 V82 and SG #381.
-- (c) LD23 now lists "a GitHub-hosted Windows runner" as an allowed host. The same LD keeps "no hosted CI runs them (budget rule)". No workflow is declared that would run `test:runtime` on a hosted runner.
-- (d) Phase 2 D4 still cites "as in the PR-1 plan's LD21". PR-1 marks LD21 as superseded by LD22.
+## Findings (grounds)
 
-Remediation: restate (a), (b) and (d) under PR-1 decision 19 and LD22. Make LD23's host list consistent with its budget sentence, either by naming the owner-dispatched path or by dropping the hosted runner. Then grep the whole plan for `failsafe-qual`, `LD21` and `qualification VM`.
+**V1 (ghost-ui)**: LD7 gives the readiness panel a "restore" action, but restore exists only as the VS Code command `failsafe.qorlogic.restoreSkills` (LD5, LD9). Console actions run only through the `InstallOperation` allowlist in `installAuthorization.ts:34-41` and `ActionsRoute.ts`. The plan changes only the consent text there and declares no operation kind, route, handler or test for restore. The panel button has no backend.
+*Remediation*: declare a gated restore operation (kind, `confirmBoundOperation` text, route, handler calling `skillBackups.ts`) with a route test, or render restore as a command hint with no button.
 
-### V84 (specification-drift, test-failure): LD34's scope and T4.26 contradict LD12's route table
-LD12 marks hosted `governance-health` and hosted `ledger-verify` unsupported, and native `ledger-verify` unsupported. The router returns `UNAVAILABLE` before dispatch for any unsupported route. As a result:
-- A hosted usage-exhausted 429 can only arise on `gate-validate`, which never fails over. Hosted failover is unreachable.
-- `ledger-verify` is routed to no Qortara surface. LD34's statement "`governance-health` and `ledger-verify` can fail over" is false for `ledger-verify` on every surface.
-- T4.26 asserts a success case that is impossible: a hosted 429 on `ledger-verify`.
-- The only reachable path has no test case: native `governance-health` (`qortara_status`) returning the exact error code and failing over to embedded `governance-health` paired with `ledger-verify`.
-- There are no native negatives: a near-miss code, a substring of the code, and a generic tool error.
+**V2 (ghost-ui)**: the LD6 policy states have no declared producer. Activation only resolves and verifies (LD1, `embeddedRuntimeActivation.ts`). `embeddedReadiness.ts` "maps the first spawn result", but no plan line routes an `embeddedRun` result from any spawn site into state that `hub-payload-assembler.ts` or `getQorLogicVerifier` reads. T2.10 tests the mapping function in isolation. The panel's `blocked-by-policy` and `launch-refused` lines (LD7, T2.12) are therefore unreachable in the product.
+*Remediation*: name the per-activation readiness owner, the spawn(s) that feed it and the payload path. Add a test that drives a spawn site with a fake spawner returning `3236495362` / `EPERM` and asserts the hub payload state.
 
-Remediation: restate the LD34 scope per surface from the LD12 table. Rebase T4.26's positive case on native `governance-health` and add native negatives. Keep a hosted case that shows `gate-validate` never fails over.
+**V3 (specification-drift, backup safety)**: LD5 puts the backup only in `installSkillsHandler.ts`. `bootstrapWorkspace.ts:169` calls `deps.ingestor.ingest({ hosts: ["claude","codex"], scope: "repo" })` whenever `hasVerifiedBootstrapHosts` is false, which covers the legacy, unverifiable and below cases LD5 targets. That call overwrites receipt-listed files with no backup, so LD5's invariant ("before a consented reinstall overwrites a receipt-listed file") is not met.
+*Remediation*: place the backup at a single choke point every consented install passes through (the ingestor install path, within LD12's budget, or a wrapper both callers use). Extend T2.8 to the bootstrap path.
 
-### V85 (specification-drift): the failover window is not bound to LD30 or the router's availability checks
-"Duration" routes later requests to embedded until the reset time or until the operator re-checks the surface. The plan does not do any of the following:
-- Key that state to the surface's generation and identity.
-- Void the state on a generation increment: an LD13 setting change, reconnect, a hosted identity change, revoke, or loss of qualification.
-- Order the failover check after the router's absent/inactive/unqualified/revoked `UNAVAILABLE` checks.
+**V4 (infrastructure-mismatch)**: LD5 detects an external install by "a `qor-logic`/`qor-logic.exe` entry point with a sibling `qor_logic-<version>.dist-info`". pip puts entry points in `Scripts\`/`bin/` and dist-info in `Lib\site-packages`/`lib/python3.*/site-packages`, so they are never siblings. The audited program LD15 (plan-iter13.md:227) reads `../Lib/site-packages` and `../lib/python3.*/site-packages`. As written, real external installs report `version: unknown`, and receipts can never classify `below`/`above`. No rule says how the external variant files are located.
+*Remediation*: restore program LD15's lookup for both families. State the external variant path (`<site-packages>/qor/dist/variants/<host>/`). Build T2.6 fixtures on the real layouts.
 
-So a surface that becomes inactive or unqualified during the window keeps getting embedded results. That contradicts LD34's own sentence "an inactive or unqualified surface ... never fails over", and it reopens the unavailable-to-result path LD12 forbids. T4.26 has no case for this.
+**V5 (infrastructure-mismatch)**: removing the python/pip install phases touches files the plan does not declare:
+- `src/extension/installSkillsReport.ts:4` (phase union);
+- `src/roadmap/ui/modules/install-skills-modal.js:14-15` and `install-skills-progress.js:8-17` (both listed by program Phase 2 and dropped here);
+- the suites `install-skills-report.test.ts`, `install-skills-card-status.test.ts`, `install-skills-card.test.ts` and `installSkillsProgressContract.test.ts`, which assert `python-probe`/`pip-install`.
 
-Remediation: bind the state to `{surface, generation, identity}`, void it on any generation increment, apply LD12's availability checks first, and add T4.26 cases for each.
-
-### V86 (infrastructure-mismatch): the LedgerRecorder cannot record the specified event
-At d851947c, `FailSafe/extension/src/governance/adapters/LedgerRecorder.ts` exists (80 lines). It exposes only `record(request: DecisionRequest, policyResult: PolicyResult, nonce)`, which writes `GOVERNANCE_RESUMED` or `GOVERNANCE_PAUSED`. It returns `undefined`, without raising, when `enableLedger` is false or when the append fails.
-- `LedgerEventType` (`src/shared/types/ledger.ts`) is a closed union with no failover member.
-- Neither file is in Phase 4 Affected Files.
-- The plan does not say what happens when the record is disabled or fails. Decision 20 requires the switch to be recorded, and a silent drop is OWASP A04.
-
-The SOA ledger target is correct under LD31: it is not a second META_LEDGER writer.
-
-Remediation: declare a new recorder method and a new `LedgerEventType` member as Affected Files, and define the result when recording fails or is disabled. Either the failover does not occur, or the result discloses that it was not recorded. Add both cases to T4.26.
-
-### V87 (ghost-ui): the visibility promises have no implementation surface
-- `ProviderResult { decision, providerId, detail, evidenceRef? }` has no `failoverFrom`, `failoverReason` or reset-time field.
-- `router.ts` is a stateless `route(...)`, and no module owns the failover state.
-- The `governance-provider-tile.js` and readiness-panel Affected Files entries, and T4.24, do not mention failover.
-- The "operator re-checks the surface" action is not among the declared commands ("the three commands").
-
-Remediation: declare these fields, the state owner, the tile and readiness rendering with tests, and the re-check command (or remove that trigger).
-
-## Confirmations
-- LD34's signal verification is otherwise tight: an exact code from the reviewed route table, never a substring; the admitted, current-generation session; unusable until a qualification record pins it (open question (h)).
-- A denial, timeout, 401, 403, rate-limit 429, invalid response, embedded blocked or refused, and Qortara retry each keep their LD12 value. No Qortara result is converted into another value.
-- LD30's 429 clause and the non_goals line are consistent with LD34.
-- Q1 keeps a feasible precondition: the PR-4 plan may choose any environment that passes the absence checks.
+FX1006's test `installAuthorization.routes.test.ts` (542 lines) is also cited in the Feature Inventory, but it appears neither in Affected Files nor in LD12's oversize list.
+*Remediation*: declare each file with its disposition and add the 542-line test to LD12 with a delta bound.
 
 ## Notes (non-blocking)
-- N153: Q1's default choice still involves operating `failsafe-qual`. The PR-4 plan should confirm that this does not depend on the credential that decisions 17-18 described.
-- N154: Codex is not installed locally; the codex-plugin shortfall is recorded.
-- N155: The session-total escalation (4) is covered by override 2c8a58bf.
-- N156: The ledger canary WARNs are pre-existing code spans.
+
+- **N1**: the 7 `plan_grep_lint` WARNs are false positives (escaped quoting). All 7 reproduce.
+- **N2**: LD4 says the payload "gains one field" and then names two (`embeddedRuntime`, `legacy`).
+- **N3**: under `-I` the interpreter ignores `PYTHONIOENCODING`, so on Windows piped stdout uses the locale encoding. This matches the PR-1 launchers. Parsers of child stdout must not assume UTF-8.
+- **N4**: by trace the `no-bare-exec` guarded inventory becomes 4 (ingestor, `qorCliRun`, shadow-genome, invoker). Its `RESOLVERS` set must drop the deleted resolver.
+- **N5**: program T3.3 and T2.7 are not carried over. The launcher set rests on PR-1 `launcherEntries` plus manifest verification (no extra file), which is adequate. The iteration history should name both omissions.
+- **N6 (LD10)**: on this Smart App Control host, LD10 (2) will foreseeably end `blocked-by-policy`. The extension's own direct `python.exe -I -B` spawn then never runs on a real interpreter. Real-runtime proof would rest on equivalence between T2.4 and probe steps 9/10/12, which exercise the launchers. This is honest, declared under "Not claimed" and within owner decisions 11/19. No new infrastructure is needed.
+- **N7**: program D3's per-test disposition list for deleted and rewritten suites is not carried. Alias and `py` coverage for AdapterService remains in `trustedExecutable.test.cjs`.
+- **N8**: in Development mode the default `<extensionPath>/runtime` sits inside the open workspace, and `checkTrustedPath` refuses it. Use `FAILSAFE_EMBEDDED_RUNTIME_DIR`.
+- **N9**: `main.ts:233` passes `defaultRun` (2-argument `RunCommand`) to `registerSubstrateCommand`. `InstallerRun` requires `options`, so "becomes `embeddedRun`" is not type-compatible as stated.
+- **N10**: the comment in `commands-state.test.ts` FX003 (wheel picker) and the step names in `bootstrapWorkspaceAssembleReport.test.cjs` will be stale.
+
+## Section 4 Razor
+
+New files are declared ≤250 lines. Oversize touched files are limited to call-site edits with bounded deltas. No nesting or ternary issues can be determined at plan level. OK, apart from the V5 omission.
 
 ## Process Pattern Advisory
+
 <!-- qor:veto-pattern-advisory -->
-This is the first VETO of this plan since iteration 13 passed. The V83 pattern repeats SG #381 (a superseded decision is still named outside the edited section).
+No repeated-VETO pattern detected in the last 2 sealed phases.
 
 ## Disposition
-VETO. Governor: amend the plan text for V83-V87, then re-run /qor-audit as iteration 15.
+
+VETO. Governor: amend V1-V5 and re-run /qor-audit as iteration 2. Findings categories: ghost-ui, specification-drift, infrastructure-mismatch.

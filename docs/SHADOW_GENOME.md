@@ -4199,3 +4199,27 @@ The amendment was written from the owner's wording outward instead of from the e
 None by the Judge, who may not edit plans. Required: amend V83-V87 and re-run /qor-audit as iteration 15.
 
 ---
+
+## Failure Entry #383
+
+**Date**: 2026-12-02T03:24:48Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 1 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter1.md; ledger Entry #1051)
+**Failure Mode**: ghost-ui (panel action and panel states with no declared backend or producer), specification-drift (backup invariant enforced at one of two install callers), infrastructure-mismatch (filesystem layout assumption contrary to pip; undeclared phase-union consumers)
+
+### What Failed
+The per-PR plan restated program Phases 2-3 but narrowed several program rules while doing so. The readiness panel offers restore, yet restore exists only as a VS Code command and the Console's InstallOperation allowlist gains nothing. The blocked-by-policy and launch-refused panel lines depend on a "first spawn result" that no declared component records into the hub payload. The skill backup was placed in installSkillsHandler only, while bootstrapWorkspace calls ingestor.ingest directly in exactly the legacy cases the backup protects. External detection was restated as a dist-info "sibling" of the entry point, losing the program's site-packages lookup. Removing the python-probe and pip-install phases leaves the phase union, two UI label maps (which the program listed) and four suites undeclared.
+
+### Why It Failed
+The restatement was written from the program text and the deleted-module importer grep, not from the consumers of each changed contract (UI action routes, install callers, phase enum consumers, payload producers).
+
+### Pattern to Avoid
+- Every UI action in a plan needs a named route or handler; a VS Code command is not reachable from the Console webview.
+- A state rendered in the UI needs a named producer and a test from producer to payload, not only a mapper unit test.
+- A safety invariant ("before any overwrite") must sit at a choke point; grep every caller of the overwriting operation.
+- When restating an audited rule for a per-PR plan, diff it against the source; narrowing it is drift.
+- When removing an enum member, grep the enum's consumers, not only the importers of deleted files.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V1-V5 and re-run /qor-audit as iteration 2.
+
+---

@@ -38394,3 +38394,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 14 of the v6.1.0 embedded governance program plan (#463), by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). Step 0.5 session-total fired (4); owner override 2c8a58bf covers it. Decisions 1-20 not reopened; diff against plan-iter13.md confined to the declared amendment. V83 specification-drift: decision 16's applied-here sentence and the Phase 4 real-runtime evidence bullet still name failsafe-qual; LD23 lists a GitHub-hosted runner while saying no hosted CI runs them; Phase 2 D4 cites superseded PR-1 LD21. V84 specification-drift/test-failure: per LD12 hosted supports only gate-validate and no Qortara surface routes ledger-verify, so LD34's scope is false and T4.26's hosted ledger-verify positive is unreachable; the only reachable path (native governance-health) and native negatives are untested. V85 specification-drift: the failover window is not bound to generation/identity nor ordered after the router's availability checks, so an inactive or unqualified surface keeps embedded results. V86 infrastructure-mismatch: LedgerRecorder.record (d851947c) takes DecisionRequest/PolicyResult and writes only GOVERNANCE_RESUMED/PAUSED, swallows failures; LedgerEventType has no failover member; neither file in Affected Files. V87 ghost-ui: ProviderResult lacks failover fields, no state owner, tile/readiness/T4.24 unamended, re-check command undeclared. LD34 signal verification otherwise tight. Notes N153-N156. Next: Governor amends, /qor-audit iteration 15.
 
 ---
+
+### Entry #1051: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 1) VETO
+
+**Timestamp**: 2026-12-02T03:24:48Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 1, sha256 b16cd34b5226db04545ced245d7ae79191b41ad864dc4599b112fcfd09d1b498, equal to plan-iter1.json plan_sha256; branch HEAD 13b219c6, baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter1.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter1.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `e82431a948dacd69cc21d351a5cf0973a5bb31c79efca9f396ec27335b985a69`
+**Previous Hash**: `73624470fe6c2142af48e1c1151e03c4c6223379c3b0a05ff4c7059158a9b5b6`
+**Chain Hash (Merkle seal)**: `5d5ab4807b6a03e43ad151d815160ef3191bfc007869a9995b1df7a701b33c87`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 1 of the #463 PR-2 plan (program Phases 2-3), by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). All LD1-LD11 citations, the 19 FEATURE_INDEX rows, glossary homes and the deleted-module importer set reproduce at d851947c; spawn-path security (-I -B via embeddedArgv, PYTHON* stripped, trusted path per spawn, verify once per activation, TOCTOU stated, no fallback, SAC as readiness only) and PATH scope are sound; scope is exactly Phases 2-3. V1 ghost-ui: the readiness panel's restore action has no InstallOperation, route or handler (restore exists only as a VS Code command). V2 ghost-ui: LD6 policy states have no declared producer feeding spawn results into the hub payload; T2.10 tests the mapper only. V3 specification-drift: bootstrapWorkspace.ts:169 ingest overwrites receipt-listed files in the legacy/unverifiable cases without the LD5 backup. V4 infrastructure-mismatch: external detection requires a dist-info sibling of the entry point, which pip layouts never produce; drifts from program LD15's ../Lib/site-packages rule. V5 infrastructure-mismatch: installSkillsReport.ts phase union, install-skills-modal.js, install-skills-progress.js and four suites asserting python-probe/pip-install are undeclared; FX1006's 542-line routes test is absent from Affected Files and LD12. Notes N1-N10. Next: Governor amends, /qor-audit iteration 2.
+
+---
