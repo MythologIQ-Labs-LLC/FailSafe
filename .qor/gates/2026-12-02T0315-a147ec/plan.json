@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-02T0315-a147ec",
-  "ts": "2026-12-02T09:06:31Z",
+  "ts": "2026-12-02T09:15:52Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md",
   "phases": [
     "embedded discovery, isolated spawns, legacy installs, readiness panel and bundled-skill PATH (program Phases 2 and 3)"
@@ -212,7 +212,7 @@
   ],
   "ci_commands": [
     "`npm run compile` (in `FailSafe/extension`)",
-    "`npm run test:node` - unit cases, including T2.1-T2.6, T2.8-T2.14, T3.1-T3.2 and the `no-bare-exec` inventory",
+    "`npm run test:node` - unit cases, including T2.1-T2.6, T2.8-T2.15, T3.1-T3.2 and the `no-bare-exec` inventory",
     "`npm test` (vscode-test) - extension-host suites",
     "`npm run lint`",
     "LD10 (2): `node scripts/package-target.cjs win32-x64 --with-runtime --out <tmp>/failsafe-win32-x64.vsix`, then the `QorScriptInvoker` fixture run through `resolveEmbeddedRuntime` on the development host at the exact head (completed, or `blocked-by-policy` with its Code Integrity event)",
@@ -220,16 +220,16 @@
     "exact-head `pr-full-test.yml` (`test:all`) after the final push",
     "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md`"
   ],
-  "iteration": 9,
-  "source_revision": "1000669345003454080526b620a1f5c4f5ad95a7",
-  "plan_sha256": "b055d5eda04ab207b68861c08fe860053d8485af95886d8956d95c1c6ed25bdf",
-  "supersedes_plan_sha256": "2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af",
+  "iteration": 10,
+  "source_revision": "f62e9d3d01ba94a5b9bf801f401f0beb04d7e341",
+  "plan_sha256": "c1ed83b1ad08ea7d3ff0dac5f29973bb08e44b9e3810e3fe4f037b4241c7918a",
+  "supersedes_plan_sha256": "b055d5eda04ab207b68861c08fe860053d8485af95886d8956d95c1c6ed25bdf",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-02T09:06:31Z"
+    "ts": "2026-12-02T09:15:52Z"
   }
 }
