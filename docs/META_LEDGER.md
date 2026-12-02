@@ -38845,3 +38845,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 9 of the #463 PR-2 plan (E1, restore consults EnforcementEngine after GitHub Codex P1 on 10006693), by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). Citations reproduce at HEAD: bootstrapGovernance.ts:32-33, GovernanceRouter.ts:139-145, ProposedAction and Verdict shapes, main.ts ordering (activateEmbeddedRuntime :144 before bootstrapGovernance :164; LD12 -3 measured). The design closes the finding (fail closed without a gate, all-ALLOW before the first write, re-verified authorized set built the same way as the written paths; enforce with no intent BLOCKs on Axiom 1). V20 specification-drift: CI Commands still name T2.8-T2.14 while D4 names T2.8-T2.15. V21 specification-drift: T2.8 and legacyInstallClassify.test.cjs:170-183 run restoreSkillsCommand with no gate, which LD5 now refuses (enforcement-unavailable, T2.15 a). V22 specification-drift: LD5 reads the active intent once for all destinations, unlike GovernanceRouter (per operation); in assist mode the first evaluation auto-creates an intent and every later destination drifts on Axiom 1. Notes N40-N46 (temp and parent writes unevaluated, no verdict timeout, observe notifications, linked or multi-root roots fail closed, clear gate on deactivate, bare citations, install non-claim honest; track a follow-up). Next: Governor amends V20-V22 (plan text only), /qor-audit iteration 10.
 
 ---
+
+### Entry #1073: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 10) PASS
+
+**Timestamp**: 2026-12-02T09:20:38Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 10, sha256 c1ed83b1ad08ea7d3ff0dac5f29973bb08e44b9e3810e3fe4f037b4241c7918a, equal to plan-iter10.json; baseline main@d851947c; HEAD ae35664f, source identical to sealed 10006693)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter10.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter10.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `ce71ff1ed24c24e2cb16ccabb62ecfd4aece21fecb96ef8e8261948dee395599`
+**Previous Hash**: `5dad151b0fcde64d8f65b4d9050bfcbdeb07b91eaf7ef44787b4edc2fa34f83f`
+**Chain Hash (Merkle seal)**: `cade0701266f61bdbb5bd3e19fe353836d32ef0f82b72326bedd0bca948a81db`
+
+**Decision**: GATE TRIBUNAL PASS for iteration 10 of the #463 PR-2 plan (restore consults EnforcementEngine), by a fresh-context independent Judge (Option B; solo, Codex not installed, codex-plugin shortfall emitted). V20 closed (CI Commands name T2.8-T2.15, matching D4). V21 closed (T2.8 installs and clears a recording all-ALLOW RestoreGate via setEmbeddedRestoreGate, declined half records zero evaluations; legacyInstallClassify.test.cjs 244 lines, bound <= 250; whole-plan restore grep consistent). V22 closed (active intent read before each evaluateAction as GovernanceRouter.ts:138; T2.15 (e) id-change fake). Citations reproduce at HEAD: GovernanceRouter.ts:68, :138, :144; bootstrapGovernance.ts:32-33; main.ts 505 lines, gov binding at :164, LD12 within +3. Timeout maps to evaluation-timeout fail closed (T2.15 g). Lints: same 8 known plan_grep_lint false positives, others clean; verify-ledger post-anchor clean; ledger-fork 1090 entries, no fork. Step 0.5 session-total escalator fired (specification-drift signature, count 3); surfaced to the operator, no override recorded by the Judge. Notes N47-N52 (intent read unbounded and unmapped, iteration labels, install-gap tracking not found on #463, router adapter preflight not part of restore, cumulative timeout, Razor tight on restoreSkillsCommand and the T2.8 suite). Next: operator decision on the session-total recommendation, then /qor-implement.
+
+---
