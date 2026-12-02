@@ -4313,3 +4313,25 @@ Each remediation edited the locked decision it named without searching the plan 
 None by the Judge, who may not edit plans. Required: amend V9-V12 and re-run /qor-audit as iteration 4.
 
 ---
+
+## Failure Entry #388
+
+**Date**: 2026-12-02T03:56:47Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 17 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter17.md; ledger Entry #1056)
+**Failure Mode**: ghost-ui (a payload source swapped to an accessor whose shape is never declared, so the tile's fields have no producer), infrastructure-mismatch (a composition root that elides its inputs and declares no production caller for the objects it returns)
+
+### What Failed
+The V90 fix moved the payload from `route(...)` to `router.view()` without declaring what `view()` returns, while the tile still renders provider id, surface, origin and decision; T4.29 asserts only the failover window. `createGovernanceProvider({ recordFailover, ... })` elides the provider dependencies (PR-2 spawner, credentials, McpClientHost) that `bootstrapQorLogic` does not receive, and the returned `activation` and `qualification` have no declared command or settings-listener caller, so the revoke and deactivate clears are proven only by direct method calls.
+
+### Why It Failed
+The remediation traced the instance along the field path it was asked about, but not into the contents of the field or into the inputs and callers on either side of the new composition root.
+
+### Pattern to Avoid
+- When a payload source changes, declare the new source's return shape and test it against what the renderer reads.
+- A composition root must name the origin of every input; an ellipsis in a constructor call is an undeclared dependency.
+- Every object a factory returns needs a declared production caller (command registration, listener), and a test that drives that caller.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V92-V93 and re-run /qor-audit as iteration 18.
+
+---

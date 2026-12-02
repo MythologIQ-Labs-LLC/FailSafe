@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-02T0315-a147ec",
-  "ts": "2026-12-02T03:44:33Z",
+  "ts": "2026-12-02T03:56:10Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md",
   "phases": [
     "embedded discovery, isolated spawns, legacy installs, readiness panel and bundled-skill PATH (program Phases 2 and 3)"
@@ -123,7 +123,13 @@
       "entry_id": "FX710",
       "operation": "MODIFIED",
       "test_path": "src/test/qorlogic/substrate/QorScriptInvoker.test.ts",
-      "test_descriptor": "the invoker takes an `EmbeddedRuntime`: argv `-I -B`, isolation env; an unverified runtime yields a spawn error without spawning"
+      "test_descriptor": "the invoker takes the activation's `EmbeddedSpawner`: argv `-I -B`, isolation env; an unverified runtime yields `unavailableResult` without spawning"
+    },
+    {
+      "entry_id": "FX715",
+      "operation": "MODIFIED",
+      "test_path": "src/test/extension/substrate-command.test.cjs",
+      "test_descriptor": "`failsafe.substrate.run` takes the activation's `EmbeddedSpawner`; with no verified runtime it reports the runtime unavailable and runs no module process"
     },
     {
       "entry_id": "FX863",
@@ -183,7 +189,7 @@
       "entry_id": "NEW (legacy install classification)",
       "operation": "NEW",
       "test_path": "src/test/qorlogic/legacyInstallClassify.test.cjs",
-      "test_descriptor": "below/equal/above/unknown without execution or writes (T2.6), delivered to the payload with backup presence (T2.14)"
+      "test_descriptor": "below/equal/above/unknown without execution or writes (T2.6); delivery to the payload with backup presence is T2.14 in `src/test/roadmap/governanceReadiness.test.cjs`"
     },
     {
       "entry_id": "NEW (skill backup and restore)",
@@ -208,16 +214,16 @@
     "exact-head `pr-full-test.yml` (`test:all`) after the final push",
     "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md`"
   ],
-  "iteration": 3,
-  "source_revision": "3b73a79c8546720c89a33408988bc474b6c562e7",
-  "plan_sha256": "79374ea49597441212297f4aefc2b32662ab8626646d81609ee4457c97a00241",
-  "supersedes_plan_sha256": "598042a3e99df8736d7c425ea1d7a434b1b00d42145f6daf61b0f8b9df27a65d",
+  "iteration": 4,
+  "source_revision": "fc69a1d08bb888fd2bc5a78b3e499cd4dfbf7081",
+  "plan_sha256": "c68fec539c3de09debb674f01e98ed615b8faf7c4eae960b20c576d7784dffae",
+  "supersedes_plan_sha256": "79374ea49597441212297f4aefc2b32662ab8626646d81609ee4457c97a00241",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-02T03:44:33Z"
+    "ts": "2026-12-02T03:56:10Z"
   }
 }

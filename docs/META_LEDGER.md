@@ -38494,3 +38494,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 3 of the #463 PR-2 plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). 51 of 52 grep citations reproduce at d851947c (InstallOperation is :34, not :33). V6 closed in LD4 (getQorLogicVerifier per rebuild returns collectLegacy with per-host backup presence; T2.14). V7 closed for the spawn sites (all four live Qor-logic Python sites threaded; QorScriptInvoker.ts:40 fallback removed; ConsoleRouteRegistrar.ts declared). V8 closed for containment (within() reuse, relative digest manifest, verify-before-write, temp+rename). V9 infrastructure-mismatch: substrate-command.test.cjs (FX715) calls registerSubstrateCommand with a RunCommand seven times and is undeclared. V10 specification-drift: LD6 keeps the two-argument embeddedRuntimeStatus without legacy; LD12 and the caller list say EmbeddedRuntime where LD2 threads the spawner; EmbeddedSpawner has no home. V11 specification-drift: meetsFloor written as installed >= MIN (lexically false for 0.176.1 vs 0.31.1); compareVersions lives only in the deleted QorLogicPackageInstaller.ts:180; consumer-adapter.ts:60 would report unsupported. V12 coverage-gap: no oversized case in T2.8; restore has no stored-file count or byte bound. Notes N16-N20. Next: Governor amends V9-V12, /qor-audit iteration 4.
 
 ---
+
+### Entry #1056: GATE TRIBUNAL - plan-v610-463-embedded-governance (iteration 17) VETO
+
+**Timestamp**: 2026-12-02T03:56:47Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0731-e7a823`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` (iteration 17, sha256 3d546da9dbe5645c44df5c8b9e24b73327f1f50f0367e08a455dc79a798c7973, equal to plan-iter17.json plan_sha256; baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter17.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-26T0731-e7a823/audit-iter17.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `b7590c5894007af5c13964b1c0483a3f87a4d8f767e0cf75bcfcabc8f32adaa8`
+**Previous Hash**: `62d6d1e02777791c4fef621e3157b2bf1a6fa4810a2d4749c360d85bb74151d8`
+**Chain Hash (Merkle seal)**: `a2d77e397121cbdbe0ba7c54360e009b62c246a819d4ef6289071054dd705975`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 17 of the #463 program plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). Diff against plan-iter16.md is confined to the V90-V91 dispositions; decisions 1-20 not reopened. V90 closed for the router (createRouter injects the instance; T4.29 strict identity), the clear calls and the field pass-through (main.ts:353, ServerDeps :98, verifier closure :170, ConsoleServer :71/:321, HubSnapshotService :193-197, WorkspaceArtifactBuilder :104, qorLogicInstallRecord :41/:112-118, assembler :106 all verified; PR-2 LD4 keeps the path). V91 closed (T4.26 one end per cause with endReason, no duplicate). N162 closed (FX303 at FEATURE_INDEX.md:410). V92 ghost-ui: router.view() has no declared shape; the tile's provider id, surface, origin and decision have no producer and T4.29 asserts only the window. V93 infrastructure-mismatch: createGovernanceProvider's provider inputs (PR-2 spawner, credentials from main.ts:158, McpClientHost) do not reach bootstrapQorLogic (:33-45), and no file binds the activate/revoke commands or the enabled-setting listener to the returned instance. Notes N165-N168. Next: Governor amends V92-V93, /qor-audit iteration 18.
+
+---
