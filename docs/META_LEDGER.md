@@ -38534,3 +38534,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 4 of the #463 PR-2 plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). All 60 grep citations reproduce at d851947c (plan_grep_lint's 8 WARNs are false positives). V9 closed (substrate-command.test.cjs declared, seven call sites, FX715 at FEATURE_INDEX.md:920). V11 closed (compareVersions/normalizeVersion numeric, sole importer the deleted installer; T2.9 true/false/false). V12 closed (MAX_* exported, lstat before read, five oversized cases). N19 boundary verified: host roots are workspace dot-dirs (hostLayouts.ts:50-59), repo scope only (ingestor :76/:158), loadReceipt realpath-within-workspace (:49-51), so no user-profile write. V13 specification-drift: LD2 (1) QorScriptInvoker(runtime, run) and (2) ingestor taking spawner.runtime/spawner.run contradict "never a bare EmbeddedRuntime" and lack the readiness the unavailable reason needs. V14 specification-drift: no spawn site returns InstallerRunResult (InvokeResult, ShadowGenomeResult, HostInstallResult, {stdout,stderr,code}), so T2.4/FX710 "returns unavailableResult (timedOut: false)" is unimplementable and per-site unavailable mapping is unstated. Notes N21-N26. Next: Governor amends V13-V14, /qor-audit iteration 5.
 
 ---
+
+### Entry #1058: GATE TRIBUNAL - plan-v610-463-embedded-governance (iteration 18) VETO
+
+**Timestamp**: 2026-12-02T04:07:37Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0731-e7a823`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` (iteration 18, sha256 1c3c012d7f4b7e41bf5a61f1e55c9eb81110bc05f3a5d40a7e3e78eb7e53de87, equal to plan-iter18.json plan_sha256; baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter18.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-26T0731-e7a823/audit-iter18.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `c27a97e7a26b8975210774ac6bf9786d8e28aa947f9df62cb887442a1d2a1045`
+**Previous Hash**: `1d018f84e193111e5eb0767bf3a51c9ec7ba89a0c4851b948e6d963554a60881`
+**Chain Hash (Merkle seal)**: `9cdc25215d1ac8ba984b354df88048d107d887ba448acae84d0ae26fffdc7850`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 18 of the #463 program plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). Diff against plan-iter17.md is confined to the history paragraph, the tile line, T4.24 (N166) and the new PR-3 plan obligations O1-O5; decisions 1-20 not reopened. The split is legitimate under owner decision 10 and Phase 4; O2 (bootstrapQorLogic.ts:33, main.ts:158/:170, PR-2 EmbeddedSpawner), O3, O5 (main.ts 508 at 938ed119 and d851947c, PR-2 +2, PR-3 +1) and N166 hold. V94 specification-drift: LD34 and the assembler row still mandate `governanceProvider: artifacts.qorLogicInstall.governanceProvider`, which at d851947c (assembler :102/:106, qorLogicInstallRecord :112-118) is necessarily a second copy, while O4 requires exactly one. V95 specification-drift: O1 types provider as 'embedded' against ProviderId/LD13/LD34 `embedded-qor`, and a singular failover window against LD34's per-pair windows. Notes N169-N171. Next: Governor amends V94-V95, /qor-audit iteration 19.
+
+---

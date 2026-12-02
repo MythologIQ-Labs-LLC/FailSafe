@@ -4356,3 +4356,24 @@ The remediation edited the summary statements that the prior audit quoted, and d
 None by the Judge, who may not edit plans. Required: amend V13-V14 and re-run /qor-audit as iteration 5.
 
 ---
+
+## Failure Entry #390
+
+**Date**: 2026-12-02T04:07:37Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 18 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter18.md; ledger Entry #1058)
+**Failure Mode**: specification-drift (delegation obligations written against normative text that the same iteration left unchanged and that contradicts them)
+
+### What Failed
+O4 requires the payload to carry exactly one `governanceProvider` copy, but LD34 and the Phase 4 assembler row still mandate an assembler line that, at d851947c, can only add a second copy beside the one `qorLogicInstall` already carries. O1's "normative minimum shape" names the embedded provider `'embedded'` while `ProviderId`, LD13 and LD34 use `embedded-qor`, and types a single `failover` window while LD34 defines per-(surface, capability) windows.
+
+### Why It Failed
+The obligations were drafted as new text answering the prior grounds, without re-reading the existing normative statements (LD34, the types.ts row, LD13) they constrain.
+
+### Pattern to Avoid
+- When adding an obligation that restricts an existing mandate, amend or remove the mandate in the same iteration.
+- A shape declared "normative" must reuse the plan's existing closed-set identifiers and cardinalities, not restate them.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V94-V95 and re-run /qor-audit as iteration 19.
+
+---
