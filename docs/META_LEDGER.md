@@ -38229,3 +38229,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL PASS for iteration 13 of the v6.1.0 embedded governance program plan (#463/#668/#679), by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). Step 0.5 session-total fired (4); owner override 2c8a58bf covers it. V76 closed by measurement with qor-logic 0.176.1: with QOR_ROOT naming an intact tree and cwd an altered workspace, the iteration-12 form (no --ledger) prints post-anchor clean exit 0, while the iteration-13 form with --ledger <workspace>/docs/META_LEDGER.md and --boundary 0 prints post-anchor DIRTY exit 1 regardless of QOR_ROOT or cwd. LD12 and LD33 argv are token-identical; Phase 4 embeddedQorProvider.ts line and T4.23 assert --ledger. N123-N127 verified against SDK 1.32.0 dist/cjs (auth.js:779-787 bare catch, :55-83 selectClientAuthMethod, URLSearchParams token body, streamableHttp.js:324 and :462). Diff against plan-iter12.md holds only those dispositions. Non-blocking notes N128-N130 (:462 is the session DELETE, not a POST; T4.23 QOR_ROOT case discriminates only via an argv-keyed fake spawn; Feature Inventory row omits --ledger). /qor-implement authorized for the program plan; per-PR plans carry their own gates.
 
 ---
+
+### Entry #1043: GATE TRIBUNAL - plan-v610-463-pr1-embedded-runtime (iteration 18) VETO
+
+**Timestamp**: 2026-12-02T01:32:55Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 18, sha256 900449ccd8f10b95e163c5dfe623a8d34648adfcb882bf7573fad4ee551eb986, committed at 5ef4f113; branch HEAD 400b69be)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter18.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/audit-iter18.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `4d5545c244dd6ea02468ed9eb635809d7172105f13e20f0a18d1a528fcc5c6b5`
+**Previous Hash**: `46ee319eedaf7b8da1af97632d8d62d0fca2b8ebe4c945fe19c432b62991dd99`
+**Chain Hash (Merkle seal)**: `1e79e235413467d700b50f30b63c381211c3568d93a459ed877303eee70ca8a9`
+
+**Decision**: GATE TRIBUNAL VETO for PR-1 plan iteration 18 (#463), by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted; the owner's GitHub Codex PR reviewer is to be requested on PR #740). Step 0.5: check and check_session_total None; owner override 925402bb declines session-total escalation. Diff against pr1-plan-iter17.md is confined to decisions 17-18, LD21, D4 and the history line. Verified: node-v22.23.5-win-x64.zip sha256 equals nodejs.org SHASUMS256.txt; v22.23.5 provides process.threadCpuUsage and v22.16.0 does not (measured); Git-2.56.1.2-64-bit.exe sha256 equals the GitHub release asset digest; the four D4 titles are byte-equal to tests that use the winget App Execution Alias, and LD20 wraps the suite holding T13 (h); D4 acceptance is narrow; npm run bundle (bundleDeps.test.cjs) and subst (better-sqlite3 optional) are justified. One ground: V77 LD21 reset path reverts to failsafe-baseline, taken before the decision-18 password change, so a revert restores the copied ggcore-qual password: the new credential is rejected (test once and stop) or the forbidden copy is needed; grace ends 2026-12-03. Notes N131-N135. /qor-implement not authorized for the iteration-18 changes.
+
+---

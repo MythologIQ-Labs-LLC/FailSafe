@@ -4112,3 +4112,24 @@ The restatement was checked for the token the prior ground named (the launcher s
 
 ### Remediation Attempted
 None by the Judge, who may not edit plans. Required: amend the plan for V76 and re-run /qor-audit as iteration 13.
+
+---
+
+## Failure Entry #379
+
+**Date**: 2026-12-02T01:32:55Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 18 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter18.md; ledger Entry #1043)
+**Failure Mode**: specification-drift (a recovery path that reverts guest state to before a newly required change, undoing it)
+
+### What Failed
+Iteration 18 recorded owner decision 18: the owner sets a new failsafe-qual administrator password and saves a new DPAPI credential, replacing the byte copy of ggcore-qual.xml. LD21's licence reset path was left as "revert to failsafe-baseline, slmgr /rearm, reboot". failsafe-baseline (2026-11-30 14:34) predates the password change, so a revert restores the copied ggcore-qual password. The new credential is then rejected (the skill says test once and stop), or the run needs the copied credential that decision 18 forbids. The evaluation grace ends 2026-12-03, so the reset path is the expected path.
+
+### Why It Failed
+The amendment changed the credential where the decision pointed and did not re-walk the other LD21 steps that touch guest state (checkpoints, revert, rearm) for an interaction with the new credential.
+
+### Pattern to Avoid
+- When a decision changes guest state (password, account, installed toolchain), check every revert or reset path in the plan: does the target checkpoint predate the change?
+- After any required guest change, name the checkpoint that captures it, point the recovery paths at that checkpoint, and record it on the VM card.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend LD21 for V77 and re-run /qor-audit as iteration 19.
