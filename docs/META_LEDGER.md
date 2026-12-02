@@ -38801,3 +38801,27 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for #463 PR-2 fixes of the second GitHub Codex review of #742 at 7fd141ed (plan iteration 8 unchanged). Commit fe1b601e: backup creates a fresh timestamp directory and each subdirectory exclusively and writes every file with exclusive create, refusing linked components (P1, LD5 containment); a development/test runtime root whose real path or launcher directory resolves inside a workspace folder, or which is itself a link, is refused and contributes nothing to PATH (P2). T2.3 and T2.8 cases red then green. UNPLANNED disclosed: skillBackupFs.ts (extracted helpers). test:node 1307 (1296 pass, 0 fail); vscode-test 6228 passing 0 failing; lint 0 errors. Not a seal, merge or release.
 
 ---
+
+### Entry #1071: SESSION SEAL - plan-v610-463-pr2-embedded-consumption (iteration 8), after second GitHub Codex fixes
+
+**Timestamp**: 2026-12-02T08:47:39Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Entry ID**: `11ad59033d68`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD 11ad3cef01ddf74f8d4e342521152fe3bb1defdf (base main d851947c), against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 8, sha256 2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af; audit PASS L3 #1063; implement #1064, #1066, #1068, #1070; prior seal #1069 at 7fd141ed)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2-iter4.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict PASS, sealed true; copy substantiate-iter4.json)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1, RV.1.2
+**Feature Inventory**: Total: 814 / verified: 774 / unverified: 0 / n/a: 40
+**Newly unverified**: none
+
+**Content Hash**: `ef455e5b5aae170fd460f459d90f2b2868945c412d057a99ae624e023e61f24b`
+**Previous Hash**: `e3a25c52d72e21cd03b1d1f605f9a21f9a31798e5aa8179143a6975efe9673d5`
+**Chain Hash (Merkle seal)**: `ae6609b20ce29fd8c97a3c29a6e44e20cbfac2e9ee1222061cbce093398b0df5`
+
+**Decision**: SESSION SEAL for #463 PR-2 plan iteration 8 after fixes of the second GitHub Codex review of #742 at 7fd141ed (fix commit fe1b601e, implement record #1070), by a fresh-context independent Judge that authored neither the plan, the audits, the implementation nor the fixes. P1 RESOLVED: backup creates the host backup root one level at a time refusing links, creates the timestamp directory non-recursively and refuses any existing entry (skill-backup-refused:exists), creates subdirectories fresh and writes every file and backup.json with wx; restore creates missing parents link-safely (destination-parent-linked). Mutations 'wx'->'w' and recursive mkdir each fail a case; Judge probes (timestamp dir as junction, dangling junction or file; junction at .failsafe/backups; dangling junction at the host dir; same-millisecond second backup; restore through a nested or dangling junction) write nothing outside. P2 RESOLVED: a development/test runtime root whose real path or real launcher dir lies in a real workspace folder is refused, a linked root is refused, and a refused root leaves PATH uncontributed; mutation realpath->path.resolve fails T2.3; Judge probes (junction to a workspace parent, path through it, launchers junction, linked workspace folder, case-differing folder, 8.3 short name, long-path prefix, linked extension fallback) all refused. Notes: UNC loopback alias (\\localhost\C$) of the workspace runtime resolves because comparison is by path string (operator-set dev/test variable only; follow-up: compare dev/ino); the makeDirs fresh check and the override-linked refusal are not mutation-covered by the suite (verified by probe); fail-closed side effects for a receipt rel named backup.json or case-colliding paths; TOCTOU same-user residual carries forward. Gate at 11ad3cef: compile 0; lint 0 errors 136 warnings; max-depth 3 on the three changed sources 0; test:node 1307 tests 1296 pass 0 fail 11 skipped; vscode-test (PowerShell, System32 first) 6228 passing 34 pending 0 failing census 591/591, architecture 19 (5/5); runner-coverage PASS 782; integration-contracts 91/91; strict Step 4.7 PASS at standard; verify-ledger post-anchor clean; ledger-fork rc 0 (1088 entries); intent lock VERIFIED; skill_admission ADMITTED; gate_skill_matrix 0 broken; substantiate_gates 10 ordered; secret_scanner staged and files, procedural_fidelity, dod_check, merge_velocity, ledger_commitment, plan_text_consistency_lint rc 0; skill_size_budget WARN; data_api_acl SKIP; install_drift OK; doc currency WARN README/CHANGELOG; feature_index_verify rc 0. UNPLANNED (WARNING, disclosed): skillBackupFs.ts. SKIP: version bump, CHANGELOG stamp, tag, dist_compile, session rotation. Not claimed: push, Codex thread replies, exact-head CI, merge, release, signing. No push, dispatch, comment, merge or release by the Judge.
+
+---
