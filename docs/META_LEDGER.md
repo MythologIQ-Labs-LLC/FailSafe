@@ -38782,3 +38782,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: SESSION SEAL for #463 PR-2 plan iteration 8 after post-seal fixes of two GitHub Codex findings on #742 (fix commit 9799422f, implement record #1068), by a fresh-context independent Judge that authored neither the plan, the audits, the implementation nor the fixes. P1 RESOLVED: restore writes each file through fs.openSync(tmp,'wx') with a randomBytes(12) suffix, renames, refuses a linked destination before the digest, keeps a planted temp path untouched (temp-exists) and removes its own temp file on failure; mutation 'wx'->'w' and disabling the temp-exists early return each fail the planted-temp case; Judge probes: junction plant, dangling-junction parent and junction at the receipt destination write nothing outside the host root. P2 RESOLVED: the receipt is backed up last through checkSource (containment, regular file, bounds; count bound +1) and restored last under the same verifyRestore and exclusive write; dropping it fails the round-trip case. Notes: file-symlink plant skips on this host (EPERM), covered by the regular-file and junction plants; temp-name unpredictability and failure cleanup are not mutation-covered by the suite (verified by inspection and probe); TOCTOU parent swap by a same-user concurrent writer recorded as residual; contract citation skillBackups.ts:102 now at 105 (within checker tolerance). Diff 33198beb..HEAD: skillBackups.ts, two test files, the contract doc (two re-anchored citations, receipt sentence), governance records only. Gate at 25b312e7: compile 0; lint 0 errors 136 warnings; max-depth 3 on skillBackups.ts 0; test:node 1305 tests 1294 pass 0 fail 11 skipped; vscode-test (PowerShell, System32 first) 6228 passing 34 pending 0 failing census 591/591, architecture 19 (5/5); runner-coverage PASS 782; strict Step 4.7 PASS at standard; verify-ledger post-anchor clean; ledger-fork rc 0 (1086 entries); intent lock VERIFIED; skill_admission ADMITTED; gate_skill_matrix 0 broken; substantiate_gates 10 ordered; secret_scanner staged and files, procedural_fidelity, dod_check, merge_velocity, ledger_commitment, plan_text_consistency_lint rc 0; skill_size_budget WARN; data_api_acl SKIP; install_drift OK; doc currency WARN README/CHANGELOG; feature_index_verify rc 0. UNPLANNED (WARNING, disclosed): skillBackupRestore.test.cjs. SKIP: version bump, CHANGELOG stamp, tag, dist_compile, session rotation. Not claimed: push, Codex thread replies, exact-head CI, merge, release, signing. No commit, push, dispatch, comment, merge or release by the Judge.
 
 ---
+
+### Entry #1070: IMPLEMENT - plan-v610-463-pr2-embedded-consumption (iteration 8); not sealed
+
+**Timestamp**: 2026-12-02T08:29:57Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 8, sha256 2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-fix3.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/implement.json`
+
+**Content Hash**: `c48c4f79a53b18d577b22dd544b063ce3597dcc635888748870a405a1cad7098`
+**Previous Hash**: `c7ec5d81ab89101eca877550664c0f3661f8a98f82ff311a0db90cb0dbcd9591`
+**Chain Hash (Merkle seal)**: `e3a25c52d72e21cd03b1d1f605f9a21f9a31798e5aa8179143a6975efe9673d5`
+
+**Decision**: IMPLEMENT record for #463 PR-2 fixes of the second GitHub Codex review of #742 at 7fd141ed (plan iteration 8 unchanged). Commit fe1b601e: backup creates a fresh timestamp directory and each subdirectory exclusively and writes every file with exclusive create, refusing linked components (P1, LD5 containment); a development/test runtime root whose real path or launcher directory resolves inside a workspace folder, or which is itself a link, is refused and contributes nothing to PATH (P2). T2.3 and T2.8 cases red then green. UNPLANNED disclosed: skillBackupFs.ts (extracted helpers). test:node 1307 (1296 pass, 0 fail); vscode-test 6228 passing 0 failing; lint 0 errors. Not a seal, merge or release.
+
+---

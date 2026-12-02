@@ -1,7 +1,7 @@
 {
   "phase": "implement",
   "session_id": "2026-12-02T0315-a147ec",
-  "ts": "2026-12-02T07:31:01Z",
+  "ts": "2026-12-02T08:29:57Z",
   "files_touched": [
     "FailSafe/extension/src/qorlogic/embeddedRuntime.ts",
     "FailSafe/extension/src/qorlogic/embeddedRuntimeVerify.ts",
@@ -10,24 +10,25 @@
     "FailSafe/extension/src/qorlogic/embeddedStatus.ts",
     "FailSafe/extension/src/qorlogic/legacyInstalls.ts",
     "FailSafe/extension/src/qorlogic/skillBackups.ts",
+    "FailSafe/extension/src/qorlogic/skillBackupFs.ts",
     "FailSafe/extension/src/extension/embeddedRuntimeActivation.ts"
   ],
   "commits": [
-    "9799422f",
-    "920cd76d6f6ffd032a108e7d1dd2ae2e9719a0a0"
+    "fe1b601e",
+    "48bcfa2a112f568cb94027ae529a183bc5705312"
   ],
   "test_summary": {
     "command": "npm run test:node; npm test (vscode-test); test:runner-coverage; strict doc_integrity",
     "passed": 6228,
     "failed": 0,
     "skipped": 34,
-    "full_gate": "test:node 1305 (1294 pass, 0 fail, 11 skipped); vscode-test 6228 passing 0 failing; runner-coverage PASS; strict Step 4.7 PASS; LD10 dev-host runtime verified 0.176.1 and spawn exit 0"
+    "full_gate": "test:node 1307 (1296 pass, 0 fail, 11 skipped); vscode-test 6228 passing 0 failing; runner-coverage PASS 782; integration-contracts 91/91"
   },
-  "source_revision": "920cd76d6f6ffd032a108e7d1dd2ae2e9719a0a0",
+  "source_revision": "48bcfa2a112f568cb94027ae529a183bc5705312",
   "audited_source_revision": "c12bc1cb",
   "plan_sha256": "2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af",
-  "report_path": ".failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-fix2.md",
-  "report_content_hash": "2b7babc69961b3db40a83f154941cd3bdbc7042b820677bfcc43f0b7974b31b0",
+  "report_path": ".failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-fix3.md",
+  "report_content_hash": "c48c4f79a53b18d577b22dd544b063ce3597dcc635888748870a405a1cad7098",
   "delivery_status": "implemented; not sealed, merged or released",
   "ai_provenance": {
     "system": "Qor-logic",
@@ -35,6 +36,6 @@
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-02T07:31:01Z"
+    "ts": "2026-12-02T08:29:57Z"
   }
 }
