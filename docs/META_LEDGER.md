@@ -38995,3 +38995,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL PASS for iteration 10 of the #463 PR-2 plan (restore consults EnforcementEngine), by a fresh-context independent Judge (Option B; solo, Codex not installed, codex-plugin shortfall emitted). V20 closed (CI Commands name T2.8-T2.15, matching D4). V21 closed (T2.8 installs and clears a recording all-ALLOW RestoreGate via setEmbeddedRestoreGate, declined half records zero evaluations; legacyInstallClassify.test.cjs 244 lines, bound <= 250; whole-plan restore grep consistent). V22 closed (active intent read before each evaluateAction as GovernanceRouter.ts:138; T2.15 (e) id-change fake). Citations reproduce at HEAD: GovernanceRouter.ts:68, :138, :144; bootstrapGovernance.ts:32-33; main.ts 505 lines, gov binding at :164, LD12 within +3. Timeout maps to evaluation-timeout fail closed (T2.15 g). Lints: same 8 known plan_grep_lint false positives, others clean; verify-ledger post-anchor clean; ledger-fork 1090 entries, no fork. Step 0.5 session-total escalator fired (specification-drift signature, count 3); surfaced to the operator, no override recorded by the Judge. Notes N47-N52 (intent read unbounded and unmapped, iteration labels, install-gap tracking not found on #463, router adapter preflight not part of restore, cumulative timeout, Razor tight on restoreSkillsCommand and the T2.8 suite). Next: operator decision on the session-total recommendation, then /qor-implement.
 
 ---
+
+### Entry #1080: IMPLEMENT - plan-v610-463-pr2-embedded-consumption (iteration 10); not sealed
+
+**Timestamp**: 2026-12-02T19:59:39Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 10, sha256 c1ed83b1ad08ea7d3ff0dac5f29973bb08e44b9e3810e3fe4f037b4241c7918a)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-fix4.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/implement.json`
+
+**Content Hash**: `22845463ecf215f6a4802dc5f9c30136334758e646b9c8e3cdedd0cca3ff0d12`
+**Previous Hash**: `aa9836083b9e74565a9ab7956f9a1d0328153c40c77fb547d8cf8647818a760e`
+**Chain Hash (Merkle seal)**: `206bade09a97bed81ca90a0a238fccf1bfc712833298ed338fc86ff0dc8bca81`
+
+**Decision**: IMPLEMENT record for #463 PR-2 restore authorization (GitHub Codex P1 on 10006693; plan iteration 10, audit PASS #1079, recorded as #1073 before re-chain). Commit 06417080: failsafe.qorlogic.restoreSkills plans the restore without writing, evaluates every final destination through EnforcementEngine.evaluateAction (fresh intent read, 10 s bound per evaluation) and writes only when every verdict is ALLOW and the re-verified set equals the authorized set; no gate, BLOCK, ESCALATE, rejection or timeout refuses with nothing written. T2.15 (a)-(g) and T2.8 green. Declared deviation: optional rel on RestoreDestination labels refusals only; decisions use path and exists. Merged main ad94b9dd (#682) and re-chained branch entries #1050-#1073 to #1056-#1079 (LEDGER-RECHAIN-R2.md). vscode-test 6263 passing 0 failing; test:node 1316 (1305 pass, 0 fail); lint 0 errors. Not a seal, merge or release.
+
+---
