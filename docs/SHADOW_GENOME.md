@@ -4155,3 +4155,24 @@ The fix renamed the revert target without walking the full lifecycle as a sequen
 None by the Judge, who may not edit plans. Required: amend LD21 for V78-V80 and re-run /qor-audit as iteration 20.
 
 ---
+
+## Failure Entry #381
+
+**Date**: 2026-12-02T02:00:48Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 21 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter21.md; ledger Entry #1046)
+**Failure Mode**: coverage-gap (evidence reuse justified by code identity while the reused test suite reads non-code files allowed to change) and specification-drift (a normative boundaries line left naming the superseded evidence host)
+
+### What Failed
+Iteration 21 reused run 46471074112's test:node result for D4 on the ground that nothing under FailSafe/, .github/ or tools/ changed since 39042745. The same amendment lets docs/ARCHITECTURE_PLAN.md, the glossary, .agent/, .failsafe/ and GOVERNANCE_INDEX change, and test:node contains suites (pro-retirement over git ls-files, the GOVERNANCE_INDEX census) that read exactly those files. The plan's boundaries limitation still said Windows evidence comes from the offline VM (LD21).
+
+### Why It Failed
+"Code identity" was defined by directory, not by the input set of the reused tests. The amendment listed the sections it restated and did not grep the plan for every other mention of the superseded decision.
+
+### Pattern to Avoid
+- Before reusing a test result across revisions, list every file the suite reads (including repository-scanning and governance-document tests), not just source directories; bind a run at the candidate for any suite whose inputs differ.
+- When a decision is superseded, grep the whole plan (header, boundaries, D-clauses, CI Commands) for its label and restate every normative mention, not only the ones in the changed section.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend D4/LD22 for V81 and the boundaries line for V82, then re-run /qor-audit as iteration 22.
+
+---

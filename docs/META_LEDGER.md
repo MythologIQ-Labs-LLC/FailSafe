@@ -38289,3 +38289,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL PASS for PR-1 plan iteration 20 (#463), by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted; the owner's GitHub Codex PR reviewer is to be requested on PR #740 at the final head). Step 0.5: check None; check_session_total fired (count 4); owner override 925402bb declines it. Diff against pr1-plan-iter19.md is confined to LD21, CI Commands line 313 (mirrored in gate ci_commands), the iteration number and the history paragraph. V78 closed: ordered lifecycle (apply failsafe-baseline, owner password and credential save, one connection recording slmgr /dli and /dlv, failsafe-credential, failsafe-toolchains) matches the offline-hyperv-qual-vm skill. V79 closed: reset reverts to the pre-rearm failsafe-credential, rearms, reinstalls toolchains and retakes failsafe-toolchains. V80 closed by measurement: npm-ci-longpath-2026-11-30.log lines 687 (better-sqlite3 node-gyp rebuild), 762 (code 1, 260-character MSBuild error at 735/744), 775 (keytar code 0); the 13.0.3 tarball has binding.gyp and no install or preinstall script; the new check (both install scripts code 0, keytar.node present) is behavioural. Read-only Hyper-V: only failsafe-baseline exists; failsafe-qual.xml still equals ggcore-qual.xml (18DC842ED48D). Notes N141-N145 (N141: the tarball sets gypfile false, which is why the lock has no install script; npm ci runs node-gyp because lock metadata omits gypfile). /qor-implement authorized for PR-1 at iteration 20.
 
 ---
+
+### Entry #1046: GATE TRIBUNAL - plan-v610-463-pr1-embedded-runtime (iteration 21) VETO
+
+**Timestamp**: 2026-12-02T02:00:48Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 21, sha256 aad04b9907a056cb074af966803d92be36f3f3d734df2cd54551fc606b7cfbdf, committed at 964bea88)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter21.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/audit-iter21.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `9a596b9c9c1ef17b21829b4ce4999ef7510bed5d0dcba1dddfd080578db6afb8`
+**Previous Hash**: `1b22053d80ed25f9114088b975c63c7e00e107a9bc6478cc6630dcdd63ecfdf1`
+**Chain Hash (Merkle seal)**: `b10709b86c9ff0d7c178072a4f86cf6519f2473cbb10014ddd31bbb583494f0c`
+
+**Decision**: GATE TRIBUNAL VETO for PR-1 plan iteration 21 (#463), by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted; the owner's GitHub Codex PR reviewer is to be requested on PR #740 at the final head). Step 0.5: check None; check_session_total fired (count 4); owner override 925402bb declines it. Owner decisions 1-19 not reopened. Verified independently: git diff --name-only 39042745 HEAD has 0 paths under FailSafe/, .github/, tools/ (only docs/ARCHITECTURE_PLAN.md, qor/references/glossary.md and governance records); run 46471074706 workflow_dispatch at 39042745, success, 104 probe PASS lines (8 x 13, win32-x64 and win32-arm64 13/13), 8 manifest digests equal to the lock; run 46471074112 pull_request at 39042745, test:all success, test:node 1281 tests 0 fail 35 skipped, T1.22/T1.24/T1.25 pass; gate ci_commands equal the plan's 11 lines; LD21 marked superseded; release block, signing and offline untouched. V81 (coverage-gap): test:node includes repository-content suites (pro-retirement over git ls-files; GOVERNANCE_INDEX census and FX939) that read files LD22 lets change, so run 46471074112 does not establish test:node at the candidate; bind the exact-head pr-full-test test:all or the host test:node (only the two named SAC failures) at the sealed head. V82 (specification-drift): the plan's boundaries limitation (line 19) still sources Windows evidence from the offline VM (LD21), contradicting LD22 and the gate boundaries. Notes N146-N149. Required: amend plan text and re-run /qor-audit as iteration 22.
+
+---

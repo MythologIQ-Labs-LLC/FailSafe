@@ -1,63 +1,61 @@
 # AUDIT REPORT
 
-**Tribunal Date**: 2026-12-02T01:46:30Z
-**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 20, sha256 965d20d802defce3c7cf6aa81fd66ead892f7a6b7bf9fb32bedc5ba27d682c52)
-**Plan binding**: plan committed at `08d1851e`; gate `.qor/gates/2026-11-29T1625-7fd869/plan-iter20.json` found, valid, byte-identical to `plan.json`, `plan_sha256` equal to the file, `supersedes_plan_sha256` equal to iteration 19. Branch `feat/463-embedded-governance`, HEAD `08d1851e`.
+**Tribunal Date**: 2026-12-02T01:59:54Z
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 21, sha256 aad04b9907a056cb074af966803d92be36f3f3d734df2cd54551fc606b7cfbdf)
+**Plan binding**: plan committed at `964bea88`; gate `.qor/gates/2026-11-29T1625-7fd869/plan-iter21.json` byte-identical to `plan.json`, `plan_sha256` equal to the file, `supersedes_plan_sha256` equal to iteration 20 (`pr1-plan-iter20.md` hashes to 965d20d8..., equal to the plan at `4ef33b03`).
 **Session**: `2026-11-29T1625-7fd869`, passed explicitly. `session_id()` was not called; `.qor/session/current` unchanged.
-**Prior**: iteration 19 VETO V78-V80, notes N136-N140 (Entry #1044, SG #380, `AUDIT-PR1-PLAN-iter19.md`), preserved at `pr1-plan-iter19.md`.
-**Owner decisions**: 1-18 not reopened.
+**Prior**: iteration 20 PASS (Entry #1045, `AUDIT-PR1-PLAN-iter20.md`).
+**Owner decisions**: 1-19 not reopened.
 **Risk Grade**: L3
-**Auditor**: the Qor-logic Judge, fresh-context subagent that did not write the plan. `audit_risk_score`: `option_b_required: true` (high-citation-surface); this dispatch is the Option B review. Codex is not installed on this host: solo audit, `codex-plugin` shortfall emitted (2059cc86...). The owner's GitHub Codex PR reviewer is to be requested on PR #740 at the final head.
+**Auditor**: the Qor-logic Judge, fresh-context subagent that did not write the plan. `audit_risk_score`: `option_b_required: true` (high-citation-surface); this dispatch is the Option B review. Codex is not installed on this host: solo audit, `codex-plugin` shortfall emitted (17ef5341...). The owner's GitHub Codex PR reviewer is to be requested on PR #740 at the final head.
+**Step 0.5**: `check` None; `check_session_total` fired (session-total, count 4); owner override 925402bb declines it; not re-escalated.
+**Lints**: governance-health no non-OK finding; `plan_iteration_status_lint` 0; prompt-injection canaries exit 0 (four pre-existing `<script` code-span WARNs in META_LEDGER, none in the plan); `plan_text_consistency_lint` 0.
 
 ---
 
-## VERDICT: PASS
+## VERDICT: VETO
 
 ---
 
 ### Executive Summary
 
-The iteration-20 diff is confined to LD21, one CI Commands line (mirrored in the gate's `ci_commands`), the iteration number and the iteration-19 history paragraph. V78 and V79 are closed by an ordered checkpoint lifecycle that matches the `offline-hyperv-qual-vm` skill. V80 is closed by measurement: the committed npm log shows that `npm ci` did run `node-gyp rebuild` for `better-sqlite3` 13.0.3 and that it failed on the 260-character limit. The new evidence check (both install scripts end `{ code: 0 }`, and `keytar.node` is present) is behavioural. The plan's account of why the lockfile records no install script is wrong (N141), but no step or check depends on it. No blocking ground remains.
+The diff against iteration 20 is what the history paragraph says, except that it leaves one normative line unchanged (V82). The reused CI evidence checks out under independent verification. Its sufficiency argument has a gap, though. LD22 treats "no change under `FailSafe/`, `.github/` or `tools/`" as proof that `test:node` at `39042745` still holds at the candidate. But `test:node` contains suites that read tracked governance documents, and LD22 explicitly allows those documents to change (V81). Both grounds are plan-text and can be fixed without the VM, credentials or new infrastructure.
 
-### Preflight and Step 0
+### Independent verification (claims re-derived, not taken from the plan)
 
-| Step | Result |
-|---|---|
-| governance-health (skill-entry) | all OK |
-| Step 0 prior artifact | found, valid (`plan-iter20.json`) |
-| 0.3 `plan_iteration_status_lint` | rc 0 |
-| 0.4 unchanged-plan | `should_skip` false |
-| 0.5 escalation | `check` None; `check_session_total` fires (session-total, count 4, signature 31501b86b1c1c0a3). Owner override 925402bb declines it; the audit proceeds |
-| 0.6 lints | `plan_test_lint`, `plan_text_consistency_lint`, `plan_enumeration_lint`, `plan_feature_tdd_lint` clean; `plan_grep_lint` 17 WARN: the 16 from iterations 15-19 plus one new false positive (N142) |
-| Prompt injection | plan clean (rc 0); META_LEDGER `<script` code-span WARNs are pre-existing |
-| Version applicability | SKIP (no pyproject.toml; as #1036-#1044) |
-| Adversarial mode | solo; codex-plugin shortfall 2059cc86... |
+- **Code identity**: `39042745` is an ancestor of HEAD; `git diff --name-only 39042745 HEAD` lists 140 paths across 34 commits. Outside `.failsafe/`, `.qor/`, `.agent/` and the four governance docs, the only paths are `docs/ARCHITECTURE_PLAN.md` and `qor/references/glossary.md`. There are 0 paths under `FailSafe/`, `.github/` or `tools/`, and `runtime-lock.json` is unchanged. `ee1c681f` is also code-identical to `39042745`.
+- **Run 46471074706**: `Native VSIX Platform Qualification`, `workflow_dispatch`, head `39042745af3e...`, success, 9 of 9 jobs. The full log has 104 `[PASS] step` probe lines, which is 8 legs x 13, with 0 `[FAIL]`. win32-x64 and win32-arm64 each show 13/13. The eight `Embedded runtime <target>: manifest <sha256>` lines equal the lock's eight `manifestSha256` values exactly; win32-x64 is `dda0dcc4...`.
+- **Run 46471074112**: `PR Full Test`, `pull_request`, head `39042745af3e...`, success. It ran `test:all` (lint, runner-coverage, citation-parity, vscode-test 6251 passing, `test:node`, UI). `test:node` gave `# tests 1281`, `# pass 1246`, `# fail 0`, `# skipped 35`. The UI suite reported 264 passed. T1.22 and T1.24 passed in vscode-test, and `ok 756 - T1.25 ...` passed in `test:node`.
+- **LD21**: marked superseded. No D4 clause, Real-artifact line or CI Command depends on the VM or a credential, apart from V82. Decision 19's text matches the owner's directive as quoted.
+- **Gate `ci_commands`**: 11 entries, equal one-for-one to the plan's CI Commands section.
+- **Unchanged**: no workflow, source or lock changes, so the release block (`release.yml`), signing (decision 8, release-integration plan), offline behaviour and the runtime manifest identity are all untouched. The commit `964bea88` touches only the plan, `pr1-plan-iter20.md` and the gate-writer script.
 
-### Diff scope (`pr1-plan-iter19.md` vs iteration 20)
+### Grounds
 
-Changed: the iteration number, a new iteration-19 history paragraph, LD21, and CI Commands line 313 (guest `npm run compile`, `npm run bundle`, then `test:node`). The gate payload differs from `plan-iter19.json` only in `ci_commands[5]` (the same change) and in the identity fields (ts, iteration, hashes, revision, provenance). The commit touches no source, workflow, glossary or `docs/` file. Decisions, D1-D4, Feature Inventory, tests, Razor, dependencies and workflows are unchanged, so the Security, OWASP, Ghost UI, Razor, Dependency, Macro, Orphan, Test Functionality and Feature Test results carried since #1027 still apply.
+**V81 (coverage-gap; Plan-text)**: D4 says "`npm run test:node` passes with 0 failures ... met by the LD22 evidence at code identical to the candidate (run 46471074112)". LD22 defines code identity so that it lets `docs/ARCHITECTURE_PLAN.md`, `qor/references/glossary.md`, `.failsafe/`, `.agent/`, `docs/PROCESS_SHADOW_GENOME.md` and `docs/GOVERNANCE_INDEX.md` change. `test:node`, however, includes repository-content suites that read those files:
 
-### Verified
+- `src/test/docs/pro-retirement.test.cjs` scans every `git ls-files` path. `.agent/`, `docs/ARCHITECTURE_PLAN.md`, `docs/PROCESS_SHADOW_GENOME.md` and the glossary are not exempt from its historical list; `ARCHITECTURE_PLAN.md` is only line-scoped. It ran in 46471074112 as `ok 38`.
+- The governance-index census and FX939 suites read `docs/GOVERNANCE_INDEX.md` (`ok 122`, `ok 123`).
 
-- **V78 closed**: the steps are now numbered in order. (1) Apply `failsafe-baseline`, which discards the `ee1c681f-a1` staging. (2) The owner changes the password and saves it to the password manager and to `failsafe-qual.xml`. (3) One connection through `Connect-QualVm.ps1` records `slmgr /dli` and `slmgr /dlv`. (4) Take `failsafe-credential` before any staging, then `failsafe-toolchains`. This matches V78's remediation and the skill (Credentials steps 1-2; Creating steps 2-4).
-- **V79 closed**: the reset path reverts to `failsafe-credential`, rearms, reboots, records the licence and rearm count, reinstalls and verifies the toolchains, and replaces `failsafe-toolchains`. The skill requires that the reset target predate any rearm, and `failsafe-credential` does: its rearm count is recorded (N138). A second reset reverts to the same pre-rearm point, which matches the skill's "reverting restores the rearm count".
-- **V80 closed by measurement**: `npm-ci-longpath-2026-11-30.log` line 687 is `npm info run better-sqlite3@13.0.3 install ... node-gyp rebuild`, lines 735/744 are MSBuild "exceeds the OS max path limit ... less than 260 characters", line 762 is `{ code: 1, signal: null }`, and line 775 is keytar's `{ code: 0, signal: null }` after prebuild-install unpacks `build\Release\keytar.node`. The run used npm 10.9.2 and Node v22.16.0 (line 1-2). The cached 13.0.3 tarball (lock integrity `sha512-RbOBxm...`) contains `package/binding.gyp` and `package/prebuilds/win32-x64.node`, and its `package.json` has no `install` or `preinstall` script. The replacement evidence check (both install scripts end `{ code: 0 }`, `better-sqlite3/package.json` and `keytar/build/Release/keytar.node` present, prebuild presence marked non-probative) fails if either native install fails or either package is dropped.
-- **N136** closed (CI Commands and gate). **N137** recorded. **N138** closed. **N140** closed (deletion rule; `failsafe-baseline` and `failsafe-credential` kept). **N139** partly closed (N143).
-- **Hyper-V (read-only: `Get-VM`/`Get-VMSnapshot` on `failsafe-qual` only; credential file names and hash prefixes only)**: `failsafe-qual` is Running (uptime about 15 minutes). Its only checkpoint is `failsafe-baseline` (2026-11-30 14:34). `failsafe-qual.xml` and `ggcore-qual.xml` both hash `18DC842ED48D...`. Nothing has been executed yet, which is the expected pre-implement state.
-- Decisions 1-18 unchanged; the Documentation Drift helper returned no drift.
+Those inputs have changed since `39042745` and will keep changing through the seal. So run 46471074112 does not establish `test:node` at the candidate. The plan also leaves the gap open: it labels the development host's `test:node` "the Smart App Control result ... not as D4 failures", and it describes the exact-head CI run only as confirming "the same code".
 
-### Notes (non-blocking)
+**Remediation**: Governor amends D4 (and LD22) so that `test:node` at the sealed head is bound. Either option works:
+- (a) the exact-head `pr-full-test.yml` `test:all` success, before the seal, or
+- (b) the development host's `test:node` at the sealed head, with no failure other than the two named Smart App Control cases (`pythonResolution.adversarial` T13 (g) and its LD20 wrapper).
 
-- **N141**: LD21 says the default `node-gyp rebuild` "is why the lockfile records no install script". That is incorrect. The tarball's `package.json` sets `"gypfile": false`, which per npm's rule suppresses the default (`@npmcli/package-json` normalize.js:257). That is why the lock records no `hasInstallScript`. `npm ci` builds the package object from the lock, whose metadata keys omit `gypfile` (`@npmcli/arborist` shrinkwrap.js:85-104). So `rebuild.js:262` sees `gypfile` as undefined and applies the default because `binding.gyp` exists. Correct the clause at the next plan touch.
-- **N142**: `plan_grep_lint` reads LD21's `` `687:` `` as `node_modules/better-sqlite3/package.json:687`. Name the log path next to the line numbers.
-- **N143**: N139 asked for both the version gap and whether D4 still holds; LD21 records only the gap.
-- **N144**: the reset path says "delete the old `failsafe-toolchains` and take a new one", while the general rule deletes only after the replacement is taken. Hyper-V allows duplicate checkpoint names, so when both exist, apply by checkpoint ID or creation time. Align the two statements.
-- **N145**: the log was measured under Node v22.16.0 / npm 10.9.2; record the npm version bundled with v22.23.5 in the `npm ci` evidence.
+Both runs are already in the CI Commands. This needs no new environment.
 
-### Process Pattern Advisory
-<!-- qor:veto-pattern-advisory -->
-No repeated-VETO pattern detected in the last 2 sealed phases.
+**V82 (specification-drift; Plan-text)**: the plan's own `**boundaries**` limitations (line 19, unchanged from iteration 20) still say "the local real-runtime evidence on Windows comes from the offline qualification VM, because the development host enforces Smart App Control (LD21)". This contradicts LD22, decision 19 and the gate's `boundaries.limitations`, which now names reuse under LD22. The history paragraph's list of restated sections omits the boundaries.
 
-### Disposition
+**Remediation**: Governor restates that limitation to cite LD22 and the reused runs. The plan header and the gate must then agree.
 
-PASS. `/qor-implement` is authorized for PR-1 at plan iteration 20 (sha256 965d20d8...). D4 stays unmet until the LD21 evidence exists.
+### Notes
+
+- **N146**: D4's last clause and the CI Commands still require the owner-dispatched qualification run "at the PR head". Run 46471074706 is at `39042745`, not at the head. State whether LD22's code identity satisfies this clause, so the seal does not demand a new dispatch.
+- **N147**: LD22 (3) cites a development-host build at `ee1c681f` under Node v22.23.5 (two builds, `dda0dcc4...`, no 3033/3076/3077). The only record the Judge found is the plan's own iteration-17 history line; no evidence file or ledger entry holds it. The seal's head build under the CI Commands will supply the record. Cite it, or drop "under Node v22.23.5".
+- **N148**: exact-artifact qualification. The Windows probe ran on VSIXs that run 46471074706 built at `39042745`, not on the development-host VSIX. The two match by runtime manifest digest (`dda0dcc4...`, the lock), not by VSIX sha256. The probe tests the runtime, which the digest binds, so this is consistent. Release-time exact-artifact qualification stays in the release-integration plan and the release block, which are unchanged.
+- **N149**: the reused `test:node` ran on ubuntu, where 35 cases skip, including the win32-only ones. Decision 19 accepts this. The development host's Windows run at code-identical `ee1c681f`-era heads (1268 pass, 2 SAC failures, `SEAL-PR1.md`) is the only Windows `test:node` record.
+
+### Required next action
+
+Governor: amend the plan text for V81 and V82, then re-run `/qor-audit` as iteration 22.
