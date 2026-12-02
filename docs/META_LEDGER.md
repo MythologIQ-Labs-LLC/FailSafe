@@ -38634,3 +38634,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 7 of the #463 PR-2 plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). V17 closed: one signature, createSubstrateRunner(ws, eventBus, spawner) / registerSubstrateCommand(context, eventBus, spawner, mutationBus?), in LD2, LD12, the caller entry and T2.13; main.ts:232 argument removed; remaining config mentions describe d851947c. N31 closed. V18 partly closed: UNAVAILABLE_SPAWNER dropped; the LD2 union type-checks against ShadowGenomeOptions (:124-133, strict) for the disabled call and, via the :155 narrowing, the enabled path; ConsoleRouteRegistrar.ts needs no new import (net -2). V19 specification-drift: the Affected Files entry at plan line 127 still states loadShadowGenome({ spawner, genomePath?, enabled? }), which requires spawner and contradicts LD2's union and the disabled call. Notes N34-N36. Next: Governor amends V19 (one line, plan text only), /qor-audit iteration 8.
 
 ---
+
+### Entry #1063: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 8) PASS
+
+**Timestamp**: 2026-12-02T04:31:09Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 8, sha256 2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af; baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter8.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter8.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `9cc5e76a4eb2842e550c3cb5a1b42b820c22d2f44e28a7166ff53e5b4e74e60b`
+**Previous Hash**: `a54f55242a6604bc11b4e7c17151cb5466a2ea01869a1af4731db923d018e648`
+**Chain Hash (Merkle seal)**: `ff1a2cfeebca08e336c602d0cf424f16866de6e2080f213734f579d57ed00817`
+
+**Decision**: GATE TRIBUNAL PASS for iteration 8 of the #463 PR-2 plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). The diff against iteration 7 covers only the header, the history paragraph, the two caller entries and T2.4. V19 closed: a whole-plan search for loadShadowGenome( and genomePath? finds only the LD2 union, the disabled call, T2.4's enabled call with an explicit spawner, a citation of today's :291 call and the history quote. N34 closed (grep prints 25, 27, 43, 55, 86). N35 closed. In the end-to-end consistency read, signatures, readiness rules, Razor bounds, D4 and the CI Commands agree across sections. Notes N37-N39 (main.ts comment block spans 224-228). Next: /qor-implement.
+
+---
