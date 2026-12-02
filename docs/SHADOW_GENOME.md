@@ -4645,3 +4645,24 @@ Case-insensitive comparison was added to avoid false refusals and was applied to
 None by the Judge, who may not edit plans. Required: amend V33-V35 as iteration 17 and re-run /qor-audit.
 
 ---
+
+## Failure Entry #403
+
+**Date**: 2026-12-02T23:26:34Z
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 17 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter17.md; ledger Entry #1090)
+**Failure Mode**: HALLUCINATION (assuming NTFS names are always ASCII case-insensitive, and that every site already builds its target from the raw root)
+
+### What Failed
+Iteration 17 made the containment prefix ordinal and folded only ASCII below the root. Two problems remained. The restore site still builds destinations from the canonical host root while the primitive compares them ordinally against the raw workspace root, so every restore refuses in a workspace opened under any non-canonical spelling (case variant, junction, 8.3, subst). The plan also asserted that the ASCII fold never equates names NTFS keeps distinct, but per-directory case sensitivity (settable unelevated) makes .claude and .CLAUDE distinct, and a volume-GUID junction into the twin passed every step.
+
+### Why It Failed
+The rule change was verified against the attack it targeted, but not against the sites' actual inputs (canonical versus raw bases) or against filesystem modes that change name equality.
+
+### Pattern to Avoid
+- When tightening a comparison, enumerate how each call site builds both operands and add positive control rows for non-canonical roots.
+- Do not state filesystem equivalence invariants without checking per-directory case sensitivity; prefer an ordinal comparison when a fold is not needed.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V36-V37 as iteration 18 and re-run /qor-audit.
+
+---

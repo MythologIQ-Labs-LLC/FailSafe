@@ -1,16 +1,15 @@
 {
   "phase": "audit",
   "session_id": "2026-12-02T0315-a147ec",
-  "ts": "2026-12-02T23:04:49Z",
+  "ts": "2026-12-02T23:26:34Z",
   "target": ".failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md",
   "verdict": "VETO",
-  "report_path": ".failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter16.md",
+  "report_path": ".failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter17.md",
   "risk_grade": "L3",
-  "target_content_hash": "07c55a8e6e34b7bb80762d06565654273929b5d224916e6715ff1c4fa60c7c2b",
+  "target_content_hash": "c6468a83d90cc5c0c374f1b2944fae78375d34ff665957ce9dcf680882aca4f8",
   "findings_categories": [
-    "security-l3",
     "specification-drift",
-    "coverage-gap"
+    "security-l3"
   ],
   "ai_provenance": {
     "system": "Qor-logic",
@@ -18,6 +17,6 @@
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "veto",
-    "ts": "2026-12-02T23:04:49Z"
+    "ts": "2026-12-02T23:26:34Z"
   }
 }
