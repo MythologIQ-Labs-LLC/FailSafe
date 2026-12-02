@@ -1,7 +1,7 @@
 {
   "phase": "implement",
   "session_id": "2026-12-02T0315-a147ec",
-  "ts": "2026-12-02T05:51:18Z",
+  "ts": "2026-12-02T06:32:56Z",
   "files_touched": [
     "FailSafe/extension/src/qorlogic/embeddedRuntime.ts",
     "FailSafe/extension/src/qorlogic/embeddedRuntimeVerify.ts",
@@ -13,26 +13,21 @@
     "FailSafe/extension/src/extension/embeddedRuntimeActivation.ts"
   ],
   "commits": [
-    "adc96932",
-    "4cc8af4d",
-    "99444444",
-    "7b74766e",
-    "0e5fe90b",
-    "d0b9030a",
-    "b0aefebd2a189053499543d6b2ccf1af3b914b14"
+    "ad30c375",
+    "fee50067fb14d624bbca00b1f1f587633ac10d5c"
   ],
   "test_summary": {
     "command": "npm run test:node; npm test (vscode-test); test:runner-coverage; strict doc_integrity",
     "passed": 6228,
     "failed": 0,
     "skipped": 34,
-    "full_gate": "test:node 1300 (1289 pass, 0 fail, 11 skipped); vscode-test 6228 passing 0 failing; runner-coverage PASS; strict Step 4.7 PASS; LD10 dev-host runtime verified 0.176.1 and spawn exit 0"
+    "full_gate": "test:node 1301 (1290 pass, 0 fail, 11 skipped); vscode-test 6228 passing 0 failing; runner-coverage PASS; strict Step 4.7 PASS; LD10 dev-host runtime verified 0.176.1 and spawn exit 0"
   },
-  "source_revision": "b0aefebd2a189053499543d6b2ccf1af3b914b14",
+  "source_revision": "fee50067fb14d624bbca00b1f1f587633ac10d5c",
   "audited_source_revision": "c12bc1cb",
   "plan_sha256": "2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af",
-  "report_path": ".failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2.md",
-  "report_content_hash": "4bfcd36eafa415dbb655e4e706f1fffc65c168d53e28aee356023f66811d5e7d",
+  "report_path": ".failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-fix1.md",
+  "report_content_hash": "7d0fea268e89f6736c143270c7409d3287acb45edfb8656aeb1fd95aea365a0e",
   "delivery_status": "implemented; not sealed, merged or released",
   "ai_provenance": {
     "system": "Qor-logic",
@@ -40,6 +35,6 @@
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-02T05:51:18Z"
+    "ts": "2026-12-02T06:32:56Z"
   }
 }

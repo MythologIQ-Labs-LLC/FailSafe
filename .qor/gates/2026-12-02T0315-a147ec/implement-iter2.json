@@ -1,0 +1,40 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-02T0315-a147ec",
+  "ts": "2026-12-02T06:32:56Z",
+  "files_touched": [
+    "FailSafe/extension/src/qorlogic/embeddedRuntime.ts",
+    "FailSafe/extension/src/qorlogic/embeddedRuntimeVerify.ts",
+    "FailSafe/extension/src/qorlogic/embeddedReadiness.ts",
+    "FailSafe/extension/src/qorlogic/embeddedRun.ts",
+    "FailSafe/extension/src/qorlogic/embeddedStatus.ts",
+    "FailSafe/extension/src/qorlogic/legacyInstalls.ts",
+    "FailSafe/extension/src/qorlogic/skillBackups.ts",
+    "FailSafe/extension/src/extension/embeddedRuntimeActivation.ts"
+  ],
+  "commits": [
+    "ad30c375",
+    "fee50067fb14d624bbca00b1f1f587633ac10d5c"
+  ],
+  "test_summary": {
+    "command": "npm run test:node; npm test (vscode-test); test:runner-coverage; strict doc_integrity",
+    "passed": 6228,
+    "failed": 0,
+    "skipped": 34,
+    "full_gate": "test:node 1301 (1290 pass, 0 fail, 11 skipped); vscode-test 6228 passing 0 failing; runner-coverage PASS; strict Step 4.7 PASS; LD10 dev-host runtime verified 0.176.1 and spawn exit 0"
+  },
+  "source_revision": "fee50067fb14d624bbca00b1f1f587633ac10d5c",
+  "audited_source_revision": "c12bc1cb",
+  "plan_sha256": "2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af",
+  "report_path": ".failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-fix1.md",
+  "report_content_hash": "7d0fea268e89f6736c143270c7409d3287acb45edfb8656aeb1fd95aea365a0e",
+  "delivery_status": "implemented; not sealed, merged or released",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-02T06:32:56Z"
+  }
+}
