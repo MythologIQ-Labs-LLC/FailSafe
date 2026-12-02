@@ -1,92 +1,66 @@
 # AUDIT REPORT
 
-**Date**: 2026-12-02T03:56:47Z
-**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` iteration 17 (sha256 3d546da9dbe5645c44df5c8b9e24b73327f1f50f0367e08a455dc79a798c7973, equal to plan-iter17.json plan_sha256)
-**Session**: `2026-11-26T0731-e7a823`
+**Date**: 2026-12-02
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 4, sha256 c68fec539c3de09debb674f01e98ed615b8faf7c4eae960b20c576d7784dffae)
+**Baseline**: main@d851947c; branch `feat/463-pr2-embedded-consumption`
+**Session**: `2026-12-02T0315-a147ec`
 **Risk Grade**: L3
-**Mode**: fresh-context independent Judge (Option B; audit_risk_score option_b_required: true, high-citation-surface). Solo: Codex is not installed on this host, so the codex-plugin capability shortfall was emitted.
+**Mode**: solo, fresh-context independent Judge (Option B satisfied; `audit_risk_score` option_b_required: true, high-citation-surface). Codex is not installed on this host; a codex-plugin capability shortfall was emitted.
 
 ## Verdict: VETO
 
-Categories: ghost-ui, infrastructure-mismatch.
+## Preflight
 
-## Preflight and step results
+- governance-health (skill-entry): all OK.
+- plan_iteration_status_lint: exit 0 (not draft).
+- prompt_injection_canaries: exit 0; WARN-only `<script` hits are the plan's T2.12 XSS fixture text and two historical ledger code spans, not instructions.
+- Step 0.4: plan changed since iteration 3 (79374ea4... -> c68fec53...); no carry-forward.
+- Step 0.5: no cycle-count or session-total escalation.
+- plan_grep_lint: 8 WARNs; all 8 are false positives. An independent script re-walked all 60 `git show d851947c:<path> | grep -n` citations: every cited line holds the quoted text (see N24 for one cosmetic output list).
 
-- governance-health skill-entry: all OK.
-- Step 0.3 plan_iteration_status_lint: rc 0.
-- Step 0.4: the plan hash differs from iteration 16 (8fd8f1c7...), so there is no short-circuit.
-- Step 0.5: `check` returned None. `check_session_total` fired (session-total, count 4). Owner override 2c8a58bf covers it.
-- Prompt injection: rc 0.
-- Step 0.6 lints (WARN-only): plan_test_lint and plan_feature_tdd_lint are clean. plan_grep_lint reports 36 citation WARNs, the same count as iteration 16. I re-checked the new iteration-17 citations by hand at d851947c, and all of them reproduce.
-- Diff against plan-iter16.md: the changes are limited to the following, and nothing else changed:
-  - the iteration number and the iteration-16 history paragraph
-  - LD34's wiring, payload and clear-path text
-  - Phase 4 Affected Files: router, bootstrapQorLogic, providerWiring (NEW), main.ts, bootstrapServers, qorLogicInstallRecord, qortaraSession, qortaraQualification, qortaraActivation and hub-payload-assembler
-  - T4.26 (the end records) and the new T4.29
-  - D4 (T4.1-T4.29)
-  - two Feature Inventory rows
+## Iteration-3 grounds, re-verified
 
-  Decisions 1-20 are not reopened.
+- **V9 closed.** `substrate-command.test.cjs` (254 lines) is declared with its disposition and LD12 bound; the seven call sites are at `:108, :118, :130, :150, :202, :215, :238`; `fakeRun` is at `:92`; FX715 is at `FEATURE_INDEX.md:920` and has an inventory row. (N25 covers the descriptor wording.)
+- **V10 partially closed.** `embeddedRun.ts` exports `createEmbeddedRun`, `EmbeddedSpawner` and `unavailableResult`. LD6, T2.13 and LD4 all use the three-argument `embeddedRuntimeStatus`. LD12 and FX710 agree. The residual contradiction is V13.
+- **V11 closed.** `normalizeVersion` (`QorLogicPackageInstaller.ts:172`) and `compareVersions` (`:180`) are numeric segment by segment, and they have no other importer in `src`. Moved unchanged, `compareVersions('0.176.1','0.31.1')` returns 1 and `'0.30.0'` returns -1. `meetsFloor` guards `null`. `consumer-adapter.ts:60` is cited correctly. T2.9 asserts all three cases.
+- **V12 closed.** `MAX_FILES = MAX_RECEIPT_FILES` (2048, `boundedReceiptRead.ts:8`), `MAX_FILE_BYTES` and `MAX_TOTAL_BYTES` (`qorHostReceiptVerify.ts:15-17`) are exported, not duplicated, and applied from `lstat` before any read. T2.8 lists five oversized cases.
+- **N16-N20.** N16 closed (`:34`). N17 is closed for the `InstallerRunResult` shape, but the site-level return claim is wrong (V14). N18 closed: `RunCommand` and `RunResult` have no user outside the three moved or deleted files plus the comment at `ConsoleRouteRegistrar.ts:290`. N19 export closed, and the boundary claim was verified (N21). N20's Affected Files part is closed; its second half is open (N22).
 
-## Disposition verification (against d851947c)
+## Findings (grounds)
 
-- **V90: closed for the router, the clear calls and the field pass-through. The payload content and the production inputs are still open; see V92 and V93.**
-  - The router: `createRouter({ routes, providers, failover })` takes the instance, and T4.29 asserts strict identity.
-  - The pass-through is real at every cited line:
-    - main.ts:353 is the `bootstrapServers(` deps object. `qor` is the substrate at :170.
-    - `ServerDeps` is at bootstrapServers.ts:98. The verifier closure at :170 returns its status unchanged into ConsoleServer.ts:71/:321, and from there into HubSnapshotService.ts:193-197.
-    - `WorkspaceArtifactBuilder.ts:104` calls `getQorLogicInstallStatus(root, status)`. The copy block is at qorLogicInstallRecord.ts:112-118 (`:115` is `meetsFloor`), and `QorLogicVersionStatus` is at :41.
-    - hub-payload-assembler.ts:106 emits `qorLogicInstall` whole.
-  - The PR-2 plan (LD4) keeps `getQorLogicVerifier` and `QorLogicVersionStatus`, so this path survives PR-2's rewrite of the closure body.
-  - The clear paths are named per cause, with constructor injection.
-  - File sizes: bootstrapQorLogic.ts is 147 lines, qorLogicInstallRecord.ts is 148 and hub-payload-assembler.ts is 129.
-- **V91: closed.** T4.26 asserts exactly one `end` call with the matching `endReason` for each of the five clear causes, for reset-elapsed and for the lazy stale-scope clear. A second clear of an already cleared window makes no further call.
-- **N162: closed.** FEATURE_INDEX.md:410 at d851947c is FX303 LedgerRecorder with `governance/LedgerRecorder.test.ts`, and the file's header names FX303. The row is now MODIFIED.
-- **N163: answered.** An end record's outcome appears only in the extension log.
-- **Cross-check:** LD12, LD30, LD31 and LD34 are consistent with the new wiring. On LD21, the bootstrapServers.ts and assembler budgets hold. For main.ts, see N167.
+**V13 (specification-drift)**: the V10 remediation says every spawn site receives "that one `spawner` (never a bare `EmbeddedRuntime`, V10)". The caller list and the iteration-history disposition say the same. Two spawn sites contradict it:
+- LD2 item (1) sets `QorScriptInvoker`'s constructor to `(runtime, run: InstallerRun)`.
+- LD2 item (2) says the ingestor "takes `spawner.runtime` and `spawner.run`".
 
-## Findings
+Both are a bare `EmbeddedRuntime` without the readiness. LD2 also requires every site, when the runtime is `undefined`, to return `unavailableResult(spawner.readiness.snapshot().reason)`. With the item (1) and (2) signatures, the invoker and the ingestor have no readiness, so they cannot produce that reason. This is the V10 class again: the threading is described two ways.
+**Remediation**: Governor: give `QorScriptInvoker` and `QorLogicSkillIngestor` a single signature each that takes `EmbeddedSpawner`. If a site takes parts of it, say so and say where the unavailable reason comes from. Align LD2 (1)-(2), the caller list, FX710 and T2.4, then re-run /qor-audit.
 
-### V92 (ghost-ui): the payload's provider content has no declared producer
-Iteration 16 sourced the `governanceProvider` payload from `route(...)`. Iteration 17 sources it from `deps.governanceProvider?.router.view()`, but the plan never declares what `view()` returns. Two consumers depend on that shape:
+**V14 (specification-drift)**: LD2 says every spawn site with an `undefined` runtime "returns `unavailableResult(...)` without calling `run`". T2.4 asserts that each of the four sites "returns `unavailableResult` (`timedOut: false`)". FX710 says the invoker "yields `unavailableResult`". None of the four sites returns an `InstallerRunResult`:
+- `QorScriptInvoker.invoke` returns `InvokeResult` (`{ ok, code, stdout, stderr, durationMs, error }`, `QorScriptInvoker.ts:44`).
+- `loadShadowGenome` returns `ShadowGenomeResult` (`shadow-genome-client.ts:135-141`).
+- The ingestor returns `HostInstallResult`.
+- `runQorlogicCli` returns `{ stdout, stderr, code }` (`qorCliRun.ts:16`).
 
-- `governance-provider-tile.js` (Phase 4 Affected Files; the Console consumer line) renders, for `governance-health` and `gate-validate`: the provider id, the surface, the hosted origin, the decision, and the active window (surface, capability, reset time).
-- The Phase 2 readiness panel renders the active window as well.
-
-A routing view has no decision unless the router keeps per-capability results. No such state is declared, and nothing produces "decision" at hub-build time. T4.29 asserts only the window through `view()`, and T4.24 feeds the tile fixture payloads. If `view()` returned only windows, every planned test would still pass while the tile showed no provider or decision. This is the SG #383 pattern: the consumer is declared, but its producer is not.
-
-Remediation:
-- Declare `view()`'s return type: per capability, the routed provider id, surface, hosted origin and decision source (for example, the last `route` result cached per capability, or drop "decision" from the tile), plus the active windows taken from the injected `failover`.
-- Extend T4.29 to assert that the payload `view()` produces matches the shape T4.24 renders.
-
-### V93 (infrastructure-mismatch): the wiring's inputs and the production callers of the returned instance are undeclared
-`createGovernanceProvider({ recordFailover, ... })` elides every provider dependency:
-
-- embeddedQorProvider needs the PR-2 activation `spawner`.
-- The Qortara providers need `McpClientHost`, the `qortara.hostedSession` credentials, the OAuth URI handler and the settings.
-
-At d851947c, `bootstrapQorLogic(context, core, gov, logger, publishTrustEngine)` (:33-45) receives none of these:
-
-- `credentials` is built at main.ts:158 and is not passed.
-- The PR-2 spawner is created by `embeddedRuntimeActivation`, whose call position relative to main.ts:170 is not fixed.
-- No Affected File threads any of these into bootstrapQorLogic. The main.ts row declares only the one deps line.
-
-The returned `activation` and `qualification` also have no declared production caller. No file registers `failsafe.governance.qortara.activate` or `failsafe.governance.qortara.revoke` against `qor.governanceProvider.activation`, or owns the enabled-setting listener that issues `deactivated`. The `revoked` and `deactivated` clears are therefore proven only by T4.29's direct method call. A command handler that builds its own activation would bypass the single instance.
-
-Remediation:
-- Declare where each provider input comes from and how it reaches `createGovernanceProvider`: the bootstrapQorLogic parameter or call-site change, the ordering against the PR-2 activation call, and the main.ts budget.
-- Declare the module that registers the activate/revoke commands and the settings listener on the returned instance.
-- Add a T4.29 case that drives the registered revoke command and asserts the `end` record with `revoked`.
+None of these has a `timedOut` field. As written, the T2.4 assertion cannot be implemented. The plan also never says how each site maps the unavailable state: which `error.kind` the invoker uses (FX715's "reports the runtime unavailable" depends on this), which `error` the ingestor returns, or whether the LD5 backup runs before or after the runtime check.
+**Remediation**: Governor: for each of the four sites, state its own return value when the spawner is unavailable (for example, the invoker returns `error.kind 'spawn-error'` with the `embedded-runtime-unavailable:<reason>` message, and the ingestor returns `error: 'embedded-runtime-unavailable'` before any backup). Rewrite the T2.4, FX710 and FX715 descriptors to assert those values, then re-run /qor-audit.
 
 ## Notes (non-blocking)
-- N165: The assembler's "one added line" does not say which object it goes into. `artifacts.qorLogicInstall` is referenced only in `buildBootstrapState` (:100-108), so the field would land at `bootstrapState.governanceProvider`, which duplicates `bootstrapState.qorLogicInstall.governanceProvider`. State the payload path the tile reads.
-- N166: HubSnapshotService.ts:194-195 discards the whole verifier status on a throw, so the failover line silently disappears whenever the verifier errors. The d851947c closure also has a second return (:171-173, `unknownVersionStatus`). PR-2 replaces it, but the plan should say that every return carries the field.
-- N167: main.ts +1 stacks on PR-2's two added calls (activate and deactivate), which reaches LD21's +3 cap exactly. The cross-check states only "+1". The implement record must measure the cumulative delta against 938ed119, and V93 must fit inside that budget.
-- N168: Codex is not installed locally, and the codex-plugin shortfall was emitted. The session-total escalation (4) is covered by override 2c8a58bf.
+
+- **N21 (N19 boundary verified)**: the claim holds. Host install roots are workspace-relative dot directories (`hostLayouts.ts:50-59`: `.claude`, `.codex`, `.kilo`, `.gemini`), never the user profile. The ingestor refuses any non-`repo` scope (`QorLogicSkillIngestor.ts:76`, `:158`). `loadReceipt` realpaths the base and requires it to be within the realpathed workspace (`qorHostReceiptVerify.ts:49-51`), so a `.claude` junctioned to a profile `~/.claude` fails containment. Two points for the next iteration to state explicitly. First, restore recomputes `hostRoot` through that same realpath-within-workspace check at restore time, not from `backup.json` `base`. Second, the only residual case is a workspace opened at the profile root itself, where the claim holds trivially.
+- **N22**: T2.13's "constructing it without a `run` is a type error" still cannot be asserted at runtime in a `.cjs` test (iteration-3 N20, second half, not dispositioned). It needs a compile-time anchor, or it should be dropped.
+- **N23**: restore does not `lstat` the chosen `<ts>` backup directory or its ancestors (iteration-3 N19 suggestion). This affects reads only: a junctioned backup directory still has to match digests the planter cannot know for victim files. State the check, or state why it is unnecessary.
+- **N24**: the `InstallerRunOptions` citation lists `22:` and `23:` as grep output for `'timeoutMs: number;'`. Only `21:` matches; the other two lines are context.
+- **N25**: the FX715 disposition says "same assertions (no module process runs, one unavailable message)". The existing suite asserts neither. Say which assertions are added, and give the recording `run` a zero-call check.
+- **N26**: plan_grep_lint's 8 WARNs are tool false positives (see Preflight).
+
+## Pass summary
+
+Security L3, OWASP (A03 list-form argv, `shell: false`; A04 refuses without fallback; A08 none), Ghost UI (restore is a hint only), Razor (LD12 bounds), Dependency (none added), Orphan (all NEW files have importers: activation, `main.ts`, `bootstrapServers.ts`, `tickers.js`), Macro architecture, Feature Test Coverage (rows cite test paths and behavioral descriptors, except where V14 makes the FX710 and FX715 descriptors unassertable as written) and Infrastructure Alignment (60 of 60 citations reproduce): no further grounds.
 
 ## Process Pattern Advisory
 <!-- qor:veto-pattern-advisory -->
-This is the fourth consecutive VETO since iteration 13 passed. V90's fix traced the instance through the field path, but not into what the field contains, or into the construction inputs and command callers on either side of the wiring.
+No repeated-VETO pattern detected in the last 2 sealed phases.
 
-## Disposition
-VETO. Governor: amend the plan text for V92-V93, then re-run /qor-audit as iteration 18.
+## Required next action
+
+Governor: amend V13-V14 and re-run /qor-audit as iteration 5. Notes start at N27.

@@ -4335,3 +4335,24 @@ The remediation traced the instance along the field path it was asked about, but
 None by the Judge, who may not edit plans. Required: amend V92-V93 and re-run /qor-audit as iteration 18.
 
 ---
+
+## Failure Entry #389
+
+**Date**: 2026-12-02T04:03:19Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 4 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter4.md; ledger Entry #1057)
+**Failure Mode**: specification-drift (a threading rule restated in prose but not in the per-site signatures; a shared result type asserted as the return value of sites whose return types differ)
+
+### What Failed
+The V10 fix added "never a bare `EmbeddedRuntime`" to the caller list, LD12 and FX710, but LD2's per-site items still give `QorScriptInvoker` a `(runtime, run)` constructor and the ingestor `spawner.runtime` and `spawner.run`. Neither site then holds the readiness that the mandated `unavailableResult(spawner.readiness.snapshot().reason)` reads. T2.4 and FX710 assert that each of four sites "returns `unavailableResult` (`timedOut: false`)", but those sites return `InvokeResult`, `ShadowGenomeResult`, `HostInstallResult` and `{ stdout, stderr, code }`, and none of them has `timedOut`.
+
+### Why It Failed
+The remediation edited the summary statements that the prior audit quoted, and did not re-derive the concrete signatures and return types at each site from the source.
+
+### Pattern to Avoid
+- When a rule is stated for all sites ("never X"), check every per-site signature in the same plan against it.
+- A helper's result type is not a site's return type. For each site, state what the site itself returns in the degraded case, and assert that value.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V13-V14 and re-run /qor-audit as iteration 5.
+
+---

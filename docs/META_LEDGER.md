@@ -38514,3 +38514,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 17 of the #463 program plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). Diff against plan-iter16.md is confined to the V90-V91 dispositions; decisions 1-20 not reopened. V90 closed for the router (createRouter injects the instance; T4.29 strict identity), the clear calls and the field pass-through (main.ts:353, ServerDeps :98, verifier closure :170, ConsoleServer :71/:321, HubSnapshotService :193-197, WorkspaceArtifactBuilder :104, qorLogicInstallRecord :41/:112-118, assembler :106 all verified; PR-2 LD4 keeps the path). V91 closed (T4.26 one end per cause with endReason, no duplicate). N162 closed (FX303 at FEATURE_INDEX.md:410). V92 ghost-ui: router.view() has no declared shape; the tile's provider id, surface, origin and decision have no producer and T4.29 asserts only the window. V93 infrastructure-mismatch: createGovernanceProvider's provider inputs (PR-2 spawner, credentials from main.ts:158, McpClientHost) do not reach bootstrapQorLogic (:33-45), and no file binds the activate/revoke commands or the enabled-setting listener to the returned instance. Notes N165-N168. Next: Governor amends V92-V93, /qor-audit iteration 18.
 
 ---
+
+### Entry #1057: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 4) VETO
+
+**Timestamp**: 2026-12-02T04:03:19Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 4, sha256 c68fec539c3de09debb674f01e98ed615b8faf7c4eae960b20c576d7784dffae; baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter4.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter4.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `c090e2b1ad3eab88a6db70916a3f913bc622ca79017a2bbea8a36ced48f65987`
+**Previous Hash**: `a2d77e397121cbdbe0ba7c54360e009b62c246a819d4ef6289071054dd705975`
+**Chain Hash (Merkle seal)**: `1d018f84e193111e5eb0767bf3a51c9ec7ba89a0c4851b948e6d963554a60881`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 4 of the #463 PR-2 plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). All 60 grep citations reproduce at d851947c (plan_grep_lint's 8 WARNs are false positives). V9 closed (substrate-command.test.cjs declared, seven call sites, FX715 at FEATURE_INDEX.md:920). V11 closed (compareVersions/normalizeVersion numeric, sole importer the deleted installer; T2.9 true/false/false). V12 closed (MAX_* exported, lstat before read, five oversized cases). N19 boundary verified: host roots are workspace dot-dirs (hostLayouts.ts:50-59), repo scope only (ingestor :76/:158), loadReceipt realpath-within-workspace (:49-51), so no user-profile write. V13 specification-drift: LD2 (1) QorScriptInvoker(runtime, run) and (2) ingestor taking spawner.runtime/spawner.run contradict "never a bare EmbeddedRuntime" and lack the readiness the unavailable reason needs. V14 specification-drift: no spawn site returns InstallerRunResult (InvokeResult, ShadowGenomeResult, HostInstallResult, {stdout,stderr,code}), so T2.4/FX710 "returns unavailableResult (timedOut: false)" is unimplementable and per-site unavailable mapping is unstated. Notes N21-N26. Next: Governor amends V13-V14, /qor-audit iteration 5.
+
+---
