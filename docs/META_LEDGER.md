@@ -38594,3 +38594,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL PASS for iteration 19 of the #463 program plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). Diff against plan-iter18.md is confined to the history paragraph, the LD34 payload sentence, the tile and assembler rows, O1, O4, new O6, T4.29 and T4.24; decisions 1-20 not reopened. V94 closed: hub-payload-assembler.ts:106 emits qorLogicInstall whole at d851947c, the assembler is unchanged, one copy at bootstrapState.qorLogicInstall.governanceProvider. V95 closed: O1 provider is ProviderId (embedded-qor) and failover is a per-(surface, capability) array; tile and T4.24 render every entry. N169 -> O6, N170 -> T4.29 deep-equal. Notes N172-N174 (O1 singular residue, readiness panel singular line, Codex shortfall and override 2c8a58bf). Next: /qor-implement; the PR-3 plan must satisfy O1-O6.
 
 ---
+
+### Entry #1061: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 6) VETO
+
+**Timestamp**: 2026-12-02T04:21:45Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 6, sha256 1858809d94b8080ee33bf0675ac90c299af7d095d7ef5bf5180eae40b74710bc, equal to plan-iter6.json; baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter6.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter6.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `47889edc612587247acfed7e579fb1903bf1aafbb2ada6aaf23afa40231a9ee8`
+**Previous Hash**: `28c632f8c8d58cd19b84c4d08d87d628011370b230ae0f00d7247aa031d9ac0a`
+**Chain Hash (Merkle seal)**: `d285c70c11b3c9e2a280bb57a1f45559ab55807506bc346640c9c7223a803de3`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 6 of the #463 PR-2 plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). All 13 new citations reproduce at d851947c. V16 closed (feature_index_verify built without an invoker at :63; adapter :6 TS-local). N27 and N28 closed. V15 only partly closed: V17 infrastructure-mismatch, T2.13 still calls createSubstrateRunner(ws, bus, config, spawner), LD12 says the seven suite call sites keep their argument position, and LD2 still cites the config-bearing signature and replaces only run. V18 specification-drift (N29 answer): UNAVAILABLE_SPAWNER is an exported module-level spawner absent from LD2's export list, which says none is exported; its readiness 'unavailable' is not an LD1/LD6 state; it must carry a RuntimeReadiness object although the plan says none is built; the ConsoleRouteRegistrar.ts delta is 0, not -1 (a new embeddedRun import). Notes N31-N33. Next: Governor amends V17-V18 (plan text only), /qor-audit iteration 7.
+
+---

@@ -4398,3 +4398,24 @@ The type inventory was built from the run types the plan was already changing, n
 None by the Judge, who may not edit plans. Required: amend V15-V16 and re-run /qor-audit as iteration 6.
 
 ---
+
+## Failure Entry #392
+
+**Date**: 2026-12-02T04:21:45Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 6 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter6.md; ledger Entry #1061)
+**Failure Mode**: infrastructure-mismatch and specification-drift (a signature change applied in one place but not in the test and decision text that restate it; a note's answer that adds an export the locked decision forbids)
+
+### What Failed
+The `config` parameter was dropped in the caller entry and the suite disposition, but T2.13 still calls `createSubstrateRunner(ws, bus, config, spawner)`, LD12 still says the suite's call sites keep their argument position, and LD2 still cites the four-parameter signature. The N29 answer introduced `UNAVAILABLE_SPAWNER`, a module-level spawner export that LD2 says does not exist, with a readiness state (`unavailable`) that LD1/LD6 do not define, and claimed a -1 line delta that ignores the import it needs.
+
+### Why It Failed
+Each answer was edited at the one location the finding cited, without grepping the plan for every other restatement of the changed signature or the invariant the new constant touches.
+
+### Pattern to Avoid
+- After changing a signature, grep the whole plan for the function name and update every call, test and locked-decision restatement in the same iteration.
+- A new export or state value must be added to the locked decision that enumerates exports or states, and must be checked against that decision's stated invariants.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V17-V18 and re-run /qor-audit as iteration 7.
+
+---
