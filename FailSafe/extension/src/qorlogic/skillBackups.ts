@@ -13,6 +13,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { HOST_INSTALL_LAYOUTS, type QorLogicHost } from './hostLayouts';
 import { loadReceipt, within, MAX_FILES, MAX_FILE_BYTES, MAX_TOTAL_BYTES } from './qorHostReceiptVerify';
+import { makeDirs, mkdirOne, realDirChain, removeIfPresent, writeExclusive } from './skillBackupFs';
 
 export interface BackupEntry { rel: string; size: number; sha256: string }
 export interface BackupManifest { host: string; base: string; files: BackupEntry[]; manifestSha256: string }
@@ -27,20 +28,6 @@ const manifestDigest = (files: BackupEntry[]): string =>
 
 export function backupsRoot(workspaceRoot: string, host: string): string {
   return path.join(workspaceRoot, '.failsafe', 'backups', 'qor-skills', host);
-}
-
-/** Every existing ancestor from the workspace down to `dir` is a real directory. */
-function realDirChain(workspaceRoot: string, dir: string): boolean {
-  const rel = path.relative(workspaceRoot, dir);
-  if (rel.startsWith('..') || path.isAbsolute(rel)) return false;
-  let cur = workspaceRoot;
-  for (const part of rel.split(path.sep).filter(Boolean)) {
-    cur = path.join(cur, part);
-    if (!fs.existsSync(cur)) continue;
-    const st = fs.lstatSync(cur);
-    if (st.isSymbolicLink() || !st.isDirectory()) return false;
-  }
-  return true;
 }
 
 function hostRootFor(workspaceRoot: string, host: QorLogicHost): string | undefined {
@@ -90,20 +77,20 @@ function writeBackup(
   files: BackupEntry[], skipped: string[], now: Date,
 ): BackupResult {
   if (files.length === 0) return { ok: true, skipped };
-  const dir = path.join(backupsRoot(workspaceRoot, host), now.toISOString().replace(/[:.]/g, '-'));
+  const root = backupsRoot(workspaceRoot, host);
+  const dir = path.join(root, now.toISOString().replace(/[:.]/g, '-'));
   try {
-    if (!realDirChain(workspaceRoot, dir)) return { ok: false, error: 'skill-backup-failed' };
-    fs.mkdirSync(dir, { recursive: true });
-    if (!realDirChain(workspaceRoot, dir)) return { ok: false, error: 'skill-backup-failed' };
+    if (!makeDirs(workspaceRoot, path.relative(workspaceRoot, root)) || !realDirChain(workspaceRoot, root)) return { ok: false, error: 'skill-backup-failed' };
+    if (!mkdirOne(dir)) return { ok: false, error: 'skill-backup-refused:exists' }; // a fresh directory only, never one planted in advance
+    const fresh = new Set([dir]);
     for (const f of files) {
       const data = fs.readFileSync(path.join(base, ...f.rel.split('/')));
       f.sha256 = sha(data);
-      const dest = path.join(dir, ...f.rel.split('/'));
-      fs.mkdirSync(path.dirname(dest), { recursive: true });
-      fs.writeFileSync(dest, data);
+      if (!makeDirs(dir, path.posix.dirname(f.rel), fresh)) return { ok: false, error: 'skill-backup-refused:nested-path-exists' };
+      if (writeExclusive(path.join(dir, ...f.rel.split('/')), data)) return { ok: false, error: 'skill-backup-failed' };
     }
     const manifest: BackupManifest = { host, base: layoutBase, files, manifestSha256: manifestDigest(files) };
-    fs.writeFileSync(path.join(dir, 'backup.json'), JSON.stringify(manifest, null, 1));
+    if (writeExclusive(path.join(dir, 'backup.json'), Buffer.from(JSON.stringify(manifest, null, 1)))) return { ok: false, error: 'skill-backup-failed' };
     return { ok: true, dir, skipped };
   } catch { return { ok: false, error: 'skill-backup-failed' }; }
 }
@@ -218,20 +205,11 @@ export function restoreBackup(workspaceRoot: string, host: QorLogicHost, dir: st
   return { ok: true, restored: m.files.length };
 }
 
-/** Create a fresh temp file exclusively (O_CREAT|O_EXCL never follows or reuses a planted path) and write it. */
-function writeExclusive(tmp: string, data: Buffer): 'temp-exists' | 'write-failed' | undefined {
-  let fd: number;
-  try { fd = fs.openSync(tmp, 'wx', 0o644); } catch (err) {
-    return (err as NodeJS.ErrnoException).code === 'EEXIST' ? 'temp-exists' : 'write-failed';
-  }
-  try { fs.writeSync(fd, data); fs.fsyncSync(fd); return undefined; } catch { return 'write-failed'; } finally { fs.closeSync(fd); }
-}
-
 /** LD5: exclusive temp file, rename, refuse a linked result, then re-hash against the manifest digest. */
 function writeRestored(hostRoot: string, dir: string, f: BackupEntry, suffix: string): string | undefined {
   const dest = path.join(hostRoot, ...f.rel.split('/'));
   const tmp = `${dest}.failsafe-restore-${suffix}`;
-  try { fs.mkdirSync(path.dirname(dest), { recursive: true }); } catch { return 'write-failed'; }
+  try { if (!makeDirs(hostRoot, path.posix.dirname(f.rel))) return 'destination-parent-linked'; } catch { return 'write-failed'; }
   const created = writeExclusive(tmp, fs.readFileSync(path.join(dir, ...f.rel.split('/'))));
   if (created === 'temp-exists') return created; // a planted path is left exactly as found
   try {
@@ -241,9 +219,4 @@ function writeRestored(hostRoot: string, dir: string, f: BackupEntry, suffix: st
     if (st.isSymbolicLink() || !st.isFile()) return 'destination-linked';
     return sha(fs.readFileSync(dest)) === f.sha256 ? undefined : 'written-digest-mismatch';
   } catch { return 'write-failed'; } finally { removeIfPresent(tmp); }
-}
-
-function removeIfPresent(p: string): void {
-  try { fs.lstatSync(p); } catch { return; }
-  try { fs.unlinkSync(p); } catch { /* left for the operator; restore already reported failure */ }
 }

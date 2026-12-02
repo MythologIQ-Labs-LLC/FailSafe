@@ -47,12 +47,24 @@ function insideAny(candidate: string, folders: ReadonlyArray<string>, platform: 
   });
 }
 
+const real = (p: string): string => { try { return fs.realpathSync.native(p); } catch { return path.resolve(p); } };
+
+/** Development/test roots only: the real root and launcher dir must lie outside every real workspace folder. */
+function realOutside(root: string, o: ResolveEmbeddedRuntimeOptions, platform: NodeJS.Platform): string {
+  const folders = o.workspaceFolders.map(real);
+  if ([root, path.join(root, 'launchers')].some((p) => insideAny(real(p), folders, platform))) {
+    throw new Error(`embedded-runtime-override-inside-workspace: ${RUNTIME_DIR_VARIABLE} resolves into a workspace folder`);
+  }
+  if (fs.existsSync(root) && fs.lstatSync(root).isSymbolicLink()) throw new Error('embedded-runtime-override-linked');
+  return root;
+}
+
 function runtimeRoot(o: ResolveEmbeddedRuntimeOptions, platform: NodeJS.Platform): string {
   const fallback = path.join(o.extensionPath, 'runtime');
   if (o.mode === 'production') return fallback;
   const fromEnv = o.env[RUNTIME_DIR_VARIABLE];
-  if (fromEnv && !insideAny(fromEnv, o.workspaceFolders, platform)) return fromEnv;
-  if (!fromEnv && fs.existsSync(fallback) && !insideAny(fallback, o.workspaceFolders, platform)) return fallback;
+  if (fromEnv && !insideAny(fromEnv, o.workspaceFolders, platform)) return realOutside(fromEnv, o, platform);
+  if (!fromEnv && fs.existsSync(fallback) && !insideAny(fallback, o.workspaceFolders, platform)) return realOutside(fallback, o, platform);
   throw new Error(`embedded-runtime-missing: development mode needs ${RUNTIME_DIR_VARIABLE} naming a runtime outside every workspace folder (build one with ${BUILD_HINT})`);
 }
 

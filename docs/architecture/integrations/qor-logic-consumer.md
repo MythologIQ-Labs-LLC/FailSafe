@@ -8,7 +8,7 @@ No legacy contract review exists for this integration.
 - `FailSafe/extension/src/qorlogic/consumer/`
 - `FailSafe/extension/src/qorlogic/embeddedRun.ts`
 
-Shared modules it uses (not owned here): the embedded runtime modules under `FailSafe/extension/src/qorlogic/` (`embeddedRuntime.ts`, `embeddedRuntimeVerify.ts`, `embeddedReadiness.ts`, `embeddedStatus.ts`, `legacyInstalls.ts`, `skillBackups.ts`, `runtimePathContribution.ts`), `FailSafe/extension/src/qorlogic/QorLogicSkillIngestor.ts`, `FailSafe/extension/src/qorlogic/hostLayouts.ts`, `qorHostInstallOutput.ts`, `qorHostReceiptVerify.ts`, `skillEnumeration.ts`, `FailSafe/extension/src/extension/embeddedRuntimeActivation.ts`, `FailSafe/extension/src/extension/installSkillsHandler.ts`, `FailSafe/extension/src/extension/bootstrapWorkspace.ts`.
+Shared modules it uses (not owned here): the embedded runtime modules under `FailSafe/extension/src/qorlogic/` (`embeddedRuntime.ts`, `embeddedRuntimeVerify.ts`, `embeddedReadiness.ts`, `embeddedStatus.ts`, `legacyInstalls.ts`, `skillBackups.ts`, `skillBackupFs.ts`, `runtimePathContribution.ts`), `FailSafe/extension/src/qorlogic/QorLogicSkillIngestor.ts`, `FailSafe/extension/src/qorlogic/hostLayouts.ts`, `qorHostInstallOutput.ts`, `qorHostReceiptVerify.ts`, `skillEnumeration.ts`, `FailSafe/extension/src/extension/embeddedRuntimeActivation.ts`, `FailSafe/extension/src/extension/installSkillsHandler.ts`, `FailSafe/extension/src/extension/bootstrapWorkspace.ts`.
 
 ## Customer job
 
@@ -17,7 +17,7 @@ A developer who governs work with the Qor-logic cycle wants FailSafe to run a kn
 ## Measurable value
 
 Metric: every artifact read through the adapter returns one of five explicit states instead of an indistinguishable empty value `FailSafe/extension/src/qorlogic/consumer/types.ts:9-10` (`Explicit artifact classification`).
-Metric: a Qor-logic process starts only from the bundled interpreter after its tree verifies against the runtime manifest `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:73` (`embedded-runtime-corrupt:`).
+Metric: a Qor-logic process starts only from the bundled interpreter after its tree verifies against the runtime manifest `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:85` (`embedded-runtime-corrupt:`).
 Baseline: how often an artifact is malformed or below the version floor in real workspaces is not measured (unverified).
 
 ## Why not simply ask an agent
@@ -27,27 +27,28 @@ An agent can run `pip install`, but it does not verify every file of the interpr
 ## API documentation
 
 `docs/integrations/INTEGRATION_DOCS_INDEX.md` has no row for the Qor-logic package or PyPI (unverified: searched the index for "qor-logic" and "PyPI" at c36b9ee2).
-The runtime is resolved from `<extension>/runtime` and its `MANIFEST.json`; the manifest's target must equal this host's target `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:71` (`embedded-runtime-target-mismatch`).
-In development mode an override directory is honored only outside every workspace folder `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:56` (`development mode needs`).
+The runtime is resolved from `<extension>/runtime` and its `MANIFEST.json`; the manifest's target must equal this host's target `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:83` (`embedded-runtime-target-mismatch`).
+In development mode an override directory is honored only outside every workspace folder `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:68` (`development mode needs`).
+The override is refused when its real path, or its launcher directory's, resolves into a workspace folder through a link, or when it is itself a link `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:56` (`embedded-runtime-override-inside-workspace`).
 
 ## Privileges and scopes
 
 Credential: none; FailSafe runs no pip and contacts no package index for Qor-logic `FailSafe/extension/src/qorlogic/embeddedRun.ts:72` (`not-the-embedded-interpreter`).
 The setting `failsafe.qorlogic.pythonPath` is deprecated and only a detection hint `FailSafe/extension/package.json:415` (`"markdownDeprecationMessage": "Ignored for governance`).
 The spawned interpreter is the verified embedded one, re-checked by the trusted-path rule on every spawn, with an argv array and no shell `FailSafe/extension/src/qorlogic/embeddedRun.ts:75` (`exe = checkPath(cmd, options.cwd)`).
-Every Qor-logic argv is `-I -B -X utf8`, built in one place `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:87` (`return [runtime.command, '-I', '-B', '-X', 'utf8', ...tail];`).
-The child environment drops every inherited `PYTHON*` variable and sets PR-1's isolation values `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:92` (`PYTHONSAFEPATH: '1',`).
+Every Qor-logic argv is `-I -B -X utf8`, built in one place `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:99` (`return [runtime.command, '-I', '-B', '-X', 'utf8', ...tail];`).
+The child environment drops every inherited `PYTHON*` variable and sets PR-1's isolation values `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:104` (`PYTHONSAFEPATH: '1',`).
 The artifact adapter is read-only by contract `FailSafe/extension/src/qorlogic/consumer/consumer-adapter.ts:7-8` (`Read-only by contract: the adapter never writes or repairs canonical`).
 
 ## Feature state
 
 | Capability | State | Symbol | Reached from | Test (depth) | Notes |
 |---|---|---|---|---|---|
-| embedded-runtime-resolution | main-unreleased | `resolveEmbeddedRuntime` `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:66` (`export async function resolveEmbeddedRuntime(`) | `FailSafe/extension/src/extension/main.ts:144` (`const spawner = await activateEmbeddedRuntime(context);`) | `FailSafe/extension/src/test/qorlogic/embeddedRuntime.test.cjs` (unit) | Rejects missing, target-mismatch and corrupt trees; never falls back |
+| embedded-runtime-resolution | main-unreleased | `resolveEmbeddedRuntime` `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:78` (`export async function resolveEmbeddedRuntime(`) | `FailSafe/extension/src/extension/main.ts:144` (`const spawner = await activateEmbeddedRuntime(context);`) | `FailSafe/extension/src/test/qorlogic/embeddedRuntime.test.cjs` (unit) | Rejects missing, target-mismatch and corrupt trees; never falls back |
 | isolated-embedded-spawn | main-unreleased | `createEmbeddedRun` `FailSafe/extension/src/qorlogic/embeddedRun.ts:60` (`export function createEmbeddedRun(`) | `FailSafe/extension/src/extension/embeddedRuntimeActivation.ts:58` (`export async function activateEmbeddedRuntime(`) | `FailSafe/extension/src/test/qorlogic/embeddedRuntime.test.cjs` (unit) | One activation spawner threaded to the invoker, ingestor, Console CLI runner and shadow-genome client |
 | runtime-readiness | main-unreleased | `createRuntimeReadiness` `FailSafe/extension/src/qorlogic/embeddedReadiness.ts:55` (`export function createRuntimeReadiness(`) | `FailSafe/extension/src/extension/bootstrapServers.ts:168` (`getQorLogicVerifier: async () => embeddedRuntimeStatus`) | `FailSafe/extension/src/test/roadmap/governanceReadiness.test.cjs` (unit) | Code Integrity exits and launch refusals are sticky for the activation `FailSafe/extension/src/qorlogic/embeddedReadiness.ts:35` (`const CODE_INTEGRITY_EXITS`) |
 | legacy-install-classification | main-unreleased | `classifyLegacyInstalls` `FailSafe/extension/src/qorlogic/legacyInstalls.ts:116` (`export function classifyLegacyInstalls(`) | `FailSafe/extension/src/qorlogic/embeddedStatus.ts:39` (`export function collectLegacy(`) | `FailSafe/extension/src/test/qorlogic/legacyInstallClassify.test.cjs` (unit) | Reads METADATA and receipts only; nothing is executed |
-| skill-backup-restore | main-unreleased | `backupReceiptFiles` `FailSafe/extension/src/qorlogic/skillBackups.ts:65` (`export function backupReceiptFiles(`) | `FailSafe/extension/src/qorlogic/QorLogicSkillIngestor.ts:158` (`const backup = backupReceiptFiles(this.workspaceRoot, host);`) | `FailSafe/extension/src/test/qorlogic/legacyInstallClassify.test.cjs` (unit) | Restore through `FailSafe/extension/src/extension/embeddedRuntimeActivation.ts:66` (`registerCommand('failsafe.qorlogic.restoreSkills'`) |
+| skill-backup-restore | main-unreleased | `backupReceiptFiles` `FailSafe/extension/src/qorlogic/skillBackups.ts:52` (`export function backupReceiptFiles(`) | `FailSafe/extension/src/qorlogic/QorLogicSkillIngestor.ts:158` (`const backup = backupReceiptFiles(this.workspaceRoot, host);`) | `FailSafe/extension/src/test/qorlogic/legacyInstallClassify.test.cjs` (unit) | Restore through `FailSafe/extension/src/extension/embeddedRuntimeActivation.ts:66` (`registerCommand('failsafe.qorlogic.restoreSkills'`) |
 | runtime-path-contribution | main-unreleased | `applyRuntimePath` `FailSafe/extension/src/qorlogic/runtimePathContribution.ts:14` (`export function applyRuntimePath(`) | `FailSafe/extension/src/extension/embeddedRuntimeActivation.ts:64` (`applyRuntimePath(context.environmentVariableCollection, runtime);`) | `FailSafe/extension/src/test/qorlogic/runtimePathContribution.test.cjs` (unit) | Prepends only the launcher directory |
 | version-floor-check | main-unreleased | `embeddedRuntimeStatus` `FailSafe/extension/src/qorlogic/embeddedStatus.ts:17` (`export function embeddedRuntimeStatus(`) | `FailSafe/extension/src/extension/bootstrapServers.ts:168` (`getQorLogicVerifier: async () => embeddedRuntimeStatus`) | `FailSafe/extension/src/test/qorlogic/embeddedRuntime.test.cjs` (unit) | Floor constant `FailSafe/extension/src/qorlogic/hostLayouts.ts:80` (`export const MIN_QOR_LOGIC_VERSION`) |
 | host-install-receipt-verification | main-unreleased | `verifyHostInstallReceipt` `FailSafe/extension/src/qorlogic/qorHostReceiptVerify.ts:96` (`export function verifyHostInstallReceipt(`) | `FailSafe/extension/src/qorlogic/QorLogicSkillIngestor.ts:114` (`const verified = verifyHostInstallReceipt(this.workspaceRoot, host);`) | `FailSafe/extension/src/test/qorlogic/qorHostReceiptVerify.test.ts` (unit) | A zero exit needs one positive "Installed N files to HOST" line whose N equals the verified receipt's file count `FailSafe/extension/src/qorlogic/QorLogicSkillIngestor.ts:118` (`install-output-receipt-count-mismatch`) |
@@ -56,7 +57,7 @@ The artifact adapter is read-only by contract `FailSafe/extension/src/qorlogic/c
 
 ## Inbound fields
 
-From the extension package: the runtime's `MANIFEST.json` (target, Python and Qor-logic versions, per-file digests) `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:73` (`problemPath(problems[0])`).
+From the extension package: the runtime's `MANIFEST.json` (target, Python and Qor-logic versions, per-file digests) `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:85` (`problemPath(problems[0])`).
 From the qor CLI: the "Installed N files to HOST" line and the host's install receipt with per-file SHA-256 `FailSafe/extension/src/qorlogic/qorHostInstallOutput.ts:10` (`const INSTALLED = /^Installed ([1-9][0-9]{0,5}) files to`).
 From an existing external install: the `Version:` line of `qor_logic-<v>.dist-info/METADATA`, read with a 64 KiB bound and never executed `FailSafe/extension/src/qorlogic/legacyInstalls.ts:28` (`const METADATA_MAX = 64 * 1024;`).
 From a spawn: the exit code and spawn error code, classified for Windows Code Integrity and launch refusals `FailSafe/extension/src/qorlogic/embeddedReadiness.ts:35-36` (`const LAUNCH_REFUSED_CODES`).
@@ -83,7 +84,7 @@ An `ok` artifact older than `maxAgeMs` becomes `stale` with its data kept `FailS
 
 ## Persisted artifacts
 
-Before each consented install the receipt-listed skill files, and the receipt itself as the last entry, are copied to `.failsafe/backups/qor-skills/<host>/<timestamp>/` `FailSafe/extension/src/qorlogic/skillBackups.ts:29` (`return path.join(workspaceRoot, '.failsafe', 'backups', 'qor-skills', host);`), with a `backup.json` of relative paths, sizes and digests `FailSafe/extension/src/qorlogic/skillBackups.ts:102` (`manifestSha256: manifestDigest(files)`).
+Before each consented install the receipt-listed skill files, and the receipt itself as the last entry, are copied to `.failsafe/backups/qor-skills/<host>/<timestamp>/` `FailSafe/extension/src/qorlogic/skillBackups.ts:29` (`return path.join(workspaceRoot, '.failsafe', 'backups', 'qor-skills', host);`), with a `backup.json` of relative paths, sizes and digests `FailSafe/extension/src/qorlogic/skillBackups.ts:92` (`manifestSha256: manifestDigest(files)`).
 The terminal PATH contribution holds only the runtime's launcher directory and is removed on deactivation `FailSafe/extension/src/qorlogic/runtimePathContribution.ts:14` (`export function applyRuntimePath(`).
 The adapter persists nothing; each envelope carries the source path, mtime and installed version as provenance `FailSafe/extension/src/qorlogic/consumer/types.ts:12-19` (`export interface ArtifactProvenance {`).
 
@@ -106,8 +107,8 @@ An unavailable runtime is reported once at activation `FailSafe/extension/src/ex
 
 Enforced: only the embedded interpreter is spawned; any other command is refused `FailSafe/extension/src/qorlogic/embeddedRun.ts:72` (`spawnError: 'not-the-embedded-interpreter'`).
 Enforced: an unverified runtime or a sticky policy state refuses every spawn site with `embedded-runtime-unavailable:<reason>` `FailSafe/extension/src/qorlogic/embeddedRun.ts:38` (`export function spawnerUnavailable(`).
-Enforced: a changed, extra, missing or linked runtime file rejects the runtime `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:73` (`embedded-runtime-corrupt:`).
-Enforced: a backup refuses receipt entries outside the host root, links and oversized files before any spawn, and a restore verifies containment, bounds, the exact file set and every digest before writing `FailSafe/extension/src/qorlogic/skillBackups.ts:208` (`export function restoreBackup(`).
+Enforced: a changed, extra, missing or linked runtime file rejects the runtime `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:85` (`embedded-runtime-corrupt:`).
+Enforced: a backup refuses receipt entries outside the host root, links and oversized files before any spawn, and a restore verifies containment, bounds, the exact file set and every digest before writing `FailSafe/extension/src/qorlogic/skillBackups.ts:195` (`export function restoreBackup(`).
 Enforced: a skill install succeeds only with a positive host-specific confirmation line and a verified receipt whose files lie under the host base and match their SHA-256 `FailSafe/extension/src/qorlogic/qorHostReceiptVerify.ts:88` (`sha256OfFd(fd) !== item.sha256`); an empty or missing receipt is refused `FailSafe/extension/src/qorlogic/qorHostReceiptVerify.ts:65` (`return { ok: false, error: 'install-receipt-missing' };`).
 Enforced: a below-floor version makes consumers see `unsupported` instead of data `FailSafe/extension/src/qorlogic/consumer/consumer-adapter.ts:57-61` (`is below the required minimum`).
 Advisory: `untested` never blocks a read `FailSafe/extension/src/qorlogic/consumer/types.ts:45-49` (`deliberately does NOT feed this`).
@@ -115,11 +116,11 @@ Not attested: the frozen version is an intended target, not a conformance pass `
 
 ## Failure, offline, stale and permission semantics
 
-Missing runtime: resolution rejects `embedded-runtime-missing` and nothing starts `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:56` (`embedded-runtime-missing`).
-Wrong platform: `embedded-runtime-target-mismatch` `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:71` (`embedded-runtime-target-mismatch`).
+Missing runtime: resolution rejects `embedded-runtime-missing` and nothing starts `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:68` (`embedded-runtime-missing`).
+Wrong platform: `embedded-runtime-target-mismatch` `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:83` (`embedded-runtime-target-mismatch`).
 Windows Code Integrity: exit 0xC0E90002 (unsigned or signed) becomes `blocked-by-policy`; EPERM, EACCES or UNKNOWN become `launch-refused`; both stay for the activation and stop further spawns `FailSafe/extension/src/qorlogic/embeddedReadiness.ts:35-36` (`const CODE_INTEGRITY_EXITS`).
 Bootstrap: an unavailable runtime fails the `embedded-runtime` step and defers skill ingestion `FailSafe/extension/src/extension/bootstrapWorkspace.ts:50` (`embedded governance runtime unavailable`).
-Offline: nothing needs a network; the runtime ships inside the extension `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:51` (`const fallback = path.join(o.extensionPath, 'runtime');`).
+Offline: nothing needs a network; the runtime ships inside the extension `FailSafe/extension/src/qorlogic/embeddedRuntime.ts:63` (`const fallback = path.join(o.extensionPath, 'runtime');`).
 Backup failure: an unwritable backup returns `skill-backup-failed` and the install does not start `FailSafe/extension/src/qorlogic/QorLogicSkillIngestor.ts:158` (`backupReceiptFiles`).
 Stale or no-op host install: a zero exit without exactly one positive confirmation line for the requested host is refused `FailSafe/extension/src/qorlogic/qorHostInstallOutput.ts:34` (`install-confirmation-missing-or-invalid`).
 Stale artifact: data is kept and the state says `stale` `FailSafe/extension/src/qorlogic/consumer/consumer-adapter.ts:26-27` (`artifact older than this downgrades to`).

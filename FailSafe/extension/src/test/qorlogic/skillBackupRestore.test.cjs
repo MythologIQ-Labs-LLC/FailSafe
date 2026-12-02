@@ -102,3 +102,20 @@ test('T2.8 round trip: the receipt is backed up and restored last, so the previo
   assert.deepEqual(classify('after'), { state: 'equal', version: '0.169.0' });
   assert.equal(skillOf(hb), '# v0.169.0 audit');
 });
+
+test('T2.8 a pre-existing backup directory with a planted link or file is refused; nothing is written outside', () => {
+  const now = new Date('2026-12-02T10:00:00.000Z');
+  const outside = fresh('bk-outside');
+  for (const kind of ['link', 'file']) {
+    const ws = fresh(`bk-${kind}`); install(ws, '# original');
+    const ts = path.join(ws, '.failsafe', 'backups', 'qor-skills', 'claude', '2026-12-02T10-00-00-000Z');
+    fs.mkdirSync(path.join(ts, 'skills'), { recursive: true });
+    if (kind === 'link') fs.symlinkSync(outside, path.join(ts, 'skills', 'qor-audit'), WIN ? 'junction' : 'dir');
+    else write(path.join(ts, 'skills', 'qor-audit', 'SKILL.md'), 'planted');
+    const r = backupReceiptFiles(ws, 'claude', now);
+    assert.equal(r.ok, false, kind);
+    assert.match(String(r.error), /^skill-backup-refused:/, kind);
+    assert.deepEqual(fs.readdirSync(outside), [], `${kind}: nothing written through the link`);
+    if (kind === 'file') assert.equal(fs.readFileSync(path.join(ts, 'skills', 'qor-audit', 'SKILL.md'), 'utf8'), 'planted');
+  }
+});

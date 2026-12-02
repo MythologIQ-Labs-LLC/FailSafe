@@ -226,3 +226,21 @@ test('T2.9 embeddedRuntimeStatus takes installed from the verified manifest and 
   assert.equal(embeddedRuntimeStatus({ ...rt, qorLogic: '0.30.0' }, verifiedReadiness().snapshot()).meetsFloor, false);
   assert.equal(compareVersions('0.176.1', '0.31.1'), 1);
 });
+
+test('T2.3 an override that reaches a workspace runtime through a link is refused and contributes no PATH', async () => {
+  const ws = fs.mkdtempSync(path.join(os.tmpdir(), 'fs-ert-ws-')); made.push(ws);
+  const inWs = mk({ base: ws });
+  const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'fs-ert-link-')); made.push(outside);
+  const direct = path.join(outside, 'runtime-link');
+  fs.symlinkSync(inWs.root, direct, process.platform === 'win32' ? 'junction' : 'dir');
+  const viaParent = path.join(outside, 'ext-link');
+  fs.symlinkSync(inWs.ext, viaParent, process.platform === 'win32' ? 'junction' : 'dir');
+  for (const override of [direct, path.join(viaParent, 'runtime')]) {
+    const opts = { extensionPath: outside, mode: 'development', env: { FAILSAFE_EMBEDDED_RUNTIME_DIR: override }, workspaceFolders: [ws] };
+    await assert.rejects(resolveEmbeddedRuntime(opts), /^Error: embedded-runtime-override-inside-workspace/, override);
+  }
+  const { applyRuntimePath } = require(path.join(EXT, 'out', 'qorlogic', 'runtimePathContribution.js'));
+  const env = new Map([['PATH', 'stale']]);
+  applyRuntimePath({ prepend: (k, v) => env.set(k, v), delete: (k) => env.delete(k) }, undefined);
+  assert.equal(env.has('PATH'), false, 'an unresolved runtime contributes nothing to PATH');
+});
