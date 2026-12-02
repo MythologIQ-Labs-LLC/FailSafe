@@ -4666,3 +4666,24 @@ The rule change was verified against the attack it targeted, but not against the
 None by the Judge, who may not edit plans. Required: amend V36-V37 as iteration 18 and re-run /qor-audit.
 
 ---
+
+## Failure Entry #404
+
+**Date**: 2026-12-02T23:41:09Z
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 18 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter18.md; ledger Entry #1091)
+**Failure Mode**: COMPLEXITY_VIOLATION (a mutation declared against rows another mechanism already satisfies)
+
+### What Failed
+Iteration 18 added two independent acceptance paths for receipts written under another spelling of the workspace: an ASCII-insensitive raw prefix and a canonical fallback (rebase (ii)). Its mutation M10 (raw prefix made ordinal) named the positive-control rows (p1) and (q1) as rows that must turn red. They cannot: (p1) builds every target from the root's own spelling, and (q1) receipts of existing files are accepted by the canonical fallback. With the plan's own rule that a named row that stays green fails the mutation check, the test plan is unsatisfiable.
+
+### Why It Failed
+The mutation list was written from the intent of each rule, not from which rows depend on that rule alone once overlapping mechanisms exist.
+
+### Pattern to Avoid
+- For each mutation, name only rows whose outcome depends on that mechanism alone; when two mechanisms overlap, either remove one or name the row where only the mutated one applies (here an absent file).
+- Prototype the mutation against the named rows before declaring them.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: re-target or remove M10 (and the redundant raw fold) as iteration 19 and re-run /qor-audit.
+
+---

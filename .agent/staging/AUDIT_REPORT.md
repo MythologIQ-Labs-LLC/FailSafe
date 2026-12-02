@@ -1,224 +1,190 @@
 # AUDIT REPORT
 
-**Date**: 2026-12-02T23:26:34Z
-**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 17, sha256 c6468a83d90cc5c0c374f1b2944fae78375d34ff665957ce9dcf680882aca4f8)
-**Baseline**: branch `feat/463-pr2-embedded-consumption`, HEAD 4427f8aa. The iteration-17 commit touches only the plan, `pr2-plan-iter16.md` and the plan gate files. No file under `FailSafe/` changed.
-**Prior**: iteration 16 (07c55a8e..., preserved at `pr2-plan-iter16.md`, which matches), audit VETO #1089 (`AUDIT-PR2-PLAN-iter16.md`, Shadow Genome #402)
+**Date**: 2026-12-02T23:41:09Z
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 18, sha256 a1adee16cc5c4b4427e4d81737a3de2735ddb380efaf439c8806f9c1707e96ad)
+**Baseline**: branch `feat/463-pr2-embedded-consumption`, HEAD 7d3db883. The iteration-18 commit touches only the plan, `pr2-plan-iter17.md` and the plan gate files. No file under `FailSafe/` changed.
+**Prior**: iteration 17 (c6468a83..., preserved at `pr2-plan-iter17.md`, which matches), audit VETO #1090 (`AUDIT-PR2-PLAN-iter17.md`, Shadow Genome #403)
 **Session**: `2026-12-02T0315-a147ec`
 **Risk Grade**: L3
-**Mode**: solo, fresh-context independent Judge. I did not write the plan or any earlier audit, implementation or seal.
+**Mode**: solo, independent Judge. I did not write the plan or any implementation or seal. I audited iteration 17 (#1090).
 
 ## Verdict: VETO
 
-Two grounds (V36, V37).
+One ground (V38, coverage-gap).
 
-V33-V35 are closed:
-- I rebuilt the prototype from the iteration-17 text (ordinal canonical prefix with an ASCII-insensitive drive letter, ASCII-only fold below the root, ordinal raw prefix in step (1), returned `examined` path, the (1b) name rule and `scope`).
-- It refuses every prior vector. It also refuses the U+212A/U+212B/U+2126 sibling attack at step (4) and the raw sibling spelling at step (1).
-- With iteration 16's folded comparison restored as a mutant, the same rows pass.
+The security design of iteration 18 holds. V36 and V37 are closed:
+- Every restore path is now built from the raw host base, and `hostRootFor` is removed.
+- The raw root prefix is ASCII-insensitive on `win32`, while the canonical step (4) stays ordinal.
+- `rebase` maps prior-session receipts to root-relative keys and fails closed.
+- The remainder below the canonical root is compared ordinally and refuses `case-mismatch`.
 
-Two problems remain, both in how the new prefix and fold rules meet the sites:
-- **V36**: restore destinations are still built from the canonical `hostRoot`, but S5 checks them against the raw workspace root under an ordinal rule. Every restore therefore refuses whenever the VS Code spelling of the workspace differs from its canonical spelling in anything but the drive letter: an ASCII case variant, a junctioned root, an 8.3 alias or `subst`. This is undisclosed, and the plan text contradicts itself about which string S5 writes.
-- **V37**: the stated invariant "ASCII fold is a strict subset of NTFS `$UpCase`, so it never declares equal two names NTFS keeps distinct" is false on Windows. An unelevated user can mark a directory case-sensitive. A volume-GUID junction `.claude` into its case twin `.CLAUDE` then passes all five steps, and the write lands at an in-workspace path the engine never evaluated. I reproduced this.
+My prototype of the iteration-18 text refuses every earlier vector. It also refuses every attack I could build against the new insensitive raw prefix and against `rebase`. The positive controls (p1)-(p4), (q1)-(q3) and (s) behave as the plan says.
+
+The one problem is in the test plan. Mutation M10 names only rows that cannot turn red. N90 (line 145, and T2.21 line 318) states that "a named row that stays green fails the mutation check". So the plan as written cannot be implemented without deviating from it. This is the V35 class.
 
 ## Preflight
 
 - **Plan hash and gate**:
-  - The committed plan blob has sha256 c6468a83..., which matches. It has LF line endings and is ASCII only.
-  - `pr2-plan-iter16.md` has sha256 07c55a8e..., which matches.
-  - Gate `plan-iter18.json` (numbered by write count) records `iteration: 17`, `plan_sha256` c6468a83... and `supersedes_plan_sha256`.
-- **Iteration-16 text preserved**: `diff` against `pr2-plan-iter16.md` changes 10 hunks:
+  - The committed plan has sha256 a1adee16..., which matches. It has LF line endings and is ASCII only.
+  - `pr2-plan-iter17.md` has sha256 c6468a83..., which matches.
+  - Gate `plan-iter19.json` records `iteration: 18` and `plan_sha256` a1adee16....
+- **Iteration-17 text preserved**: `diff` against `pr2-plan-iter17.md` changes 12 hunks:
   - the header;
-  - the boundaries sentence (line 19, one clause appended);
-  - history lines 133-139 (new);
-  - LD14 (line 210, codes added);
-  - LD15 (line 211: N86 (6a) clause, the S3/S4-post pointer, and the V33 supersession note replacing "compare case-insensitively");
-  - LD18 (line 214);
-  - three Affected Files rows;
-  - T2.21 (line 312);
-  - D3 (line 325).
+  - history lines 140-145 (new);
+  - LD5 (line 170);
+  - LD14 and LD15 (lines 216-217);
+  - LD18 (line 220);
+  - Affected Files rows 251 and 269;
+  - docs row 292;
+  - T2.21 (line 318);
+  - D3 (line 331);
+  - Not claimed (line 334);
+  - FEATURE_INDEX descriptor (line 371).
 
   No requirement, refusal code, test row or owner requirement was dropped. These all still stand:
-  - write authorization through the engine for every destination (LD14-LD16);
+  - write authorization for every destination;
   - fail-closed verdicts;
   - `rel` never decides;
   - the restore guarantees;
   - the TOCTOU boundaries;
-  - the machine-state rule for `subst`;
+  - the machine-state rule;
   - N59.
 - **Host**: Windows 11 (10.0.26300), Node 24.19.0, unelevated.
-  - `fs.symlinkSync` with `file` and `dir` returns `EPERM`.
-  - Junctions and hard links need no privilege.
-  - 8.3 names are generated on C:.
-  - `fsutil file setCaseSensitiveInfo <empty dir> enable` succeeds unelevated.
+  - `file` and `dir` symlinks return `EPERM`.
+  - Junctions, hard links and 8.3 names are available.
+  - `fsutil file setCaseSensitiveInfo` succeeds on an empty directory and refuses a non-empty one (0x91).
 
-## Prototype results (scratchpad `audit17/proto17.cjs`, `attack17.cjs`, `j.cjs`, `cs.cjs`, `substroot.cjs`)
+## Prototype results (scratchpad `audit18/proto18.cjs`, `attack18.cjs`, `subst18.cjs`)
 
-The prototype implements LD18 steps (1), (1b), (2)-(5) and the prefix and name-fold rules literally. Mutant switches restore iteration 16's folding in step (4) or step (1), drop the name rule, drop `scope`, or swap `.native` for `fs.realpathSync`.
+The prototype implements LD18 as written for iteration 18:
+- step (1), `scope` and `rebase` (i) use the raw prefix rule;
+- step (1b) is the name rule;
+- steps (2)-(3);
+- step (4) uses the ordinal canonical prefix and the ordinal remainder, refusing `case-mismatch` (with `onDisk`) or `redirected`;
+- `rebase` (ii) uses the `.native` canonical path.
 
-| Vector | Result (spec) | Mutant |
+Mutant switches cover M1, M6, M7, M8, M9, M10, M11, M12 and M13.
+
+| Vector | Spec result | Mutant |
 |---|---|---|
-| control file / new-file; drive-letter case variant of the root | pass | - |
-| (a) file symlink, (b) dir symlink | `EPERM`, skip (V35 closed) | - |
-| (c) junction; (i) case variant of (c); (e) dangling junction | `link-in-chain` | - |
-| (d) volume-GUID junction (new-file, file, dir) | `outside-root` at step (4) | `realpathSync`: **pass** |
-| (f) hard link | `hardlinked` | - |
-| (g) volume-GUID junction to an 8.3-spelled outside dir (`lstat` plain dir, JS realpath in-workspace) | `outside-root` at step (4) | `realpathSync`: **pass** (N83 holds) |
-| (j) KELVIN / ANGSTROM / OHM sibling via volume-GUID junction (same leaf name) | `outside-root` at step (4) | iteration-16 folded step (4): **pass** (all three) |
-| (j) S2 source spelled through the KELVIN / ANGSTROM / OHM sibling | `outside-root` at step (1) | folded step (1): pass, but `examined` is the in-workspace path |
-| dotless i, dotted I, long s, fullwidth, NFC/NFD, combining mark, sharp s, ligature siblings | `outside-root` at steps (1) and (4) | folded mutants also refuse (JS-unequal) |
-| (k)-(m): `b.md:evil`, `b.md::$DATA`, `hl.md:evil` on a hard-linked file, `NUL`, `nul.txt`, `con.txt`, `COM1`, `LPT<U+00B9>`, `com<U+00B2>.md`, `CONIN$`, `CONOUT$.x`, `x.`, `x `, `NUL .txt`, `AUX`, `prn.tar.gz` | `unsafe-name` | name rule removed: `hl.md:evil` **passes** |
-| `CONSOLE`, `COM10`, `COM0` | pass (not reserved) | - |
-| `.claude::$INDEX_ALLOCATION\...` | `outside-root` (scope) | - |
-| (n) `<ws>\src\x` with scope = host base; `.claude2` sibling of scope; scope == target; scope outside root | `outside-root` | `scope` removed: pass |
-| `..` resolving outside; `..` staying inside | `outside-root`; pass with `examined` free of `..` | - |
-| `\\?\`-form root with raw targets; UNC (`\\localhost\C$`) root; subst root `W:` (both letter cases); junction root; 8.3 root | pass for targets built from the raw root; volume-GUID and ordinary junctions under them still refuse | - |
-| `\\?\` vs plain spelling mixed between root and target | `outside-root` (fail-safe) | - |
-| **S5 target built from the canonical `hostRoot`, with root = an ASCII case variant / junction / 8.3 alias / subst letter** | **`outside-root` at step (1), for every legitimate restore** (V36) | - |
-| **case-sensitive `ws\` holding a real `.CLAUDE` and a volume-GUID junction `.claude` -> `ws\.CLAUDE`** | **pass**; `.native` = `ws\.CLAUDE\skills` (V37) | - |
+| All iteration-17 rows ((a)-(n), the KELVIN, ANGSTROM and OHM siblings, the other Unicode look-alikes, `\\?\` and UNC roots, scope edge cases) | unchanged from audit #1090 | M1, M6, M7, M8 and M9 bite as before |
+| Raw prefix: root `<t>\desk`, target `<t>\DESK-evil\...`; root `ws`, target `WSX\...` | `outside-root` (step (1) needs a separator after the prefix) | - |
+| Case-sensitive parent holding `ws` (the root) and `WS` (a twin): target or receipt entry spelled through `WS` | pass, acting on `...\ws\...` (bytes read: the in-root file, never the twin) | M10: `outside-root` |
+| The same, for a file that exists only in the twin | `exists: false` (S2 skip, S3/S4-post `missing-write`, `verifyEntry` entry failure); the twin is never read | - |
+| Root `<t>\<U+00C5>ng\ws`, receipt spelled `<U+00E5>ng` (NTFS-equal) | pass via `rebase` (ii) | - |
+| Root containing ASCII `k` or `A`-ring, receipt spelled through a KELVIN or ANGSTROM sibling | `outside-root` at `rebase` | M7: pass |
+| (p1) case-variant root, (p2) junction root, (p3) 8.3 root, (p4) `subst W:` root: raw-built S1 and S5 targets | pass | **M10: still pass (all four)**; M11: (p2), (p3), (p4) `outside-root`, (p1) pass |
+| (q1) receipt in an ASCII-case-variant root spelling, file present | pass (via `rebase` (i)) | **M10: still pass, via `rebase` (ii)** |
+| (q1) the same, listed file absent | `exists: false` | M10: `outside-root` (the only row M10 turns red) |
+| (q2) receipt spelled through a junction, `subst W:` or the 8.3 alias; the session opens the canonical spelling | pass via (ii) | M12: `outside-root` |
+| (q3) the `subst`-spelled receipt after the mapping is removed | `outside-root` (fails closed) | - |
+| `rebase` attacks: an outside junction to an outside directory; another volume (`D:`); the root itself; an ADS spelling; an in-root volume-GUID junction to an outside target | refused (`outside-root`, or `hardlinked` at step (3) when the outside file is hard-linked) | - |
+| `rebase` (ii) through an outside junction into the host base, or a `\\?\Volume{...}` spelling of an in-root file | pass, acting on the in-root canonical path | - |
+| `rebase` (ii) whose old spelling dissolves into `ws\src2` (outside the host base) | `outside-root` (scope) | - |
+| `rebase` (ii) whose old spelling crosses the in-root ordinary junction `.claude\jn2` -> `.claude\other` | pass on `.claude\other\SKILL.md` (the current spelling through `jn2` refuses `link-in-chain`); N93 | - |
+| (o) case-sensitive workspace, volume-GUID junction `.claude` -> `.CLAUDE`, `.failsafe` -> `.FAILSAFE`, at kinds `new-file` and `dir` | `case-mismatch` | M13: pass |
+| (r) user-made `.Claude` in an ordinary workspace | `case-mismatch`, `onDisk` `.Claude\skills\x\SKILL.md` (for an absent deeper target, the nearest component `.Claude\skills`) | M13: pass |
+| (s) standard layout, including a lower-case drive-letter root | pass | - |
 
 Cleanup:
-- All probe trees, junctions, hard links and the case-sensitive directories were created under `scratchpad\audit17\` and removed.
-- One `subst W:` mapping was created after checking that `W` was not a volume and was absent from `subst`, `Get-PSDrive` and `net use`. It was removed in `finally`.
-- The owner's `Q:` was untouched before and after.
+- Every probe tree, junction, hard link and case-sensitive directory was created under `scratchpad\audit18\` and removed.
+- One `subst W:` was created after checking that `W` was not a volume and was absent from `subst`, `Get-PSDrive` and `net use`. It was removed in `finally` before (q3) ran.
 
-## Grounds
+## Ground
 
-### V36 (specification-drift): S5 checks canonical restore destinations against the raw root under an ordinal prefix, so restore refuses in any non-canonically spelled workspace
+### V38 (coverage-gap): mutation M10 names only rows that stay green, so N90's mutation check cannot pass
 
-The plan specifies three things that conflict:
-- **LD5 (line 164)**: `planRestore` "returns each absolute destination `path.join(hostRoot, ...rel.split('/'))`".
-- **LD15 "Canonicalization" (line 211)**: `hostRootFor` (`skillBackups.ts` lines 36-37) uses `fs.realpathSync.native`. Today's `destinationsOf`, `restoreBackup` and `writeRestored` (lines 196-243) build every destination, `makeDirs` base and temporary path from that canonical `hostRoot`. LD18 keeps this explicitly: "its parent (`dir`) again at each level of `makeDirs(hostRoot, ...)`" (line 214).
-- **LD18 (line 214)**:
-  - `root` is "the raw workspace root as VS Code reports it, at every site".
-  - `scope` is "a raw absolute path the site builds with `path.join(root, ...)`".
-  - Step (1) requires the resolved target to start with the resolved raw root "under the prefix rule", which is ordinal except for the drive letter.
-  - "Every site performs its read, `lstat`, open, `mkdir`, write or rename on exactly the returned `path`".
+T2.21 (line 318) says "(M10) iteration 18, V36: the raw prefix compared ordinally on `win32` (iteration 17's rule): the (p1) rows at S1-S6 and the (q1) rows". N90 (lines 145 and 318) says "a named row that stays green fails the mutation check".
 
-Taken literally, S5 calls `checkContained(<raw root>, path.join(<canonical hostRoot>, rel), 'file', path.join(<raw root>, base))`. Measured on this host:
-- With root = the same workspace spelled `...\DESK\ws` (on disk `desk`), a junction to it, its 8.3 alias, or `W:\ws` after `subst`, every restore destination refuses `outside-root` at step (1), which maps to `skill-restore-refused:destination-outside-host-root`.
-- The same targets built from the raw root pass.
+Measured with the iteration-18 prototype and M10 applied:
+- **(p1)**: every S1-S6 target is built with `path.join(root, ...)` from the case-variant root itself, so the raw prefix matches ordinally. The fake spawner's receipt carries the same spelling, because the child's base is `QORLOGIC_PROJECT_DIR = workspaceRoot`. So M10 cannot affect any (p1) row: backup, install and restore all still succeed.
+- **(q1)**: when `rebase` (i) fails ordinally, `rebase` (ii) canonicalizes the existing receipt-listed file and finds it under `canonical(root)`. The row still backs up, verifies and reinstalls.
+- **The only row that turns red under M10** is a case-variant receipt entry whose file is absent:
+  - spec: `exists: false`, which gives S2 skip and S3/S4-post `skill-install-missing-write`;
+  - M10: `outside-root`, which gives `outside-host-root` or `skill-install-redirected-write`.
 
-VS Code reports the folder as it was opened (`code .` after `cd c:\users\...`, a recent-list entry, an 8.3 `TEMP`-derived path, the owner's `Q:` mapping). An ASCII case variant is ordinary on Windows.
+  The plan names no such row.
 
-The iteration-16 step (1) (`path.win32.relative`) tolerated the case variant. N78 (lines 130, 286, 328) discloses only that `subst`, mapped and 8.3 workspaces "may have restore or install refused in enforce mode (the engine compares the raw workspace spelling ...)". This refusal is broader:
-- it comes from the primitive, so it fires in every governance mode;
-- it covers ASCII case variants and junctioned roots, which the plan does not disclose.
+Consequences:
+- The implementer must either record a failed mutation check (D4 and the implement record cannot be completed as written) or deviate from the plan.
+- It also shows that the ASCII-insensitive raw prefix is load-bearing only for absent files, because `rebase` (ii) already accepts case-variant receipts of existing files.
 
-The plan is also self-contradictory about which string S5 writes: `makeDirs(hostRoot, ...)` and `path.join(hostRoot, rel)` (canonical) against "exactly the returned `path`" (`examined`, the raw root's spelling). That is the V33 class of "site acts on a different string than the one examined", left open at the one site that still uses a canonical base.
+Required (T2.21, line 318, and history line 142 as needed). Either:
+1. Re-target M10 at rows where the raw fold is the only acceptance path:
+   - a (q1) variant at S2 source whose case-variant receipt lists an absent file (expect the skip, or no backup entry);
+   - the same at S3/S4-post (expect `skill-install-missing-write:<rel>`, while M10 gives `skill-install-redirected-write:<rel>`).
 
-The same rule also causes a smaller, also undisclosed, over-refusal for receipt-derived paths:
-- A receipt's `files[].path` is written by the child with `QORLOGIC_PROJECT_DIR = workspaceRoot` (`QorLogicSkillIngestor.ts` line 167, `qor/hosts.py` `_scoped_base`), so it carries the root spelling of the session that installed.
-- In a later session that opens the same folder with a different ASCII case, S2 sources refuse `skill-backup-refused:outside-host-root`, and `verifyHostInstallReceipt` refuses `install-receipt-integrity-failed` (`within` and `verifyEntry` now ordinal).
-- So the reinstall is blocked, and the readiness panel reports an integrity failure for a receipt it accepts today.
-
-Required:
-1. **LD5 (line 164), LD15 (line 211) and LD18 S5 (line 214)**:
-   - State that every restore destination, the `makeDirs` base, the temporary sibling and the rename target are built from the raw host base `path.join(workspaceRoot, layout.base)`, not from `hostRootFor`'s canonical value.
-   - Make S5 act on the returned `path` only.
-   - State what remains of `hostRootFor` (nothing that builds a path).
-2. **Over-refusal disposition**: choose one, state it, and test it.
-   - (a) On `win32`, step (1) and `within` compare the raw root prefix with the ASCII-only fold, still ordinal for non-ASCII and still drive-insensitive. This is safe because step (1) only selects the remainder, the site acts on `examined` in the root's spelling, and step (4) decides containment ordinally on canonical paths.
-   - (b) Keep the ordinal raw prefix, and extend N78 (lines 286 and 328) to state that a workspace opened under a spelling other than its canonical one (case, junction, 8.3, `subst`, mapped) has restore refused in every mode, and that a receipt written under another spelling refuses backup and receipt verification. Give the remedy.
-3. **T2.21 (line 312)**: add a positive control row per site with the root opened through an ASCII case variant and through a junction. Each must pass (option 2(a)), or refuse with the disclosed code (option 2(b)). Today's matrix runs only where raw equals canonical and cannot see this.
-
-### V37 (security-l3): the ASCII fold below the root equates names that a case-sensitive NTFS directory keeps distinct, so a write lands on an unevaluated in-workspace path
-
-LD18 (line 214) states that on `win32` the remainder below the root is compared after folding ASCII `a`-`z`, and that "this is a strict subset of the NTFS `$UpCase` equivalences, so it never declares equal two names NTFS keeps distinct". That holds only for case-insensitive directories. Windows supports per-directory case sensitivity (`FILE_CASE_SENSITIVE_DIR`), settable on an empty directory by its owner without elevation.
-
-Reproduced on this host, unelevated (`audit17/cs.cjs`):
-1. Create `ws\` empty and run `fsutil file setCaseSensitiveInfo ws enable` (succeeds).
-2. Create `ws\.CLAUDE\skills`, then the junction `ws\.claude` -> `\\?\Volume{<C: GUID>}\...\ws\.CLAUDE`. Both coexist, and `lstat` reports `.claude` as a plain directory.
-3. `checkContained(ws, ws\.claude\skills\SKILL.md, 'new-file', ws\.claude)` returns `ok`, `path: ...\ws\.claude\skills\SKILL.md`:
-   - step (4)'s `.native` is `ws\.CLAUDE\skills`;
-   - it is ordinally under `canonRoot`;
-   - its remainder `.CLAUDE\skills` ASCII-folds equal to the raw `.claude\skills`.
-
-The write that follows lands in `ws\.CLAUDE\skills\SKILL.md`, a different directory entry that the engine was never asked about. The same works below any directory the attacker creates fresh: `.claude` on a first install, a skill directory, or a backup timestamp directory. It does not leave the workspace. It does break R1/LD14's guarantee that every write is the evaluated destination, and LD18's own claim that step (4) "refuses every redirection". T2.21 has no row for it.
-
-Required:
-1. **LD18 name fold (line 214)**: either
-   - compare the remainder below the canonical root ordinally on `win32` too (as on `darwin`): a case-only difference refuses, fail-safe, and an on-disk spelling that differs from FailSafe's (for example a user-made `.Claude`) is disclosed with the remedy; or
-   - fold only after proving that no examined directory has the case-sensitive attribute, stating how this is queried read-only.
-
-   Either way, remove or correct the "strict subset" sentence.
-2. **T2.21 (line 312)**: add row (o):
-   - at S1-S6, a case-sensitive directory (created empty under the test's temporary root) holding a case twin reached through a volume-GUID junction;
-   - each expects `redirected`;
-   - skip only off `win32`, or when `setCaseSensitiveInfo` is refused (recorded);
-   - plus the mutation "ASCII fold below the root", which turns these rows red.
+   Remove (p1) and the file-present (q1) rows from M10's list. Or:
+2. Drop the raw-prefix fold and M10. `rebase` (ii) carries the case-variant migration for existing files, and an absent file under another spelling fails closed. State the resulting codes in (q1).
 
 ## Verified (no ground)
 
-- **V33 closed**:
-  - The step (4) prefix is ordinal on exact code units, with only the drive letter ASCII-insensitive.
-  - `isWithinFolded` survives only in S7 (inverse use, refusal on a false inside).
-  - Step (1) applies the same rule to the raw target and returns `examined = path.join(r, rel)`, which contains no `.` or `..` (N87 closed).
-  - `within` (line 29) is on the prefix rule.
-  - The KELVIN, ANGSTROM and OHM siblings are distinct NTFS directories (measured) and are refused at step (4) and at step (1). The iteration-16 folding mutant passes them, so the (j) rows and the "case-folded root-prefix comparison in step (4)" mutation are meaningful.
-  - Dotless i, dotted I, long s, fullwidth, NFC/NFD, combining marks, sharp s and the `ff` ligature are distinct NTFS names, refused under the spec and under the mutants.
-  - Root forms:
-    - a mixed-case drive letter passes;
-    - a `\\?\` root canonicalizes to the drive form (`.native` strips the prefix), and raw-built targets pass;
-    - a UNC admin-share root canonicalizes to `\\localhost\C$\...`, and raw-built targets pass;
-    - junction, 8.3 and `subst` roots are absorbed by `canonical(root)`, with only V36 for canonically built targets;
-    - mixing `\\?\` and plain spellings between root and target refuses.
-- **Scope**: strictly-under on resolved paths; scope equal to the target, scope outside the root, a scope-prefix sibling (`.claude2`) and row (n) all refuse; a scope spelled with `..` is resolved first.
-- **(1b)**: ADS, `::$DATA`, `$INDEX_ALLOCATION`, the reserved names with superscript digits and extensions, and trailing dot or space refuse `unsafe-name` before any `lstat`; `CONSOLE`, `COM10` and `COM0` pass. The name-rule-removed mutant passes `hl.md:evil` on a hard-linked file. The (k)-(m) rows are feasible unelevated, and `relIsSafe` (`skillBackups.ts` lines 123-126) admits `skills/x:s/SKILL.md`, so the S5/S6 rows reach the primitive.
-- **V34 closed**:
-  - (a) S3/S4-post at LD15 step (8), kind `file`, scope the host base, after `verifyHostInstallReceipt` and the set comparison. Every reason, plus absent, maps to a code, and all six codes are in LD14 (line 210).
-  - (b) `scope` on S1, S2, S3, S5 and S6. The backup `rel` comes from the returned path against the raw host base, and `planBackup` also refuses a `..` `rel`.
-  - (c) `loadReceipt` and `verifyEntry` call the primitive with `root` = workspace and scope = host base. Refusals keep `install-receipt-integrity-failed` and the `invalid location` throw; absent keeps `install-receipt-missing` or the entry failure; the returned path is opened and added to `seen`; no realpath remains in the file.
-- **N84**: `makeDirs(..., onLevel)` runs the primitive after each created or accepted level and stops on `false`. `onAfterMkdir` fires from `onLevel`, with an intermediate-level row per site.
-- **N86**: S3/S4 kind `file`, with absent returning `exists: false`. A `dir`-kind file refuses `not-a-directory`. Step (6a) refuses `destination-set-changed` when `exists` differs per `destinationKey`, and it has an S3 row.
-- **S7**: `canonical` and `isWithinFolded` only.
-- **T2.21 feasibility unelevated**:
-  - (c), (d), (e)-junction, (f), (g) (volume-GUID junction to an 8.3-spelled target: `lstat` plain directory, JS realpath in-workspace, `.native` outside), (i), (j), (k)-(m) and (n) are all creatable.
-  - (b) skips `EPERM`, recorded (V35 closed), with (c) as never-skip junction coverage.
-  - (h) is S7-only.
-  - The `subst` letter procedure is sound: measured with `W:` and removed in `finally`.
-- **Mutations**: `realpathSync` for `.native` turns (d) and (g) red. Folded step (4) turns (j) red at every site. The name rule removed turns (k)-(m) red. `scope` removed turns (n) red. Folded step (1), see N90.
-- **Razor and docs**: `containment.ts` is raised to 160 and disclosed (lines 139, 214, 245); every function stays within 40 lines and nesting 3.
-- **D3** (line 325) binds `AUDIT-PR2-PLAN-iter17.md` and iteration 17.
-- **Owner requirements and earlier acceptance criteria are unchanged.** N59 is documented (lines 109, 211, 286, 328), "owner confirmation pending, not blocking" (line 138), and does not block.
+- **V36 closed**:
+  - LD5 (line 170), LD15 (line 217) and LD18 S5 (line 220) build every restore destination, the `makeDirs` base, the temporary sibling `<returned path>.failsafe-restore-*` and the rename target from `path.join(root, layout.base)`. Every site acts only on the returned path. `hostRootFor` is removed; its one remaining mention, in the iteration-15 history at line 217, is explicitly superseded in the same paragraph.
+  - The insensitive raw prefix cannot be exploited:
+    - it requires a separator after the prefix (`DESK-evil` and `WSX` refuse);
+    - it is ordinal for every non-ASCII code unit (the KELVIN, ANGSTROM and OHM spellings refuse);
+    - its only effect is to choose `rel`, and `examined` is in the root's own spelling, so a twin in a case-sensitive parent is never read or written;
+    - step (4) still decides containment ordinally on canonical paths.
+  - `rebase` (ii) accepts only a `.native` path under `canonical(root)`. Any failure, `ENOENT` included, is `outside-root`, mapped to the existing codes: S2 `outside-host-root`, `verifyEntry` `invalid location` (hence `install-receipt-integrity-failed`), S3/S4-post `skill-install-redirected-write`. (q3) fails closed as stated.
+  - Membership is decided on `destinationKey` of the returned path.
+- **V37 closed**:
+  - The remainder is ordinal on every platform, and the false "strict subset" sentence is removed.
+  - `cs.cjs` (row (o)) now refuses `case-mismatch` at `new-file` and `dir` kinds and for both `.CLAUDE` and `.FAILSAFE`. Under M13 it passes, so the mutation bites. (r) refuses with `onDisk`, and (s) passes.
+  - The over-refusal is disclosed in `qor-logic-consumer.md` (line 292) and Not claimed (line 334), with its remedy.
+  - `case-mismatch` is checked only after the canonical prefix holds, so `onDisk` is always a workspace-relative remainder and cannot leak an outside path. On `win32`, neither `rel` (step (1b)) nor an NTFS name can contain `:`, so the code splits unambiguously there (POSIX: N94). No source consumer parses these codes; `embeddedRuntimeActivation.ts` line 119 only displays them.
+- **Mutations other than M10**:
+  - M1: (d) and (g) turn red.
+  - M2: (d), (g), (j) and (o) turn red with step (4) removed.
+  - M6: (j) turns red at step (4).
+  - M7: the (j) S2 source and S3/S4-post rows turn red; for the receipt-verifier row see N96.
+  - M8: (k)-(m) turn red.
+  - M9: (n) turns red; for the receipt-verifier row see N96.
+  - M11: the S5 rows of (p2), (p3) and (p4) turn red.
+  - M12: (q2) turns red.
+  - M13: (o) and (r) turn red.
+  - M3, M4 and M5 are unchanged from iteration 17.
+- **Feasibility without admin**:
+  - (o): `fsutil` works on an empty, test-created directory, and the attribute is removed with it.
+  - (p1)-(p3), (q1)-(q3), (r) and (s) need no privilege.
+  - (p4) and the `subst` half of (q2)/(q3) follow the free-letter rule. I measured them with `W:`, removed in `finally`.
+- **Notes from #1090**:
+  - N88 not adopted, with a reason (inside the declared TOCTOU limitation), which is acceptable.
+  - N89 adopted: `seen` is keyed on `destinationKey`.
+  - N90 adopted, apart from V38.
+  - N91 adopted (line 371).
+  - N92 out of scope.
+- **Other checks**:
+  - The Razor limits are unchanged: `containment.ts` at most 160 lines with `rebase` and `case-mismatch`, which is plausible (the prototype is about 120 dense lines); `qorHostReceiptVerify.ts` at most 140 lines.
+  - D3 (line 331) binds `AUDIT-PR2-PLAN-iter18.md` and iteration 18.
+  - No regression against V33-V35 or earlier acceptance criteria.
+  - N59 stays owner-pending and is not blocking.
 
 ## Notes (non-blocking)
 
-- **N88**: `canonical(root)` is recomputed at every call, so the trust anchor is not pinned per operation. A same-user process that can replace the workspace directory itself (which needs write access to its parent, outside the workspace) moves the anchor between calls. This is within the declared TOCTOU limitation. Consider capturing `canonRoot` once per operation and refusing if it changes.
-- **N89**: `seen` in `verifyEntry` is keyed on the returned `examined` string. Two receipt entries differing only in ASCII case are counted twice (iteration 15's `.native` key would have merged them). Key it on `destinationKey(examined)`.
-- **N90**: the mutation "the same folding in step (1)" names a single row (the (j) S2 source row), against the plan's rule that each mutation turns several rows red. Add the ANGSTROM and OHM spellings, or an S5/S6 planted-path row.
-- **N91**: the FEATURE_INDEX descriptor for "NEW (containment primitive)" (line 365) still lists only the iteration-16 vectors. Add the fold-equivalent sibling, unsafe names and scope (and V37's row).
-- **N92**: `plan_live_progress_lint --repo-root .` reports 65 repository-wide pre-existing findings in files this plan does not touch. Not plan-scoped.
-- N61-N63, N65, N74, N76, N78-N82 are unchanged. N78's text needs widening only under V36 option 2(b).
+- **N93**: `rebase` (ii) canonicalizes the old spelling, so an in-root ordinary junction on that old path is dissolved, and the candidate becomes the junction's in-host-base target. The current spelling through the same junction refuses `link-in-chain`. This cannot escape, because the candidate is re-checked from the raw root under `scope`. LD18 should still say that (ii) names the canonical target and therefore does not report links crossed by the old spelling.
+- **N94**: `onDisk` is the remainder of the nearest present component, so for an absent target it is shorter than `rel`. On `win32` it carries `\` separators. State that it is normalized to `/`, and that (r)'s full-path expectation assumes the target exists. On POSIX a name may contain `:`, so `<rel>:<onDisk>` is ambiguous to a parser. This is the same as the existing `enforcement:<rel>:<reason>`, and no parser exists.
+- **N95**: the `win32` raw-prefix fold maps a case-sensitive-parent twin spelling onto the in-root path. This is safe (measured: the twin's bytes are never read), and it matters only for absent files (see V38).
+- **N96**: the M7 and M9 receipt-verifier rows turn red only if the in-root counterpart exists with the receipt's digest. Otherwise spec and mutant both end in `install-receipt-integrity-failed`. Have the fixtures state this.
 
 ## Checks
 
 - **`qor-logic governance-health --profile skill-entry`**: all OK.
-- **Step 0.5**: `cycle_count_escalator.check` and `check_session_total` for the session both returned `None`. Escalation did not fire, so override e0024901 is not needed, and no new override was recorded.
+- **Step 0.5**: `cycle_count_escalator.check` and `check_session_total` both returned `None`. Escalation did not fire, so override e0024901 is not needed, and no new override was recorded.
 - **Plan lints**:
   - `plan_text_consistency_lint --check`: rc 0.
   - Clean, rc 0: `plan_test_lint`, `plan_enumeration_lint`, `plan_signature_widening_caller_lint`, `plan_feature_tdd_lint`, `plan_data_round_trip_lint`, `plan_iteration_status_lint`.
-  - `plan_grep_lint`: rc 0, with the same 8 known false-positive WARNs on the unchanged line-158 citations. No new WARN.
-  - `plan_continuity_lint --artifact plan-iter18.json`: SKIP (no `execution_continuity` declaration).
-  - `plan_live_progress_lint`: N92.
-- **`python -m qor.cli verify-ledger --post-anchor --boundary 382`**: post-anchor clean. Only the disclosed pre-anchor residuals remain (#232-#236, #340, #382).
-- **`npm run governance:ledger-fork`** (FailSafe/extension): inspected 1107 entries, no fork reported.
+  - `plan_grep_lint`: rc 0, with the same 8 known false-positive WARNs. No new WARN.
+  - `plan_continuity_lint --artifact plan-iter19.json`: SKIP (no `execution_continuity` declaration).
+- **`python -m qor.cli verify-ledger --post-anchor --boundary 382`**: post-anchor clean.
+- **`npm run governance:ledger-fork`**: inspected 1108 entries, no fork reported.
 
 ## Required Actions
 
-Amend the plan as iteration 18 to:
-1. Fix V36 items 1-3:
-   - restore paths come from the raw host base, and S5 acts only on the returned path;
-   - choose and test the over-refusal disposition, either an ASCII-folded raw prefix on `win32` or a widened N78;
-   - add positive control rows for case-variant and junctioned roots.
-2. Fix V37 items 1-2:
-   - an ordinal remainder (or a proven case-insensitive chain), with the false "strict subset" sentence corrected;
-   - T2.21 row (o) with its mutation.
-
-Then re-run /qor-audit. Notes N88-N92 are optional.
+Amend T2.21's M10 as iteration 19, using either V38 option 1 (re-target the named rows) or option 2 (drop the raw fold and M10, and state the (q1) codes). Then re-run /qor-audit. Notes N93-N96 are optional.
 
 ## Machine state
 
 - **Before**: volumes C:, D:; `subst` showed only `Q:\: => ...\scratchpad\vmstage`; `Get-PSDrive` showed C, D, Q; `net use` had no entries.
-- **During**: one `subst W:` (checked free against volume, `subst`, `Get-PSDrive` and `net use`), removed in `finally`. Per-directory case sensitivity was set only on directories created under `scratchpad\audit17\`, and those directories were deleted.
+- **During**: one `subst W:` (verified free), removed in `finally`. Per-directory case sensitivity was set only on empty directories created under `scratchpad\audit18\`, and those directories were deleted.
 - **After**: identical to before. No environment, registry, 8.3 or system setting was changed.
