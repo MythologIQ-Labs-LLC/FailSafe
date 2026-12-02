@@ -1,162 +1,193 @@
 # AUDIT REPORT
 
-**Date**: 2026-12-02T22:24:57Z
-**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 13, sha256 d01a359d1b840f89b8639d33f15503ecc4f84fb649026068f21ee2b6ddc06fdf)
-**Baseline**: branch `feat/463-pr2-embedded-consumption`, HEAD 90032eb5. Source tree equal to the sealed 58a11e2d (`git diff --stat 58a11e2d HEAD -- FailSafe` is empty).
-**Prior**: iteration 12 (0810fbbf..., preserved at `pr2-plan-iter12.md`), audit VETO #1085 (`AUDIT-PR2-PLAN-iter12.md`, Shadow Genome #398)
+**Date**: 2026-12-02T22:35:39Z
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 14, sha256 70fdc60f1e790eaac72af51351c51274e186dcc1910b2e1e69c8bb56ce451cf7)
+**Baseline**: branch `feat/463-pr2-embedded-consumption`, HEAD cf59af8c. The source tree is unchanged since the sealed 58a11e2d; the iteration-14 commit touches only the plan, `pr2-plan-iter13.md` and the plan gate files.
+**Prior**: iteration 13 (d01a359d..., preserved at `pr2-plan-iter13.md`, which matches), audit VETO #1086 (`AUDIT-PR2-PLAN-iter13.md`, Shadow Genome #399)
 **Session**: `2026-12-02T0315-a147ec`
 **Risk Grade**: L3
 **Mode**: solo, fresh-context independent Judge. I did not write the plan or any earlier audit, implementation or seal.
 
 ## Verdict: VETO
 
-Three grounds (V26-V28). All three prior grounds are closed in the plan text: V23 (lstat existence, the pre-spawn re-plan, the stated window), V24 (restore's `authorized` set is now required and checked at runtime) and V25 (test and documentation fallout declared). N58 and N60 are answered, and N59 is stated plainly.
+Two grounds (V29, V30).
 
-One link-following write is still missed. A destination that is a **hard link** to a file outside the workspace passes every check the plan specifies. It is a regular file to `lstat`, its realpath lies inside the workspace, and Axiom 2 allows it. The Python child then overwrites the outside file. I reproduced this on this Windows host with no privilege.
+All three prior grounds are closed as designs:
+- **V26**: the `nlink` refusal works. I reproduced the hard-link attack on this host, and the planned check catches it.
+- **V27**: on the specified fixture, (h) now isolates step (6a).
+- **V28**: the check now runs before `mkdtempSync`.
 
-Two smaller defects remain. T2.17 (h) as specified cannot reach the step it claims to prove. The N60 check runs after `mkdtempSync` has already created a directory inside the workspace.
+V28's fix is still not delivered as specified, though. It canonicalizes with `fs.realpathSync`, the JavaScript implementation, which on Windows does not expand 8.3 short names or `subst` drive aliases. A `TEMP` value that aliases a directory inside the workspace passes the check, and `mkdtempSync` then creates a directory inside the workspace with no evaluation. I reproduced both aliases on this host.
+
+The N67 case the plan documents is a home-directory workspace with a short-form `TEMP` such as `C:\Users\JOHNSM~1\AppData\Local\Temp`. That is a standard Windows configuration, and it is exactly where the plan's promise ("always refuses") fails.
+
+Separately, the new restore refusal `destination-hardlinked` has no test.
 
 ## Preflight
 
-- Plan sha256 at HEAD is d01a359d..., which matches. `pr2-plan-iter12.md` is 0810fbbf..., which matches.
-- `qor-logic governance-health --profile skill-entry`: all OK.
-- Step 0.5: `cycle_count_escalator.check` and `check_session_total` for the session both returned `None`. Escalation did not fire, so neither owner override e0024901 nor a new override is needed. None was recorded.
-- Step 0.6 lints:
+- **Plan hash and gate**:
+  - The plan sha256 at HEAD is 70fdc60f..., which matches. The committed plan blob has no CR bytes.
+  - Gate `.qor/gates/2026-12-02T0315-a147ec/plan-iter15.json` records `iteration: 14`, `plan_sha256` 70fdc60f... and `supersedes_plan_sha256` d01a359d.... `plan.json` is byte-identical to it.
+  - The provenance `payload_sha256` 927bad72... equals the sha256 of the committed `plan-iter15.json` blob. The working copy differs only by CRLF checkout conversion.
+  - The file is numbered by write count (iteration 13 used two writes), which is consistent with the N69 history line at plan line 112.
+- **`qor-logic governance-health --profile skill-entry`**: all OK.
+- **Step 0.5**: `cycle_count_escalator.check` and `check_session_total` for the session both returned `None`. Escalation did not fire, so override e0024901 is not needed. No new override was recorded.
+- **Step 0.6 lints**:
   - `plan_text_consistency_lint --check`: rc 0.
   - Clean, rc 0, no WARN: `plan_test_lint`, `plan_enumeration_lint`, `plan_signature_widening_caller_lint`, `plan_feature_tdd_lint`, `plan_data_round_trip_lint`, `plan_iteration_status_lint`.
-  - `plan_grep_lint`: the same 8 known false-positive WARNs on the unchanged LD1-LD11 text (stdlib-allowlist:14, launchers:14, PythonInterpreterResolver:110, qorLogicInstallRecord:41, qorHostReceiptVerify:29, tickers:40, package.json:406, integration-contracts:67). No new WARN.
-- `python -m qor.cli verify-ledger --post-anchor --boundary 382` (worktree root): post-anchor clean. Only the disclosed pre-anchor residuals remain (#232-#236 duplicates, #340, #382).
-- `npm run governance:ledger-fork` (FailSafe/extension): inspected 1103 entries, no fork reported.
-- Frozen Qor 0.176.1: `FailSafe/extension/.runtime-cache/qor_logic-0.176.1-py3-none-any.whl` sha256 dd6eec66ce54b3f13f19b6af2cd802b02dde1787142b2f81a27a7ba8ee5c0e31, which equals `runtime-lock.json:55`. From it, `qor/install.py`:
-  - :37 `dst.parent.mkdir(parents=True, exist_ok=True)`
-  - :38 `dst.write_bytes(data)`, which opens `wb`, follows links and truncates in place
-  - :39 `shutil.copystat(src, dst)`, which follows links by default
-  - :44 the receipt `write_text`
+  - `plan_grep_lint`: rc 0, with the same 8 known false-positive WARNs on the unchanged LD1-LD11 text. No new WARN.
+- **`python -m qor.cli verify-ledger --post-anchor --boundary 382`** (worktree root): post-anchor clean. Only the disclosed pre-anchor residuals remain (#232-#236, #340, #382).
+- **`npm run governance:ledger-fork`** (FailSafe/extension): inspected 1104 entries, no fork reported.
+- **Frozen Qor 0.176.1**:
+  - The wheel `.runtime-cache/qor_logic-0.176.1-py3-none-any.whl` has sha256 dd6eec66..., which equals `runtime-lock.json:55`.
+  - In its `qor/install.py`: `:37` `dst.parent.mkdir`, `:38` `dst.write_bytes`, `:39` `shutil.copystat`, `:43` `base.mkdir`, `:44` the receipt `write_text`.
+  - No other write, unlink, rename or temporary file exists in the install path.
 
-## Gate artifact anomaly (plan-iter13.json / plan-iter14.json)
+## Prior grounds, verified
 
-What I verified:
-- `plan-iter13.json` (written 22:17:03Z, source_revision d48b43cd) records `iteration: 13` and `plan_sha256` 32201162.... I reproduced 32201162... as the sha256 of the committed plan blob converted to CRLF. It is the CRLF working-copy hash, and no committed byte sequence has it.
-- `plan-iter14.json` (22:17:53Z, source_revision f34fc4f2) records `iteration: 13`, `plan_sha256` d01a359d... (equal to the committed LF blob) and `supersedes_plan_sha256` 0810fbbf.... Outside these fields it is identical to plan-iter13.json.
-- `plan.json` is byte-identical to `plan-iter14.json`. In the committed blobs, the provenance `payload_sha256` 4a710830... equals the sha256 of `plan-iter14.json`.
+### V26: closed
 
-Judgement: this is an acceptable disclosed anomaly. No correction is needed.
-- `validate_gate_artifact.write_artifact` writes immutable `<phase>-iter<N>.json` files numbered by write count, not by plan iteration, and it refuses to re-target an existing file. A superseding write was therefore the only correct remedy, and it necessarily became `-iter14`.
-- The `iteration` field in the payload and the singleton are authoritative. The Governor's commit 90032eb5 discloses the anomaly.
-- Recommendation (N69): the next plan iteration's history line should record it, so the record does not depend only on a commit message.
+**Reproduction.** I ran this on this host (Windows 11, Node v24.19.0, unprivileged, scratch directory):
+- `fs.linkSync(outside/target.txt, ws/.claude/skills/x/SKILL.md)` gives:
+  - `lstat` `isFile` true, `isSymbolicLink` false, `nlink` 2;
+  - a realpath inside `ws`.
+- A second link at `ws/.claude/.qorlogic-installed.json` also gives `nlink` 2.
+- The planned rule (`lstat(p).nlink > 1` -> `destination-hardlinked`) refuses both.
+- Without the rule, `python -I -c "pathlib.Path(dst).write_bytes(b'PWNED')"` rewrote the outside file. The attack is real, and the check catches it.
 
-## Prior grounds, verified against the plan and the code
+**Coverage in the plan text:**
+- The rule applies to install destinations including the receipt, at planning and at (6a), before any evaluation (line 190).
+- The new codes join LD14's list (line 189).
+- (6a) re-plans with `exists` recomputed, so a hard link planted between planning and (6a), at a path that was absent at planning, is now present and refused.
+- Backup sources (`source-hardlinked`) and restore destinations (`destination-hardlinked`) are covered.
+- The residual window (a hard link created after (6a), undetected afterwards) is disclosed in the boundaries (line 19) and in Not claimed (line 303).
+- Today `git grep nlink -- FailSafe/extension/src` finds no hard-link check, so all of this is new code.
+- T2.17 (i) needs no privilege, never skips, and records the mutation.
 
-### V23: closed in the plan
+### V27: closed
 
-- `lstatOrAbsent` in `skillBackupFs.ts` treats only `ENOENT` as absent and rethrows every other error as a refusal (plan line 183). `realDirChain` (today `skillBackupFs.ts:18`, `fs.existsSync`) adopts it.
-- I listed every `existsSync` in the affected modules: `skillBackups.ts` :44 checkSource, :55, :132 checkStored, :155/:160 checkDestination, :170 verifyRestore and :199 destinationsOf, plus `skillBackupFs.ts:18`. The plan names every site except `skillBackups.ts:55`, the receipt-presence check in planning. That site is safe: a dangling receipt link makes planning see "no receipt", and the install destination set always contains the receipt path, so the lstat check refuses `destination-not-a-file`. See N66.
-- Windows behaviour:
-  - Node's `lstat` reports junctions and directory symlinks as `isSymbolicLink()`, dangling or not, and `existsSync` is false for a dangling junction. The (g) junction subcase therefore runs without privilege, and the `existsSync` mutation turns it red on Windows. Under the mutation the junction is skipped as absent, the destination's `lstat` throws `ENOENT`, and it is evaluated as `file_create`.
-  - The file-symlink subcase skips with `EPERM`, and the plan requires the skip to be recorded.
-- Step (6a) re-plans with the link checks after `writePlannedBackup` and immediately before the spawn, and requires `sameDestinationSet`. Comparing paths only, not the `exists` flags, is correct, because no enforcer reads `action.type` (iteration-12 audit, R3).
-- The residual-window statement (boundaries line 19, LD15, Not claimed) is honest for symbolic links and junctions. It is not honest for hard links (V26).
+(h) now runs on a claude host with no receipt and an empty `.claude/skills/` (line 285), and the implementer may not add a receipt. Walking `runQorInstall` in order:
+- `planBackup` returns no plan, because the receipt is absent (`skillBackups.ts:55`, now `lstatOrAbsent`).
+- Steps (4) and (6) do nothing.
+- The swap during step (5) is seen only by the (6a) re-plan: `realDirChain` finds `.claude/skills` to be a junction, giving `destination-parent-linked`.
+- With (6a) removed, the fake `run` is called and the zero-spawn assertion fails, so the mutation goes red.
+- The (i) during-evaluation subcase on the same fixture plants a real directory `x` and a hard link. Only the (6a) `nlink` check refuses it.
 
-### V24: closed
+### V28: ordering closed; canonicalization defective (V29)
 
-- `RestoreOptions.authorized` is required. `restoreBackup` refuses `unauthorized-destination` at runtime when `opts?.authorized` is absent or not a `Set` (line 182). The M3 row says so (line 150).
-- Every direct test call without a set is covered by the Affected Files disposition (line 227): `skillBackupRestore.test.cjs` :47, :61, :76, :84 and :103, and `legacyInstallClassify.test.cjs:246`.
-- The only production caller (`embeddedRuntimeActivation.ts:131`) already passes `authorized`.
-- T2.20 is red against 58a11e2d. `restoreBackup` with no options restores and writes there (`skillBackups.ts:221` checks only when given), and the suite module does not exist yet.
+The check now precedes `mkdtempSync` and uses `path.win32.relative`, which I confirmed compares case-insensitively: `relative('C:/Users/<USER>', 'c:/users/<user>/AppData/Local/Temp')` is `AppData\Local\Temp`. T2.18 adds the `mkdtempSync` spy, the tree-unchanged assertion and the "check after mkdtemp" mutation. The canonicalization is the problem; see V29.
 
-### V25: closed
+### Notes from iteration 13
 
-- `SecretScannerModule.test.ts` (112 lines) has five cases. The two that plant `dist/secrets.findings.json` are at :44-:65 and :67-:80, exactly as the plan cites. The disposition (the fake invoker writes to the `--out` it receives, plus a no-`<ws>/dist` assertion) is feasible.
-- The test workspaces are `mkdtemp` directories under `os.tmpdir()`, siblings of the scanner's temporary directory, so N60 does not refuse them.
-- The FX711 descriptor (line 329) covers both suites. FEATURE_INDEX.md:911 keeps `SecretScannerModule.test.ts` as its test path.
-- `docs/SUBSTRATE_MODULES.md` :26, :85 and :101 reproduce verbatim. The replacement wording, including the GDPR statement, is accurate for LD17.
-
-### Notes from iteration 12
-
-- **N58**: closed. `writePlannedBackup` re-derives the destinations with the pure `backupDestinations(plan.dir, plan.files)` and writes exactly those (line 184).
-- **N60**: answered (line 185), but the ordering is wrong. See V28.
-- **N59**: answered. See "Owner-visible behavior change" below.
+- **N64 (adopted)**: implementable on both platforms. `fs.constants.O_NOFOLLOW` is `undefined` on win32 (measured, Node 24.19.0). The plan's "(where defined)" therefore falls back to the `fstat` identity comparison, the same pattern the sealed `qorHostReceiptVerify.ts:83-86` already uses (`O_RDONLY | (O_NOFOLLOW ?? 0)`, then `dev`/`ino` against the `lstat`). On Windows, `lstat` of a final-component link reports the link's own file id, and `fstat` after `open` reports the target's, so a final-component swap is detected. Two weaknesses are recorded in N70. Both affect disclosure into an authorized backup only, never an unauthorized write.
+- **N66**: adopted (line 190). Behavior is unchanged: a dangling receipt link makes `loadReceipt` report `install-receipt-missing`.
+- **N67**: the sentence is in `docs/SUBSTRATE_MODULES.md` (line 232). Its claim is not delivered on hosts with short-name or `subst` `TEMP` (V29).
+- **N68**: D3 binds `AUDIT-PR2-PLAN-iter14.md` (line 300). This report is VETO, so iteration 15 must bind its own PASS report.
+- **N69**: recorded in the history (line 112), and it matches the gate files.
+- **N59**: documented and unchanged (plan line 110, LD15 line 190, Not claimed line 303, the consumer-doc paragraph at line 262). It still awaits owner confirmation and does not block.
 
 ## Grounds
 
-### V26 (security-l3): a hard-linked destination redirects the installer child's write outside the workspace, and no check detects it
+### V29 (specification-drift, R1): the temp-inside-workspace check uses a canonicalization that does not resolve Windows path aliases
 
-The plan's destination rule (LD15, line 183) refuses a destination that `lstat` does not report as a regular file, and a link anywhere in the parent chain. A hard link is a regular file to `lstat` (`isFile()` true, `isSymbolicLink()` false), and its realpath is its own in-workspace path. So:
-- the planning check and the (6a) re-check pass it;
-- Axiom 2 sees an in-workspace target and ALLOWs it;
-- `qor/install.py:38` opens it `wb`, truncating and rewriting the inode it shares with the outside file, and `:39` `copystat` changes that inode's mode and times;
-- the receipt lists the in-workspace string, so `unauthorizedWrite` passes;
-- `verifyHostInstallReceipt` checks only `isFile()`/`isSymbolicLink()` and realpath (`qorHostReceiptVerify.ts:78-79`), so nothing detects it, even after the write.
+LD17 (line 192) and its history (line 116) specify `fs.realpathSync(os.tmpdir())` against `fs.realpathSync(workspaceRoot)`. On win32, `fs.realpathSync` (the JavaScript implementation) resolves symbolic links and junctions component by component, but it leaves two kinds of alias unchanged:
+- 8.3 short names;
+- `subst` (and mapped) drive letters.
 
-`git grep nlink` finds no hard-link check anywhere in `src/`. The receipt destination `.claude/.qorlogic-installed.json` (`:44`) is exposed the same way.
+`fs.realpathSync.native` (GetFinalPathNameByHandle) resolves both.
 
-Reproduced on this host (Windows 11, unprivileged, scratch directory):
-- `fs.linkSync(outside/target.txt, ws/.claude/skills/x/SKILL.md)` gives `lstat` `isFile true`, `isSymlink false`, `nlink 2`, and a realpath inside `ws`.
-- `Path(...SKILL.md).write_bytes(...)` under `python -I` replaced the content of `outside/target.txt`.
-- On POSIX a hard link needs only write access to the directory, and the file must be on the same filesystem.
+**Reproduced on this host.** The workspace was `...\a14\LongDirectoryNameForShort`.
 
-This is the same threat model iteration 13 already adopts for V23(b): "a process in the workspace ... plants a link at a destination". The difference is that a hard link needs no race. It can be planted at any time before the install. The boundaries and Not claimed describe only a symbolic-link or junction window after (6a), so the disclosure is wrong as well as the control.
+| `TEMP` value | Planned check (`fs.realpathSync` + `path.win32.relative`) | `fs.realpathSync.native` | What happened |
+|---|---|---|---|
+| `...\a14\LONGDI~1\inner` (8.3 alias of `<ws>\inner`) | outside (passes) | `<ws>\inner`, inside | `fs.mkdtempSync(path.join(os.tmpdir(), 'failsafe-secret-scan-'))` created `<ws>\inner\failsafe-secret-scan-qDnyzu`, a directory inside the workspace |
+| `Q:\inner` (`subst Q: <ws>`, no privilege) | outside (passes) | `<ws>\inner`, inside | not run further |
 
-Required:
-1. LD15 (line 183): an existing destination whose `lstat` `nlink` is greater than 1 refuses at planning and again at step (6a), before any evaluation. Use either `destination-not-a-file:<rel>` or a new code such as `destination-hardlinked:<rel>`; if new, add it to LD14's code list (line 182).
-2. The boundaries (line 19) and Not claimed (line 296) state the residual: a hard link created after the (6a) re-check is inside the same window.
-3. Add T2.17 (i): `fs.linkSync` from a file outside the workspace (same temp volume) to a planned destination, and separately to the receipt path. Each must refuse with zero evaluations and zero spawns, the outside file's bytes and mode unchanged. No privilege is needed on Windows or POSIX, so the case never skips. Record the mutation "remove the `nlink` check" failing.
+So the exact mutation V28 removed (an unevaluated directory created inside the workspace, contrary to R1 and R2, line 169) still happens whenever `TEMP` reaches the workspace through an alias.
 
-### V27 (coverage-gap): T2.17 (h) cannot reach step (6a) with its stated fixtures, and its mutation would not turn it red
+The N67 case is the common one. Windows commonly sets `TEMP` in 8.3 form when the profile name is long or contains a space, for example `C:\Users\JOHNSM~1\AppData\Local\Temp`. If the user opens their home directory `C:\Users\johnsmith` as the workspace:
+- the planned check compares `C:\Users\johnsmith` with `C:\Users\JOHNSM~1\...`;
+- it finds them unrelated;
+- the scanner creates its directory and writes the findings file inside the workspace.
 
-T2.17 uses "the same fixtures" as T2.16 (line 278), and those include a verified claude receipt. (h) swaps `.claude/skills` for a junction to an outside directory during an install evaluation (step 5). With a receipt, step (6) `writePlannedBackup` runs before (6a). Its body is today's `writeBackup`, which reads `fs.readFileSync(path.join(base, rel))` (`skillBackups.ts:88`), with `base` the planning-time realpath of `.claude`. That read goes through the new junction:
-- If the outside directory lacks the files, the host fails `skill-backup-failed` before (6a). The asserted `destination-parent-linked` never appears, and the mutation "remove the step (6a) re-check" leaves the test green (zero spawns either way).
-- If the test seeds the files, the backup copies outside content into the workspace (N64), and only then does (6a) refuse.
-
-Either way (h) does not isolate (6a).
-
-Required: specify (h) on a host with no receipt, so the backup plan is empty and step (6) writes nothing. Alternatively, swap a directory that holds no receipt-listed source. State which, so the implementer cannot meet the case by changing fixtures silently. Keep the mutation requirement.
-
-### V28 (specification-drift): the N60 check runs after the temporary directory already exists inside the workspace
-
-LD17 (line 185) creates `tmp = fs.mkdtempSync(path.join(os.tmpdir(), ...))` first and only "before invoking" refuses when `realpath(tmp)` lies under the workspace, then removes `tmp`. In exactly the case N60 targets (`TMPDIR`/`TEMP`/`TMP` inside the workspace), the module creates and deletes a directory inside the workspace with no evaluation. That violates R1 (line 162: every write inside the workspace is evaluated before the first mutation) and R2 ("never inside a workspace folder"). T2.18's N60 clause ("no temporary directory remains") would pass while hiding the mutation.
+The plan's own documentation promises the opposite: "always refuses with `secret-scan-refused:temp-inside-workspace` and writes nothing" (line 232).
 
 Required:
-- Decide before creating anything. Refuse when `fs.realpathSync(os.tmpdir())` lies at or under `fs.realpathSync(workspaceRoot)`. Use the case-insensitive `within`/`path.relative` comparison on `win32`: `fs.realpathSync` does not canonicalize case there, but `path.win32.relative` compares case-insensitively, which I checked.
-- Only then call `mkdtempSync`.
-- T2.18 asserts that the workspace tree (not only the absence of a leftover directory) is unchanged after the refusal. Record the mutation "check after mkdtemp" failing, observable through an `fs.mkdtempSync` spy that records a call.
+1. **LD17 (line 192) and the history line (line 116)**:
+   - Canonicalize both sides with `fs.realpathSync.native`, then compare with `path.win32.relative` on win32.
+   - A realpath failure (for example a missing `TEMP` directory) refuses with the same code and creates nothing.
+   - Read `os.tmpdir()` once, and pass the canonicalized value that was checked to `mkdtempSync`, so the check and the creation use the same location.
+2. **T2.18 (line 286)** adds alias subcases on win32:
+   - an 8.3 alias of a directory inside the workspace;
+   - a `subst` drive (no privilege needed; remove it in `finally`).
+   - Each must refuse with zero `mkdtempSync` calls and the tree unchanged.
+   - When 8.3 generation is disabled on the test volume (no short name is returned), the 8.3 subcase skips, and the skip is recorded in the implement record.
+   - Record the mutation "`fs.realpathSync` in place of `.native`" failing.
+3. **`docs/SUBSTRATE_MODULES.md` (line 232)**: keep the N67 sentence, which becomes true once item 1 is in place.
+
+### V30 (coverage-gap): the new restore refusal `skill-restore-refused:destination-hardlinked` has no test and no mutation
+
+LD15 (line 190) adds an `nlink` refusal to `checkDestination`, and LD14 (line 189) lists `destination-hardlinked` as a restore code. No test asserts it:
+- T2.8 (line 282) lists the restore hostile cases without it;
+- T2.15 (line 283) and T2.20 (line 287) do not mention it;
+- T2.16 (f) covers only `source-hardlinked`.
+
+Every other refusal this plan adds since iteration 12 carries a named case and a recorded mutation, and D3 makes the seal review every new refusal path. This one would ship as unexercised code that changes restore behavior: a restore over a hard-linked host file now refuses.
+
+Required: add a case to T2.8 or T2.15:
+- a restore whose existing destination has `nlink` 2 (made with `fs.linkSync` from a file outside the host root);
+- it refuses `skill-restore-refused:destination-hardlinked` at `planRestore`, with zero evaluations and the host files and outside file unchanged;
+- no privilege is needed, so the case never skips;
+- record the mutation "remove the `nlink` check in `checkDestination`" failing.
 
 ## Other paths re-examined (no ground)
 
-- **Writes before authorization**: the writeGate check, `planBackup` and `planInstallDestinations` are read-only, and the evaluations precede the first `mkdir`. `writePlannedBackup` and restore write only through `mkdirOne`/`writeExclusive` (`wx`)/`renameSync`, which never follow a final link. A planted or dangling link at the planned backup `dir` makes `mkdirOne` fail `EEXIST` (refused `exists`), and `makeDirs` refuses a linked component. Apart from V28, no new path writes before authorization.
-- **Restore against hard links and links**: `renameSync` replaces the directory entry and does not write through it, so a hard-linked or symlinked restore destination cannot redirect the write. `restoreBackup` re-verifies synchronously immediately before writing (`skillBackups.ts:218`), so the window between the restore evaluations and the write is closed by re-verification.
-- **Windows junction versus symlink**: both are `isSymbolicLink()` to `lstat`. Junctions need no privilege, so (d), (g)-junction and (h) all run on Windows. Volume mount-point junctions are reported the same way.
-- **Case folding**: `destinationKey` lower-cases on `win32`, `lstat` is case-insensitive there, and the variant manifests have no case-only duplicates (iteration-12 audit). darwin stays as recorded in N61.
-- **Partial failure states**: they are stated. A (6a) refusal leaves an authorized backup. An I/O failure after authorization leaves only authorized files and no `backup.json`. A child failure leaves only evaluated predicted writes, apart from the hard-link case (V26).
-- **Ordering between the backup write and the install**: they are sequential, and the backup completes before (6a). The source side is N64.
-- **N59 refusal guidance**: `qor-logic-consumer.md` (line 255) gets a paragraph naming both refusal strings and both remedies. The owner-visible change is stated at line 110, LD15 and Not claimed.
+- **Writes before authorization**: every iteration-14 addition (the `nlink` checks, the N64 pre-pass and pre-read re-checks, the N66 `lstatOrAbsent`) is read-only. The pre-pass runs before the first `mkdir`. No new path writes before authorization, apart from V29.
+- **Other write-through-link vectors for the installer child**:
+  - Symbolic links, junctions (mount-point junctions included) and hard links are covered at planning and at (6a).
+  - Directories cannot be hard-linked on NTFS or Linux.
+  - `wx` and `renameSync` writers (backup, restore) neither follow a final link nor write through a hard link.
+  - libuv's `lstat` treats non-link reparse tags (cloud placeholders, dedup) as ordinary files. Those are data reparse points, not name redirection, so a write stays on the same file.
+  - Name-surrogate reparse tags other than symlink and mount point (WCI and silo links) need administrator or container context, which is outside the same-user threat model (N75).
+- **NTFS alternate data streams**:
+  - Install destinations come from the verified runtime's manifest.
+  - A planted `backup.json` `rel` containing `:` passes `relIsSafe` (`skillBackups.ts:123-126`, which rejects only a drive prefix). The restore target is then a stream of a file inside the host root. That path is still contained, evaluated on its exact string and confirmed in the modal, so nothing escapes (N74, pre-existing).
+- **Case folding**: `destinationKey` lower-cases on win32, and `lstat` and the parent-chain walk are case-insensitive there. darwin stays as recorded in N61.
+- **Python side**: `qor/install.py` writes only the lines listed in the preflight. `copystat` follows links; the hard-link and link checks cover that. `base.mkdir` (`:43`) is an R3 ancestor of the receipt.
+- **Partial failure**:
+  - A refusal in N64's pre-pass creates nothing.
+  - A refusal in the write loop leaves already written authorized files without `backup.json`, which `newestBackup` and restore ignore.
+  - A (6a) refusal leaves an authorized backup.
+  - All three are stated in the plan.
 
-## Owner-visible behavior change (N59): flagged for the owner, not blocking
+## Owner-visible behavior change (N59): flagged, not blocking
 
-In enforce mode, the default, every skill install needs an active intent covering the host base directory. That includes a first install through interactive bootstrap or the Console scaffold. A reinstall over an existing receipt also needs `.failsafe/backups/qor-skills` in scope. Without such an intent the host fails with:
-- `skill-install-refused:enforcement:<rel>:<violation>`, or
-- `skill-backup-refused:enforcement:<rel>:<violation>`.
+In enforce mode, the default, every skill install needs an active intent covering the host base directory. That includes a first install through interactive bootstrap or the Console scaffold. A reinstall over a receipt also needs `.failsafe/backups/qor-skills` in scope.
 
-The plan documents the refusal and its guidance (activate a suitable intent, or change the governance mode), and no code path relaxes it. This matches the owner's fail-closed direction for complete destination authorization. The owner should confirm the onboarding effect. The verdict does not depend on that confirmation.
+It is documented at plan lines 110, 190 and 303 and in the `qor-logic-consumer.md` disposition (line 262), with both refusal strings and both remedies. The owner should still confirm it. The verdict does not depend on that confirmation.
 
 ## Other acceptance criteria
 
-- **Iteration-12 text preserved**: the diff against `pr2-plan-iter12.md` touches only the header, the boundaries line, a new iteration-12 history block, LD12, the M3 row, LD14-LD17, Affected Files (three additions and the test-update line), the consumer-doc line, T2.17, T2.18, T2.20, D3, Not claimed and the FX711/FX1025 rows. A word-level diff of LD14-LD17 shows additions only; no refusal code or prior requirement was dropped.
-- **Razor**: the bounds are stated for every newly touched file: `skillBackupFs.ts` at most 80, `SecretScannerModule.test.ts` at most 130, `SecretScannerModule.ts` at most 120, `governedSkillInstall.ts` at most 150, the ingestor at most 250. All are feasible.
-- **FEATURE_INDEX**: FX711 and FX1025 descriptors updated, the four iteration-12 NEW rows unchanged.
-- **Docs**: SUBSTRATE_MODULES.md and qor-logic-consumer.md listed.
-- **D3**: requires the intent-lock capture against the iteration being implemented and its PASS report before any source or test edit. Because this audit is VETO, the next iteration must re-bind D3 to its own PASS report (N68).
+- **Iteration-13 text preserved**: a word-level diff against `pr2-plan-iter13.md` touches only the header, the boundaries line, a new history block, LD14's code list, LD15, LD16, LD17, the SUBSTRATE_MODULES.md disposition, T2.16-T2.18, D3 and Not claimed. Every change is an addition or a replacement that a ground or note requested. No requirement, refusal code or test was dropped.
+- **Razor**: the bounds are unchanged. `skillBackupPlan.ts` (at most 120) now also carries N64's two re-checks and the descriptor read, and `governedSkillInstall.ts` (at most 150) carries the `nlink` checks. Both are feasible but tight (N76).
+- **FEATURE_INDEX**: no row changes are needed. The T2.16 and T2.17 descriptors still hold.
+- **Docs**: SUBSTRATE_MODULES.md (N67) and qor-logic-consumer.md (N59) are listed.
 
 ## Notes (non-blocking)
 
-- **N64**: `writePlannedBackup` reads sources with `readFileSync(path.join(base, rel))`, which follows links, and it does not re-check them. Iteration 12 moved up to about 158 awaited evaluations between `checkSource` and that read; before that, the two ran synchronously back to back. A source swapped to a symlink or junction in that window copies outside content into the workspace backup. A swap to an endless device makes the read unbounded. A hard-linked source (V26) copies outside content even without a race. All writes stay authorized, so this is disclosure and resource use, not an unauthorized write. Recommended: re-`lstat` each source immediately before reading (regular file, `nlink` 1, parent chain real, size equal to the planned size), or read through an fd opened after the check and compare `fstat` with the planned `lstat`.
-- **N65**: `lstatOrAbsent` rethrowing every non-`ENOENT` error (for example `ENOTDIR` or `EACCES`) as a refusal is correct and fails closed.
-- **N66**: `skillBackups.ts:55` (receipt presence in planning) keeps `existsSync`. It is safe for the reason given under V23, but use `lstatOrAbsent` for uniformity.
-- **N67**: when the workspace root is an ancestor of `os.tmpdir()` (for example the home directory opened on Windows, where the temp folder is `%LOCALAPPDATA%\Temp`), the corrected N60 check makes `secret_scanner` always refuse. That is fail-closed and acceptable; mention it in SUBSTRATE_MODULES.md.
-- **N68**: D3 names `AUDIT-PR2-PLAN-iter13.md` as the PASS report. This report is VETO, so iteration 14 must bind its own PASS report.
-- **N69**: record the plan-iter13/plan-iter14 gate anomaly in the next iteration's history line.
-- **N61-N63**: unchanged.
+- **N70 (N64 identity)**:
+  - (a) The pre-read comparison of `fstat` against "that `lstat`" cannot detect a parent-directory junction swap between the `realDirChain` re-check and `open`. `lstat` follows parent junctions too. I measured that `lstat` and `fstat` of a file reached through a junction parent agree on `dev` and `ino`. Compare the `fstat` identity with the planning-time `lstat` identity stored in the plan instead; that also catches a swap at any earlier moment.
+  - (b) Node's `Number` `ino` exceeds `Number.MAX_SAFE_INTEGER` on NTFS (measured 10414574141839878 on this host), so distinct file ids can round equal. Use `{ bigint: true }` for the identity fields. The same applies to the sealed `qorHostReceiptVerify.ts:83-86`.
+  - (c) Define "where `lstat` reports them": treat `ino` `0n` as unavailable. Size alone then remains on FAT and some network shares; that is acceptable and should be disclosed.
+- **N71**: the window between the synchronous pre-read re-check and the read is microseconds. Its worst effect is copying outside bytes into an authorized backup (disclosure into the workspace), never a write outside it.
+- **N72**: cheap after-the-fact detection exists for the disclosed residual. `unauthorizedWrite` could refuse a receipt-listed file whose `lstat` `nlink` is greater than 1 after the install. Optional; the boundary text would then change from "nothing detects it" to "detected after the write".
+- **N73**: users who hard-link skill files across repositories on purpose will now get a permanent `destination-hardlinked` refusal. Document the remedy (replace the links with copies) in `qor-logic-consumer.md`.
+- **N74**: `relIsSafe` could reject `:` on all platforms. This is pre-existing and contained.
+- **N75**: as defense in depth, the install destination's parent could also be required to have `fs.realpathSync.native` within the workspace. That would cover name-surrogate reparse points libuv does not report as links.
+- **N76**: the implement record must show the measured sizes of `skillBackupPlan.ts` and `governedSkillInstall.ts` against their bounds. Raise a bound in the plan rather than exceed it.
+- **N77**: D3 must bind iteration 15's PASS report.
+- **N61-N63, N65**: unchanged.
 
 ## Disposition
 
-VETO. Amend V26-V28 (and preferably N64, N66, N69) as iteration 14 and re-run /qor-audit. The Judge made no push, comment, implementation, plan edit or source edit.
+VETO. Amend V29 and V30 (and preferably N70) as iteration 15, rebind D3, and re-run /qor-audit. The Judge made no push, comment, implementation, plan edit or source edit.

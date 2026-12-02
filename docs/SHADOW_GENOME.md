@@ -4579,3 +4579,25 @@ Iteration 13 decides destination existence with lstat and re-checks before the s
 None by the Judge, who may not edit plans. Required: amend V26-V28 as iteration 14 and re-run /qor-audit.
 
 ---
+
+## Failure Entry #400
+
+**Date**: 2026-12-02T22:35:39Z
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 14 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter14.md; ledger Entry #1087)
+**Failure Mode**: SECURITY_STUB (a containment check whose path canonicalization does not resolve every alias the platform supports, so the check fails open)
+
+### What Failed
+Iteration 14 moved the temp-inside-workspace check before mkdtempSync but canonicalized both paths with the JavaScript fs.realpathSync. On Windows that implementation resolves symbolic links and junctions only; 8.3 short names (C:\Users\JOHNSM~1\...) and subst or mapped drive letters stay unresolved, so a TEMP that aliases a workspace directory compares as outside and the scanner creates its directory inside the workspace without evaluation. Reproduced with an 8.3 alias and a subst drive. A new restore refusal (destination-hardlinked) was also added without a test.
+
+### Why It Failed
+"realpath" was assumed to mean "canonical path". On win32 only fs.realpathSync.native (GetFinalPathNameByHandle) returns the final path; the JS realpath walks lstat per component and keeps any alias spelling. Case-insensitivity was considered, but other alias classes were not. The restore check was added "uniformly" as hygiene and so escaped the per-refusal test discipline the plan applies elsewhere.
+
+### Pattern to Avoid
+- For any containment decision on Windows, canonicalize both sides with fs.realpathSync.native and test with an 8.3 alias and a subst drive, not only a case variant.
+- Use the one canonicalized value both for the check and for the operation that follows it.
+- Every new refusal code gets a named test case and a recorded mutation, including ones added only for uniformity.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V29-V30 as iteration 15 and re-run /qor-audit.
+
+---
