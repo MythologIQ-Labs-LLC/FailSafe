@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-02T0315-a147ec",
-  "ts": "2026-12-02T23:45:18Z",
+  "ts": "2026-12-02T23:53:58Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md",
   "phases": [
     "embedded discovery, isolated spawns, legacy installs, readiness panel and bundled-skill PATH (program Phases 2 and 3)"
@@ -33,7 +33,7 @@
       "the three declared terms keep the glossary homes PR-1 gave them",
       "this repository cannot satisfy Qor-logic's `system` doc tier (PR-1 owner decision 15, drift reported on #463), so this plan is `standard`",
       "the external installer (`qor.cli install`) is authorized from its predicted destination set before it starts and its receipt is compared with that set afterwards (LD15), so a write the embedded child makes without listing it in its receipt is not observed, and the runtime integrity verification and the TOCTOU limitation above remain the controls for that child",
-      "the installer's destinations are link-checked with `lstat` at planning and again immediately before the spawn (LD15, iteration 13), so the remaining destination-side window runs from that pre-spawn re-check to the child's own writes (process start plus the copy loop, no evaluation in between): a process in the workspace that replaces a host directory with a link or junction, or plants a link at a destination, inside that window can redirect the child's writes, and only the later `verifyHostInstallReceipt` (`linked file`) detects it after the write",
+      "the installer's destinations are link-checked with `lstat` at planning and again immediately before the spawn (LD15, iteration 13), so the remaining destination-side window runs from that pre-spawn re-check to the child's own writes (process start plus the copy loop, no evaluation in between): a process in the workspace that replaces a host directory with a link or junction, or plants a link at a destination, inside that window can redirect the child's writes, and only the post-install check detects it after the write (from iteration 20 LD18's S3/S4-post call point, run before `verifyHostInstallReceipt`)",
       "a hard link (iteration 14, V26) is refused when present at planning or at the (6a) re-check (`nlink` greater than 1), but a hard link to an outside file created at a destination or at the receipt path after the (6a) re-check lies in the same window",
       "from iteration 15 (N72) it is detected after the write, when the post-install check finds a receipt-listed file with `nlink` greater than 1 and fails the host with `skill-install-hardlinked-write:<rel>`, but the outside file has by then been overwritten",
       "from iteration 16 every write site checks containment through one primitive (LD18) before its first mutation, again immediately after each directory it creates and, for the installer, at step (6a)",
@@ -263,16 +263,16 @@
     "exact-head `pr-full-test.yml` (`test:all`) after the final push",
     "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md`"
   ],
-  "iteration": 19,
-  "source_revision": "30e21098ecc011066acca5014dfc515ef6ba03fb",
-  "plan_sha256": "511031f01dcabf082acdbbaaea4f7cb062ade1234b90ecae04f5f38b53d6c525",
-  "supersedes_plan_sha256": "a1adee16cc5c4b4427e4d81737a3de2735ddb380efaf439c8806f9c1707e96ad",
+  "iteration": 20,
+  "source_revision": "661dd77ff1423c6ec2515d8390e2d76e4f5a318f",
+  "plan_sha256": "c9d6551c852bebb6d25f46b5eaf986a2dc5e5b383dccec782cc8df195d95dc77",
+  "supersedes_plan_sha256": "511031f01dcabf082acdbbaaea4f7cb062ade1234b90ecae04f5f38b53d6c525",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-02T23:45:18Z"
+    "ts": "2026-12-02T23:53:58Z"
   }
 }
