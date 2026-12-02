@@ -43,11 +43,12 @@ export function withDeadline<T>(
     const expire = (): void => finish(() => reject(new McpDeadlineError(`${label} deadline of ${ms} ms exceeded`)));
     const onAbort = (): void => finish(() => reject(new McpDeadlineError(`${label} aborted`)));
     const cancel = clock.schedule(expire, ms);
-    if (signal?.aborted) { onAbort(); return; }
-    signal?.addEventListener('abort', onAbort, { once: true });
+    // Observe the work before any early abort, so its rejection is never unhandled.
     work.then(
       (value) => (clock.now() - start >= ms ? expire() : finish(() => resolve(value))),
       (err: unknown) => finish(() => reject(err)),
     );
+    if (signal?.aborted) { onAbort(); return; }
+    signal?.addEventListener('abort', onAbort, { once: true });
   });
 }
