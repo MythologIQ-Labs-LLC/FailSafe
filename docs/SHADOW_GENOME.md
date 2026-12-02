@@ -4514,3 +4514,24 @@ The remediation was scoped to the finding's code path (restore) and did not sear
 None by the Judge, who may not edit plans. Required: amend V20-V22 and re-run /qor-audit as iteration 10.
 
 ---
+
+## Failure Entry #397
+
+**Date**: 2026-12-02T20:13:18Z
+**Verdict ID**: SUBSTANTIATE plan-v610-463-pr2-embedded-consumption iteration 10 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/SEAL-PR2-fix4.md; ledger Entry #1081)
+**Failure Mode**: GHOST_PATH (a governance binding the cycle relies on was never refreshed: the intent lock still binds plan iteration 8 while the implementation follows iteration 10)
+
+### What Failed
+`intent_lock verify --session 2026-12-02T0315-a147ec` reports `DRIFT: plan`. The lock was captured for plan iteration 8. Iterations 9 (VETO) and 10 (PASS) followed, and the iteration-10 implementation (`06417080`) was written without re-running qor-implement Step 5.5, so the Step 4.6 ABORT row fails at seal.
+
+### Why It Failed
+Fix cycles 1-3 ran against an unchanged plan, so the lock kept verifying and the capture step stopped being exercised. When the plan iteration changed inside the same session, nothing prompted a new capture, and the implement record did not list it.
+
+### Pattern to Avoid
+- Whenever a plan iteration receives a new audit PASS, re-run `intent_lock capture` against that plan and audit report before the first implementation commit, and cite the `LOCKED:` output in the implement record.
+- Before handing to substantiate, run `intent_lock verify`; a DRIFT there is a seal ABORT.
+
+### Remediation Attempted
+None by the Judge, which must not capture the lock itself (that would pass the gate by construction). Required: the Governor captures the lock for iteration 10 against `AUDIT-PR2-PLAN-iter10.md`, records the late capture in an implement addendum, and re-runs /qor-substantiate.
+
+---

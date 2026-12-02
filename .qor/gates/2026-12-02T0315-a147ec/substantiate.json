@@ -1,34 +1,29 @@
 {
   "phase": "substantiate",
   "session_id": "2026-12-02T0315-a147ec",
-  "ts": "2026-12-02T08:47:39Z",
-  "verdict": "PASS",
-  "merkle_seal": "ae6609b20ce29fd8c97a3c29a6e44e20cbfac2e9ee1222061cbce093398b0df5",
-  "content_hash": "ef455e5b5aae170fd460f459d90f2b2868945c412d057a99ae624e023e61f24b",
-  "ledger_entry": 1071,
+  "ts": "2026-12-02T20:13:18Z",
+  "verdict": "FAIL",
+  "merkle_seal": "86387444c08b8cc4a48bce96a6da98b8f029b176e9233b10ba173301787793e9",
+  "content_hash": "2c3c890b08ac1d51c8adfb730fab56e2efd60d364c4d4d1632a8b3d2b8b90d7c",
+  "ledger_entry": 1081,
   "reality_check": {
     "missing": [],
-    "unplanned": [
-      "FailSafe/extension/src/test/qorlogic/fakeEmbeddedSpawner.ts",
-      "FailSafe/extension/src/test/qorlogic/embeddedRuntimeFixtures.cjs",
-      "FailSafe/extension/src/test/qorlogic/skillBackupRestore.test.cjs",
-      "FailSafe/extension/src/qorlogic/skillBackupFs.ts"
-    ],
-    "matches": 17
+    "unplanned": [],
+    "matches": 8
   },
-  "intent_lock_state": "verified",
   "boundary_scope": "structural",
-  "report_path": ".failsafe/governance/evidence/issue-463/SEAL-PR2-iter4.md",
-  "source_revision": "11ad3cef01ddf74f8d4e342521152fe3bb1defdf",
-  "plan_sha256": "2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af",
-  "entry_id": "11ad59033d68",
-  "sealed": true,
+  "report_path": ".failsafe/governance/evidence/issue-463/SEAL-PR2-fix4.md",
+  "source_revision": "893f707267bb1aef0d5f6c396016b109071448e8",
+  "plan_sha256": "c1ed83b1ad08ea7d3ff0dac5f29973bb08e44b9e3810e3fe4f037b4241c7918a",
+  "entry_id": "42ef2efffbe1",
+  "abort_step": "4.6 reliability sweep: intent_lock verify DRIFT plan (lock binds iteration 8 2ec39ffc; plan is iteration 10 c1ed83b1; implement Step 5.5 re-capture skipped)",
+  "sealed": false,
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
-    "human_oversight": "pass",
-    "ts": "2026-12-02T08:47:39Z"
+    "human_oversight": "veto",
+    "ts": "2026-12-02T20:13:18Z"
   }
 }

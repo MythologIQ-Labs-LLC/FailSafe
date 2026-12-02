@@ -39014,3 +39014,26 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for #463 PR-2 restore authorization (GitHub Codex P1 on 10006693; plan iteration 10, audit PASS #1079, recorded as #1073 before re-chain). Commit 06417080: failsafe.qorlogic.restoreSkills plans the restore without writing, evaluates every final destination through EnforcementEngine.evaluateAction (fresh intent read, 10 s bound per evaluation) and writes only when every verdict is ALLOW and the re-verified set equals the authorized set; no gate, BLOCK, ESCALATE, rejection or timeout refuses with nothing written. T2.15 (a)-(g) and T2.8 green. Declared deviation: optional rel on RestoreDestination labels refusals only; decisions use path and exists. Merged main ad94b9dd (#682) and re-chained branch entries #1050-#1073 to #1056-#1079 (LEDGER-RECHAIN-R2.md). vscode-test 6263 passing 0 failing; test:node 1316 (1305 pass, 0 fail); lint 0 errors. Not a seal, merge or release.
 
 ---
+
+### Entry #1081: SUBSTANTIATE - plan-v610-463-pr2-embedded-consumption (iteration 10) VETO; not sealed
+
+**Timestamp**: 2026-12-02T20:13:18Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Entry ID**: `42ef2efffbe1`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD 893f707267bb1aef0d5f6c396016b109071448e8 (merged main ad94b9dd), against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 10, sha256 c1ed83b1ad08ea7d3ff0dac5f29973bb08e44b9e3810e3fe4f037b4241c7918a; audit PASS L3 #1079; implement #1080; prior seal #1077 at 11ad3cef)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2-fix4.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict FAIL, sealed false)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1
+**Feature Inventory**: Total: 836 / verified: 777 / unverified: 0 / n/a: 40
+
+**Content Hash**: `2c3c890b08ac1d51c8adfb730fab56e2efd60d364c4d4d1632a8b3d2b8b90d7c`
+**Previous Hash**: `206bade09a97bed81ca90a0a238fccf1bfc712833298ed338fc86ff0dc8bca81`
+**Chain Hash (Merkle seal)**: `86387444c08b8cc4a48bce96a6da98b8f029b176e9233b10ba173301787793e9`
+
+**Decision**: SUBSTANTIATE VETO for #463 PR-2 plan iteration 10 (restore authorization 06417080) and the merge of main ad94b9dd (#682), by a fresh-context independent Judge; the session is NOT sealed. Ground S1 (Step 4.6, policy ABORT): intent_lock verify exits 1 with DRIFT plan; the session lock binds plan iteration 8 (2ec39ffc) and AUDIT-PR2-PLAN-iter8.md, and iteration 10 was implemented without the qor-implement Step 5.5 re-capture. No actual intent drift: the plan is unchanged since ae35664f and equals the audit and implement gate hashes. All other checks passed. Item 1: rel never reaches the EnforcementEngine action or any decision (label only); the evaluated path is the real written path (real host root, link-refusing parents at check and write); no gate, throw, rejection, timeout, BLOCK, ESCALATE and malformed verdicts refuse; authorized set must equal the re-verified set; five compiled-module mutations each red. Observation: a BLOCK or ESCALATE without its text field would authorize, unreachable through the production engine (typed required strings, every constructor sets one). Item 2: #1056-#1079 recomputed from main #1055 (404c6f50), Content Hash and body unchanged versus 06417080, R2 table matches, SG #383-#396 shifted exactly once, report hashes #1056-#1080 resolve. Item 3: every #682 source path identical to ad94b9dd; release.yml identical with four runtime-release-block steps. Item 4: N49 install gap adequately recorded in-repo (plan line 208, fix4 record, this report); GitHub tracking note remains an owner/Governor action. Gate: compile 0; lint 0 errors 137 warnings; test:node 1316 tests 1305 pass 0 fail 11 skipped; runner-coverage PASS 785; integration-contracts 91/91; Razor 0; doc_integrity strict PASS; feature_index_verify rc 0; verify-ledger post-anchor clean; ledger-fork rc 0. Required: Governor captures the intent lock for iteration 10 (AUDIT-PR2-PLAN-iter10.md), records the late capture in an implement addendum, re-runs /qor-substantiate. Shadow Genome #397. No push, dispatch, comment, merge or release by the Judge.
+
+---
