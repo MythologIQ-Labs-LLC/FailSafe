@@ -4535,3 +4535,25 @@ Fix cycles 1-3 ran against an unchanged plan, so the lock kept verifying and the
 None by the Judge, which must not capture the lock itself (that would pass the gate by construction). Required: the Governor captures the lock for iteration 10 against `AUDIT-PR2-PLAN-iter10.md`, records the late capture in an implement addendum, and re-runs /qor-substantiate.
 
 ---
+
+## Failure Entry #398
+
+**Date**: 2026-12-02T22:10:25Z
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 12 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter12.md; ledger Entry #1085)
+**Failure Mode**: SECURITY_STUB (an authorization control that checks a precondition the writer does not rely on: a link check that misses dangling links and is not repeated before a link-following child writes)
+
+### What Failed
+LD15 authorizes the predicted install destinations and link-checks them, but existence follows fs.existsSync semantics (false for a dangling symlink), so a dangling link destination is evaluated as a new in-workspace file and ALLOWed, and the Python installer then creates the link target outside the workspace. The checks also run once, before many sequential awaited evaluations and the backup write, with no re-check before the spawn. Separately, restoreBackup keeps its authorized set optional, and LD17's relocation of the secret-scanner output breaks two declared-elsewhere test cases and three documentation lines that the plan does not list.
+
+### Why It Failed
+The control was modelled on the backup and restore writers, which never follow links (O_EXCL creates, rename), and reused their helper. The installer child is the one writer that follows links, so the check has to cover what that child does at the moment it writes. The latent-bypass standard applied to runQorlogicCli was not applied to the restore writer. The LD17 search covered source writes but not the tests and specs that asserted the old output path.
+
+### Pattern to Avoid
+- When an authorization depends on a path property (no link, contained), check it with lstat (ENOENT is the only "absent"), check it again immediately before a writer that follows links, and disclose the window that remains.
+- Apply a latent-bypass rule to every exported writer: an optional authorization parameter is an ungated path.
+- When a change moves an output path, grep the tests and documentation for the old path and declare each disposition.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V23-V25 as iteration 13 and re-run /qor-audit.
+
+---
