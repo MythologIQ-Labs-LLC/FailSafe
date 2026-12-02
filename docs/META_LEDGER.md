@@ -38249,3 +38249,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for PR-1 plan iteration 18 (#463), by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted; the owner's GitHub Codex PR reviewer is to be requested on PR #740). Step 0.5: check and check_session_total None; owner override 925402bb declines session-total escalation. Diff against pr1-plan-iter17.md is confined to decisions 17-18, LD21, D4 and the history line. Verified: node-v22.23.5-win-x64.zip sha256 equals nodejs.org SHASUMS256.txt; v22.23.5 provides process.threadCpuUsage and v22.16.0 does not (measured); Git-2.56.1.2-64-bit.exe sha256 equals the GitHub release asset digest; the four D4 titles are byte-equal to tests that use the winget App Execution Alias, and LD20 wraps the suite holding T13 (h); D4 acceptance is narrow; npm run bundle (bundleDeps.test.cjs) and subst (better-sqlite3 optional) are justified. One ground: V77 LD21 reset path reverts to failsafe-baseline, taken before the decision-18 password change, so a revert restores the copied ggcore-qual password: the new credential is rejected (test once and stop) or the forbidden copy is needed; grace ends 2026-12-03. Notes N131-N135. /qor-implement not authorized for the iteration-18 changes.
 
 ---
+
+### Entry #1044: GATE TRIBUNAL - plan-v610-463-pr1-embedded-runtime (iteration 19) VETO
+
+**Timestamp**: 2026-12-02T01:38:09Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 19, sha256 7c20bc8534a4ee75bbdba1f39529e942ec2c13ffee90a9cae084afa2e9599d44, committed at 2b5b3eec)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter19.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/audit-iter19.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `685ed99448f472b40bb76e0f1d4261e2595651df8c9987d83dc1df3c9c81d600`
+**Previous Hash**: `1e79e235413467d700b50f30b63c381211c3568d93a459ed877303eee70ca8a9`
+**Chain Hash (Merkle seal)**: `8574fd9a53631c4f989fc756dbb94d310225b79c065c7d4c67311e236ac3ad41`
+
+**Decision**: GATE TRIBUNAL VETO for PR-1 plan iteration 19 (#463), by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted; the owner's GitHub Codex PR reviewer is to be requested on PR #740). Step 0.5: check None; check_session_total fired (count 4); owner override 925402bb declines it. Diff against pr1-plan-iter18.md is confined to LD21 and the history paragraph. V77's literal defect is fixed (reset reverts to failsafe-credential; older reverts need the credential reset; ggcore-qual.xml never used); N131, N132, N134 closed. Read-only Hyper-V: only failsafe-baseline exists; failsafe-qual.xml still equals ggcore-qual.xml (18DC842ED48D). Three grounds: V78 no order puts the revert to failsafe-baseline before the owner's password change, so failsafe-credential would hold the ee1c681f-a1 diagnostic staging or lose the new password; V79 the reset rearms on failsafe-credential below failsafe-toolchains, which every evidence run applies, undoing the rearm, and no retake of failsafe-toolchains is stated; V80 the locked better-sqlite3 13.0.3 has gypfile false, no install script and ships prebuilds/win32-x64.node, so the node-gyp claim is wrong and the new evidence item proves nothing, while keytar 7.9.0 (prebuild-install or node-gyp) is unchecked. Notes N136-N140. /qor-implement not authorized for the iteration-19 changes.
+
+---

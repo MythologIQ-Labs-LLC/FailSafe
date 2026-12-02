@@ -4133,3 +4133,25 @@ The amendment changed the credential where the decision pointed and did not re-w
 
 ### Remediation Attempted
 None by the Judge, who may not edit plans. Required: amend LD21 for V77 and re-run /qor-audit as iteration 19.
+
+## Failure Entry #380
+
+**Date**: 2026-12-02T01:38:09Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 19 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter19.md; ledger Entry #1044)
+**Failure Mode**: specification-drift (checkpoint lifecycle not ordered against current guest state and the licence reset) and infrastructure-mismatch (native-module claim contradicted by the lockfile)
+
+### What Failed
+Iteration 19 answered V77 by adding failsafe-credential and failsafe-toolchains and pointing the reset at failsafe-credential. It did not order the revert to failsafe-baseline before the owner's password change, although the VM's current state holds the diagnostic run's staging, so failsafe-credential could not be "before any staging" (V78). Its reset rearms on failsafe-credential, below failsafe-toolchains, which every evidence run applies, so the rearm is undone and no retake of failsafe-toolchains is stated (V79). Its new evidence item checks better-sqlite3's prebuilds/win32-x64.node, but the locked better-sqlite3 13.0.3 has gypfile false, no install script and ships that file in its tarball; the package with a node-gyp step is keytar 7.9.0 (V80).
+
+### Why It Failed
+The fix renamed the revert target without walking the full lifecycle as a sequence (current state -> credential -> toolchains -> run -> reset -> next run) and asking, at each revert, which later state it discards. The node-gyp rationale was carried forward and a new check built on it without reading the locked package manifest.
+
+### Pattern to Avoid
+- Write a checkpoint lifecycle as an ordered sequence starting from the VM's actual current state; for each revert, list what later checkpoints and state it discards and whether they must be retaken.
+- A licence rearm must happen on (or be captured by) the checkpoint every run applies; otherwise applying that checkpoint undoes it.
+- Before citing a native build failure or adding an evidence check for it, read the locked package's install scripts, gypfile and shipped prebuilds.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend LD21 for V78-V80 and re-run /qor-audit as iteration 20.
+
+---
