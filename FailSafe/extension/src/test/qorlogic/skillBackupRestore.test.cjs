@@ -210,3 +210,31 @@ test('T2.15 (g) an evaluation or intent read that never settles refuses with eva
   }
   assert.equal(hostState(hb), before);
 });
+
+/** (h)-(j): each verdict, on a fresh backup and a fresh gate (N55), stops at the first destination with `why`; nothing is written. */
+async function refusesEach(t, tag, verdicts, why) {
+  for (const [label, verdict] of verdicts) {
+    await t.test(label, async () => {
+      const { ws, hb, dir, before } = changedBackup(tag);
+      const gate = fakeGate(async () => verdict);
+      assert.equal((await gatedRestore(gate, ws, dir)).error, refused(SKILL, why));
+      assert.equal(gate.actions.length, 1, 'the first destination stops the restore');
+      assert.equal(hostState(hb), before, 'nothing is written');
+    });
+  }
+}
+
+test('T2.15 (h) a BLOCK without a usable violation refuses with verdict-malformed; nothing is written', (t) => refusesEach(t, 'gh', [
+  ['missing', { status: 'BLOCK' }], ['empty', { status: 'BLOCK', violation: '' }],
+  ['whitespace', { status: 'BLOCK', violation: '   ' }], ['non-string (N56)', { status: 'BLOCK', violation: 42 }],
+], 'verdict-malformed'));
+
+test('T2.15 (i) an ESCALATE without a usable reason refuses with verdict-malformed; nothing is written', (t) => refusesEach(t, 'gi', [
+  ['missing', { status: 'ESCALATE', escalationTo: 'HUMAN_REVIEW' }], ['empty', { status: 'ESCALATE', escalationTo: 'HUMAN_REVIEW', reason: '' }],
+  ['whitespace', { status: 'ESCALATE', escalationTo: 'HUMAN_REVIEW', reason: '   ' }], ['non-string (N56)', { status: 'ESCALATE', escalationTo: 'HUMAN_REVIEW', reason: 42 }],
+], 'verdict-malformed'));
+
+test('T2.15 (j) a verdict that is not an explicit ALLOW refuses with evaluation-failed; nothing is written', (t) => refusesEach(t, 'gj', [
+  ['unknown status', { status: 'DENY', reason: 'x' }], ['wrong case', { status: 'allow', reason: 'x' }],
+  ['no status', { reason: 'x' }], ['null', null],
+], 'evaluation-failed'));

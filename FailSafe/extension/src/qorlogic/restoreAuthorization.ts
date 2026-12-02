@@ -4,7 +4,8 @@
  * is evaluated by the activation's `EnforcementEngine.evaluateAction`, with the
  * `ProposedAction` shape `GovernanceRouter` builds for editor saves. Only an
  * all-`ALLOW` result authorizes the restore. No gate, a non-`ALLOW` verdict, a
- * throw, a rejection or a timeout (intent read included, N47) refuses.
+ * throw, a rejection or a timeout (intent read included, N47) refuses; a BLOCK
+ * or ESCALATE without text refuses with `verdict-malformed` (fail closed).
  * No `vscode` import, so `test:node` loads this module.
  */
 
@@ -31,7 +32,12 @@ async function withinTimeout<T>(work: () => Promise<T>, timeoutMs: number): Prom
   }
 }
 
-/** The refusal reason for one destination, or undefined when the engine answers ALLOW. */
+/** A BLOCK violation or ESCALATE reason with visible text, else `verdict-malformed` (iteration 11, O1). */
+function refusalText(text: unknown): string {
+  return typeof text === 'string' && text.trim() !== '' ? text : 'verdict-malformed';
+}
+
+/** The refusal reason for one destination; undefined only for a verdict whose status is exactly 'ALLOW'. */
 async function evaluateDestination(
   gate: RestoreGate, dest: RestoreDestination, now: () => string, timeoutMs: number,
 ): Promise<string | undefined> {
@@ -47,8 +53,8 @@ async function evaluateDestination(
   } catch { return 'evaluation-failed'; }
   if (verdict === TIMED_OUT) return 'evaluation-timeout';
   if (verdict?.status === 'ALLOW') return undefined;
-  if (verdict?.status === 'BLOCK') return verdict.violation;
-  if (verdict?.status === 'ESCALATE') return verdict.reason;
+  if (verdict?.status === 'BLOCK') return refusalText(verdict.violation);
+  if (verdict?.status === 'ESCALATE') return refusalText(verdict.reason);
   return 'evaluation-failed';
 }
 
