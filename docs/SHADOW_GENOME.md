@@ -4176,3 +4176,26 @@ Iteration 21 reused run 46471074112's test:node result for D4 on the ground that
 None by the Judge, who may not edit plans. Required: amend D4/LD22 for V81 and the boundaries line for V82, then re-run /qor-audit as iteration 22.
 
 ---
+
+## Failure Entry #382
+
+**Date**: 2026-12-02T03:13:15Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 14 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter14.md; ledger Entry #1050)
+**Failure Mode**: specification-drift (owner-directed exception scoped without re-walking the route table it excepts; superseded evidence host still named), test-failure (positive case on an unreachable route), infrastructure-mismatch (recorder API cannot carry the specified event), ghost-ui (visibility promised with no declared surface)
+
+### What Failed
+LD34 added a usage-exhausted failover from Qortara to embedded for governance-health and ledger-verify, and T4.26 proved it with a hosted 429 on ledger-verify. LD12's own route table makes hosted ledger-verify (and every Qortara ledger-verify) unsupported, so that path is UNAVAILABLE before dispatch; the only reachable path (native governance-health) was untested. The sticky failover window was not bound to the session generation or ordered after the router's availability checks. The ledger event was assigned to LedgerRecorder, whose only method records GOVERNANCE_RESUMED/PAUSED for a policy decision and swallows failures, with no LedgerEventType member and neither file in Affected Files. UI visibility had no result fields, state owner, tile/readiness change or re-check command. The decision-19 evidence amendment left decision 16 and the Phase 4 real-runtime bullet naming failsafe-qual.
+
+### Why It Failed
+The amendment was written from the owner's wording outward instead of from the existing locked decisions inward: the exception was not cross-walked against the capability-by-surface table, LD30's generation model, or the cited file's actual API.
+
+### Pattern to Avoid
+- When adding an exception to a routing rule, enumerate the exception per (surface, capability) from the existing route table and test only reachable cells.
+- Any cross-request state introduced on a governed surface must be keyed to its generation/identity and evaluated after availability checks.
+- Before naming an existing class as a recorder, read its method signature and event enum; declare the extension as Affected Files.
+- When a decision is superseded, grep the whole plan for its label (repeat of SG #381).
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V83-V87 and re-run /qor-audit as iteration 15.
+
+---

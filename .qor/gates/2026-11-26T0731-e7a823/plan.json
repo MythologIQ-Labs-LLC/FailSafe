@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-11-26T0731-e7a823",
-  "ts": "2026-12-02T01:24:09Z",
+  "ts": "2026-12-02T03:10:44Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-embedded-governance.md",
   "phases": [
     "Reproducible trimmed runtime, launchers, packaging, validation, license, SBOM, target probe (PR-1)",
@@ -225,24 +225,24 @@
   "ci_commands": [
     "`npm run compile && npm run bundle` (in `FailSafe/extension`) - TypeScript and bundle",
     "`npm run test:node` - test:node suites including the T1-T5 `.test.cjs`",
-    "`npm run test:runtime` - real-runtime cases (LD23) on the offline qualification VM with `FAILSAFE_TEST_RUNTIME_DIR` and `FAILSAFE_RUNTIME_OFFLINE=1` (this plan's evidence-host choice applying PR-1 decision 14, LD23); fails without a verified runtime",
+    "`npm run test:runtime` - real-runtime cases (LD23) on a Windows environment that enforces no Code Integrity policy (LD23) with `FAILSAFE_TEST_RUNTIME_DIR` and `FAILSAFE_RUNTIME_OFFLINE=1` (this plan's evidence-host choice applying PR-1 decisions 14 and 19, LD23); fails without a verified runtime",
     "`node scripts/package-target.cjs win32-x64 --with-runtime --out <tmp>/failsafe-win32-x64.vsix` then `node scripts/validate-vsix.cjs <tmp>/failsafe-win32-x64.vsix --require-runtime` - real VSIX with runtime, LD10 checks (the PR-1 plan's form, owner decision 10)",
-    "`node scripts/embedded-runtime/probe-runtime.cjs <tmp>/failsafe-win32-x64.vsix` - LD18 probe on win32-x64, on the offline qualification VM (this plan's evidence-host choice applying PR-1 decision 14, LD23); on the Smart App Control host it records the policy block only",
+    "`node scripts/embedded-runtime/probe-runtime.cjs <tmp>/failsafe-win32-x64.vsix` - LD18 probe on win32-x64, on a Windows environment that enforces no Code Integrity policy (LD23) (this plan's evidence-host choice applying PR-1 decisions 14 and 19, LD23); on the Smart App Control host it records the policy block only",
     "`npm test` (extension host) - updated install and bootstrap suites (Phase 2)",
     "`node scripts/qor-conformance-probe.cjs --embedded runtime` - conformance at 0.176.1 (Phase 5)",
     "`native-vsix-qualification.yml` - owner-dispatched only, at the exact head of PR-1 and PR-4 (Q9)",
     "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-embedded-governance.md`"
   ],
-  "iteration": 13,
-  "supersedes_plan_sha256": "37ff269bccf85824dc62cf6559158520f97b70a48d42b27bb5a6d3cbe1cfd2b0",
-  "source_revision": "3a0133d1f331607e179d6798a7b1cf5495867f33",
-  "plan_sha256": "b1f80dbf5039a3929c1c731daa52bc400da690179718546b57f749cb252290b4",
+  "iteration": 14,
+  "supersedes_plan_sha256": "b1f80dbf5039a3929c1c731daa52bc400da690179718546b57f749cb252290b4",
+  "source_revision": "afc682487f3da476fd66fc77d24db3c73d0ab4e1",
+  "plan_sha256": "cab58c8d3c1a4ea9e43143dd9e35edcf6519f2903ecf0a1539ecefdf17fb4077",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-02T01:24:09Z"
+    "ts": "2026-12-02T03:10:44Z"
   }
 }
