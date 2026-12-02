@@ -2,14 +2,18 @@
 
 **Status:** PROPOSED, AWAITING NATIVE GOVERNANCE AUDIT. This Markdown file is an implementation-intent artifact, **not** a recorded /qor-plan gate, approved intent lock, native /qor-audit PASS, release authorization, install consent or completed test evidence.
 **Authoring date:** 2026-11-13. **Iteration:** 0, prospective revision 1 (Codex VETO remediation; not native registered).
-**Base:** FailSafe main `938ed119d471e023babbd4b5accfa18ec5527d30`, tree `929c9b475bc2f7ee66f0a7eccaa8fe2bebc7b4b0`. Original planning base `26c1161adc440c00ee29c6b053bb5953d27e8a38` is historical.
+**Base:** FailSafe main `d851947c41f5574334d24430a3529e6f4557009c`, tree `306edba6807fc9d4e469539fdc05f6c245274d2a` (PR-1 merged). Original planning base `26c1161adc440c00ee29c6b053bb5953d27e8a38` is historical.
 **Branch:** `plan/v610-668-qortara-native-status-pilot`; **target:** `main`, **feature release:** 6.1.0.
 **Owner authority:** [#679](https://github.com/MythologIQ-Labs-LLC/FailSafe/issues/679) P0 and [#668](https://github.com/MythologIQ-Labs-LLC/FailSafe/issues/668) no-retirement-before-proof. [#662](https://github.com/MythologIQ-Labs-LLC/FailSafe/issues/662) agent-host work; [#463](https://github.com/MythologIQ-Labs-LLC/FailSafe/issues/463) frozen 0.176.1. This is an additive first slice, not wholesale Qor replacement.
 **Risk:** proposed **L3**, due to creating an executable child process, resolving a project root, consuming governance evidence, potential host credential exposure, proprietary dependency and false ALLOW claims; auditor may raise requirements.
 **Native gate sequence (not performed here):** prospective /qor-plan registration -> native /qor-audit PASS using the owner-authorized adversarial-review method bound to this revision/plan -> /qor-implement on separately approved feature branch -> tests and /qor-substantiate -> owner GO for integration and eventual release. Do not fabricate any of these records.
 
 
-## Current-base reconciliation and Codex VETO remediation (2026-12-01)
+## Post-PR-1 reconciliation (2026-12-01, local date)
+
+PR #740 merged as d851947c41f5574334d24430a3529e6f4557009c; its tree 306edba6807fc9d4e469539fdc05f6c245274d2a equals qualified head b2199ecd82e8bab34011e72b78c95725ff845ef3. The four shared MCP/consumer production blobs listed below were re-fetched at merged main and match exactly. This revision retains previous plan head 7eabc74651af5bd3356a19e9142064d789e98f50 and merged main as parents, and changes only this prospective plan relative to main. PR-1 seal #1049 and program plan PASS #1042 are not this pilot's native audit. Program plan blob 5b4a167254205bc6a390caaf09c9dbb342e1cde6 requires #682 admission corrections before PR-3; PR-2 remains independent and may proceed in its own governed lane. Preserve PR-1 release block. No need to reopen PR-1 qualification. The prior Codex finding 4761247859 is addressed by unconditional Open Design refusal below; third review request returned quota refusal (7331671761), not a verdict. Codex has since completed a separate review of #740; retry once at this exact revision, or obtain independently recorded local audit. Prior reference correction/harness is retrievable from #682 comment 7332357299, not admitted implementation. Do not broaden this pilot to hosted routing or retire embedded governance.
+
+## Historical current-base reconciliation and Codex VETO remediation (2026-12-01)
 
 **Review disposition:** Codex reviewed previous head `89962fd804e61d25d3634a077f1450825a84b8f7`, plan blob `b5e02cc68e42bb412ea646fcec8aa3ab17f356e0`, and returned five P1 findings (review summary [7322946173](https://github.com/MythologIQ-Labs-LLC/FailSafe/pull/682#issuecomment-7322946173), findings 4759800338, 4759800354, 4759800360, 4759800375, 4759800389). Six in-memory probes reproduced gaps; no actual SDK/Windows acceptance. Native gate is NOT_RECORDED. This revision addresses the proposed design, not the runtime defects.
 

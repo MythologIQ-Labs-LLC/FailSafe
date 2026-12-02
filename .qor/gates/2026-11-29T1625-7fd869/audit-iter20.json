@@ -1,0 +1,19 @@
+{
+  "phase": "audit",
+  "session_id": "2026-11-29T1625-7fd869",
+  "ts": "2026-12-02T01:47:14Z",
+  "target": ".failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md",
+  "verdict": "PASS",
+  "report_path": ".failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter20.md",
+  "risk_grade": "L3",
+  "findings_categories": [],
+  "target_content_hash": "965d20d802defce3c7cf6aa81fd66ead892f7a6b7bf9fb32bedc5ba27d682c52",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "pass",
+    "ts": "2026-12-02T01:47:14Z"
+  }
+}

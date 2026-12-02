@@ -10,6 +10,9 @@
  * <dir>/SHA256SUMS.txt and <dir>/targets.json. Exits non-zero, writing no manifest,
  * if any target fails to package or validate, or if the produced set differs from
  * NATIVE_TARGETS.
+ *
+ * #463 PR-1 (LD6, LD10): each target is packaged with `--with-runtime` and validated with
+ * `--require-runtime`; targets.json records the runtime manifest digest and sizes.
  */
 
 "use strict";
@@ -19,6 +22,7 @@ const fs = require("fs");
 const path = require("path");
 const { spawnSync } = require("child_process");
 const { NATIVE_TARGETS } = require("./native-targets.cjs");
+const { readEntry } = require("./embedded-runtime/zip-read.cjs");
 
 const root = path.resolve(__dirname, "..");
 
@@ -31,16 +35,45 @@ function runNode(script, args) {
   return result.status === 0;
 }
 
-const defaultPackageOne = (target, file) => runNode("package-target.cjs", [target, "--out", file]);
-const defaultValidateOne = (file) => runNode("validate-vsix.cjs", [file]);
+/** { manifest, sha256 } of a VSIX's embedded runtime, null without one; throws for unreadable input. */
+function defaultReadRuntimeManifest(file) {
+  let bytes;
+  try { bytes = readEntry(fs.readFileSync(file), "extension/runtime/MANIFEST.json"); } catch (e) {
+    const err = new Error(`embedded-runtime-unreadable-vsix: ${path.basename(file)}: ${e.message}`);
+    err.code = "embedded-runtime-unreadable-vsix";
+    throw err;
+  }
+  if (!bytes) return null;
+  return { manifest: JSON.parse(bytes.toString("utf8")), sha256: crypto.createHash("sha256").update(bytes).digest("hex") };
+}
+
+/** The default packager, validator and reader, built on an injectable `run`. */
+function createDefaults(run = runNode, readRuntimeManifest = defaultReadRuntimeManifest) {
+  return {
+    packageOne: (target, file) => run("package-target.cjs", [target, "--with-runtime", "--out", file]),
+    validateOne: (file) => run("validate-vsix.cjs", [file, "--require-runtime"]),
+    readRuntimeManifest,
+  };
+}
+
+const DEFAULTS = createDefaults();
+
+function runtimeRecord(readRuntimeManifest, file) {
+  const runtime = readRuntimeManifest(file);
+  if (!runtime) return { runtime: null };
+  const runtimeBytes = runtime.manifest.files.reduce((n, f) => n + f.size, 0);
+  return { runtime: { manifestSha256: runtime.sha256, files: runtime.manifest.files.length, bytes: runtimeBytes } };
+}
 
 /**
  * @param {{ version: string, outDir: string, targets?: string[],
  *   packageOne?: (target: string, file: string) => boolean,
- *   validateOne?: (file: string, target: string) => boolean }} opts
+ *   validateOne?: (file: string, target: string) => boolean,
+ *   readRuntimeManifest?: (file: string) => ({ manifest: object, sha256: string } | null) }} opts
  * @returns {{ manifest: object[], sums: string }}
  */
-function packageAllTargets({ version, outDir, targets = Object.keys(NATIVE_TARGETS), packageOne = defaultPackageOne, validateOne = defaultValidateOne }) {
+function packageAllTargets({ version, outDir, targets = Object.keys(NATIVE_TARGETS), packageOne = DEFAULTS.packageOne,
+  validateOne = DEFAULTS.validateOne, readRuntimeManifest = DEFAULTS.readRuntimeManifest }) {
   if (!version) throw new Error("version is required");
   fs.mkdirSync(outDir, { recursive: true });
   // A failed run must never leave an earlier run's manifest describing this directory.
@@ -56,6 +89,7 @@ function packageAllTargets({ version, outDir, targets = Object.keys(NATIVE_TARGE
     manifest.push({
       target, file: path.basename(file), sha256: crypto.createHash("sha256").update(bytes).digest("hex"),
       bytes: bytes.length, prebuild: spec.prebuild, format: spec.format, arch: spec.arch,
+      ...runtimeRecord(readRuntimeManifest, file),
     });
   }
   const produced = manifest.map((m) => m.target).sort().join(",");
@@ -82,6 +116,6 @@ function main() {
   }
 }
 
-module.exports = { packageAllTargets, vsixName };
+module.exports = { packageAllTargets, vsixName, createDefaults, defaultReadRuntimeManifest };
 
 if (require.main === module) main();

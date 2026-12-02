@@ -33,11 +33,14 @@ scripts/
 !CHANGELOG.md
 !docs/COMPONENT_HELP.md
 !docs/PROCESS_GUIDE.md
+!THIRD_PARTY_NOTICES.md
 
-# v5: bundled skills are no longer shipped with the extension. Skills are
-# installed at runtime from the qor-logic PyPI package via the
-# QorLogicSkillIngestor flow.
+# v5: bundled skills are not shipped as files under dist/. From #463 (v6.1.0) the
+# embedded Qor-logic runtime carries them: package-target.cjs --with-runtime builds
+# runtime/ from the committed lock and re-includes it for that package only.
 dist/extension/skills/**
+runtime/**
+.runtime-cache/**
 
 # Bundle runtime dependencies aggressively; keep only native sqlite support.
 # #502 (FX950): better-sqlite3 13.x is N-API and loads prebuilds/<platform>-<arch>.node.

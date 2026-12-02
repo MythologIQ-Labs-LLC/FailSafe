@@ -3547,3 +3547,632 @@ Iteration 2 of the #731 modular G4 record-publication plan. All three iteration-
 
 ### Remediation Attempted
 None by the Judge. Required: correct the Phase 3 code wording (RECORD_BUSY for lock/stage, RECORD_PATH for output directory/ancestors) and extend LD8 to SHADOW_GENOME.md with updated cross-references recorded in LEDGER-RECHAIN.md; then re-run /qor-audit.
+
+## Failure Entry #352
+
+**Date**: 2026-11-26T07:47:17Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 1 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter1.md; ledger Entry #1010)
+**Failure Mode**: COMPLEXITY_VIOLATION (properties of the frozen package and host tooling assumed rather than exercised: guardrail patterns, child-process isolation, launcher argument parsing, transport type)
+
+### What Failed
+The plan asserted that a build rule mirrors "the workflow's four patterns" (the workflow has six), and it never ran the rule over the frozen wheel's own file list, where `qor/scripts/configure_pypi_environment.py` matches `.env`. It asserted that every spawn uses `-I -B`, but the frozen `qor/cli.py:286` re-spawns `sys.executable -m` without flags, so a workspace cwd hijacks `qor-logic scripts`, and child bytecode writes break the runtime integrity check. It put a `.cmd` launcher on PATH that is injectable through a quote-and-ampersand argument, and it routed a remote adapter through a stdio-only MCP host. It also deleted modules whose callers and contract-doc citations were left to a later PR, and it mis-keyed five Feature Inventory rows.
+
+### Why It Failed
+The evidence was gathered for the facts the plan wanted (digests, line citations, import closure size). The interactions that decide feasibility and security were not tried: the real wheel through the real rule, a grandchild process from a hostile cwd, the launcher under CreateProcess quoting, and the transport class the adapter would actually use.
+
+### Pattern to Avoid
+- When a plan mirrors an external rule, copy the full rule from source and run the planned inputs (including frozen third-party content) through it before claiming compatibility.
+- An isolation flag on the parent does not reach children that re-spawn `sys.executable`. Isolation must be inherited (environment) and tested on a grandchild.
+- Never put a `.cmd` or `.bat` file on PATH as an argument-forwarding launcher without a metacharacter-safe design and an injection test.
+- When deleting a module, grep all callers, tests, contract docs and citation tests in the same PR that deletes it.
+- Key Feature Inventory rows by reading FEATURE_INDEX, not from memory.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V1-V10 (with owner decisions for V1, V7 and V9), then re-run /qor-audit as iteration 2.
+
+## Failure Entry #353
+
+**Date**: 2026-11-29T07:59:23Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 2 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter2.md; ledger Entry #1011)
+**Failure Mode**: GHOST_PATH (a capability bound to a CLI form that cannot deny; release tooling with no publishing consumer; a PATH contribution broader than stated; feature rows left undeclared)
+
+### What Failed
+The plan bound the `policy-evaluate` capability to bare `qor-logic policy`. That command prints help and exits 0, and the plan maps exit 0 to ALLOW, so every policy request would be allowed. The real evaluator, `policy check <request>`, exits 2 on DENY, and no test exercised a denying request. LD20 added release-only signing to `package-target.cjs`, but the only publishing workflow, `release.yml`, rebuilds every target on ubuntu-24.04, where SignTool and the Artifact Signing dlib cannot run. Nothing gated publication on signatures or on the 8-target qualification. The POSIX launchers share `runtime/bin` with `python3.11`, which is then prepended to every VS Code terminal PATH, while LD11 says no python name is installed. Verified features whose implementation and tests are deleted or rewritten (FX944, FX993 and others) were left out of the Feature Inventory.
+
+### Why It Failed
+Iteration 2 fixed the iteration-1 grounds precisely, but the new and carried surfaces were not exercised end to end. Nobody ran the CLI form the provider would actually spawn, against a denying input. Nobody traced the release path from the tag to the published bytes. Nobody listed the PATH-contributed directory per target, and nobody searched FEATURE_INDEX for every row that names a deleted module or test.
+
+### Pattern to Avoid
+- Before mapping an exit code to ALLOW, run the exact argv against an input that must be denied, and test that case.
+- A release-time control is real only when the workflow that publishes invokes it and fails closed without it; trace tag -> build host -> published bytes.
+- A PATH contribution must be verified per target by listing the directory, not inferred from the launcher names.
+- When deleting a module or test, grep FEATURE_INDEX for every row citing it and declare each in Feature Inventory Touches.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V11-V14 (V12 and V13 may need owner decisions), then re-run /qor-audit as iteration 3.
+
+## Failure Entry #354
+
+**Date**: 2026-11-29T08:16:25Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 3 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter3.md; ledger Entry #1012)
+**Failure Mode**: GHOST_PATH (a release gate whose required evidence the qualification workflow can no longer produce; a PR-1 gate built on PR-4 code; probe and gate prerequisites absent from the jobs that run them; feature rows and test files left undeclared)
+
+### What Failed
+LD22 made the default `verify-set` refuse unsigned Windows runtimes and listed the release.yml callers that keep the default, but `native-vsix-qualification.yml:76` also runs the default `verify-set` on the unsigned set it builds. After PR-1, its `package-all` job fails, all 8 probe legs are skipped, and the 8-leg run that `qualification-check` and owner decision 7 require can never exist. The PR-1 signed-runtime gate and T1.12 need the Authenticode strip check, which the plan schedules as NEW in PR-4. The probe needs the TypeScript `verifyHostInstallReceipt` and mode-preserving extraction on legs that check out only `scripts/` and never compile. The gates run in publish jobs that have no `node_modules`. FX974, FX950 and FX911 were touched but undeclared, and the LD20 job graph would break FX974's workflow test. LD23 moved the real-runtime cases to `*.runtime.cjs` in prose, while the phase lists kept them in `.test.cjs` files that test:node runs, and the #404 runner guard cannot see the new shape.
+
+### Why It Failed
+The fix for V12 was checked only against the workflow that publishes, not against every caller of the function it changed. Each gate and probe was specified by what it checks, not by where it runs: the job's checkout, installed dependencies and compiled sources. The phase split was not re-checked after LD22 moved a dependency on PR-4 tooling into PR-1.
+
+### Pattern to Avoid
+- When a gate changes the default behavior of a shared command, grep every caller across all workflows, tests and recovery documents, and disposition each one.
+- For every script a workflow job runs, list what that job actually provides (checkout scope, `npm ci`, compile, container) and constrain the script to it.
+- When a later PR's module is needed by an earlier PR's test, move the module or the test; never leave the dependency implicit.
+- A new test-file shape must be claimed by the runner-ownership map, or #404 treats it as covered while nothing runs it.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V15-V19 (V15 and V18 change protected workflows and need owner GO at merge), then re-run /qor-audit as iteration 4.
+
+## Failure Entry #355
+
+**Date**: 2026-11-29T09:05:00Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 4 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter4.md; ledger Entry #1013)
+**Failure Mode**: GHOST_PATH (a signed-release verifier that real signed bytes can never satisfy; a dependency rule that contradicts the module graph it governs; feature rows and a guard consumer left pointing at the old test shape)
+
+### What Failed
+LD20 verifies a signed Windows runtime by stripping each signed PE back to its unsigned bytes and comparing the rebuilt manifest with the lock. The rule zeroes the PE checksum and drops trailing padding. The pinned distlib t64.exe stub, which every win32-x64 launcher starts with, has CheckSum 0x2a492, and every launcher ends with zip end-record zero bytes that padding removal cannot distinguish. The lock holds only a whole-manifest digest, so no real signed set can ever match, and the tests use synthetic fixtures that hide this. LD24 and T1.14 restrict the no-npm-ci scripts to requiring each other, while LD10 reuses native-targets.cjs and LD22 reads runs through a release-github.cjs client that is not exported. The existing built-ins walk in releaseArtifacts.test.cjs fails on the cross-directory require the design needs. The Feature Inventory still credits the launcher and isolation proofs to the old test file. runnerFor gained a local-only runner without tracing integration-contracts.test.cjs, which reads any runner as CI.
+
+### Why It Failed
+The strip-equivalence rule was designed and tested against idealized fixtures (checksum 0, aligned length) instead of the real pinned stub bytes the build produces. The fix for the previous dependency ground was written as a closed list without walking the actual require graph of the listed modules. A shared helper's meaning changed (runner means CI runner) without finding every consumer.
+
+### Pattern to Avoid
+- Test a byte-level reversal (strip, unpack, normalize) against the real pinned input bytes, not only synthetic fixtures; check checksum fields, alignment and trailing data.
+- When a reversal is lossy, bind the lost facts (original size, checksum, digest) in trusted data; a whole-set digest cannot recover per-file facts.
+- A closed dependency rule must be checked against the real require graph of every module it names, including existing tests that already walk that graph.
+- When a shared predicate gains a new value, grep every consumer and decide what the value means to each one.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V20-V23, then re-run /qor-audit as iteration 5.
+
+## Failure Entry #356
+
+**Date**: 2026-11-29T16:05:00Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 5 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter5.md; ledger Entry #1014)
+**Failure Mode**: HALLUCINATION (a changed shared script whose CI callers were never traced; a conditional check whose other branch was deleted with the feature that defined it; test inputs assumed present that the repository does not hold)
+
+### What Failed
+PR-1 makes package-target.cjs build the runtime and validate-vsix.cjs require it, but two per-PR workflows (vsix-proprietary-guardrails.yml:43, repo-standards-enforcement.yml:70-71) call both, so every pull request and branch push would download and build a Linux runtime on hosted runners under 10-minute timeouts and validate it against a lock digest the plan only says is filled on a Linux host. Removing signing left LD10's lock comparison conditional on an unsigned manifest, with the signed branch deferred to an LD20 that now defines nothing, so a signed:true manifest escapes the only lock binding. FX1003 is changed in three PRs without a Feature Inventory row, and the new probe has no failure-detection test. T1.4 and T1.5 run in test:node against a real wheel the repository does not contain.
+
+### Why It Failed
+The release-path rewrite was checked only against the release workflows the earlier audits named, not against every caller of the scripts it changes. Text that referred to the deleted signing design was trimmed, but the conditional it guarded was not re-derived. Real-artifact test inputs were declared by content, not by source.
+
+### Pattern to Avoid
+- When a shared script gains a heavy or networked step, grep every workflow, tool and hook that invokes it and state the consequence for each (budget, timeout, cache, required data).
+- When a feature is removed, re-read every conditional that branched on it; an undefined branch of a verification predicate is a fail-open.
+- A test that needs a real upstream artifact must name where the artifact comes from in CI and must fail, not skip, when it is absent.
+- A change to a guard's rule is a change to that guard's feature row.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V24-V27 and the V22 residual, then re-run /qor-audit as iteration 6.
+
+## Failure Entry #357
+
+**Date**: 2026-11-29T16:17:34Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 6 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter6.md; ledger Entry #1015)
+**Failure Mode**: HALLUCINATION (a fix that made a step optional without re-deriving the downstream check that assumed it; a feature row and a locked decision that state opposite rules for the same guard; test fixtures sized for the assertion's name rather than its content)
+
+### What Failed
+Runtime packaging became opt-in, but validate-vsix still requires runtime/MANIFEST.json unconditionally, so repo-standards-enforcement.yml:71 and prepush-validate.ps1:142, which validate the runtime-free VSIX they just packaged, fail on every PR and pre-push; the plan's own real-artifact command omits --with-runtime. The FX1000 row refuses group-writable runtime directories while LD7 keeps trustedExecutable.ts:273, which allows them, and the real archive modes (0664/0775) and the Windows-host manifest source leave mode verification undefined. T1.15 claims every probe step but omits the damaged-ledger decision; the publish-release block has no test. T1.5 asserts every RECORD row (813) hashes to its file against a 4-file fixture.
+
+### Why It Failed
+Each iteration-5 ground was answered at the point it was raised (the packaging caller, the signed branch, the row list, the fixture source) without walking the next consumer of the changed contract: the validator after the packager, the verifier after the manifest, the assertions after the fixture.
+
+### Pattern to Avoid
+- When a producer step becomes optional, re-derive every consumer that assumed its output and define the absent branch explicitly, with a test for each branch.
+- A feature-row descriptor is a specification: check it against the locked decision and the guard code it names before submitting.
+- When a manifest records file modes, state the source of the modes on every build host and whether each verifier compares them under the installer's umask.
+- A fixture must contain every input its assertion reads; a test named 'every row matches its file' needs every file or a restated rule.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: the operator resolves the Step 0.5 escalation; then amend the plan for V28-V31 and re-run /qor-audit as iteration 7.
+
+## Failure Entry #358
+
+**Date**: 2026-11-29T16:36:53Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 1 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter1.md; ledger Entry #1016)
+**Failure Mode**: HALLUCINATION (a feature row whose named test never runs the changed code; byte-pinned inputs assumed stable across checkouts on a host that converts line endings; a split plan that still cites its parent's decision numbers)
+
+### What Failed
+The FX950 row claims platform packaging passes --with-runtime and --require-runtime and records runtime fields in targets.json, but its test file packageAllTargets.test.ts is not in the plan and always injects stub packageOne/validateOne, so the changed defaults are never exercised. The wheel-member fixtures (byte-identical, T1.17), the allowlist sha in the lock and the Apache-2.0 text placed in the runtime are read from git checkouts with no .gitattributes rule, while this host sets core.autocrlf=true and checks FailSafe/extension/LICENSE out as CRLF. The standalone plan cites LD18, LD22 and LD23, which it does not define, and a depth (node) that the closed DEPTHS enum lacks.
+
+### Why It Failed
+The split copied the program plan's Phase-1 text and renumbered the decisions without re-walking the references or the rows that name existing test files. Cross-host reproducibility was reasoned from the archive bytes only, not from the repository bytes the build and tests also hash.
+
+### Pattern to Avoid
+- A feature-row test_path that already exists must be in Affected Files with a declared case that runs the changed code path, not a stub of it.
+- Every committed file whose bytes are hashed or compared must carry a .gitattributes -text/binary rule; check git config core.autocrlf on the build host.
+- After splitting or renumbering a plan, grep every LDn/Tn reference against the definitions it now contains.
+- Check closed-enum values a test cites against the enum in code.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V32-V34 and re-run /qor-audit as iteration 2.
+
+## Failure Entry #359
+
+**Date**: 2026-11-29T16:49:58Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 2 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter2.md; ledger Entry #1017)
+**Failure Mode**: COMPLEXITY_VIOLATION (code moved verbatim from a grandfathered oversize file into a new file inherits no exemption) and HALLUCINATION (an existing test file assumed to pass unchanged under a new default that it cannot satisfy)
+
+### What Failed
+The plan gives package-all-targets.cjs a default readRuntimeManifest that reads the VSIX with zip-read.cjs, while declaring that the existing packageAllTargets.test.ts stub cases pass unchanged; those cases write 24-byte non-zip files and inject no reader, so three of five would throw. T1.22 asserts exported argv builders rather than the default packager and validator. The plan also moves the 46-line featureStateProblems function, with a four-arm nested ternary, verbatim into a NEW file, where the Razor binds without the oversize-file exemption.
+
+### Why It Failed
+The V32 answer was written from the plan's own design without re-reading the existing test's call sites, and the Razor exemption was reasoned per file (the old file shrinks) rather than per function (the moved function is new code in a new file).
+
+### Pattern to Avoid
+- When adding a default dependency to a function that existing tests call without injection, re-read every existing call site and state what the default does on their inputs.
+- A test of an exported argv builder does not prove the default caller uses it; test the caller through an injected seam.
+- Code moved into a new file is measured against the Razor as new code; measure function length and ternary nesting before declaring a verbatim move.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V35 and V36 and re-run /qor-audit as iteration 3.
+
+## Failure Entry #360
+
+**Date**: 2026-11-29T16:59:38Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 3 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter3.md; ledger Entry #1018)
+**Failure Mode**: GHOST_PATH (a declared test case whose fixture input has no declared path into the unit, so it can only observe the real suite and cannot distinguish propagation from a constant exit code) and a trust-anchor seam exposed through the environment
+
+### What Failed
+T1.16 says that with a valid fixture runtime, run-runtime-tests.cjs runs the *.runtime.cjs files and propagates their exit code. The runner discovers runtime test files only under src/test, where the only one is the real suite, and the plan declares no seam for other files. The real suite always fails on a fixture runtime, as do all the negative cases, so a runner that always exited 1 would pass T1.16. The N16 answer added only a lock seam, as an environment variable the CLI honors on every run, so a test:runtime run can treat a runtime the committed lock never pinned as verified, and the cited run log need not show it.
+
+### Why It Failed
+Three audits flagged T1.16's positive case one missing seam at a time: what verified means, then the lock. Each answer closed the named item without asking what inputs the positive case needs end to end: lock, runtime, test files and cache. The lock seam took the repository's usual environment-override shape, which the prior note had asked to avoid for this anchor.
+
+### Pattern to Avoid
+- For a runner test that asserts it propagates child exit codes, declare controlled child test files with known pass and fail outcomes, and a seam that selects them instead of the real suite.
+- When a note names one missing seam, enumerate every input the test case needs before answering.
+- Do not expose a verification trust anchor (the lock that defines a verified runtime) as an environment override on the production CLI path; take it as a function argument, or log the effective anchor and its digest in the evidence.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V37 and re-run /qor-audit as iteration 4.
+
+## Failure Entry #361
+
+**Date**: 2026-11-29T17:08:56Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 4 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter4.md; ledger Entry #1019)
+**Failure Mode**: HALLUCINATION (an uncited behavioral-semantics claim about a child process's exit code that is false in the environment the plan declares for its own test)
+
+### What Failed
+LD17 says runRuntimeTests runs node --test on exactly testFiles and returns that exit code, and T1.16, run by test:node, says a failing fixture file returns the real exit code of node --test. test:node is itself node --test, so the T1.16 process carries NODE_TEST_CONTEXT; a node --test child that inherits it hits Node's recursion guard, runs no file and exits 0. An empty testFiles list makes node --test fall back to default discovery or exit 0. Either way the runner reports success without running the runtime tests, contradicting fails-never-skips, and the plan declares neither behavior although the repository already handles both.
+
+### Why It Failed
+Four audits narrowed T1.16 by inputs (what verified means, the lock, the test files). Each answer added a seam without checking what the child test runner does in the parent test runner's environment. The repository precedent (delete env.NODE_TEST_CONTEXT, and a guard for an empty file list) was not consulted.
+
+### Pattern to Avoid
+- When a test runner spawns node --test from code that may itself run under node --test, remove NODE_TEST_CONTEXT from the child environment and cite the precedent.
+- Refuse an empty file list explicitly; node --test with no file arguments discovers files on its own or exits 0.
+- Cite upstream source or in-repo precedent for every claim about a child process's exit code, and verify it in the environment where the test will run.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V38 and re-run /qor-audit as iteration 5.
+
+## Failure Entry #362
+
+**Date**: 2026-11-29T17:18:20Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 5 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter5.md; ledger Entry #1020)
+**Failure Mode**: HALLUCINATION (an uncited claim that a TAP summary count can show that no test ran, false on the Node lines the plan declares)
+
+### What Failed
+LD17 says runRuntimeTests returns 0 only if the child exits 0 and its TAP summary reports at least one test and no failure, with embedded-runtime-no-tests-ran for a zero count, and T1.16 says a fixture file containing zero tests returns non-zero with that reason. On Node 22.23.5 and 24.19.0, node --test --test-reporter=tap reports a file that registers no tests as one passing test (ok 1 - <file>, # tests 1, # pass 1, exit 0) and a skip-only file as # tests 1, # fail 0, # skipped 1, exit 0, directly and nested with NODE_TEST_CONTEXT deleted. For any non-empty file list the count is at least the number of files, so the zero-count branch never fires, T1.16's zero-test case cannot pass as specified, and test:runtime can still report success with no runtime assertion run.
+
+### Why It Failed
+The V38 fix added a count check to catch the runner running nothing, but chose a lower bound of one on the total test count without measuring what Node reports for a file with no tests or only skipped tests. The cited precedent asserts exact counts (tests, pass, skipped), which is what makes it sound; the plan took the mechanism (delete NODE_TEST_CONTEXT, parse the TAP summary) without the exactness.
+
+### Pattern to Avoid
+- Before relying on a test runner's summary to prove that tests ran, measure the summary for an empty file, a skip-only file and a todo-only file on the runtime CI pins.
+- node --test counts a file with no tests as one passing test, and counts skipped and todo tests in # tests; a lower bound on # tests or # pass does not show that an assertion ran.
+- When copying an in-repo precedent, copy its strength (exact expected counts), not only its mechanism.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V39 and re-run /qor-audit as iteration 6.
+
+## Failure Entry #363
+
+**Date**: 2026-11-29T17:28:52Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 6 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter6.md; ledger Entry #1021)
+**Failure Mode**: HALLUCINATION (an uncited claim that a node:test todo test records nothing, false on the Node lines the plan declares, and a per-file proof rule standing in for a per-test claim)
+
+### What Failed
+LD17 now proves that runtime assertions ran with an evidence file: every *.runtime.cjs test calls recordRuntimeAssertion(name) after its last assertion, and the runner returns 0 only if the child exits 0 and every test file appears in at least one evidence line. The plan states that a file whose tests are skipped, todo-only or absent records nothing and fails, and T1.16 requires a todo-only fixture to return non-zero. On Node 22.23.5 and 24.19.0, directly and nested under node --test, node:test runs a todo test's body and exits 0 even when it throws, so a todo-only test that follows the convention records a line and the runner returns 0 (# todo 1, # pass 0). The rule never reads the recorded name, so in the one real runtime file, which holds T1.6, T1.10, T1.17 and T1.21, a run where one test records while a sibling is todo with a failing assertion, another is never registered and another is skipped returned 0, while D4 claims all four pass.
+
+### Why It Failed
+The V39 fix measured zero-test and skip-only files and generalized todo into the same bucket without running it: skip suppresses the body, todo does not. The proof was also placed at file granularity because V39 was stated per file, while the claim it backs (D4) is per test and all four cited tests share one file.
+
+### Pattern to Avoid
+- Measure each node:test directive separately (skip, todo, describe-skip, only, conditional registration); todo runs the body and never fails the run.
+- A proof-of-execution record must be checked at the granularity of the claim it supports; if the record carries a test name, the pass rule must consume it.
+- When one file holds every cited test, a per-file rule proves only that one of them ran.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V40 and re-run /qor-audit as iteration 7.
+
+## Failure Entry #364
+
+**Date**: 2026-11-29T17:38:55Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 7 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter7.md; ledger Entry #1022)
+**Failure Mode**: GHOST_PATH (a declared test seam that the locked signature does not provide, and a coverage rule dropped while replacing it)
+
+### What Failed
+LD17 now checks evidence per test against a committed expectation list, src/test/runtime-expected.json, and the runner returns 0 only if every listed (file, name) pair recorded and no unlisted pair did. The design works: on Node 22.23.5 and 24.19.0, directly and nested under node --test, skip, todo-throw, false-condition, missing-sibling, zero-test, never-recording and unexpected-pair fixtures each fail, todo-pass is accepted, and require-time or unset-environment calls throw. But LD17 binds the runner to the committed file, and the locked signature runRuntimeTests({ lockPath, runtimeDir, testFiles, cacheDir, offline, spawn }) has no input for another list, while T1.16 runs fixture files in a temp dir outside src/test 'with a fixture expectation list'. Under the committed list, T1.16's passing fixture and its todo-pass fixture each returned non-zero (the four real pairs missing, the fixture pair unexpected). The rewrite also dropped iteration 6's rule that every testFiles entry must have evidence: with list {} or a list omitting a discovered file, a skip-only, zero-test or todo-throwing file returned 0.
+
+### Why It Failed
+The V40 fix moved the source of truth from the test files to a committed data file but kept the runner signature that V37 had fixed for the lock, without adding the matching input for the new data. Replacing the per-file rule with a per-pair rule also removed the check that tied the evidence to the discovered file set, because the new rule only iterates the list.
+
+### Pattern to Avoid
+- When a runner gains a new source of truth, every test that drives the runner with fixtures needs a declared seam for it; check each fixture-driven test case against the locked signature.
+- When strengthening a rule, keep the old invariants it subsumed: a per-pair rule must still require that the expectation keys equal the discovered files, and that an empty or missing list fails.
+- Run the positive cases of a fixture test against the real configuration, not just the negative ones; a rule that rejects everything passes every negative case.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V41 and re-run /qor-audit as iteration 8, or take the Step 0.5 escalation to /qor-remediate (operator decision).
+
+## Failure Entry #365
+
+**Date**: 2026-11-29T17:53:02Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 8 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter8.md; ledger Entry #1023)
+**Failure Mode**: GHOST_PATH (two replacement checks bound to committed or pinned data with no declared seam for the fixture tests that must pass them)
+
+### What Failed
+Iteration 8 removed the test:runtime runner (owner decision 11) cleanly and moved its checks into probe steps 11-13 and a buildRuntime fixture comparison. Steps 11-12 work on the real pinned win32-x64 runtime (measured). But step 13 requires Windows launchers to begin with the pinned distlib stub bytes and POSIX launchers to have mode 0755, while T1.15 must build a well-behaved stand-in fixture that passes all 13 steps in test:node on this Windows host. On win32 Node reports 0666 for files chmod-ed 0755 or 0644, so a POSIX-target fixture fails and the 0644 case cannot be produced; a Windows-target fixture needs the real t64.exe, which is not committed, and probeRuntime({ runtimeDir, spawn }) takes no lock or stub. Separately, buildRuntime now compares the committed src/test/fixtures/qor-logic-0.176.1/ and its SOURCE.json (which records the real wheel sha256) against the pinned wheel, with no fixture-directory input; T1.17 rejects a wheel whose sha256 differs from SOURCE.json, which every fixture wheel does, so T1.3, T1.4 and T1.17's own positive case cannot get past the new step.
+
+### Why It Failed
+Moving a real-runtime test into a production check makes the production check's data sources part of every unit test that drives it. The plan added the data dependency (pinned stub bytes, host file modes, committed fixtures and SOURCE.json) without adding the matching inputs to the locked signatures or declaring the fixtures that satisfy it, the same shape as V41.
+
+### Pattern to Avoid
+- When folding a test into a production step, re-run every existing fixture test of that unit against the new step: a check placed before later stages blocks every test of those stages.
+- A check that reads host file modes must state the host condition; Windows has no POSIX execute bits.
+- A probe that compares against pinned bytes must name the source and length of those bytes, and the tests must have a declared way to supply them that the real run cannot use.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V42 and V43 and re-run /qor-audit as iteration 9.
+
+## Failure Entry #366
+
+**Date**: 2026-11-29T18:01:24Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 9 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter9.md; ledger Entry #1024)
+**Failure Mode**: GHOST_PATH (a test case bound to one host with no declared host condition, one declared input kind with no defined check, and a fixture tree that fails its own completeness rule)
+
+### What Failed
+Iteration 9 added probeRuntime({ source, target, stub, spawn }) and checkFixtureDrift with an opt-in fixtureCheck. The stub-prefix and zip-mode reads work on win32 (measured), and the fixture seam is sound. But T1.15 added 'a POSIX-target runtime directory probed on win32' refusing with embedded-runtime-probe-host-mismatch, while test:node also runs on ubuntu-24.04 (test:all in pr-full-test.yml and release.yml) and the probe has no host input, so the case cannot be produced there and is not declared host-conditional. Step 13 reads POSIX modes only from VSIX zip entries, yet the probe accepts runtime directories and refuses them only on win32, leaving a POSIX directory on a POSIX host undefined. And checkFixtureDrift compares 'each fixture file' under src/test/fixtures/qor-logic-0.176.1/, which also holds SOURCE.json; T1.17's own rule rejects a fixture file missing from the wheel, so every real build refuses naming SOURCE.json.
+
+### Why It Failed
+Each correction was written for the case that prompted it (win32, VSIX sources, fixture members) without re-walking the other hosts that run the tests, the other source kind the CLI accepts, and the other files in the compared tree.
+
+### Pattern to Avoid
+- Before adding a host-specific test case, list every host that runs the suite (check test:all callers in workflows) and declare the case's host condition or a host seam.
+- When a function accepts N input kinds, state each check's data source for every kind, or refuse the kinds it cannot check.
+- A rule over 'each file' in a directory must name the files it excludes; metadata stored beside the compared files is itself a file.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V44 and V45 and re-run /qor-audit as iteration 10.
+
+## Failure Entry #367
+
+**Date**: 2026-11-30T17:21:04Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 7 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter7.md; ledger Entry #1029)
+**Failure Mode**: HALLUCINATION (SDK behavior assumed rather than read: refresh timing, negotiated-protocol access and request serialization) with SECURITY_STUB-adjacent custody gap (redaction that cannot match the stored token)
+
+### What Failed
+Iteration 7 added a hosted Qortara surface (owner decision 13) with a concrete transport, OAuth custody, egress contract and session generation. Each piece was sound alone, but the pieces were not walked against each other or against the installed MCP SDK 1.32.0: the SDK refreshes tokens only after a 401, and LD30 revokes the session on that 401 and on the refreshed token's own Secret Storage write, so LD28's allowed refresh can never succeed; LD26 pins a negotiated protocolVersion that postConnectAssertion(client) cannot read (no Client getter, no stdio setProtocolVersion); LD29 says the transport sends the authorizer's exact bytes while the SDK serializes the whole JSON-RPC message itself; credentialRedaction replaces whole stored values, so tokens inside the one JSON value are never matched; the hosted tests need a local fake server the guarded transport refuses by design; and the new Smart App Control limitation (UNAVAILABLE) contradicts the embedded mapping (non-zero exit -> BLOCK).
+
+### Why It Failed
+The design cited existing infrastructure by location (file and line) and SDK options by name, and stopped there; it did not trace the runtime sequence (401 -> refresh -> save -> retry) through its own generation rule, nor the data flow from authorizer to wire through the SDK, nor the redaction function's matching rule against the new value shape.
+
+### Pattern to Avoid
+- For every third-party SDK path a control depends on, read the installed implementation of that path (not only the type name) and write the event sequence into the plan.
+- When a new rule reacts to an event (Secret Storage change, 401), list every producer of that event, including the plan's own writes.
+- A control that claims exact bytes must sit at the last layer that sees the bytes.
+- When reusing a matcher (redaction), check it against the new value shape, not only the call site.
+- A test that must pass through a guard needs a declared seam that keeps the guard on the tested path.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V46-V51 and re-run /qor-audit as iteration 8.
+
+## Failure Entry #368
+
+**Date**: 2026-11-30T17:45:00Z
+**Verdict ID**: SUBSTANTIATE plan-v610-463-pr1-embedded-runtime iteration 11 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/SEAL-PR1.md; ledger Entry #1030)
+**Failure Mode**: documentation-integrity ABORT (system-tier topology and undeclared glossary homes); an audit-printed Documentation Drift item carried to seal unremediated, the same pattern as Failure Entry #336; plus a Definition of Done clause (local test:node 0 failures and local 13/13 probe at the exact head) that the host can no longer produce
+
+### What Failed
+The session seal for #463 PR-1 (draft PR #740). The implementation matches the plan under execution: every planned file exists, the release block refuses runtime sets, all 8 lock digests reproduce on Linux, all 8 native legs pass the 13-step probe at 39042745 (run 46471074706), Razor holds, and the ledger chain is clean.
+
+### Why It Failed
+- Skill Step 4.7 strict doc_integrity raises ValueError twice for this doc_tier system plan: (1) topology, "multiple registered architecture authorities: ARCHITECTURE_INDEX.md, ARCHITECTURE_PLAN.md" (pre-existing at main 938ed119; GOVERNANCE_INDEX registers both and both are architecture-stemmed); (2) glossary, "Declared term 'embedded governance runtime' has no entry", because the plan declares three terms whose homes it defers to PR-2. Step 4.7 has no waiver path.
+- Audits iter1, iter10 and iter11 printed both items in Documentation Drift as advisory. No plan item or implement step resolved them before the seal.
+- DoD D4 requires test:node with 0 failures and a local 13/13 probe at the exact head. Since 2026-11-30 Windows Smart App Control enforces on the host: test:node gives 2 failures (pip3.exe/pip.exe blocked; untouched pre-existing suite) and the local win32-x64 probe fails 10 of 13 steps with 0xC0E90002 (unsigned python311.dll and launchers). The source is not at fault, but the clause as written is not met.
+
+### Pattern to Avoid
+- A Documentation Drift item on a system-tier plan is a seal obligation: run strict doc_integrity at plan time and either fix the index, add glossary entries and homes in the same PR, or declare `terms: []` and a tier the repo can satisfy.
+- Do not declare terms whose homes a later PR writes; the seal checks the terms now.
+- Write host-dependent DoD clauses with a fallback evidence path (for example a clean hosted runner at the exact head) that the owner has accepted in advance.
+
+### Remediation Attempted
+None by the Judge, who may not edit source, plans or governance indexes beyond its own records. Required: amend the plan (owner decision) to resolve the two Step 4.7 errors and the D4 host clause, re-audit, then re-run /qor-substantiate.
+
+## Failure Entry #369
+
+**Date**: 2026-11-30T17:50:23Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 8 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter8.md; ledger Entry #1031)
+**Failure Mode**: HALLUCINATION (remediations verified one at a time, not against each other or one layer deeper into the SDK and CLI) with a least-privilege gap (server-selected OAuth scope)
+
+### What Failed
+Iteration 8 answered V46-V51 with correct, reproducible SDK citations, but four defects sit between or beneath the answers: the V46 in-call refresh relies on the SDK re-sending the same tools/call message after a 401 (streamableHttp.js:352), which the V48 single-use authorization refuses as a replay; the plan pins scope qortara.mcp.read while the SDK chooses scope from WWW-Authenticate or scopes_supported first (auth.js:299) and nothing bounds it; LD33 treats exit codes 1 and 2 as decision-only although qor-logic's CLI exits 1 on any uncaught exception and 2 on argparse errors; and LD23 still runs the real-runtime tests on the host LD33 itself measures as blocked by Smart App Control.
+
+### Why It Failed
+Each VETO ground was closed by a local fix and a test for that fix. The fixes were not composed (refresh path through the new authorizer), the SDK function that consumed the plan's own value (scope) was not read past its call site, an exit code was treated as a contract without checking what else produces it, and a fact the plan newly recorded (the host block) was not propagated to the older locked decision it invalidates.
+
+### Pattern to Avoid
+- After answering several grounds, trace each new control through every other new control on the same request path (retry, refresh, replay).
+- For every value the plan pins (scope, protocol, origin), find where the SDK computes the value actually sent and enforce the pin there.
+- An exit code is a decision contract only if no other path (interpreter crash, argument parser) can produce it; otherwise require a structured witness.
+- When a plan records a new environmental fact, grep its own locked decisions and DoD for clauses that fact falsifies.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V52-V55 and re-run /qor-audit as iteration 9.
+
+## Failure Entry #370
+
+**Date**: 2026-11-30T18:40:00Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 12 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter12.md; ledger Entry #1032)
+**Failure Mode**: HALLUCINATION (glossary consumers and home asserted without grep) with specification-drift (an owner decision recorded one way and implemented another; a drift report promised with no deliverable)
+
+### What Failed
+Iteration 12 correctly moved PR-1 to doc_tier standard and its candidate glossary entries pass seal Step 4.7 (re-run by the Judge), and LD21 follows the offline VM skill. But LD21 builds the VSIX on the development host although the plan's own record of decision 14 puts build and validation on the VM, and D4 names no host or evidence for those clauses; LD20 names ARCHITECTURE_PLAN.md and FEATURE_INDEX.md as consumers of terms neither file contains; and the system-tier gap is "reported as drift" by nothing in the plan, while decision 15 is recorded as covering later plans.
+
+### Why It Failed
+The amendment was shaped to pass the mechanical check (which only needs a home that exists and a non-empty referenced_by or a matching introduced_in_plan) rather than to be true; consumer lists were written from intent, not grep. The owner decision text and the locked decision were drafted separately and never compared clause by clause.
+
+### Pattern to Avoid
+- Before naming a glossary home or consumer, grep the file for the exact term with word boundaries; a path or a near-synonym is not a use.
+- When recording an owner decision, diff each of its clauses against the locked decision and DoD that implement it.
+- A promise to "report as drift" needs a named place and a DoD item, or it is a silent reconciliation.
+- Record owner decisions at the scope the owner gave; do not extend them to future plans.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans or the glossary. Required: amend the plan for V56-V58 and re-run /qor-audit as iteration 13.
+
+## Failure Entry #371
+
+**Date**: 2026-11-30T18:25:00Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 13 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter13.md; ledger Entry #1033)
+**Failure Mode**: HALLUCINATION (an execution-environment claim asserted as structural without measuring what the path executes) with specification-drift (a named remediation item left unapplied)
+
+### What Failed
+Iteration 13 closed V57 and V58, and kept build and validation on the development host consistently with decision 14. But LD21 justifies that with "the build executes no target interpreter and validation is Node only, so Smart App Control does not reach them". The host path actually executes unsigned esbuild.exe (vsce prepublish -> bundle.cjs) and, when on PATH, unsigned unzip.exe (validate-vsix.cjs); SAC evaluates both and currently allows them by reputation. The real-artifact checks line that V56 named for host annotation was left unchanged.
+
+### Why It Failed
+The reason was reasoned from the plan's own LD6 (no target interpreter) instead of tracing the child processes package-target.cjs and validate-vsix.cjs spawn and checking their signatures. The measured evidence that supports the decision (SEAL-PR1: host build and validation passed under enforcement) existed and was not cited. The remediation list was applied to D4 and CI Commands but not to the third named location.
+
+### Pattern to Avoid
+- Before claiming an OS execution policy does not reach a step, enumerate every binary the step spawns (including toolchain children such as vsce prepublish and esbuild) and check each signature; cite measured runs, not design intent.
+- A reputation-allowed unsigned binary is reached by Smart App Control; say what happens if the verdict changes.
+- When a VETO names N locations to amend, diff each one.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend LD21, the iteration-12 V56 disposition and the real-artifact checks line for V59-V60; the owner decides the session-total escalation (N82); then re-run /qor-audit as iteration 14.
+
+## Failure Entry #372
+
+**Date**: 2026-11-30T18:31:01Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 9 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter9.md; ledger Entry #1034)
+**Failure Mode**: HALLUCINATION (CLI flags and output grammar assumed from a module's source rather than from the entry point actually invoked) with specification-drift (a note's remediation applied to one locked decision but not to its tests, inventory row and UI text; owner-decision provenance misstated)
+
+### What Failed
+Iteration 9 closed V52, V53 and V55 against the installed SDK. But the V54 decision witnesses cite `governance_health.py:310` and `ledger_hash.py:892` and are never run: `qor-logic governance-health` has no `--format` option (exit 2 usage, so ERROR on every call), and `verify-ledger --post-anchor` exit 0 always prints `post-anchor clean (boundary=#N)` and `DISCLOSED_PRE_ANCHOR BREAK` lines, so the "only OK/DISCLOSED lines" ALLOW witness fails on every intact ledger and is vacuous for an empty one. The N71 launch-refused reason exists in LD33 only; T2.10, T4.23, the inventory row and the panel still say blocked-by-policy. Decision 15 is called the owner's words; it is a restatement.
+
+### Why It Failed
+The cross-check went one layer deeper into the SDK but stopped at the qor module function for the CLI: it read the function that prints JSON, not the argparse subparser that the planned command reaches, and read one print statement instead of the whole output path. Test fixtures were to be authored, not captured, so nothing would catch it.
+
+### Pattern to Avoid
+- Before specifying a CLI witness, run the exact planned command on the pinned build and capture every output line, stdout and stderr, for both outcomes and for an empty input.
+- Read the entry point's parser, not only the module the handler delegates to; flags on a module main are not flags on the CLI subcommand.
+- When a note splits one state into two, grep every test, inventory row and UI string that named the old state.
+- Quote owner decisions only where the record quotes them.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V61-V63 and re-run /qor-audit as iteration 10.
+
+## Failure Entry #373
+
+**Date**: 2026-11-30T18:53:09Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 14 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter14.md; ledger Entry #1035)
+**Failure Mode**: specification-drift (a sentence added to absorb an owner offer contradicts the governing skill and the locked decision it was added to)
+
+### What Failed
+Iteration 14 closed V59 and V60 with measured facts. It also added to LD21 a VM-designation sentence permitting "an existing project's VM ... from a checkpoint the owner names, with its own checkpoints left intact". The offline-hyperv-qual-vm skill forbids starting, signing in to or staging into another project's VM. The same LD21 requires a FailSafe-owned VM created by the skill with an owner-installed OS. Applying a checkpoint discards the other VM's current state.
+
+### Why It Failed
+The owner's informal offer of "several VMs at various snapshots" was folded into the plan as a usage rule without re-reading the skill the plan cites, and without walking what applying a checkpoint and staging do to a VM another project depends on.
+
+### Pattern to Avoid
+- When a plan cites an operating skill, re-read its ownership and scope rules before adding any exception; an owner offer is not a designation.
+- Reuse of shared infrastructure must state the ownership transfer or copy step, and which creation-time conditions are re-verified.
+- "Checkpoints left intact" does not protect a VM's current state.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend LD21 for V64 and re-run /qor-audit as iteration 15.
+
+## Failure Entry #374
+
+**Date**: 2026-11-30T19:00:00Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 15 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter15.md; ledger Entry #1036)
+**Failure Mode**: specification-drift and infrastructure-mismatch (a remediation added new text but left the cited text in place, paraphrased an owner decision against its words, and named cmdlets without walking their effects)
+
+### What Failed
+Iteration 15 added a faithful clone clause for owner decision 16 but kept the V64 sentence ("an existing project's VM is used only from a checkpoint the owner names") in the same LD21. It annotated the owner's "You copy its saved credential" as "the owner's own step". It named Export-VMSnapshot and Import-VM -Copy -GenerateNewId as producing "failsafe-qual" in "a new FailSafe folder", but Import-VM has no name parameter and defaults to the host's Hyper-V paths, so the clone first appears as a second VM named ggcore-qual.
+
+### Why It Failed
+The remediation was written additively, without deleting the cited sentence. The credential step was reconciled to the skill's default rule rather than to the owner's explicit direction. The cmdlet sequence was not walked to its resulting VM state.
+
+### Pattern to Avoid
+- When closing a ground, delete or rewrite the cited text itself; adding a contradicting clause beside it does not close it.
+- Never annotate an owner quote with a reassignment it does not contain; ask for a new decision instead.
+- For infrastructure operations, walk each cmdlet to the resulting state (name, IDs, paths) and address shared-name objects by ID.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend LD21 and the decision-16 annotation for V65-V67 and re-run /qor-audit as iteration 16.
+
+---
+
+## Failure Entry #375
+
+**Date**: 2026-11-30T20:00:00Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 16 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter16.md; ledger Entry #1037)
+**Failure Mode**: specification-drift (a remediation fixed one of the two cited locations and left the other contradicting it)
+
+### What Failed
+V66 required restating both LD21 and the decision-16 annotation as the owner worded them. Iteration 16 rewrote LD21 (the agent byte-copies the DPAPI credential file) but left the annotation under the owner's quote unchanged: "The credential copy is the owner's own step (LD21); the agent never handles the password." The V66 disposition claims closure.
+
+### Why It Failed
+The remediation edited the long operative clause and did not re-read the short annotation that the same ground named. The disposition was written from the intended change, not from the diff.
+
+### Pattern to Avoid
+- When a ground names several locations, diff each one before writing the disposition.
+- An annotation directly under an owner quote must match the operative clause it points to; grep the plan for every statement of the same step.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: replace or delete the decision-16 annotation for V68 and re-run /qor-audit as iteration 17.
+
+---
+
+## Failure Entry #376
+
+**Date**: 2026-11-30T19:20:00Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 10 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter10.md; ledger Entry #1039)
+**Failure Mode**: HALLUCINATION (a measured witness rule generalized beyond the cases measured; an SDK absolute asserted from the provider's side without reading the path that precedes the provider call) with specification-drift (a locked decision restated in tests and inventory but not in the implementing file's Affected Files entry; a qualification VM precondition contradicting the sibling plan's VM)
+
+### What Failed
+Iteration 10 measured the LD33 witnesses on the two-entry fixtures and the cases it thought of. The resulting auto-boundary rule (no workspace declaration, B equals the highest OK entry) is satisfied by an ancestor .qorlogic declaring the highest entry: a ledger broken at entry 2 exits 0 with `OK Entry #3` and `post-anchor clean (boundary=#3)`, a false ALLOW. The CLI prints `OK Entry` for pre-boundary entries too. The governance-health disclosed-reason rule depends on verify-ledger output that governance-health never emits. The embeddedQorProvider.ts Affected Files line still classified by exit code and sent launch-refused to ERROR. Q1 requires a Python-free VM but names the evidence VM that PR-1 decision 16 makes a toolchain clone with Python. N93 says no registration request occurs in a governed call, but the SDK sends the registration POST on an issuer-mismatched stored client before saveClientInformation is called.
+
+### Why It Failed
+The fixtures had two entries, so "highest OK entry" and "above the boundary" could not be told apart, and no case put the break below a later valid entry or put the declaration on an ancestor. The SDK claim reasoned from what FailSafe's provider methods do, not from what the SDK does before it calls them. The V62 grep covered the places the ground named, not every place that states the classification.
+
+### Pattern to Avoid
+- Measure a witness rule on fixtures with at least three entries, with the break below a valid later entry, and with declarations in the workspace, in an ancestor and in a subdirectory.
+- Do not read a line's label (`(post-anchor)`) as its semantics; check which entries it is printed for.
+- A rule's inputs must exist in the output of the command the rule classifies.
+- For every "the SDK cannot do X" claim, trace each network call that precedes the provider hook that throws.
+- When a locked decision changes, grep the Affected Files entries, not only tests and inventory rows.
+- Check qualification preconditions against the sibling plan's actual host.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V69-V73 and re-run /qor-audit as iteration 11.
+
+---
+
+## Failure Entry #377
+
+**Date**: 2026-11-30T19:35:00Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 11 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter11.md; ledger Entry #1040)
+**Failure Mode**: HALLUCINATION (an adapter rule that depends on the SDK's later intent, which the adapter cannot observe when the request is made) with specification-drift (a locked decision's route rows left stale after a later locked decision replaced the invocation)
+
+### What Failed
+Iteration 11 closed V73 by refusing the client-registration POST outside activation, which is sound. It also refused "authorization-server metadata other than the one the in-call refresh needs". SDK auth() fetches that metadata before it decides whether to register or refresh, and the request is byte-identical in both cases, so the adapter cannot apply the rule. Read literally (T4.25), the rule breaks the in-call and proactive refresh (T4.21, V46) whenever no discoveryState cache exists. Separately, LD12's route rows still name the qor-logic launcher subcommands that LD33 replaced with module invocations through embeddedArgv.
+
+### Why It Failed
+The remediation traced the request named in the ground (registration) without re-walking the whole auth() sequence that comes before it. Each later locked decision was edited where the ground pointed, not in every earlier locked decision that states the same fact.
+
+### Pattern to Avoid
+- An egress rule must be decidable from the request alone (method, origin, path, body, state known before the request). A rule that depends on what the SDK will do with the response is not a rule.
+- Before refusing any SDK request, list every SDK path that issues that exact request and check that each one still works.
+- When a locked decision replaces an invocation, grep every locked decision, Affected Files entry and test for the old invocation.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V74-V75 and re-run /qor-audit as iteration 12.
+
+---
+
+## Failure Entry #378
+
+**Date**: 2026-11-30T19:45:13Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 12 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter12.md; ledger Entry #1041)
+**Failure Mode**: specification-drift (a restatement of a locked decision's invocation that drops an argument the source carries, with a fail-open consequence)
+
+### What Failed
+Iteration 12 answered V75 by restating LD33's embedded invocations in LD12 and recorded "each embedded capability has exactly one invocation". LD12's ledger-verify row omits LD33's `--ledger <workspace>/docs/META_LEDGER.md`. Without it qor-logic 0.176.1 verifies the ledger under `$QOR_ROOT` or the cwd (`qor/cli.py:66-67`, `workdir.root()`), and `isolatedPythonEnv` strips only `PYTHON*`. Measured: an altered workspace ledger with `QOR_ROOT` naming an intact tree gives `post-anchor clean (boundary=#0)`, exit 0, a false ALLOW; the LD33 form gives DIRTY, exit 1.
+
+### Why It Failed
+The restatement was checked for the token the prior ground named (the launcher subcommand) rather than diffed against its source argument by argument; the cross-check asserted equality without comparing the strings. Defaults of omitted CLI arguments were not traced to the environment they read.
+
+### Pattern to Avoid
+- When one locked decision restates another, copy the invocation verbatim or reference it; never paraphrase argv.
+- For every CLI argument a classification depends on, trace what the CLI does when it is omitted, including environment variables (`QOR_ROOT`) the isolation environment does not remove.
+- A cross-check line claiming two statements are identical must be backed by a literal comparison.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V76 and re-run /qor-audit as iteration 13.
+
+---
+
+## Failure Entry #379
+
+**Date**: 2026-12-02T01:32:55Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 18 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter18.md; ledger Entry #1043)
+**Failure Mode**: specification-drift (a recovery path that reverts guest state to before a newly required change, undoing it)
+
+### What Failed
+Iteration 18 recorded owner decision 18: the owner sets a new failsafe-qual administrator password and saves a new DPAPI credential, replacing the byte copy of ggcore-qual.xml. LD21's licence reset path was left as "revert to failsafe-baseline, slmgr /rearm, reboot". failsafe-baseline (2026-11-30 14:34) predates the password change, so a revert restores the copied ggcore-qual password. The new credential is then rejected (the skill says test once and stop), or the run needs the copied credential that decision 18 forbids. The evaluation grace ends 2026-12-03, so the reset path is the expected path.
+
+### Why It Failed
+The amendment changed the credential where the decision pointed and did not re-walk the other LD21 steps that touch guest state (checkpoints, revert, rearm) for an interaction with the new credential.
+
+### Pattern to Avoid
+- When a decision changes guest state (password, account, installed toolchain), check every revert or reset path in the plan: does the target checkpoint predate the change?
+- After any required guest change, name the checkpoint that captures it, point the recovery paths at that checkpoint, and record it on the VM card.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend LD21 for V77 and re-run /qor-audit as iteration 19.
+
+## Failure Entry #380
+
+**Date**: 2026-12-02T01:38:09Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 19 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter19.md; ledger Entry #1044)
+**Failure Mode**: specification-drift (checkpoint lifecycle not ordered against current guest state and the licence reset) and infrastructure-mismatch (native-module claim contradicted by the lockfile)
+
+### What Failed
+Iteration 19 answered V77 by adding failsafe-credential and failsafe-toolchains and pointing the reset at failsafe-credential. It did not order the revert to failsafe-baseline before the owner's password change, although the VM's current state holds the diagnostic run's staging, so failsafe-credential could not be "before any staging" (V78). Its reset rearms on failsafe-credential, below failsafe-toolchains, which every evidence run applies, so the rearm is undone and no retake of failsafe-toolchains is stated (V79). Its new evidence item checks better-sqlite3's prebuilds/win32-x64.node, but the locked better-sqlite3 13.0.3 has gypfile false, no install script and ships that file in its tarball; the package with a node-gyp step is keytar 7.9.0 (V80).
+
+### Why It Failed
+The fix renamed the revert target without walking the full lifecycle as a sequence (current state -> credential -> toolchains -> run -> reset -> next run) and asking, at each revert, which later state it discards. The node-gyp rationale was carried forward and a new check built on it without reading the locked package manifest.
+
+### Pattern to Avoid
+- Write a checkpoint lifecycle as an ordered sequence starting from the VM's actual current state; for each revert, list what later checkpoints and state it discards and whether they must be retaken.
+- A licence rearm must happen on (or be captured by) the checkpoint every run applies; otherwise applying that checkpoint undoes it.
+- Before citing a native build failure or adding an evidence check for it, read the locked package's install scripts, gypfile and shipped prebuilds.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend LD21 for V78-V80 and re-run /qor-audit as iteration 20.
+
+---
+
+## Failure Entry #381
+
+**Date**: 2026-12-02T02:00:48Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr1-embedded-runtime iteration 21 VETO (session 2026-11-29T1625-7fd869; report .failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter21.md; ledger Entry #1046)
+**Failure Mode**: coverage-gap (evidence reuse justified by code identity while the reused test suite reads non-code files allowed to change) and specification-drift (a normative boundaries line left naming the superseded evidence host)
+
+### What Failed
+Iteration 21 reused run 46471074112's test:node result for D4 on the ground that nothing under FailSafe/, .github/ or tools/ changed since 39042745. The same amendment lets docs/ARCHITECTURE_PLAN.md, the glossary, .agent/, .failsafe/ and GOVERNANCE_INDEX change, and test:node contains suites (pro-retirement over git ls-files, the GOVERNANCE_INDEX census) that read exactly those files. The plan's boundaries limitation still said Windows evidence comes from the offline VM (LD21).
+
+### Why It Failed
+"Code identity" was defined by directory, not by the input set of the reused tests. The amendment listed the sections it restated and did not grep the plan for every other mention of the superseded decision.
+
+### Pattern to Avoid
+- Before reusing a test result across revisions, list every file the suite reads (including repository-scanning and governance-document tests), not just source directories; bind a run at the candidate for any suite whose inputs differ.
+- When a decision is superseded, grep the whole plan (header, boundaries, D-clauses, CI Commands) for its label and restate every normative mention, not only the ones in the changed section.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend D4/LD22 for V81 and the boundaries line for V82, then re-run /qor-audit as iteration 22.
+
+---
