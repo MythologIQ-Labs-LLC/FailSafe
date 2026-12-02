@@ -39121,3 +39121,24 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Independent fresh-context L3 audit of #463 PR-2 plan iteration 12 (Codex P1 4775950431, backup writes without EnforcementEngine) at HEAD f4807ecc: VETO, three grounds. Inventory M1-M13 complete: independent enumeration of the PR-2 diff plus frozen 0.176.1 child sources (wheel sha256 = runtime-lock.json:55) found no missed site; a dynamic run of the installed 0.176.1 wrote exactly the 79 predicted claude destinations, list/info wrote nothing, secret_scanner wrote only --out; the not-claimed writes are unchanged and not newly reached; R1-R3 sources reproduce. V23 (security-l3): the LD15 install destination check decides existence like realDirChain (fs.existsSync, which is false for a dangling link), so a dangling symlink destination is planned absent, ALLOWed by Axiom 2 (realpath ENOENT fallback) and followed by the Python child outside the workspace; and the link checks run once before up to ~158 sequential evaluations and the backup write, with no re-check before the spawn, while the receipt strings still match; the boundary covers only runtime and variant TOCTOU. V24 (security-l3): restoreBackup keeps authorized optional (skillBackups.ts:189, :217, :221), a latent ungated writer of the class LD16 and LD17 close. V25 (specification-drift): LD17 breaks SecretScannerModule.test.ts cases at :44-:52 and :67-:71 (FX711, FEATURE_INDEX.md:911) and falsifies docs/SUBSTRATE_MODULES.md :26, :85, :101; none declared. Notes N58-N63 (C1 re-derived wording, default-enforce onboarding impact, temp-in-workspace check, darwin case, info read, concurrency). Lints clean except the 8 known plan_grep_lint false positives and repo-wide WARNs; verify-ledger post-anchor clean; ledger-fork rc 0. Step 0.5 cycle-count and session-total checks returned None; override e0024901 not needed and no new override recorded. No push, comment, implementation, plan or source edit by the Judge.
 
 ---
+
+### Entry #1086: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 13) VETO
+
+**Timestamp**: 2026-12-02T22:24:57Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 13, sha256 d01a359d1b840f89b8639d33f15503ecc4f84fb649026068f21ee2b6ddc06fdf)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter13.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter13.json` (singleton `audit.json`; findings security-l3, coverage-gap, specification-drift)
+**Shadow Genome**: Failure Entry #399
+
+**Content Hash**: `10aa05969a2dc6441db445fd7e9bf8361262f30044d14acd4e156a678ae89680`
+**Previous Hash**: `6cfe2a8cc771864b416af9f496c2cad80dd1c36a2f0dc67d3e9b6c1f1dae0307`
+**Chain Hash (Merkle seal)**: `1b0716a5242e66e4684c79da405377a43335f741e9672b1a4cf84f30efe6ac62`
+
+**Decision**: Independent fresh-context L3 audit of #463 PR-2 plan iteration 13 at HEAD 90032eb5 (source equal to 58a11e2d): VETO, three grounds. V23-V25 closed in the plan text: lstatOrAbsent existence (ENOENT only) in realDirChain and the backup/restore planning checks, step (6a) re-plan with sameDestinationSet before the spawn, symlink/junction window disclosed, restoreBackup authorized required with runtime refusal (T2.20 red at 58a11e2d), SecretScannerModule.test.ts :44-:65/:67-:80, FX711 and SUBSTRATE_MODULES.md :26/:85/:101 declared; N58 re-derivation and N59 owner-visible enforce-mode install behavior stated. V26 (security-l3): a destination hard-linked to a file outside the workspace is an lstat regular file with an in-workspace realpath, so planning, (6a), Axiom 2, unauthorizedWrite and verifyHostInstallReceipt all pass it while qor/install.py:38 write_bytes and :39 copystat rewrite the shared inode; reproduced unprivileged on this Windows host (nlink 2, outside file overwritten); no nlink check exists in src. V27 (coverage-gap): T2.17 (h) on the receipt fixture fails at writePlannedBackup (reads through the swapped junction) before (6a), so the (6a) mutation stays green. V28 (specification-drift): the N60 temp-inside-workspace check runs after mkdtempSync has created the directory inside the workspace, contrary to R1/R2. Gate anomaly plan-iter13.json (CRLF sha 32201162) superseded by plan-iter14.json (payload iteration 13, d01a359d, plan.json equal) accepted as disclosed: the gate writer is immutable and numbers by write count. Notes N64-N69. Lints clean except the 8 known plan_grep_lint false positives; verify-ledger post-anchor clean; ledger-fork 1103 entries, no fork. Step 0.5 cycle-count and session-total checks returned None; override e0024901 not needed and no new override recorded. No push, comment, implementation, plan or source edit by the Judge.
+
+---

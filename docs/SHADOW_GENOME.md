@@ -4557,3 +4557,25 @@ The control was modelled on the backup and restore writers, which never follow l
 None by the Judge, who may not edit plans. Required: amend V23-V25 as iteration 13 and re-run /qor-audit.
 
 ---
+
+## Failure Entry #399
+
+**Date**: 2026-12-02T22:24:57Z
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 13 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter13.md; ledger Entry #1086)
+**Failure Mode**: SECURITY_STUB (a link check that models only symbolic links and junctions, while the link-following writer is also redirected by hard links)
+
+### What Failed
+Iteration 13 decides destination existence with lstat and re-checks before the spawn, but a destination that is a hard link to a file outside the workspace is an lstat regular file whose realpath stays in the workspace. Every check passes and the Python installer's write_bytes and copystat rewrite the outside inode; nothing detects it afterwards. T2.17 (h) was specified on a fixture where the backup write fails first, so it cannot prove the (6a) re-check. The N60 temporary-directory check runs after the directory has been created.
+
+### Why It Failed
+"Link" was read as "symbolic link or junction", the forms lstat exposes through isSymbolicLink. Hard links share an inode instead of redirecting a name, and only st.nlink reveals them. The test was designed against the install step alone, without tracing the earlier backup step that runs on the same fixture. The N60 refusal was added as a check on the created object rather than on its parent location.
+
+### Pattern to Avoid
+- For any writer that opens an existing path in place (truncate, write, chmod), refuse nlink > 1 as well as symlinks and junctions, and disclose hard links in the residual window.
+- When a test claims to prove one step of a multi-step sequence, trace every earlier step on the same fixture and pick a fixture where only the target step can refuse.
+- Decide whether a location is allowed before creating anything in it.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V26-V28 as iteration 14 and re-run /qor-audit.
+
+---
