@@ -38414,3 +38414,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL PASS for the #682 shared MCP admission correction plan iteration 2, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). All six iteration-1 grounds closed and verified against main d851947c and the locked MCP SDK 1.32.0: V1 one deep-frozen structuredClone snapshot taken synchronously before authorizeCall is the only value given to the hook and to callTool (SDK adds _meta by spread, never mutates params; QST-32 mutation case); V2 legacy consumers keep the SDK default 60000 ms (protocol.js:12, :744) for connect, list and call, shorter deadlines strict-only (QST-35a); V3 candidate harness re-run: original (LF sha equal to d851947c McpClientHost.ts) 6 pass / 10 fail with A1-A7, A9-A11 red and A8, A12-A16 green, candidate 16/16, matching LD9, six pilot behaviours mapped; V4 no-fixed-sleep rule, release-file holds, three new real-SDK cases; V5 FX1003 anchor check is a substring within L-3..M+2, the callRaw prefix holds in v6.0.8 and in a one-line new signature, open-design.md:116 unaffected; V6 FX806 test at OpenDesignMcpClient.test.ts:201 extended, FEATURE_INDEX 1029/1051 reproduce. Notes N10 mcp/README.md drift (Files list, 220 LoC line, teardown prose), N11 ported A4/A11 fake must chain onclose as the SDK does, N12 single-line signature for the FX1003 anchor, N13 no strict-default deadline case, N14 probe enumeration not re-queried, N15 ledger-fork not run. verify-ledger post-anchor clean. Ledger coordination: if #463 PR-2 merges first, this entry is re-chained by this lane. Next: /qor-implement. No commit, push, dispatch or plan edit by the Judge.
 
 ---
+
+### Entry #1052: IMPLEMENT - plan-v610-682-mcp-admission (iteration 2); not sealed
+
+**Timestamp**: 2026-12-02T05:39:28Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0439-1cb474`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-682-mcp-admission.md` (iteration 2, sha256 4b9dd2a5e0d16be6b7ef3bfccc2656e1db649947ef5a83cd07b4538467a50fcb)
+**Report**: `.failsafe/governance/evidence/issue-682/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0439-1cb474/implement.json`
+
+**Content Hash**: `774ce833944cc9641667603c9a577c9b56ba66e13e98c9adb127a0983f4a52af`
+**Previous Hash**: `7591d2597c9ded9a2ee5b991672b24ba4f82939693d94ea3b1ae7bd032106d77`
+**Chain Hash (Merkle seal)**: `557a9aa6affc5a932687ca7bc4fc7c8a2454aadea2c865c225edea5981e128f3`
+
+**Decision**: IMPLEMENT record for the #682 shared MCP admission correction (plan iteration 2, audit PASS #1051 on this branch). Commits 954ec908, ce87d606, 2b48befe, 2eb2e464: atomic admission, generation-owned teardown with the SDK close handler chained, protocol capture, opt-in strict discovery, deadlines (60 s legacy, shorter only in strict mode), generation-checked calls on a frozen argument snapshot taken before authorizeCall, no retry. A1-A16 red/green as planned (6 pass, 10 fail on the original host; 16/16 after); real-SDK stdio QST-35 8/8; vscode-test 6267 passing 0 failing; test:node 0 failures; Bicameral and Open Design unchanged and green, create_artifact refused on both entry points. FEATURE_INDEX FX1023-FX1024 (renumbered to avoid #463 PR-2 FX1017-FX1022). Branch-local ledger; whichever of #682 and #463 PR-2 merges second re-chains. Not a seal, merge or release.
+
+---
