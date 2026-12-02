@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-02T0315-a147ec",
-  "ts": "2026-12-02T23:14:48Z",
+  "ts": "2026-12-02T23:34:50Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md",
   "phases": [
     "embedded discovery, isolated spawns, legacy installs, readiness panel and bundled-skill PATH (program Phases 2 and 3)"
@@ -244,7 +244,7 @@
       "entry_id": "NEW (containment primitive)",
       "operation": "NEW",
       "test_path": "src/test/qorlogic/containmentMatrix.test.cjs",
-      "test_descriptor": "every write site and the reads that feed a write decide containment through one primitive; the attack-vector by site matrix (symlink, junction, volume-GUID junction, dangling link, hard link, 8.3 alias, subst drive, case variant) refuses every applicable cell with no evaluation, spawn or change (T2.21)"
+      "test_descriptor": "every write site and the reads that feed a write decide containment through one primitive; the attack-vector by site matrix (symlink, junction, volume-GUID junction, dangling link, hard link, 8.3 alias, subst drive, case variant, fold-equivalent KELVIN/ANGSTROM/OHM sibling, alternate data stream, reserved device name, trailing dot or space, source outside the host-base scope, case twin in a case-sensitive directory, user-made case-variant folder) refuses every applicable cell with no evaluation, spawn or change, and the positive controls (standard layout; root opened through a case variant, junction, 8.3 alias or subst letter; prior-session receipts under another root spelling) succeed (T2.21)"
     },
     {
       "entry_id": "NEW (read-only Qor-logic CLI runner)",
@@ -263,16 +263,16 @@
     "exact-head `pr-full-test.yml` (`test:all`) after the final push",
     "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md`"
   ],
-  "iteration": 17,
-  "source_revision": "71a2d14798248610445578ed6c4ff9c43a6ed263",
-  "plan_sha256": "c6468a83d90cc5c0c374f1b2944fae78375d34ff665957ce9dcf680882aca4f8",
-  "supersedes_plan_sha256": "07c55a8e6e34b7bb80762d06565654273929b5d224916e6715ff1c4fa60c7c2b",
+  "iteration": 18,
+  "source_revision": "4a597a8a566a611ff12be2ef98a20bc98cf5a981",
+  "plan_sha256": "a1adee16cc5c4b4427e4d81737a3de2735ddb380efaf439c8806f9c1707e96ad",
+  "supersedes_plan_sha256": "c6468a83d90cc5c0c374f1b2944fae78375d34ff665957ce9dcf680882aca4f8",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-02T23:14:48Z"
+    "ts": "2026-12-02T23:34:50Z"
   }
 }
