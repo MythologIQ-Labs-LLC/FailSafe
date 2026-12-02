@@ -4460,3 +4460,25 @@ The Razor self-check measured line counts only. Without a measured nesting colum
 None by the Judge, who may not edit source, tests or plans. Required: extract the inner site-packages loop into a helper, bring the suite within +3 (or amend LD12 and re-audit), add the metrics table to the implement record, then re-run /qor-substantiate.
 
 ---
+
+## Failure Entry #395
+
+**Date**: 2026-12-02T09:11:57Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 9 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter9.md; ledger Entry #1072)
+**Failure Mode**: specification-drift (a new fail-closed rule and a new test ID were added without updating the existing test descriptor and CI line they invalidate; a cited model was followed in shape but not in behaviour)
+
+### What Failed
+Iteration 9 made `restoreSkillsCommand` refuse when no restore gate is set and added T2.15, but T2.8 (and its suite case `legacyInstallClassify.test.cjs:170-183`) still restores through the command with no gate, and the CI Commands line still names T2.8-T2.14. LD5 also reads the active intent once for every destination while claiming the GovernanceRouter's shape, which reads it per operation; in assist mode that yields an Axiom 1 drift for every destination after the first.
+
+### Why It Failed
+The remediation was scoped to the finding's code path (restore) and did not search the plan for existing tests that exercise that path or for every list of test IDs. The cited model (GovernanceRouter) was copied for the action fields only.
+
+### Pattern to Avoid
+- When a change adds a precondition (fail closed, a new required dependency), grep the plan and the suites for every existing test that exercises the path and state how each satisfies the precondition.
+- When adding a test ID, grep for every range that enumerates test IDs (D4, CI Commands, inventory rows).
+- When citing existing code as the model, match its read-per-operation behaviour, not just its data shape.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V20-V22 and re-run /qor-audit as iteration 10.
+
+---
