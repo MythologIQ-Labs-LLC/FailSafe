@@ -38673,3 +38673,26 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for #463 PR-2 (plan iteration 8, audit PASS #1063). Commits adc96932, 4cc8af4d, 99444444, 7b74766e, 0e5fe90b, d0b9030a: embedded runtime resolution and verification, one readiness-bound EmbeddedSpawner at every Qor-logic spawn site with spawnerUnavailable first, the two Smart App Control readiness states, legacy install classification, contained and bounded skill backup and restore, PATH launcher contribution; six resolver/installer modules deleted. test:node 0 failures; vscode-test 6228 passing 0 failing; strict Step 4.7 PASS; LD10 dev-host runtime verified 0.176.1, spawn exit 0. Disclosed: several T2.x tests written after their units; substrate-command.test.cjs +13 against a +3 bound; doc re-anchoring and wiki sync outside the plan list. FEATURE_INDEX FX1017-FX1022. Not a seal, merge or release.
 
 ---
+
+### Entry #1065: SUBSTANTIATE - plan-v610-463-pr2-embedded-consumption (iteration 8) VETO; not sealed
+
+**Timestamp**: 2026-12-02T06:08:04Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Entry ID**: `0c6c3a9c5403`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD 99a45870d8e5b59bfe03606a06138e1044ef7268 (base main d851947c), against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 8, sha256 2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af; audit PASS L3 #1063; implement #1064)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict FAIL, sealed false)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1
+**Feature Inventory**: Total: 814 / verified: 774 / unverified: 0 / n/a: 40
+
+**Content Hash**: `a2bf7efa5e883598218d0d3d58bac71c6f777f4c51084c133ebbdc59906b039a`
+**Previous Hash**: `cffea8d7778a55665058a6fed705595c01484dfa2d71f9a63f676c0a857ca2e7`
+**Chain Hash (Merkle seal)**: `477c74d18aa2079dbefc80c4a1544b0cd9e5bb6f07fa5980d1b46b1877371c71`
+
+**Decision**: SUBSTANTIATE VETO for #463 PR-2 plan iteration 8, by a fresh-context independent Judge; the session is NOT sealed. Reality matches Promise for the spawn path: every planned NEW module and suite exists (sizes as recorded), the six deleted modules have no importer, exactly four embeddedArgv sites each check spawnerUnavailable first, createEmbeddedRun is built only at activation, argv -I -B -X utf8, isolatedPythonEnv drops every PYTHON* key case-insensitively and applies the PR-1 ISOLATION set, trusted-path re-check before every spawn, no fallback interpreter, sticky win32-only Code Integrity and launch-refused readiness states, PATH limited to runtime/launchers, backup/restore contained with lstat bounds before reads, digests and exact-set check; nothing under .github/, FailSafe/extension/scripts/ or .vscodeignore changed (release block untouched). Local at HEAD: compile 0; lint 0 errors 136 warnings; test:node 1300 tests 1289 pass 0 fail 11 skipped (T2.1-T2.6, T2.8-T2.14, T3.1-T3.2 pass); vscode-test 6228 passing 34 pending 0 failing, architecture 19; runner-coverage PASS 781; strict Step 4.7 doc_integrity PASS at standard; verify-ledger post-anchor clean; ledger-fork rc 0; intent lock VERIFIED; feature_index_verify 814/774/0/40 rc 0 (FX1017-FX1022 verified, FX362 removed); LD10 re-run: offline-rebuilt win32-x64 runtime (manifest dda0dcc4 equal to the lock) resolved verified 0.176.1 in production mode, QorScriptInvoker exit 0 with a planted qor package in cwd and PYTHONPATH/PYTHONSTARTUP set in the parent never imported, tree verified after, Smart App Control enforcing (state 1) and allowing it. Blocking: S1 Section 4 Razor, NEW legacyInstalls.ts detectExternalInstall nests for>for>for>if, ESLint max-depth 4 at line 67 against LD12 nesting 3; S2 substrate-command.test.cjs 254->267 (+13) against the LD12 +3 bound (disclosed, but a locked-decision deviation the Judge cannot grant); S3 the implement record omits the LD12 function metrics. Departures 1-8 judged acceptable necessary consequences (FX165 Test cell drift noted); 9 is S2. UNPLANNED: fakeEmbeddedSpawner.ts (disclosed), embeddedRuntimeFixtures.cjs (undisclosed). Note: restore verifies stored digests before writing but does not re-hash written files (LD5 wording). Shadow Genome #394. SKIP: version bump, stamp and tag (seal refused). No commit, push, dispatch, merge or release.
+
+---

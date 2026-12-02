@@ -4439,3 +4439,24 @@ This repeats SG #392. The V17 answer grepped the plan for the function names it 
 None by the Judge, who may not edit plans. Required: amend V19 and re-run /qor-audit as iteration 8.
 
 ---
+
+## Failure Entry #394
+
+**Date**: 2026-12-02T05:59:27Z
+**Verdict ID**: SUBSTANTIATE plan-v610-463-pr2-embedded-consumption iteration 8 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/SEAL-PR2.md; ledger Entry #1065)
+**Failure Mode**: COMPLEXITY_VIOLATION (new code at nesting depth 4; a plan-bounded over-250 test file exceeded its delta; the implement record omitted the function metrics the plan required)
+
+### What Failed
+NEW `legacyInstalls.ts` `detectExternalInstall` nests for > for > for > if (ESLint max-depth reports 4 at line 67) against LD12's nesting limit of 3. `substrate-command.test.cjs` grew +13 lines against LD12's +3 bound. The implement record listed file sizes but no function-length or nesting metrics, although LD12 requires both.
+
+### Why It Failed
+The Razor self-check measured line counts only. Without a measured nesting column, the depth-4 loop went unseen, and the bound breach was disclosed instead of fixed.
+
+### Pattern to Avoid
+- Before recording an implementation, run a nesting and function-length measurement (for example ESLint `max-depth: 3` and `max-lines-per-function: 40`) on every new and changed source file and paste the table into the record.
+- A plan-declared delta bound is a locked decision. Fix the code to meet it, or amend the plan and re-audit. Disclosure alone does not satisfy it.
+
+### Remediation Attempted
+None by the Judge, who may not edit source, tests or plans. Required: extract the inner site-packages loop into a helper, bring the suite within +3 (or amend LD12 and re-audit), add the metrics table to the implement record, then re-run /qor-substantiate.
+
+---
