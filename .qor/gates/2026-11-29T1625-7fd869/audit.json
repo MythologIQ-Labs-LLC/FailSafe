@@ -1,22 +1,19 @@
 {
   "phase": "audit",
   "session_id": "2026-11-29T1625-7fd869",
-  "ts": "2026-12-02T02:00:48Z",
+  "ts": "2026-12-02T02:05:52Z",
   "target": ".failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md",
-  "verdict": "VETO",
-  "report_path": ".failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter21.md",
+  "verdict": "PASS",
+  "report_path": ".failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter22.md",
   "risk_grade": "L3",
-  "findings_categories": [
-    "coverage-gap",
-    "specification-drift"
-  ],
-  "target_content_hash": "aad04b9907a056cb074af966803d92be36f3f3d734df2cd54551fc606b7cfbdf",
+  "findings_categories": [],
+  "target_content_hash": "d19675709fdff4ebd811ea25aa86efe16743f7d77acc7bc2144300bb9cecea76",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
-    "human_oversight": "veto",
-    "ts": "2026-12-02T02:00:48Z"
+    "human_oversight": "pass",
+    "ts": "2026-12-02T02:06:26Z"
   }
 }

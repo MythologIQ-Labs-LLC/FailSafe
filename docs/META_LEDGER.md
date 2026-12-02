@@ -38309,3 +38309,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for PR-1 plan iteration 21 (#463), by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted; the owner's GitHub Codex PR reviewer is to be requested on PR #740 at the final head). Step 0.5: check None; check_session_total fired (count 4); owner override 925402bb declines it. Owner decisions 1-19 not reopened. Verified independently: git diff --name-only 39042745 HEAD has 0 paths under FailSafe/, .github/, tools/ (only docs/ARCHITECTURE_PLAN.md, qor/references/glossary.md and governance records); run 46471074706 workflow_dispatch at 39042745, success, 104 probe PASS lines (8 x 13, win32-x64 and win32-arm64 13/13), 8 manifest digests equal to the lock; run 46471074112 pull_request at 39042745, test:all success, test:node 1281 tests 0 fail 35 skipped, T1.22/T1.24/T1.25 pass; gate ci_commands equal the plan's 11 lines; LD21 marked superseded; release block, signing and offline untouched. V81 (coverage-gap): test:node includes repository-content suites (pro-retirement over git ls-files; GOVERNANCE_INDEX census and FX939) that read files LD22 lets change, so run 46471074112 does not establish test:node at the candidate; bind the exact-head pr-full-test test:all or the host test:node (only the two named SAC failures) at the sealed head. V82 (specification-drift): the plan's boundaries limitation (line 19) still sources Windows evidence from the offline VM (LD21), contradicting LD22 and the gate boundaries. Notes N146-N149. Required: amend plan text and re-run /qor-audit as iteration 22.
 
 ---
+
+### Entry #1047: GATE TRIBUNAL - plan-v610-463-pr1-embedded-runtime (iteration 22) PASS
+
+**Timestamp**: 2026-12-02T02:05:52Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 22, sha256 d19675709fdff4ebd811ea25aa86efe16743f7d77acc7bc2144300bb9cecea76, committed at 5d7e7ad7)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR1-PLAN-iter22.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/audit-iter22.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `b54c15e9ea45f434a5dd48c95e238df961580f13e53def723b4f901a2c3e29ed`
+**Previous Hash**: `b10709b86c9ff0d7c178072a4f86cf6519f2473cbb10014ddd31bbb583494f0c`
+**Chain Hash (Merkle seal)**: `c66953fc8a720d7e547ed7f9929dadaba70fcc8b8a328cd32fa13ba9198e038f`
+
+**Decision**: GATE TRIBUNAL PASS for PR-1 plan iteration 22 (#463), by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted; the owner's GitHub Codex PR reviewer is to be requested on PR #740 at the final head). Step 0.5: check None; check_session_total fired (count 4); owner override 925402bb declines it. Owner decisions 1-19 not reopened. Diff against pr1-plan-iter21.md is confined to the iteration number, the boundaries limitation, the history paragraph, the end of LD22, D4 and the qualification CI Command (mirrored in gate ci_commands); commit 5d7e7ad7 touches no source, workflow, lock or glossary. V81 closed: D4/LD22 bind test:node at the sealed head (development host, only T13 (g) and the LD20 wrapper may fail under Smart App Control; exact-head pr-full-test test:all must pass); verified T13 (g) depends on pip3.exe/pip.exe via AdapterService.checkState and the trusted PIP3/PIP specs, the LD20 wrapper fails transitively, and neither file changed. V82 closed: boundaries cite LD22. N146, N147 (HOSTBUILD-PR1-ee1c681f.md; 0 Code Integrity 3033/3076/3077 events in the window, independently queried), N148, N149 closed. Notes N150-N152. Next: /qor-implement.
+
+---

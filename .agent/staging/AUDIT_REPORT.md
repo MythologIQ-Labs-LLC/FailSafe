@@ -1,61 +1,85 @@
 # AUDIT REPORT
 
-**Tribunal Date**: 2026-12-02T01:59:54Z
-**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 21, sha256 aad04b9907a056cb074af966803d92be36f3f3d734df2cd54551fc606b7cfbdf)
-**Plan binding**: plan committed at `964bea88`; gate `.qor/gates/2026-11-29T1625-7fd869/plan-iter21.json` byte-identical to `plan.json`, `plan_sha256` equal to the file, `supersedes_plan_sha256` equal to iteration 20 (`pr1-plan-iter20.md` hashes to 965d20d8..., equal to the plan at `4ef33b03`).
-**Session**: `2026-11-29T1625-7fd869`, passed explicitly. `session_id()` was not called; `.qor/session/current` unchanged.
-**Prior**: iteration 20 PASS (Entry #1045, `AUDIT-PR1-PLAN-iter20.md`).
+**Tribunal Date**: 2026-12-02T02:05:52Z
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 22, sha256 d19675709fdff4ebd811ea25aa86efe16743f7d77acc7bc2144300bb9cecea76)
+**Plan binding**: plan committed at `5d7e7ad7`. Gate `.qor/gates/2026-11-29T1625-7fd869/plan-iter22.json` is byte-identical to `plan.json` (provenance too). Its `plan_sha256` equals the file, and `supersedes_plan_sha256` equals iteration 21: `pr1-plan-iter21.md` hashes to aad04b99..., which matches the plan at `737b54ec`.
+**Session**: `2026-11-29T1625-7fd869`, passed explicitly. `session_id()` was not called, and `.qor/session/current` is unchanged.
+**Prior**: iteration 21 VETO V81-V82 (Entry #1046, `AUDIT-PR1-PLAN-iter21.md`).
 **Owner decisions**: 1-19 not reopened.
 **Risk Grade**: L3
-**Auditor**: the Qor-logic Judge, fresh-context subagent that did not write the plan. `audit_risk_score`: `option_b_required: true` (high-citation-surface); this dispatch is the Option B review. Codex is not installed on this host: solo audit, `codex-plugin` shortfall emitted (17ef5341...). The owner's GitHub Codex PR reviewer is to be requested on PR #740 at the final head.
-**Step 0.5**: `check` None; `check_session_total` fired (session-total, count 4); owner override 925402bb declines it; not re-escalated.
-**Lints**: governance-health no non-OK finding; `plan_iteration_status_lint` 0; prompt-injection canaries exit 0 (four pre-existing `<script` code-span WARNs in META_LEDGER, none in the plan); `plan_text_consistency_lint` 0.
+**Auditor**: the Qor-logic Judge, a fresh-context subagent that did not write the plan. `audit_risk_score` returned `option_b_required: true` (high-citation-surface), and this dispatch is the Option B review. Codex is not installed on this host, so this is a solo audit; the `codex-plugin` shortfall was emitted (523b2740...). The owner's GitHub Codex PR reviewer is to be requested on PR #740 at the final head.
+**Step 0.5**: `check` returned None. `check_session_total` fired (session-total, count 4), and owner override 925402bb declines it.
+**Lints**: governance-health found nothing outside OK. These exited 0: `plan_iteration_status_lint`, `plan_text_consistency_lint`, `plan_test_lint`, `plan_grep_lint`, `plan_feature_tdd_lint`, `plan_enumeration_lint`, `delivery_branch_lint`, `ci_coverage_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `runtime_contract_walk` and `gate_schema_freeze_lint`. Prompt-injection canaries exited 0, with four pre-existing `<script` code-span WARNs in META_LEDGER and none in the plan. Step 0.4: the plan hash differs from the prior audit target, so there is no short-circuit.
 
 ---
 
-## VERDICT: VETO
+## VERDICT: PASS
 
 ---
 
-### Executive Summary
+### Diff against iteration 21 (complete)
 
-The diff against iteration 20 is what the history paragraph says, except that it leaves one normative line unchanged (V82). The reused CI evidence checks out under independent verification. Its sufficiency argument has a gap, though. LD22 treats "no change under `FailSafe/`, `.github/` or `tools/`" as proof that `test:node` at `39042745` still holds at the candidate. But `test:node` contains suites that read tracked governance documents, and LD22 explicitly allows those documents to change (V81). Both grounds are plan-text and can be fixed without the VM, credentials or new infrastructure.
+The changes are limited to:
 
-### Independent verification (claims re-derived, not taken from the plan)
+- the iteration number;
+- the `**boundaries**` limitation (line 19);
+- the history paragraph;
+- the end of LD22;
+- D4;
+- the qualification CI Command (mirrored in the gate's `ci_commands`).
 
-- **Code identity**: `39042745` is an ancestor of HEAD; `git diff --name-only 39042745 HEAD` lists 140 paths across 34 commits. Outside `.failsafe/`, `.qor/`, `.agent/` and the four governance docs, the only paths are `docs/ARCHITECTURE_PLAN.md` and `qor/references/glossary.md`. There are 0 paths under `FailSafe/`, `.github/` or `tools/`, and `runtime-lock.json` is unchanged. `ee1c681f` is also code-identical to `39042745`.
-- **Run 46471074706**: `Native VSIX Platform Qualification`, `workflow_dispatch`, head `39042745af3e...`, success, 9 of 9 jobs. The full log has 104 `[PASS] step` probe lines, which is 8 legs x 13, with 0 `[FAIL]`. win32-x64 and win32-arm64 each show 13/13. The eight `Embedded runtime <target>: manifest <sha256>` lines equal the lock's eight `manifestSha256` values exactly; win32-x64 is `dda0dcc4...`.
-- **Run 46471074112**: `PR Full Test`, `pull_request`, head `39042745af3e...`, success. It ran `test:all` (lint, runner-coverage, citation-parity, vscode-test 6251 passing, `test:node`, UI). `test:node` gave `# tests 1281`, `# pass 1246`, `# fail 0`, `# skipped 35`. The UI suite reported 264 passed. T1.22 and T1.24 passed in vscode-test, and `ok 756 - T1.25 ...` passed in `test:node`.
-- **LD21**: marked superseded. No D4 clause, Real-artifact line or CI Command depends on the VM or a credential, apart from V82. Decision 19's text matches the owner's directive as quoted.
-- **Gate `ci_commands`**: 11 entries, equal one-for-one to the plan's CI Commands section.
-- **Unchanged**: no workflow, source or lock changes, so the release block (`release.yml`), signing (decision 8, release-integration plan), offline behaviour and the runtime manifest identity are all untouched. The commit `964bea88` touches only the plan, `pr1-plan-iter20.md` and the gate-writer script.
+Nothing else changed. Commit `5d7e7ad7` touches only the plan, `pr1-plan-iter21.md`, `HOSTBUILD-PR1-ee1c681f.md` and the gate-writer script. It changes no source, workflow, lock or glossary.
 
-### Grounds
+### Grounds closed
 
-**V81 (coverage-gap; Plan-text)**: D4 says "`npm run test:node` passes with 0 failures ... met by the LD22 evidence at code identical to the candidate (run 46471074112)". LD22 defines code identity so that it lets `docs/ARCHITECTURE_PLAN.md`, `qor/references/glossary.md`, `.failsafe/`, `.agent/`, `docs/PROCESS_SHADOW_GENOME.md` and `docs/GOVERNANCE_INDEX.md` change. `test:node`, however, includes repository-content suites that read those files:
+- **V81 closed**: D4 and LD22 now bind `test:node` at the sealed head in two places:
+  - The seal runs it on the development host, and only `pythonResolution.adversarial.test.cjs` T13 (g) and `LD20: the planted-Python suite runs all 16 tests and leaves its temp folder empty` may fail. Each failure is recorded with its Code Integrity event.
+  - The exact-head `pr-full-test.yml` `test:all` must pass before the merge evidence. `pr-full-test.yml` runs on every `pull_request` with no draft skip, so the requirement is achievable.
 
-- `src/test/docs/pro-retirement.test.cjs` scans every `git ls-files` path. `.agent/`, `docs/ARCHITECTURE_PLAN.md`, `docs/PROCESS_SHADOW_GENOME.md` and the glossary are not exempt from its historical list; `ARCHITECTURE_PLAN.md` is only line-scoped. It ran in 46471074112 as `ok 38`.
-- The governance-index census and FX939 suites read `docs/GOVERNANCE_INDEX.md` (`ok 122`, `ok 123`).
+  Dependency check, re-derived:
+  - T13 (g) calls `AdapterService.checkState`, which runs `pip3 --version` and then `pip --version` (AdapterService.ts:151-157). Those calls resolve through the trusted `PIP3`/`PIP` specs (`trustedExecutable.ts`, `searchPath`) to the host Python's `pip3.exe`/`pip.exe` launchers. The test asserts `pipAvailable === true`, so it fails when Smart App Control blocks those launchers.
+  - The LD20 wrapper (`pythonResolution.tempHygiene.test.cjs:49`) re-runs the suite and asserts exit 0 and `fail 0`, so it fails as a consequence of T13 (g).
+  - The other T13 cases are unaffected. (f) uses `<python> -P -m pip`. The plants are copies of the signed `node.exe`, and (j) uses the signed base `python.exe`.
+  - The test name in D4 matches the source exactly. Neither file nor `AdapterService.ts` changed in `4ede0c14^..HEAD`.
+- **V82 closed**: the line-19 limitation now cites LD22 and runs 46471074706/46471074112, plus the sealed-head binding. It agrees with the gate's `boundaries.limitations`.
 
-Those inputs have changed since `39042745` and will keep changing through the seal. So run 46471074112 does not establish `test:node` at the candidate. The plan also leaves the gap open: it labels the development host's `test:node` "the Smart App Control result ... not as D4 failures", and it describes the exact-head CI run only as confirming "the same code".
+### Notes disposition
 
-**Remediation**: Governor amends D4 (and LD22) so that `test:node` at the sealed head is bound. Either option works:
-- (a) the exact-head `pr-full-test.yml` `test:all` success, before the seal, or
-- (b) the development host's `test:node` at the sealed head, with no failure other than the two named Smart App Control cases (`pythonResolution.adversarial` T13 (g) and its LD20 wrapper).
+- **N146 closed**: D4 and the CI Command now say "code identical to the PR head (run 46471074706 at `39042745`, LD22)" and that the run is not repeated while the code is unchanged.
+- **N147 closed**: `HOSTBUILD-PR1-ee1c681f.md` records the head, the Node v22.23.5 zip digest, two builds at manifest `dda0dcc4...` (equal to the lock), two `--require-runtime` validations and the window. I independently queried `Microsoft-Windows-CodeIntegrity/Operational` and found 0 events with IDs 3033/3076/3077 in 01:18:07Z-01:29:15Z; the same query returns 274 events since 2026-11-29, so the query itself works. `ee1c681f` is an ancestor of HEAD, and `39042745..ee1c681f` has 0 paths under `FailSafe/`, `.github/` or `tools/`.
+- **N148**: accepted as stated.
+- **N149 closed**: LD22 now records that the Ubuntu run skipped the win32-only cases.
 
-Both runs are already in the CI Commands. This needs no new environment.
+### Re-verified
 
-**V82 (specification-drift; Plan-text)**: the plan's own `**boundaries**` limitations (line 19, unchanged from iteration 20) still say "the local real-runtime evidence on Windows comes from the offline qualification VM, because the development host enforces Smart App Control (LD21)". This contradicts LD22, decision 19 and the gate's `boundaries.limitations`, which now names reuse under LD22. The history paragraph's list of restated sections omits the boundaries.
+- Code identity: `git diff --name-only 39042745 HEAD` lists nothing outside the LD22 governance set.
+- Release block, signing, offline behaviour and the runtime manifest identity are untouched.
 
-**Remediation**: Governor restates that limitation to cite LD22 and the reused runs. The plan header and the gate must then agree.
+### Passes
 
-### Notes
+| Pass | Result |
+|---|---|
+| Security / OWASP | No change from iteration 20 |
+| Ghost UI | No change from iteration 20 |
+| Razor | No change from iteration 20 |
+| Dependency | No change from iteration 20 |
+| Orphan | No change from iteration 20 |
+| Macro | No change from iteration 20 |
+| Test Functionality | No change from iteration 20 |
+| Feature Test Coverage | No change from iteration 20 |
+| Infrastructure Alignment | Re-walked for the changed text, PASS |
 
-- **N146**: D4's last clause and the CI Commands still require the owner-dispatched qualification run "at the PR head". Run 46471074706 is at `39042745`, not at the head. State whether LD22's code identity satisfies this clause, so the seal does not demand a new dispatch.
-- **N147**: LD22 (3) cites a development-host build at `ee1c681f` under Node v22.23.5 (two builds, `dda0dcc4...`, no 3033/3076/3077). The only record the Judge found is the plan's own iteration-17 history line; no evidence file or ledger entry holds it. The seal's head build under the CI Commands will supply the record. Cite it, or drop "under Node v22.23.5".
-- **N148**: exact-artifact qualification. The Windows probe ran on VSIXs that run 46471074706 built at `39042745`, not on the development-host VSIX. The two match by runtime manifest digest (`dda0dcc4...`, the lock), not by VSIX sha256. The probe tests the runtime, which the digest binds, so this is consistent. Release-time exact-artifact qualification stays in the release-integration plan and the release block, which are unchanged.
-- **N149**: the reused `test:node` ran on ubuntu, where 35 cases skip, including the win32-only ones. Decision 19 accepts this. The development host's Windows run at code-identical `ee1c681f`-era heads (1268 pass, 2 SAC failures, `SEAL-PR1.md`) is the only Windows `test:node` record.
+### Notes (non-blocking)
+
+- **N150**: the CI Commands line still reads "`npm run test:node` once on the development host, recorded as the Smart App Control result". It names neither the sealed head nor the two-case allowance. D4 governs, so at the seal the run must be at the sealed head and must meet D4's criterion. The earlier `ee1c681f`-era run does not satisfy it.
+- **N151**: the Node zip sha256 in HOSTBUILD was not re-checked against `SHASUMS256.txt` (no network fetch in this audit).
+- **N152**: the two HOSTBUILD VSIX sha256 values differ because of zip timestamps. Reproducibility is bound by the manifest digest, which is the plan's existing criterion.
+
+## Process Pattern Advisory
+
+<!-- qor:veto-pattern-advisory -->
+Step 0.5 session-total escalation is declined by owner override 925402bb. The verdict stands on its merits.
 
 ### Required next action
 
-Governor: amend the plan text for V81 and V82, then re-run `/qor-audit` as iteration 22.
+Proceed to `/qor-implement` (seal per D4, including both sealed-head `test:node` bindings).
