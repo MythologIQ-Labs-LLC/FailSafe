@@ -38478,3 +38478,29 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for the #682 post-seal fix (plan iteration 2 unchanged). Commit 30d557ce: withDeadline attaches the work handlers before the already-aborted check, so an aborted call no longer leaves an unhandled SDK rejection (GitHub Codex P2 on 42410fd3; seal observation O1; LD6). New mcpDeadline.abort.test.cjs red then green. test:node 1283 (1272 pass, 0 fail); vscode-test 6267 passing 0 failing; runner-coverage PASS. Not a seal, merge or release.
 
 ---
+
+### Entry #1055: SESSION SEAL - plan-v610-682-mcp-admission (iteration 2), re-seal after post-seal fix
+
+**Timestamp**: 2026-12-02T06:57:30Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0439-1cb474`
+**Risk Grade**: L3
+**Verdict**: PASS (Reality = Promise)
+**Entry ID**: `406d27b7e2d8`
+**Plan**: `.failsafe/governance/plans/plan-v610-682-mcp-admission.md` (iteration 2, sha256 4b9dd2a5e0d16be6b7ef3bfccc2656e1db649947ef5a83cd07b4538467a50fcb; audit PASS L3 #1051; implement #1052, fix #1054; prior seal #1053)
+**Target**: branch `plan/v610-668-qortara-native-status-pilot` (draft #682), sealed head 8db00760 (base main d851947c, equal to current origin/main)
+**Report**: `.failsafe/governance/evidence/issue-682/SEAL-iter2.md`
+**Gate**: `.qor/gates/2026-12-02T0439-1cb474/substantiate.json` (verdict PASS)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1, RV.1.2
+**Feature Inventory**: Total: 811 / verified: 771 / unverified: 0 / n/a: 40
+**Newly unverified**: none (feature_index_verify --snapshot 2026-11-29T1625-7fd869 rc 0)
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `4b9dd2a5e0d16be6b7ef3bfccc2656e1db649947ef5a83cd07b4538467a50fcb`
+**Previous Hash**: `7198c7cb4562668ddd349e3abe62571a1ce4da7b75bde55238785be8ab06269c`
+**Chain Hash (Merkle seal)**: `404c6f50b7595155495f38681c14badd08fbcaddaadbd729800c8f8f6a6ef8b9`
+
+**Decision**: Re-seal of the #682 shared MCP admission correction after the post-seal fix, by a fresh-context independent Judge that authored none of the plan, audits, implementation or fix. Diff 42410fd3..HEAD touches only mcpDeadline.ts (+3/-2), the new mcpDeadline.abort.test.cjs and governance records; every other #1053 finding stands. Fix 30d557ce attaches the work handlers before the already-aborted check; finish() still settles once; no other behaviour change; closes seal O1 and Codex P2. Judge replay: abort test 1 pass / 1 fail against the reverted 42410fd3 module, 2/2 on head. compile 0; lint 0 errors 139 warnings; test:node 1283 tests, 1272 pass, 0 fail, 11 skipped; vscode-test (PowerShell, System32 first) 6267 passing, 34 pending, 0 failing, architecture configuration 19 passing; runner-coverage PASS 784 files; strict Step 4.7 PASS; verify-ledger post-anchor clean; ledger-fork rc 0; intent lock VERIFIED; #1054 hashes reproduce. Six Codex threads (five P1 from 89962fd8, P2 from 42410fd3) each addressed with evidence in the report; the outdated Open Design oracle thread is covered by FX806. O3/O5 SKIPs from #1053 unchanged. Version bump, CHANGELOG stamp and tag SKIP (no release). Pending: exact-head CI on draft #682. Branch-local ledger; whichever of #682 and #463 PR-2 merges second re-chains. No commit, push, dispatch, comment, merge or release by the Judge.
+
+---
