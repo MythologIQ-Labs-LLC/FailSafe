@@ -1,25 +1,26 @@
 {
   "phase": "substantiate",
   "session_id": "2026-12-02T0315-a147ec",
-  "ts": "2026-12-02T06:49:19Z",
+  "ts": "2026-12-02T07:46:23Z",
   "verdict": "PASS",
-  "merkle_seal": "897e5017172e28b2b912d121cb91470070a3ecd97dff564048c1d2e784ddc07f",
-  "content_hash": "03a862859d8f4d4306d4dd2d32f0e050fd0b71fc3be0cf04cb394f1d3339e71f",
-  "ledger_entry": 1067,
+  "merkle_seal": "c7ec5d81ab89101eca877550664c0f3661f8a98f82ff311a0db90cb0dbcd9591",
+  "content_hash": "8c3c7d53e4c01a2c33183191f26daff45455fe79ae84eebdbd09a26899921009",
+  "ledger_entry": 1069,
   "reality_check": {
     "missing": [],
     "unplanned": [
       "FailSafe/extension/src/test/qorlogic/fakeEmbeddedSpawner.ts",
-      "FailSafe/extension/src/test/qorlogic/embeddedRuntimeFixtures.cjs"
+      "FailSafe/extension/src/test/qorlogic/embeddedRuntimeFixtures.cjs",
+      "FailSafe/extension/src/test/qorlogic/skillBackupRestore.test.cjs"
     ],
     "matches": 17
   },
   "intent_lock_state": "verified",
   "boundary_scope": "structural",
-  "report_path": ".failsafe/governance/evidence/issue-463/SEAL-PR2-iter2.md",
-  "source_revision": "b64c7e01328437bfb596e6d038dfda2162d8a55b",
+  "report_path": ".failsafe/governance/evidence/issue-463/SEAL-PR2-iter3.md",
+  "source_revision": "25b312e71be0ee0e7cb50728ad438f22f4b5710a",
   "plan_sha256": "2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af",
-  "entry_id": "93f421e0c645",
+  "entry_id": "b991de0e1242",
   "sealed": true,
   "ai_provenance": {
     "system": "Qor-logic",
@@ -27,6 +28,6 @@
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "pass",
-    "ts": "2026-12-02T06:50:01Z"
+    "ts": "2026-12-02T07:46:23Z"
   }
 }

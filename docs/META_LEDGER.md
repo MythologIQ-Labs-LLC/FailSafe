@@ -38758,3 +38758,27 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for #463 PR-2 post-seal fixes of GitHub Codex findings on #742 (plan iteration 8 unchanged). Commit 9799422f: restore writes through an exclusively created, randomly named temp file and refuses a link at the destination (P1, LD5 containment); the host receipt is backed up and restored last so a reinstall-and-restore round trip verifies (P2, LD5). New skillBackupRestore.test.cjs red then green. test:node 1305 (1294 pass, 0 fail); vscode-test 6228 passing 0 failing; lint 0 errors. Not a seal, merge or release.
 
 ---
+
+### Entry #1069: SESSION SEAL - plan-v610-463-pr2-embedded-consumption (iteration 8), after GitHub Codex fixes
+
+**Timestamp**: 2026-12-02T07:46:23Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Entry ID**: `b991de0e1242`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD 25b312e71be0ee0e7cb50728ad438f22f4b5710a (base main d851947c), against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 8, sha256 2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af; audit PASS L3 #1063; implement #1064, #1066, #1068; prior seal #1067 at 33198beb)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2-iter3.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict PASS, sealed true; copy substantiate-iter3.json)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1, RV.1.2
+**Feature Inventory**: Total: 814 / verified: 774 / unverified: 0 / n/a: 40
+**Newly unverified**: none
+
+**Content Hash**: `8c3c7d53e4c01a2c33183191f26daff45455fe79ae84eebdbd09a26899921009`
+**Previous Hash**: `43c494eee2d5dfaef48631c8bf0fefa6643e2c0651f64ff5de7ac7cc513f8294`
+**Chain Hash (Merkle seal)**: `c7ec5d81ab89101eca877550664c0f3661f8a98f82ff311a0db90cb0dbcd9591`
+
+**Decision**: SESSION SEAL for #463 PR-2 plan iteration 8 after post-seal fixes of two GitHub Codex findings on #742 (fix commit 9799422f, implement record #1068), by a fresh-context independent Judge that authored neither the plan, the audits, the implementation nor the fixes. P1 RESOLVED: restore writes each file through fs.openSync(tmp,'wx') with a randomBytes(12) suffix, renames, refuses a linked destination before the digest, keeps a planted temp path untouched (temp-exists) and removes its own temp file on failure; mutation 'wx'->'w' and disabling the temp-exists early return each fail the planted-temp case; Judge probes: junction plant, dangling-junction parent and junction at the receipt destination write nothing outside the host root. P2 RESOLVED: the receipt is backed up last through checkSource (containment, regular file, bounds; count bound +1) and restored last under the same verifyRestore and exclusive write; dropping it fails the round-trip case. Notes: file-symlink plant skips on this host (EPERM), covered by the regular-file and junction plants; temp-name unpredictability and failure cleanup are not mutation-covered by the suite (verified by inspection and probe); TOCTOU parent swap by a same-user concurrent writer recorded as residual; contract citation skillBackups.ts:102 now at 105 (within checker tolerance). Diff 33198beb..HEAD: skillBackups.ts, two test files, the contract doc (two re-anchored citations, receipt sentence), governance records only. Gate at 25b312e7: compile 0; lint 0 errors 136 warnings; max-depth 3 on skillBackups.ts 0; test:node 1305 tests 1294 pass 0 fail 11 skipped; vscode-test (PowerShell, System32 first) 6228 passing 34 pending 0 failing census 591/591, architecture 19 (5/5); runner-coverage PASS 782; strict Step 4.7 PASS at standard; verify-ledger post-anchor clean; ledger-fork rc 0 (1086 entries); intent lock VERIFIED; skill_admission ADMITTED; gate_skill_matrix 0 broken; substantiate_gates 10 ordered; secret_scanner staged and files, procedural_fidelity, dod_check, merge_velocity, ledger_commitment, plan_text_consistency_lint rc 0; skill_size_budget WARN; data_api_acl SKIP; install_drift OK; doc currency WARN README/CHANGELOG; feature_index_verify rc 0. UNPLANNED (WARNING, disclosed): skillBackupRestore.test.cjs. SKIP: version bump, CHANGELOG stamp, tag, dist_compile, session rotation. Not claimed: push, Codex thread replies, exact-head CI, merge, release, signing. No commit, push, dispatch, comment, merge or release by the Judge.
+
+---
