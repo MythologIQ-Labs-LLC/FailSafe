@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-11-26T0731-e7a823",
-  "ts": "2026-12-02T03:34:16Z",
+  "ts": "2026-12-02T03:48:27Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-embedded-governance.md",
   "phases": [
     "reproducible trimmed runtime, launchers, packaging, validation, license, SBOM, target probe (PR-1)",
@@ -49,8 +49,7 @@
       "runtime integrity is verified against `runtime/MANIFEST.json` inside the same VSIX, so a same-user process able to rewrite both the runtime and its manifest (or the extension bundle) is out of scope (Marketplace VSIX signing is the outer control)",
       "verification happens once per activation before first use, so a same-user write between verification and a spawn (TOCTOU) is not detected",
       "the trimmed standard library is a reviewed allowlist verified on every target's own runner (LD3, LD18), and a code path no probe exercises that imports an omitted module still fails with `ModuleNotFoundError`",
-      "`git` stays a prerequisite (Qor-logic scripts invoke `git`",
-      "`gh` and `node` only for optional scripts)",
+      "`git` stays a prerequisite (Qor-logic scripts invoke `git`; `gh` and `node` only for optional scripts)",
       "the PATH launcher reaches only shells that VS Code's `EnvironmentVariableCollection` governs, not agent hosts that spawn their own processes",
       "Qor-logic skill bodies still say `python -c \"from qor...\"` in places, and that literal works only where a system Python with qor-logic exists, the `qor-logic` and `qor-python` launchers are the supported entry points",
       "the Windows launcher stub accepts at most 64 KiB of data after its embedded zip (measured, LD11), which the release-integration plan must respect when it signs",
@@ -62,8 +61,7 @@
       "the egress contract limits which fields leave the machine, not what the hosted service does with them after receipt (LD29)",
       "on a Windows host with Smart App Control or another Code Integrity policy enforcing, the unsigned runtime cannot start (measured 2026-11-30 on this program's development host: Code Integrity event 3077 blocked the extracted runtime's `python311.dll` and `launchers\\qor-logic.exe`, exit `0xC0E90002`), so the embedded provider is usable there only after the release-integration plan signs every runtime PE file (`python.exe`, `python311.dll`, `python3.dll`, the `.pyd` extensions and both launchers, keeping each launcher's appended zip readable)",
       "until then a blocked spawn must surface as `UNAVAILABLE`, never as a fallback, and PR-2's readiness panel must name the policy block",
-      "a workspace that declares a `ledger_anchor` boundary at or above a ledger break discloses that break by qor-logic's design, so `ledger-verify` returns `ALLOW` for it (measured: three entries, break at 2, declaration 2",
-      "N115)"
+      "a workspace that declares a `ledger_anchor` boundary at or above a ledger break discloses that break by qor-logic's design, so `ledger-verify` returns `ALLOW` for it (measured: three entries, break at 2, declaration 2; N115)"
     ],
     "non_goals": [
       "modifying Qor-logic upstream sources, releases, tags or checksums",
@@ -245,14 +243,20 @@
       "test_descriptor": "no non-ALLOW result is replaced by another provider; workspace settings cannot route (T4.2-T4.4, T4.8)"
     },
     {
+      "entry_id": "NEW (provider wiring)",
+      "operation": "NEW",
+      "test_path": "src/test/governance/providerWiring.test.cjs",
+      "test_descriptor": "one bootstrap `FailoverState` instance is the one the router consults, the payload reads and the recorder is called through, and the clear paths act on it (T4.29)"
+    },
+    {
       "entry_id": "NEW (usage-exhausted failover)",
       "operation": "NEW",
       "test_path": "src/test/governance/providerFailover.test.cjs",
       "test_descriptor": "only a verified usage-exhausted signal from an available, qualified surface on an eligible (surface, capability) pair, today (`qortara-native`, `governance-health`), fails over to embedded, within a window keyed to the session generation and identity, visibly and recorded; every other outcome keeps its LD12 value (T4.26)"
     },
     {
-      "entry_id": "NEW (failover ledger event)",
-      "operation": "NEW",
+      "entry_id": "FX303 (failover ledger event)",
+      "operation": "MODIFIED",
       "test_path": "src/test/governance/LedgerRecorder.test.ts",
       "test_descriptor": "`recordProviderFailover` writes one `PROVIDER_FAILOVER` row to the SOA ledger under a non-reserved FailSafe DID or reports exactly why it did not, including the disabled-ledger stub (T4.27)"
     },
@@ -370,16 +374,16 @@
     "`native-vsix-qualification.yml` - owner-dispatched only, at the exact head of PR-1 and PR-4 (Q9)",
     "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-embedded-governance.md`"
   ],
-  "iteration": 16,
-  "source_revision": "037c40995facdb6a26a20a5949fff4afef516e88",
-  "plan_sha256": "8fd8f1c7c48fd7cdd7be31cc7236d09cc31f765ebf804b9185883a4f409bb4e6",
-  "supersedes_plan_sha256": "a0747fedfc60118bf0692ed6cca26bf1b3aecced98620b14c373e90922b37566",
+  "iteration": 17,
+  "source_revision": "9f866918a9c6cdbbf13cd676bab959a5b17d56f2",
+  "plan_sha256": "3d546da9dbe5645c44df5c8b9e24b73327f1f50f0367e08a455dc79a798c7973",
+  "supersedes_plan_sha256": "8fd8f1c7c48fd7cdd7be31cc7236d09cc31f765ebf804b9185883a4f409bb4e6",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-02T03:34:16Z"
+    "ts": "2026-12-02T03:48:27Z"
   }
 }

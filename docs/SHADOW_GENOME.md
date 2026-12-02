@@ -4290,3 +4290,26 @@ The fix traced the call chain backward from the ledger to the composition root a
 None by the Judge, who may not edit plans. Required: amend V90-V91 and re-run /qor-audit as iteration 17.
 
 ---
+
+## Failure Entry #387
+
+**Date**: 2026-12-02T03:49:36Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 3 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter3.md; ledger Entry #1055)
+**Failure Mode**: infrastructure-mismatch (an existing suite of a changed signature left undeclared), specification-drift (stale producer and parameter wording left beside the corrected text; a helper deleted with its module while the plan still needs it), coverage-gap (declared size bounds with no test and an unbounded restore read)
+
+### What Failed
+The V7 fix changed `registerSubstrateCommand`'s fourth parameter from `RunCommand` to a spawner but did not declare `substrate-command.test.cjs` (FX715), which passes a `RunCommand` seven times. The V6 fix rewrote LD4's producer, but LD6 still states the old two-argument call, and LD12 and the caller list still say the callers take `EmbeddedRuntime` rather than the spawner, whose type has no home. The N12 fix added `meetsFloor` as a bare `>=` over version strings, while the only `compareVersions` is deleted with `QorLogicPackageInstaller.ts`. The V8 hostile list has no oversized case, and restore has no stored-file bound.
+
+### Why It Failed
+Each remediation edited the locked decision it named without searching the plan for other statements of the same contract, and without searching tests for callers of the signature it changed. A required-field fix was written as notation rather than traced to the deleted helper that computed it.
+
+### Pattern to Avoid
+- When a signature changes, grep `src/test` for every caller of it, not only the production callers.
+- After correcting a contract in one LD, grep the plan for every other statement of that call or type and align them.
+- Before deleting a module, list each exported helper that the replacement still needs and declare its new home.
+- Every declared bound needs a test that exceeds it, and every read of workspace-controlled input needs a bound.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V9-V12 and re-run /qor-audit as iteration 4.
+
+---

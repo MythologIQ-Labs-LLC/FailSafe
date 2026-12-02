@@ -1,76 +1,74 @@
 # AUDIT REPORT
 
-**Date**: 2026-12-02T03:43:08Z
-**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` iteration 16 (sha256 8fd8f1c7c48fd7cdd7be31cc7236d09cc31f765ebf804b9185883a4f409bb4e6, equal to plan-iter16.json plan_sha256)
-**Session**: `2026-11-26T0731-e7a823`
+**Date**: 2026-12-02T03:49:36Z
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` iteration 3 (sha256 79374ea49597441212297f4aefc2b32662ab8626646d81609ee4457c97a00241, equal to plan-iter3.json plan_sha256)
+**Session**: `2026-12-02T0315-a147ec`
 **Risk Grade**: L3
 **Mode**: fresh-context independent Judge (Option B; audit_risk_score option_b_required: true, high-citation-surface). Solo: Codex is not installed on this host, so the codex-plugin capability shortfall was emitted.
 
 ## Verdict: VETO
 
-Categories: infrastructure-mismatch, coverage-gap.
+Categories: infrastructure-mismatch, specification-drift, coverage-gap.
 
 ## Preflight and step results
 
 - governance-health skill-entry: all OK.
+- Step 0: the prior plan artifact was found and is valid.
 - Step 0.3 plan_iteration_status_lint: rc 0.
-- Step 0.4: the plan hash differs from iteration 15 (a0747fed...), so there is no short-circuit.
-- Step 0.5: `check` returned None. `check_session_total` fired (session-total, count 4); owner override 2c8a58bf covers it.
-- Prompt injection: rc 0. The `<script` code-span WARNs are pre-existing in docs/META_LEDGER.md; the plan has none.
-- Step 0.6 lints (WARN-only): plan_test_lint and plan_feature_tdd_lint are clean. plan_grep_lint reports 36 citation WARNs. Two touch iteration-16 text: `deliveryReview.ts:63` at d851947c, and `intentDecision.ts:79` at 938ed119, which is pre-existing. Hand re-check: `deliveryReview.ts:63` holds `DELIVERY_REVIEW_DID` exactly as quoted, so that WARN is a lint false positive.
-- verify-ledger: the full walk reports the known pre-anchor legacy FAILs and BREAKs (#340, #382). `--post-anchor` is clean (boundary #382).
-- Diff against plan-iter15.md: the changes are limited to the following, and nothing else changed:
-  - the iteration number and the iteration-15 history paragraph
-  - LD34's Recording, Caller and wiring, and End events text
-  - Phase 4 Affected Files: LedgerRecorder, GovernanceAdapter, bootstrapQorLogic and fixtures.match.test
-  - T4.27 and the new T4.28
-  - Phase 4 D4 (T4.1-T4.28)
-  - two Feature Inventory rows
+- Step 0.4: the hash differs from iteration 2 (598042a3...), so there is no short-circuit.
+- Step 0.5: `check` and `check_session_total` both returned None.
+- Prompt injection: rc 0. The one `<script` code-span WARN in the plan is T2.12's escaping fixture, which is benign. The ledger WARNs were already there.
+- Step 0.6 lints (WARN-only): plan_test_lint, plan_text_consistency_lint and plan_feature_tdd_lint are clean. plan_grep_lint reports 8 WARNs, all attributed to line 61. I re-checked each by hand (`qorHostReceiptVerify.ts:29`, `tickers.js:40`, `package.json:406`, `integration-contracts.test.cjs:67`, `stdlib-allowlist.json:14`, `launchers.cjs:14`, `PythonInterpreterResolver.ts:110`, `qorLogicInstallRecord.ts:41`), and every cited line holds the quoted text. These are lint false positives.
+- Citation re-walk: I checked all 52 `git show d851947c:... | grep -n` citations by script. 51 reproduce. The exception is `installAuthorization.ts` `export type InstallOperation`, which is at `:34`, not `:33` (N16).
+- Plan gate boundaries: the limitations are split at the top level only, with no split inside a parenthesis.
+- verify-ledger `--post-anchor --boundary 382`: clean.
+- Diff against pr2-plan-iter2.md: the changes are limited to the V6-V8 and N11-N15 dispositions. Decisions 9-11 are not reopened. No VM or credential dependency is added.
 
-  Decisions 1-20 are not reopened. Decision 20 and PR-1 decision 19 are respected.
-- Plan gate plan-iter16.json is generated from the plan text. Its `non_goals` carries the qualified LD34 exception verbatim, its feature rows include both new rows, and its iteration, source revision and sha256 match.
+## Prior grounds
 
-## Disposition verification (against d851947c)
+- **V6 closed in LD4.** The `getQorLogicVerifier` closure (`bootstrapServers.ts:170-174`) runs on every hub rebuild (`HubSnapshotService.ts:194`). In the plan it returns `embeddedRuntimeStatus(..., collectLegacy(...))`, and `legacy.hosts[host].backup` carries backup presence. Install refresh (`:347/:355/:494`) and the restore `onHubRefresh` both reach it. T2.14 drives the path from fixtures to `bootstrapState.qorLogicInstall.legacy` and the hint. LD6 still contradicts this (V10).
+- **V7 mostly closed.** I grepped `spawn|execFile|exec` and `-m`/`-c`/`qor.cli`/`qor.scripts` across non-test `src`. The only live Qor-logic Python spawn sites are QorScriptInvoker (`:64`), the ingestor (`:178`), `qorCliRun.ts:19` and `shadow-genome-client.ts` (`-c`). The other `-P` sites are in the deleted modules. `DependencyAdmissionLintModule.ts` spawns only git. All four sites are threaded. The `:40` fallback is removed, `ConsoleRouteRegistrar.ts:291` is declared and stays disabled, LD2 and LD12 agree on `main.ts`, and T2.13 has a substrate case. However, one existing suite of the changed signature is undeclared (V9), and the threading text disagrees with itself (V10).
+- **V8 closed for containment.** `within()` (`qorHostReceiptVerify.ts:29`) and the host-root rule (`:50`) are reused. The manifest uses relative paths with a digest. Restore verifies everything before any temp+rename write. T2.8 covers absolute-outside-root, `..`, absolute `rel`, a symlink or junction source, a symlink destination, digest mismatch, extra and missing files, and a tampered manifest. Oversized input is not covered (V12).
 
-- **V88: closed.** `fixtures.match.test.ts` (218 lines) asserts the version at :65 `['1.1','1.2'].includes` and at :87 `assert.equal(...,'1.2')`, as cited. The file is declared MODIFIED: :65 accepts 1.3, and :87 becomes a membership check. T4.28 validates a PROVIDER_FAILOVER fixture, checks 1.3, matches the README row `| 1.2 | 1.3 |` in the existing table format (README:38-39), and rejects a typo, which keeps the enum closed. The schema has `additionalProperties: false`, the fixture uses only declared fields, and `agentTrustAtAction` 0 is within [0,1].
-- **V89: closed for the recorder.**
-  - The stub is real: `LedgerManager.ts:236` has `id: 0,`, and :243 and :245 have `STUB_DISABLED`. It is now treated as `ledger-disabled`.
-  - `RESERVED_DIDS` is `[GENESIS_DID, SEAL_DID]` (`LedgerWriter.ts:19`) and is enforced at :248. `did:myth:failsafe:provider-failover` is not reserved and follows the pattern of `DELIVERY_REVIEW_DID` (:63) and `INTENT_DECISION_DID` (:41).
-  - `ledgerRecorder` is private (GovernanceAdapter :79, :101), and the delegating method is declared. `new GovernanceAdapter` is at bootstrapQorLogic :103, and the `governanceAdapter` member at :25.
-  - T4.27 covers success, `enableLedger` false, the stub, a throw, the DID and delegation.
-  - The consumer half of the wiring is still open; see V90.
-- **N157: partly answered.** The `endReason` set is declared, but the clear-path ends are untested (V91).
+## Findings (grounds)
 
-## Findings
+**V9 (infrastructure-mismatch)**: `src/test/extension/substrate-command.test.cjs` (FX715, a `test:node` suite) is undeclared, and so is FX715 in Feature Inventory Touches. At `d851947c` it calls `registerSubstrateCommand(ctx, bus, config, fakeRun, ...)` seven times (`:108-238`) with a two-argument `RunCommand` that makes "the resolver return ok=false" (`:89-93`). LD2 changes that parameter to `spawner: EmbeddedSpawner` and deletes the resolver. As written, the suite would break, so D4's `test:node` 0 failures cannot be reached without editing an undeclared file. This is the same class as iteration-1 V5.
+*Remediation*: declare the suite with a disposition (a disabled or unverified spawner stub, with the same four cases) and add the FX715 row.
 
-### V90 (infrastructure-mismatch): the bootstrap-built FailoverState cannot reach its declared consumers
-LD34 says `bootstrapQorLogic.ts` returns `FailoverState` on `QorLogicSubstrate` "for the router and `hub-payload-assembler`". At d851947c, neither consumer has a path to that instance:
+**V10 (specification-drift)**: the threading contract states three different things:
+1. LD6 says `getQorLogicVerifier` returns `embeddedRuntimeStatus(runtime, readiness.snapshot())`, the two-argument form that has no `legacy`. That is the V6 defect, and it contradicts LD4.
+2. LD12 ("replaced by the `EmbeddedRuntime` parameter") and the Affected Files caller line say `main.ts`, `bootstrapServers.ts`, `bootstrapWorkspace.ts` and `substrate-command.ts` "take `EmbeddedRuntime`". LD2 and LD4 require the `spawner` (run plus readiness).
+3. `EmbeddedSpawner` has no declared home. `embeddedRun.ts` "only export is `createEmbeddedRun`".
 
-- The router: Phase 4 declares `route(routes, providers, req) -> ProviderResult`, which takes no failover-state parameter. The router could consult the bootstrap instance only through a module singleton, and a singleton contradicts construction at bootstrap.
-- The assembler: `hub-payload-assembler.ts` is a pure function of `HubPayloadSource` (:24-35), which has no provider or failover member. That source comes from `HubSnapshotService`, which is constructed at `ConsoleServer.ts:309`. The substrate is consumed in `main.ts` (:170 onward; 508 lines, held to a net delta of at most +3 by LD21). No Affected File threads the instance through main.ts, ConsoleServer or HubPayloadSource.
-- The clear paths: `qortaraActivation.revoke` and the `qortaraSession` generation increment are the producers of the `revoked`, `deactivated`, `disqualified` and `generation-change` ends, and neither has a declared reference to the instance.
+*Remediation*: make LD6 match LD4, make the callers and LD12 take the `spawner`, and name the module that exports `EmbeddedSpawner`.
 
-As written, production routing would use no FailoverState, or a different one, and the recording port would never fire. This is the SG #383 pattern again: the producer is declared, but its consumers are not.
+**V11 (specification-drift)**: version comparison has no home. LD4 defines `meetsFloor` as `installed >= MIN_QOR_LOGIC_VERSION`. Read as written, this is a string comparison: `"0.176.1" >= "0.31.1"` is false. The only `compareVersions` (`QorLogicPackageInstaller.ts:180`, used at `:134`) is in a deleted module. `meetsFloor` reaches the payload (`qorLogicInstallRecord.ts:115`), and `consumer-adapter.ts:60` would mark the verified runtime "below the required minimum". LD5's below/above and `below-readable-floor` also need this comparison. T2.9 does not assert `meetsFloor`.
+*Remediation*: name where `compareVersions` lives (moved, not deleted), define `meetsFloor` with it, and assert `meetsFloor: true` for 0.176.1 in T2.9.
 
-Remediation:
-- Declare the router's FailoverState input, either as a parameter or as a router object constructed with it.
-- Declare the path from QorLogicSubstrate to the assembler and to the activation and session clear calls as Affected Files, within the LD21 budgets.
-- Add a test proving that the bootstrap-built instance is the one the router consults, the payload reads, and the recording goes through.
-
-### V91 (coverage-gap): N157 end rows on window clears have no test
-LD34 requires an `end` row with `endReason` whenever a window ends. T4.26 (unchanged) asserts an `end` record only for reset-elapsed. Its clear cases (generation increment, revocation, deactivation, disqualification, identity change) assert only routing. T4.27 tests the recorder in isolation, then defers "each outcome, including `generation-change` ends" to T4.26, which contains no such assertion. If every clear path recorded nothing, no planned test would fail.
-
-Remediation: in T4.26, assert exactly one `end` call with the matching `endReason` for each of the six end causes, including the lazy stale-scope clear, and no duplicate `end` record.
+**V12 (coverage-gap)**: T2.8 has no oversized case. LD5 bounds backup sources by the verifier's file and byte limits and bounds `backup.json` at 1 MiB, but no test exercises either bound. Restore has no count or size bound on stored files. It hashes and copies whatever a planted `backup.json` lists.
+*Remediation*: state restore's file-count, per-file and total byte bounds (the verifier's), and add T2.8 cases for an oversized backup source, an oversized `backup.json` and an oversized stored file. Each must be refused and write nothing.
 
 ## Notes (non-blocking)
-- N161: `program-plan-gate.py` splits `boundaries` on every `;`, so two limitations are cut inside parentheses (the `git`/`gh` prerequisite item and the `ledger_anchor` item). Its docstring names `pr2-plan-gate.py`. Its hard-coded `open_questions: []` agrees with the plan's "None blocking".
-- N162: Feature Inventory row "NEW (failover ledger event)" cites `src/test/governance/LedgerRecorder.test.ts`, which already exists at d851947c. The row is a new feature case in an existing suite.
-- N163: LD34 says "the result's `detail` names the recording outcome", but `end` rows are written outside any request. The plan should say where the outcome of an end recording is surfaced, for example in logs or in the payload.
-- N164: Codex is not installed locally, and the codex-plugin shortfall is recorded. The session-total escalation (4) is covered by override 2c8a58bf.
+
+- **N16**: `InstallOperation` is at `installAuthorization.ts:34`, not `:33`.
+- **N17**: the refused-spawn result `{ code, stdout, stderr }` omits `InstallerRunResult.timedOut`, which is required. Callers need `runtime` to build `embeddedArgv` and must check for `undefined` first. FX710's "spawn error" kind needs `spawnError` set; with `code -1` alone it falls to `other`.
+- **N18**: `RunCommand` has no non-Qor users after PR-2 (only `substrate-command.ts`, the resolver and `shadow-genome-client.ts` use it today). `qorRunTypes.ts` also needs `InstallerRunOptions`.
+- **N19**: `loadReceipt` and the `MAX_*` bounds are private in `qorHostReceiptVerify.ts`, so either export them or duplicate them, and state which. The newest-backup directory itself should be `lstat`-checked. `manifestSha256` detects corruption only, because a planter can recompute it.
+- **N20**: T2.14 is in `governanceReadiness.test.cjs`, but that file's Affected Files line lists only T2.12-T2.13, and the "legacy install classification" row cites `legacyInstallClassify.test.cjs`. T2.13's "type error" clause cannot be asserted at runtime in a `.cjs` test.
+
+## Section 4 Razor
+
+The declared sizes reproduce: main 508, bootstrapServers 561, ConsoleRouteRegistrar 588, ingestor 248, substrate-command 152, receipt verifier 126 and install record 148. New files are capped at 250 lines.
+
+## Documentation Drift
+
+The drift section is empty (the glossary is clean).
 
 ## Process Pattern Advisory
+
 <!-- qor:veto-pattern-advisory -->
-This is the third consecutive VETO since iteration 13 passed. Each remediation closes the cited point but leaves the adjacent consumer or test: V86 left V88 and V89, and V89 leaves V90 and V91. Before resubmitting, trace every new instance end to end, from construction through each consumer to a test.
+No repeated-VETO pattern detected in the last 2 sealed phases.
 
 ## Disposition
-VETO. Governor: amend the plan text for V90-V91, then re-run /qor-audit as iteration 17.
+
+VETO. Governor: amend V9-V12 and re-run /qor-audit as iteration 4.

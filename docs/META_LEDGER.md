@@ -38474,3 +38474,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 16 of the #463 program plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). Diff against plan-iter15.md is confined to the V88-V89 dispositions; decisions 1-20 not reopened; the generated plan gate carries the qualified LD34 non-goal. V88 closed (fixtures.match.test.ts:65/:87 declared MODIFIED, T4.28). V89 closed for the recorder (STUB_DISABLED at LedgerManager.ts:236/243/245 treated as ledger-disabled; did:myth:failsafe:provider-failover is not in RESERVED_DIDS, LedgerWriter.ts:19; GovernanceAdapter delegation). V90 infrastructure-mismatch: the bootstrap-built FailoverState has no declared path to its consumers - route(routes, providers, req) takes no failover state, HubPayloadSource has no member and is built at ConsoleServer.ts:309 via main.ts, and the revoke/generation clear paths hold no reference. V91 coverage-gap: N157 end rows on window clears (five clear causes) are asserted by no test; T4.27 defers to T4.26, which has none. Notes N161-N164. Next: Governor amends V90-V91, /qor-audit iteration 17.
 
 ---
+
+### Entry #1055: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 3) VETO
+
+**Timestamp**: 2026-12-02T03:49:36Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 3, sha256 79374ea49597441212297f4aefc2b32662ab8626646d81609ee4457c97a00241, equal to plan-iter3.json plan_sha256; branch HEAD 9f866918, baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter3.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter3.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `99f8b85bd410b936a269061ffc650ce68752f75c2732a07d0ffb49bfb72234d0`
+**Previous Hash**: `94249778108af3c7ba4f4565caecf7b121ca04f81aef395bdc07a29410ef76ac`
+**Chain Hash (Merkle seal)**: `62d6d1e02777791c4fef621e3157b2bf1a6fa4810a2d4749c360d85bb74151d8`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 3 of the #463 PR-2 plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). 51 of 52 grep citations reproduce at d851947c (InstallOperation is :34, not :33). V6 closed in LD4 (getQorLogicVerifier per rebuild returns collectLegacy with per-host backup presence; T2.14). V7 closed for the spawn sites (all four live Qor-logic Python sites threaded; QorScriptInvoker.ts:40 fallback removed; ConsoleRouteRegistrar.ts declared). V8 closed for containment (within() reuse, relative digest manifest, verify-before-write, temp+rename). V9 infrastructure-mismatch: substrate-command.test.cjs (FX715) calls registerSubstrateCommand with a RunCommand seven times and is undeclared. V10 specification-drift: LD6 keeps the two-argument embeddedRuntimeStatus without legacy; LD12 and the caller list say EmbeddedRuntime where LD2 threads the spawner; EmbeddedSpawner has no home. V11 specification-drift: meetsFloor written as installed >= MIN (lexically false for 0.176.1 vs 0.31.1); compareVersions lives only in the deleted QorLogicPackageInstaller.ts:180; consumer-adapter.ts:60 would report unsupported. V12 coverage-gap: no oversized case in T2.8; restore has no stored-file count or byte bound. Notes N16-N20. Next: Governor amends V9-V12, /qor-audit iteration 4.
+
+---
