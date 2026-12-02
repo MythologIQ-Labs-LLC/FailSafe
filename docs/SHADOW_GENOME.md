@@ -4223,3 +4223,25 @@ The restatement was written from the program text and the deleted-module importe
 None by the Judge, who may not edit plans. Required: amend V1-V5 and re-run /qor-audit as iteration 2.
 
 ---
+
+## Failure Entry #384
+
+**Date**: 2026-12-02T03:29:00Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 15 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter15.md; ledger Entry #1052)
+**Failure Mode**: infrastructure-mismatch (schema bump without its pinning suite; recorder wiring undeclared), test-failure (an existing assertion on the old schema version), owasp-violation A04 (a disabled ledger's stub return would be reported as a recorded write)
+
+### What Failed
+The V86 remediation declared a new LedgerRecorder method, a LedgerEventType member and a ledger_entry.json bump from 1.2 to 1.3, but did not read the consumers of those contracts. fixtures.match.test.ts pins $schema-version to 1.2 and is not in Affected Files. LedgerManager.appendEntry returns a STUB_DISABLED entry instead of throwing when the manager is disabled, so the declared failure semantics ("disabled or thrown") miss the commonest no-write path and would claim recorded: true. The append's required agentDid and the caller that reaches the GovernanceAdapter-private recorder are not named.
+
+### Why It Failed
+The remediation was written from the ground's wording (declare the method and enum member) rather than from the callee's actual behaviour and the tests that pin the changed contract.
+
+### Pattern to Avoid
+- When bumping a versioned schema, grep for assertions on the old version string and declare those suites.
+- When defining "recorded" vs "not recorded", read the callee's disabled path; a stub return is not a write.
+- A new method on a privately held instance needs a named caller and wiring.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V88-V89 and re-run /qor-audit as iteration 16.
+
+---

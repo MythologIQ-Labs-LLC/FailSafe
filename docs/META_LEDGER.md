@@ -38414,3 +38414,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 1 of the #463 PR-2 plan (program Phases 2-3), by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). All LD1-LD11 citations, the 19 FEATURE_INDEX rows, glossary homes and the deleted-module importer set reproduce at d851947c; spawn-path security (-I -B via embeddedArgv, PYTHON* stripped, trusted path per spawn, verify once per activation, TOCTOU stated, no fallback, SAC as readiness only) and PATH scope are sound; scope is exactly Phases 2-3. V1 ghost-ui: the readiness panel's restore action has no InstallOperation, route or handler (restore exists only as a VS Code command). V2 ghost-ui: LD6 policy states have no declared producer feeding spawn results into the hub payload; T2.10 tests the mapper only. V3 specification-drift: bootstrapWorkspace.ts:169 ingest overwrites receipt-listed files in the legacy/unverifiable cases without the LD5 backup. V4 infrastructure-mismatch: external detection requires a dist-info sibling of the entry point, which pip layouts never produce; drifts from program LD15's ../Lib/site-packages rule. V5 infrastructure-mismatch: installSkillsReport.ts phase union, install-skills-modal.js, install-skills-progress.js and four suites asserting python-probe/pip-install are undeclared; FX1006's 542-line routes test is absent from Affected Files and LD12. Notes N1-N10. Next: Governor amends, /qor-audit iteration 2.
 
 ---
+
+### Entry #1052: GATE TRIBUNAL - plan-v610-463-embedded-governance (iteration 15) VETO
+
+**Timestamp**: 2026-12-02T03:29:00Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0731-e7a823`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` (iteration 15, sha256 a0747fedfc60118bf0692ed6cca26bf1b3aecced98620b14c373e90922b37566, equal to plan-iter15.json plan_sha256; branch HEAD b5d3a8e5, baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter15.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-26T0731-e7a823/audit-iter15.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `998c447a1f18a90e7a2828af3d91c75cf74ced333587fdf7916c3d82f5f8b03c`
+**Previous Hash**: `5d5ab4807b6a03e43ad151d815160ef3191bfc007869a9995b1df7a701b33c87`
+**Chain Hash (Merkle seal)**: `34b6d69dd6f1299811b7d07123cfb42b2f09a2daca6c1990e40649a98d0beb71`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 15 of the #463 program plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). Diff against plan-iter14.md is confined to the V83-V87 dispositions; decisions 1-20 are not reopened. V83, V84, V85 and V87 are closed: failsafe-qual is optional only, eligible failover pairs are computed from LD12 (exactly qortara-native governance-health), the window is keyed to LD30 generation and identity and consulted after availability, and ProviderResult fields, failoverState ownership, tile, readiness and T4.24 are declared. V86 citations reproduce (ledger.ts:13, ledger_entry.json:4, README version table) but two defects remain. V88 infrastructure-mismatch/test-failure: the 1.3 bump breaks fixtures.match.test.ts:87 (asserts 1.2) and :65, a suite not in Affected Files, and no PROVIDER_FAILOVER schema fixture is declared. V89 owasp-violation A04: LedgerManager.appendEntry returns a STUB_DISABLED entry without throwing when disabled, so recordProviderFailover would report recorded: true for no write; no agentDid is named and no caller or recorder wiring (the instance is private to GovernanceAdapter) is declared. Notes N157-N160. Next: Governor amends V88-V89, /qor-audit iteration 16.
+
+---
