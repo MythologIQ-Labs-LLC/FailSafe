@@ -38209,3 +38209,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 12 of the v6.1.0 embedded governance program plan (#463/#668/#679), by a fresh-context independent Judge (Option B; solo, codex-plugin shortfall emitted). Step 0.5 fired (cycle-count and session-total, 4); owner override 2c8a58bf covers it. V74 closed: re-measured with the real SDK 1.32.0 auth() and the real StreamableHTTPClientTransport in-call 401 path against a stub fetch applying exactly the LD29 outside-activation rule (cold refresh: PRM GET, AS GET, refresh POST, token stored, tool result returned; issuer-mismatch: registration POST refused, nothing stored; headers, body keys and redirect: 'manual' match the rule). V75 launcher finding closed; N118-N122 closed. One ground: V76 LD12's restated embedded ledger-verify argv omits --ledger, so it is not LD33's invocation; without it qor-logic resolves the ledger from QOR_ROOT or cwd (qor/cli.py:66-67, workdir.root), which isolatedPythonEnv does not strip; measured false ALLOW (post-anchor clean, exit 0) for an altered workspace ledger with QOR_ROOT naming an intact tree, while the LD33 form gives DIRTY exit 1. Notes N123-N127. /qor-implement not authorized for Phases 2-5.
 
 ---
+
+### Entry #1042: GATE TRIBUNAL - plan-v610-463-embedded-governance (iteration 13) PASS
+
+**Timestamp**: 2026-12-02T01:28:08Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0731-e7a823`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` (iteration 13, sha256 b1f80dbf5039a3929c1c731daa52bc400da690179718546b57f749cb252290b4, equal to plan-iter13.json plan_sha256; branch HEAD 3a0133d1)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter13.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-26T0731-e7a823/audit-iter13.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `354686ab62ca8ef7dcef049e42a42c0d60c4d858538e0aeef947a9f09796e066`
+**Previous Hash**: `6373d95704314d3621f9c85d8fc223e0e24d9a42d406e0f06ffe9f914652c1bf`
+**Chain Hash (Merkle seal)**: `46ee319eedaf7b8da1af97632d8d62d0fca2b8ebe4c945fe19c432b62991dd99`
+
+**Decision**: GATE TRIBUNAL PASS for iteration 13 of the v6.1.0 embedded governance program plan (#463/#668/#679), by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). Step 0.5 session-total fired (4); owner override 2c8a58bf covers it. V76 closed by measurement with qor-logic 0.176.1: with QOR_ROOT naming an intact tree and cwd an altered workspace, the iteration-12 form (no --ledger) prints post-anchor clean exit 0, while the iteration-13 form with --ledger <workspace>/docs/META_LEDGER.md and --boundary 0 prints post-anchor DIRTY exit 1 regardless of QOR_ROOT or cwd. LD12 and LD33 argv are token-identical; Phase 4 embeddedQorProvider.ts line and T4.23 assert --ledger. N123-N127 verified against SDK 1.32.0 dist/cjs (auth.js:779-787 bare catch, :55-83 selectClientAuthMethod, URLSearchParams token body, streamableHttp.js:324 and :462). Diff against plan-iter12.md holds only those dispositions. Non-blocking notes N128-N130 (:462 is the session DELETE, not a POST; T4.23 QOR_ROOT case discriminates only via an argv-keyed fake spawn; Feature Inventory row omits --ledger). /qor-implement authorized for the program plan; per-PR plans carry their own gates.
+
+---
