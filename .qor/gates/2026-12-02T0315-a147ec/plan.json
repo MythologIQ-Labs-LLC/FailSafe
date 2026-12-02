@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-02T0315-a147ec",
-  "ts": "2026-12-02T04:28:28Z",
+  "ts": "2026-12-02T09:06:31Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md",
   "phases": [
     "embedded discovery, isolated spawns, legacy installs, readiness panel and bundled-skill PATH (program Phases 2 and 3)"
@@ -198,6 +198,12 @@
       "test_descriptor": "a consented reinstall writes a contained, digest-bound backup and restore refuses hostile paths and mismatches with no write (T2.8)"
     },
     {
+      "entry_id": "NEW (restore authorization)",
+      "operation": "NEW",
+      "test_path": "src/test/qorlogic/skillBackupRestore.test.cjs",
+      "test_descriptor": "restore evaluates every destination through EnforcementEngine and writes nothing unless all are ALLOW (T2.15)"
+    },
+    {
       "entry_id": "NEW (runtime PATH launcher)",
       "operation": "NEW",
       "test_path": "src/test/qorlogic/runtimePathContribution.test.cjs",
@@ -214,16 +220,16 @@
     "exact-head `pr-full-test.yml` (`test:all`) after the final push",
     "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md`"
   ],
-  "iteration": 8,
-  "source_revision": "c12bc1cbdf917414ee524baec45af3883c463363",
-  "plan_sha256": "2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af",
-  "supersedes_plan_sha256": "e30dcbf2d8e05bab3b269eaa0f98b38d97ba507882bec9977d02ced30312d844",
+  "iteration": 9,
+  "source_revision": "1000669345003454080526b620a1f5c4f5ad95a7",
+  "plan_sha256": "b055d5eda04ab207b68861c08fe860053d8485af95886d8956d95c1c6ed25bdf",
+  "supersedes_plan_sha256": "2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-02T04:28:28Z"
+    "ts": "2026-12-02T09:06:31Z"
   }
 }
