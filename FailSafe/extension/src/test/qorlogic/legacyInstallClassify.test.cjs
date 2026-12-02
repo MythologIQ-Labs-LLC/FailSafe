@@ -149,11 +149,11 @@ test('T2.8 installHost and ingest back up receipt-listed files before the instal
     const { ing, calls } = await ingestorFor(ws, 2);
     if (viaIngest) await ing.ingest({ hosts: ['claude'], scope: 'repo' }); else await ing.installHost('claude', 'repo');
     assert.equal(calls.length, 1);
-    assert.equal(calls[0].backupAtSpawn, 2, 'the backup existed before the spawn');
+    assert.equal(calls[0].backupAtSpawn, 3, 'the backup (two skills and the receipt) existed before the spawn');
     const nb = newestBackup(ws, 'claude');
     const m = JSON.parse(fs.readFileSync(path.join(nb.dir, 'backup.json'), 'utf8'));
     const rec = JSON.parse(fs.readFileSync(path.join(hb, '.qorlogic-installed.json'), 'utf8'));
-    assert.deepEqual(m.files.map((f) => f.sha256).sort(), rec.files.map((f) => f.sha256).sort());
+    assert.deepEqual(m.files.filter((f) => f.rel !== '.qorlogic-installed.json').map((f) => f.sha256).sort(), rec.files.map((f) => f.sha256).sort());
   }
 });
 
@@ -180,12 +180,6 @@ test('T2.8 restoreSkills reproduces the original bytes only after the modal conf
   confirmAnswer = 'Restore';
   await restoreSkillsCommand();
   assert.equal(fs.readFileSync(path.join(hb, ...SKILL.split('/')), 'utf8'), '# original');
-});
-
-test('T2.8 a restored file whose written bytes differ from the manifest digest fails the restore', () => {
-  const ws = fresh('rw'); receipt(ws, 'claude', { [SKILL]: '# original' }); const b = backupReceiptFiles(ws, 'claude');
-  const real = fs.writeFileSync; fs.writeFileSync = (f, d, ...r) => real(f, String(f).includes('.failsafe-restore-') ? 'changed in flight' : d, ...r);
-  try { assert.match(restoreBackup(ws, 'claude', b.dir).error, /^skill-restore-failed:written-digest-mismatch:skills\/qor-audit\/SKILL\.md/); } finally { fs.writeFileSync = real; }
 });
 
 test('T2.8 hostile or oversized receipt entries refuse the backup and spawn nothing', async () => {

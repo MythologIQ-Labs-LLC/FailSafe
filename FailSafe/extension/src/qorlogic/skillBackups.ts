@@ -8,7 +8,7 @@
  * exact-set check of every stored file, the bounds and the user's confirmation.
  */
 
-import { createHash } from 'crypto';
+import { createHash, randomBytes } from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
 import { HOST_INSTALL_LAYOUTS, type QorLogicHost } from './hostLayouts';
@@ -68,7 +68,7 @@ export function backupReceiptFiles(workspaceRoot: string, host: QorLogicHost, no
   const loaded = loadReceipt(workspaceRoot, layout.base, path.join(workspaceRoot, layout.recordPath));
   if (!loaded.ok) return loaded.error === 'install-receipt-missing' ? { ok: true, skipped: [] } : { ok: false, error: 'skill-backup-refused:receipt-unreadable' };
   const listed = loaded.record?.files ?? [];
-  if (listed.length > MAX_FILES) return { ok: false, error: 'skill-backup-refused:too-many-files' };
+  if (listed.length + 1 > MAX_FILES) return { ok: false, error: 'skill-backup-refused:too-many-files' }; // +1: the receipt
   const files: BackupEntry[] = [];
   const skipped: string[] = [];
   let total = 0;
@@ -79,6 +79,9 @@ export function backupReceiptFiles(workspaceRoot: string, host: QorLogicHost, no
     total += r.size;
     files.push(r);
   }
+  const rec = files.length > 0 ? checkSource(path.resolve(workspaceRoot, layout.recordPath), loaded.base, total) : 'skip';
+  if (typeof rec === 'string' && rec !== 'skip') return { ok: false, error: `skill-backup-refused:receipt-${rec}` };
+  if (typeof rec !== 'string') files.push(rec); // the receipt last, so restore writes it after every skill file
   return writeBackup(workspaceRoot, host, layout.base, loaded.base, files, skipped, now);
 }
 
@@ -194,26 +197,53 @@ function verifyRestore(workspaceRoot: string, host: QorLogicHost, dir: string): 
   return m.files.every((f) => digestMatches(dir, f)) ? { hostRoot, m } : 'digest-mismatch';
 }
 
-/** Restore a backup after verifying everything; writes nothing on any refusal. */
-export function restoreBackup(workspaceRoot: string, host: QorLogicHost, dir: string): RestoreResult {
+/** Test seam: the temp-name suffix source (default: 96 random bits). */
+export interface RestoreOptions { tempSuffix?: () => string }
+const randomSuffix = (): string => randomBytes(12).toString('hex');
+
+/**
+ * Restore a backup after verifying everything; writes nothing on any refusal.
+ * The receipt is the manifest's last entry, so it is restored after every skill file.
+ */
+export function restoreBackup(workspaceRoot: string, host: QorLogicHost, dir: string, opts: RestoreOptions = {}): RestoreResult {
   let checked: ReturnType<typeof verifyRestore>;
   try { checked = verifyRestore(workspaceRoot, host, dir); } catch { checked = 'unreadable'; }
   if (typeof checked === 'string') return { ok: false, error: `skill-restore-refused:${checked}` };
   const { hostRoot, m } = checked;
+  const suffix = opts.tempSuffix ?? randomSuffix;
   for (const [i, f] of m.files.entries()) {
-    if (!writeRestored(hostRoot, dir, f)) return { ok: false, error: `skill-restore-failed:written-digest-mismatch:${f.rel} (${i} of ${m.files.length} restored)` };
+    const bad = writeRestored(hostRoot, dir, f, suffix());
+    if (bad) return { ok: false, error: `skill-restore-failed:${bad}:${f.rel} (${i} of ${m.files.length} restored)` };
   }
   return { ok: true, restored: m.files.length };
 }
 
-/** LD5: temp file then rename, then re-hash the written destination against the manifest digest. */
-function writeRestored(hostRoot: string, dir: string, f: BackupEntry): boolean {
+/** Create a fresh temp file exclusively (O_CREAT|O_EXCL never follows or reuses a planted path) and write it. */
+function writeExclusive(tmp: string, data: Buffer): 'temp-exists' | 'write-failed' | undefined {
+  let fd: number;
+  try { fd = fs.openSync(tmp, 'wx', 0o644); } catch (err) {
+    return (err as NodeJS.ErrnoException).code === 'EEXIST' ? 'temp-exists' : 'write-failed';
+  }
+  try { fs.writeSync(fd, data); fs.fsyncSync(fd); return undefined; } catch { return 'write-failed'; } finally { fs.closeSync(fd); }
+}
+
+/** LD5: exclusive temp file, rename, refuse a linked result, then re-hash against the manifest digest. */
+function writeRestored(hostRoot: string, dir: string, f: BackupEntry, suffix: string): string | undefined {
   const dest = path.join(hostRoot, ...f.rel.split('/'));
+  const tmp = `${dest}.failsafe-restore-${suffix}`;
+  try { fs.mkdirSync(path.dirname(dest), { recursive: true }); } catch { return 'write-failed'; }
+  const created = writeExclusive(tmp, fs.readFileSync(path.join(dir, ...f.rel.split('/'))));
+  if (created === 'temp-exists') return created; // a planted path is left exactly as found
   try {
-    fs.mkdirSync(path.dirname(dest), { recursive: true });
-    const tmp = `${dest}.failsafe-restore-${process.pid}`;
-    fs.writeFileSync(tmp, fs.readFileSync(path.join(dir, ...f.rel.split('/'))));
+    if (created) return created;
     fs.renameSync(tmp, dest);
-    return sha(fs.readFileSync(dest)) === f.sha256;
-  } catch { return false; }
+    const st = fs.lstatSync(dest);
+    if (st.isSymbolicLink() || !st.isFile()) return 'destination-linked';
+    return sha(fs.readFileSync(dest)) === f.sha256 ? undefined : 'written-digest-mismatch';
+  } catch { return 'write-failed'; } finally { removeIfPresent(tmp); }
+}
+
+function removeIfPresent(p: string): void {
+  try { fs.lstatSync(p); } catch { return; }
+  try { fs.unlinkSync(p); } catch { /* left for the operator; restore already reported failure */ }
 }
