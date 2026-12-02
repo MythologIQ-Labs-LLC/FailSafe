@@ -39076,3 +39076,27 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for #463 PR-2 plan iteration 11 (audit PASS #1082), answering SUBSTANTIATE VETO #1081. S1: qor-implement Step 5.5 run first, before any source or test edit: intent_lock capture LOCKED and verify VERIFIED for session 2026-12-02T0315-a147ec, binding plan bee0c179 (iteration 11), audit 3ffd114d (AUDIT-PR2-PLAN-iter11.md, equal to .agent/staging/AUDIT_REPORT.md) and head 7e638bbf; iteration 10 (06417080) skipped the capture (seal #1081 S1) and no hash-bound record was edited. O1, commit 52dfa17b: restoreAuthorization.ts refusalText makes a BLOCK or ESCALATE with missing, non-string, empty or whitespace-only text refuse with verdict-malformed; only status exactly ALLOW authorizes. T2.15 (h)-(j) per-variant red recorded (missing-text variants wrote; empty, whitespace and non-string refused with the wrong label), (j) mutation red, refusalText mutation red, all green after the fix. test:node 1331 (1320 pass, 0 fail); vscode-test 6263 passing 0 failing; lint 0 errors. Not a seal, merge or release.
 
 ---
+
+### Entry #1084: SESSION SEAL - plan-v610-463-pr2-embedded-consumption (iteration 11), fail-closed restore verdicts and intent lock
+
+**Timestamp**: 2026-12-02T20:53:05Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Entry ID**: `c061ff42b797`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD 00338d3a35b67bbb521045705cbe8067eae62f0b, against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 11, sha256 bee0c1790d85a1ed778951dce33e5abd85e86e285b4a641ad09424fc99b99ce8; audit PASS L3 #1082; implement #1083; prior seal VETO #1081 at 893f7072)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2-fix5.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict PASS, sealed true)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1, RV.1.2
+**Feature Inventory**: Total: 817 / verified: 777 / unverified: 0 / n/a: 40
+**Newly unverified**: none
+
+**Content Hash**: `9aa0c2488c0e18fb0c61094f9c61f9419daa50d457aa05449a23f4dc9d49aca4`
+**Previous Hash**: `664e0f92451768e2107aaa20441abe96b5dbdc9a1a971b435632b2b4738322b8`
+**Chain Hash (Merkle seal)**: `8496b11d6aeb24aa942036887254c9f28b97370d750c7396c74c1d3fe3ff562d`
+
+**Decision**: SESSION SEAL for #463 PR-2 plan iteration 11 by a fresh-context independent Judge that authored neither the plan, the audits nor the implementation. S1 of #1081 RESOLVED: intent_lock verify VERIFIED; the lock binds plan bee0c179 (iteration 11), audit 3ffd114d (AUDIT-PR2-PLAN-iter11.md, equal to .agent/staging/AUDIT_REPORT.md) and head 7e638bbf, captured before fix commit 52dfa17b. O1 RESOLVED: restoreAuthorization.ts authorizes only on status exactly ALLOW; BLOCK or ESCALATE with missing, blank or non-string text refuses with verdict-malformed; null, missing, unknown or lowercase status refuses with evaluation-failed; rel stays in the refusal label only, not in the ProposedAction, any decision or the authorized set; no new fail-open path. Six Judge mutations on the compiled module each red (refusalText passthrough, final return undefined, no trim, no typeof, case-insensitive ALLOW, raw violation). Implement red-first and mutation records consistent with the tests; iteration-10 lock miss disclosed; no hash-bound record edited since 893f7072 (overwritten gate pointers archived unchanged); git diff 893f7072..00338d3a touches only iteration-11 files and governance records. Gate at 00338d3a: compile 0; lint 0 errors 137 warnings; Razor 0 on restoreAuthorization.ts; test:node 1331 tests 1320 pass 0 fail 11 skipped; runner-coverage PASS 785; integration-contracts 91/91; vscode-test not re-run (no source change since 52dfa17b, 6263 passing 0 failing recorded); verify-ledger post-anchor clean; ledger-fork rc 0; skill_admission ADMITTED; gate_skill_matrix 0 broken; substantiate_gates 10 ordered; secret_scanner, procedural_fidelity, dod_check, merge_velocity rc 0; skill_size_budget WARN; data_api_acl SKIP; install_drift OK; doc_integrity strict PASS; doc currency WARN README/CHANGELOG; feature_index_verify rc 0. Observation: pre-existing max-depth 4 at skillBackupRestore.test.cjs:59 (9799422f, sealed #1075). SKIP: version bump, CHANGELOG stamp, tag, dist_compile, session rotation. Not claimed: push, exact-head CI, install-gap note on #463, merge, release, signing.
+
+---
