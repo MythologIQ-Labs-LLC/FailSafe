@@ -1,0 +1,23 @@
+{
+  "phase": "audit",
+  "session_id": "2026-12-02T0315-a147ec",
+  "ts": "2026-12-02T03:38:29Z",
+  "target": ".failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md",
+  "verdict": "VETO",
+  "report_path": ".failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter2.md",
+  "risk_grade": "L3",
+  "target_content_hash": "598042a3e99df8736d7c425ea1d7a434b1b00d42145f6daf61b0f8b9df27a65d",
+  "findings_categories": [
+    "ghost-ui",
+    "specification-drift",
+    "owasp-violation"
+  ],
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "veto",
+    "ts": "2026-12-02T03:38:29Z"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-02T0315-a147ec",
-  "ts": "2026-12-02T03:15:51Z",
+  "ts": "2026-12-02T03:33:16Z",
   "plan_path": ".failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md",
   "phases": [
     "embedded discovery, isolated spawns, legacy installs, readiness panel and bundled-skill PATH (program Phases 2 and 3)"
@@ -208,15 +208,16 @@
     "exact-head `pr-full-test.yml` (`test:all`) after the final push",
     "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md`"
   ],
-  "iteration": 1,
-  "source_revision": "13b219c6252f2bcded181c038c088e78616faaf0",
-  "plan_sha256": "b16cd34b5226db04545ced245d7ae79191b41ad864dc4599b112fcfd09d1b498",
+  "iteration": 2,
+  "source_revision": "14098dd76c27f9159d7c1316c88986363594ffa2",
+  "plan_sha256": "598042a3e99df8736d7c425ea1d7a434b1b00d42145f6daf61b0f8b9df27a65d",
+  "supersedes_plan_sha256": "b16cd34b5226db04545ced245d7ae79191b41ad864dc4599b112fcfd09d1b498",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-02T03:15:51Z"
+    "ts": "2026-12-02T03:33:16Z"
   }
 }

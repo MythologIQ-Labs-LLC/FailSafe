@@ -4245,3 +4245,26 @@ The remediation was written from the ground's wording (declare the method and en
 None by the Judge, who may not edit plans. Required: amend V88-V89 and re-run /qor-audit as iteration 16.
 
 ---
+
+## Failure Entry #385
+
+**Date**: 2026-12-02T03:38:35Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 2 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter2.md; ledger Entry #1053)
+**Failure Mode**: ghost-ui (a payload field and a rendered hint with no producer), specification-drift (a readiness choke point not threaded to the spawn sites that LD6 says it covers), owasp-violation A01/A04 (file copy and restore paths taken from workspace-planted JSON without containment)
+
+### What Failed
+The V2 remediation wired the `runtime` field from producer to payload but added a sibling `legacy` field and a backup-presence hint without naming who fills them. The readiness owner was introduced as `createEmbeddedRun(readiness)`, but the N9 fix routed the substrate path through a module-level `embeddedRunCommand` over the unbound run, and `QorScriptInvoker` still self-defaults its spawn function. The V3 backup was placed at the right choke point, but neither backup nor restore states a path-containment rule, although receipts and `backup.json` are workspace files.
+
+### Why It Failed
+Each ground was answered at the point it named (the runtime field, the bootstrap caller, the typing of `main.ts:233`) without re-tracing the neighbouring fields and the actual default spawn function, and the new file-copy feature was specified for function, not for hostile input.
+
+### Pattern to Avoid
+- When fixing a producer gap for one field, list every field the UI reads from the same object and name the producer of each.
+- A choke point ("every spawn passes X") must be checked against each spawn site's real default, including instance-field defaults.
+- A type-compatibility fix must not route around the behavioural owner it was meant to feed.
+- Any file operation whose paths come from workspace JSON needs a stated containment rule and a hostile-path test.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V6-V8 and re-run /qor-audit as iteration 3.
+
+---

@@ -38434,3 +38434,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 15 of the #463 program plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). Diff against plan-iter14.md is confined to the V83-V87 dispositions; decisions 1-20 are not reopened. V83, V84, V85 and V87 are closed: failsafe-qual is optional only, eligible failover pairs are computed from LD12 (exactly qortara-native governance-health), the window is keyed to LD30 generation and identity and consulted after availability, and ProviderResult fields, failoverState ownership, tile, readiness and T4.24 are declared. V86 citations reproduce (ledger.ts:13, ledger_entry.json:4, README version table) but two defects remain. V88 infrastructure-mismatch/test-failure: the 1.3 bump breaks fixtures.match.test.ts:87 (asserts 1.2) and :65, a suite not in Affected Files, and no PROVIDER_FAILOVER schema fixture is declared. V89 owasp-violation A04: LedgerManager.appendEntry returns a STUB_DISABLED entry without throwing when disabled, so recordProviderFailover would report recorded: true for no write; no agentDid is named and no caller or recorder wiring (the instance is private to GovernanceAdapter) is declared. Notes N157-N160. Next: Governor amends V88-V89, /qor-audit iteration 16.
 
 ---
+
+### Entry #1053: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 2) VETO
+
+**Timestamp**: 2026-12-02T03:38:35Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 2, sha256 598042a3e99df8736d7c425ea1d7a434b1b00d42145f6daf61b0f8b9df27a65d, equal to plan-iter2.json plan_sha256; branch HEAD 14098dd7, baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter2.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter2.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `3399a6de61f2f7b8a4a4d68b7ff9ce088c2638a5c5decd3161082ac34e38824a`
+**Previous Hash**: `34b6d69dd6f1299811b7d07123cfb42b2f09a2daca6c1990e40649a98d0beb71`
+**Chain Hash (Merkle seal)**: `edde5692a55fc4e68ad970ae557fb0a57a4d3a6ddb914021a3b14f0e623afdb2`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 2 of the #463 PR-2 plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). All LD1-LD12 citations and the 19 FEATURE_INDEX rows reproduce at d851947c. V1, V3, V4 and V5 are closed; V2 is closed for the runtime field (getQorLogicInstallStatus copies it, HubSnapshotService, WorkspaceArtifactBuilder and assembleHubPayload pass it unchanged). N3 verified (-X utf8 honoured under -I, PYTHONUTF8 ignored); the N8 development-mode override is safe (extensionMode is Production for any installed VSIX). V6 ghost-ui: the legacy field and per-host backup presence that LD7 renders have no declared producer; getQorLogicVerifier returns embeddedRuntimeStatus(runtime, readiness) only. V7 specification-drift: embeddedRunCommand wraps the unbound embeddedRun and QorScriptInvoker self-defaults its run (QorScriptInvoker.ts:40), so substrate spawns bypass observeSpawn; LD2 and LD12 disagree on the main.ts import; createEmbeddedRun has no home; ConsoleRouteRegistrar.ts undeclared. V8 owasp-violation A01/A04: backup copies receipt-listed absolute paths and restore writes backup.json paths, both workspace-planted, with no containment (verifyHostInstallReceipt's within() rule not applied). Notes N11-N15. Next: Governor amends V6-V8, /qor-audit iteration 3.
+
+---
