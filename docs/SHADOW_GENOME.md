@@ -4419,3 +4419,23 @@ Each answer was edited at the one location the finding cited, without grepping t
 None by the Judge, who may not edit plans. Required: amend V17-V18 and re-run /qor-audit as iteration 7.
 
 ---
+
+## Failure Entry #393
+
+**Date**: 2026-12-02T04:26:31Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 7 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter7.md; ledger Entry #1062)
+**Failure Mode**: specification-drift (an options type changed in the locked decision but not in a caller-disposition entry that restates it)
+
+### What Failed
+The V18 answer changed `loadShadowGenome`'s options to a discriminated union in LD2 (4) and the `ConsoleRouteRegistrar.ts` entry, but the Affected Files entry for the four spawn-site modules still gives the iteration-6 shape `loadShadowGenome({ spawner, genomePath?, enabled? })`. That shape requires a spawner, so the disabled call `loadShadowGenome({ enabled: false })` would not compile.
+
+### Why It Failed
+This repeats SG #392. The V17 answer grepped the plan for the function names it had been told to search for, but the V18 answer did not run the same whole-plan search for `loadShadowGenome(` and `genomePath?`.
+
+### Pattern to Avoid
+- Whenever a remediation changes any signature or options type, grep the whole plan for every restatement of it (function name and distinctive field names). Do this for every finding, not only the one whose remediation text asked for it.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V19 and re-run /qor-audit as iteration 8.
+
+---

@@ -1,7 +1,7 @@
 # AUDIT REPORT
 
 **Date**: 2026-12-02
-**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 6, sha256 1858809d94b8080ee33bf0675ac90c299af7d095d7ef5bf5180eae40b74710bc)
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 7, sha256 e30dcbf2d8e05bab3b269eaa0f98b38d97ba507882bec9977d02ced30312d844)
 **Baseline**: main@d851947c; branch `feat/463-pr2-embedded-consumption`
 **Session**: `2026-12-02T0315-a147ec`
 **Risk Grade**: L3
@@ -13,52 +13,39 @@
 
 - governance-health (skill-entry): all OK.
 - plan_iteration_status_lint: exit 0.
-- prompt_injection_canaries: exit 0. WARN-only hits: three historical `<script` code spans in the ledger, and one in the plan's T2.12 descriptor ("an interpolated `<script>` value is escaped"), present in iteration 5 too. All benign.
-- Step 0.4: the plan changed since iteration 5 (59bce3c0... -> 1858809d...). No carry-forward.
+- prompt_injection_canaries: exit 0. WARN-only hits: four historical `<script` code spans in the ledger and the plan's T2.12 descriptor ("an interpolated `<script>` value is escaped"). All benign.
+- Step 0.4: the plan changed since iteration 6 (1858809d... -> e30dcbf2...). No carry-forward.
 - Step 0.5: no cycle-count or session-total escalation.
-- Step 0: plan-iter6.json found and valid; its plan_sha256 equals the file hash.
-- plan_grep_lint: the same 8 false-positive WARNs as iterations 4-5. plan_text_consistency_lint and plan_signature_widening_caller_lint: clean.
-- Diff against `pr2-plan-iter5.md`: confined to the iteration header, the iteration-5 history paragraph, the two caller entries, the `ConsoleRouteRegistrar.ts` entry, the FX715 suite disposition, T2.4 and the FX715 row.
+- Step 0: plan-iter7.json found and valid; its plan_sha256 equals the file hash.
+- plan_grep_lint: the same 8 false-positive WARNs as iterations 4-6 (all on the unchanged line 89). plan_test_lint, plan_enumeration_lint, plan_text_consistency_lint, plan_signature_widening_caller_lint, plan_data_round_trip_lint and plan_feature_tdd_lint: clean.
+- Diff against `pr2-plan-iter6.md`: confined to the iteration header, the iteration-6 history paragraph, LD2, LD12, the `substrate-command.ts`/`main.ts` caller entry, the `ConsoleRouteRegistrar.ts` entry, the FX715 suite disposition and T2.13.
 
-## Iteration-5 grounds, re-verified at d851947c
+## Iteration-6 grounds, re-verified at d851947c
 
-- **V15 partly closed.** The caller entry drops `config: ConfigLike` from `createSubstrateRunner` and `registerSubstrateCommand`. The citations reproduce: `55:` and `86:` hold the parameter, and `58:` is its only use (`new PythonInterpreterResolver(config, ...)`). `main.ts:232` passes `getConfiguration('failsafe')`. The suite disposition drops the argument from the seven calls (`108:`-`238:`). Three other statements were not updated; see V17.
-- **V16 closed.** `createSubstrateRunner` builds `new FeatureIndexVerifyAdapter(ws)` with no invoker (`:63`), and the adapter's `:6` reads "TS-local adapter (NOT a Python subprocess)". Only `SecretScannerModule` and `ModelPinningLintModule` take the invoker. The suite asserts the three lines at `:135-137`. The FX715 row and the suite disposition now name only the two invoker-backed lines.
-- **N27 closed.** `ResolvedInterpreter` types `:149`, `:172`, `:207` and `:240`, and each now takes the narrowed `EmbeddedRuntime`.
-- **N28 closed.** T2.4's preconditions are stated.
-- **N29 not closed.** See V18.
+- **V17 closed.** A search of the plan for `createSubstrateRunner`, `registerSubstrateCommand`, `config` and `getConfiguration` finds one signature, `createSubstrateRunner(ws, eventBus, spawner)` / `registerSubstrateCommand(context, eventBus, spawner, mutationBus?)`, in LD2, LD12 (the seven suite calls pass the fake spawner third), the caller entry and T2.13 (`createSubstrateRunner(ws, bus, spawner)`). Every remaining `config` mention describes the code at d851947c (`substrate-command.ts:55`, `:58`, `:86`; the resolver's `this.config.inspect` at `:110`) or states the removal. LD2 removes `main.ts:232` (`vscode.workspace.getConfiguration('failsafe'),`, reproduced).
+- **V18 partly closed.** The constant is gone, and LD2's export list and its "no unbound module-level spawner" rule stand. LD2 (4) states the options as `{ enabled: true; spawner: EmbeddedSpawner; genomePath? } | { enabled?: false; genomePath? }`. Against d851947c `ShadowGenomeOptions` (`shadow-genome-client.ts:124-133`: `run`, `python`, `genomePath?`, `enabled?`), the union type-checks under `strict: true`. `loadShadowGenome({ enabled: false })` matches the second member. In the enabled path, the existing `if (opts.enabled !== true) return` at `:155` narrows `opts` to the first member, so `opts.spawner` is typed for `spawnerUnavailable` and T2.4's enabled case. `ConsoleRouteRegistrar.ts` deletes `:292`-`:293`. It already imports `loadShadowGenome` (`:32`) and needs no new import, so the net delta is -2. One restatement was not updated; see V19.
+- **N31 closed.** The comments at `substrate-command.ts:7`, `:25`-`:27`, `main.ts:225` and `ConsoleRouteRegistrar.ts:290` are updated, and `fakeConfig` (`substrate-command.test.cjs:85`) is deleted.
 
 ## Findings (grounds)
 
-**V17 (infrastructure-mismatch)**: the V15 remediation is incomplete. The plan now states two signatures for `createSubstrateRunner`/`registerSubstrateCommand`:
-- **T2.13** still constructs `createSubstrateRunner(ws, bus, config, spawner)`. The iteration-5 remediation named T2.13 explicitly. Against the new three-parameter signature, the `.cjs` suite would pass `config` where the spawner goes and `spawner` into nothing.
-- **LD12** still says the seven `substrate-command.test.cjs` call sites "keep their argument position". Dropping `config` shifts the spawner from fourth to third position.
-- **LD2** still cites `createSubstrateRunner(ws, eventBus, config, run: RunCommand)` and says the two functions "take `spawner: EmbeddedSpawner` instead". That reads as replacing `run` only. LD2's `main.ts` sentence replaces `defaultRun` but does not remove the `:232` argument.
+**V19 (specification-drift)**: the V18 remediation is incomplete. The Affected Files entry for `QorLogicSkillIngestor.ts`, `qorCliRun.ts`, `shadow-genome-client.ts` and `substrate/QorScriptInvoker.ts` (plan line 127) still gives the iteration-6 shape `loadShadowGenome({ spawner, genomePath?, enabled? })`. That shape makes `spawner` required in every call, so `ConsoleRouteRegistrar.ts`'s `loadShadowGenome({ enabled: false })` would not compile. It contradicts LD2 (4)'s union and the `ConsoleRouteRegistrar.ts` entry. This is the same pattern as V17 (SG #392): a signature changed in LD2 but not in another restatement.
 
-**Remediation**: Governor: make T2.13, LD12's suite entry and LD2's threading sentence state the signature `(ws, eventBus, spawner)` and the removal of `main.ts`'s `getConfiguration` argument. Then re-run /qor-audit.
-
-**V18 (specification-drift)**: the N29 answer contradicts LD2 and LD6.
-- `UNAVAILABLE_SPAWNER` is a module-level spawner exported by `embeddedRun.ts`. LD2's export inventory does not list it and states that "no unbound module-level spawner is exported, so no caller can bypass readiness".
-- Its "readiness `unavailable`" is not a state of LD1 or LD6 (`verified`/`missing`/`corrupt`/`target-mismatch`/`blocked-by-policy`/`launch-refused`).
-- `EmbeddedSpawner.readiness` is a `RuntimeReadiness` with `fromResolution`/`observeSpawn`/`snapshot`, so the constant has to carry a readiness object. That contradicts "no readiness object is built".
-- The net delta of -1 omits the new `embeddedRun` import that `ConsoleRouteRegistrar.ts` needs (no existing import, `:4`-`:45`), so the delta is 0. LD12's `<= 0` still holds.
-
-**Remediation**: Governor: add `UNAVAILABLE_SPAWNER` to LD2's exports and restate the invariant (the only exported spawner has `runtime` `undefined`, so its `run` returns `unavailableResult` and never spawns). Define its readiness with an existing state (or declare a new one in LD6). Correct the delta to 0. Then re-run /qor-audit.
+**Remediation**: Governor: make line 127 state the LD2 union (or refer to LD2 (4)) instead of `{ spawner, genomePath?, enabled? }`. Grep the plan for `genomePath?` and `loadShadowGenome(` and confirm that every option shape matches LD2. Then re-run /qor-audit.
 
 ## Notes (non-blocking)
 
-- **N31**: after V15, these comments go stale and the implementation should update them: `substrate-command.ts:7` and `:25-27` (ConfigLike/resolver), `main.ts:225`, and `ConsoleRouteRegistrar.ts:290` (RunCommand/python). The suite's `fakeConfig` helper (`:85`) becomes unused; removing it helps the +3 bound.
-- **N32**: the plan_grep_lint and canary WARNs are false positives (see Preflight).
-- **N33**: Codex is not installed, so the audit ran solo. The codex-plugin shortfall was emitted.
+- **N34**: the new citation `grep -n 'ConfigLike'` -> `25:`, `27:` lists only the comment lines. The command also prints `43:` (`type ConfigLike,` in the resolver import), `55:` and `86:`. The `:43` import goes with the deleted `PythonInterpreterResolver.ts` import, and `npm run compile` enforces that. If the citation is meant as command output, quote it in full.
+- **N35**: T2.4's `loadShadowGenome({ enabled: true })` is shorthand. Under the union an enabled call must carry `spawner`, and T2.4 says each site gets a fake `EmbeddedSpawner`. In the implementation, pass the fake spawner explicitly.
+- **N36**: the plan_grep_lint and canary WARNs are false positives (see Preflight). Codex is not installed, so the audit ran solo. The codex-plugin shortfall was emitted.
 
 ## Pass summary
 
 All other passes raise no further grounds:
 
-- **Security L3** and **OWASP** (A03 list-form argv, `shell: false`; A04 refuses with no fallback; A08 nothing in scope): unchanged and confirmed by earlier audits. `UNAVAILABLE_SPAWNER` cannot spawn, because its runtime is `undefined` and the stub stays `enabled: false`.
-- **Ghost UI**, **Razor**, **Dependency**, **Orphan** and **Macro architecture**: no grounds.
-- **Infrastructure Alignment**: no grounds beyond V17. All 13 new citations reproduce at d851947c.
-- **Feature Test Coverage**: FX715 is fixed. No other grounds.
+- **Security L3** and **OWASP** (A03 list-form argv, `shell: false`; A04 refuses with no fallback): unchanged. The disabled shadow-genome call now has no spawner at all, so it cannot spawn.
+- **Ghost UI**, **Razor** (`ConsoleRouteRegistrar.ts` -2; `main.ts` within +3; suite within +3), **Dependency**, **Orphan** and **Macro architecture**: no grounds.
+- **Infrastructure Alignment**: all new citations reproduce at d851947c (`main.ts:232`, `:225`; `substrate-command.ts:25`, `:27`, `:55`, `:86`; `ConsoleRouteRegistrar.ts:290`, `:293`; `substrate-command.test.cjs:85` and the seven call sites). N34 records the partial grep quote.
+- **Feature Test Coverage**: no grounds.
 
 ## Process Pattern Advisory
 <!-- qor:veto-pattern-advisory -->
@@ -66,4 +53,4 @@ No repeated-VETO pattern detected in the last 2 sealed phases.
 
 ## Required next action
 
-Governor: amend V17-V18 (plan text only; no scope change) and re-run /qor-audit as iteration 7. Notes continue from N34.
+Governor: amend V19 (one plan-text line; no scope change) and re-run /qor-audit as iteration 8. Notes continue from N37.

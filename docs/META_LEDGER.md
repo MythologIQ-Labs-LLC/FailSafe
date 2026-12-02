@@ -38614,3 +38614,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 6 of the #463 PR-2 plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). All 13 new citations reproduce at d851947c. V16 closed (feature_index_verify built without an invoker at :63; adapter :6 TS-local). N27 and N28 closed. V15 only partly closed: V17 infrastructure-mismatch, T2.13 still calls createSubstrateRunner(ws, bus, config, spawner), LD12 says the seven suite call sites keep their argument position, and LD2 still cites the config-bearing signature and replaces only run. V18 specification-drift (N29 answer): UNAVAILABLE_SPAWNER is an exported module-level spawner absent from LD2's export list, which says none is exported; its readiness 'unavailable' is not an LD1/LD6 state; it must carry a RuntimeReadiness object although the plan says none is built; the ConsoleRouteRegistrar.ts delta is 0, not -1 (a new embeddedRun import). Notes N31-N33. Next: Governor amends V17-V18 (plan text only), /qor-audit iteration 7.
 
 ---
+
+### Entry #1062: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 7) VETO
+
+**Timestamp**: 2026-12-02T04:26:31Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 7, sha256 e30dcbf2d8e05bab3b269eaa0f98b38d97ba507882bec9977d02ced30312d844, equal to plan-iter7.json; baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter7.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter7.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `4c4e1a326d88da5e1a3e519a9898507bfe64a65ce7061de92afde5ef7466d2c2`
+**Previous Hash**: `d285c70c11b3c9e2a280bb57a1f45559ab55807506bc346640c9c7223a803de3`
+**Chain Hash (Merkle seal)**: `a54f55242a6604bc11b4e7c17151cb5466a2ea01869a1af4731db923d018e648`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 7 of the #463 PR-2 plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). V17 closed: one signature, createSubstrateRunner(ws, eventBus, spawner) / registerSubstrateCommand(context, eventBus, spawner, mutationBus?), in LD2, LD12, the caller entry and T2.13; main.ts:232 argument removed; remaining config mentions describe d851947c. N31 closed. V18 partly closed: UNAVAILABLE_SPAWNER dropped; the LD2 union type-checks against ShadowGenomeOptions (:124-133, strict) for the disabled call and, via the :155 narrowing, the enabled path; ConsoleRouteRegistrar.ts needs no new import (net -2). V19 specification-drift: the Affected Files entry at plan line 127 still states loadShadowGenome({ spawner, genomePath?, enabled? }), which requires spawner and contradicts LD2's union and the disabled call. Notes N34-N36. Next: Governor amends V19 (one line, plan text only), /qor-audit iteration 8.
+
+---
