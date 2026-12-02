@@ -1,6 +1,6 @@
 /**
- * #463 PR-2 T2.1-T2.3, T2.10: embedded runtime resolution, verification and
- * readiness states. Runs against out/ after `npm run compile`.
+ * #463 PR-2 T2.1-T2.5, T2.9, T2.10: embedded runtime resolution, verification,
+ * spawn sites, status and readiness states. Runs against out/ after `npm run compile`.
  */
 'use strict';
 
@@ -108,4 +108,121 @@ test('T2.10 Code Integrity exits and launch refusals classify on win32 only, wit
       assert.equal(spawns, 1, 'no second spawn after a classified result');
     }
   }
+});
+
+// ---- T2.4, T2.5, T2.9 (spawn sites, ignored pythonPath, hub status) ----
+const req = (...p) => require(path.join(EXT, 'out', ...p));
+const { QorScriptInvoker } = req('qorlogic', 'substrate', 'QorScriptInvoker.js');
+const { QorLogicSkillIngestor } = req('qorlogic', 'QorLogicSkillIngestor.js');
+const { runQorlogicCli } = req('qorlogic', 'qorCliRun.js');
+const { loadShadowGenome } = req('qorlogic', 'shadow-genome-client.js');
+const { embeddedRuntimeStatus, collectLegacy } = req('qorlogic', 'embeddedStatus.js');
+const { compareVersions } = req('qorlogic', 'qorVersion.js');
+const { MIN_QOR_LOGIC_VERSION, TESTED_AGAINST_QOR_LOGIC_VERSION } = req('qorlogic', 'hostLayouts.js');
+const { ISOLATION: PR1_ISOLATION } = require(path.join(EXT, 'scripts', 'embedded-runtime', 'launchers.cjs'));
+const output = { appendLine() {} };
+
+function recordingSpawner(runtime, readiness) {
+  const calls = [];
+  const run = async (cmd, args) => { calls.push([cmd, ...args]); return { stdout: 'Installed 1 files to claude\n', stderr: '', code: 0, timedOut: false }; };
+  return { spawner: { runtime, readiness, run }, calls };
+}
+function verifiedReadiness() { const r = createRuntimeReadiness(); r.fromResolution({ ok: true, version: '0.176.1' }); return r; }
+function tempWs() { const ws = fs.mkdtempSync(path.join(os.tmpdir(), 'fs-ert-ws-')); made.push(ws); return ws; }
+async function everySite(spawner, ws) {
+  return {
+    invoke: await new QorScriptInvoker(spawner).invoke({ module: 'secret_scanner', args: [], cwd: ws }),
+    ingest: await new QorLogicSkillIngestor(ws, spawner, async () => {}, output).ingest({ hosts: ['claude', 'codex'], scope: 'repo' }),
+    installHost: await new QorLogicSkillIngestor(ws, spawner, async () => {}, output).installHost('claude', 'repo'),
+    cli: await runQorlogicCli(spawner, ws, ['--version']),
+    genome: await loadShadowGenome({ enabled: true, spawner }),
+  };
+}
+
+test('T2.4 every spawn site passes the embedded argv; the spawn env is isolated', async () => {
+  const ws = tempWs();
+  const rt = fakeRuntime();
+  const { spawner, calls } = recordingSpawner(rt, verifiedReadiness());
+  await everySite(spawner, ws);
+  assert.equal(calls.length, 6, 'invoker, two ingest hosts, installHost, cli, genome');
+  for (const argv of calls) {
+    assert.deepEqual(argv.slice(0, 5), [rt.command, '-I', '-B', '-X', 'utf8']);
+    assert.ok(!['python', 'python3', 'py'].includes(argv[0]));
+  }
+  const before = new Set(Object.keys(process.env));
+  process.env.PYTHONPATH = '/planted';
+  process.env.PythonStartup = '/planted/start.py';
+  process.env.pythonhome = '/planted/home';
+  let env;
+  try {
+    const run = createEmbeddedRun(rt, verifiedReadiness(), {
+      platform: 'linux', checkPath: (p) => p,
+      spawnChild: async (_e, _a, o) => { env = o.env; return { stdout: '', stderr: '', code: 0, timedOut: false }; },
+    });
+    await run(rt.command, ['-I'], { timeoutMs: 1000, env: { QORLOGIC_PROJECT_DIR: ws } });
+  } finally {
+    for (const k of Object.keys(process.env)) if (!before.has(k)) delete process.env[k];
+  }
+  const py = Object.keys(env).filter((k) => /^python/i.test(k)).sort();
+  assert.deepEqual(py, Object.keys(PR1_ISOLATION).sort(), 'only the ISOLATION variables');
+  for (const [k, v] of Object.entries(PR1_ISOLATION)) assert.equal(env[k], v);
+  assert.equal(env.QORLOGIC_PROJECT_DIR, ws);
+});
+
+test('T2.4 an unavailable or blocked runtime makes each site return its own unavailable value with no spawn', async () => {
+  const blocked = verifiedReadiness();
+  blocked.observeSpawn({ stdout: '', stderr: '', code: 3236495362, timedOut: false }, 'win32');
+  const missing = createRuntimeReadiness();
+  missing.fromResolution({ ok: false, reason: 'embedded-runtime-missing' });
+  const rows = [[undefined, missing, 'embedded-runtime-missing'], [fakeRuntime(), blocked, 'embedded-runtime-blocked-by-policy']];
+  for (const [runtime, readiness, reason] of rows) {
+    const ws = tempWs();
+    const marker = `embedded-runtime-unavailable:${reason}`;
+    const { spawner, calls } = recordingSpawner(runtime, readiness);
+    const r = await everySite(spawner, ws);
+    assert.equal(r.invoke.ok, false);
+    assert.equal(r.invoke.code, null);
+    assert.deepEqual(r.invoke.error, { kind: 'spawn-error', message: marker });
+    assert.deepEqual(r.ingest.failures, [{ host: 'claude', error: marker }, { host: 'codex', error: marker }]);
+    assert.equal(r.installHost.error, marker);
+    assert.equal(r.installHost.command, '');
+    assert.deepEqual(r.cli, { code: -1, stdout: '', stderr: marker });
+    assert.deepEqual(r.genome, { ok: false, error: marker });
+    assert.deepEqual(await loadShadowGenome({ enabled: false }), { ok: true, localOnly: true });
+    assert.equal(calls.length, 0);
+    assert.equal(fs.existsSync(path.join(ws, '.failsafe', 'backups')), false, 'no backup directory');
+    let reached = 0;
+    const run = createEmbeddedRun(runtime, readiness, { checkPath: (p) => p, spawnChild: async () => { reached++; return {}; } });
+    assert.deepEqual(await run(fakeRuntime().command, ['-I'], { timeoutMs: 1000 }), { code: -1, stdout: '', stderr: marker, timedOut: false });
+    assert.equal(reached, 0);
+  }
+});
+
+test('T2.5 a set pythonPath naming a real interpreter is never spawned', async () => {
+  const ws = tempWs();
+  const rt = fakeRuntime();
+  const hint = process.execPath; // an existing executable standing in for the configured interpreter
+  collectLegacy(ws, rt, hint);
+  const { spawner, calls } = recordingSpawner(rt, verifiedReadiness());
+  await everySite(spawner, ws);
+  assert.ok(calls.length > 0);
+  for (const argv of calls) { assert.equal(argv[0], rt.command); assert.notEqual(argv[0], hint); }
+});
+
+test('T2.9 embeddedRuntimeStatus takes installed from the verified manifest and the rest from hostLayouts', () => {
+  const rt = fakeRuntime();
+  const s = embeddedRuntimeStatus(rt, verifiedReadiness().snapshot());
+  assert.equal(s.installed, '0.176.1');
+  assert.equal(s.minimum, MIN_QOR_LOGIC_VERSION);
+  assert.equal(s.testedAgainst, TESTED_AGAINST_QOR_LOGIC_VERSION);
+  assert.equal(s.matchesTested, TESTED_AGAINST_QOR_LOGIC_VERSION === '0.176.1');
+  assert.equal(MIN_QOR_LOGIC_VERSION, '0.31.1');
+  assert.equal(s.meetsFloor, true);
+  const corrupt = createRuntimeReadiness();
+  corrupt.fromResolution({ ok: false, reason: 'embedded-runtime-corrupt:x' });
+  const u = embeddedRuntimeStatus(rt, corrupt.snapshot());
+  assert.equal(u.installed, null);
+  assert.equal(u.meetsFloor, false);
+  assert.equal(embeddedRuntimeStatus({ ...rt, qorLogic: '0.30.0' }, verifiedReadiness().snapshot()).meetsFloor, false);
+  assert.equal(compareVersions('0.176.1', '0.31.1'), 1);
 });

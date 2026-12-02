@@ -10,7 +10,9 @@
  * inside the workspace, refused by the workspace exclusion.
  *
  * Every precondition proves the attack is real on this host; a precondition
- * that does not fire FAILS. One row per interpreter source.
+ * that does not fire FAILS. #463 PR-2: every Qor-logic spawn goes through the
+ * activation's embedded-runtime spawner, so the rows assert that only the
+ * embedded interpreter (the host's base Python stands in for it) is started.
  *
  * Runs standalone after `npm run compile`: node --test src/test/qorlogic/pythonResolution.adversarial.test.cjs
  */
@@ -27,21 +29,13 @@ const { spawnSync } = require('child_process');
 const EXT = path.resolve(__dirname, '..', '..', '..');
 const OUT = path.join(EXT, 'out');
 const req = (...p) => require(path.join(OUT, ...p));
-const { PythonInterpreterResolver, defaultRun } = req('qorlogic', 'PythonInterpreterResolver.js');
-const { defaultInstallerRun, QorLogicPackageInstaller } = req('qorlogic', 'QorLogicPackageInstaller.js');
 const { QorLogicSkillIngestor } = req('qorlogic', 'QorLogicSkillIngestor.js');
 const { QorScriptInvoker } = req('qorlogic', 'substrate', 'QorScriptInvoker.js');
-const { FROZEN_QOR_LOGIC_VERSION } = req('qorlogic', 'hostLayouts.js');
-// #463: installHost now gates on the frozen package first. This stand-in reports the
-// exact frozen version as installed and dependency-healthy, so the qor.cli install
-// invocation itself is still reached and its interpreter is still asserted.
-const frozenReadyInstaller = {
-  isInstalled: async () => true,
-  install: async () => { throw new Error('install must not run'); },
-  version: async () => FROZEN_QOR_LOGIC_VERSION,
-  verifyInstalledVersion: async () => ({ installed: FROZEN_QOR_LOGIC_VERSION, minimum: FROZEN_QOR_LOGIC_VERSION, meetsFloor: true, testedAgainst: FROZEN_QOR_LOGIC_VERSION, matchesTested: true }),
-  verifyInstalledDependencies: async () => ({ ok: true }),
-};
+const { createEmbeddedRun } = req('qorlogic', 'embeddedRun.js');
+const { createRuntimeReadiness } = req('qorlogic', 'embeddedReadiness.js');
+const { resolveEmbeddedRuntime, RUNTIME_DIR_VARIABLE } = req('qorlogic', 'embeddedRuntime.js');
+const { classifyLegacyInstalls } = req('qorlogic', 'legacyInstalls.js');
+const { makeRuntime } = require('./embeddedRuntimeFixtures.cjs');
 const { AdapterService } = req('roadmap', 'services', 'AdapterService.js');
 const { EventBus } = req('shared', 'EventBus.js');
 let te = {};
@@ -56,9 +50,8 @@ delete process.env.NoDefaultCurrentDirectoryInExePath;
 const base = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'fspyadv-')));
 const ws = path.join(base, 'ws');
 const plantDir = path.join(base, 'plant');
-// Both are junctions (POSIX: symlinks) to the real Python install folder.
+// A junction (POSIX: symlink) to the real Python install folder.
 const pyhome = path.join(ws, 'pyhome');
-const kVenv = path.join(base, 'k-repo', '.venv');
 const findDirs = [];
 
 /** Remove a link as a link; anything that is not a link is refused, never deleted through. */
@@ -75,9 +68,8 @@ after(() => {
   process.env.PATH = saved.path;
   delete process.env.NODE_OPTIONS;
   delete process.env.FSG_MARKER;
-  // LD20: unlink the junctions first, so the recursive delete below never walks into the host Python.
+  // LD20: unlink the junction first, so the recursive delete below never walks into the host Python.
   unlinkJunction(pyhome);
-  unlinkJunction(kVenv);
   for (const d of [base, ...findDirs]) fs.rmSync(d, { recursive: true, force: true, maxRetries: 5 });
 });
 for (const d of [ws, plantDir]) fs.mkdirSync(d, { recursive: true });
@@ -128,22 +120,36 @@ const lc = (p) => (WIN ? p.toLowerCase() : p);
 const isInside = (p, d) => lc(path.resolve(p)).startsWith(lc(path.resolve(d)) + path.sep);
 
 const output = { appendLine() {} };
-const emptyConfig = { get: () => undefined, inspect: () => undefined };
 const recorded = [];
-/** Records every start and its result, so a planted node's answer is visible even when it writes no marker. */
-const recRun = async (cmd, args, opts) => {
-  const entry = { cmd, args: [...args], cwd: opts && opts.cwd };
-  recorded.push(entry);
-  entry.result = await defaultInstallerRun(cmd, args, opts);
-  return entry.result;
-};
-/** A planted node prints its version, writes the marker, or refuses an option-first argv (-m, -3, -P) as a bad option. */
+/** A planted node prints its version, writes the marker, or refuses an option-first argv (-m, -3, -I) as a bad option. */
 const nodeAnswered = (r) => /bad option/.test(String(r && r.stderr)) || String(r && r.stdout).trim() === process.version;
 const noPlant = () => {
   assert.deepEqual(marks(), [], 'the marker is empty');
   for (const r of recorded) assert.ok(!nodeAnswered(r.result), `a planted node answered ${r.cmd}: ${JSON.stringify(r.result)}`);
 };
 const reset = () => { clearMarks(); recorded.length = 0; configure({ workspaceDirs: [ws] }); };
+
+/**
+ * #463 PR-2: the activation spawner over an embedded runtime whose interpreter is
+ * `command` (the host's base Python stands in for the bundled one, outside every
+ * root). Records every start and its result.
+ */
+function embeddedSpawner(command = BASE_PY, resolution = { ok: true, version: '0.176.1' }) {
+  const runtime = resolution.ok
+    ? { root: path.dirname(command), command, launcherDir: path.join(path.dirname(command), 'launchers'), python: '3.11.18', qorLogic: '0.176.1', target: 'test' }
+    : undefined;
+  const readiness = createRuntimeReadiness();
+  readiness.fromResolution(resolution);
+  const inner = createEmbeddedRun(runtime, readiness);
+  const run = async (cmd, args, opts) => {
+    const entry = { cmd, args: [...args], cwd: opts && opts.cwd };
+    recorded.push(entry);
+    entry.result = await inner(cmd, args, opts);
+    return entry.result;
+  };
+  return { runtime, readiness, run };
+}
+const embeddedArgvOk = (r) => r.cmd === BASE_PY && r.args.slice(0, 4).join(' ') === '-I -B -X utf8';
 
 test('T13 preconditions: bare python and py with the workspace as cwd run the plant; bare pip3 answers as the plant', () => {
   clearMarks();
@@ -159,26 +165,22 @@ test('T13 preconditions: bare python and py with the workspace as cwd run the pl
 });
 
 test('T13 POSIX positive control', { skip: WIN && 'POSIX PATH plant' }, async () => {
-  // PATH is plant/bin, then ws/bin. plant/bin is refused as writable by other users;
-  // ws/bin only by the workspace exclusion, which this row switches off and on.
+  // A bare python runs a plant; the embedded root is the only interpreter source, and a
+  // development override inside the workspace is refused.
   assert.equal(process.cwd(), saved.cwd, 'runs with the original cwd');
   try {
     clearMarks();
     spawnSync('python', ['-m', 'qor.cli'], { cwd: saved.cwd, encoding: 'utf8' });
     assert.deepEqual(marks(), ['-m qor.cli'], 'precondition: a bare python runs a plant');
     clearMarks();
-    configure({ workspaceDirs: [] });
-    const r = await new PythonInterpreterResolver(emptyConfig, null, defaultRun).resolve();
-    assert.equal(r.ok, true, JSON.stringify(r));
-    assert.equal(r.source, 'probe');
-    assert.ok(isInside(r.command, path.join(ws, 'bin')), `with no workspace configured, plant/bin is refused and the ws/bin plant is taken: ${r.command}`);
-    configure({ workspaceDirs: [ws] });
-    // A new resolver: each instance caches its first result.
-    const r2 = await new PythonInterpreterResolver(emptyConfig, null, defaultRun).resolve();
-    assert.equal(r2.ok, true, JSON.stringify(r2));
-    assert.equal(r2.source, 'probe');
-    assert.ok(!isInside(r2.command, ws), `with the workspace excluded, the ws/bin plant is refused: ${r2.command}`);
-    assert.ok(!isInside(r2.command, plantBin), `plant/bin stays refused as writable by other users: ${r2.command}`);
+    const good = makeRuntime({ base });
+    const rt = await resolveEmbeddedRuntime({ extensionPath: good.ext, mode: 'production', env: process.env, workspaceFolders: [ws] });
+    assert.ok(isInside(rt.command, good.root), `the interpreter is inside the embedded root: ${rt.command}`);
+    assert.ok(!isInside(rt.command, ws) && !isInside(rt.command, plantBin), rt.command);
+    const inWs = makeRuntime({ base: ws });
+    await assert.rejects(resolveEmbeddedRuntime({ extensionPath: path.join(base, 'no-ext'), mode: 'development',
+      env: { [RUNTIME_DIR_VARIABLE]: inWs.root }, workspaceFolders: [ws] }), /embedded-runtime-missing/);
+    assert.deepEqual(marks(), [], 'no plant ran');
   } finally {
     configure({ workspaceDirs: [ws] });
     clearMarks();
@@ -186,23 +188,21 @@ test('T13 POSIX positive control', { skip: WIN && 'POSIX PATH plant' }, async ()
 });
 
 test('T13 POSIX attacker-writable PATH folder', { skip: WIN && 'POSIX modes' }, async () => {
+  // An embedded root inside a folder every user can write is refused at spawn time.
   assert.equal(process.cwd(), saved.cwd, 'runs with the original cwd');
   const planted = path.join(plantBin, 'python3');
   try {
-    clearMarks();
-    configure({ workspaceDirs: [ws] });
-    const r = await new PythonInterpreterResolver(emptyConfig, null, defaultRun).resolve();
-    assert.equal(r.ok, true, JSON.stringify(r));
-    assert.equal(r.source, 'probe');
-    assert.ok(!isInside(r.command, plantBin) && !isInside(r.command, ws), `neither plant: ${r.command}`);
+    reset();
+    const sp = embeddedSpawner(planted);
+    const r = await sp.run(planted, ['-I', '-B', '-X', 'utf8', '-m', 'qor.cli'], { timeoutMs: 10_000 });
+    assert.match(String(r.spawnError), /writable by other users/, 'refused for the right reason');
     assert.deepEqual(marks(), [], 'no plant ran');
-    assert.throws(() => te.checkTrustedPath(te.PYTHON3, planted), (e) => /writable by other users/.test(e.message), 'refused for the right reason');
-    // Positive control: a folder only this user can write is the user's own PATH.
+    assert.throws(() => te.checkTrustedPath(te.PYTHON3, planted), (e) => /writable by other users/.test(e.message));
+    // Positive control: once only this user can write the folder, the same spawn reaches it.
     fs.chmodSync(plantBin, 0o755);
-    configure({ workspaceDirs: [ws] }); // drop the cached result
-    const own = await new PythonInterpreterResolver(emptyConfig, null, defaultRun).resolve();
-    assert.equal(own.ok, true, JSON.stringify(own));
-    assert.equal(own.command, planted, 'taken once only the user can write plant/bin');
+    configure({ workspaceDirs: [ws] });
+    await embeddedSpawner(planted).run(planted, ['-I', '-B', '-X', 'utf8', '-m', 'qor.cli'], { timeoutMs: 10_000 });
+    assert.deepEqual(marks(), ['-I -B -X utf8 -m qor.cli'], 'the check, not the spawn, was what refused it');
   } finally {
     fs.chmodSync(plantBin, 0o777);
     configure({ workspaceDirs: [ws] });
@@ -210,82 +210,52 @@ test('T13 POSIX attacker-writable PATH folder', { skip: WIN && 'POSIX modes' }, 
   }
 });
 
-test('T13 (a): PATH source through the skill ingestor never runs a planted interpreter', async () => {
+test('T13 (a): the skill ingestor spawns only the embedded interpreter, never a planted one', async () => {
   reset();
-  const resolver = new PythonInterpreterResolver(emptyConfig, null, defaultRun);
-  const ing = new QorLogicSkillIngestor(frozenReadyInstaller, resolver, ws, recRun, async () => {}, output);
+  const ing = new QorLogicSkillIngestor(ws, embeddedSpawner(), async () => {}, output);
   await ing.installHost('claude', 'repo');
   noPlant();
   assert.ok(recorded.length >= 1);
-  for (const r of recorded) assert.ok(path.isAbsolute(r.cmd) && !isInside(r.cmd, ws), `absolute and outside ws: ${r.cmd}`);
+  for (const r of recorded) assert.ok(embeddedArgvOk(r), `embedded argv: ${JSON.stringify(r)}`);
 });
 
-test('T13 (b): PATH source through QorScriptInvoker never runs a planted interpreter', async () => {
+test('T13 (b): QorScriptInvoker spawns only the embedded interpreter, never a planted one', async () => {
   reset();
-  const inv = new QorScriptInvoker(new PythonInterpreterResolver(emptyConfig, null, defaultRun));
-  inv.run = recRun;
+  const inv = new QorScriptInvoker(embeddedSpawner());
   await inv.invoke({ module: 'hijack_probe', args: [], cwd: ws });
   noPlant();
   assert.equal(recorded.length, 1);
-  assert.ok(path.isAbsolute(recorded[0].cmd) && !isInside(recorded[0].cmd, ws), recorded[0].cmd);
+  assert.ok(embeddedArgvOk(recorded[0]), JSON.stringify(recorded[0]));
 });
 
-test('T13 (c): the py launcher resolves to the trusted py.exe, never the plant', { skip: !WIN && 'win32 launcher' }, async () => {
+test('T13 (d): a user-level pythonPath (here the plant) is never spawned, only read as a detection hint', async () => {
   reset();
-  const resolver = { resolve: async () => ({ ok: true, command: 'py', args: ['-3'], version: '3.x', source: 'probe' }), invalidate() {} };
-  const ing = new QorLogicSkillIngestor(frozenReadyInstaller, resolver, ws, recRun, async () => {}, output);
-  await ing.installHost('claude', 'repo');
+  const plantPy = path.join(plantDir, WIN ? 'python.exe' : path.join('bin', 'python'));
+  classifyLegacyInstalls(ws, embeddedSpawner().runtime, { pythonPathHint: plantPy });
+  await new QorLogicSkillIngestor(ws, embeddedSpawner(), async () => {}, output).installHost('claude', 'repo');
   noPlant();
-  assert.equal(recorded.length, 1);
-  if (te.trustedExecutablePath) assert.ok(!isInside(te.trustedExecutablePath(te.PY, ws), ws));
+  assert.deepEqual(recorded.filter((r) => r.cmd !== BASE_PY), [], 'only the embedded interpreter was started');
 });
 
-test('T13 (d): a user-level pythonPath inside the workspace is rejected as user-path-invalid', async () => {
+test('T13 (d2): a workspace-level pythonPath inside the workspace is never spawned', async () => {
   reset();
-  const cfg = { get: () => insideWs, inspect: () => ({ globalValue: insideWs }) };
-  const handed = [];
-  const run = (cmd, args) => { handed.push(cmd); return defaultRun(cmd, args); };
-  const r = await new PythonInterpreterResolver(cfg, null, run).resolve();
-  assert.deepEqual(handed.filter((c) => isInside(c, ws)), [], 'the workspace interpreter was never handed to a runner');
-  assert.equal(r.ok, false, `rejected: ${JSON.stringify(r)}`);
-  assert.equal(r.reason, 'user-path-invalid');
-  assert.match(String(r.detail), /inside an excluded folder/);
+  classifyLegacyInstalls(ws, embeddedSpawner().runtime, { pythonPathHint: insideWs });
+  await new QorScriptInvoker(embeddedSpawner()).invoke({ module: 'hijack_probe', args: [], cwd: ws });
+  noPlant();
+  assert.deepEqual(recorded.filter((r) => isInside(r.cmd, ws)), [], 'the workspace interpreter was never handed to a runner');
+  assert.ok(recorded.length === 1 && embeddedArgvOk(recorded[0]));
 });
 
-test('T13 (d2): a workspace-level pythonPath is ignored; the PATH source is used', async () => {
-  reset();
-  const cfg = { get: () => insideWs, inspect: () => ({ workspaceValue: insideWs }) };
-  const r = await new PythonInterpreterResolver(cfg, null, defaultRun).resolve();
-  assert.equal(r.ok, true);
-  assert.equal(r.source, 'probe');
-  assert.ok(!isInside(r.command, ws), `outside ws: ${r.command}`);
-});
-
-test('T13 (e): a Python-extension interpreter inside the workspace falls through to the PATH source', async () => {
-  reset();
-  const vscode = { extensions: { getExtension: () => ({ isActive: true, activate: async () => {}, exports: { settings: { getExecutionDetails: () => ({ execCommand: [insideWs] }) } } }) } };
-  const handed = [];
-  const run = (cmd, args) => { handed.push(cmd); return defaultRun(cmd, args); };
-  const r = await new PythonInterpreterResolver(emptyConfig, vscode, run).resolve();
-  assert.equal(r.ok, true);
-  assert.equal(r.source, 'probe');
-  assert.ok(!isInside(r.command, ws), `outside ws: ${r.command}`);
-  assert.deepEqual(handed.filter((c) => isInside(c, ws)), [], 'the workspace interpreter was never handed to a runner');
-});
-
-test('T13 (f): a planted process cwd does not stop resolution, and pip runs from a trusted interpreter', async () => {
+test('T13 (f): a planted process cwd does not change the embedded spawn', async () => {
   reset();
   process.chdir(plantDir);
   try {
-    const resolver = new PythonInterpreterResolver(emptyConfig, null, defaultRun);
-    const py = await resolver.resolve();
-    assert.equal(py.ok, true, `resolved despite the plants: ${JSON.stringify(py)}`);
-    await new QorLogicPackageInstaller(resolver, output, recRun).isInstalled();
+    await new QorScriptInvoker(embeddedSpawner()).invoke({ module: 'hijack_probe', args: [] });
   } finally { process.chdir(saved.cwd); }
   noPlant();
   assert.equal(recorded.length, 1);
   assert.ok(path.isAbsolute(recorded[0].cmd) && !isInside(recorded[0].cmd, plantDir), recorded[0].cmd);
-  assert.deepEqual(recorded[0].args.slice(-5), ['-P', '-m', 'pip', 'show', 'qor-logic']);
+  assert.ok(embeddedArgvOk(recorded[0]), JSON.stringify(recorded[0]));
 });
 
 test('T13 (g): AdapterService.checkState never reports the planted interpreter', async () => {
@@ -308,18 +278,19 @@ test('T13 (h): the Store-alias rule admits an alias and then the Python probe re
   assert.throws(() => te.trustedExecutablePath(spec, ws), (e) => /probe failed earlier/.test(e.message), 'the rejection is cached');
 });
 
-test('T13 (i): with no trusted interpreter anywhere the result is the existing no-python-found', async () => {
+test('T13 (i): a missing embedded runtime rejects embedded-runtime-missing and starts nothing', async () => {
   reset();
-  configure({ workspaceDirs: [ws], pathEnv: '', knownLocations: [] });
-  try {
-    const resolver = new PythonInterpreterResolver(emptyConfig, null, defaultRun);
-    const r = await resolver.resolve();
-    assert.deepEqual(r, { ok: false, reason: 'no-python-found' });
-    const ing = new QorLogicSkillIngestor(frozenReadyInstaller, resolver, ws, recRun, async () => {}, output);
-    const h = await ing.installHost('claude', 'repo');
-    assert.equal(h.error, 'no-python-found');
-    assert.equal(recorded.length, 0, 'nothing was started');
-  } finally { configure({ workspaceDirs: [ws] }); }
+  const ext = path.join(base, 'ext-without-runtime');
+  fs.mkdirSync(ext, { recursive: true });
+  let reason = '';
+  await resolveEmbeddedRuntime({ extensionPath: ext, mode: 'production', env: process.env, workspaceFolders: [ws] })
+    .then(() => assert.fail('resolved'), (e) => { reason = e.message; });
+  assert.equal(reason, 'embedded-runtime-missing');
+  const ing = new QorLogicSkillIngestor(ws, embeddedSpawner(BASE_PY, { ok: false, reason }), async () => {}, output);
+  const h = await ing.installHost('claude', 'repo');
+  assert.equal(h.error, 'embedded-runtime-unavailable:embedded-runtime-missing');
+  assert.equal(recorded.length, 0, 'nothing was started');
+  assert.deepEqual(marks(), []);
 });
 
 test('T13 (j): the adapter import check never imports agent_failsafe from the process cwd (LD13)', async () => {
@@ -352,25 +323,6 @@ test('T13 (j): the adapter import check never imports agent_failsafe from the pr
     assert.deepEqual(marks(), [], 'the planted agent_failsafe.py was never imported');
     assert.ok(health.details.some((d) => /not importable/.test(d)), JSON.stringify(health.details));
   } finally { process.env.PATH = prevPath; }
-});
-
-test('T13 (k): a Python-extension interpreter in the repository that contains the workspace folder is refused', async () => {
-  const repo = path.join(base, 'k-repo');
-  const sub = path.join(repo, 'sub');
-  fs.mkdirSync(path.join(repo, '.git'), { recursive: true });
-  fs.mkdirSync(sub, { recursive: true });
-  fs.symlinkSync(path.dirname(BASE_PY), kVenv, WIN ? 'junction' : 'dir');
-  const venvPy = path.join(kVenv, path.basename(BASE_PY));
-  const roots = te.repoRootsFor ? te.repoRootsFor([sub], os.homedir()) : [];
-  configure({ workspaceDirs: [sub, ...roots] });
-  const vscode = { extensions: { getExtension: () => ({ isActive: true, activate: async () => {}, exports: { settings: { getExecutionDetails: () => ({ execCommand: [venvPy] }) } } }) } };
-  const handed = [];
-  const run = (cmd, args) => { handed.push(cmd); return defaultRun(cmd, args); };
-  const r = await new PythonInterpreterResolver(emptyConfig, vscode, run).resolve();
-  assert.equal(r.ok, true);
-  assert.equal(r.source, 'probe', `the extension interpreter is not used: ${JSON.stringify(r)}`);
-  assert.deepEqual(handed.filter((c) => isInside(c, repo)), [], 'the repository interpreter was never handed to a runner');
-  configure({ workspaceDirs: [ws] });
 });
 
 test('T13 (l): a synchronous spawn failure in the adapter runner settles with code 1 and leaves no temp folder', async () => {

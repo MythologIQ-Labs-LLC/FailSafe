@@ -4,10 +4,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { SecretScannerModule } from '../../../qorlogic/substrate/SecretScannerModule';
 import { QorScriptInvoker, type InvokeResult } from '../../../qorlogic/substrate/QorScriptInvoker';
-import {
-  PythonInterpreterResolver,
-  type RunCommand,
-} from '../../../qorlogic/PythonInterpreterResolver';
+import { fakeSpawner } from '../fakeEmbeddedSpawner';
 
 /**
  * FX711 — SecretScannerModule
@@ -16,13 +13,7 @@ import {
  */
 
 function fakeInvoker(result: InvokeResult): { invoker: QorScriptInvoker; calls: { module: string; args: string[]; cwd?: string }[] } {
-  const cfg = { get: () => undefined, inspect: () => undefined };
-  const run: RunCommand = async () => ({ stdout: '', stderr: '', code: 0 });
-  const resolver = new PythonInterpreterResolver(cfg, null, run, (c) => c);
-  (resolver as unknown as { cached: unknown }).cached = {
-    ok: true, command: 'python3', args: [], version: '3.12.0', source: 'user-setting',
-  };
-  const invoker = new QorScriptInvoker(resolver);
+  const invoker = new QorScriptInvoker(fakeSpawner().spawner);
   const calls: { module: string; args: string[]; cwd?: string }[] = [];
   (invoker as unknown as { invoke: (o: { module: string; args: string[]; cwd?: string }) => Promise<InvokeResult> }).invoke = async (opts) => {
     calls.push({ module: opts.module, args: [...opts.args], cwd: opts.cwd });
