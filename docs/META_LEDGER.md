@@ -38329,3 +38329,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL PASS for PR-1 plan iteration 22 (#463), by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted; the owner's GitHub Codex PR reviewer is to be requested on PR #740 at the final head). Step 0.5: check None; check_session_total fired (count 4); owner override 925402bb declines it. Owner decisions 1-19 not reopened. Diff against pr1-plan-iter21.md is confined to the iteration number, the boundaries limitation, the history paragraph, the end of LD22, D4 and the qualification CI Command (mirrored in gate ci_commands); commit 5d7e7ad7 touches no source, workflow, lock or glossary. V81 closed: D4/LD22 bind test:node at the sealed head (development host, only T13 (g) and the LD20 wrapper may fail under Smart App Control; exact-head pr-full-test test:all must pass); verified T13 (g) depends on pip3.exe/pip.exe via AdapterService.checkState and the trusted PIP3/PIP specs, the LD20 wrapper fails transitively, and neither file changed. V82 closed: boundaries cite LD22. N146, N147 (HOSTBUILD-PR1-ee1c681f.md; 0 Code Integrity 3033/3076/3077 events in the window, independently queried), N148, N149 closed. Notes N150-N152. Next: /qor-implement.
 
 ---
+
+### Entry #1048: IMPLEMENT - plan-v610-463-pr1-embedded-runtime (iteration 11); not sealed
+
+**Timestamp**: 2026-12-02T02:08:14Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-11-29T1625-7fd869`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md` (iteration 11, sha256 d19675709fdff4ebd811ea25aa86efe16743f7d77acc7bc2144300bb9cecea76)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR1-iter22.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T1625-7fd869/implement.json`
+
+**Content Hash**: `9c7630ca8f9235ade74ca123826ef034f281e4c35f9fb60957a92931ad281fad`
+**Previous Hash**: `c66953fc8a720d7e547ed7f9929dadaba70fcc8b8a328cd32fa13ba9198e038f`
+**Chain Hash (Merkle seal)**: `a3a98ac57a5403b1876b8f7a90185ccf10658a306c4bb145c4a875156c4f2d93`
+
+**Decision**: IMPLEMENT record for #463 PR-1 iterations 12-22 after audit PASS L3 (Entry #1047). Commit ee1c681f (LD20, owner decision 15): three glossary entries and the step 6 wording; the strict Step 4.7 doc_integrity check now passes at doc_tier standard. No file under FailSafe/, .github/ or tools/ changed after 39042745 (LD22 code identity). D4 evidence per LD22 (owner decision 19): run 46471074706 (probe 13/13 on all 8 legs incl. win32-x64 and win32-arm64), run 46471074112 (test:all success, test:node 0 failures), dev-host builds at ee1c681f reproducing manifest dda0dcc4 with no Code Integrity event (HOSTBUILD-PR1-ee1c681f.md); dev-host test:node at 964bea88 1270 pass 0 fail. The dev-host unsigned-runtime probe (3/13 under Smart App Control) is the owner decision 8 input. Outstanding: seal, push, exact-head pr-full-test, Codex request, #463 drift comment, owner GO. Not a seal, merge or release.
+
+---
