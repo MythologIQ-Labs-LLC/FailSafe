@@ -4601,3 +4601,25 @@ Iteration 14 moved the temp-inside-workspace check before mkdtempSync but canoni
 None by the Judge, who may not edit plans. Required: amend V29-V30 as iteration 15 and re-run /qor-audit.
 
 ---
+
+## Failure Entry #401
+
+**Date**: 2026-12-02T22:49:08Z
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 15 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter15.md; ledger Entry #1088)
+**Failure Mode**: GHOST_PATH (a canonicalization rule declared "everywhere" but applied only to the paths that already had a realpath call, leaving an lstat-only write path uncovered)
+
+### What Failed
+Iteration 15 replaced fs.realpathSync with fs.realpathSync.native at every existing realpath call and added a .native nearest-ancestor check for install destinations, because libuv does not report some reparse points as links. The backup write path never had a realpath call: writePlannedBackup decides "real directory" with lstat only (makeDirs, realDirChain). A junction to a \?\Volume{GUID}\ path, creatable without privilege (even by Node's fs.symlinkSync with type 'junction'), lstats as a plain directory, so an authorized backup was written outside the workspace (reproduced with the compiled helpers). The new checks outside LD17 also shipped without a test that distinguishes .native from the JS realpath.
+
+### Why It Failed
+The remedy was scoped by searching for "realpathSync" call sites instead of enumerating every write destination and asking what proves it is inside the workspace. N75's own rationale (libuv blind spots for name-surrogate reparse points) applied equally to the backup root but was attached only to install.
+
+### Pattern to Avoid
+- When a containment primitive changes, enumerate write destinations (from the mutation inventory), not call sites of the old primitive.
+- On Windows, lstat-based "not a link" checks are not containment: pair them with a .native realpath of the nearest existing ancestor for every write root.
+- Test each canonicalization site with a fixture the old and new primitives resolve differently (volume-GUID junction, 8.3, subst), with a recorded mutation.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V31-V32 as iteration 16 and re-run /qor-audit.
+
+---
