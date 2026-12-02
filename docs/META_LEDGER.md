@@ -38554,3 +38554,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for iteration 18 of the #463 program plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). Diff against plan-iter17.md is confined to the history paragraph, the tile line, T4.24 (N166) and the new PR-3 plan obligations O1-O5; decisions 1-20 not reopened. The split is legitimate under owner decision 10 and Phase 4; O2 (bootstrapQorLogic.ts:33, main.ts:158/:170, PR-2 EmbeddedSpawner), O3, O5 (main.ts 508 at 938ed119 and d851947c, PR-2 +2, PR-3 +1) and N166 hold. V94 specification-drift: LD34 and the assembler row still mandate `governanceProvider: artifacts.qorLogicInstall.governanceProvider`, which at d851947c (assembler :102/:106, qorLogicInstallRecord :112-118) is necessarily a second copy, while O4 requires exactly one. V95 specification-drift: O1 types provider as 'embedded' against ProviderId/LD13/LD34 `embedded-qor`, and a singular failover window against LD34's per-pair windows. Notes N169-N171. Next: Governor amends V94-V95, /qor-audit iteration 19.
 
 ---
+
+### Entry #1059: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 5) VETO
+
+**Timestamp**: 2026-12-02T04:15:03Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 5, sha256 59bce3c083ab1ab984f3ca9ff2599565f143674334196bd90605b6ea13d9b2f6; baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter5.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter5.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `0a22a5ec8b2360bc1fedf8919ea74e7da30b72644d7ba71255587bb5a156a166`
+**Previous Hash**: `9cdc25215d1ac8ba984b354df88048d107d887ba448acae84d0ae26fffdc7850`
+**Chain Hash (Merkle seal)**: `069731c2a5b6c7475fcd3c7c2121837b735879bb892e141c2b457958924d32bb`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 5 of the #463 PR-2 plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). 71 of 72 grep citations reproduce at d851947c (the 72nd is a parser artifact; plan_grep_lint's 8 WARNs are false positives). V13 closed (QorScriptInvoker(spawner) replaces :42 and the :40 fallback; ingestor (workspaceRoot, spawner, rescan, output) replaces :65-:70; resolver calls :77/:92/:163 and checkFrozenQorPackage :159/:193 removed). V14 closed (per-site unavailable values in InvokeResult :18-25, failAll :196, HostInstallError :50-57, runQorlogicCli :16, ShadowGenomeResult :135-141 after :155; backup only inside runQorInstall after both checks). N21-N25 closed. V15 infrastructure-mismatch: ConfigLike, exported only by the deleted PythonInterpreterResolver.ts, types the config parameter that createSubstrateRunner (:55) and registerSubstrateCommand (:86) keep (T2.13, the seven FX715 call sites), with no disposition; the parameter is also dead after the resolver goes. V16 feature-test-undeclared: FX715 asserts all three module lines carry embedded-runtime-unavailable, but feature_index_verify is a TS-local adapter with no invoker; only secret_scanner and model_pinning_lint can. Notes N27-N30. Next: Governor amends V15-V16, /qor-audit iteration 6.
+
+---

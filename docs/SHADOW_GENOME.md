@@ -4377,3 +4377,24 @@ The obligations were drafted as new text answering the prior grounds, without re
 None by the Judge, who may not edit plans. Required: amend V94-V95 and re-run /qor-audit as iteration 19.
 
 ---
+
+## Failure Entry #391
+
+**Date**: 2026-12-02T04:15:03Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 5 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter5.md; ledger Entry #1059)
+**Failure Mode**: infrastructure-mismatch and feature-test-undeclared (a retained parameter typed by a deleted module; a per-line assertion extended to a module that does not use the changed path)
+
+### What Failed
+The plan deletes `PythonInterpreterResolver.ts`, the sole exporter of `ConfigLike`, while keeping the `config: ConfigLike` parameter of `createSubstrateRunner` and `registerSubstrateCommand` (T2.13 and the seven FX715 call sites); LD2's type-move inventory omits it, and the parameter only ever fed the deleted resolver. FX715 asserts that all three asserted module lines carry `embedded-runtime-unavailable`, but `feature_index_verify` is a TS-local adapter with no invoker, so a correct implementation fails that assertion.
+
+### Why It Failed
+The type inventory was built from the run types the plan was already changing, not from every export of each deleted module checked against its surviving importers; the FX715 assertion was written from the suite's line list without checking which of those modules call the invoker.
+
+### Pattern to Avoid
+- Before deleting a module, list every export it has and give each surviving importer of each export a disposition (moved, removed with its parameter, or replaced).
+- When a test asserts a property of every item in a list, confirm each item actually exercises the code path that produces the property.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V15-V16 and re-run /qor-audit as iteration 6.
+
+---
