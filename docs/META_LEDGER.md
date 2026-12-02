@@ -39057,3 +39057,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Independent fresh-context L3 audit of #463 PR-2 plan iteration 11 at HEAD 8557166c: PASS, no grounds. Scope is exactly the seal #1081 response: S1 intent lock capture at implement start (D3, Step 5.5 against this report, VERIFIED, iteration-10 miss disclosed in IMPLEMENTATION-PR2-fix5.md); O1 fail-closed restore verdicts in restoreAuthorization.ts (only status exactly ALLOW authorizes; BLOCK/ESCALATE with missing or blank text refuse as verdict-malformed; other status refuses as evaluation-failed); T2.15 (h)-(j) with red-first and mutation evidence; O2 install-gap wording (not tracked on GitHub). Cited lines 50-51 reproduce at 35ecaf8f; rel stays label-only, not in the ProposedAction, any decision or the authorized set; no new fail-open path. All other plan text identical to iteration 10. Lints clean except the 8 known plan_grep_lint false positives; verify-ledger post-anchor clean; ledger-fork rc 0. Step 0.5 session-total check did not fire: signature 31501b86 count 3 suppressed by owner override e0024901. Notes N53-N57. No push, comment, implementation or plan edit by the Judge.
 
 ---
+
+### Entry #1083: IMPLEMENT - plan-v610-463-pr2-embedded-consumption (iteration 11); not sealed
+
+**Timestamp**: 2026-12-02T20:43:31Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 11, sha256 bee0c1790d85a1ed778951dce33e5abd85e86e285b4a641ad09424fc99b99ce8)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-fix5.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/implement.json`
+
+**Content Hash**: `51781b12982a04aa0af9cefe3936dc3fefa2c4ffa70e2ad180edc0e6355dfe9b`
+**Previous Hash**: `7ad524bd827c1bbf6c62bf4c046bdbd02875c376fb68bafa65a35a8b009e1143`
+**Chain Hash (Merkle seal)**: `664e0f92451768e2107aaa20441abe96b5dbdc9a1a971b435632b2b4738322b8`
+
+**Decision**: IMPLEMENT record for #463 PR-2 plan iteration 11 (audit PASS #1082), answering SUBSTANTIATE VETO #1081. S1: qor-implement Step 5.5 run first, before any source or test edit: intent_lock capture LOCKED and verify VERIFIED for session 2026-12-02T0315-a147ec, binding plan bee0c179 (iteration 11), audit 3ffd114d (AUDIT-PR2-PLAN-iter11.md, equal to .agent/staging/AUDIT_REPORT.md) and head 7e638bbf; iteration 10 (06417080) skipped the capture (seal #1081 S1) and no hash-bound record was edited. O1, commit 52dfa17b: restoreAuthorization.ts refusalText makes a BLOCK or ESCALATE with missing, non-string, empty or whitespace-only text refuse with verdict-malformed; only status exactly ALLOW authorizes. T2.15 (h)-(j) per-variant red recorded (missing-text variants wrote; empty, whitespace and non-string refused with the wrong label), (j) mutation red, refusalText mutation red, all green after the fix. test:node 1331 (1320 pass, 0 fail); vscode-test 6263 passing 0 failing; lint 0 errors. Not a seal, merge or release.
+
+---
