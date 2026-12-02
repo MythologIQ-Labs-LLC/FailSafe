@@ -9,19 +9,20 @@ function esc(value) {
   return escapeHtml(value ?? '');
 }
 
-/** #463: compare with the frozen release, never treat an above-floor version as aligned. */
+/** #463 PR-2: the embedded runtime's state; never treat an above-floor version as aligned. */
 function renderVersionFloorWarning(hubData) {
   const status = hubData?.bootstrapState?.qorLogicInstall;
   if (!status?.frozenTarget || status.matchesFrozen === true) return '';
   const installed = status.installedVersion
     ? `v${esc(status.installedVersion)}`
     : 'unknown or missing';
+  const runtime = status.runtime ? ` Embedded runtime: ${esc(status.runtime.state)}.` : '';
   return `
     <div class="cc-qorlogic-floor-warning"
       style="margin:8px 0;padding:8px 10px;background:rgba(245,158,11,0.12);border-left:3px solid var(--accent-gold);border-radius:4px;font-size:0.82rem;color:var(--text-main)">
-      Qor-logic: installed ${installed}; frozen target v${esc(status.frozenTarget)}.
+      Qor-logic: installed ${installed}; frozen target v${esc(status.frozenTarget)}.${runtime}
       Existing versions are never silently upgraded or replaced.
-      An approved local wheel with the expected SHA-256 is required when missing.
+      Skills install only through the verified runtime bundled with FailSafe.
     </div>
   `;
 }
@@ -52,9 +53,8 @@ export function renderInstallSkillsCard(state, hubData) {
       </div>
       ${versionFloorWarning}
       <p style="font-size:0.85rem;color:var(--text-muted);margin:0 0 12px">
-        Install governance skills only with the frozen Qor-logic v0.176.1 package.
-        If the package is missing, choose the SHA-256-verified wheel and approve
-        the local offline install. Existing divergent versions are not replaced.
+        Install governance skills with the Qor-logic v0.176.1 runtime bundled
+        with FailSafe. Existing host skills are backed up before each install.
       </p>
       ${renderHostGrid(hosts, running)}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
@@ -131,8 +131,6 @@ function invocationIcon(inv) {
 
 function invocationLabel(inv) {
   switch (inv.phase) {
-    case 'python-probe': return inv.interpreter ? `Resolved Python: ${inv.interpreter}` : 'Resolving Python interpreter';
-    case 'pip-install': return inv.command ? inv.command : 'Installing qor-logic package';
     case 'qorlogic-install': return `qorlogic install --host ${inv.host}${inv.scope ? ` --scope ${inv.scope}` : ''}`;
     case 'provenance': {
       const s = inv.summary;
@@ -147,9 +145,6 @@ function invocationLabel(inv) {
 function invocationDetail(inv) {
   if (inv.phase === 'qorlogic-install' && inv.installedCount && inv.destination) {
     return ` — ${inv.installedCount} skills → <code>${esc(inv.destination)}</code>`;
-  }
-  if (inv.phase === 'pip-install' && inv.version) {
-    return ` — <code>${esc(inv.version)}</code> installed`;
   }
   return '';
 }

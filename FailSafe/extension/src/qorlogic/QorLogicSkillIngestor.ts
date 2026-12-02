@@ -1,12 +1,8 @@
-import type { PythonInterpreterResolver, ResolvedInterpreter } from './PythonInterpreterResolver';
-import type {
-  IQorLogicPackageInstaller,
-  InstallerRun,
-  InstallerRunResult,
-  OutputChannelLike,
-} from './QorLogicPackageInstaller';
+import type { InstallerRunResult, OutputChannelLike } from './qorRunTypes';
+import { embeddedArgv, type EmbeddedRuntime } from './embeddedRuntime';
+import { spawnerUnavailable, type EmbeddedSpawner } from './embeddedRun';
+import { backupReceiptFiles } from './skillBackups';
 import { frozenHostSelectionError, type QorLogicHost } from './hostLayouts';
-import { checkFrozenQorPackage, ensureFrozenQorPackage } from './qorPackageEnsure';
 import { type HostInstallStatus } from './qorLogicInstallRecord';
 import { verifyHostInstallReceipt } from './qorHostReceiptVerify';
 import { qualifyQorHostExit } from './qorHostInstallOutput';
@@ -62,10 +58,8 @@ const INSTALL_TIMEOUT_MS = 180_000;
 
 export class QorLogicSkillIngestor {
   constructor(
-    private readonly installer: IQorLogicPackageInstaller,
-    private readonly resolver: PythonInterpreterResolver,
     private readonly workspaceRoot: string,
-    private readonly run: InstallerRun,
+    private readonly spawner: EmbeddedSpawner,
     private readonly rescan: (workspaceRoot: string) => Promise<void>,
     private readonly output: OutputChannelLike,
   ) {}
@@ -74,29 +68,18 @@ export class QorLogicSkillIngestor {
     const hostError = frozenHostSelectionError(options.hosts);
     if (hostError) return this.failAll(Array.isArray(options.hosts) ? options.hosts : [], hostError);
     if (options.scope !== 'repo') return this.failAll(options.hosts, 'global-scope-receipt-unverified');
-    const py = await this.resolver.resolve();
-    if (!py.ok) {
-      return this.failAll(options.hosts, 'no-python-found');
-    }
-    const ensured = await this.ensureInstalled();
-    if (!ensured.ok) {
-      return this.failAll(options.hosts, ensured.error);
-    }
-    const aggregate = await this.runHosts(py, options);
+    const rt = this.availableRuntime();
+    if (typeof rt === 'string') return this.failAll(options.hosts, rt);
+    const aggregate = await this.runHosts(rt, options);
     await this.rescan(this.workspaceRoot);
     return aggregate;
   }
 
-  /** Resolve Python for the UI's explicit probe stage. */
-  async probePython(): Promise<{ ok: true; interpreter: string; command: string } | { ok: false; error: string }> {
-    const py = await this.resolver.resolve();
-    if (!py.ok) return { ok: false, error: 'no-python-found' };
-    return { ok: true, interpreter: py.command, command: `${py.command} ${py.args.join(' ')}` };
-  }
-
-  /** Fresh installation requires an approved, hash-verified offline wheel. */
-  async ensurePackageInstalled(approvedWheelPath?: string): Promise<{ ok: true; command: string } | { ok: false; error: string; stderrTail?: string }> {
-    return ensureFrozenQorPackage(this.installer, approvedWheelPath);
+  /** LD2: the embedded runtime, or `embedded-runtime-unavailable:<reason>`. */
+  private availableRuntime(): EmbeddedRuntime | string {
+    const reason = spawnerUnavailable(this.spawner);
+    if (reason || !this.spawner.runtime) return `embedded-runtime-unavailable:${reason ?? 'embedded-runtime-unresolved'}`;
+    return this.spawner.runtime;
   }
 
   /**
@@ -118,7 +101,8 @@ export class QorLogicSkillIngestor {
   async installHost(host: QorLogicHost, scope: QorLogicScope, skillFilter?: ReadonlyArray<string>): Promise<HostInstallResult> {
     const ready = await this.prepareHostInstall(host, scope, skillFilter);
     if (!ready.ok) return ready;
-    const { command, result } = await this.runQorInstall(ready.py, host, scope);
+    const { command, result, backupError } = await this.runQorInstall(ready.rt, host, scope);
+    if (backupError) return { ok: false, host, scope, command: '', error: backupError };
     const mapped = qualifyQorHostExit(result, host, this.output);
     if (!mapped.ok) {
       return {
@@ -141,12 +125,12 @@ export class QorLogicSkillIngestor {
     };
   }
 
-  /** Refuse before any process launch; resolves Python only once all gates pass. */
+  /** Refuse before any process launch; the runtime is checked only once all gates pass. */
   private async prepareHostInstall(
     host: QorLogicHost,
     scope: QorLogicScope,
     skillFilter?: ReadonlyArray<string>,
-  ): Promise<{ ok: true; py: ResolvedInterpreter } | HostInstallError> {
+  ): Promise<{ ok: true; rt: EmbeddedRuntime } | HostInstallError> {
     const hostError = frozenHostSelectionError([host]);
     if (hostError) return { ok: false, host, scope, command: '', error: hostError };
     // #463: frozen qor-logic 0.176.1 has no --include. Even an empty, explicitly
@@ -156,41 +140,33 @@ export class QorLogicSkillIngestor {
         error: 'selective-skill-install-unsupported-by-frozen-qor-logic-0.176.1' };
     }
     if (scope !== 'repo') return { ok: false, host, scope, command: '', error: 'global-scope-receipt-unverified' };
-    const readiness = await checkFrozenQorPackage(this.installer);
-    if (!readiness.ok) {
-      return { ok: false, host, scope, command: '', error: readiness.error };
-    }
-    const py = await this.resolver.resolve();
-    if (!py.ok) {
-      return { ok: false, host, scope, error: 'no-python-found', command: '' };
-    }
-    return { ok: true, py };
+    const rt = this.availableRuntime();
+    if (typeof rt === 'string') return { ok: false, host, scope, command: '', error: rt };
+    return { ok: true, rt };
   }
 
-  /** The one `qor.cli install` launch; -P: never import qor from the workspace, which is this run's cwd (LD11). */
+  /**
+   * The one `qor.cli install` launch (embedded interpreter, -I -B: never imports
+   * qor from the workspace, this run's cwd). LD5: every consented install backs
+   * up the receipt-listed files first; a failed backup stops it before any spawn.
+   */
   private async runQorInstall(
-    py: ResolvedInterpreter,
+    rt: EmbeddedRuntime,
     host: QorLogicHost,
     scope: QorLogicScope,
-  ): Promise<{ command: string; result: InstallerRunResult }> {
-    const args = [
-      ...py.args,
-      '-P', '-m', 'qor.cli', 'install',
-      '--host', host,
-      '--scope', scope,
-    ];
-    const command = `${py.command} ${args.join(' ')}`;
+  ): Promise<{ command: string; result: InstallerRunResult; backupError?: string }> {
+    const backup = backupReceiptFiles(this.workspaceRoot, host);
+    const none: InstallerRunResult = { stdout: '', stderr: '', code: null, timedOut: false };
+    if (!backup.ok) return { command: '', result: none, backupError: backup.error };
+    const [exe, ...args] = embeddedArgv(rt, ['-m', 'qor.cli', 'install', '--host', host, '--scope', scope]);
+    const command = `${exe} ${args.join(' ')}`;
     this.output.appendLine(`[qor-logic] ${command}`);
-    const result = await this.run(py.command, args, {
+    const result = await this.spawner.run(exe, args, {
       timeoutMs: INSTALL_TIMEOUT_MS,
       cwd: this.workspaceRoot,
       env: { QORLOGIC_PROJECT_DIR: this.workspaceRoot },
     });
     return { command, result };
-  }
-
-  private async ensureInstalled(): Promise<{ ok: true } | { ok: false; error: string }> {
-    return checkFrozenQorPackage(this.installer);
   }
 
   private failAll(hosts: QorLogicHost[], error: string): QorLogicIngestResult {
@@ -204,7 +180,7 @@ export class QorLogicSkillIngestor {
   }
 
   private async runHosts(
-    py: ResolvedInterpreter,
+    rt: EmbeddedRuntime,
     options: QorLogicIngestOptions,
   ): Promise<QorLogicIngestResult> {
     const installedHosts: QorLogicHost[] = [];
@@ -212,7 +188,7 @@ export class QorLogicSkillIngestor {
     const hostStatuses: HostInstallStatus[] = [];
     let skillCount = 0;
     for (const host of options.hosts) {
-      const result = await this.installSingleHost(py, host, options.scope);
+      const result = await this.installSingleHost(rt, host, options.scope);
       if (!result.ok) {
         failures.push({ host, error: result.error });
         continue;
@@ -237,11 +213,12 @@ export class QorLogicSkillIngestor {
   }
 
   private async installSingleHost(
-    py: ResolvedInterpreter,
+    rt: EmbeddedRuntime,
     host: QorLogicHost,
     scope: QorLogicScope,
   ): Promise<{ ok: true; installedCount: number } | { ok: false; error: string }> {
-    const { result } = await this.runQorInstall(py, host, scope);
+    const { result, backupError } = await this.runQorInstall(rt, host, scope);
+    if (backupError) return { ok: false, error: backupError };
     return qualifyQorHostExit(result, host, this.output);
   }
 }

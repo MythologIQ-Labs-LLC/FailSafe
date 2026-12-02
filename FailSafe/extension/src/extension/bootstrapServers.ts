@@ -17,8 +17,7 @@ import type { SentinelDaemon } from "../sentinel/SentinelDaemon";
 import type { SystemRegistry } from "../qorelogic/SystemRegistry";
 import type { ConfigManager } from "../shared/ConfigManager";
 import { IdeActivityTracker } from "../roadmap/services/IdeActivityTracker";
-import { PythonInterpreterResolver, defaultRun } from "../qorlogic/PythonInterpreterResolver";
-import { QorLogicPackageInstaller, defaultInstallerRun } from "../qorlogic/QorLogicPackageInstaller";
+import type { EmbeddedSpawner } from "../qorlogic/embeddedRun";
 import { QorLogicSkillIngestor } from "../qorlogic/QorLogicSkillIngestor";
 import { createInstallSkillsHandler, createScaffoldWithWebOptions } from "./installSkillsHandler";
 import { runWorkspaceBootstrap, type BootstrapReport } from "./bootstrapWorkspace";
@@ -91,7 +90,8 @@ async function offerGovernedCommit(
 }
 import { readEducationConfig } from "../education/educationConfig";
 import { catalogConfigKeys } from "../integrations/catalog/integration-catalog";
-import { unknownVersionStatus } from '../qorlogic/QorLogicPackageInstaller';
+import { collectLegacy, embeddedRuntimeStatus } from "../qorlogic/embeddedStatus";
+import { setEmbeddedHubRefresh } from "./embeddedRuntimeActivation";
 import { ConsoleThemeAuthority } from "../roadmap/services/ConsoleThemeAuthority";
 import { consoleThemeSettingStore } from "./consoleThemeSetting";
 
@@ -124,6 +124,8 @@ export interface ServerDeps {
   intentService?: import("../governance/IntentService").IntentService;
   /** B340: called after an intent decision or seal is recorded (refreshes the status bar). */
   onIntentDecided?: () => void;
+  /** #463 PR-2 (LD2): the activation's one embedded-runtime spawner. */
+  spawner: EmbeddedSpawner;
 }
 
 export interface ServerResult {
@@ -146,11 +148,6 @@ export async function bootstrapServers(
   // IDE Activity Tracker (receives task/debug events via EventBus)
   const ideTracker = new IdeActivityTracker(deps.eventBus);
 
-  // B197: forward-reference holder so HubSnapshotService's verifier closure
-  // can reach the installer that's constructed below (after ConsoleServer).
-  // The verifier is only invoked at hub-build time (post-activation), so the
-  // late assignment is safe.
-  let qorLogicPackageInstallerRef: QorLogicPackageInstaller | null = null;
   // #601: one theme for the Console, the Monitor and the sidebar chrome, kept in user settings.
   const themeAuthority = new ConsoleThemeAuthority(consoleThemeSettingStore());
   context.subscriptions.push({ dispose: () => themeAuthority.dispose() });
@@ -167,12 +164,9 @@ export async function bootstrapServers(
       mutationBus: deps.mutationBus,
       modeTransitionHistory: deps.modeTransitionHistory,
       getGovernanceMode: deps.getGovernanceMode,
-      getQorLogicVerifier: async () => {
-        if (!qorLogicPackageInstallerRef) {
-          return unknownVersionStatus('0.0.0');
-        }
-        return qorLogicPackageInstallerRef.verifyInstalledVersion();
-      },
+      // #463 PR-2 (LD4, V6): embedded runtime status, readiness and legacy installs per hub rebuild.
+      getQorLogicVerifier: async () => embeddedRuntimeStatus(deps.spawner.runtime, deps.spawner.readiness.snapshot(),
+        collectLegacy(deps.workspaceRoot, deps.spawner.runtime, vscode.workspace.getConfiguration("failsafe").get<string>("qorlogic.pythonPath"))),
       // Educational Component (v5.2.0): resolve the {enabled, proficiency}
       // education settings per hub rebuild so the webview micro-lesson
       // affordance picks up Settings changes without a reload.
@@ -317,27 +311,8 @@ export async function bootstrapServers(
   // Risk Auto-Derivation pipeline (plan-qor-model-sourced-risks Phase 3).
   const { wireRiskAutoDerivation } = await import("../qorelogic/risk/wireAutoDerivation");
   wireRiskAutoDerivation(consoleServer, deps.eventBus, riskManager, deps.workspaceRoot, outputChannel);
-  const interpreterResolver = new PythonInterpreterResolver(
-    vscode.workspace.getConfiguration(),
-    vscode,
-    defaultRun,
-  );
-  const packageInstaller = new QorLogicPackageInstaller(
-    interpreterResolver,
-    outputChannel,
-    defaultInstallerRun,
-  );
-  // B197: assign forward-reference so HubSnapshotService.getQorLogicVerifier
-  // closure (above) can reach the installer at hub-build time.
-  qorLogicPackageInstallerRef = packageInstaller;
-  const skillIngestor = new QorLogicSkillIngestor(
-    packageInstaller,
-    interpreterResolver,
-    deps.workspaceRoot,
-    defaultInstallerRun,
-    async () => undefined,
-    outputChannel,
-  );
+  const skillIngestor = new QorLogicSkillIngestor(deps.workspaceRoot, deps.spawner, async () => undefined, outputChannel);
+  setEmbeddedHubRefresh((reason) => consoleServer.broadcastEvent({ type: "hub.refresh", reason }));
   consoleServer.setScaffoldCallback(createInstallSkillsHandler(context, skillIngestor, {
     onProgress: (invocation) => consoleServer.broadcastEvent({ type: "skills.install.progress", invocation }),
     onComplete: (report) => {
@@ -365,7 +340,7 @@ export async function bootstrapServers(
   const { enumerateSkillsForHost } = await import("../qorlogic/skillEnumeration");
   const { previewInstall } = await import("../qorlogic/installDryRun");
   const { runQorlogicCli } = await import("../qorlogic/qorCliRun");
-  const runCli = (_ing: unknown, extra: ReadonlyArray<string>) => runQorlogicCli(interpreterResolver, deps.workspaceRoot, extra, defaultInstallerRun);
+  const runCli = (_ing: unknown, extra: ReadonlyArray<string>) => runQorlogicCli(deps.spawner, deps.workspaceRoot, extra);
   const skillEnumDeps = { runQorlogicCommand: runCli, warn: (m: string) => outputChannel.appendLine(`[skill-enum] ${m}`) };
   registerQorlogicRoutes(consoleServer.getExpressApp(), {
     enumerateSkillsForHost: (host, scope) => enumerateSkillsForHost(skillIngestor, host, scope, skillEnumDeps),
@@ -431,15 +406,6 @@ export async function bootstrapServers(
   // before the catch-all intercepts them.
   consoleServer.finalizeRoutes();
 
-  // Invalidate the resolver's cache when the user changes the Python override.
-  context.subscriptions.push(
-    vscode.workspace.onDidChangeConfiguration((e) => {
-      if (e.affectsConfiguration("failsafe.qorlogic.pythonPath")) {
-        interpreterResolver.invalidate();
-      }
-    }),
-  );
-
   // Register `failsafe.bootstrap` and `failsafe.organize` commands. Bootstrap
   // is the always-available workspace-readiness gate (idempotent: skips
   // already-present infrastructure). Without these registrations the sidebar
@@ -450,7 +416,7 @@ export async function bootstrapServers(
   }) : undefined;
   const bootstrapDeps = {
     context, workspaceRoot: deps.workspaceRoot,
-    installer: packageInstaller, ingestor: skillIngestor, output: outputChannel,
+    spawner: deps.spawner, ingestor: skillIngestor, output: outputChannel,
   } as const;
 
   context.subscriptions.push(

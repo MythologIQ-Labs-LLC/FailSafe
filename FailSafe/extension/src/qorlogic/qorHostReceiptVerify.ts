@@ -12,9 +12,9 @@ import type {
   QorLogicInstallRecord, QorLogicInstalledFile, HostInstallStatus,
 } from './qorLogicInstallRecord';
 
-const MAX_FILES = MAX_RECEIPT_FILES;
-const MAX_FILE_BYTES = 8 * 1024 * 1024;
-const MAX_TOTAL_BYTES = 128 * 1024 * 1024;
+export const MAX_FILES = MAX_RECEIPT_FILES;
+export const MAX_FILE_BYTES = 8 * 1024 * 1024;
+export const MAX_TOTAL_BYTES = 128 * 1024 * 1024;
 const SHA256 = /^[a-f0-9]{64}$/;
 
 type ReceiptError = 'install-receipt-missing' | 'install-receipt-integrity-failed';
@@ -22,11 +22,11 @@ export type VerifiedHostReceipt =
   | { ok: true; status: HostInstallStatus }
   | { ok: false; error: ReceiptError };
 
-type LoadedReceipt =
+export type LoadedReceipt =
   | { ok: true; record: QorLogicInstallRecord | null; base: string; recordMtime: string }
   | { ok: false; error: ReceiptError };
 
-function within(root: string, candidate: string): boolean {
+export function within(root: string, candidate: string): boolean {
   const relative = path.relative(root, candidate);
   return relative.length > 0 && relative !== '..'
     && !relative.startsWith('..' + path.sep) && !path.isAbsolute(relative);
@@ -44,7 +44,7 @@ function sha256OfFd(fd: number): string {
 }
 
 /** Contain the record inside the host base, then read it through the shared bounded reader. */
-function loadReceipt(workspaceRoot: string, layoutBase: string, recordPath: string): LoadedReceipt {
+export function loadReceipt(workspaceRoot: string, layoutBase: string, recordPath: string): LoadedReceipt {
   try {
     const workspace = fs.realpathSync(workspaceRoot);
     const base = fs.realpathSync(path.join(workspaceRoot, layoutBase));

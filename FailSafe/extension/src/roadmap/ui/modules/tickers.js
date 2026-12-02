@@ -1,6 +1,7 @@
 // FailSafe Command Center — Ticker and bootstrap banner utilities
 import { escapeHtml } from './brainstorm-templates.js';
 import { showInstallModal } from './install-skills-modal.js';
+import { renderGovernanceReadiness } from './governance-readiness.js';
 
 export function updateTickers(data) {
   const proto = document.getElementById('ticker-protocol');
@@ -27,35 +28,23 @@ export function updateBootstrapBanner(data) {
   const banner = document.getElementById('bootstrap-banner');
   if (!banner) return;
   const bs = data.bootstrapState;
-  if (!bs || (bs.skillsInstalled && bs.governanceInitialized)) {
+  // #463 PR-2 (LD7): the governance readiness panel, shown until every line is ready.
+  const panel = bs ? renderGovernanceReadiness(bs) : { ready: true, html: '' };
+  if (panel.ready) {
     banner.style.display = 'none';
     return;
   }
   banner.style.display = 'flex';
   banner.style.cssText += 'flex-direction:column;gap:8px;padding:12px 16px;' +
     'background:rgba(245,158,11,0.08);border:1px solid var(--accent-gold);border-radius:6px;margin:8px 16px 0';
-  let html = '<div style="font-size:0.85rem;font-weight:600;color:var(--accent-gold)">Get Started</div>';
-  if (!bs.skillsInstalled) {
-    html += '<div style="display:flex;align-items:center;gap:8px">' +
-      '<span style="color:var(--text-muted);font-size:0.78rem">Qor-Logic skills not installed.</span>' +
-      '<button data-action="banner-install-skills"' +
-      ' class="cc-btn cc-btn--primary" style="font-size:0.75rem;padding:4px 10px">Install Qor-Logic Skills</button></div>';
-  }
-  if (!bs.governanceInitialized) {
-    html += '<div style="display:flex;align-items:center;gap:8px">' +
-      '<span style="color:var(--text-muted);font-size:0.78rem">Run <code style="padding:1px 5px;background:var(--bg-dark);border-radius:3px">/qor-bootstrap</code> in Claude Code to initialize.</span>' +
-      '<button onclick="navigator.clipboard.writeText(\'/qor-bootstrap\')"' +
-      ' class="cc-btn" style="font-size:0.75rem;padding:4px 10px">Copy</button></div>';
-  }
-  banner.innerHTML = html;
+  banner.innerHTML = panel.html;
 
-  const installBtn = banner.querySelector('[data-action="banner-install-skills"]');
-  installBtn?.addEventListener('click', () => {
+  banner.querySelectorAll?.('[data-action="banner-install-skills"]').forEach((installBtn) => installBtn.addEventListener('click', () => {
     // Open the same modal the Settings card uses, so the user gets the host
     // picker + scope radios + preview button in-browser. Server-side QuickPick
     // would open silently in the extension host, which is invisible to the
     // browser tab and gave the appearance of "nothing happens".
     const host = document.getElementById('install-skills-card') || banner;
     showInstallModal(host);
-  });
+  }));
 }

@@ -11,8 +11,6 @@ import { escapeHtml } from './brainstorm-templates.js';
 
 const HOST_LABELS = { claude: 'Claude', codex: 'Codex', 'kilo-code': 'Kilo', gemini: 'Gemini' };
 const PHASE_LABELS = {
-  'python-probe': 'Resolve Python interpreter',
-  'pip-install': 'Install qor-logic package',
   'qorlogic-install': 'Install skills',
   'provenance': 'Verify install records',
   'refresh': 'Refresh hub',
