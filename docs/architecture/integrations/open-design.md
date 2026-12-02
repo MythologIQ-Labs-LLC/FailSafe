@@ -55,7 +55,7 @@ Write tools (`create_artifact`, `write_file`, `delete_file`, `delete_project`) w
 
 From the daemon version probe: the version string, top-level or nested `FailSafe/extension/src/integrations/open-design/OpenDesignDaemonProbe.ts:34` (`function readVersion(data: unknown)`).
 From `/api/mcp/install-info`: `command`, `args` and `env`; the payload's own existence flags are not trusted `FailSafe/extension/src/integrations/open-design/OpenDesignLaunchSpec.ts:52-55` (`Never trusts the payload's own cliExists/nodeExists`).
-From the MCP server: the tool list, cached as the client's capability set (unverified beyond the base class `FailSafe/extension/src/integrations/mcp/McpClientHost.ts:193` (`async callRaw(name: string, args: Record<string, unknown>)`)).
+From the MCP server: the tool list, cached as the client's capability set (unverified beyond the base class `FailSafe/extension/src/integrations/mcp/McpClientHost.ts:212` (`async callRaw(name: string, args: Record<string, unknown>`)).
 From the local file system: edited paths, matched against `.od/artifacts/<projectId>/` `FailSafe/extension/src/integrations/open-design/provenance.ts:25-29` (`return { source: "open-design", projectId };`).
 
 ## Outbound fields and egress
