@@ -4623,3 +4623,25 @@ The remedy was scoped by searching for "realpathSync" call sites instead of enum
 None by the Judge, who may not edit plans. Required: amend V31-V32 as iteration 16 and re-run /qor-audit.
 
 ---
+
+## Failure Entry #402
+
+**Date**: 2026-12-02T23:04:49Z
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 16 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter16.md; ledger Entry #1089)
+**Failure Mode**: HALLUCINATION (a containment primitive that assumes JavaScript case folding equals filesystem name equality)
+
+### What Failed
+Iteration 16 replaced per-site containment checks with one primitive, checkContained, whose canonical step compares the .native realpath of the nearest component with the canonical root using path.win32.relative and a case-folded equality. JavaScript toLowerCase is not NTFS case-insensitivity: U+212A KELVIN SIGN folds to ASCII k in JavaScript but is a distinct NTFS name. A volume-GUID junction (lstat: plain directory) into a sibling directory whose ancestor name differs only by that character passed every step and the post-write re-check, and the write landed outside the workspace (reproduced unelevated). The plan also forbade separate checks while leaving three existing checks (post-install nlink, backup-source host-root rule, receipt-verifier realpath) without a call site, and declared a privileged test row never-skip.
+
+### Why It Failed
+Case-insensitive comparison was added to avoid false refusals and was applied to the security decision itself (the root prefix) rather than only to the part below an already-proven canonical root. Consolidation removed per-site text without re-mapping every removed check to a site and code.
+
+### Pattern to Avoid
+- Compare canonical paths ordinally for the containment prefix; fold case only below the proven canonical root, and only where a folding error stays inside it.
+- Make the primitive return the path it examined and have the site act on exactly that path.
+- When consolidating checks, list every removed check with its new call site and refusal code, and confirm every never-skip test row runs unprivileged on the target host.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V33-V35 as iteration 17 and re-run /qor-audit.
+
+---

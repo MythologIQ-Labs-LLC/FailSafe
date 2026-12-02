@@ -1,273 +1,245 @@
 # AUDIT REPORT
 
-**Date**: 2026-12-02T22:49:08Z
-**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 15, sha256 1a8c8dc740eb50937c132ccdafa500c934e375dc504775d04ef8911d7d99ee47)
-**Baseline**: branch `feat/463-pr2-embedded-consumption`, HEAD f4763fec. The source tree is unchanged since the sealed 58a11e2d. The iteration-15 commit touches only the plan, `pr2-plan-iter14.md` and the plan gate files.
-**Prior**: iteration 14 (70fdc60f..., preserved at `pr2-plan-iter14.md`, which matches), audit VETO #1087 (`AUDIT-PR2-PLAN-iter14.md`, Shadow Genome #400)
+**Date**: 2026-12-02T23:04:49Z
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 16, sha256 07c55a8e6e34b7bb80762d06565654273929b5d224916e6715ff1c4fa60c7c2b)
+**Baseline**: branch `feat/463-pr2-embedded-consumption`, HEAD b6f9923e. The source tree is unchanged since the sealed 58a11e2d. The iteration-16 commit touches only the plan, `pr2-plan-iter15.md` and the plan gate files.
+**Prior**: iteration 15 (1a8c8dc7..., preserved at `pr2-plan-iter15.md`, which matches), audit VETO #1088 (`AUDIT-PR2-PLAN-iter15.md`, Shadow Genome #401)
 **Session**: `2026-12-02T0315-a147ec`
 **Risk Grade**: L3
 **Mode**: solo, fresh-context independent Judge. I did not write the plan or any earlier audit, implementation or seal.
 
 ## Verdict: VETO
 
-Two grounds (V31, V32).
+Three grounds (V33, V34, V35).
 
-Both prior grounds are closed as designs:
-- **V29**: the iteration-15 LD17 design refuses both aliases. I reproduced an 8.3 alias and a `subst` alias on this host. The iteration-14 check passes both; the iteration-15 check refuses both, and a missing `TEMP` refuses too.
-- **V30**: T2.15 (k) is present and feasible.
+The restructuring is the right shape. One primitive, LD18 (line 207), is called at seven sites (S1-S7) before the first mutation, after each mkdir and at step (6a). Per-site checks are forbidden, and one matrix (T2.21) tests it.
 
-The new canonicalization rule stops short of one write path, though. A directory junction whose target is a volume GUID path (`\\?\Volume{...}\...`) can be created by an unprivileged user, including through Node's own `fs.symlinkSync(..., 'junction')`. libuv's `lstat` reports such a junction as a plain directory (`isSymbolicLink()` false), and the JavaScript `fs.realpathSync` does not resolve it. Only `fs.realpathSync.native` does.
+I built a prototype of the primitive in the scratchpad, following the 5-step text literally, and ran it against this host's link forms. It refuses:
+- ordinary junctions, including case-variant spellings;
+- volume-GUID junctions;
+- dangling junctions;
+- hard links;
+- a junction to an 8.3 alias;
+- a volume-GUID junction to an 8.3 alias.
 
-The plan adds a `.native` ancestor check for install destinations (N75), which catches this. It adds no such check for the backup write path. `writePlannedBackup` still relies only on `lstat`-based `makeDirs`/`realDirChain` for `.failsafe/backups/qor-skills/<host>`. I ran the real compiled helpers on this host: the authorized backup files land outside the workspace.
+V31 is closed for every vector the plan names.
 
-Separately, apart from LD17, none of the new `.native` checks has a test. That includes the new N75 check, which is the only defense against this junction class on the install path.
+The primitive's own comparison is defeatable, though:
+- Step (4) and `isWithinOrEqual` decide "same path" by JavaScript Unicode case folding (`path.win32.relative`, which uses `toLowerCase`). NTFS case-insensitivity uses a different rule.
+- A directory whose name differs from a workspace ancestor only by U+212A KELVIN SIGN (which JavaScript folds to ASCII `k`) is a separate NTFS directory, but it folds equal.
+- A volume-GUID junction into such a sibling passes all five steps and the post-mkdir re-check. The write then lands outside the workspace. I reproduced this on this host, unelevated.
+
+The plan's site list also omits checks that it now forbids implementing separately (V34). One matrix row it declares never-skip cannot run without privilege on Windows (V35).
 
 ## Preflight
 
 - **Plan hash and gate**:
-  - The committed plan blob has sha256 1a8c8dc7..., which matches. It contains 0 CR bytes.
-  - `pr2-plan-iter14.md` at HEAD has sha256 70fdc60f..., which matches.
-  - Gate `.qor/gates/2026-12-02T0315-a147ec/plan-iter16.json` records `iteration: 15`, `plan_sha256` 1a8c8dc7... and `supersedes_plan_sha256` 70fdc60f....
-  - Its provenance `payload_sha256` 2698b19a... equals the sha256 of the committed blob, and the committed `plan.json` is byte-identical to it. Numbering by write count is consistent with N69.
+  - The committed plan blob has sha256 07c55a8e..., which matches. It has LF line endings.
+  - `pr2-plan-iter15.md` has sha256 1a8c8dc7..., which matches.
+  - Gate `plan-iter17.json` (numbered by write count, N69) records the iteration-16 plan.
 - **`qor-logic governance-health --profile skill-entry`**: all OK.
 - **Step 0.5**: `cycle_count_escalator.check` and `check_session_total` for the session both returned `None`. Escalation did not fire, so override e0024901 is not needed, and no new override was recorded.
 - **Step 0.6 lints**:
   - `plan_text_consistency_lint --check`: rc 0.
   - Clean, rc 0: `plan_test_lint`, `plan_enumeration_lint`, `plan_signature_widening_caller_lint`, `plan_feature_tdd_lint`, `plan_data_round_trip_lint`, `plan_iteration_status_lint`.
-  - `plan_grep_lint`: rc 0, with the same 8 known false-positive WARNs on the unchanged LD1-LD11 text (line 143 citations). No new WARN.
+  - `plan_grep_lint`: rc 0, with the same 8 known false-positive WARNs on the unchanged LD1-LD11 citations. No new WARN.
 - **`python -m qor.cli verify-ledger --post-anchor --boundary 382`**: post-anchor clean. Only the disclosed pre-anchor residuals remain (#232-#236, #340, #382).
-- **`npm run governance:ledger-fork`** (FailSafe/extension): inspected 1105 entries, no fork reported.
-- **Frozen Qor 0.176.1**:
-  - The wheel `.runtime-cache/qor_logic-0.176.1-py3-none-any.whl` has sha256 dd6eec66..., which equals `runtime-lock.json:55`.
-  - `qor/install.py` writes at `:37`-`:39` and `:43`-`:44`.
-  - Destinations come from `Path(QORLOGIC_PROJECT_DIR)` or `Path.cwd()` (`qor/hosts.py:48-49`) with no `.resolve()`. Receipt paths therefore keep the spelling FailSafe passes, and the receipt-to-authorized comparison is unaffected by the `.native` change.
-- **Host**: Windows 11, Node 24.19.0, unelevated shell. 8.3 generation is active on C: (short names were returned).
+- **`npm run governance:ledger-fork`** (FailSafe/extension): inspected 1106 entries, no fork reported.
+- **Iteration-15 text preserved**: a word-level diff against `pr2-plan-iter15.md` removes only:
+  - the header iteration number;
+  - the cosmetic `<X>:\\inner`;
+  - D3's binding;
+  - two `T2.8-T2.20` ranges, which become `T2.8-T2.21`.
 
-## Prior grounds, verified
+  No requirement, refusal code, test or owner requirement was dropped. These all still stand:
+  - write authorization through the engine for every destination (LD14-LD16);
+  - fail-closed verdict handling (LD5, O1);
+  - `rel` never decides (LD5);
+  - the restore guarantees (LD5, V24).
+- **Host**: Windows 11, Node 24.19.0, unelevated.
+  - `fs.symlinkSync` of type `file` and `dir` returns `EPERM` (no symlink privilege).
+  - Junctions and hard links need no privilege.
+  - 8.3 names are generated on C:.
 
-### V29: closed (LD17); rule incomplete elsewhere (V31)
+## Prototype results (scratchpad `audit16/proto.cjs`, `attack.cjs`, `kelvin.cjs`; workspace `<t>\Desktop\ws`)
 
-LD17 (line 198) now specifies:
-- `os.tmpdir()` read once;
-- both sides canonicalized with `fs.realpathSync.native`;
-- a refusal when either canonicalization throws;
-- comparison with `path.win32.relative`;
-- `mkdtempSync` under the checked canonical value.
-
-The history (line 121) says the same.
-
-I reproduced the alias attack against that design (probe script in the session scratchpad; the workspace was `<base>\LongDirectoryNameForShort`):
-
-| `TEMP`/`TMP` value | Iteration-14 check (`fs.realpathSync`) | Iteration-15 design (`.native`) |
+| Vector | Kind | Result |
 |---|---|---|
-| `...\LONGDI~1\inner` (8.3 alias, obtained at run time with `%~sI`) | passes (would create inside) | `refused:temp-inside-workspace` |
-| `W:\inner` after `subst W: <ws>` (W: verified unused first; the probe removed only its own mapping) | passes (would create inside) | `refused:temp-inside-workspace` |
-| a missing directory | error | refused (`ENOENT` from `.native`) |
+| control file / new-file | file, new-file | pass |
+| (a) file symlink, (b) dir symlink, (e) dangling file symlink | - | `EPERM` (no privilege) |
+| (c) junction; (i) case variant of (c) | new-file | `link-in-chain` |
+| (d) volume-GUID junction (`lstat` dir, not link; JS realpath in-workspace; `.native` outside) | new-file, file, dir | `outside-root` |
+| (e) dangling junction | new-file | `link-in-chain` |
+| (f) hard link to outside file | file | `hardlinked` |
+| (g) junction to 8.3 alias of outside dir | new-file | `link-in-chain` (step 2, not step 4) |
+| (g') volume-GUID junction to 8.3 alias | new-file | `outside-root` |
+| `.claude::$INDEX_ALLOCATION\skills\a.md` | file | `redirected` (fail-safe) |
+| `hl.md:evil` where `hl.md` is hard-linked outside | new-file and file | **pass** (N85) |
+| `NUL`, `CON.txt`, trailing dot or space | new-file, file | pass as absent (N85) |
+| **volume-GUID junction `ws\.failsafe` -> `<t>\De<U+212A>top\ws\.failsafe`** | dir, new-file | **pass, and the post-write re-check passes** (V33) |
+| the same with an ordinal root-prefix comparison | dir, new-file | `redirected` |
 
-The workspace tree was unchanged after all three cases.
-
-T2.18 (a)-(c) (line 292) are feasible and safe for machine state:
-- the short name can be obtained without privilege;
-- `subst` needs no privilege;
-- the plan requires a letter found unused at test time and removal only of a mapping the test created.
-
-The doubled backslash in `<X>:\\inner` is cosmetic.
-
-The canonicalization list in LD15 (line 196) cites the real call sites at HEAD, all reproduced with `grep -n`:
-
-| File | Lines |
-|---|---|
-| `skillBackups.ts` | 36-37 (`hostRootFor`), 47 and 49 (`checkSource`), 136 (`checkStored`), 158 (`checkDestination`), 176 (`verifyRestore`) |
-| `qorHostReceiptVerify.ts` | 49-51 (`loadReceipt`), 79 (per-file) |
-
-For install destinations, the N75 nearest-existing-ancestor rule sits inside `planInstallDestinations`, so it runs at planning and again at step (6a).
-
-The list has no entry for the backup write path. See V31.
-
-### V30: closed
-
-T2.15 (k) (line 289) is specified:
-- a hard-linked existing restore destination (`fs.linkSync`, `nlink` 2; measured `2n` with `{ bigint: true }`) refuses `destination-hardlinked` at `planRestore`;
-- zero evaluations;
-- the host and outside files are unchanged;
-- no privilege is needed;
-- the mutation is recorded.
-
-`planRestore` precedes `authorizeWrites`, so "zero evaluations" holds.
-
-### Notes from iteration 14
-
-- **N70 (adopted, line 197)**: implementable.
-  - `fs.lstatSync(p, { bigint: true })` and `fs.fstatSync(fd, { bigint: true })` on this host gave equal `dev`, `ino` (4503599631370023n), `size` and `mtimeNs` for a regular file.
-  - `fs.constants.O_NOFOLLOW` is `undefined`, so the planned `O_RDONLY` fallback and the comparison with the planned identity are the operative controls.
-  - Treating `ino` `0n` as "not reported" and requiring `size` plus `mtimeNs` is disclosed as weaker.
-  - The receipt verifier's identity comparison also moves to `{ bigint: true }` (line 245, bound 140 lines; the file is 126 today).
-- **N72 (adopted)**:
-  - LD15 step (8) adds the post-install `nlink` check with the code `skill-install-hardlinked-write:<rel>`, which is in LD14's code list.
-  - T2.17 (j) and its mutation are present.
-  - The boundaries (line 19) and Not claimed (line 309) say "detected after the write".
-  - With `{ bigint: true }`, `nlink` is a bigint, and `> 1` compares correctly.
-- **N73**: the consumer-doc disposition (line 268) states both hard-link refusals and the remedy.
-- **N74, N76**: recorded.
-- **N75**: adopted for install destinations only (V31).
-- **N77**: D3 (line 306) binds `AUDIT-PR2-PLAN-iter15.md`. This report is VETO, so iteration 16 must bind its own PASS report.
-- **N59**: documented and unchanged (lines 110, 196, 268, 309). It is still pending owner confirmation and does not block.
+All probe files and junctions were created under `scratchpad\audit16\` and removed. No `subst` mapping was created.
 
 ## Grounds
 
-### V31 (specification-drift, R1): the backup write path is not covered by the `.native` canonicalization, and a volume-GUID junction redirects authorized backup writes outside the workspace
+### V33 (security-l3): the primitive's case-folded comparison passes a redirection into a fold-equal sibling directory outside the workspace
 
-LD15 "Canonicalization" (line 196) says `.native` replaces `fs.realpathSync` in "every realpath containment check the plan relies on". It adds the N75 nearest-ancestor rule for install destinations, because libuv does not report some name-surrogate reparse points as links.
+LD18 step (4) (line 207) has two clauses:
+- `canonNearest` "must lie at or under `canonRoot` (`isWithinOrEqual`)";
+- it "must equal `path.join(canonRoot, <raw relative path>)` (case-folded on `win32`)".
 
-The backup write path has no realpath check at all:
-- LD16 (line 197) keeps today's `writeBackup` body: `makeDirs(workspaceRoot, <backupsRoot>)` and `realDirChain(workspaceRoot, root)` (`skillBackups.ts:84`), then `mkdirOne(dir)` and `writeExclusive`.
-- `makeDirs` and `realDirChain` (`skillBackupFs.ts:12-23`, `:38-48`) decide "real directory" with `lstat` alone.
+`isWithinOrEqual` is `path.win32.relative`, which lower-cases both sides with JavaScript `String.prototype.toLowerCase`. NTFS case-insensitivity compares names through the volume's `$UpCase` table instead.
 
-**Reproduced on this host, unelevated, against the compiled HEAD `out/qorlogic/skillBackupFs.js`:**
-1. `fs.symlinkSync('\\\\?\\Volume{<C: GUID>}\\<path>\\outside', '<ws>\\.failsafe', 'junction')` succeeded without privilege (the GUID came from the read-only `mountvol C:\ /L`).
-2. The junction looked like a plain directory:
-   - `lstat`: `isSymbolicLink()` false, `isDirectory()` true;
-   - `readlinkSync`: `EINVAL`;
-   - `fs.realpathSync`: returned the in-workspace spelling;
-   - `fs.realpathSync.native`: returned `<base>\outside\...`.
-3. The writer helpers followed it:
-   - `makeDirs(ws, '.failsafe\\backups\\qor-skills\\claude')` returned true;
-   - `realDirChain` returned true;
-   - `mkdirOne(<root>\\TS)` returned true;
-   - `writeExclusive(<root>\\TS\\backup.json)` succeeded;
-   - the file landed at `<base>\outside\backups\qor-skills\claude\TS\backup.json`, outside the workspace.
-4. The planned N75 rule applied to the same ancestor reports it outside (`.native` ancestor not under `.native` workspace).
+The two rules disagree. U+212A KELVIN SIGN lower-cases to ASCII `k` in JavaScript, but NTFS upper-cases `k` to U+004B and leaves U+212A unchanged. So `Desktop` and `De<U+212A>top` are two distinct directories, which I measured: both exist side by side. U+212B ANGSTROM SIGN and U+2126 OHM SIGN behave the same way.
 
-So a same-user process that plants such a junction at `.failsafe`, `.failsafe/backups` or `.failsafe/backups/qor-skills` makes the next authorized reinstall:
-- write copies of the receipt-listed skill files, the receipt and `backup.json` into a directory outside the workspace;
-- after `EnforcementEngine` allowed the in-workspace paths (Axiom 2's own JavaScript `fs.realpathSync` sees the same in-workspace spelling).
+**Reproduced on this host, unelevated (`kelvin.cjs`):**
+1. The workspace is `<t>\Desktop\ws`. A same-user process creates `<t>\De<U+212A>top\ws\.failsafe` and the junction `ws\.failsafe` -> `\\?\Volume{<C: GUID>}\...\De<U+212A>top\ws\.failsafe`. Neither step needs privilege, and the GUID comes from the read-only `mountvol`.
+2. The junction is invisible to the link checks: `lstat` reports a directory, not a link, and the JS realpath returns the in-workspace spelling. `.native` returns `...\De<U+212A>top\ws\.failsafe`.
+3. `path.win32.relative(canonRoot, canonNearest)` returns `".failsafe"`, so `isWithinOrEqual` holds. The folded equality also holds.
+4. The prototype returns `ok` for:
+   - S1 `dir` on `.failsafe`;
+   - `new-file` on `.failsafe\backups\qor-skills\claude`;
+   - `new-file` on `...\TS\backup.json`.
+5. After `mkdirSync` and an exclusive write, the post-write re-check (`file`) also returns `ok`. The file exists only under `De<U+212A>top`, outside the workspace.
+6. With the root prefix compared ordinally (exact code units) and only the remainder folded, all three checks refuse `redirected`.
 
-This is the threat class of V23 (links in the chain) and V26 (hard links), which this plan treats as grounds. It contradicts R1/R2 (line 175): no write outside the workspace except VS Code state or a private `mkdtemp`.
+This is the V31 vector, which iteration 16 exists to close, defeated by a one-character directory name. It needs a `k` (or `a` with ring, or omega) in some workspace ancestor whose parent the user can write. Common examples are `C:\Users\<me>\Desktop\...` and `<drive>:\work\...` (Authenticated Users may create folders at a volume root).
 
-The install path is covered by N75. Restore is covered: `hostRootFor` and `checkDestination` resolve the parent with `.native`, and `makeDirs(hostRoot, ...)` then creates only below a canonical host root.
+The same folding applies at every S1-S6 site and in `within` (`qorHostReceiptVerify.ts:29`), which `loadReceipt` and the post-install `verifyEntry` use. The outcome is the one R1 forbids: authorized backup files, restore temporaries or the installer's writes land outside the workspace. S7 is unaffected, because there a folding false positive only refuses.
+
+A second, related gap is in steps (1)-(2). Components are built as `path.join(root, part...)` from the root's spelling. The site, however, acts on the raw `target` string. For workspace-controlled absolute targets (the receipt-listed backup sources), step (1) folds `<ws-ancestor-with-U+212A>\...` into a valid relative path. The primitive then examines the in-workspace object while the site may open the outside one. N70's planned-identity comparison would refuse that read, but the primitive must not rely on its caller to detect that it checked a different path.
 
 Required:
-1. **LD15 "Canonicalization" (line 196) and LD16 (line 197)**: apply the N75 rule to the backup directory.
-   - In `planBackup`, and again in `writePlannedBackup`'s pre-pass before the first `mkdir`, the nearest existing ancestor of `plan.dir` must have a `fs.realpathSync.native` value at or under `fs.realpathSync.native(workspaceRoot)`. Otherwise refuse with a backup code, for example `skill-backup-refused:backup-dir-linked`, and add the code to LD14's list (line 195).
-   - After `mkdirOne(dir)` creates the fresh directory, re-check `.native(dir)` under the canonical workspace before the first file write. This narrows the window to the disclosed TOCTOU.
-   - A canonicalization error refuses, and nothing is created.
-2. **T2.16 (line 290)** adds case (g), on `win32`:
-   - a volume-GUID junction at `.failsafe` (or `.failsafe/backups`) pointing outside the workspace;
-   - the GUID read with `mountvol <drive>\ /L`, the junction created with `fs.symlinkSync(<\\?\Volume{...}\...>, p, 'junction')` (no privilege);
-   - it refuses with the new code, with zero spawns, nothing created outside the workspace, and the outside directory unchanged;
-   - it skips with a recorded reason only when not on `win32` (POSIX `lstat` reports every symlink) or when `mountvol` yields no volume name;
-   - record the mutation "remove the backup `.native` ancestor check" failing.
-3. **The boundaries (line 19) or Not claimed (line 309)**: say that redirection of the backup directory by a link created after that re-check falls under the declared TOCTOU limitation.
+1. **LD18 step (4) (line 207)**:
+   - `canonNearest` must equal `canonRoot` or begin with `canonRoot + sep` by **ordinal** (exact code unit) comparison. Both values come from `GetFinalPathNameByHandle` for the same objects, so the root's spelling is stable.
+   - Only the remainder below `canonRoot` may be compared case-insensitively. A folding difference there stays inside the root.
+   - `isWithinOrEqual` as used for containment (S1-S6) is defined ordinally on the canonical prefix.
+   - The folded form survives only in S7's inverse check, where a false "inside" refuses.
+2. **LD18 steps (1)-(2)**: the primitive returns the normalized path it examined (`path.join(root, rel)`), and every site performs its read or mutation on that path. Alternatively, step (1) refuses a target whose prefix is not `root` by ordinal comparison.
+3. **`within` (`qorHostReceiptVerify.ts:29`)**, used by `loadReceipt` and `verifyEntry`: route it through the ordinal rule, or state why it is exempt (see V34 (c)).
+4. **T2.21 (line 305)** adds vector (j), a fold-equivalent sibling (a U+212A spelling of a workspace ancestor, created under the test's temp root):
+   - reached through a volume-GUID junction at S1-S6;
+   - an S2 source row whose receipt-listed path is spelled through that ancestor;
+   - a recorded mutation, "case-folded root-prefix comparison in step (4)", that turns those rows red;
+   - a skip only off `win32`, when `mountvol` yields no volume name, or when the volume rejects the name (recorded).
 
-### V32 (coverage-gap): the new `.native` checks outside LD17, including the N75 install-ancestor check, have no test and no mutation
+### V34 (specification-drift): LD18's call-site list and code table omit checks that it forbids implementing separately
 
-Iteration 15 introduces three things outside LD17:
-- a new refusal condition for install destinations: the N75 `.native` nearest-ancestor check, reusing the code `destination-parent-linked`;
-- `.native` canonicalization in `hostRootFor`, `checkSource`, `checkStored`, `checkDestination`, `verifyRestore`, `loadReceipt` and the receipt per-file check;
-- the history (line 121) presents both as part of the V29 remedy.
+History line 127 and LD18 say that the per-site containment texts remain "only as the list of call sites, the ordering and the refusal codes, and nothing in them may be implemented as a separate check". They also say that `realDirChain` and "the per-site `nlink` and `.native` checks are removed in favour of the primitive". Three existing checks then have no site:
 
-Only LD17 gets a test: T2.18 (a)-(c) and the mutation "`fs.realpathSync` in place of `.native`". No case in T2.15, T2.16, T2.17 or T2.20 exercises a path that the JavaScript realpath and `.native` resolve differently.
+- **(a) Post-install check (LD15 step (8), line 204, N72)**:
+  - It `lstat`s every receipt-listed file and the receipt, and fails with `skill-install-hardlinked-write:<rel>`.
+  - S3 and S4 list only "at planning and at step (6a)".
+  - The code table maps S3 `hardlinked` to `destination-hardlinked:<rel>`, and has no post-install entry for `hardlinked` or for any other reason.
+  - T2.21 keeps T2.17 (j) as "the post-write row of (f) at S3" expecting `skill-install-hardlinked-write`.
 
-So the mutation "`fs.realpathSync` in place of `.native`" survives every planned test at every site except LD17, and so does "remove the N75 ancestor check".
-
-This is the discipline the plan applies to every other new refusal since iteration 12, and the one V30 enforced: a named case plus a recorded mutation. It matters here because the N75 check is the only control against the junction class shown in V31 on the install path:
-- `realDirChain` passes such a junction;
-- the Python child follows it;
-- the receipt verifier would see the outside path only after the write.
+  An implementer must either delete the N72 detection or write the separate `nlink` check that LD18 forbids.
+- **(b) Backup-source host-root containment (LD5 line 157, `checkSource`, today `skillBackups.ts:47`)**:
+  - LD18 fixes `root` as the raw workspace root "at every site", so the primitive cannot refuse a receipt-listed source that is inside the workspace but outside the host base.
+  - The table still maps S2 `outside-root`/`redirected` to `outside-host-root`.
+  - If the host-root test goes, a planted receipt listing `<ws>\src\x` passes. Its backup `rel` (relative to the host root) becomes `../src/x`, so the backup destination `path.join(dir, rel)` leaves `plan.dir`. It stays inside the workspace and is evaluated by the engine, which is why this is not a security ground.
+- **(c) The receipt verifier's realpath containment**:
+  - `loadReceipt` (`qorHostReceiptVerify.ts:49-51`) and `verifyEntry` (`:79-80`) do realpath containment, which Affected Files line 256 says becomes `.native`.
+  - LD18 removes per-site `.native` checks "in favour of the primitive" but names no S-site for these reads.
 
 Required:
-1. **T2.17 (line 291)** adds case (k), on `win32`:
-   - a volume-GUID junction at `.claude/skills` pointing to a directory outside the workspace (created as in V31, no privilege);
-   - it refuses `skill-install-refused:destination-parent-linked:<rel>` with zero evaluations and zero spawns, and the outside directory is unchanged;
-   - the same junction planted by the gate during an install evaluation on the (h) fixture refuses at step (6a);
-   - record the mutations "remove the N75 `.native` ancestor check" and "`fs.realpathSync` in place of `.native` in that check" failing.
-2. **T2.15 (line 289)** adds case (l):
-   - a verified backup with a volume-GUID junction at `.claude/skills` pointing outside the host root;
-   - `planRestore` refuses (`destination-outside-host-root`), with zero evaluations and the outside directory unchanged;
-   - record the mutation "`fs.realpathSync` in place of `.native` in `checkDestination`" failing.
-3. **Skip policy**: the same as V31 (only off `win32`, or with no volume name), recorded in the implement record.
+1. Add a post-install call point to S3/S4: kind `file`, on each receipt-listed path and the receipt, after `verifyHostInstallReceipt`. Map its codes, for example `hardlinked` -> `skill-install-hardlinked-write:<rel>`, and every other reason to a stated code added to LD14.
+2. Give S2 sources, and S5/S6 for consistency, a stated sub-root rule. Either:
+   - the primitive takes an optional `scope` (the host base or the backup directory) whose raw relative path must not leave it, with `outside-root` meaning outside that scope; or
+   - LD18 states that the lexical host-root test stays as a non-link check.
 
-## Other paths re-examined (no ground)
+   Either way, state that backup `rel` is computed from the examined path relative to the raw host root.
+3. State the disposition of `loadReceipt` and `verifyEntry`: primitive calls with `root` = workspace, or explicitly exempt read-side checks that keep `.native` and the V33 ordinal rule.
 
-- **UNC and `\\?\` paths**:
-  - libuv's `realpath.native` strips `\\?\` and turns `\\?\UNC\` into `\\server\share`, and both sides of every comparison are canonicalized the same way.
-  - Raw-path checks (`realDirChain`, `path.relative(workspaceRoot, dir)`) compare raw with raw.
-  - A `\\server\share` `TEMP` against a mapped-drive workspace on the same share canonicalizes to the same UNC form and is refused.
-- **Mapped network drives and `subst`**:
-  - The check resolves both to the target. Containment stays sound.
-  - The functional effect on restore is N78.
-- **Volume mount points**:
-  - A real volume mount point inside the workspace, or a junction to `\??\Volume{...}`, is reported by libuv as a directory (V31).
-  - `.native` resolves it to the target volume's drive-letter path. Where the volume has no drive letter, `.native` fails, and the plan refuses on canonicalization failure.
-  - Covered for install (N75) and restore; not for backup (V31).
-- **Junction to another volume**:
-  - Plain junctions are reported as links by libuv (measured: `isSymbolicLink()` true for a `C:\...` target), so `realDirChain` refuses them.
-  - `.native` across drives makes `path.relative` absolute, which is outside.
-- **Case and Unicode normalization**:
-  - `path.win32.relative` and `within` fold case with `toLowerCase`, and `.native` returns on-disk names on both sides, so the workspace prefix is byte-identical.
-  - NTFS does not normalize Unicode, and both sides come from the same directory entries.
-  - The worst outcome of a folding difference is a false refusal, never a pass. darwin stays as N61.
-- **`realpath.native` on dangling links**: it throws `ENOENT`, and the plan refuses on canonicalization failure.
-  - In `loadReceipt`, `ENOENT` maps to `install-receipt-missing`, so a dangling receipt link skips the backup. The install plan then refuses that receipt path as `destination-not-a-file`, because it is present to `lstatOrAbsent` and not a regular file.
-  - A dangling junction in the chain is refused by `realDirChain` before any `.native` call.
-- **Writes before authorization**: every iteration-15 addition is read-only:
-  - `.native` calls;
-  - the planned identity;
-  - the post-install `lstat`;
-  - the LD17 pre-check.
+### V35 (coverage-gap): T2.21 declares vector (b) never-skip on `win32`, but a directory symlink needs privilege
 
-  LD17 calls `mkdtempSync` only after the check. No new path writes before authorization. V31 is a redirect after authorization, not a write before it.
-- **Receipt comparison**: Python writes receipt paths from `QORLOGIC_PROJECT_DIR`/`cwd` without resolving them, so `unauthorizedWrite`'s raw `destinationKey` comparison is unaffected by `.native`.
+T2.21 (line 305) says "(b), (c), (f) and (i) never skip on `win32`".
 
-## Owner-visible behavior change (N59): flagged, not blocking
+Vector (b) is "a directory symlink at a chain component". On this host, unelevated, `fs.symlinkSync(out, p, 'dir')` returns `EPERM`, just as `file` symlinks do, and the plan already lets those skip for (a) and (e). Only junctions are creatable without privilege.
 
-In enforce mode, every skill install needs an active intent covering the host base directory, first installs included. A reinstall over a receipt also needs `.failsafe/backups/qor-skills` in scope.
+As written, the matrix fails on the development host, so D4's "`npm run test:node` 0 failures" (line 319) is unreachable. The implementer would have to deviate from the plan.
 
-It is documented at plan lines 110, 196, 268 and 309. Owner confirmation is still pending, and the verdict does not depend on it.
+Required: let (b) skip on `win32` when `fs.symlinkSync(..., 'dir')` returns `EPERM`, recorded like (a), with (c) as the junction row that never skips. Alternatively, define (b) on `win32` as a junction and say so.
 
-## Other acceptance criteria
+## Verified (no ground)
 
-- **Iteration-14 text preserved**: a word-level diff against `pr2-plan-iter14.md` removes only words that iteration 15 replaces:
-  - the header;
-  - the boundaries residual;
-  - LD14's code list;
-  - LD17's `fs.realpathSync` wording;
-  - D3's binding;
-  - Not claimed.
+- **Coverage M1-M13 -> S1-S7**:
 
-  No requirement, refusal code or test was dropped.
-- **Razor**:
-  - `qorHostReceiptVerify.ts` (126) gets a 140-line bound.
-  - The other bounds are unchanged.
-  - `governedSkillInstall.ts` (at most 150) now also carries N75 and N72. It is tight but feasible, and N76 stands.
-- **FEATURE_INDEX**: no row change is needed. The FX711 descriptor covers the temp refusal, and the T2.16 and T2.17 descriptors hold.
-- **Docs**: `qor-logic-consumer.md` (N59, N73) and `SUBSTRATE_MODULES.md` (N67) are listed. N67's "always refuses" is now true for alias spellings.
-- **D3**: binds `AUDIT-PR2-PLAN-iter15.md`.
+  | Inventory | Sites |
+  |---|---|
+  | M1 | S1 + S2 |
+  | M2 | S3 + S4 |
+  | M3 | S5, with its reads S6 |
+  | M4 | the temporary sibling under S5's post-mkdir re-check |
+  | M5 | S7 |
+
+  M6-M13 make no workspace write or only R2 writes. No write path skips the primitive, apart from V34's three omissions.
+- **Placement**:
+  - S1: post-mkdir after `makeDirs(<backups root>)` and after `mkdirOne(dir)`.
+  - S2: after each nested `makeDirs`.
+  - S5: after `makeDirs(hostRoot, ...)` and before the temporary file.
+  - Step (6a): before the spawn.
+  - S7: the inverse use, with `canonical` and `isWithinOrEqual` only, read once and checked before `mkdtempSync`.
+
+  All are consistent with LD15-LD17 and R1-R3.
+- **Algorithm otherwise**:
+  - Steps (1)-(3) and the existence rule (only `ENOENT` means absent) are complete for the link forms libuv reports.
+  - Step (4) on the nearest present component covers every ancestor redirection, because `.native` resolves the whole chain.
+  - A junction on or above the root is absorbed by `canonical(root)` and stays fail-safe, with N78 as the functional effect.
+  - A mount point to a volume without a drive letter makes `.native` throw, so it refuses `canonicalization-failed`.
+  - A `\\?\`-spelled target against a drive-letter root is absolute relative to the root, so it refuses `outside-root`.
+  - UNC roots canonicalize to the same `\\server\share` form on both sides.
+  - NFC/NFD and Turkish dotless or dotted i can only cause false refusals here (NTFS-equal but JS-different), never a pass. Only the reverse direction (JS-equal but NTFS-distinct) is V33.
+- **TOCTOU honesty**: the boundaries (line 19) and Not claimed (line 321) state the remaining window after a site's last check. The `O_EXCL` final-component behavior narrows it as described.
+- **T2.21**:
+  - Rows (c), (d), (e)-junction, (f), (g), (h) and (i) are feasible unelevated, apart from V35.
+  - Skips are justified and recorded.
+  - Prior cases preserved as rows: T2.15 (k), T2.17 (g)-(i), T2.18 (a)-(c), and the auditor's T2.16 (g), T2.17 (k) and T2.15 (l).
+  - T2.17 (j) is kept, subject to V34 (a).
+  - The red-first claim (the (d) row at S1 writes `backup.json` outside at 58a11e2d) matches the iteration-15 measurement.
+  - Each named mutation turns several rows red. The first does so through its (d) rows; see N83 for its other rows.
+- **Machine-state rule for tests (line 131)**: the free-letter rule now includes `net use` (N81), and tests remove only what they created.
+- **LD14 additions**: the new codes (`backup-dir-linked`, `backup-dir-redirected`, `destination-redirected`, `stored-hardlinked`, `canonicalization-failed:<rel>`, `stat-failed:<rel>`) are listed. N79's distinct S7 code `temp-canonicalization-failed` is in the table.
+- **Razor**: my prototype is 55 lines, against the 140-line bound for `containment.ts`. `skillBackupPlan.ts` is raised to 150 (N76). Removing `realDirChain` and the per-site checks shrinks the other files.
+- **FEATURE_INDEX**: a NEW containment-primitive row is present (line 358).
+- **Docs**: the N78 sentence and the LD18 codes are in the `qor-logic-consumer.md` disposition (line 279).
+- **D3** binds `AUDIT-PR2-PLAN-iter16.md` (line 318). This report is a VETO, so iteration 17 must bind its own PASS report.
+- **N59**: documented at lines 110, 204, 279 and 321. It is still pending owner confirmation and does not block.
 
 ## Notes (non-blocking)
 
-- **N78**:
-  - Because the restore host root is now `.native`-canonical, a workspace opened through a `subst` or mapped drive letter or an 8.3 spelling gets restore destinations in the target spelling. Axiom 2 then BLOCKs them against VS Code's workspace root in enforce mode.
-  - Install and backup are unaffected, because they use raw `workspaceRoot` paths.
-  - This fails safe and extends N43. Mention it in `qor-logic-consumer.md`.
-- **N79**: on a filesystem whose redirector does not support `GetFinalPathNameByHandle` (some RAM-disk and network providers), `.native` throws.
-  - Install, backup, restore and the secret scan then refuse.
-  - On a first install the refusal reads `destination-parent-linked`, which is misleading.
-  - Consider a distinct `canonicalization-failed` reason, or document it.
-- **N80**: on restore, `verifyRestore` checks the backup directory chain with `lstat` (`realDirChain`, line 170). A volume-GUID junction there makes restore read stored files from outside the workspace.
-  - Reads are digest-bound to a `backup.json` that would also be outside, and they are written only after evaluation and the modal confirmation, so the read adds no capability beyond the N19 boundary.
-  - Applying the V31 ancestor check to `dir` in `verifyRestore` would be cheap.
-- **N81**: T2.18 (b) should also treat a letter listed by `net use` (a remembered but disconnected mapping) as in use. `fs.existsSync('X:\\')` misses those. This is harmless under the plan's remove-only-what-you-created rule.
-- **N82**: `legacyInstalls.ts:97` (`fs.realpathSync` of the host base) is read-only classification and is not on the canonicalization list. That is acceptable. Note it so that the implementer does not add it to the containment set by accident, or adds it consistently.
-- **N61-N63, N65, N74, N76**: unchanged.
+- **N83**: the T2.21 mutation list says "`fs.realpathSync` in place of `.native`" turns the (g) and (h) rows at S1-S6 red. Those rows are ordinary junctions (to an 8.3 or `subst` spelling), and step (2) refuses them `link-in-chain` before step (4) runs. I measured this for (g).
+  - To make the rows exercise canonicalization, use a volume-GUID junction whose path is spelled through the 8.3 alias. I measured that this refuses `outside-root`.
+  - A `subst` letter cannot appear inside a volume-GUID path, so declare (h) at S1-S6 equal to (c), or not applicable.
+  - The mutation still turns the (d) rows and S7 (g)/(h) red.
+- **N84**: `makeDirs` creates several levels in one call (`skillBackupFs.ts:38-48`). "Again immediately after every directory the site itself creates" therefore needs either a per-level callback into the primitive or one level per call. State which.
+- **N85**: the primitive passes these Windows name forms:
+  - `x:stream`, including on a hard-linked base file (measured). The `nlink` check never looks at a stream's base file.
+  - Reserved device names (`NUL` passes as absent).
+  - Trailing dots or spaces.
+
+  `relIsSafe` (`skillBackups.ts:123-126`) admits `:` after the first character. A planted backup that hosts a stream on a directory could make restore's temporary `writeExclusive` create a stream on a hard-linked outside file before `renameSync` fails, after evaluation and the modal confirmation. The effect is transient, but cheap to close: on `win32`, refuse any component below `root` that contains `:`, ends in `.` or a space, or is a reserved device name.
+- **N86**: three wording or behavior points.
+  - S3 says "`file` when present, else checked as absent", but the kind is chosen before the call. Say `file`; an absent target returns `exists: false`.
+  - A `dir`-kind target that is a regular file refuses `link-in-chain`; `not-a-directory` would be more accurate.
+  - `sameDestinationSet` at (6a) ignores a change in `exists` (absent at planning, a regular file at (6a)). Consider comparing it.
+- **N87**: on POSIX, `path.relative` resolves `..` lexically, while the kernel resolves it after following symlinks. Every target is `path.join`-normalized except the raw receipt-listed source strings, so V33 required action 2 (sites use the examined path) also closes this.
+- **N61-N63, N65, N74, N76, N78-N82**: unchanged.
 
 ## Machine state
 
-- I created one temporary `subst W:` mapping, after verifying that W: was absent from `subst`, `Get-PSDrive` and `net use`, and removed it in `finally`.
-- `subst` before and after lists only the owner's `Q:`, which I did not touch.
-- The junctions, hard link and files were created only under the session scratchpad, and the junctions were removed.
-- Environment changes were process-local. No registry, 8.3 or system setting was changed.
+| | Before | After |
+|---|---|---|
+| `subst` | `Q:` -> `...\scratchpad\vmstage` (the owner's) | the same; not touched |
+| `Get-PSDrive` (FileSystem) | C, D, Q | the same |
+| `net use` | no entries | no entries |
+
+- No `subst` or `net use` mapping was created.
+- The probe junctions, hard links and directories were created only under `scratchpad\audit16\t` and `\k`, and both trees were removed.
+- `vmstage` was not touched.
+- No environment, registry, 8.3 or system setting was changed.
 
 ## Disposition
 
-VETO. Amend V31 and V32 as iteration 16, rebind D3 to `AUDIT-PR2-PLAN-iter16.md`, and re-run /qor-audit. The Judge made no push, comment, implementation, plan edit or source edit.
+VETO. Amend V33-V35 as iteration 17, rebind D3 to `AUDIT-PR2-PLAN-iter17.md`, and re-run /qor-audit. The Judge made no push, comment, implementation, plan edit or source edit.
