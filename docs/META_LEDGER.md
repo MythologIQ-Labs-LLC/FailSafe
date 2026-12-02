@@ -38394,3 +38394,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for the #682 shared MCP admission correction plan iteration 1, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted; the owner reports a GitHub Codex review of #682 with no major findings, not re-verified here). Audited against main d851947c and the installed MCP SDK 1.32.0: every source, SDK, lockfile and FEATURE_INDEX citation reproduces (the 5 plan_grep_lint WARNs are false positives); candidate hash d0ff58c4 LF-normalized verified; the scope split (no Qortara adapter, routing, hosted transport or catalog pins) and the ledger coordination (a1922f6b precedent) are legitimate. V1 (security-l3): LD6 passes the same mutable args reference through the async authorizeCall hook to callTool, so authorized and dispatched arguments can differ (pilot: immutable admitted arguments). V2 (specification-drift): new default deadlines (15/10/10/30 s) tighten Bicameral and Open Design below the SDK's 60 s default without evidence, contradicting LD7. V3 (specification-drift): LD9/D2 require all 16 ported cases red on baseline while line 21 records 6 pass; the pilot's six Codex probes are unmapped. V4 (coverage-gap): no-fixed-sleep rule absent, slow fixture behaviours undefined, slow-list unused, no real-SDK initialize-phase or list-deadline case. V5 (infrastructure-mismatch): FX1003 contract citations McpClientHost.ts:44-46 and :193 in bicameral.md and open-design.md will break; those files are not in Affected Files. V6 (infrastructure-mismatch): the Open Design case duplicates the existing FX806 test (OpenDesignMcpClient.test.ts:201-212) and is filed under FX722. Notes N1-N9. verify-ledger post-anchor clean; ledger-fork not run (no node_modules in this worktree). Ledger coordination: if #463 PR-2 merges first, this entry is re-chained by this lane. Required: amend plan text and re-run /qor-audit as iteration 2. No commit, push, dispatch or plan edit by the Judge.
 
 ---
+
+### Entry #1051: GATE TRIBUNAL - plan-v610-682-mcp-admission (iteration 2) PASS
+
+**Timestamp**: 2026-12-02T04:56:50Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0439-1cb474`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-682-mcp-admission.md` (iteration 2, sha256 4b9dd2a5e0d16be6b7ef3bfccc2656e1db649947ef5a83cd07b4538467a50fcb, committed at 37729c0b; supersedes iteration 1 VETO #1050)
+**Report**: `.failsafe/governance/evidence/issue-682/AUDIT-PLAN-iter2.md` (Content Hash = SHA256, LF-normalized; staging copy identical)
+**Gate**: `.qor/gates/2026-12-02T0439-1cb474/audit-iter2.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `b189cdffce6eecca08775f33d4ef4087f0fe6cfad187bf62e9ba8b446eaa9c62`
+**Previous Hash**: `4ea42dd773192432561c9e05c3dba6c2c48ce0a68f6d064029dc84d1343b0323`
+**Chain Hash (Merkle seal)**: `7591d2597c9ded9a2ee5b991672b24ba4f82939693d94ea3b1ae7bd032106d77`
+
+**Decision**: GATE TRIBUNAL PASS for the #682 shared MCP admission correction plan iteration 2, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). All six iteration-1 grounds closed and verified against main d851947c and the locked MCP SDK 1.32.0: V1 one deep-frozen structuredClone snapshot taken synchronously before authorizeCall is the only value given to the hook and to callTool (SDK adds _meta by spread, never mutates params; QST-32 mutation case); V2 legacy consumers keep the SDK default 60000 ms (protocol.js:12, :744) for connect, list and call, shorter deadlines strict-only (QST-35a); V3 candidate harness re-run: original (LF sha equal to d851947c McpClientHost.ts) 6 pass / 10 fail with A1-A7, A9-A11 red and A8, A12-A16 green, candidate 16/16, matching LD9, six pilot behaviours mapped; V4 no-fixed-sleep rule, release-file holds, three new real-SDK cases; V5 FX1003 anchor check is a substring within L-3..M+2, the callRaw prefix holds in v6.0.8 and in a one-line new signature, open-design.md:116 unaffected; V6 FX806 test at OpenDesignMcpClient.test.ts:201 extended, FEATURE_INDEX 1029/1051 reproduce. Notes N10 mcp/README.md drift (Files list, 220 LoC line, teardown prose), N11 ported A4/A11 fake must chain onclose as the SDK does, N12 single-line signature for the FX1003 anchor, N13 no strict-default deadline case, N14 probe enumeration not re-queried, N15 ledger-fork not run. verify-ledger post-anchor clean. Ledger coordination: if #463 PR-2 merges first, this entry is re-chained by this lane. Next: /qor-implement. No commit, push, dispatch or plan edit by the Judge.
+
+---
