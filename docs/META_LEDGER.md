@@ -39247,3 +39247,24 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Independent L3 audit of #463 PR-2 plan iteration 18 at HEAD 7d3db883 (source unchanged): VETO, one ground. V36 and V37 are closed: restore destinations, makeDirs base, temp sibling and rename derive from the raw host base and every site acts on the returned path (hostRootFor removed); the win32 ASCII-insensitive raw prefix cannot be exploited (separator required, non-ASCII ordinal, a case-sensitive-parent twin is never read because the site acts on the root-spelled examined path, step (4) stays ordinal); rebase (ii) fails closed on any canonicalization failure with the existing codes ((q3) measured after removing a test subst); the ordinal remainder refuses the case-twin attack (row (o)) and a user-made .Claude (row (r)) with case-mismatch, the standard layout passes, onDisk cannot leak an outside path. V38 (coverage-gap): mutation M10 names the (p1) rows and the (q1) rows, but with the raw prefix compared ordinally the (p1) targets keep the root's own spelling and the (q1) receipts are accepted by rebase (ii), so every named row stays green and N90's rule (a named row that stays green fails the mutation check) cannot be satisfied; only an absent-file case-variant receipt row turns red. Notes N93-N96. N59 owner-pending, not blocking. Lints clean except the 8 known plan_grep_lint false positives; verify-ledger post-anchor clean; ledger-fork 1108 entries, no fork. Step 0.5 checks returned None; override e0024901 not needed and no new override recorded. Machine state: one subst W: created after free-letter checks and removed in finally; owner's Q: untouched; probe trees and case-sensitive directories under scratchpad audit18 removed. No push, comment, implementation, plan or source edit by the Judge.
 
 ---
+
+### Entry #1092: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 19) VETO
+
+**Timestamp**: 2026-12-02T23:48:56Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 19, sha256 511031f01dcabf082acdbbaaea4f7cb062ade1234b90ecae04f5f38b53d6c525)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter19.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter19.json` (singleton `audit.json`; findings coverage-gap, specification-drift)
+**Shadow Genome**: Failure Entry #405
+
+**Content Hash**: `e7f7008b8768928f77a9b3aa2117ec91e6aa11d225dc35357b5317d615e1629a`
+**Previous Hash**: `d15ff6d9e65a3d8c0b0c56dca642ee7a0a3bd1b9e900cab0231dbbcc7f77b14d`
+**Chain Hash (Merkle seal)**: `e4cde195fb66af6fa49c892999cc4eb15ee986573187680257ace4c5b984583c`
+
+**Decision**: Independent L3 audit of #463 PR-2 plan iteration 19 at HEAD fd6b554f (source unchanged): VETO, one ground. V38 re-targeting holds at S2 source: (q1a) absent case-variant receipt entry is skipped under the spec and refuses outside-host-root under M10. N93 holds: the rebase (ii) old-remainder check refuses an old spelling crossing an in-root junction through junction, subst, nested subst/junction chains, in-root loop junctions, \?\ and \?\Volume spellings, and M14 lets row (t) through. V39 (coverage-gap/specification-drift): S3/S4-post runs after verifyHostInstallReceipt succeeds, but since iteration 17 verifyEntry and loadReceipt run the same primitive with the same kind and scope on the same paths and map every refusal (and an absent entry) to install-receipt-integrity-failed, which installHost and runHosts return first; every skill-install-*-write containment code is therefore unreachable through installHost and ingest, so T2.17 (j), the (c), (j), (t) and (q1b) S3/S4-post rows expect codes the flow cannot produce, and (q1b) stays green under M10 (V38 recurs). Missed by audits #1090 and #1091. Fix: run S3/S4-post before verifyHostInstallReceipt, or declare verifyHostInstallReceipt the post-install check and restate the rows and M10. Notes N97 (no root-equal ancestor case unspecified; read as pass it reopens N93), N98, N99. containment.ts 170 disclosed and plausible. N59 owner-pending, not blocking. Lints clean except the 8 known plan_grep_lint false positives; verify-ledger post-anchor clean; ledger-fork 1109 entries, no fork. Step 0.5 checks returned None; override e0024901 not needed and no new override recorded. Machine state: subst W: created after free-letter checks, remapped once, removed in finally; owner's Q: untouched; probe trees under scratchpad audit19 removed. No push, comment, implementation, plan or source edit by the Judge.
+
+---

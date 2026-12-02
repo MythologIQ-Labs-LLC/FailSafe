@@ -4687,3 +4687,24 @@ The mutation list was written from the intent of each rule, not from which rows 
 None by the Judge, who may not edit plans. Required: re-target or remove M10 (and the redundant raw fold) as iteration 19 and re-run /qor-audit.
 
 ---
+
+## Failure Entry #405
+
+**Date**: 2026-12-02T23:48:56Z
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 19 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter19.md; ledger Entry #1092)
+**Failure Mode**: GHOST_PATH (refusal codes and test rows for a check that an earlier check on the same paths always pre-empts)
+
+### What Failed
+The post-install containment call point (S3/S4-post) was placed after verifyHostInstallReceipt succeeds, while verifyHostInstallReceipt itself was changed to run the same containment primitive, with the same kind and scope, on the same receipt-listed paths and to map every refusal to install-receipt-integrity-failed. Every skill-install-*-write code became unreachable, the rows expecting them (including the post-install hard link row) cannot pass, and a mutation row named for the absent-file case stays green.
+
+### Why It Failed
+Each change was verified locally (the code was mapped, the primitive was called) without walking the end-to-end call order to confirm that the new code can be emitted before an earlier check returns.
+
+### Pattern to Avoid
+- For every new refusal code, trace the caller's sequence and confirm no earlier step refuses the same condition first.
+- When two call points apply the same primitive to the same inputs, keep one, or order them so the specific one runs first.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: reorder or consolidate the post-install check as iteration 20 and re-run /qor-audit.
+
+---
