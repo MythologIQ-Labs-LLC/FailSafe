@@ -1,0 +1,41 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-03T1705-beec03",
+  "ts": "2026-12-03T19:26:12Z",
+  "files_touched": [
+    ".gitignore",
+    "tools/governance/README.md",
+    "tools/governance/ssdf_governance_emit.py",
+    "tools/governance/ssdf_source_binding.py",
+    "tools/governance/test_ssdf_governance_emit.py",
+    "tools/governance/test_ssdf_governance_emit_state.py",
+    ".failsafe/governance/evidence/issue-699/mutants699.py",
+    "docs/GOVERNANCE_INDEX.md"
+  ],
+  "commits": [
+    "688a9417abe159fbf82680ea6eadd3e1f50b41b4",
+    "eb11d4d5",
+    "58a5fe7a"
+  ],
+  "test_summary": {
+    "command": "python -X pycache_prefix=\"$(mktemp -d)\" -m unittest discover -s tools/governance -p \"test_ssdf_governance_emit*.py\" -v",
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0,
+    "full_gate": "13 Phase 2 tests red first; mutants M1-M18 killed by named killers; test:node 1283 (1267 pass, 5 fail = main's set); vscode-test 6263 passing 4 failing (subset of main's 5); compile and lint exit 0"
+  },
+  "source_revision": "688a9417abe159fbf82680ea6eadd3e1f50b41b4",
+  "audited_source_revision": "3ebd06cb9d5d069b77fe17fb0c2710cc72179170",
+  "plan_sha256": "2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31",
+  "report_path": ".failsafe/governance/evidence/issue-699/IMPLEMENTATION.md",
+  "report_content_hash": "656bfebafae5bc7a3f2d6ee29e6ede9a6fdb28c0dfd7042d967d5daed835e0d8",
+  "delivery_status": "implemented; not sealed, pushed or merged",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-03T19:26:12Z"
+  }
+}

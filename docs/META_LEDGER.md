@@ -38659,3 +38659,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL PASS for the recovered #699 SSDF emitter plan iteration 5, by a fresh-context independent Judge (solo, codex-plugin shortfall emitted). V8 closed: the no-bytecode claim is narrowed to the emitter run as a script and the binding module everywhere, and LD16 redirects the cache with -X pycache_prefix=<fresh mktemp directory> for every local test, red-run, mutation and seal-replay command, passed to every emitter child through _xprefix(); the seal-time run keeps python -I. Judge probes on this host: -I with -X keeps safe_path True and sets the prefix; a matching-header .pyc planted at cache_from_source under the prefix is executed by a child given the parent's prefix (PLANTED) and not by an unprefixed child (genuine), so the planted-bytecode test stays non-vacuous and kills M18; under the prefix the unittest parent, both test modules, the emitter imported in-process and the mutation copies (no __pycache__, fresh prefix per mutant) read no bytecode beside the repository sources; omitting -I in test children opens no gap that reaches the -I production line (sourceless .pyc in tools/governance is not gitignored, so it is visible and refused); under Git Bash MSYS converts the mktemp path to a Windows path for the child. V1-V7 stay closed (boundary rule b: META_LEDGER 26/26, SHADOW_GENOME 4/4; merge-tree against #701 at 8b16b9a8 gives the same four conflicts). No guard growth since iteration 3; 27 tests, M1-M18. Notes: an empty -X pycache_prefix value silently disables the redirect, so the recorded prefix basename must be checked; run LD16 commands from Git Bash; standing Step 7.4 adoption stays the owner's decision. Next: /qor-implement. No plan or source edit, push or GitHub write by the Judge.
 
 ---
+
+### Entry #1064: IMPLEMENT - plan-699-ssdf-governance-emit (iteration 5); not sealed
+
+**Timestamp**: 2026-12-03T19:26:12Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31; GATE TRIBUNAL PASS #1063)
+**Report**: `.failsafe/governance/evidence/issue-699/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/implement.json` (identical to implement-iter1.json; ai_provenance implement / claude)
+
+**Content Hash**: `656bfebafae5bc7a3f2d6ee29e6ede9a6fdb28c0dfd7042d967d5daed835e0d8`
+**Previous Hash**: `8676d75d2e8d3915f22c92e08d86066e33cf347a554fc9a6e1056ccbecfbf190`
+**Chain Hash (Merkle seal)**: `6860b965d2e14ccfaa31ebe41f78adde62429a2855603126ea4b39d336004cf5`
+
+**Decision**: IMPLEMENT record for the recovered #699 SSDF emitter, plan iteration 5. Source commit 688a9417: new tools/governance/ssdf_source_binding.py (stdlib only, no dataclass: head, base and committed-plan pins, admissible pending records, skip-worktree and assume-unchanged refusal), executed by the emitter from its source bytes through _PinnedSource; six required pin arguments; _git looked up at call time; planned check order. Emitter 204/215 lines, binding 113/150, tests 243/245 and 224/240; functions at most 27 lines, nesting at most 3. Every Python run used a fresh, empty -X pycache_prefix (LD16), basenames recorded. 14 recovered tests green at baseline; the 13 new Phase 2 tests red before the guard; 27 pass, none skipped. Mutants M1-M18 all killed by their named killers. Deviations disclosed in the report: the staged-rename test also renames a source into the admissible set, because -z status records print the destination first and M10 otherwise survived; positive controls added; Phase 1 fixture helpers; shared _exec_source; publication census recounted to 80 and 17 of 112 for the new Tier 5 row (eb11d4d5, 58a5fe7a). Intent lock committed in eb11d4d5 before the pre-seal head. test:node failure set equals main's (5); vscode-test 4 failing, a subset of main's 5; compile and lint exit 0; boundary rule (a) 0, (b) 26/26 and 4/4, (c) 698 = main, exit 1 pre-existing. origin/main still ad94b9dd. Not a seal, push or merge.
+
+---
