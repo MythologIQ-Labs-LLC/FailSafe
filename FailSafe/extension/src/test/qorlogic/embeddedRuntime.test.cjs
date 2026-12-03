@@ -71,6 +71,9 @@ test('T2.3 target mismatch, missing root and the development-mode override', asy
   // Development with <extensionPath>/runtime inside a workspace folder and no variable names the variable.
   const inWs = mk();
   await assert.rejects(resolveEmbeddedRuntime({ ...prod(inWs.ext), mode: 'development', workspaceFolders: [inWs.ext] }), /embedded-runtime-missing.*FAILSAFE_EMBEDDED_RUNTIME_DIR/);
+  const ws = fs.realpathSync.native(tempWs()); const sib = ws + '..runtime'; made.push(sib); const at = (...p) => { const d = path.join(...p); fs.mkdirSync(d, { recursive: true }); return mk({ base: d }); }; // C5 (t1)-(t4): two-dot workspace children are inside, the sibling is outside
+  const dev = (r) => resolveEmbeddedRuntime({ ...prod(empty), mode: 'development', env: { FAILSAFE_EMBEDDED_RUNTIME_DIR: r.root }, workspaceFolders: [ws] }).then((rt) => `resolved:${path.relative(sib, rt.root).startsWith('..') ? 'elsewhere' : 'below-sibling'}`, (e) => e.message.split(':')[0]);
+  assert.deepEqual(await Promise.all([at(ws, '..runtime'), at(ws, '..rt', 'x'), at(ws, '...'), at(sib)].map(dev)), ['embedded-runtime-missing', 'embedded-runtime-missing', 'embedded-runtime-missing', 'resolved:below-sibling'], '(t1) <ws>/..runtime, (t2) <ws>/..rt/x, (t3) <ws>/..., (t4) <ws>..runtime');
 });
 
 function fakeRuntime() { return { root: '/r', command: process.platform === 'win32' ? 'C:\\r\\python.exe' : '/r/bin/python3.11', launcherDir: '/r/launchers', python: '3.11.18', qorLogic: '0.176.1', target: 'x' }; }
@@ -235,7 +238,8 @@ test('T2.3 an override that reaches a workspace runtime through a link is refuse
   fs.symlinkSync(inWs.root, direct, process.platform === 'win32' ? 'junction' : 'dir');
   const viaParent = path.join(outside, 'ext-link');
   fs.symlinkSync(inWs.ext, viaParent, process.platform === 'win32' ? 'junction' : 'dir');
-  for (const override of [direct, path.join(viaParent, 'runtime')]) {
+  const dotRt = path.join(ws, '..rt'); fs.mkdirSync(dotRt); const dotLink = path.join(outside, 'dot-link'); fs.symlinkSync(mk({ base: dotRt }).ext, dotLink, process.platform === 'win32' ? 'junction' : 'dir'); // C5 (t5): realOutside
+  for (const override of [direct, path.join(viaParent, 'runtime'), path.join(dotLink, 'runtime')]) {
     const opts = { extensionPath: outside, mode: 'development', env: { FAILSAFE_EMBEDDED_RUNTIME_DIR: override }, workspaceFolders: [ws] };
     await assert.rejects(resolveEmbeddedRuntime(opts), /^Error: embedded-runtime-override-inside-workspace/, override);
   }
