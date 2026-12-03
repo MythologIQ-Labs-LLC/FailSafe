@@ -38601,3 +38601,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for the recovered #699 SSDF emitter plan iteration 3, by a fresh-context independent Judge (solo, codex-plugin shortfall emitted). V6 closed: if any lane lands first, #699 merges main, resolves the four merge-tree conflicts (README add/add with #701 counted as a source change) and re-runs implement and substantiate with a new pre-seal head, pinned base and Q1; the unchanged claim is deleted; lane facts reproduce (main ad94b9dd, #701 2879055c, #742 58a11e2d). V7 closed for the production path: _load_binding executes source bytes through _PinnedSource; the planted-bytecode test is non-vacuous on this host and kills M18. N2-N4 folded in; no guard growth beyond the two fixes; 27 tests, M1-M18. Unregistered binding module: functions, Refusal and get_type_hints work; pickle and dataclass fail, neither used. Ground, plan-text: V8 (infrastructure-mismatch) the claim that no bytecode cache is ever executed for the emitter, used to justify ignoring tools/governance/__pycache__, is false for the test harness: the test modules import the emitter, and an import executes a matching-header planted .pyc (reproduced: 0.176.1, then PLANTED, also with PYTHONDONTWRITEBYTECODE and -B; PYTHONPYCACHEPREFIX to an empty directory gives 0.176.1), so the in-process evidence, including the only killers of M8 and M9, can run against unreviewed bytecode hidden by the new ignore rule. Fix: scope the claim, and run tests and mutants with a fresh PYTHONPYCACHEPREFIX or load the emitter from source in tests. No plan or source edit, push or GitHub write by the Judge. Shadow Genome Failure Entry #385.
 
 ---
+
+### Entry #1061: PLAN - plan-699-ssdf-governance-emit (iteration 4)
+
+**Timestamp**: 2026-12-03T17:52:25Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 4, sha256 c1335f078886c397bd94be2d1037d798363f414315fe060afeb8980495def4a7; supersedes iteration 3 ada82057, preserved at .failsafe/governance/evidence/issue-699/plan-iter3.md)
+**Answers**: GATE TRIBUNAL VETO Entry #1060, report `.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter3.md`
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/plan-iter4.json` (singleton plan.json is identical; supersedes_plan_sha256 = iteration 3; ai_provenance plan / claude)
+
+**Content Hash**: `c1335f078886c397bd94be2d1037d798363f414315fe060afeb8980495def4a7`
+**Previous Hash**: `25f6518bbd6bb0f10967c1335d7fbe16f118e88c7c261d833ccc3fe83090f4c6`
+**Chain Hash (Merkle seal)**: `c522902a080b01e41801cfc92073bde68645fd38810a790ec08911e1e57c6002`
+
+**Decision**: PLAN iteration 4 for the recovered #699 SSDF emitter, plan text only, answering audit VETO #1060 ground V8. The bytecode claim is narrowed in the boundaries, LD15 and the .gitignore rationale to what holds: the emitter run as a script and the binding module everywhere never execute a bytecode cache; an import by name does. First auditor option, no guard growth: new LD16 requires every local test, red-run, mutation and seal-replay command to run with PYTHONPYCACHEPREFIX set to a fresh, empty directory created per run in the system temporary directory, never in the repository, recorded path-free in committed summaries (CI Commands, D4, red run, implement record, seal replay, mutation script with a pycache-free copy and a fresh prefix per mutant). Governor checks recorded in LD16: cache_from_source resolves under the prefix, children inherit it, python -I ignores it while -X pycache_prefix is honoured, so no top-level command and no emitter child uses -I or -E. Hosted CI starts from a fresh checkout with no tracked .pyc, so no workflow change is needed or proposed. Auditor note N1 recorded as an implementation obligation (_run looks up the emitter's _git at call time so mock.patch.object(E, "_git") reaches the binding checks); N2 folded into the planted-bytecode test (control not registered in sys.modules). Budgets, 27 tests and mutants M1-M18 unchanged. No source edit, push or GitHub write.
+
+---

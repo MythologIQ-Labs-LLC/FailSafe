@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-03T1705-beec03",
-  "ts": "2026-12-03T17:42:40Z",
+  "ts": "2026-12-03T17:52:24Z",
   "plan_path": ".failsafe/governance/plans/plan-699-ssdf-governance-emit.md",
   "phases": [
     "the recovered emitter (no edits)",
@@ -24,7 +24,7 @@
       "local Python tool",
       "its tests need the installed frozen qor-logic 0.176.1 and are not run by repository CI (they are local evidence; the exact-head CI proves only that the rest of the repository is unaffected)",
       "the emitter refuses by design when the installed files differ from the pinned bytes",
-      "trusted, not pinned: the Python interpreter, its standard library, the git executable and the repository's git configuration (for example `core.fsmonitor`), and the in-tree source of the emitter and of its binding module (pending edits to either are refused by the pending-state check; the emitter runs as a script and executes the binding module from its source bytes, so no bytecode cache is ever executed for either; backstop: the independent recomputation at the pre-seal head)",
+      "trusted, not pinned: the Python interpreter, its standard library, the git executable and the repository's git configuration (for example `core.fsmonitor`), and the in-tree source of the emitter and of its binding module (pending edits to either are refused by the pending-state check; the emitter run as a script is compiled from its source file, and the binding module is executed from its source bytes everywhere, so no bytecode cache is executed for either on those paths; an import of the emitter or of a test module by name does read `__pycache__`, so every local test, red-run, mutation and seal-replay command runs with a fresh, empty `PYTHONPYCACHEPREFIX` (LD16); backstop: the independent recomputation at the pre-seal head)",
       "gitignored paths are invisible to the pending-state check and can contribute only once force-added and committed",
       "the SSDF line reflects committed changes only, so governance records written during substantiation never contribute practices (the frozen CLI behaves the same)"
     ],
@@ -42,9 +42,9 @@
   },
   "feature_inventory_touches": [],
   "ci_commands": [
-    "`python -m unittest discover -s tools/governance -p \"test_ssdf_governance_emit*.py\" -v` - emitter and guard behaviour against the installed frozen package (local only)",
-    "`python .failsafe/governance/evidence/issue-699/mutants699.py` - every guard mutant killed",
-    "`python tools/governance/ssdf_governance_emit.py --change-class governance --base-ref origin/main --repo-root . --expect-head <pre-seal head> --expect-base <pinned base> --plan .failsafe/governance/plans/plan-699-ssdf-governance-emit.md --expect-plan-sha256 <audited plan sha256> --evidence-issue 699 --session 2026-12-03T1705-beec03` - emits this branch's line at the pre-seal head",
+    "`PYTHONPYCACHEPREFIX=\"$(mktemp -d)\" python -m unittest discover -s tools/governance -p \"test_ssdf_governance_emit*.py\" -v` - emitter and guard behaviour against the installed frozen package (local only; fresh, empty cache prefix per run, LD16)",
+    "`PYTHONPYCACHEPREFIX=\"$(mktemp -d)\" python .failsafe/governance/evidence/issue-699/mutants699.py` - every guard mutant killed (each mutant run gets its own fresh prefix, LD16)",
+    "`PYTHONPYCACHEPREFIX=\"$(mktemp -d)\" python tools/governance/ssdf_governance_emit.py --change-class governance --base-ref origin/main --repo-root . --expect-head <pre-seal head> --expect-base <pinned base> --plan .failsafe/governance/plans/plan-699-ssdf-governance-emit.md --expect-plan-sha256 <audited plan sha256> --evidence-issue 699 --session 2026-12-03T1705-beec03` - emits this branch's line at the pre-seal head",
     "`qor-logic scripts ssdf_tagger --change-class governance --base-ref origin/main --repo-root .` - must still exit 2 (frozen behaviour unchanged, negative control)",
     "`qor-logic scripts publication_boundary_lint --repo-root .` - repository-wide count must equal main's (rule part c); plus `scan_text` over added files (0, part a) and modified files (count equal to base, part b)",
     "`qor-logic governance-health --profile skill-entry` - governance artifacts healthy",
@@ -56,17 +56,17 @@
     "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-699-ssdf-governance-emit.md` - plan self-consistency",
     "exact-head CI on the #699 PR, including `Full Test Suite (test:all)`"
   ],
-  "iteration": 3,
-  "source_revision": "2c92bfbae11f57c4480cbcd36d848fb4fb17d15b",
-  "plan_sha256": "ada820574a9c447aa9b17ac2cfee5aac5af6b5cbc340bceb4e28358bb6f8e019",
+  "iteration": 4,
+  "source_revision": "014987ad3f4b067651f6420067f3c2e8db45d208",
+  "plan_sha256": "c1335f078886c397bd94be2d1037d798363f414315fe060afeb8980495def4a7",
   "provenance_note": "cherry-pick -x of 7227df3f onto ad94b9dd; sealed-line seal #973 does not apply",
-  "supersedes_plan_sha256": "e72e3673840f46d4e7c923723e9047beca0505ae51a7ee777dad4be35f3f4c86",
+  "supersedes_plan_sha256": "ada820574a9c447aa9b17ac2cfee5aac5af6b5cbc340bceb4e28358bb6f8e019",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-03T17:42:40Z"
+    "ts": "2026-12-03T17:52:25Z"
   }
 }

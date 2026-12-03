@@ -1,0 +1,15 @@
+{
+ "number": 1061,
+ "title": "PLAN - plan-699-ssdf-governance-emit (iteration 4)",
+ "fields": {
+  "Timestamp": "2026-12-03T17:52:25Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-03T1705-beec03`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 4, sha256 c1335f078886c397bd94be2d1037d798363f414315fe060afeb8980495def4a7; supersedes iteration 3 ada82057, preserved at .failsafe/governance/evidence/issue-699/plan-iter3.md)",
+  "Answers": "GATE TRIBUNAL VETO Entry #1060, report `.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter3.md`",
+  "Gate": "`.qor/gates/2026-12-03T1705-beec03/plan-iter4.json` (singleton plan.json is identical; supersedes_plan_sha256 = iteration 3; ai_provenance plan / claude)"
+ },
+ "body": "PLAN iteration 4 for the recovered #699 SSDF emitter, plan text only, answering audit VETO #1060 ground V8. The bytecode claim is narrowed in the boundaries, LD15 and the .gitignore rationale to what holds: the emitter run as a script and the binding module everywhere never execute a bytecode cache; an import by name does. First auditor option, no guard growth: new LD16 requires every local test, red-run, mutation and seal-replay command to run with PYTHONPYCACHEPREFIX set to a fresh, empty directory created per run in the system temporary directory, never in the repository, recorded path-free in committed summaries (CI Commands, D4, red run, implement record, seal replay, mutation script with a pycache-free copy and a fresh prefix per mutant). Governor checks recorded in LD16: cache_from_source resolves under the prefix, children inherit it, python -I ignores it while -X pycache_prefix is honoured, so no top-level command and no emitter child uses -I or -E. Hosted CI starts from a fresh checkout with no tracked .pyc, so no workflow change is needed or proposed. Auditor note N1 recorded as an implementation obligation (_run looks up the emitter's _git at call time so mock.patch.object(E, \"_git\") reaches the binding checks); N2 folded into the planted-bytecode test (control not registered in sys.modules). Budgets, 27 tests and mutants M1-M18 unchanged. No source edit, push or GitHub write."
+}
