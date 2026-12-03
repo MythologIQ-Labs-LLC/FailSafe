@@ -3228,3 +3228,31 @@ The session seal for PR #712 (#707 voice dependency isolation). The implementati
 
 ### Remediation Attempted
 None by the Judge, who may not edit source or governance. Required: point the glossary home at an existing tracked file (recorded as UNPLANNED in the seal entry), add the pre-existing ledger fixture token to .qor/secret-scanner-allowlist before staging, and re-run /qor-substantiate.
+
+## Failure Entry #337
+
+**Date**: 2026-12-03T17:14:31Z
+**Verdict ID**: GATE plan-v610-736-voice-pack-custody-reconciliation iteration 1 VETO (session 2026-12-03T1654-ce3125; report .failsafe/governance/evidence/issue-736/AUDIT-PLAN-iter1.md; ledger Entry #976, branch-local)
+**Failure Mode**: SECURITY (identity bound after validation), plus HALLUCINATION-class infrastructure citations, COMPLEXITY_VIOLATION (nested ternary outside Razor scope) and a research phase without its ledger artifact
+
+### What Failed
+The native plan for PR #736 (Voice Pack transaction custody, public-only publisher pin, reconciliation with main). The merge reconciliation, the canonical-pin rule and the owner-probe test map all held under re-execution.
+
+### Why It Failed
+- LD7 validates the previous pack and only then captures its directory identity, and never rechecks that identity before moving it. A directory swapped in during validation inherits the "previous" identity, passes every later match, and is recursively deleted after promotion. LD9 in the same plan uses the correct order (identify, validate, recheck).
+- A test (TC19) assumed an injection seam that the validator does not have (fs-bound assertRemovableVoicePack). The Razor tool the plan cited existed only on another unmerged branch.
+- LD11 scoped the Razor to production globs, so a PR-introduced nested ternary in a test helper the plan edits went unaddressed. "Do not grow" sat beside explicit growth budgets.
+- The research phase skipped its ledger entry on a "would fork the chain" rationale that the plan's own branch-local re-chain section refutes.
+- A new post-commit progress callback was placed inside the failure path, so a throwing callback can report a committed install as failed.
+
+### Pattern to Avoid
+- Bind identity first, validate, then recheck identity immediately before acting. Never capture an identity after the checks it is meant to authorize.
+- Apply one custody order across all sites (swap, uninstall, staging) and test each site's swap-during-validation case.
+- Every test seam a TC depends on must exist or be declared as a signature change in Affected Files.
+- Measurement tools cited by a plan must be tracked in the tree the plan runs against.
+- Razor scope must include every file the plan edits, test helpers included.
+- Phase contract artifacts (the research ledger entry) are not optional on a branch that already plans branch-local entries.
+- Post-commit reporting must be isolated from the outcome.
+
+### Remediation Attempted
+None by the Judge (no plan or source edits). Required: amend the plan for G1-G5, record the RESEARCH BRIEF ledger entry on the branch as a disclosed late registration, and re-run /qor-audit.
