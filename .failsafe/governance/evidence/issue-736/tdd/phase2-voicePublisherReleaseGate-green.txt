@@ -1,0 +1,38 @@
+bundle: owner-approved Voice Pack publisher pin unavailable; installs fail closed
+✔ v6.0.13 remains a frozen, unaffected legacy release (1.5811ms)
+✔ v6.1.0 and later releases require publisher verification (0.7428ms)
+✔ a v6.1 release without owner public key cannot pass source preflight (4.9606ms)
+✔ only a bounded regular Ed25519 public key can authorize packaging (116.4555ms)
+﹣ a symlinked public key is refused even if it points to valid bytes (0.3335ms) # SKIP
+✔ shipping a v6.1 VSIX without its public key is refused (4.2169ms)
+✔ a duplicate key entry in the archive is refused (3.6311ms)
+✔ packaged key must match exact source bytes, not just Ed25519 algorithm (3.7616ms)
+✔ approved key matches the actual bytes shipped inside the VSIX (3.5069ms)
+✔ empty and oversized source keys refuse before parsing or archive reads (5.1241ms)
+✔ a canonical LF public PEM passes with its SPKI DER key id (4.4438ms)
+✔ the same canonical public PEM with CRLF line endings passes (3.104ms)
+✔ a PKCS8 private PEM is refused with the canonical pin message (3.214ms)
+✔ a private PEM followed by a public PEM is refused with the canonical pin message (2.9509ms)
+✔ a public PEM followed by a private PEM is refused with the canonical pin message (3.0829ms)
+✔ two public PEMs is refused with the canonical pin message (14.0646ms)
+✔ a public PEM with trailing text is refused with the canonical pin message (3.2697ms)
+✔ a public PEM with leading text is refused with the canonical pin message (4.0808ms)
+✔ an RSA public PEM is refused with the canonical pin message (3.0526ms)
+✔ non-PEM bytes is refused with the canonical pin message (2.914ms)
+✔ a refused pin is rejected before the VSIX archive is read (3.8699ms)
+✔ writeBundledPin without a source pin returns absent and writes nothing (2.1751ms)
+✔ writeBundledPin writes bytes equal to a canonical source pin (5.1767ms)
+✔ writeBundledPin refuses a private PEM and creates no destination (3.5599ms)
+✔ writeBundledPin keeps an existing destination and fails with EEXIST (3.979ms)
+✔ mirrorTestPin writes bytes equal to a canonical source pin (10.063ms)
+✔ mirrorTestPin without a source pin removes a stale destination (2.6423ms)
+✔ mirrorTestPin refuses a private PEM and leaves no stale destination (4.2014ms)
+✔ no packaging refusal or output carries private key text (13.8886ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 387.0592

@@ -1,78 +1,68 @@
-# AUDIT REPORT
+# AUDIT REPORT: plan-v610-736-voice-pack-custody-reconciliation (iteration 6, post-seal amendment)
 
-**Tribunal Date**: 2026-12-02T04:56:50Z
-**Target**: `.failsafe/governance/plans/plan-v610-682-mcp-admission.md` (iteration 2, sha256 4b9dd2a5e0d16be6b7ef3bfccc2656e1db649947ef5a83cd07b4538467a50fcb, committed at `37729c0b`)
-**Plan binding**: gate `.qor/gates/2026-12-02T0439-1cb474/plan-iter2.json` is byte-identical to `plan.json` (iteration 2, `plan_sha256` equal to the file hash, `supersedes_plan_sha256` = iteration 1 sha 68fb3fed...). `check_prior_artifact` found it and it is valid. The unchanged-plan short-circuit did not fire.
-**Baseline audited against**: `main@d851947c` (every source citation read with `git show d851947c:<path>`). The installed SDK `@modelcontextprotocol/sdk` 1.32.0 CommonJS build was read from the sibling worktree's `node_modules`, read-only.
-**Session**: `2026-12-02T0439-1cb474`. `.qor/session/current` holds exactly that value.
+**Date**: 2026-12-03T19:45:00Z
+**Phase**: GATE (native /qor-audit, Qor-logic 0.176.1), audit of the iteration-6 amendment plus regression check of the whole plan
+**Judge**: independent, non-author Judge (audited iterations 4 and 5; wrote no plan iteration, implementation or seal). Option B (`audit_risk_score` mandatory, high-citation-surface) satisfied by non-authorship; reviewer continuity disclosed.
+**Session**: `2026-12-03T1654-ce3125`; bound to gate `plan-iter7.json` (= `plan.json`, byte-identical; ts 2026-12-03T19:35:35Z, iteration 6, plan_sha256 `b2b2a0f7...`)
+**Target**: `.failsafe/governance/plans/plan-v610-736-voice-pack-custody-reconciliation.md`, sha256 (LF) `b2b2a0f7af600505aac7e9f96e5463bb6a5d7a28624713fb280c1ae591a69c00` (recomputed); iteration 5 preserved byte-identical as `evidence/issue-736/plan-iter5.md` (`fe83deec...`, recomputed)
+**HEAD**: `c00ad38e` on sealed `c091166c` (SESSION SEAL #1065). `git diff --stat c091166c c00ad38e`: the plan, `plan-iter5.md`, GOVERNANCE_INDEX, META_LEDGER only; no file under `FailSafe/extension/src` changed.
 **Risk Grade**: L3
-**Auditor**: the Qor-logic Judge. This is a fresh-context subagent that wrote neither iteration of the plan nor the iteration-1 audit. `audit_risk_score` returned `option_b_required: true` (high-citation-surface), and this dispatch is the Option B review. Codex is not installed on this host, so this is a solo audit. The `codex-plugin` shortfall was emitted (a906787b...).
-**Step 0**: governance-health 8/8 OK; `plan_iteration_status_lint` 0; Step 0.5 `check` and `check_session_total` both None.
-**Lints (WARN-only)**: `plan_test_lint`, `plan_feature_tdd_lint`, `plan_enumeration_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_text_consistency_lint`, `delivery_branch_lint`, `gate_schema_freeze_lint` and `runtime_contract_walk` are all clean.
-- `plan_grep_lint`: the same 5 WARNs as iteration 1. All are verified false positives, caused by several citations sharing one line.
-- `spec_lint --delta`: the plan declares no ADDED/MODIFIED/REMOVED deltas (rc 0).
-- The repository-wide findings are pre-existing and not caused by this plan: `ci_coverage_lint` (semgrep install step), `workspace_fragility_check`, `plan_live_progress_lint`, `publication_boundary_lint` (other issues' evidence files).
-- `sg_closure_lint` could not run because the doctrine file is absent in this repository (SKIP).
-- Version-applicability: SKIP, prerequisite absent. There is no `pyproject.toml`, and the extension version lives in `package.json`.
 
-**Prompt injection**: exit 0. Four `<script` code-span WARNs, all in META_LEDGER. The fourth is a prior ledger entry quoting the offsets of the other three. None is in the plan.
-**Ledger**: `verify-ledger --post-anchor --boundary 382` post-anchor clean.
+## Verdict: PASS
 
----
+The amendment does what it says. P1 is a wording change with no semantic effect, and all 15 LDs remain under the LD heading where `plan_grep_lint` reads them. P2 is a test-only fixture fix. The sweep found every remove-then-recreate substitution fixture. The side paths cannot collide with the staging prefix filter, and the four tests still prove what they claim, now without depending on inode allocation. Three non-blocking notes (N23-N25) follow.
 
-## VERDICT: PASS
+## Step 0 results
 
----
+- governance-health: all OK.
+- `check_prior_artifact(audit)`: valid (`plan-iter7.json`).
+- `cycle_count_escalator`: none.
+- `plan_iteration_status_lint`, `plan_test`, `plan_enumeration`, `delivery_branch`, `plan_text_consistency` and `runtime_contract_walk` (0): all exit 0.
+- `plan_grep_lint`: 20 citations truth-checked, the same 20 WARNs as iterations 4-5.
+- doc_integrity (strict): passes; both declared terms are now in `qor/references/glossary.md`.
 
-### Executive Summary
+## P1: citation parity
 
-Iteration 2 closes all six iteration-1 grounds, and each closure was checked against the baseline, the locked SDK or a re-run of the candidate harness. Every new citation reproduces. The plan is internally consistent across the LDs, Affected Files, Unit Tests, Definition of Done, Feature Inventory and CI Commands. No binding pass fails.
+- **The plan diff from `c091166c` removes exactly two lines.** One is `**iteration**: 5`. The other is the Phase 2 Changes line `LD2-LD4. Every test key ...`, which now reads `Implements LD2-LD4. Every test key ...`. The rest is additions: the iteration-6 history, Phase 5, the Phase 5 deliverable, and a CI command. Every LD bullet, phase, TC, E1-E3, A1-A3 and D item from iteration 5 is byte-unchanged. The reworded line was a cross-reference to LD2-LD4, so prefixing a verb changes no meaning.
+- **All LDs stay under the LD heading.** LD1-LD15 are bullets on lines 84-127, all under `## Locked decisions and evidence` (line 82), which matches `/^#+\s.*(locked decision|citation inventory)/i`. `plan_grep_lint` still reports 20 citations truth-checked from that region.
+- **The failure is reproduced.** Applying the script's `LD_RE` (`/^LD\d+\s*[<em dash>-]/gm`, an LD number at line start followed by an em dash or hyphen) and its orphan scan to iteration 5 gives declared=1 with an orphan at line 154. Iteration 6 gives declared=0. `npm run test:citation-parity` now exits 0 (57 tracked plans; 1 declares Locked Decisions; 0 orphans).
+- **declared=0 is acceptable for this plan.** The guard exists to catch LDs that `plan_grep_lint` cannot see, the case where the lint reports 0 checked while exiting 0. This plan's LDs are visible, and the lint truth-checks 20 citations from them, so the risk the guard targets does not apply. The real limitation is in the tool: `LD_RE` only counts `LD<n> -` at line start and does not count bullet LDs (`- **LD<n> (...)**:`). A bullet LD placed outside the heading would therefore go unnoticed. That is a pre-existing tool coverage gap, out of scope for this plan (N25).
 
-### Ground closure (iteration 1 -> iteration 2)
+## P2: inode recycling in substitution fixtures
 
-| Ground | Status | Verification |
-|---|---|---|
-| V1 | CLOSED | LD6 takes `snapshot = deepFreeze(structuredClone({ name, args }))` before `authorizeCall`. The hook receives `snapshot.*`, and `callTool` dispatches exactly `snapshot.*`. The steps before the snapshot (`preCallGate`, session capture, snapshot) are synchronous. Open Design's override validates the caller's object and then calls `super.callRaw` with no `await` in between, so there is no mutation window before the snapshot either. SDK 1.32.0 never mutates `params` in place: `callTool` passes `params` into `request`, and `_meta` is added by spread (`protocol.js` 679-697). A frozen `arguments` object is therefore safe. QST-32 mutates the caller's `args` while the hook is pending and asserts that the hook arguments and the dispatched arguments both equal the snapshot. |
-| V2 | CLOSED | `protocol.js:12` `exports.DEFAULT_REQUEST_TIMEOUT_MSEC = 60000;` and `:744` `const timeout = options?.timeout ?? exports.DEFAULT_REQUEST_TIMEOUT_MSEC;` reproduce. Legacy mode (no deadline options, no `requireCapabilities`) keeps 60000 ms for connect, list and call, and the host deadline is equal to it. The shorter defaults (15000/10000/10000/30000 ms) apply only in strict mode. QST-35a asserts `timeout: 60000` on `connect`, `listTools` and `callTool`. |
-| V3 | CLOSED | Harness re-run with the repository's TypeScript. Against `original.ts`, whose LF sha256 equals that of `d851947c:McpClientHost.ts` (ce9ea311...), A1-A7 and A9-A11 fail and A8 and A12-A16 pass (6 pass, 10 fail). Against the candidate (d0ff58c4..., LF), 16/16 pass. This exactly matches LD9's red/guard split. The six behaviours in the pilot (pilot plan line 39) are each mapped to red cases, and LD9 and D2 now agree. |
-| V4 | CLOSED | LD9 states the no-fixed-sleep rule. Each fixture hold blocks on `FIXTURE_RELEASE_PATH` (`fs.watch` plus a one-shot existence check). QST-35 gains three real-SDK cases: a disconnect while initialize is held, a connect deadline while initialize is held, and a list deadline in strict mode. Every declared fixture behaviour has a consuming case. |
-| V5 | CLOSED | FX1003 (`integration-contracts.test.cjs` 474-488) checks `window.includes(c.anchor)` over lines L-3..M+2, which is a substring match. The prefix `async callRaw(name: string, args: Record<string, unknown>` is contained in the v6.0.8 line (`193: async callRaw(name: string, args: Record<string, unknown>): Promise<unknown> {`) and in a one-line three-parameter signature. `bicameral.md:47` keeps its unchanged anchor at new line numbers. The other line citation of a touched file, `open-design.md:116` -> `OpenDesignMcpClient.test.ts:169`, sits above the FX806 test at line 201 and does not move. |
-| V6 | CLOSED | `OpenDesignMcpClient.test.ts:201` holds the FX806 test. The plan extends it rather than adding a duplicate. The inventory row is FX806 MODIFIED. `FEATURE_INDEX.md` 1029 (FX800) and 1051 (FX806) reproduce. |
+- **The defect is confirmed in the sealed tests.** `transactional-swap-substitution.test.ts:31-33` (TC3) calls `createOwnedChildDir`, then `fs.rmdirSync(staging.path)`, then `sentinel(staging.path)`, which runs `mkdirSync` at the same path. With the original gone, a filesystem that reuses the freed inode immediately can give the replacement the recorded dev/ino. Production then treats it as held and removes it, so the test fails, or passes without exercising a foreign identity. TC4 (lines 41-45), TC15 (`voice-pack-install-custody.test.ts:86-88`) and TC16 (lines 100-102) have the same remove-then-create shape.
+- **The sweep is complete.** I grepped every `rmSync`, `rmdirSync`, `renameSync`, `unlinkSync`, `mkdirSync`, `symlinkSync`, `linkDirectory` and `sentinel(` site under `src/test/voice-pack/` and in `src/test/extension/voice-pack-*.ts`. The only identity-based remove-then-recreate fixtures are TC3, TC4, TC15 and TC16. The rest are excluded for these reasons:
+  - TC2 (`transactional-swap-custody.test.ts:36`) removes and never recreates.
+  - TC5 (substitution :52-55) moves in a directory created before the identity and still alive, so its identity differs.
+  - TC6-TC9, TC19 and TC20, plus `voice-pack-detector.test.ts:120` and `voice-pack-restart-auth.test.ts:106`, already rename the original aside.
+  - The detector :101-111 and restart-auth :107 cases swap files for symlinks. Those are foreign by type, not by inode.
+  - `transactional-swap.test.ts:124` removes a staged asset with no recreate.
+  - The activation, guards and install tests use `rmSync` only for teardown, or `mkdirSync` on paths with no recorded identity.
+- **The side paths cannot collide with the staging filter.** TC15 and TC16 rename to `path.join(temp.root, 'side-original-staging')`. `stagings()` filters `readdirSync(temp.root)` on `name.startsWith('failsafe-voice-pack-staging-')`, and `side-original-staging` does not start with it. Each test gets a fresh `useTempRoot()`, so a leftover side directory cannot reach TC12 or TC13, which assert `stagings()` is empty. The side path is a sibling in the same temp root (same volume), so the rename is a plain same-directory rename. TC3 and TC4 rename to `path.join(root, 'stage-original-side')` inside the fixture root, which `fixture()` removes.
+- **The tests still prove their claims.**
+  - With the original alive at the side path, the replacement is a distinct live directory, so each test exercises what its title says: a substituted directory or link survives cleanup.
+  - The existing assertions (AggregateError and `errors[0]` identity, the sentinel, link survival, `ok` with a warning naming the path, `sha256 mismatch` first) are kept.
+  - The added identity-differs assertion turns the precondition from an assumption into a checked fact.
+  - At TC16's hold point the original staging is empty with no open handle: `downloadToFile` awaits `fetchAllowlisted` before `createWriteStream`. Renaming it is no more disruptive than the removal it replaces.
+- **No production change.** D2 requires `git diff c091166c -- FailSafe/extension/src/voice-pack` to be empty, and it is empty at `c00ad38e`. Both test files stay well under the LD11 cap (151 and 165 lines today, a few lines added each).
 
-Iteration-1 notes N2-N6 are answered in the plan's iteration history, LD2, LD3, LD4, LD9 and QST-30. SDK `client/index.js` 278, 303-304, 483 and 558 and `protocol.js` 228 reproduce. The transport members that the SDK touches (`start`, `send`, `close`, `sessionId`, `setProtocolVersion`, `onclose`, `onerror`, `onmessage`) are exactly LD3's forwarded set. The echo-fixture precedent (`echo-mcp-server.ts` on `server/stdio.js`, launched with `ELECTRON_RUN_AS_NODE`) supports N5.
+## Notes (non-blocking; checked at re-substantiation)
 
-### Pass results
+- **N23.** In TC3 and TC4, also assert that the replacement differs from the recorded `staging` identity (`staging.dev`/`staging.ino`), which is the comparison production makes. The side-path comparison equals it only where rename preserves the inode. That holds on NTFS, ext4 and tmpfs, and the plan's boundaries flag FAT/exFAT as exceptions. In TC15 and TC16 the installer's identity is internal, so the side-path comparison is the available proxy.
+- **N24.** TC15 renames a staging directory full of freshly written files on Windows. A scanner holding a child handle can make a directory rename fail with EPERM or EBUSY, which is the same exposure the replaced `rmSync` had. D3's focused Windows run must pass before the push. If it flakes, fix it in the test without fixed sleeps.
+- **N25.** `check-plan-citation-parity.cjs` does not count bullet-style LDs. This is a tool-level gap, to be raised as a separate issue, and does not bear on this plan's correctness.
 
-- **Security / OWASP**: no stubs, credentials or bypass. V1 TOCTOU closed. A04 holds: every failure mode closes the attempt and nothing is published.
-- **Ghost UI**: none.
-- **Razor**: four-module split; files at most 250 lines, functions at most 40, nesting at most 3, no nested ternaries.
-- **Self-application** (`originating_remediation` set): applying the plan's own disciplines (immutable snapshot, generation rechecks, no fixed sleep) to its own tests and fixture text found no violation.
-- **Test functionality**: every case invokes the host or fixture and asserts on its output; none is presence-only.
-- **Feature test coverage**: 4 rows, each with a behavioural descriptor.
-- **Dependencies**: none new.
-- **Macro-architecture**: consumers are unchanged and layering is preserved.
-- **Infrastructure alignment**: full re-walk done; all clean.
-- **Filter-stage order**: the `callRaw` order is a topological sort of its preconditions (gate -> session -> snapshot -> authorize -> recheck -> dispatch -> recheck -> guard -> recheck).
-- **Orphans**: none.
+## Documentation Drift
 
-### Notes (non-binding)
+None for this amendment. Phase 4 landed both glossary terms before seal #1065 (glossary lines 414 and 426), and strict doc_integrity passes.
 
-- **N10**: `FailSafe/extension/src/integrations/mcp/README.md` is not in Affected Files. Its Files list will omit the four new modules, its "<= 220 LoC razor" line conflicts with LD8's 250, and its Security paragraph and Verified surface describe the old single-client teardown. No test enforces this file, so it is advisory documentation drift. Update it at implementation.
-- **N11**: The candidate harness's fake client overwrites `transport.onclose` without chaining and relies on `client.onclose`. LD2 installs teardown only on the wrapper's `onclose`, as SDK `protocol.js:228-232` chains it. The ported fake for A4 and A11 must therefore model SDK chaining, or the host must also observe `client.onclose`. Weakening A4 or A11 instead would break D2.
-- **N12**: The open-design.md:58 anchor survives FX1003 only if the new `callRaw` signature keeps that prefix on one line. A formatter wrap would break it, and `test:node` (a D2 gate) would catch the break. That line is not a feature-state symbol cell, so the v6.0.8 tag check does not evaluate it.
-- **N13**: No unit case asserts the strict-mode default deadlines (15000/10000/10000/30000 ms). QST-35a covers legacy mode only.
-- **N14**: The statement that the six Codex probes "are not enumerated on GitHub" was not independently re-queried. The behaviour-to-case mapping is accepted on the pilot text.
-- **N15**: `npm run governance:ledger-fork` was not run (no `node_modules` in this worktree). Ledger coordination with #463 PR-2 is unchanged from iteration 1.
+## Disposition
 
-### Documentation Drift
+PASS. Implement Phase 5 (test-only), run D3 locally, re-substantiate, then make the one push. Owner admission items A1-A3 remain merge-time decisions and are not granted by this verdict.
 
-The declared term `admitted MCP session` has no entry yet in `qor/references/glossary.md`. The plan declares that entry in Affected Files. This is advisory now and binding at seal.
+## Constraint compliance
 
-### Process Pattern Advisory
-
-<!-- qor:veto-pattern-advisory -->
-No repeated-VETO pattern detected in the last 2 sealed phases.
-
-### Required next action
-
-`/qor-implement` for plan iteration 2 (sha256 4b9dd2a5...), honoring N10-N13 at implementation.
+- No plan, source or test edits.
+- No push, no GitHub write, no downloads and no keys.
+- The iteration-5 orphan reproduction used a scratchpad copy, which was removed.
+- Other worktrees were not modified.

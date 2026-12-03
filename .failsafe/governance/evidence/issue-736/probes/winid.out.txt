@@ -1,0 +1,6 @@
+rename keeps identity true bigint false
+number ino exact true
+junction lstat link true dir false
+mkdtemp id true
+recreated differs true
+platform win32 v24.19.0

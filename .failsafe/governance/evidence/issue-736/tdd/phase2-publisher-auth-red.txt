@@ -1,0 +1,1 @@
+src/test/voice-pack/publisher-auth.test.ts(4,10): error TS2305: Module '"../../voice-pack/publisher-auth"' has no exported member 'parseCanonicalPinnedKey'.

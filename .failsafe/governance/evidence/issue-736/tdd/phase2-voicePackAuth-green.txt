@@ -1,0 +1,21 @@
+✔ matched pinned publisher signs a purpose-bound exact candidate (7.5924ms)
+✔ an unrecognized signing key cannot sign under the pinned owner key (1.4407ms)
+✔ a valid signature from another signer is refused under the pinned key (1.9694ms)
+✔ altered signed archive digest, source or version is refused (2.3698ms)
+✔ tampered version is refused by schema and corrupted signature by Ed25519 (1.6752ms)
+✔ wrong signature size and missing publisher pin fail closed (1.0743ms)
+✔ unexpected JSON fields and noncanonical encoding cannot be signed substitutes (1.161ms)
+✔ a record for a different repository or asset name cannot be issued (1.3347ms)
+✔ signer CLI refuses when no owner key or signing credential is provisioned (180.6173ms)
+✔ signer rollback preserves a foreign replacement after signature EEXIST (7.4658ms)
+✔ signer signature collision rolls back only its own first output (4.5887ms)
+✔ signer partial write is rolled back using the owned descriptor inode (1.5569ms)
+✔ the signer pin accepts only a canonical public PEM (#736 LD4) (0.9859ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 379.2418

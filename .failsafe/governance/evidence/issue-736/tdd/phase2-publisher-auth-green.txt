@@ -1,0 +1,24 @@
+
+
+  publisher-auth — signer/client cryptographic contract #732
+    ✔ signing producer authenticates consumer with exactly matching version and digests
+    ✔ a valid signature for a different archive digest or manifest is refused
+    ✔ wrong publisher root and tampered signature are refused
+    ✔ malformed or extended signed payload and signature are refused
+    ✔ high-bit-altered signature bytes cannot alias canonical Base64
+    ✔ a signed record cannot substitute a different extension version
+    ✔ the runtime pin accepts only an exact canonical public PEM (#736 LD4)
+
+  voice-pack signed restart evidence #732
+    ✔ a signed authentic pack survives activation and a second probe
+    ✔ matching local hashes without publisher-signed receipt are corrupt
+    ✔ tampered detached signature is refused on restart
+    ✔ high-bit signature encoding is refused after restart
+    ✔ a forged local manifest and matching forged executable are still corrupt
+    ✔ symlinked receipt cannot activate a pack even when signature is valid
+    ✔ oversized signed receipt is refused before allocation or activation
+    ✔ another publisher key cannot confer installed status
+
+
+  15 passing (108ms)
+
