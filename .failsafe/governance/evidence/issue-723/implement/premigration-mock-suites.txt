@@ -1,0 +1,598 @@
+=== extension/governedCommit
+
+
+  commitPushOpenPr — governed Organize ladder
+    1) full path → step "pr" with the PR url
+    ✔ not a git repo → step "not-a-repo", no writes
+    ✔ nothing staged among paths → step "noop"
+    2) no token → step "pushed" + compare url (floor)
+    3) no origin remote → step "committed" locally only
+    4) push fails → step "committed" with the push error
+    5) PR rejected (422) → step "pushed" + compare url, never throws
+    ✔ stages exactly the named paths (add -A -- <paths>)
+
+  commitPushOpenPr — credential redaction (#241 F-3)
+    6) credentialed origin → remoteUrl in the result is redacted
+    7) push stderr echoing a credentialed url → warning is redacted
+    8) credential-bearing Git fetch URL is redacted and cannot authorize outbound push or PR
+    9) ssh remotes are untouched — `git@` is a username, not a secret
+    10) token-as-username origin (no colon) is redacted too
+
+  redactUrlCredentials
+    ✔ redacts every credentialed http(s) url in a multi-line blob
+    ✔ leaves urls without userinfo untouched, including @ inside a path
+    ✔ #349 — a raw @ inside the password redacts to the LAST @ (no tail leak)
+    ✔ #349 — a previously partial redaction collapses correctly
+    ✔ is idempotent — re-redacting an already-redacted url is stable
+
+  commitPushOpenPr — commit binding (#532 B286)
+    ✔ bound: parent, tree, message and branch tip match -> commitSha is the full name
+    ✔ a foreign parent (another commit landed after the pre-HEAD read) leaves commitSha unset; the warning names the parent check
+    ✔ a changed tree or message leaves commitSha unset and names hooks and trailers
+    ✔ a branch tip that is not the commit, and a non-full name, leave commitSha unset
+    ✔ an unborn pre-HEAD binds a root commit (no parents) and refuses a commit that has a parent
+    ✔ review N5: a runner that could not start git (exit 1 with an error) is not an unborn branch; the warning says it could not read HEAD
+    ✔ a pre-HEAD git cannot read leaves commitSha unset
+    ✔ unverified new commit never reaches remote push or authenticated PR
+
+
+  16 passing (20ms)
+  10 failing
+
+  1) commitPushOpenPr — governed Organize ladder
+       full path → step "pr" with the PR url:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'committed' !== 'pr'
+
+      + expected - actual
+
+      -committed
+      +pr
+      
+      at Context.<anonymous> (out\test\extension\governedCommit.test.js:44:25)
+
+  2) commitPushOpenPr — governed Organize ladder
+       no token → step "pushed" + compare url (floor):
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'committed'
+- 'pushed'
+
+      + expected - actual
+
+      -committed
+      +pushed
+      
+      at Context.<anonymous> (out\test\extension\governedCommit.test.js:58:25)
+
+  3) commitPushOpenPr — governed Organize ladder
+       no origin remote → step "committed" locally only:
+     AssertionError [ERR_ASSERTION]: The input did not match the regular expression /no .origin. remote/. Input:
+
+'no approved publication scope; committed locally only, nothing pushed'
+
+      at Context.<anonymous> (out\test\extension\governedCommit.test.js:65:25)
+
+  4) commitPushOpenPr — governed Organize ladder
+       push fails → step "committed" with the push error:
+     AssertionError [ERR_ASSERTION]: The input did not match the regular expression /push failed: denied/. Input:
+
+'no approved publication scope; committed locally only, nothing pushed'
+
+      at Context.<anonymous> (out\test\extension\governedCommit.test.js:70:25)
+
+  5) commitPushOpenPr — governed Organize ladder
+       PR rejected (422) → step "pushed" + compare url, never throws:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'committed'
+- 'pushed'
+
+      + expected - actual
+
+      -committed
+      +pushed
+      
+      at Context.<anonymous> (out\test\extension\governedCommit.test.js:75:25)
+
+  6) commitPushOpenPr — credential redaction (#241 F-3)
+       credentialed origin → remoteUrl in the result is redacted:
+     AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ undefined
+- 'https://***@github.com/o/r.git'
+
+      at Context.<anonymous> (out\test\extension\governedCommit.test.js:95:25)
+
+  7) commitPushOpenPr — credential redaction (#241 F-3)
+       push stderr echoing a credentialed url → warning is redacted:
+     AssertionError [ERR_ASSERTION]: The input did not match the regular expression /push failed: fatal: Authentication failed for 'https:\/\/\*\*\*@github\.com\/o\/r\.git\/'/. Input:
+
+'no approved publication scope; committed locally only, nothing pushed'
+
+      at Context.<anonymous> (out\test\extension\governedCommit.test.js:105:25)
+
+  8) commitPushOpenPr — credential redaction (#241 F-3)
+       credential-bearing Git fetch URL is redacted and cannot authorize outbound push or PR:
+     AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ undefined
+- 'https://***@github.com/o/r.git'
+
+      at Context.<anonymous> (out\test\extension\governedCommit.test.js:116:25)
+
+  9) commitPushOpenPr — credential redaction (#241 F-3)
+       ssh remotes are untouched — `git@` is a username, not a secret:
+     AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ undefined
+- 'git@github.com:o/r.git'
+
+      at Context.<anonymous> (out\test\extension\governedCommit.test.js:123:25)
+
+  10) commitPushOpenPr — credential redaction (#241 F-3)
+       token-as-username origin (no colon) is redacted too:
+     AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ undefined
+- 'https://***@github.com/o/r.git'
+
+      at Context.<anonymous> (out\test\extension\governedCommit.test.js:127:25)
+
+
+
+=== extension/governedCommitSelection
+
+
+  #715 exact-directory manifest, real Git
+    ✔ directory without trailing slash is expanded and shown as exact files before approval (2305ms)
+    ✔ deleted last tracked child still makes a missing bare directory selector unsafe (3101ms)
+    ✔ direct bare directory cannot stage more than the authorized file manifest (641ms)
+    ✔ approved regular-file mode must also bind the executable bit in the staged Git index
+    ✔ untracked directory is expanded to reviewed individual filenames, not "docs/" (763ms)
+    ✔ new descendant after checkpoint changes the manifest; content change also changes it (1118ms)
+    ✔ nested workspace returns workspace-relative exact filenames (309ms)
+    ✔ tracked deletion in selected directory has an explicit null blob (344ms)
+    ✔ more than 64 untracked files refuse rather than silently truncate approval (225ms)
+    ✔ Unicode bidi controls cannot visually spoof approved filenames
+    ✔ unmerged and conflicted Git porcelain states cannot be approved (909ms)
+    ✔ unreadable, misleading or truncated porcelain cannot authorize any filenames (519ms)
+    ✔ a symlinked selected file is refused before any content hashing
+    ✔ preconsent status and tracked-file lookup do not invoke core.fsmonitor commands
+    ✔ pre-approval file hashes never invoke configured Git clean filters (235ms)
+    ✔ approved CRLF content can be staged with Git text normalization (1445ms)
+    ✔ consent and commit count use expanded file count, not collapsed directory count (1612ms)
+    ✔ approved directory lists exact filenames and commits only that reviewed set (1115ms)
+    ✔ new file inside selected directory after consent refuses without checkout or staging (665ms)
+    ✔ #715: changed contents of a selected single file after approval refuse before checkout (565ms)
+    ✔ #715: unchanged selected single file is committed with the same content identity (1169ms)
+    ✔ changed contents after directory approval refuse even when filename set is unchanged (487ms)
+    ✔ new descendant appearing after the recheck still cannot enter approved commit (1163ms)
+    ✔ an approved tracked deletion remains a valid directory change (1011ms)
+
+
+  24 passing (26s)
+
+=== extension/governedCommitDiscovery
+
+
+  #719 D1-D5 pre-consent discovery, real Git
+    ✔ D1: change discovery runs no fsmonitor hook, clean filter or process filter, and never rewrites the index (555ms)
+    ✔ D1: the directory manifest snapshot runs no filter and never rewrites the index (428ms)
+    ✔ D2: a non-ASCII top-level filename is reported unquoted and committed after approval (1323ms)
+    ✔ D3: a nested workspace reports workspace-relative paths and commits its own new file (1480ms)
+    ✔ D4: an action change outside a nested workspace never commits the operator's same-named file (365ms)
+    1) D5: a file-only selection still shows the exact files before consent
+
+
+  5 passing (7s)
+  1 failing
+
+  1) #719 D1-D5 pre-consent discovery, real Git
+       D5: a file-only selection still shows the exact files before consent:
+     AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Exact changed files to commit \(2\):\n • a\.md\n • b\.md$/. Input:
+
+'FailSafe organize applied 2 change(s). Commit, push & open a PR for them? Publication refused: destination unverifiable. Yes commits locally only; nothing is pushed.\n' +
+  'Exact changed files to commit (2):\n' +
+  ' • a.md (??, 100644, blob 78981922613b)\n' +
+  ' • b.md (??, 100644, blob 61780798228d)'
+
+      at Context.<anonymous> (out\test\extension\governedCommitDiscovery.test.js:194:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+
+
+=== extension/governedCommitPreEgress.security
+
+
+  commitPushOpenPr #476 pre-egress branch/index identity
+    ✔ #715 empty path set refuses before any status, checkout, add, commit, push or PR
+    ✔ #715 blank filename refuses before any status, checkout, add, commit, push or PR
+    ✔ #715 NUL in filename refuses before any status, checkout, add, commit, push or PR
+    ✔ #715 root dot refuses before any status, checkout, add, commit, push or PR
+    ✔ #715 root dot slash refuses before any status, checkout, add, commit, push or PR
+    ✔ #715 parent-normalized directory refuses before any status, checkout, add, commit, push or PR
+    ✔ #715 parent-normalized file refuses before any status, checkout, add, commit, push or PR
+    ✔ #715 parent outside repository refuses before any status, checkout, add, commit, push or PR
+    ✔ #715 absolute POSIX path refuses before any status, checkout, add, commit, push or PR
+    ✔ #715 absolute Windows drive path refuses before any status, checkout, add, commit, push or PR
+    ✔ #715: direct directory selector without file-by-file approval refuses before any Git mutation
+    ✔ failed git status refuses before branch selection, staging or external egress
+    ✔ #715 unrelated index entries already staged: no branch switch, stage, commit, push or PR
+    ✔ #715 unreadable staged index: no branch switch, stage, commit, push or PR
+    ✔ #715: checkout hook stages content: second index gate refuses before git add/commit/egress
+    ✔ both branch checkout attempts fail: no staging, commit, push or authenticated PR
+    ✔ successful checkout reporting the wrong active branch refuses all writes
+    ✔ #715 unreadable repository scope after git add refuses without committing or publishing
+    ✔ #715 parent-traversal scope after git add refuses without committing or publishing
+    ✔ #715 absolute scope after git add refuses without committing or publishing
+    ✔ #715 unexpected staged path after git add blocks commit, push and PR
+    ✔ #715 unreadable post-add index after git add blocks commit, push and PR
+    ✔ failed git add must not commit unrelated index state or publish
+    1) existing target branch fallback remains usable when identity is verified
+
+
+  23 passing (10ms)
+  1 failing
+
+  1) commitPushOpenPr #476 pre-egress branch/index identity
+       existing target branch fallback remains usable when identity is verified:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'noop' !== 'pr'
+
+      + expected - actual
+
+      -noop
+      +pr
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPreEgress.security.test.js:246:25)
+
+
+
+=== extension/githubPushBinding.security
+
+
+  #476 effective push-target binding (public GitHub + GHES)
+    ✔ ordinary public GitHub resolves one approved effective destination
+    1) public fetch target paired with hostile pushurl is rejected without token
+    ✔ public GitHub with PR token refuses hostile pushurl before push or POST
+    ✔ multiple effective push destinations fail closed
+    ✔ an unapproved HTTPS to SSH rewrite of the same repo is refused by direct API
+    2) explicit operator-approved HTTPS fetch and SSH push to same repo work
+    3) normal public GitHub path with token publishes a PR after verified push
+    4) enterprise host remains allowed only with matching API and approved scope
+    ✔ enterprise Git remote with default public API is rejected before push
+    5) operator prompt shows actual push target even when no PR token exists
+    ✔ push target changed after operator approval never reaches git push
+    6) effective push URL changing after a successful push refuses token-backed PR
+    ✔ unparseable credential-bearing fetch URL never authorizes public push
+
+
+  7 passing (19ms)
+  6 failing
+
+  1) #476 effective push-target binding (public GitHub + GHES)
+       public fetch target paired with hostile pushurl is rejected without token:
+     AssertionError [ERR_ASSERTION]: The input did not match the regular expression /push destination/i. Input:
+
+'no approved publication scope; committed locally only, nothing pushed'
+
+      at Context.<anonymous> (out\test\extension\githubPushBinding.security.test.js:78:25)
+
+  2) #476 effective push-target binding (public GitHub + GHES)
+       explicit operator-approved HTTPS fetch and SSH push to same repo work:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'committed'
+- 'pushed'
+
+      + expected - actual
+
+      -committed
+      +pushed
+      
+      at Context.<anonymous> (out\test\extension\githubPushBinding.security.test.js:112:25)
+
+  3) #476 effective push-target binding (public GitHub + GHES)
+       normal public GitHub path with token publishes a PR after verified push:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'committed' !== 'pr'
+
+      + expected - actual
+
+      -committed
+      +pr
+      
+      at Context.<anonymous> (out\test\extension\githubPushBinding.security.test.js:125:25)
+
+  4) #476 effective push-target binding (public GitHub + GHES)
+       enterprise host remains allowed only with matching API and approved scope:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'committed'
+- 'pushed'
+
+      + expected - actual
+
+      -committed
+      +pushed
+      
+      at Context.<anonymous> (out\test\extension\githubPushBinding.security.test.js:136:25)
+
+  5) #476 effective push-target binding (public GitHub + GHES)
+       operator prompt shows actual push target even when no PR token exists:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+      + expected - actual
+
+      -0
+      +1
+      
+      at Context.<anonymous> (out\test\extension\githubPushBinding.security.test.js:156:25)
+
+  6) #476 effective push-target binding (public GitHub + GHES)
+       effective push URL changing after a successful push refuses token-backed PR:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'committed'
+- 'pushed'
+
+      + expected - actual
+
+      -committed
+      +pushed
+      
+      at Context.<anonymous> (out\test\extension\githubPushBinding.security.test.js:179:25)
+
+
+
+=== extension/governedCommitFlow
+
+
+  runGovernedCommitFlow
+    ✔ no changes → noop, never prompts
+    ✔ declined → records to the ledger, no commit
+    1) approved + token → drives the ladder to a PR; branch is timestamp-stamped
+
+  runGovernedCommitFlow — linkCommit (#532 B286)
+    2) committed, pushed and pr each call linkCommit once with the bound commit and the run
+    ✔ never called on declined, noop, not-a-repo, a failed commit or an unbound commit
+    3) a throwing linkCommit leaves the result unchanged
+
+  runGovernedCommitFlow - affected architecture decisions (B311)
+    4) lines are appended to the prompt, capped at 3
+    5) no lines: the prompt is unchanged
+    6) a throwing or rejecting describe leaves the prompt unchanged, and Yes still commits
+
+  runGovernedCommitFlow - affected architecture decisions through describe (B311)
+    7) the prompt carries review text, a capped long path and at most 3 lines, then "and N more"
+    ✔ an RLO path is rendered as review text and refused before any prompt
+
+
+  4 passing (36ms)
+  7 failing
+
+  1) runGovernedCommitFlow
+       approved + token → drives the ladder to a PR; branch is timestamp-stamped:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'committed' !== 'pr'
+
+      + expected - actual
+
+      -committed
+      +pr
+      
+      at Context.<anonymous> (out\test\extension\governedCommitFlow.test.js:126:25)
+
+  2) runGovernedCommitFlow — linkCommit (#532 B286)
+       committed, pushed and pr each call linkCommit once with the bound commit and the run:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'committed'
+- 'pushed'
+
+      + expected - actual
+
+      -committed
+      +pushed
+      
+      at Context.<anonymous> (out\test\extension\governedCommitFlow.test.js:167:29)
+
+  3) runGovernedCommitFlow — linkCommit (#532 B286)
+       a throwing linkCommit leaves the result unchanged:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'committed'
+- 'pushed'
+
+      + expected - actual
+
+      -committed
+      +pushed
+      
+      at Context.<anonymous> (out\test\extension\governedCommitFlow.test.js:184:25)
+
+  4) runGovernedCommitFlow - affected architecture decisions (B311)
+       lines are appended to the prompt, capped at 3:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'FailSafe organize applied 1 change(s). Commit, push & open a PR for them? Architecture decisions these files touch (warn-only): a: r1 (canonical, "d") docs/A.md, via contract; b: r2 (proposed, "d") docs/B.md, via document; and 1 more. Publication refused: tracking ref refs/remotes/origin/main missing or not a full name. Yes commits locally only; nothing is pushed.\n' +
+- 'FailSafe organize applied 1 change(s). Commit, push & open a PR for them? Architecture decisions these files touch (warn-only): a: r1 (canonical, "d") docs/A.md, via contract; b: r2 (proposed, "d") docs/B.md, via document; and 1 more. Git push destination: https://github.com/o/r.git. Repository: github.com/o/r.\n' +
+    'Exact changed files to commit (1):\n' +
++   ' • .gitignore ( M, 100644, blob ffffffffffff)'
+-   ' • .gitignore'
+
+      + expected - actual
+
+      -FailSafe organize applied 1 change(s). Commit, push & open a PR for them? Architecture decisions these files touch (warn-only): a: r1 (canonical, "d") docs/A.md, via contract; b: r2 (proposed, "d") docs/B.md, via document; and 1 more. Publication refused: tracking ref refs/remotes/origin/main missing or not a full name. Yes commits locally only; nothing is pushed.
+      +FailSafe organize applied 1 change(s). Commit, push & open a PR for them? Architecture decisions these files touch (warn-only): a: r1 (canonical, "d") docs/A.md, via contract; b: r2 (proposed, "d") docs/B.md, via document; and 1 more. Git push destination: https://github.com/o/r.git. Repository: github.com/o/r.
+       Exact changed files to commit (1):
+      - • .gitignore ( M, 100644, blob ffffffffffff)
+      + • .gitignore
+      
+      at Context.<anonymous> (out\test\extension\governedCommitFlow.test.js:204:25)
+
+  5) runGovernedCommitFlow - affected architecture decisions (B311)
+       no lines: the prompt is unchanged:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'FailSafe organize applied 1 change(s). Commit, push & open a PR for them? Publication refused: tracking ref refs/remotes/origin/main missing or not a full name. Yes commits locally only; nothing is pushed.\n' +
+- 'FailSafe organize applied 1 change(s). Commit, push & open a PR for them? Git push destination: https://github.com/o/r.git. Repository: github.com/o/r.\n' +
+    'Exact changed files to commit (1):\n' +
++   ' • .gitignore ( M, 100644, blob ffffffffffff)'
+-   ' • .gitignore'
+
+      + expected - actual
+
+      -FailSafe organize applied 1 change(s). Commit, push & open a PR for them? Publication refused: tracking ref refs/remotes/origin/main missing or not a full name. Yes commits locally only; nothing is pushed.
+      +FailSafe organize applied 1 change(s). Commit, push & open a PR for them? Git push destination: https://github.com/o/r.git. Repository: github.com/o/r.
+       Exact changed files to commit (1):
+      - • .gitignore ( M, 100644, blob ffffffffffff)
+      + • .gitignore
+      
+      at Context.<anonymous> (out\test\extension\governedCommitFlow.test.js:210:25)
+
+  6) runGovernedCommitFlow - affected architecture decisions (B311)
+       a throwing or rejecting describe leaves the prompt unchanged, and Yes still commits:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'FailSafe organize applied 1 change(s). Commit, push & open a PR for them? Publication refused: tracking ref refs/remotes/origin/main missing or not a full name. Yes commits locally only; nothing is pushed.\n' +
+- 'FailSafe organize applied 1 change(s). Commit, push & open a PR for them? Git push destination: https://github.com/o/r.git. Repository: github.com/o/r.\n' +
+    'Exact changed files to commit (1):\n' +
++   ' • .gitignore ( M, 100644, blob ffffffffffff)'
+-   ' • .gitignore'
+
+      + expected - actual
+
+      -FailSafe organize applied 1 change(s). Commit, push & open a PR for them? Publication refused: tracking ref refs/remotes/origin/main missing or not a full name. Yes commits locally only; nothing is pushed.
+      +FailSafe organize applied 1 change(s). Commit, push & open a PR for them? Git push destination: https://github.com/o/r.git. Repository: github.com/o/r.
+       Exact changed files to commit (1):
+      - • .gitignore ( M, 100644, blob ffffffffffff)
+      + • .gitignore
+      
+      at Context.<anonymous> (out\test\extension\governedCommitFlow.test.js:220:29)
+
+  7) runGovernedCommitFlow - affected architecture decisions through describe (B311)
+       the prompt carries review text, a capped long path and at most 3 lines, then "and N more":
+
+      AssertionError [ERR_ASSERTION]: FailSafe organize applied 3 change(s). Commit, push & open a PR for them? Architecture decisions these files touch (warn-only): src/LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL...; src/a.ts: a (canonical, "a") docs/architecture/a.md, via contract; src/b.ts: b (canonical, "b") docs/architecture/b.md, via contract; and 1 more. Publication refused: tracking ref refs/remotes/origin/main missing or not a full name. Yes commits locally only; nothing is pushed.
+Exact changed files to commit (3):
+ • src/a.ts ( M, 100644, blob ffffffffffff)
+ • src/b.ts ( M, 100644, blob ffffffffffff)
+ • src/c.ts ( M, 100644, blob ffffffffffff)
+      + expected - actual
+
+      -false
+      +true
+      
+      at Context.<anonymous> (out\test\extension\governedCommitFlow.test.js:257:25)
+
+
+
+=== integrations/github-checks/github-token-egress
+
+
+  #538 GitHub token host affinity (B265, B279)
+    ✔ G1 with a GHE base, the linkage check reads and publishes on the GHE origin only, token on each
+    ✔ G2 runLinkageAudit takes the API base
+    ✔ G2b with no base, the linkage check still uses api.github.com, token on each
+    ✔ G3 the default transports keep the base URL port
+    ✔ G4 a 3xx from GitHub fails the linkage audit and nothing further is requested
+    ✔ G4b the default GET transport returns a 3xx and never follows it
+    ✔ G5 an http base on a network host is refused before any send, with an https hint
+    ✔ G5b a base carrying a query string or fragment is refused before any send
+
+  #538 GitHub token host affinity: new seams (B265, B279)
+    ✔ G3b request options keep the port, strip IPv6 brackets, guard loopback http and refuse network http
+    ✔ G10 a connection reset mid-body settles the promise (rejects) and raises no unhandled error (54ms)
+    ✔ G13 the 8-second deadline covers the whole request: a server that keeps trickling bytes is cut off (8007ms)
+    ✔ G11 the transports never use a pooled agent
+    ✔ G12 a response over the cap is aborted
+    ✔ G6 the Authorization header is attached only for the base origin (host, scheme and port)
+    ✔ G7 governedCommitConnection keeps the workspace-endpoint refusal and stays silent without a token
+    ✔ G8 only github-host-affinity.ts builds a GitHub token Authorization header (tests excluded) (152ms)
+    ✔ G9 the production option helper sends the governed-commit PR to the endpoint paired with the token
+    1) GRB-12 GHES origin changed after the operator consent never becomes a push or PR
+    2) GRB-13 GHES origin changed during push blocks credential-backed PR
+    3) GRB-14 an alternate pushurl or multiple push targets cannot redirect an approved GHES push
+    4) S9 invalid untrusted GHES API base blocks both Git push and authenticated PR
+
+
+  17 passing (8s)
+  4 failing
+
+  1) #538 GitHub token host affinity: new seams (B265, B279)
+       GRB-12 GHES origin changed after the operator consent never becomes a push or PR:
+     AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Git fetch or effective push destination changed or was not approved/. Input:
+
+'Git origin is unreadable or changed after approval; committed locally only, nothing pushed'
+
+      at Context.<anonymous> (out\test\integrations\github-checks\github-token-egress.test.js:377:25)
+
+  2) #538 GitHub token host affinity: new seams (B265, B279)
+       GRB-13 GHES origin changed during push blocks credential-backed PR:
+
+      AssertionError [ERR_ASSERTION]: the git push may have completed before the mutation was observed
+
+'pr' !== 'pushed'
+
+      + expected - actual
+
+      -pr
+      +pushed
+      
+      at Context.<anonymous> (out\test\integrations\github-checks\github-token-egress.test.js:398:25)
+
+  3) #538 GitHub token host affinity: new seams (B265, B279)
+       GRB-14 an alternate pushurl or multiple push targets cannot redirect an approved GHES push:
+     AssertionError [ERR_ASSERTION]: The input did not match the regular expression /(push destination differs|must resolve exactly one push destination)/. Input:
+
+'no approved publication scope; committed locally only, nothing pushed'
+
+      at Context.<anonymous> (out\test\integrations\github-checks\github-token-egress.test.js:429:29)
+
+  4) #538 GitHub token host affinity: new seams (B265, B279)
+       S9 invalid untrusted GHES API base blocks both Git push and authenticated PR:
+     AssertionError [ERR_ASSERTION]: The input did not match the regular expression /GitHub API destination is invalid/. Input:
+
+'no approved publication scope; committed locally only, nothing pushed'
+
+      at Context.<anonymous> (out\test\integrations\github-checks\github-token-egress.test.js:440:25)
+
+
+

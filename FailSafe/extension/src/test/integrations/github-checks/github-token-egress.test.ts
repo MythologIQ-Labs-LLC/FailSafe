@@ -341,13 +341,13 @@ suite('#538 GitHub token host affinity: new seams (B265, B279)', () => {
     let pushes = 0;
     const git: GitRunner = async (args, cwd) => {
       if (args[0] === 'remote') return { code: 0, stdout: remote, stderr: '' };
-      if (args[0] === 'push') pushes++;
+      if (args.includes('push')) pushes++;
       return fakeGit(args, cwd);
     };
     const result = await runGovernedCommitFlow('organize', ['.gitignore'], ['x'], {
       workspaceRoot: approval.workspaceRoot, git: approval.wrap(git),
       confirm: async (message) => {
-        assert.ok(message.includes('Git push destination: https://ghe.example/o/r.git'));
+        assert.ok(message.includes('Git push destination: https://ghe.example/o/r.git') && message.includes('create-only'));
         remote = 'https://ghe.example/other/repository.git';
         return true;
       },
@@ -357,7 +357,7 @@ suite('#538 GitHub token host affinity: new seams (B265, B279)', () => {
     assert.equal(result.step, 'committed');
     assert.equal(pushes, 0, 'no push to a repo different from the approved destination');
     assert.deepEqual(r.sent, [], 'no token-backed API call');
-    assert.match('warning' in result ? result.warning ?? '' : '', /Git fetch or effective push destination changed or was not approved/);
+    assert.match('warning' in result ? result.warning ?? '' : '', /Git origin is unreadable or changed after approval; committed locally only/);
   });
 
   test('GRB-13 GHES origin changed during push blocks credential-backed PR', async () => {
@@ -367,21 +367,21 @@ suite('#538 GitHub token host affinity: new seams (B265, B279)', () => {
     const git: GitRunner = async (args, cwd) => {
       if (args[0] === 'remote') return { code: 0, stdout: remote, stderr: '' };
       const res = await fakeGit(args, cwd);
-      if (args[0] === 'push') {
+      if (args.includes('push')) {
         pushes++;
         remote = 'https://ghe.example/other/repository.git';
       }
       return res;
     };
     const result = await runGovernedCommitFlow('organize', ['.gitignore'], ['x'], {
-      workspaceRoot: approval.workspaceRoot, git: approval.wrap(git), confirm: async () => true,
+      workspaceRoot: approval.workspaceRoot, git: approval.wrap(git), confirm: async (m) => m.includes('create-only'),
       recordDeclined: async () => {}, now: () => '2026-10-18T00:00:00Z',
       post: r.post, token: TOKEN, apiBaseUrl: GHE,
     });
     assert.equal(result.step, 'pushed', 'the git push may have completed before the mutation was observed');
     assert.equal(pushes, 1);
     assert.deepEqual(r.sent, [], 'post-push origin change must block credential-backed PR');
-    assert.match('warning' in result ? result.warning ?? '' : '', /Git origin changed after the approved push/);
+    assert.match('warning' in result ? result.warning ?? '' : '', /Git origin is unreadable or changed after approval; authenticated PR refused/);
   });
 
   test('GRB-14 an alternate pushurl or multiple push targets cannot redirect an approved GHES push', async () => {
@@ -391,17 +391,16 @@ suite('#538 GitHub token host affinity: new seams (B265, B279)', () => {
       `${approved}\nhttps://ghe.attacker.invalid/other/repository.git`,
     ]) {
       const r = recorder();
-      let pushes = 0;
+      let pushes = 0, consented = false;
       const git: GitRunner = async (args, cwd) => {
-        if (args[0] === 'remote' && args.includes('--push')) {
-          return { code: 0, stdout: pushTargets, stderr: '' };
-        }
+        if (args[0] === 'remote' && args.includes('--push')) return { code: 0, stdout: consented ? pushTargets : approved, stderr: '' };
         if (args[0] === 'remote') return { code: 0, stdout: approved, stderr: '' };
-        if (args[0] === 'push') pushes++;
+        if (args.includes('push')) pushes++;
         return fakeGit(args, cwd);
       };
       const result = await runGovernedCommitFlow('organize', ['.gitignore'], ['x'], {
-        workspaceRoot: approval.workspaceRoot, git: approval.wrap(git), confirm: async () => true,
+        workspaceRoot: approval.workspaceRoot, git: approval.wrap(git),
+        confirm: async (m) => { consented = m.includes('create-only'); return true; },
         recordDeclined: async () => {}, now: () => '2026-10-18T00:00:00Z',
         post: r.post, token: TOKEN, apiBaseUrl: GHE,
       });
@@ -414,12 +413,13 @@ suite('#538 GitHub token host affinity: new seams (B265, B279)', () => {
 
   test('S9 invalid untrusted GHES API base blocks both Git push and authenticated PR', async () => {
     const r = recorder();
+    let prompt = '';
     const result = await runGovernedCommitFlow('organize', ['.gitignore'], ['x'], {
-      workspaceRoot: approval.workspaceRoot, git: approval.wrap(fakeGit), confirm: async () => true, recordDeclined: async () => {}, now: () => '2026-10-18T00:00:00Z',
+      workspaceRoot: approval.workspaceRoot, git: approval.wrap(fakeGit), confirm: async (m) => { prompt = m; return true; }, recordDeclined: async () => {}, now: () => '2026-10-18T00:00:00Z',
       post: r.post, token: TOKEN, apiBaseUrl: 'http://ghe.example/api/v3',
     }) as { step: string; warning?: string };
     assert.equal(r.sent.length, 0);
     assert.equal(result.step, 'committed');
-    assert.match(result.warning ?? '', /GitHub API destination is invalid/);
+    assert.match(prompt, /Publication refused: destination unverifiable \(GitHub API destination is invalid\)/);
   });
 });

@@ -4,7 +4,7 @@ import { strict as assert } from 'assert';
 import { commitPushOpenPr, type GitRunner } from '../../extension/governedCommit';
 import { runGovernedCommitFlow } from '../../extension/governedCommitFlow';
 import { inspectPushBinding } from '../../extension/githubPushBinding';
-import { createApprovalFixture } from '../shared/governedCommitApprovalFixture';
+import { createApprovalFixture, fixtureScope } from '../shared/governedCommitApprovalFixture';
 
 const FETCH = 'https://github.com/acme/repo.git';
 const SSH_PUSH = 'git@github.com:acme/repo.git';
@@ -47,12 +47,17 @@ function mockGit(opts: { fetch?: string; pushes?: string[]; remoteFailure?: bool
   return { git, calls };
 }
 function count(calls: string[][], name: string) {
-  return calls.filter(c => c[0] === name).length;
+  return calls.filter(c => c.includes(name)).length;
 }
 
 suite('#476 effective push-target binding (public GitHub + GHES)', () => {
   const approval = createApprovalFixture(['file.txt']);
   suiteTeardown(() => approval.cleanup());
+  // #723: direct callers push only with an approved manifest and scope; each case approves `fetch`/`push`,
+  // so a refusal comes from the destination check, not from the missing-scope refusal (audit N2).
+  const direct = (m: { git: GitRunner }, fetch = FETCH, push = fetch) => ({
+    req: { ...REQUEST, workspaceRoot: approval.workspaceRoot, approvedFiles: approval.approvedFiles(),
+      approvedPublication: fixtureScope(BRANCH, fetch, push) }, git: approval.wrap(m.git) });
   test('ordinary public GitHub resolves one approved effective destination', async () => {
     const m = mockGit();
     const bound = await inspectPushBinding(m.git, '/ws', FETCH);
@@ -63,7 +68,8 @@ suite('#476 effective push-target binding (public GitHub + GHES)', () => {
 
   test('public fetch target paired with hostile pushurl is rejected without token', async () => {
     const m = mockGit({ pushes: [BAD] });
-    const r = await commitPushOpenPr(REQUEST, { git: m.git });
+    const d = direct(m);
+    const r = await commitPushOpenPr(d.req, { git: d.git });
     assert.equal(r.step, 'committed');
     assert.match(r.warning || '', /push destination/i);
     assert.equal(count(m.calls, 'push'), 0);
@@ -72,8 +78,9 @@ suite('#476 effective push-target binding (public GitHub + GHES)', () => {
   test('public GitHub with PR token refuses hostile pushurl before push or POST', async () => {
     const m = mockGit({ pushes: [BAD] });
     let posts = 0;
-    const r = await commitPushOpenPr(REQUEST, {
-      git: m.git, token: 'fixture-token',
+    const d = direct(m);
+    const r = await commitPushOpenPr(d.req, {
+      git: d.git, token: 'fixture-token',
       post: async () => { posts++; return { status: 201, body: '{}' }; },
     });
     assert.equal(r.step, 'committed');
@@ -85,24 +92,25 @@ suite('#476 effective push-target binding (public GitHub + GHES)', () => {
     const m = mockGit({ pushes: [FETCH + '\n' + FETCH] });
     const bound = await inspectPushBinding(m.git, '/ws', FETCH);
     assert.equal(bound.ok, false);
-    const r = await commitPushOpenPr(REQUEST, { git: m.git });
+    const d = direct(m);
+    const r = await commitPushOpenPr(d.req, { git: d.git });
     assert.equal(r.step, 'committed');
     assert.equal(count(m.calls, 'push'), 0);
   });
 
   test('an unapproved HTTPS to SSH rewrite of the same repo is refused by direct API', async () => {
     const m = mockGit({ pushes: [SSH_PUSH] });
-    const r = await commitPushOpenPr(REQUEST, { git: m.git });
+    const d = direct(m, FETCH, FETCH);
+    const r = await commitPushOpenPr(d.req, { git: d.git });
     assert.equal(r.step, 'committed');
+    assert.match(r.warning || '', /push destination changed after approval/);
     assert.equal(count(m.calls, 'push'), 0);
   });
 
   test('explicit operator-approved HTTPS fetch and SSH push to same repo work', async () => {
     const m = mockGit({ pushes: [SSH_PUSH] });
-    const r = await commitPushOpenPr(REQUEST, {
-      git: m.git, requireExactRemoteApproval: true,
-      approvedRemoteUrl: FETCH, approvedPushUrl: SSH_PUSH,
-    });
+    const d = direct(m, FETCH, SSH_PUSH);
+    const r = await commitPushOpenPr(d.req, { git: d.git });
     assert.equal(r.step, 'pushed');
     assert.equal(count(m.calls, 'push'), 1);
   });
@@ -110,8 +118,9 @@ suite('#476 effective push-target binding (public GitHub + GHES)', () => {
   test('normal public GitHub path with token publishes a PR after verified push', async () => {
     const m = mockGit();
     let posts = 0;
-    const r = await commitPushOpenPr(REQUEST, {
-      git: m.git, token: 'fixture-token',
+    const d = direct(m);
+    const r = await commitPushOpenPr(d.req, {
+      git: d.git, token: 'fixture-token',
       post: async () => {
         posts++;
         return { status: 201, body: '{"html_url":"https://github.com/acme/repo/pull/1"}' };
@@ -124,18 +133,16 @@ suite('#476 effective push-target binding (public GitHub + GHES)', () => {
 
   test('enterprise host remains allowed only with matching API and approved scope', async () => {
     const m = mockGit({ fetch: GHES, pushes: [GHES] });
-    const r = await commitPushOpenPr(REQUEST, {
-      git: m.git, apiBaseUrl: 'https://ghe.example/api/v3',
-      requireExactRemoteApproval: true,
-      approvedRemoteUrl: GHES, approvedPushUrl: GHES,
-    });
+    const d = direct(m, GHES);
+    const r = await commitPushOpenPr(d.req, { git: d.git, apiBaseUrl: 'https://ghe.example/api/v3' });
     assert.equal(r.step, 'pushed');
     assert.equal(count(m.calls, 'push'), 1);
   });
 
   test('enterprise Git remote with default public API is rejected before push', async () => {
     const m = mockGit({ fetch: GHES, pushes: [GHES] });
-    const r = await commitPushOpenPr(REQUEST, { git: m.git });
+    const d = direct(m, GHES);
+    const r = await commitPushOpenPr(d.req, { git: d.git });
     assert.equal(r.step, 'committed');
     assert.equal(count(m.calls, 'push'), 0);
   });
@@ -170,14 +177,16 @@ suite('#476 effective push-target binding (public GitHub + GHES)', () => {
   });
 
   test('effective push URL changing after a successful push refuses token-backed PR', async () => {
-    const m = mockGit({ pushes: [FETCH, BAD] });
+    // #723 LD6: the destination is read twice before the push (around ls-remote), then before the PR.
+    const m = mockGit({ pushes: [FETCH, FETCH, BAD] });
     let posts = 0;
-    const r = await commitPushOpenPr(REQUEST, {
-      git: m.git, token: 'fixture-token',
+    const d = direct(m);
+    const r = await commitPushOpenPr(d.req, {
+      git: d.git, token: 'fixture-token',
       post: async () => { posts++; return { status: 201, body: '{}' }; },
     });
     assert.equal(r.step, 'pushed');
-    assert.match(r.warning || '', /push destination changed/i);
+    assert.match(r.warning || '', /push destination (changed|differs).*authenticated PR refused/i);
     assert.equal(count(m.calls, 'push'), 1);
     assert.equal(posts, 0);
   });
@@ -185,7 +194,8 @@ suite('#476 effective push-target binding (public GitHub + GHES)', () => {
   test('unparseable credential-bearing fetch URL never authorizes public push', async () => {
     const secret = 'https://user:FAKEPASSWORD@github.com/acme/repo.git';
     const m = mockGit({ fetch: secret, pushes: [secret] });
-    const r = await commitPushOpenPr(REQUEST, { git: m.git });
+    const d = direct(m, secret);
+    const r = await commitPushOpenPr(d.req, { git: d.git });
     assert.equal(r.step, 'committed');
     assert.equal(count(m.calls, 'push'), 0);
     assert.ok(!JSON.stringify(r).includes('FAKEPASSWORD'));

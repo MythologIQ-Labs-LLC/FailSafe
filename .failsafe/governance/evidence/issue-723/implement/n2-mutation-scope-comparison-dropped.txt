@@ -1,0 +1,104 @@
+# N2 mutation: verifyDestination with the scope comparison dropped (compiled out/ only; restored after)
+
+
+  #476 effective push-target binding (public GitHub + GHES)
+    ✔ ordinary public GitHub resolves one approved effective destination
+    ✔ public fetch target paired with hostile pushurl is rejected without token
+    ✔ public GitHub with PR token refuses hostile pushurl before push or POST
+    ✔ multiple effective push destinations fail closed
+    1) an unapproved HTTPS to SSH rewrite of the same repo is refused by direct API
+    ✔ explicit operator-approved HTTPS fetch and SSH push to same repo work
+    ✔ normal public GitHub path with token publishes a PR after verified push
+    ✔ enterprise host remains allowed only with matching API and approved scope
+    ✔ enterprise Git remote with default public API is rejected before push
+    ✔ operator prompt shows actual push target even when no PR token exists
+    ✔ push target changed after operator approval never reaches git push
+    ✔ effective push URL changing after a successful push refuses token-backed PR
+    ✔ unparseable credential-bearing fetch URL never authorizes public push
+
+  #538 GitHub token host affinity (B265, B279)
+    ✔ G1 with a GHE base, the linkage check reads and publishes on the GHE origin only, token on each
+    ✔ G2 runLinkageAudit takes the API base
+    ✔ G2b with no base, the linkage check still uses api.github.com, token on each
+    ✔ G3 the default transports keep the base URL port
+    ✔ G4 a 3xx from GitHub fails the linkage audit and nothing further is requested
+    ✔ G4b the default GET transport returns a 3xx and never follows it
+    ✔ G5 an http base on a network host is refused before any send, with an https hint
+    ✔ G5b a base carrying a query string or fragment is refused before any send
+
+  #538 GitHub token host affinity: new seams (B265, B279)
+    ✔ G3b request options keep the port, strip IPv6 brackets, guard loopback http and refuse network http
+    ✔ G10 a connection reset mid-body settles the promise (rejects) and raises no unhandled error (74ms)
+    ✔ G13 the 8-second deadline covers the whole request: a server that keeps trickling bytes is cut off (8004ms)
+    ✔ G11 the transports never use a pooled agent
+    ✔ G12 a response over the cap is aborted (102ms)
+    ✔ G6 the Authorization header is attached only for the base origin (host, scheme and port)
+    ✔ G7 governedCommitConnection keeps the workspace-endpoint refusal and stays silent without a token
+    ✔ G8 only github-host-affinity.ts builds a GitHub token Authorization header (tests excluded) (352ms)
+    ✔ G9 the production option helper sends the governed-commit PR to the endpoint paired with the token
+    2) GRB-12 GHES origin changed after the operator consent never becomes a push or PR
+    3) GRB-13 GHES origin changed during push blocks credential-backed PR
+    ✔ GRB-14 an alternate pushurl or multiple push targets cannot redirect an approved GHES push
+    ✔ S9 invalid untrusted GHES API base blocks both Git push and authenticated PR
+
+  #723 publication guard (real Git): scope, approvals, destination, ref names
+    ✔ selector: the guard under test matches this run mode
+    ✔ G9: a nested workspace maps a.md to docs/a.md and publishes exactly that path (1463ms)
+    ✔ G10: duplicate, empty and absent approved paths each refuse (693ms)
+    ✔ G11: a replacement ref whose parent is the base does not hide the real parent (1217ms)
+    ✔ G12: remote.origin.mirror fails closed; nothing is published (734ms)
+    ✔ G13: a remote branch already at the approved SHA is refused before push and never overwritten (1709ms)
+    ✔ G14: a clean single-parent commit on the remote base is published by SHA (1741ms)
+    ✔ G15: a push URL changed after scope creation refuses before any ls-remote or push (751ms)
+    ✔ G16: decoy refs ending in the requested names never count as the base or the branch (1890ms)
+
+
+  40 passing (33s)
+  3 failing
+
+  1) #476 effective push-target binding (public GitHub + GHES)
+       an unapproved HTTPS to SSH rewrite of the same repo is refused by direct API:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'pushed'
+- 'committed'
+
+      + expected - actual
+
+      -pushed
+      +committed
+      
+      at Context.<anonymous> (out\test\extension\githubPushBinding.security.test.js:113:25)
+
+  2) #538 GitHub token host affinity: new seams (B265, B279)
+       GRB-12 GHES origin changed after the operator consent never becomes a push or PR:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'pr' !== 'committed'
+
+      + expected - actual
+
+      -pr
+      +committed
+      
+      at Context.<anonymous> (out\test\integrations\github-checks\github-token-egress.test.js:374:25)
+
+  3) #538 GitHub token host affinity: new seams (B265, B279)
+       GRB-13 GHES origin changed during push blocks credential-backed PR:
+
+      AssertionError [ERR_ASSERTION]: the git push may have completed before the mutation was observed
+
+'pr' !== 'pushed'
+
+      + expected - actual
+
+      -pr
+      +pushed
+      
+      at Context.<anonymous> (out\test\integrations\github-checks\github-token-egress.test.js:398:25)
+
+
+

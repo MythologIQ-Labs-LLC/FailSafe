@@ -49,7 +49,7 @@ suite('commitPushOpenPr #476 pre-egress branch/index identity', () => {
       assert.equal(result.step, 'noop');
       assert.match(result.warning ?? '', /invalid selected paths/i);
       assert.equal(posts, 0);
-      assert.equal(calls.filter(x => ['status', 'checkout', 'add', 'commit', 'push', 'remote'].includes(x[0])).length, 0);
+      assert.equal(calls.filter(x => ['status', 'checkout', 'add', 'commit', 'push', 'remote'].some(name => x.includes(name))).length, 0);
     });
   }
 
@@ -62,7 +62,7 @@ suite('commitPushOpenPr #476 pre-egress branch/index identity', () => {
     });
     assert.equal(r.step, 'noop');
     assert.match(r.warning ?? '', /directory selection must be expanded to exact approved files/i);
-    assert.equal(calls.filter(x => ['status', 'checkout', 'add', 'commit', 'push', 'remote'].includes(x[0])).length, 0);
+    assert.equal(calls.filter(x => ['status', 'checkout', 'add', 'commit', 'push', 'remote'].some(name => x.includes(name))).length, 0);
     assert.equal(posts, 0);
   });
 
@@ -81,7 +81,7 @@ suite('commitPushOpenPr #476 pre-egress branch/index identity', () => {
     assert.equal(result.step, 'noop');
     assert.match(result.warning || '', /git status failed/i);
     assert.equal(posts, 0);
-    assert.equal(calls.filter(a => ['checkout', 'add', 'commit', 'push', 'remote'].includes(a[0])).length, 0);
+    assert.equal(calls.filter(a => ['checkout', 'add', 'commit', 'push', 'remote'].some(name => a.includes(name))).length, 0);
   });
 
   for (const [label, exit, warning] of [
@@ -102,7 +102,7 @@ suite('commitPushOpenPr #476 pre-egress branch/index identity', () => {
       assert.equal(r.step, 'noop');
       assert.match(r.warning || '', warning);
       assert.equal(posts, 0);
-      assert.equal(calls.filter(x => ['checkout', 'add', 'commit', 'push', 'remote'].includes(x[0])).length, 0);
+      assert.equal(calls.filter(x => ['checkout', 'add', 'commit', 'push', 'remote'].some(name => x.includes(name))).length, 0);
     });
   }
 
@@ -125,11 +125,11 @@ suite('commitPushOpenPr #476 pre-egress branch/index identity', () => {
     assert.match(r.warning || '', /staged changes appeared during checkout/i);
     assert.equal(scans, 2);
     assert.ok(calls.some(x => x[0] === 'checkout'));
-    assert.equal(calls.filter(x => ['add', 'commit', 'push', 'remote'].includes(x[0])).length, 0);
+    assert.equal(calls.filter(x => ['add', 'commit', 'push', 'remote'].some(name => x.includes(name))).length, 0);
     assert.equal(posts, 0);
   });
 
-    test('both branch checkout attempts fail: no staging, commit, push or authenticated PR', async () => {
+    test('branch checkout fails: no staging, commit, push or authenticated PR', async () => {
     const calls: string[][] = [];
     let posts = 0;
     const git: GitRunner = async (args) => {
@@ -145,7 +145,7 @@ suite('commitPushOpenPr #476 pre-egress branch/index identity', () => {
     assert.equal(r.step, 'noop');
     assert.match(r.warning || '', /branch.*(select|checkout|verify)/i);
     assert.equal(posts, 0);
-    assert.equal(calls.filter((a) => ['add', 'commit', 'push', 'remote'].includes(a[0])).length, 0);
+    assert.equal(calls.filter((a) => ['add', 'commit', 'push', 'remote'].some(name => a.includes(name))).length, 0);
   });
 
   test('successful checkout reporting the wrong active branch refuses all writes', async () => {
@@ -158,7 +158,7 @@ suite('commitPushOpenPr #476 pre-egress branch/index identity', () => {
     const r = await commitPushOpenPr(REQ, { git, token: 'fixture-token', post: okPost });
     assert.equal(r.step, 'noop');
     assert.match(r.warning || '', /branch.*verif/i);
-    assert.equal(calls.filter((a) => ['add', 'commit', 'push', 'remote'].includes(a[0])).length, 0);
+    assert.equal(calls.filter((a) => ['add', 'commit', 'push', 'remote'].some(name => a.includes(name))).length, 0);
   });
 
   for (const [label, prefix] of [
@@ -184,7 +184,7 @@ suite('commitPushOpenPr #476 pre-egress branch/index identity', () => {
       assert.equal(result.step, 'noop');
       assert.match(result.warning ?? '', /repository-relative scope could not be verified/i);
       assert.ok(calls.some(a => a.join(' ') === 'rev-parse --show-prefix'));
-      assert.equal(calls.filter(a => ['commit', 'push', 'remote'].includes(a[0])).length, 0);
+      assert.equal(calls.filter(a => ['commit', 'push', 'remote'].some(name => a.includes(name))).length, 0);
       assert.equal(posts, 0);
     });
   }
@@ -209,7 +209,7 @@ suite('commitPushOpenPr #476 pre-egress branch/index identity', () => {
       assert.ok(calls.some(args => args[0] === 'add'), 'staging succeeded before the injected index change');
       assert.ok(calls.some(args => args[0] === 'diff' && args.includes(':(top)')),
         'scope check covers entire repository, not just workspace cwd');
-      assert.equal(calls.filter(args => ['commit', 'push', 'remote'].includes(args[0])).length, 0);
+      assert.equal(calls.filter(args => ['commit', 'push', 'remote'].some(name => args.includes(name))).length, 0);
       assert.equal(posts, 0);
     });
   }
@@ -229,10 +229,10 @@ suite('commitPushOpenPr #476 pre-egress branch/index identity', () => {
     assert.equal(r.step, 'noop');
     assert.match(r.warning || '', /stag/i);
     assert.equal(posts, 0);
-    assert.equal(calls.filter((a) => ['commit', 'push', 'remote'].includes(a[0])).length, 0);
+    assert.equal(calls.filter((a) => ['commit', 'push', 'remote'].some(name => a.includes(name))).length, 0);
   });
 
-  test('existing target branch fallback remains usable when identity is verified', async () => {
+  test('#723 LD9: an existing target branch is never reused (no fallback checkout, staging, commit or push)', async () => {
     const calls: string[][] = [];
     const git: GitRunner = async (args) => {
       calls.push(args);
@@ -240,8 +240,8 @@ suite('commitPushOpenPr #476 pre-egress branch/index identity', () => {
       return defaultFor(args);
     };
     const r = await commitPushOpenPr(REQ, { git, token: 'fixture-token', post: okPost });
-    assert.equal(r.step, 'pr');
-    assert.ok(calls.some((a) => a[0] === 'checkout' && a[1] === REQ.branch));
-    assert.ok(calls.some((a) => a[0] === 'symbolic-ref'));
+    assert.equal(r.step, 'noop');
+    assert.equal(calls.some((a) => a[0] === 'checkout' && a[1] === REQ.branch), false);
+    assert.equal(calls.filter((a) => ['add', 'commit', 'push', 'remote'].some(name => a.includes(name))).length, 0);
   });
 });

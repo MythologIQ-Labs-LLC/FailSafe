@@ -277,7 +277,7 @@ suite('#532 governed commit link (B286)', () => {
     assert.match(result.warning || '', /staged changes outside selected paths/i);
     assert.ok(calls.some(args => args[0] === 'diff' && args.includes(':(top)')),
       'scope check must include staged files outside nested cwd');
-    assert.equal(calls.filter(args => ['commit', 'push', 'remote'].includes(args[0])).length, 0);
+    assert.equal(calls.filter(args => ['commit', 'push', 'remote'].some(name => args.includes(name))).length, 0);
     assert.equal(git(ws.root, 'rev-parse', 'HEAD'), before);
     assert.match(git(ws.root, 'diff', '--cached', '--name-only'), /notes\/outside\.txt/);
   });

@@ -7,6 +7,7 @@ import * as path from 'path';
 import { runGovernedCommitFlow, type GovernedFlowDeps } from '../../extension/governedCommitFlow';
 import { describeAffectedArchitecture } from '../../governance/architecture/affectedArchitecture';
 import type { GitRunner } from '../../extension/governedCommit';
+import { FIXTURE_BASE, withPublication } from '../shared/governedCommitApprovalFixture';
 
 function defaultFor(args: string[]): { code: number; stdout: string; stderr: string } {
   if (args[0] === 'rev-parse' && args.includes('--is-inside-work-tree')) return { code: 0, stdout: 'true', stderr: '' };
@@ -34,9 +35,8 @@ function defaultFor(args: string[]): { code: number; stdout: string; stderr: str
   if (args[0] === 'remote') return { code: 0, stdout: 'https://github.com/o/r.git', stderr: '' };
   return { code: 0, stdout: '', stderr: '' };
 }
-// File-only approvals now require valid raw filesystem identities before
-// consent. These are mock-Git unit fixtures, not a substitute for the real-Git
-// coverage in governedCommitSelection.test.ts.
+// File-only approvals require valid raw filesystem identities before consent. Mock-Git unit
+// fixtures, not a substitute for the real-Git coverage in governedCommitSelection.test.ts.
 const flowRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'failsafe-715-flow-files-'));
 for (const name of ['.gitignore', '.editorconfig', 'src/a.ts', 'src/b.ts', 'src/c.ts']) {
   const disk = path.join(flowRoot, name);
@@ -45,8 +45,11 @@ for (const name of ['.gitignore', '.editorconfig', 'src/a.ts', 'src/b.ts', 'src/
 }
 process.on('exit', () => fs.rmSync(flowRoot, { recursive: true, force: true }));
 
-const git: GitRunner = async (args) => defaultFor(args);
-const DEST = ' Git push destination: https://github.com/o/r.git. Repository: github.com/o/r.';
+// #723: the scope reader and publication guard reads are answered by the shared fixture.
+const git: GitRunner = withPublication(async (args) => defaultFor(args));
+const DEST = ' Git push destination: https://github.com/o/r.git. Repository: github.com/o/r.' +
+  ` Base: main at ${FIXTURE_BASE} (local tracking ref, verified against the remote after you approve;` +
+  ' FailSafe does not fetch). New branch: fix/organize-20260610120000; pushes only the new commit, create-only.';
 
 function baseDeps(over: Partial<GovernedFlowDeps>): GovernedFlowDeps {
   return {
@@ -71,7 +74,7 @@ suite('runGovernedCommitFlow', () => {
       baseDeps({
         confirm: async () => false,
         recordDeclined: async (info) => { recorded.push(info); },
-        git: async (a) => { if (a[0] === 'commit') committed = true; return defaultFor(a); },
+        git: withPublication(async (a) => { if (a[0] === 'commit') committed = true; return defaultFor(a); }),
       }),
     );
     assert.deepEqual(r, { step: 'declined' });
@@ -84,7 +87,7 @@ suite('runGovernedCommitFlow', () => {
     const r = await runGovernedCommitFlow(
       'organize', ['.gitignore', '.editorconfig'], ['Create .editorconfig', 'Add patterns'],
       baseDeps({
-        git: async (a) => { calls.push(a); return defaultFor(a); },
+        git: withPublication(async (a) => { calls.push(a); return defaultFor(a); }),
         post: async () => ({ status: 201, body: JSON.stringify({ html_url: 'https://github.com/o/r/pull/3' }) }),
         token: 'tok',
       }),
@@ -103,7 +106,7 @@ suite('runGovernedCommitFlow — linkCommit (#532 B286)', () => {
   const NEW = 'b'.repeat(40);
   const message = 'chore(organize): apply 1 workspace change(s)\n\n- Add patterns';
   function bound(over: (a: string[]) => { code: number; stdout: string; stderr: string } | undefined = () => undefined): GitRunner {
-    return async (a) => {
+    return withPublication(async (a) => {
       const hit = over(a);
       if (hit) return hit;
       const j = a.join(' ');
@@ -113,7 +116,7 @@ suite('runGovernedCommitFlow — linkCommit (#532 B286)', () => {
       if (a[0] === 'log') return { code: 0, stdout: `${TREE}\0${PRE}\0${message}\n`, stderr: '' };
       if (a[0] === 'rev-parse' && a.some((x) => x.startsWith('refs/heads/'))) return { code: 0, stdout: NEW, stderr: '' };
       return defaultFor(a);
-    };
+    });
   }
   const run = (deps: Partial<GovernedFlowDeps>) =>
     runGovernedCommitFlow('organize', ['.gitignore'], ['Add patterns'], baseDeps(deps));
@@ -157,7 +160,7 @@ suite('runGovernedCommitFlow — linkCommit (#532 B286)', () => {
 suite('runGovernedCommitFlow - affected architecture decisions (B311)', () => {
   const BASE = 'FailSafe organize applied 1 change(s). Commit, push & open a PR for them?';
   // #719 D5: every selection, not only a directory, names its exact files before consent.
-  const FILES = '\nExact changed files to commit (1):\n • .gitignore';
+  const FILES = '\nExact changed files to commit (1):\n • .gitignore ( M, 100644, blob ffffffffffff)';
 
   const withDescribe = (describe: unknown, prompts: string[], extra: Partial<GovernedFlowDeps> = {}) =>
     baseDeps({ confirm: async (m) => { prompts.push(m); return true; }, describeArchitecture: describe, ...extra } as Partial<GovernedFlowDeps>);
@@ -185,7 +188,7 @@ suite('runGovernedCommitFlow - affected architecture decisions (B311)', () => {
       const prompts: string[] = [];
       let committed = false;
       const r = await runGovernedCommitFlow('organize', ['.gitignore'], ['x'], withDescribe(describe, prompts, {
-        git: async (a) => { if (a[0] === 'commit') committed = true; return defaultFor(a); },
+        git: withPublication(async (a) => { if (a[0] === 'commit') committed = true; return defaultFor(a); }),
       }));
       assert.equal(prompts[0], BASE + DEST + FILES);
       assert.equal(committed, true);

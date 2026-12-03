@@ -21,10 +21,9 @@
 
 import { spawn } from 'child_process';
 import { trustedGitPath } from '../shared/git/trustedGit';
-import { parseRepoSlug } from '../integrations/github-checks/github-checks-map';
-import { createPullRequest, type GitHubPostFn } from '../integrations/github-checks/github-checks-client';
-import { inspectPushBinding } from './githubPushBinding';
+import type { GitHubPostFn } from '../integrations/github-checks/github-checks-client';
 import { preConsentGitOptions, requiresExactSelection, type ApprovedFile } from './governedCommitSelection';
+import { publishApprovedCommit, type PublicationScope } from './governedCommitPublication';
 
 export type GitRunner = (args: string[], cwd: string) => Promise<{ code: number; stdout: string; stderr: string }>;
 
@@ -39,6 +38,8 @@ export interface GovernedCommitRequest {
   prBody: string;
   /** Operator-approved exact file/blob snapshot when directory consent was expanded. */
   approvedFiles?: ApprovedFile[];
+  /** #723: the exact publication the operator approved; without it (and approvedFiles) nothing is pushed. */
+  approvedPublication?: PublicationScope;
 }
 
 export interface GovernedCommitDeps {
@@ -46,10 +47,6 @@ export interface GovernedCommitDeps {
   post?: GitHubPostFn;
   token?: string;
   apiBaseUrl?: string;
-  /** Operator approval of the exact fetch and effective push destinations. */
-  requireExactRemoteApproval?: boolean;
-  approvedRemoteUrl?: string;
-  approvedPushUrl?: string;
 }
 
 export type GovernedCommitStep = 'not-a-repo' | 'noop' | 'committed' | 'pushed' | 'pr';
@@ -69,24 +66,7 @@ export interface GovernedCommitResult {
   warning?: string;
 }
 
-function compareUrl(remoteUrl: string, base: string, head: string): string | undefined {
-  const slug = parseRepoSlug(remoteUrl);
-  if (!slug) return undefined;
-  return `https://github.com/${slug.owner}/${slug.repo}/compare/${base}...${head}`;
-}
-
-/**
- * Strip http(s) userinfo (`https://user:pw@host` → `https://***@host`). `git remote
- * get-url` returns userinfo verbatim, and whether git redacts it in error text is
- * version-dependent — so redact at our own boundary rather than trusting the caller's
- * git. ssh URLs are left alone: `git@host` is a username, not a credential.
- */
-export function redactUrlCredentials(text: string): string {
-  // Greedy to the LAST `@` before the path/whitespace (#349): curl/git parse
-  // userinfo to the last `@`, so a raw `@` inside a password must not leave a
-  // tail exposed. Path `@` stays safe — `/` remains excluded from the run.
-  return text.replace(/(https?:\/\/)[^/\s]+@/gi, '$1***@');
-}
+export { redactUrlCredentials } from './governedCommitPublication';
 
 export async function commitPushOpenPr(
   req: GovernedCommitRequest,
@@ -137,14 +117,12 @@ export async function commitPushOpenPr(
       ? 'pre-existing staged changes require manual review; no branch, commit, push or PR attempted'
       : 'staged index could not be verified; no branch, commit, push or PR attempted' };
 
-  // A failed branch switch must never fall through to staging or committing on
-  // the original branch. The fallback is supported only for an existing branch.
+  // #723 LD9: only a new branch. An existing branch (and its history) is never
+  // reused, and a failed switch never falls through to staging on another branch.
   const branched = await git(['checkout', '-b', req.branch], cwd);
   if (branched.code !== 0) {
-    const switched = await git(['checkout', req.branch], cwd);
-    if (switched.code !== 0) {
-      return { step: 'noop', branch: req.branch, warning: 'target branch checkout failed; no changes committed or pushed' };
-    }
+    return { step: 'noop', branch: req.branch,
+      warning: 'target branch already exists or checkout failed; no changes committed or pushed' };
   }
   // A zero exit code is not itself proof that the intended branch is active.
   const active = await git(['symbolic-ref', '--quiet', '--short', 'HEAD'], cwd);
@@ -258,62 +236,8 @@ export async function commitPushOpenPr(
   const bound = await bindCommit(git, cwd, req, before);
   if (!('sha' in bound)) return { step: 'committed', branch: req.branch, commit, warning:
     `commit not bound to this run (${bound.reason}); no push or PR attempted` };
-  const withBinding = <T extends GovernedCommitResult>(r: T): T => ({ ...r, commitSha: bound.sha });
-
-  const remote = await git(['remote', 'get-url', 'origin'], cwd);
-  if (remote.code !== 0 || !remote.stdout.trim()) {
-    return withBinding({ step: 'committed', branch: req.branch, commit, warning: 'no `origin` remote — committed locally only' });
-  }
-  const remoteUrl = remote.stdout.trim();
-  // Redacted copy for anything that leaves this function; `remoteUrl` itself stays
-  // intact for slug parsing and the PR call.
-  const safeRemoteUrl = redactUrlCredentials(remoteUrl);
-  // A fetch remote is not the push authority: pushurl / pushInsteadOf may
-  // target another host, even on default public GitHub with no PR token.
-  const binding = await inspectPushBinding(git, cwd, remoteUrl, deps.apiBaseUrl);
-  if (!binding.ok) {
-    return withBinding({ step: 'committed', branch: req.branch, commit, remoteUrl: safeRemoteUrl,
-      warning: binding.error + '; no push or PR attempted' });
-  }
-  // The direct API must not accept a rewritten push target without a prior
-  // operator approval. The UI explicitly approves both URLs when available.
-  const expectedPush = deps.requireExactRemoteApproval ? deps.approvedPushUrl : remoteUrl;
-  if (!expectedPush || binding.pushUrl !== expectedPush ||
-      (deps.requireExactRemoteApproval && deps.approvedRemoteUrl !== remoteUrl)) {
-    return withBinding({ step: 'committed', branch: req.branch, commit, remoteUrl: safeRemoteUrl,
-      warning: 'Git fetch or effective push destination changed or was not approved; no push or PR attempted' });
-  }
-
-  const pushed = await git(['push', '-u', 'origin', req.branch], cwd);
-  if (pushed.code !== 0) {
-    return withBinding({ step: 'committed', branch: req.branch, commit, remoteUrl: safeRemoteUrl, warning: `push failed: ${redactUrlCredentials(pushed.stderr.trim())}` });
-  }
-
-  const cmp = compareUrl(remoteUrl, req.base, req.branch);
-  if (!deps.post || !deps.token || !deps.token.trim()) {
-    return withBinding({ step: 'pushed', branch: req.branch, commit, remoteUrl: safeRemoteUrl, compareUrl: cmp, warning: 'no GitHub token — branch pushed; open the PR manually' });
-  }
-  // Recheck both identities before token egress. The Git push and this
-  // recheck cannot be made atomic against hostile concurrent config writes.
-  const again = await git(['remote', 'get-url', 'origin'], cwd);
-  if (again.code !== 0 || again.stdout.trim() !== remoteUrl) {
-    return withBinding({ step: 'pushed', branch: req.branch, commit, remoteUrl: safeRemoteUrl, compareUrl: cmp,
-      warning: 'Git origin changed after the approved push; authenticated PR refused' });
-  }
-  const fresh = await inspectPushBinding(git, cwd, remoteUrl, deps.apiBaseUrl);
-  if (!fresh.ok || fresh.pushUrl !== binding.pushUrl) {
-    return withBinding({ step: 'pushed', branch: req.branch, commit, remoteUrl: safeRemoteUrl, compareUrl: cmp,
-      warning: 'Git push destination changed after the approved push; authenticated PR refused' });
-  }
-
-  const pr = await createPullRequest(
-    { token: deps.token, apiBaseUrl: deps.apiBaseUrl, remoteUrl, head: req.branch, base: req.base, title: req.prTitle, body: req.prBody },
-    deps.post,
-  );
-  if (pr.ok && pr.url) {
-    return withBinding({ step: 'pr', branch: req.branch, commit, remoteUrl: safeRemoteUrl, prUrl: pr.url, compareUrl: cmp });
-  }
-  return withBinding({ step: 'pushed', branch: req.branch, commit, remoteUrl: safeRemoteUrl, compareUrl: cmp, warning: pr.error || 'PR not created — open it manually' });
+  // #723: publication is decided by the approved scope alone (LD1-LD6, LD10).
+  return publishApprovedCommit({ git, cwd, req, deps, sha: bound.sha, commit, prefix });
 }
 
 /** A full object name: SHA-1 (40 hex) or SHA-256 (64 hex). */

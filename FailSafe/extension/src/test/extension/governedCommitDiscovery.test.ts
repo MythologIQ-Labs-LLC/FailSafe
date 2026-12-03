@@ -160,14 +160,15 @@ suite('#719 D1-D5 pre-consent discovery, real Git', () => {
     assert.match(fs.readFileSync(path.join(ws, 'config.json'), 'utf8'), /OPERATOR UNCOMMITTED WORK/);
   });
 
-  // Disclosed residual: file-only selections are named but, unlike directory
-  // selections, their contents are not bound to blob ids at approval.
+  // #723 LD8: a file-only selection names each file with its state, mode and raw blob id before consent,
+  // and nothing else follows the list.
   test('D5: a file-only selection still shows the exact files before consent', async () => {
     write(repo, 'a.md', 'a\n');
     write(repo, 'b.md', 'b\n');
     const prompts: string[] = [];
     const r = await runGovernedCommitFlow('organize', ['a.md', 'b.md'], ['a', 'b'], offerDeps(repo, prompts, true));
-    assert.match(prompts[0], /Exact changed files to commit \(2\):\n • a\.md\n • b\.md$/);
+    const line = (f: string) => ` • ${f} (??, 100644, blob ${git(repo, 'hash-object', '--no-filters', f).slice(0, 12)})`;
+    assert.ok(prompts[0].endsWith(`Exact changed files to commit (2):\n${line('a.md')}\n${line('b.md')}`), prompts[0]);
     assert.equal(r.step, 'committed', JSON.stringify(r));
     assert.equal(git(repo, 'show', '--format=', '--name-only', 'HEAD'), 'a.md\nb.md');
   });

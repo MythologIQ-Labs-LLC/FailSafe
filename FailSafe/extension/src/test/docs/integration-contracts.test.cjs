@@ -66,7 +66,8 @@ const NAMED_HITS = {
   'scan-2': [
     `${SRC}/qorlogic/QorLogicPackageInstaller.ts`, `${SRC}/shared/gitBootstrap.ts`,
     `${SRC}/roadmap/services/MarketplaceInstaller.ts`, `${SRC}/roadmap/services/AdapterService.ts`,
-    `${SRC}/extension/governedCommit.ts`,
+    // #723: the governed commit's push moved from governedCommit.ts into its publication guard.
+    `${SRC}/extension/governedCommitPublication.ts`,
   ],
   'scan-1': [
     `${SRC}/sentinel/utils/llmTransport.ts`,

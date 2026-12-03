@@ -1,9 +1,9 @@
-// Per-feature tests for the governed commit→push→PR ladder (Organize/Initialize
-// self-commit). Fully injected git runner + POST transport — no spawn / no network.
+// Per-feature tests for the governed commit→push→PR ladder (Organize/Initialize self-commit). Injected git + POST.
 
 import { strict as assert } from 'assert';
 import { commitPushOpenPr, redactUrlCredentials, type GitRunner, type GovernedCommitDeps } from '../../extension/governedCommit';
 import type { GitHubPostFn } from '../../integrations/github-checks/github-checks-client';
+import { createApprovalFixture, fixtureScope } from '../shared/governedCommitApprovalFixture';
 
 type GitResp = { code: number; stdout: string; stderr: string };
 
@@ -21,21 +21,26 @@ function defaultFor(args: string[]): GitResp {
   if (args[0] === 'remote') return { code: 0, stdout: 'https://github.com/o/r.git', stderr: '' };
   return { code: 0, stdout: '', stderr: '' };
 }
-function gitWith(handler: (args: string[]) => Partial<GitResp> | undefined = () => undefined): GitRunner {
-  return async (args) => ({ ...defaultFor(args), ...(handler(args) || {}) });
-}
+// #723: pushing needs the approved manifest and publication scope; the fixture answers their Git reads.
+const approval = createApprovalFixture(['.gitignore', '.editorconfig', 'prs.json']);
+process.on('exit', approval.cleanup);
+const fixtureGit = approval.wrap(async (args) => defaultFor(args));
+const gitWith = (handler: (args: string[]) => Partial<GitResp> | undefined = () => undefined): GitRunner =>
+  async (args, cwd) => ({ ...await fixtureGit(args, cwd), ...(handler(args) || {}) });
 
 const okPost: GitHubPostFn = async () => ({ status: 201, body: JSON.stringify({ html_url: 'https://github.com/o/r/pull/9', number: 9 }) });
 const REQ = {
-  workspaceRoot: '/ws', paths: ['.gitignore', '.editorconfig', 'prs.json'],
+  workspaceRoot: approval.workspaceRoot, paths: ['.gitignore', '.editorconfig', 'prs.json'],
   branch: 'fix/organize-123', message: 'chore(organize): apply 3 changes', base: 'main',
   prTitle: 'Organize', prBody: 'applied changes',
 };
+const pub = (remoteUrl = 'https://github.com/o/r.git') =>
+  ({ ...REQ, approvedFiles: approval.approvedFiles(), approvedPublication: fixtureScope(REQ.branch, remoteUrl) });
 
 suite('commitPushOpenPr — governed Organize ladder', () => {
   test('full path → step "pr" with the PR url', async () => {
     const deps: GovernedCommitDeps = { git: gitWith(), post: okPost, token: 'tok' };
-    const r = await commitPushOpenPr(REQ, deps);
+    const r = await commitPushOpenPr(pub(), deps);
     assert.equal(r.step, 'pr');
     assert.equal(r.prUrl, 'https://github.com/o/r/pull/9');
     assert.equal(r.commit, 'abc1234');
@@ -52,27 +57,27 @@ suite('commitPushOpenPr — governed Organize ladder', () => {
   });
 
   test('no token → step "pushed" + compare url (floor)', async () => {
-    const r = await commitPushOpenPr(REQ, { git: gitWith() }); // no post/token
+    const r = await commitPushOpenPr(pub(), { git: gitWith() }); // no post/token
     assert.equal(r.step, 'pushed');
     assert.equal(r.compareUrl, 'https://github.com/o/r/compare/main...fix/organize-123');
     assert.match(r.warning || '', /open the PR manually/);
   });
 
   test('no origin remote → step "committed" locally only', async () => {
-    const r = await commitPushOpenPr(REQ, { git: gitWith((a) => a[0] === 'remote' ? { code: 1, stdout: '' } : undefined), post: okPost, token: 'tok' });
+    const r = await commitPushOpenPr(pub(), { git: gitWith((a) => a[0] === 'remote' ? { code: 1, stdout: '' } : undefined), post: okPost, token: 'tok' });
     assert.equal(r.step, 'committed');
-    assert.match(r.warning || '', /no .origin. remote/);
+    assert.match(r.warning || '', /Git origin is unreadable.*committed locally only, nothing pushed/);
   });
 
   test('push fails → step "committed" with the push error', async () => {
-    const r = await commitPushOpenPr(REQ, { git: gitWith((a) => a[0] === 'push' ? { code: 1, stderr: 'denied' } : undefined), post: okPost, token: 'tok' });
+    const r = await commitPushOpenPr(pub(), { git: gitWith((a) => a.includes('push') ? { code: 1, stderr: 'denied' } : undefined), post: okPost, token: 'tok' });
     assert.equal(r.step, 'committed');
     assert.match(r.warning || '', /push failed: denied/);
   });
 
   test('PR rejected (422) → step "pushed" + compare url, never throws', async () => {
     const post422: GitHubPostFn = async () => ({ status: 422, body: '{}' });
-    const r = await commitPushOpenPr(REQ, { git: gitWith(), post: post422, token: 'tok' });
+    const r = await commitPushOpenPr(pub(), { git: gitWith(), post: post422, token: 'tok' });
     assert.equal(r.step, 'pushed');
     assert.equal(r.compareUrl, 'https://github.com/o/r/compare/main...fix/organize-123');
   });
@@ -86,26 +91,24 @@ suite('commitPushOpenPr — governed Organize ladder', () => {
   });
 });
 
-// #241 F-3: `git remote get-url` returns userinfo verbatim, so a credential-embedded
-// origin reaches both the `remoteUrl` result field and the push-failure warning that
-// bootstrapServers.ts surfaces via showInformationMessage. The placeholder below is a
-// fake stand-in for an operator's real token.
+// #241 F-3: `git remote get-url` returns userinfo verbatim, so a credential-embedded origin reaches the
+// `remoteUrl` result and the push-failure warning (shown by bootstrapServers.ts). The credential is fake.
 suite('commitPushOpenPr — credential redaction (#241 F-3)', () => {
   const CRED = 'https://someuser:NOTAREALPW@github.com/o/r.git'; // EXAMPLE_SECRET: fake fixture credential, never real
   const withRemote = (stdout: string, extra: (a: string[]) => Partial<GitResp> | undefined = () => undefined) =>
     gitWith((a) => (a[0] === 'remote' ? { stdout } : extra(a)));
 
   test('credentialed origin → remoteUrl in the result is redacted', async () => {
-    const r = await commitPushOpenPr(REQ, { git: withRemote(CRED) });
+    const r = await commitPushOpenPr(pub(CRED), { git: withRemote(CRED) });
     assert.equal(r.remoteUrl, 'https://***@github.com/o/r.git');
   });
 
   test('push stderr echoing a credentialed url → warning is redacted', async () => {
-    const r = await commitPushOpenPr(REQ, {
+    const r = await commitPushOpenPr(pub(), {
       // Use a clean authorized fetch/push target; the *error text* still
       // contains a fake credential and must be redacted before surfacing.
       git: gitWith((a) =>
-        a[0] === 'push' ? { code: 1, stderr: `fatal: Authentication failed for '${CRED}/'` } : undefined),
+        a.includes('push') ? { code: 1, stderr: `fatal: Authentication failed for '${CRED}/'` } : undefined),
     });
     assert.equal(r.step, 'committed');
     assert.ok(!(r.warning || '').includes('NOTAREALPW'), `warning leaked the credential: ${r.warning}`);
@@ -116,7 +119,7 @@ suite('commitPushOpenPr — credential redaction (#241 F-3)', () => {
     let posts = 0;
     const calls: string[][] = [];
     const g = withRemote(CRED);
-    const r = await commitPushOpenPr(REQ, {
+    const r = await commitPushOpenPr(pub(CRED), {
       git: async (args, cwd) => { calls.push(args); return g(args, cwd); },
       token: 'tok', post: async () => { posts++; return { status: 201, body: '{}' }; },
     });
@@ -124,16 +127,16 @@ suite('commitPushOpenPr — credential redaction (#241 F-3)', () => {
     assert.equal(r.remoteUrl, 'https://***@github.com/o/r.git');
     assert.equal(r.prUrl, undefined);
     assert.equal(posts, 0);
-    assert.equal(calls.filter(c => c[0] === 'push').length, 0);
+    assert.equal(calls.filter(c => c.includes('push')).length, 0);
   });
 
   test('ssh remotes are untouched — `git@` is a username, not a secret', async () => {
-    const r = await commitPushOpenPr(REQ, { git: withRemote('git@github.com:o/r.git') });
+    const r = await commitPushOpenPr(pub('git@github.com:o/r.git'), { git: withRemote('git@github.com:o/r.git') });
     assert.equal(r.remoteUrl, 'git@github.com:o/r.git');
   });
 
   test('token-as-username origin (no colon) is redacted too', async () => {
-    const r = await commitPushOpenPr(REQ, { git: withRemote('https://NOTAREALPW@github.com/o/r.git') });
+    const r = await commitPushOpenPr(pub('https://NOTAREALPW@github.com/o/r.git'), { git: withRemote('https://NOTAREALPW@github.com/o/r.git') });
     assert.equal(r.remoteUrl, 'https://***@github.com/o/r.git');
   });
 });
@@ -172,11 +175,9 @@ suite('redactUrlCredentials', () => {
   });
 });
 
-// #532 (plan-532c LD7a, B286): the commit is bound to this run before it may be offered for
-// linking. commitSha is set only when the commit's parent is the HEAD read before the commit (none
-// when unborn), its tree is the index tree FailSafe staged (`write-tree`), its message is the one
-// FailSafe wrote (`--cleanup=verbatim` keeps it exact, plus the newline git appends), and it is the
-// tip of the branch. Otherwise commitSha stays unset and the warning names the failed check.
+// #532 (plan-532c LD7a, B286): commitSha is set only when the commit's parent is the pre-commit HEAD (none
+// when unborn), its tree is the staged `write-tree`, its message is FailSafe's (`--cleanup=verbatim`, plus
+// git's newline) and it is the branch tip. Otherwise commitSha stays unset and the warning names the check.
 suite('commitPushOpenPr — commit binding (#532 B286)', () => {
   const PRE = 'a'.repeat(40);
   const TREE = '7'.repeat(40);
@@ -276,10 +277,9 @@ suite('commitPushOpenPr — commit binding (#532 B286)', () => {
       assert.equal(result.step, 'committed', label);
       assert.equal(result.commitSha, undefined, label);
       assert.match(result.warning ?? '', /not bound to this run.*no push or PR attempted/, label);
-      assert.equal(calls.some(a => a[0] === 'push'), false, label);
+      assert.equal(calls.some(a => a.includes('push')), false, label);
       assert.equal(calls.some(a => a[0] === 'remote'), false, label);
       assert.equal(posts, 0, label);
     }
   });
-
 });
