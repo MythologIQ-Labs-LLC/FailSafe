@@ -3,7 +3,7 @@
 **change_class**: governance
 **doc_tier**: standard
 **terms**: none
-**iteration**: 1
+**iteration**: 2
 **Risk Grade**: L2
 **Baseline**: protected `main@ad94b9dd5ee299eb05659f19a678dacb918e5ea9`
 **Candidate**: local commit `cdeb4077` on `fix/699-ssdf-governance-emit` = `git cherry-pick -x 7227df3ff610790384943d157e9361083299be8f` onto the baseline (not pushed)
@@ -11,37 +11,49 @@
 **Research**: `docs/research-brief-699-ssdf-governance-emit-2026-12-03.md`, ledger Entry #1056 (this branch), gate `.qor/gates/2026-12-03T1705-beec03/research.json`
 
 **boundaries**:
-- limitations: local Python tool; its tests need the installed frozen qor-logic 0.176.1 and are not run by repository CI (they are local evidence; the exact-head CI proves only that the rest of the repository is unaffected); the emitter refuses by design when the installed files differ from the pinned bytes; the Python interpreter, its standard library and the git executable are trusted, not pinned; the SSDF line reflects committed changes only, so governance records written during substantiation never contribute practices (the frozen CLI behaves the same)
+- limitations: local Python tool; its tests need the installed frozen qor-logic 0.176.1 and are not run by repository CI (they are local evidence; the exact-head CI proves only that the rest of the repository is unaffected); the emitter refuses by design when the installed files differ from the pinned bytes; trusted, not pinned: the Python interpreter, its standard library, the git executable and the repository's git configuration (for example `core.fsmonitor`), and the in-tree copy of the emitter itself (backstop: the independent recomputation at the pre-seal head); gitignored paths are invisible to the pending-state check and can contribute only once force-added and committed; the SSDF line reflects committed changes only, so governance records written during substantiation never contribute practices (the frozen CLI behaves the same)
 - non_goals: editing frozen Qor-logic source, the installed package, the frozen wheel pin or any vendored qor-* skill; retiring a predecessor skill; emitting for release classes; any Qortara hosted substitution; backfilling SSDF lines into earlier seals (#700); publishing, copying or deriving the sealed-line evidence
 - exclusions: version bump, tag, CHANGELOG stamp, class rewriting, a caller-supplied file list, importing `qor` at runtime, any change under `.github/workflows/`
 
 ## Iteration history
 
-None on this branch. This is iteration 1 of a new governance cycle (session `2026-12-03T1705-beec03`).
+Iteration 1 (sha256 `631e80657306a566bc6572d613a312c5e5ab557cb95adac6d0da1eb3b142b68c`, preserved at `.failsafe/governance/evidence/issue-699/plan-iter1.md`) received an independent VETO L2, ledger Entry #1057 (this branch), report `.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter1.md`. The auditor confirmed the recovery is exact and accepted Phase 2 as justified scope. All five grounds were plan-text grounds. This iteration answers them:
+
+- **V1** (D3 unmeetable because `docs/META_LEDGER.md` already carries findings): the evidence rule now has three parts. Added files give 0 findings. Each modified file's count at the head equals its count at the base. The repository-wide count equals main's. The seal records the rule, the counts and the exit code (Phase 3, D3, CI Commands).
+- **V2** (the allow-list is wider than its evidence and admits the plan): the allow-list now covers exactly what seal commits touch: `.failsafe/governance/evidence/issue-<N>/` for the cycle's own issue, `.qor/gates/<session>/` for the cycle's own session, and the seven docs files. Both values are required arguments. A pending plan edit is refused. The plan is pinned by its committed blob hash and the base by commit id. The owner's four 17:26 cases are dispositioned one by one (new section).
+- **V3** (index flags hide modified tracked files from `git status`): the emitter refuses when `git ls-files -v` shows any skip-worktree or assume-unchanged entry. This has a test and mutants M13-M14. D1 is unchanged.
+- **V4** (stale ledger-lane facts): lane facts corrected to what was observed on 2026-12-03, with re-chain text for three lanes in the expected merge order: #699, then #701, then #742.
+- **V5** (two incompatible heads): one term, **pre-seal head**, is used for `--expect-head`, the independent recomputation and the seal entry. The pushed head is recorded separately, and its relation to the pre-seal head is checked (Definitions; Delivery 6).
 
 ## Provenance and lineage
 
-**Cherry-pick provenance.** The only source commit on this branch before governance records is `cdeb4077`, created with `git cherry-pick -x` from `7227df3ff610790384943d157e9361083299be8f` (its message carries the `(cherry picked from commit ...)` trailer). The three files are blob-identical to the source: `tools/governance/README.md` `43f77d7da01548be21bfd61b29eb4bda8b2830ed`, `tools/governance/ssdf_governance_emit.py` `aad8d1267ce78fbfaf76d4a49f0b306611da1a99`, `tools/governance/test_ssdf_governance_emit.py` `9e20788f0b55fb3f5d2995bbaa7b44cb224a412e`. This follows the #737 recovery precedent (`plan-696-g4-witness-fixtures.md`).
+**Cherry-pick provenance.** The only source commit on this branch before governance records is `cdeb4077`, created with `git cherry-pick -x` from `7227df3ff610790384943d157e9361083299be8f` (its message carries the `(cherry picked from commit ...)` trailer). The three files are blob-identical to the source: `tools/governance/README.md` `43f77d7da01548be21bfd61b29eb4bda8b2830ed`, `tools/governance/ssdf_governance_emit.py` `aad8d1267ce78fbfaf76d4a49f0b306611da1a99`, `tools/governance/test_ssdf_governance_emit.py` `9e20788f0b55fb3f5d2995bbaa7b44cb224a412e`. The independent audit (Entry #1057) confirmed this. It follows the #737 recovery precedent (`plan-696-g4-witness-fixtures.md`).
 
 **Historical lineage (recorded, not relied on as authority).** The same change was planned, audited and sealed on the local line `fix/699-ssdf-governance-class-compat` (stacked on #698's `a2f411ed`): that line's Entry #970 (VETO), #971 (PASS L2), #972 (implement) and #973 (seal). **Seal #973 does not apply to this branch, and none of #970-#973 is carried.** Their numbers collide with main's #970-#975 (#707), the line was based on a superseded main, and its evidence holds absolute local paths. The sealed plan (iteration 2, sha256 `1a2356a07fa27c5a24f48f102a621cea650328aab45ffcda02b87faec503c579`, 0 structural boundary findings) is the design this plan carries. Three of its evidence files are path-bearing and stay local: `AUDIT-PLAN-iter1.md` (sha256 `44142da8f43b6184424e3c44c7098062ac59e931a474603d5aabe446a6160692`, 2 findings), `AUDIT-PLAN-iter2.md` (`a9332dc3a170117e587ed6f8ffc587892fcd84cbf9911513df1da74369e91195`, 2), `tests-red.log` (`82b1b363a187ae3ecc36cc6bcdc57644c8f033154bcb5d4c5bc0acabb2d131a3`, 3). Per the owner's decisions on #699 (2026-11-17 19:54 and 23:01), path-bearing originals are not pushed. If a derivative is ever needed, it has its own hash, and an original-to-derivative manifest is kept. This plan creates no derivative. It describes those files by name, digest and finding count only, and never copies their text.
 
 ## Authority and scope
 
-Issue #699 describes the bounded correction and is filed from the owner's account. Its comments add: an iteration judge must weigh research-gate provenance (2026-11-17 17:13); the file-set oracle must be challenged on four source-binding cases (17:26); path-bearing originals stay local and only sanitized derivatives may be published (19:54, 23:01); standing Step 7.4 adoption of the emitter is an explicit owner acceptance decision after native PASS, not a consequence of this plan (17:13). The research gate for this cycle was satisfied by a native `/qor-research` run (Entry #1056), not by an override. This plan does not change which classes are valid and does not grant itself a verdict.
+Issue #699 describes the bounded correction and is filed from the owner's account. Its comments add: an iteration judge must weigh research-gate provenance (2026-11-17 17:13); the file-set oracle must be challenged on four source-binding cases (17:26); path-bearing originals stay local and only sanitized derivatives may be published (19:54, 23:01); standing Step 7.4 adoption of the emitter is an explicit owner acceptance decision after native PASS, not a consequence of this plan (17:13). The research gate for this cycle was satisfied by a native `/qor-research` run (Entry #1056), not by an override, as the iteration 1 auditor confirmed. This plan does not change which classes are valid and does not grant itself a verdict.
+
+## Definitions
+
+- **Pre-seal head**: the commit at which `/qor-substantiate` runs Step 7.4. It contains the implementation, the IMPLEMENT record and every governance commit made before the seal, but not the seal commit. It is the value of `--expect-head`. The independent recomputation runs at it. The seal entry names it as the sealed head (repository convention, for example #1055 "sealed head 8db00760" with seal commit `b0b6c530` on top).
+- **Pinned base**: the commit `origin/main` resolves to when the judge runs Step 7.4. It is the value of `--expect-base`, and the seal entry names it.
+- **Pushed head**: the commit pushed to the PR. It equals the pre-seal head plus the seal commit and any later governance-only commits. The seal-currency record (PR body and the seal report's currency section) names it with its exact-head CI run ids. `git diff --name-only <pre-seal head>..<pushed head>` must list only admissible paths (as defined in Phase 2) for this issue and session. Otherwise the pushed head holds unsealed change, and the cycle returns to implement and substantiate with a new pre-seal head.
 
 ## Open Questions
 
 None blocking the audit. Disclosed for the auditor:
 
-- **Q1 Self-referential first use.** This cycle is itself `governance` class. Its own seal obtains its SSDF line from the emitter it introduces, and the seal entry must say so. The substantiation judge recomputes the line independently from the frozen `compute_tags` over `git diff --name-only origin/main...HEAD` at the sealed head.
+- **Q1 Self-referential first use.** This cycle is itself `governance` class. Its own seal obtains its SSDF line from the emitter it introduces, and the seal entry must say so. The substantiation judge recomputes the line independently with the frozen `compute_tags`. The input is `git diff --name-only <pinned base>...<pre-seal head>`, with both values given as explicit commit ids (never `HEAD`). The result must equal the emitter's output.
 - **Q2 Procedural deviation.** `/qor-substantiate` Step 7.4 names the frozen CLI. Running the emitter instead, for non-release classes only, departs from the frozen skill text. The skill file is not edited.
-- **Q3 Scope added beyond the sealed design (Phase 2).** The source-binding guard answers the owner's 17:26 comment (research F4). It is new code: tests are written red first and it goes through this audit like the rest. Alternative rejected: documenting the gap only. That leaves the emitter able to print an incomplete line silently, which the comment asks the judge to refuse.
-- **Q4 Repository-wide publication boundary debt.** `qor-logic scripts publication_boundary_lint --repo-root .` exits 1 on main (698 pre-existing findings). The PASS this plan claims is defined in D3: zero findings in the branch's own files, and a repository-wide count equal to main's. The repository-wide exit 1 is recorded as pre-existing debt and is never reported as a pass (precedent: #696 seal N1). Whether Step 4.6.14's ABORT row admits that is the substantiation judge's call.
+- **Q3 Scope added beyond the sealed design (Phase 2).** Accepted by the iteration 1 auditor as justified scope under the owner's 17:26 comment. Tests are written red first.
+- **Q4 Repository-wide publication boundary debt.** `qor-logic scripts publication_boundary_lint --repo-root .` exits 1 on main (698 pre-existing findings). Step 4.6.14 is evaluated by the three-part rule in Phase 3. The repository-wide exit 1 is recorded as pre-existing debt and is never reported as a pass.
 - **Q5 Earlier seals.** SESSION SEAL entries after #644 carry no SSDF line (#700, P2). This plan does not edit them.
 
 ## Locked decisions and evidence
 
-All grep evidence re-run on 2026-12-03 against the installed package (`<site-packages>` is the interpreter's site-packages directory) and protected main `ad94b9dd`.
+All grep evidence re-run on 2026-12-03 against the installed package (`<site-packages>` is the interpreter's site-packages directory) and protected main `ad94b9dd`. The iteration 1 auditor reproduced LD1-LD13.
 
 - **LD1** (the frozen schema accepts the class): `python -c "import json,qor,pathlib;print(json.loads((pathlib.Path(qor.__file__).parent/'gates/schema/plan.schema.json').read_text(encoding='utf-8'))['properties']['change_class']['enum'])"` -> `['hotfix', 'feature', 'breaking', 'governance']`
 - **LD2** (the frozen validator treats it as non-release): `grep -nE '^(RELEASE|NON_RELEASE)_CLASSES =' <site-packages>/qor/scripts/version_applicability.py` -> `16:RELEASE_CLASSES = frozenset({"hotfix", "feature", "breaking"})`, `17:NON_RELEASE_CLASSES = frozenset({"governance"})`
@@ -54,8 +66,19 @@ All grep evidence re-run on 2026-12-03 against the installed package (`<site-pac
 - **LD9** (option-shaped references cannot reach git as options): `git rev-parse --verify --quiet --end-of-options "--output=x^{commit}"` -> exit 1, no file `x`; `git rev-parse --verify --quiet --end-of-options "origin/main^{commit}"` -> `ad94b9dd5ee299eb05659f19a678dacb918e5ea9`
 - **LD10** (the #698 dependency is gone): `git show ad94b9dd:qor/references/glossary.md | grep -nE '^(term: Vacuous pass|home: docs/SYSTEM_STATE.md)'` -> `97:term: Vacuous pass` and `111:home: docs/SYSTEM_STATE.md` (the home of the line-97 term; line 14 is another term's). The baseline is main, not `a2f411ed`.
 - **LD11** (the file oracle omits uncommitted work): research F4, a disposable fixture probe with `python -I`. One committed `notes/a.md` change plus an untracked, then staged, `qor/scripts/new_tool.py`: the candidate emitter prints `**SSDF Practices**: PS.2.1`, exit 0, in every state; frozen `hotfix` prints `PS.2.1, RV.2.1`. A committed `qor/scripts/*.py` adds `PW.5.1` (`grep -nE 'qor/scripts/\.\*' <site-packages>/qor/scripts/ssdf_tagger.py` -> `30:    (re.compile(r"qor/scripts/.*\.py$"),                      ["PW.5.1"]),`).
-- **LD12** (what substantiation writes before Step 7.4): research F5. `.gitignore:12` `.qor/` and `.gitignore:77` `dist/` (`git check-ignore -v` output); `python -c "from qor import workdir; print(workdir.shadow_log())"` -> `docs/PROCESS_SHADOW_GENOME.md` under the repository root.
+- **LD12** (what seal commits touch): `git show --name-only --format= <c>` for the main seal commits `42410fd3`, `b0b6c530`, `fbeeda57`, `4f9e5109`, `749099ce`. Outside `.failsafe/governance/evidence/issue-<N>/` and `.qor/gates/<session>/`, each lists only `docs/GOVERNANCE_INDEX.md`, `docs/META_LEDGER.md`, `docs/SYSTEM_STATE.md` and (four of five) `docs/PROCESS_SHADOW_GENOME.md`. Each touches exactly one issue directory (its own: 682, 682, 696, 708, 703) and exactly one session directory. The iteration 1 auditor checked ten seal commits with the same result. `python -c "from qor import workdir; print(workdir.shadow_log())"` -> `docs/PROCESS_SHADOW_GENOME.md` under the repository root. `docs/SHADOW_GENOME.md` (VETO entries), `docs/FEATURE_INDEX.md` (feature totals) and `docs/PROCESS_SHADOW_GENOME_UPSTREAM.md` (the frozen upstream shadow log, `workdir.shadow_log_upstream()`) are the other governance records the native skills write. With the four above they make the seven admissible docs files.
 - **LD13** (bytecode is not ignored): `git check-ignore tools/governance/__pycache__/x.pyc` -> exit 1.
+- **LD14** (index flags hide changes from `git status`): iteration 1 audit V3. A fixture file marked `git update-index --skip-worktree` and another marked `--assume-unchanged`, both then modified, are absent from `git status --porcelain=v1 -z --untracked-files=all --no-renames`. On this branch, `git ls-files -v | cut -c1 | sort | uniq -c` -> `3695 H` (no flagged entry). Refusing any flagged entry therefore does not block this repository.
+- **LD15** (`python -I` drops the script directory from `sys.path`): `python -I -c "import sys;print(sys.flags.safe_path)"` -> `True` (Python 3.11.9). A sibling module must therefore be loaded by file location, not imported by name.
+
+## Owner comment 2026-11-17 17:26: case dispositions
+
+| Case | Owner's concern | Disposition | Proof (Phase 2 tests / mutants) |
+|---|---|---|---|
+| 1 | A modified or new emitter (or other source) in the worktree but not in HEAD; `origin/main...HEAD` succeeds and misrepresents scope | Refused. Any pending path outside the admissible set (staged, unstaged or untracked) refuses, and so does any skip-worktree or assume-unchanged index entry, so a modification hidden from `git status` also refuses | modified tracked source; index flags; M3, M12, M13, M14 |
+| 2 | Untracked or staged-but-uncommitted files that belong to the change | Refused, by the same rule. The line is computed only from committed changes, so the emitter can only emit when nothing outside the admissible set is pending | untracked source; staged source; staged rename; M4, M10 |
+| 3 | HEAD, plan or base moving after audit but before emission | Three pins, each failing closed. **Source**: `--expect-head` must equal `HEAD`. **Plan**: `--plan` names the plan, and the sha256 of its committed blob at `HEAD` must equal `--expect-plan-sha256`. A pending edit to the plan is refused because the plans directory is not admissible. **Base**: `--expect-base` must equal the commit `--base-ref` resolves to. The three-dot diff uses the merge base of base and HEAD, so with HEAD pinned, the base pin is what makes a refreshed `origin/main` a refusal rather than a silent change | head pin; plan pin; base pin; M1, M2, M14, M15 |
+| 4 | Working-tree writes made by normal substantiation; no indiscriminate clean-tree rule | A narrow, documented rule: admissible paths are exactly what seal commits touch (LD12). That is `.failsafe/governance/evidence/issue-<N>/` for `--evidence-issue N`, `.qor/gates/<S>/` for `--session S`, and the seven docs files. Everything else refuses, including other issues' evidence, other sessions' gates, `.qor/session/current` and the plans directory. Admissible pending records are tolerated and never added to the file set | substantiation lifecycle; near-miss paths; M5, M6, M7, M11, M16 |
 
 ## Phase 1: the recovered emitter (no edits)
 
@@ -102,36 +125,55 @@ The 14 recovered tests in `tools/governance/test_ssdf_governance_emit.py` (stdli
 ### Affected Files
 
 - `tools/governance/test_ssdf_governance_emit_state.py` - NEW, written and run red before the guard exists; imports the fixture helpers from the Phase 1 test module
-- `tools/governance/test_ssdf_governance_emit.py` - `cli()` gains `expect: str | None = None` and passes `--expect-head` (by default the fixture's `git rev-parse HEAD`, or 40 zeros when the repository directory does not exist); the two direct `main`/`runpy` argv lists in the shadow-package and verification-order tests gain `--expect-head`. No assertion changes.
-- `tools/governance/ssdf_governance_emit.py` - the guard below
-- `tools/governance/README.md` - usage with `--expect-head`; the admissible-state rule; the committed-changes-only limitation
+- `tools/governance/test_ssdf_governance_emit.py` - fixture and argv changes only, no assertion changes:
+  - `make_repo` commits `.failsafe/governance/plans/plan-fixture.md` in the base commit, so it never appears in a branch diff
+  - `cli()` gains keyword parameters for the six new arguments. By default it passes the fixture's `git rev-parse HEAD`, `git rev-parse origin/main`, the fixture plan path, the sha256 of that plan's committed blob, `--evidence-issue 1` and `--session 2026-01-01T0000-abcdef`. When the repository directory does not exist, it passes 40 zeros for both commits and 64 zeros for the plan hash.
+  - the two direct `main`/`runpy` argv lists in the shadow-package and verification-order tests gain the same arguments
+- `tools/governance/ssdf_source_binding.py` - NEW, standard library only: the pins, the pending-state rule and the index-flag check, as pure functions taking a git runner
+- `tools/governance/ssdf_governance_emit.py` - loads the sibling `ssdf_source_binding.py` by file location (LD15), adds the six required arguments, and calls the binding checks in the fixed order below
+- `tools/governance/README.md` - usage with every argument; the four-case table in short form; the trusted list; the committed-changes-only limitation
 - `.gitignore` - add `tools/governance/__pycache__/` (LD13). Without it, a local test run leaves an untracked path that the guard refuses and that the boundary lint walks.
 
 ### Changes
 
-In `ssdf_governance_emit.py`:
+`ssdf_source_binding.py` (no import of `qor`, no module-level side effects). `Runner = Callable[..., subprocess.CompletedProcess]` is the emitter's `_git(repo_root, *args)`, passed in so a test recorder sees every git call.
 
-- `ADMISSIBLE_PREFIXES = (".failsafe/governance/", ".qor/")` and `ADMISSIBLE_FILES = frozenset({"docs/META_LEDGER.md", "docs/SHADOW_GENOME.md", "docs/PROCESS_SHADOW_GENOME.md", "docs/PROCESS_SHADOW_GENOME_UPSTREAM.md", "docs/SYSTEM_STATE.md", "docs/GOVERNANCE_INDEX.md", "docs/FEATURE_INDEX.md"})`. These are exactly the governance records substantiation writes before Step 7.4 (LD12). Matching is by exact file name or by prefix including the trailing slash.
-- `check_head(repo_root: Path, expected: str) -> str` raises `Refusal` unless `expected` fully matches `[0-9a-f]{40}` and `git rev-parse --verify --quiet HEAD^{commit}` exits 0 with stdout equal to `expected`. Returns the commit.
-- `pending_paths(repo_root: Path) -> list[str]` runs `git status --porcelain=v1 -z --untracked-files=all --no-renames`, raises `Refusal` on a non-zero exit, and returns the path of every record (staged, unstaged or untracked; gitignored files are not listed). `--no-renames` makes a rename appear as a deletion plus an addition, so every record holds exactly one path.
-- `check_state(paths: list[str]) -> None` raises `Refusal` naming the count and the first five sorted inadmissible paths when any path is outside the admissible set.
-- `main` gains a required `--expect-head`. `_run` order: `read_pinned` (both files), `load_tagger`, `class_sets`, the repository-directory check, `check_head`, `check_state(pending_paths(...))`, `resolve_base`, `files_touched`, `emit`. Verification precedes enumeration, and enumeration precedes diffing.
-- The file set is unchanged: committed changes only (`files_touched`). Admissible pending records are tolerated and never added. That keeps parity with the frozen CLI and keeps the line independent of how far substantiation has progressed.
+- `ADMISSIBLE_FILES = frozenset({"docs/META_LEDGER.md", "docs/SHADOW_GENOME.md", "docs/PROCESS_SHADOW_GENOME.md", "docs/PROCESS_SHADOW_GENOME_UPSTREAM.md", "docs/SYSTEM_STATE.md", "docs/GOVERNANCE_INDEX.md", "docs/FEATURE_INDEX.md"})` (LD12).
+- `admissible_prefixes(issue: str, session: str) -> tuple[str, str]` raises `Refusal` unless `issue` fully matches `[1-9][0-9]{0,5}` and `session` fully matches `\d{4}-\d{2}-\d{2}T\d{4}-[0-9a-f]{6}`. Returns `(f".failsafe/governance/evidence/issue-{issue}/", f".qor/gates/{session}/")`. A path is admissible only if it equals a member of `ADMISSIBLE_FILES` exactly or starts with one of the two prefixes, trailing slash included.
+- `check_head(run, repo_root, expected) -> str`: `Refusal` unless `expected` fully matches `[0-9a-f]{40}` and `git rev-parse --verify --quiet HEAD^{commit}` exits 0 with stdout equal to `expected`.
+- `check_base(resolved: str, expected: str) -> None`: `Refusal` unless `expected` fully matches `[0-9a-f]{40}` and equals the commit `resolve_base` returned.
+- `check_plan(run, repo_root, plan: str, expected_sha256: str) -> None`: `Refusal` unless `plan` fully matches `\.failsafe/governance/plans/plan-[A-Za-z0-9._-]+\.md` with no `..`, `expected_sha256` fully matches `[0-9a-f]{64}`, `git cat-file blob HEAD:<plan>` exits 0, and the sha256 of its stdout bytes equals `expected_sha256`. That run is bytes-mode, not text, so line endings are not translated. The committed blob is what is pinned. A pending working copy of the plan is refused by `check_state`.
+- `pending_paths(run, repo_root) -> list[str]` runs `git status --porcelain=v1 -z --untracked-files=all --no-renames`, raises `Refusal` on a non-zero exit, and returns the path of every record. `--no-renames` gives one path per record.
+- `flagged_paths(run, repo_root) -> list[str]` runs `git ls-files -v -z`, raises `Refusal` on a non-zero exit, and returns every path whose tag is `S` (skip-worktree) or a lower-case letter (assume-unchanged).
+- `check_state(pending, flagged, prefixes) -> None`: `Refusal` when any flagged path exists (no exception for admissible paths), or when any pending path is not admissible. The message names the count and the first five sorted offending paths.
 
-Section 4 budget: the emitter grows from 176 to at most 230 lines; every function stays at most 40 lines and nesting at most 3. The Phase 1 test module stays at most 235 lines and the new module at most 200.
+`ssdf_governance_emit.py`:
+
+- Required arguments added: `--expect-head`, `--expect-base`, `--plan`, `--expect-plan-sha256`, `--evidence-issue`, `--session`. Existing: `--change-class` (required), `--base-ref` (default `origin/main`), `--repo-root` (default `.`).
+- The binding module is loaded with `importlib.util.spec_from_file_location` from `Path(__file__).with_name("ssdf_source_binding.py")`, so it does not depend on `sys.path` and works under `python -I`. Its `Refusal` is the emitter's `Refusal` (the binding module defines it; the emitter re-exports it).
+- `_run` order: `read_pinned` (both files), `load_tagger`, `class_sets`, repository-directory check, `admissible_prefixes`, `check_head`, `check_state(pending_paths, flagged_paths, prefixes)`, `check_plan`, `resolve_base`, `check_base`, `files_touched`, `emit`. Verification precedes enumeration, and enumeration precedes diffing.
+- The file set is unchanged: committed changes only. Admissible pending records are tolerated and never added.
+
+Section 4 budget: the emitter grows from 176 to at most 215 lines and the binding module is at most 150 lines. The Phase 1 test module stays at most 245 lines and the new module at most 240. Every function is at most 40 lines and nesting is at most 3.
 
 ### Unit Tests
 
-`tools/governance/test_ssdf_governance_emit_state.py` (red before the guard exists; every case runs the real emitter as a subprocess against a disposable repository unless stated):
+`tools/governance/test_ssdf_governance_emit_state.py` (red before the guard exists; every case runs the real emitter as a subprocess against a disposable repository unless stated; every refusal asserts exit 2 and empty stdout):
 
-- **head pin**: a valid 40-hex `--expect-head` naming `origin/main` (not HEAD) -> exit 2, empty stdout. After a new commit on top of the pinned HEAD, the old pin -> exit 2. `HEAD`, a 7-character prefix of the real HEAD, the real HEAD in upper case and `--output=x` -> each exit 2 with empty stdout, and no file `x`. Omitting `--expect-head` -> exit 2 (argparse).
-- **modified tracked source**: a committed `notes/a.md` edited and not committed -> exit 2, empty stdout, stderr names `notes/a.md`.
-- **untracked source** (the LD11 state): an untracked `qor/scripts/new_tool.py` -> exit 2, stderr names it.
-- **staged source**: the same file staged and not committed -> exit 2.
-- **staged rename out of the admissible set**: `git mv .failsafe/governance/x.md tools/x.md` -> exit 2, stderr names `tools/x.md`.
-- **substantiation lifecycle**: the base commit holds the seven admissible docs files, and the branch commits `qor/scripts/x.py`. Then edit `docs/META_LEDGER.md`, `docs/PROCESS_SHADOW_GENOME.md`, `docs/SYSTEM_STATE.md`, `docs/GOVERNANCE_INDEX.md` without staging; stage an edit of `docs/FEATURE_INDEX.md`; add untracked `.failsafe/governance/evidence/issue-1/SUBSTANTIATE.md` and `.qor/gates/s/substantiate.json`. Result: exit 0, stdout exactly `**SSDF Practices**: PS.2.1, PW.5.1`, equal to the clean-state output of the same fixture. `RV.1.1` is absent, so a dirty `PROCESS_SHADOW_GENOME.md` did not contribute. The fixture's HEAD and status are unchanged by the run.
-- **near-miss paths**: untracked `docs/META_LEDGER.md.bak`, `.failsafe/governance-x/a.md`, `.qorx/a.json`, `docs/other.md` and `src/.qor/a.json` -> each exit 2 (subTest per path).
-- **verification order** (in-process, git runner replaced by a recorder): with a wrong pin, `main` returns 2 and the only git argv recorded is the `rev-parse` of HEAD, with no `status` and no `diff`. With a status runner returning exit 128, `pending_paths` raises `Refusal` and no `diff` is recorded.
+- **head pin**: a valid `--expect-head` naming the `origin/main` commit (not HEAD) is refused. After a new commit on top of the pinned HEAD, the old pin is refused. `HEAD`, a 7-character prefix of the real HEAD, the real HEAD in upper case and `--output=x` are each refused, and no file `x` exists. Omitting `--expect-head` is refused (argparse).
+- **base pin**: a valid 40-hex `--expect-base` naming HEAD (not the resolved `origin/main`) is refused. After `origin/main` is moved to a new commit, the old base pin is refused. `origin/main` as a literal value is refused.
+- **plan pin**: a 64-hex hash that is not the plan blob's is refused. A plan path outside the plans directory (`docs/plan-x.md`), one containing `..`, and a plan absent from HEAD are each refused. A committed plan with an uncommitted edit is refused, and stderr names the plan path.
+- **modified tracked source**: a committed `notes/a.md` edited and not committed is refused, and stderr names `notes/a.md`.
+- **untracked source** (the LD11 state): an untracked `qor/scripts/new_tool.py` is refused, and stderr names it.
+- **staged source**: the same file staged and not committed is refused.
+- **staged rename out of the admissible set**: `git mv .failsafe/governance/evidence/issue-1/x.md tools/x.md` is refused, and stderr names `tools/x.md`.
+- **index flags** (LD14; subTest per flag): a committed `qor/scripts/t.py` marked `--skip-worktree` and modified is refused, and stderr names it. A committed `notes/a.md` marked `--assume-unchanged` and modified is refused. A committed admissible `docs/META_LEDGER.md` marked `--skip-worktree` and left unmodified is also refused (flags admit no exception).
+- **substantiation lifecycle**: the base commit holds the seven admissible docs files and the fixture plan. The branch commits `qor/scripts/x.py`. Then, with `--evidence-issue 1 --session 2026-01-01T0000-abcdef`: edit `docs/META_LEDGER.md`, `docs/PROCESS_SHADOW_GENOME.md`, `docs/SYSTEM_STATE.md` and `docs/GOVERNANCE_INDEX.md` without staging; stage an edit of `docs/FEATURE_INDEX.md`; add untracked `.failsafe/governance/evidence/issue-1/SUBSTANTIATE.md` and `.qor/gates/2026-01-01T0000-abcdef/substantiate.json`. Result: exit 0, stdout exactly `**SSDF Practices**: PS.2.1, PW.5.1`, equal to the clean-state output of the same fixture. `RV.1.1` is absent, so a dirty `PROCESS_SHADOW_GENOME.md` did not contribute. The fixture's HEAD and status are unchanged by the run.
+- **near-miss paths** (subTest per path; each untracked or modified alone in an otherwise clean fixture is refused):
+  - pending edits to `.failsafe/governance/plans/plan-fixture.md` and to a committed `.qor/session/current`
+  - untracked `.failsafe/governance/evidence/issue-2/a.md`, `.failsafe/governance/evidence/issue-10/a.md`, `.failsafe/governance/evidence/a.md`, `.qor/gates/2026-01-01T0000-000000/x.json`, `.qor/x.py`, `docs/META_LEDGER.md.bak`, `.failsafe/governance-x/a.md`, `docs/other.md`, `src/.qor/gates/2026-01-01T0000-abcdef/x.json`
+- **argument validation** (subTest per value): `--evidence-issue` of `0`, `1/../2`, `x` and `1234567`, and `--session` of `../x`, `2026-01-01T0000-ABCDEF` and `2026-01-01` are each refused.
+- **verification order** (in-process; git runner replaced by a recorder): with a wrong head pin, `main` returns 2 and the only git argv recorded is the `rev-parse` of HEAD. With a status runner returning exit 128, `main` returns 2 and no `ls-files`, `cat-file` or `diff` argv is recorded. With an `ls-files` runner returning exit 128, `main` returns 2 and no `diff` argv is recorded.
 
 **Mutation check** (script `.failsafe/governance/evidence/issue-699/mutants699.py`). It copies `tools/governance/` into a temporary directory, applies one textual mutant at a time, runs both test modules there, and records killed or survived. The repository copy is never edited. Every mutant must be killed:
 
@@ -141,13 +183,19 @@ Section 4 budget: the emitter grows from 176 to at most 230 lines; every functio
 | M2 | `check_head` accepts any 40-hex value | head pin |
 | M3 | `_run` skips `check_state` | untracked source, staged source, modified tracked source |
 | M4 | `--untracked-files=no` | untracked source |
-| M5 | admissible prefixes include `docs/` | near-miss paths (`docs/other.md`) |
-| M6 | prefix `.failsafe/governance` without trailing slash | near-miss paths |
+| M5 | `docs/` admitted as a prefix | near-miss paths (`docs/other.md`) |
+| M6 | evidence prefix without the issue number (`.failsafe/governance/evidence/`) | near-miss paths (`issue-2`, bare `evidence/a.md`) |
 | M7 | exact-file match replaced by `startswith` | near-miss paths (`docs/META_LEDGER.md.bak`) |
 | M8 | `pending_paths` ignores the git exit code | verification order |
 | M9 | `pending_paths` runs before `check_head` | verification order |
 | M10 | `--no-renames` dropped and only the first path of a record read | staged rename |
 | M11 | admissible pending paths added to the file set | substantiation lifecycle |
+| M12 | `_run` skips `flagged_paths` (empty list passed) | index flags |
+| M13 | flag test matches only `S` (assume-unchanged missed) | index flags (`--assume-unchanged`) |
+| M14 | `_run` skips `check_plan` | plan pin |
+| M15 | `_run` skips `check_base` | base pin |
+| M16 | gates prefix without the session (`.qor/gates/`) | near-miss paths (other session) |
+| M17 | issue pattern `[0-9]+` without the issue-number bound and the trailing slash dropped | near-miss paths (`issue-10` against issue 1), argument validation |
 
 ## Phase 3: registration and records
 
@@ -155,25 +203,42 @@ Section 4 budget: the emitter grows from 176 to at most 230 lines; every functio
 
 - `docs/GOVERNANCE_INDEX.md` - a Last Reviewed line per governance-writing step; a Tier 5 row for `tools/governance/README.md` (next to `tools/release-verification/README.md`). The research brief is covered by the `docs/research-brief-*.md` row, and the plan and evidence by the Tier 4 rows.
 - `docs/META_LEDGER.md` - native cycle records only, appended with `.failsafe/governance/evidence/issue-699/append_entry.py` (frozen render and hash primitives; tail, expected-previous and byte-prefix guards)
-- `docs/SHADOW_GENOME.md` - Failure Entries only if an audit or substantiation VETOes
+- `docs/SHADOW_GENOME.md` - Failure Entries for VETO verdicts only
 - `docs/SYSTEM_STATE.md` - at substantiation (Step 6)
 - `.failsafe/governance/evidence/issue-699/` - this cycle's reports, entry specs, the mutation script and path-free summaries
 
 ### Changes
 
-**Ledger numbering (branch-local).** #1056 RESEARCH BRIEF is recorded. Then, in order: the GATE TRIBUNAL entry for each audit iteration (first #1057), then IMPLEMENT, then SESSION SEAL, each taking the next number at write time. The plan itself gets no entry (repository precedent). **Re-chain at merge.** Draft PR #742 holds branch-local #1056-#1094 on the same base, and the #701 branch (`fix/701-nested-manifest-applicability`) may add records. Whichever lane merges second takes main into its branch with a merge commit and re-appends its own entries after main's tail. Number, Previous Hash and Chain Hash are recomputed with `qor.scripts.ledger_hash.chain_hash`; Content Hash and Decision text are unchanged; cited numbers are remapped. The old-to-new table goes in `.failsafe/governance/evidence/issue-699/LEDGER-RECHAIN.md`, following the `a1922f6b` / `.failsafe/governance/evidence/issue-660/LEDGER-RECHAIN-R2.md` precedent. A re-chain changes the head, so verify-ledger, governance:ledger-fork and the exact-head CI are re-run on the new head.
+**Ledger numbering (branch-local).** Recorded so far: #1056 RESEARCH BRIEF and #1057 GATE TRIBUNAL iteration 1 VETO. Next: the GATE TRIBUNAL entry for this iteration (#1058), then IMPLEMENT, then SESSION SEAL, each taking the next number at write time. The plan itself gets no entry (repository precedent).
 
-**Evidence rule (Step 4.6.14).** Every file this cycle adds or changes must give 0 findings from `qor.scripts.publication_boundary_lint.scan_text`. Raw command output that holds absolute paths (test failures name temporary directories; node logs name the worktree) stays in local scratch and is never committed. The committed form is a written summary: command, exit code, counts, test names and the sha256 of the local raw file. Owner identifiers and account names never appear in committed text, commit messages or PR text.
+**Lane facts (observed 2026-12-03; volatile, re-checked at merge).** Three lanes branch from main `ad94b9dd` and number from #1056:
+- this branch: #1056-#1057 so far
+- draft PR #742, pushed head `58a11e2d`: #1056-#1084. The local `feat/463-pr2-embedded-consumption` continues past that (#1095 at the time of writing, still growing).
+- `fix/701-nested-manifest-applicability` (#701), not pushed: a branch-local #1056 RESEARCH BRIEF and later entries (#1057 at the time of writing)
+
+**Re-chain, three lanes, expected merge order #699, then #701, then #742.**
+1. **#699 merges first.** If main is still `ad94b9dd` at merge time, its entries keep their numbers. If any lane has landed first, #699 re-chains as in step 4.
+2. **#701 merges second.** It takes main (now including #699) into its branch with a merge commit. Its entries are re-appended after #699's last entry.
+3. **#742 merges later.** It does the same after both, and again after any lane that lands before it.
+4. **Mechanics**, for every lane that merges after another (and again if yet another lane lands first): merge main into the branch with a merge commit and re-append the lane's own entries after main's tail. Number, Previous Hash and Chain Hash are recomputed with `qor.scripts.ledger_hash.chain_hash`. Content Hash and Decision text are unchanged. Cited ledger and Shadow Genome numbers are remapped in one pass. For #699, the old-to-new table goes in `.failsafe/governance/evidence/issue-699/LEDGER-RECHAIN.md`, following the `a1922f6b` / `.failsafe/governance/evidence/issue-660/LEDGER-RECHAIN-R2.md` precedent.
+5. **After a re-chain**, verify-ledger, governance:ledger-fork and the exact-head CI are re-run on the new head. The pre-seal head and the SSDF line are unchanged, because a re-chain touches only admissible governance records. The pushed-head check in Definitions is re-run against the new pushed head.
+
+**Evidence rule (Step 4.6.14), three parts, all required.**
+- (a) Every file the branch adds gives 0 findings from `qor.scripts.publication_boundary_lint.scan_text` (structural; plus the operator-local identity overlay when present, never committed).
+- (b) Every file the branch modifies has the same finding count at the head as at the base, so its added lines contribute none. At `38456310` the only finding-bearing modified file is `docs/META_LEDGER.md`, 26 at both.
+- (c) The repository-wide `qor-logic scripts publication_boundary_lint --repo-root .` count at the head equals main's count at the same base (698 at `ad94b9dd`).
+
+The seal entry and report record the rule as applied, the counts for (a), (b) and (c), the scope achieved and the exit code. A repository-wide exit 1 is recorded as pre-existing debt and never called a pass. Raw command output that holds absolute paths (test failures name temporary directories; node logs name the worktree) stays in local scratch and is never committed. The committed form is a written summary: command, exit code, counts, test names and the sha256 of the local raw file. Owner identifiers and account names never appear in committed text, commit messages or PR text.
 
 ## Delivery
 
 1. **Local validation** at the final local head (all CI Commands below). `test:node` must show the same failure set as pristine main at the same environment (measured on 2026-12-03: 5 failures on both, in the planted-Python adapter suites and the bundled-dependency suite), with no new failure. The full `prepush-validate.ps1` runs without skip flags.
-2. **Audit** (independent, fresh context), **implement**, **substantiate** (independent judge). All records are committed locally.
-3. **One push** of `fix/699-ssdf-governance-emit` after the seal commit, then a **draft PR** titled `fix(governance #699): SSDF practices for non-release change classes` with body `Closes #699`. The body lists the cherry-pick provenance, states that seal #973 does not apply, lists the ledger entries, and gives the local validation summary, all path-free.
+2. **Audit** (independent, fresh context), **implement**, **substantiate** (independent judge). At Step 7.4 the judge runs the emitter with `--expect-head <pre-seal head> --expect-base <pinned base> --plan .failsafe/governance/plans/plan-699-ssdf-governance-emit.md --expect-plan-sha256 <audited plan sha256> --evidence-issue 699 --session 2026-12-03T1705-beec03` and performs the Q1 recomputation at the same two commits. All records are committed locally.
+3. **One push** of `fix/699-ssdf-governance-emit` after the seal commit, then a **draft PR** titled `fix(governance #699): SSDF practices for non-release change classes` with body `Closes #699`. The body lists the cherry-pick provenance, states that seal #973 does not apply, names the pre-seal head, pinned base and pushed head, lists the ledger entries, and gives the local validation summary, all path-free.
 4. **Exact-head CI** on the pushed head, including `PR Full Test` / `Full Test Suite (test:all)` (runs on draft PRs) and the standards workflows. A failed run is re-run at most once, then reproduced locally.
-5. **Review**: a `@codex review` comment on the PR. Each thread is answered with evidence. A source change goes back through implement and a seal update, and is pushed once with the batched fixes.
-6. **Seal currency**: the seal names the exact pushed head and its CI run ids. If main moves first, re-chain per Phase 3.
-7. **Merge** is the owner's decision, by a history-preserving merge commit. **Closure**: `Closes #699` closes the issue on merge. A closing comment names the merge commit, the seal entry, the CI run ids and the boundary-lint result, without paths. Standing Step 7.4 adoption is not claimed and stays the owner's decision.
+5. **Review**: a `@codex review` comment on the PR. Each thread is answered with evidence. A source change goes back through implement and a new seal with a new pre-seal head, and is pushed once with the batched fixes.
+6. **Seal currency**: the seal entry names the pre-seal head and pinned base. The seal-currency record names the pushed head, the result of the pushed-head path check (Definitions) and the exact-head CI run ids. If main moves first, re-chain per Phase 3.
+7. **Merge** is the owner's decision, by a history-preserving merge commit. **Closure**: `Closes #699` closes the issue on merge. A closing comment names the merge commit, the seal entry, the pre-seal head, the CI run ids and the boundary-lint counts, without paths. Standing Step 7.4 adoption is not claimed and stays the owner's decision.
 
 ## Feature Inventory Touches
 
@@ -183,18 +248,18 @@ None. No `src/` file and no user-facing feature changes.
 
 ### Deliverable: non-release SSDF emitter with source binding
 
-- **D1**: A correctly classified governance cycle obtains a file-derived SSDF line computed by the pinned frozen tagger bytes over the committed change set at an expected HEAD. It carries no release-class practice, version bump or tag. Every other class is refused. A shadowed or drifted tagger cannot influence the line. Staged, unstaged or untracked work outside the governance records substantiation writes makes it refuse instead of emitting an incomplete line.
-- **D2**: `tools/governance/ssdf_governance_emit.py` with `read_pinned`, `load_tagger`, `class_sets`, `check_head`, `pending_paths`, `check_state`, `resolve_base`, `files_touched`, `emit`, `main` as specified. No `import qor`. No function over 40 lines, no file over 250 lines, nesting at most 3. `.gitignore` ignores `tools/governance/__pycache__/`. No frozen, installed or vendored Qor file changed.
-- **D3**: Independent source-bound audit PASS of this plan. Native research, plan, audit, implement and substantiate gate artifacts written with `gate_chain.write_gate_artifact` and an `ai_provenance` manifest. The seal entry states that Step 7.4 used the emitter, why, and that #973 does not apply. Ledger entries per Phase 3, with `qor-logic verify-ledger --post-anchor --boundary 382` clean and `npm run governance:ledger-fork` exit 0. Step 4.6.14 counts as passed only when every branch-changed or branch-added file gives 0 `scan_text` findings and the repository-wide finding count equals main's at the same base. The repository-wide exit 1 is recorded as pre-existing debt (Q4). Governance Index refreshed.
-- **D4**: `python -m unittest discover -s tools/governance -p "test_ssdf_governance_emit*.py" -v`. The Phase 2 module fails before the guard exists (red summary committed path-free). Afterwards all 22 tests pass with none skipped. All mutants M1-M11 are killed. `python tools/governance/ssdf_governance_emit.py --change-class governance --base-ref origin/main --repo-root . --expect-head <head>` exits 0 on the committed branch head with only admissible pending records. The frozen CLI negative control still exits 2.
+- **D1**: A correctly classified governance cycle obtains a file-derived SSDF line computed by the pinned frozen tagger bytes over the committed change set between a pinned base and a pinned pre-seal head, with a pinned committed plan. It carries no release-class practice, version bump or tag. Every other class is refused. A shadowed or drifted tagger cannot influence the line. The emitter refuses instead of emitting an incomplete line in either of two cases: staged, unstaged or untracked work exists outside the cycle's own evidence directory, its own session's gate directory and the seven docs files; or any index entry carries a skip-worktree or assume-unchanged flag.
+- **D2**: `tools/governance/ssdf_source_binding.py` with `admissible_prefixes`, `check_head`, `check_base`, `check_plan`, `pending_paths`, `flagged_paths`, `check_state`, and `tools/governance/ssdf_governance_emit.py` with `read_pinned`, `load_tagger`, `class_sets`, `resolve_base`, `files_touched`, `emit`, `main`, all as specified. No `import qor`. No function over 40 lines, no file over 250 lines, nesting at most 3. `.gitignore` ignores `tools/governance/__pycache__/`. No frozen, installed or vendored Qor file changed.
+- **D3**: Independent source-bound audit PASS of this plan. Native research, plan, audit, implement and substantiate gate artifacts written with `gate_chain.write_gate_artifact` and an `ai_provenance` manifest with `QOR_MODEL_FAMILY` set. The seal entry states that Step 7.4 used the emitter, why, the pre-seal head, the pinned base, the Q1 recomputation result, and that #973 does not apply. Ledger entries per Phase 3, with `qor-logic verify-ledger --post-anchor --boundary 382` clean and `npm run governance:ledger-fork` exit 0. Step 4.6.14 is satisfied when the three-part evidence rule in Phase 3 holds, and the seal records the rule, the counts and the exit code. Governance Index refreshed.
+- **D4**: `python -m unittest discover -s tools/governance -p "test_ssdf_governance_emit*.py" -v`. The Phase 2 module fails before the guard exists (red summary committed path-free). Afterwards all 26 tests pass with none skipped. All mutants M1-M17 are killed. The emitter, run with the six pins, exits 0 at the pre-seal head with only admissible pending records, and its output equals the Q1 recomputation. The frozen CLI negative control still exits 2.
 
 ## CI Commands
 
 - `python -m unittest discover -s tools/governance -p "test_ssdf_governance_emit*.py" -v` - emitter and guard behaviour against the installed frozen package (local only)
 - `python .failsafe/governance/evidence/issue-699/mutants699.py` - every guard mutant killed
-- `python tools/governance/ssdf_governance_emit.py --change-class governance --base-ref origin/main --repo-root . --expect-head <head>` - emits this branch's line at the stated head
+- `python tools/governance/ssdf_governance_emit.py --change-class governance --base-ref origin/main --repo-root . --expect-head <pre-seal head> --expect-base <pinned base> --plan .failsafe/governance/plans/plan-699-ssdf-governance-emit.md --expect-plan-sha256 <audited plan sha256> --evidence-issue 699 --session 2026-12-03T1705-beec03` - emits this branch's line at the pre-seal head
 - `qor-logic scripts ssdf_tagger --change-class governance --base-ref origin/main --repo-root .` - must still exit 2 (frozen behaviour unchanged, negative control)
-- `qor-logic scripts publication_boundary_lint --repo-root .` - repository-wide count must equal main's; plus `scan_text` over every branch-changed file must give 0 findings
+- `qor-logic scripts publication_boundary_lint --repo-root .` - repository-wide count must equal main's (rule part c); plus `scan_text` over added files (0, part a) and modified files (count equal to base, part b)
 - `qor-logic governance-health --profile skill-entry` - governance artifacts healthy
 - `qor-logic verify-ledger --post-anchor --boundary 382` - ledger chain after native records
 - `npm run governance:ledger-fork` (in `FailSafe/extension`) - no ledger fork
