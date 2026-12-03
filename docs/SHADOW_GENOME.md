@@ -4794,3 +4794,25 @@ The classification argued reachability from who supplies the path string instead
 Iteration 25 C5: the component-aware predicate at embeddedRuntime.ts:46, red-first T2.3 rows (t1)-(t5) and mutations MA1-MA4; O-C3-2 (legacyInstalls.ts:88) re-checked with a stated reason (read-only, fail-closed, no trust decision follows).
 
 ---
+
+## Failure Entry #410
+
+**Date**: 2026-12-03T22:58:48Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 25 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter25.md; ledger Entry #1110)
+**Failure Mode**: SPECIFICATION_DRIFT (a re-chain step cites a precedent for a rule the precedent does not follow)
+
+### What Failed
+Iteration 25's integration step (C7 iii) planned to re-append this lane's Shadow Genome entries after main's with their text unchanged and said cross-references are not rewritten "per precedent R2". Both precedents (the issue-660 round-2 re-chain and this lane's own round 2) remap cited ledger and Shadow Genome numbers inside re-appended Shadow Genome entries. Implemented as written, 29 ledger citations and 2 Shadow Genome cross-references would point at the wrong records, 12 of them at main's entries for another issue.
+
+### Why It Failed
+The precedent's ledger rule (Decision and Target text unchanged) was generalized to the Shadow Genome without re-reading the precedent script, which treats the two files differently.
+
+### Pattern to Avoid
+- Before citing a precedent for a records operation, read its script and record and quote the rule per file.
+- When renumbered ranges overlap another lane's numbers, assume every bare `#N` citation becomes ambiguous and remap it in one pass.
+- Cover in-body forms (`Failure Entry #N`), not only prefixed ones (`SG #N`).
+
+### Remediation Attempted
+None by the Judge. Required: amend C7 step (iii) to the precedent's Shadow Genome rule and re-audit; C5 and C6 need no change.
+
+---
