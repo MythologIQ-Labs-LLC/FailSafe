@@ -1,0 +1,56 @@
+src/test/extension/voice-pack-install-custody.test.ts(7,40): error TS2307: Cannot find module '../../voice-pack/voice-storage' or its corresponding type declarations.
+src/test/voice-pack/transactional-swap-custody.test.ts(9,8): error TS2307: Cannot find module '../../voice-pack/owned-dir' or its corresponding type declarations.
+src/test/voice-pack/transactional-swap-custody.test.ts(11,53): error TS2305: Module '"../../voice-pack/transactional-swap"' has no exported member 'VoiceSwapError'.
+src/test/voice-pack/transactional-swap-custody.test.ts(44,25): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap-custody.test.ts(47,30): error TS2339: Property 'recovery' does not exist on type 'AggregateError'.
+src/test/voice-pack/transactional-swap-custody.test.ts(63,25): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap-custody.test.ts(78,25): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap-custody.test.ts(106,25): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap-custody.test.ts(118,20): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap-fixture.ts(7,33): error TS2307: Cannot find module '../../voice-pack/owned-dir' or its corresponding type declarations.
+src/test/voice-pack/transactional-swap-fixture.ts(8,24): error TS2724: '"../../voice-pack/transactional-swap"' has no exported member named 'VoiceSwapRequest'. Did you mean 'VoiceSwapResult'?
+src/test/voice-pack/transactional-swap-isolation.test.ts(7,3): error TS2305: Module '"../../voice-pack/transactional-swap"' has no exported member 'afterCommit'.
+src/test/voice-pack/transactional-swap-isolation.test.ts(7,37): error TS2305: Module '"../../voice-pack/transactional-swap"' has no exported member 'describeError'.
+src/test/voice-pack/transactional-swap-isolation.test.ts(7,52): error TS2305: Module '"../../voice-pack/transactional-swap"' has no exported member 'VoiceSwapError'.
+src/test/voice-pack/transactional-swap-isolation.test.ts(40,20): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap-isolation.test.ts(56,20): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap-isolation.test.ts(81,25): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap-isolation.test.ts(83,20): error TS18046: 'error' is of type 'unknown'.
+src/test/voice-pack/transactional-swap-isolation.test.ts(84,25): error TS18046: 'error' is of type 'unknown'.
+src/test/voice-pack/transactional-swap-isolation.test.ts(84,46): error TS18046: 'error' is of type 'unknown'.
+src/test/voice-pack/transactional-swap-isolation.test.ts(85,24): error TS18046: 'error' is of type 'unknown'.
+src/test/voice-pack/transactional-swap-isolation.test.ts(86,17): error TS18046: 'error' is of type 'unknown'.
+src/test/voice-pack/transactional-swap-isolation.test.ts(87,18): error TS18046: 'error' is of type 'unknown'.
+src/test/voice-pack/transactional-swap-isolation.test.ts(88,18): error TS18046: 'error' is of type 'unknown'.
+src/test/voice-pack/transactional-swap-isolation.test.ts(113,25): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap-isolation.test.ts(115,25): error TS18046: 'error' is of type 'unknown'.
+src/test/voice-pack/transactional-swap-isolation.test.ts(115,42): error TS18046: 'error' is of type 'unknown'.
+src/test/voice-pack/transactional-swap-isolation.test.ts(116,20): error TS18046: 'error' is of type 'unknown'.
+src/test/voice-pack/transactional-swap-substitution.test.ts(6,53): error TS2307: Cannot find module '../../voice-pack/owned-dir' or its corresponding type declarations.
+src/test/voice-pack/transactional-swap-substitution.test.ts(8,53): error TS2305: Module '"../../voice-pack/transactional-swap"' has no exported member 'VoiceSwapError'.
+src/test/voice-pack/transactional-swap-substitution.test.ts(72,25): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap-substitution.test.ts(74,24): error TS18046: 'error' is of type 'unknown'.
+src/test/voice-pack/transactional-swap-substitution.test.ts(91,20): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap-substitution.test.ts(107,25): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap-substitution.test.ts(109,20): error TS18046: 'error' is of type 'unknown'.
+src/test/voice-pack/transactional-swap-substitution.test.ts(110,20): error TS18046: 'error' is of type 'unknown'.
+src/test/voice-pack/transactional-swap-substitution.test.ts(127,25): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap-substitution.test.ts(143,25): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap.test.ts(7,54): error TS2307: Cannot find module '../../voice-pack/owned-dir' or its corresponding type declarations.
+src/test/voice-pack/transactional-swap.test.ts(15,20): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap.test.ts(24,5): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap.test.ts(32,25): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap.test.ts(43,25): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap.test.ts(53,25): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap.test.ts(62,25): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap.test.ts(70,13): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap.test.ts(80,25): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap.test.ts(89,27): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap.test.ts(97,25): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap.test.ts(106,25): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap.test.ts(117,25): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap.test.ts(125,25): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap.test.ts(139,20): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap.test.ts(149,25): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap.test.ts(160,15): error TS2554: Expected 3-4 arguments, but got 2.
+src/test/voice-pack/transactional-swap.test.ts(177,15): error TS2554: Expected 3-4 arguments, but got 2.

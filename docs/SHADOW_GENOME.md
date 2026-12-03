@@ -4211,8 +4211,96 @@ None by the Judge, who may not edit plans. Required: amend LD5-LD9, Phase 1 Affe
 
 ## Failure Entry #383
 
+**Date**: 2026-12-03T17:14:31Z
+**Verdict ID**: GATE plan-v610-736-voice-pack-custody-reconciliation iteration 1 VETO (session 2026-12-03T1654-ce3125; report .failsafe/governance/evidence/issue-736/AUDIT-PLAN-iter1.md; ledger Entry #1056, branch-local)
+**Failure Mode**: SECURITY (identity bound after validation), plus HALLUCINATION-class infrastructure citations, COMPLEXITY_VIOLATION (nested ternary outside Razor scope) and a research phase without its ledger artifact
+
+### What Failed
+The native plan for PR #736 (Voice Pack transaction custody, public-only publisher pin, reconciliation with main). The merge reconciliation, the canonical-pin rule and the owner-probe test map all held under re-execution.
+
+### Why It Failed
+- LD7 validates the previous pack and only then captures its directory identity, and never rechecks that identity before moving it. A directory swapped in during validation inherits the "previous" identity, passes every later match, and is recursively deleted after promotion. LD9 in the same plan uses the correct order (identify, validate, recheck).
+- A test (TC19) assumed an injection seam that the validator does not have (fs-bound assertRemovableVoicePack). The Razor tool the plan cited existed only on another unmerged branch.
+- LD11 scoped the Razor to production globs, so a PR-introduced nested ternary in a test helper the plan edits went unaddressed. "Do not grow" sat beside explicit growth budgets.
+- The research phase skipped its ledger entry on a "would fork the chain" rationale that the plan's own branch-local re-chain section refutes.
+- A new post-commit progress callback was placed inside the failure path, so a throwing callback can report a committed install as failed.
+
+### Pattern to Avoid
+- Bind identity first, validate, then recheck identity immediately before acting. Never capture an identity after the checks it is meant to authorize.
+- Apply one custody order across all sites (swap, uninstall, staging) and test each site's swap-during-validation case.
+- Every test seam a TC depends on must exist or be declared as a signature change in Affected Files.
+- Measurement tools cited by a plan must be tracked in the tree the plan runs against.
+- Razor scope must include every file the plan edits, test helpers included.
+- Phase contract artifacts (the research ledger entry) are not optional on a branch that already plans branch-local entries.
+- Post-commit reporting must be isolated from the outcome.
+
+### Remediation Attempted
+None by the Judge (no plan or source edits). Required: amend the plan for G1-G5, record the RESEARCH BRIEF ledger entry on the branch as a disclosed late registration, and re-run /qor-audit.
+
+## Failure Entry #384
+
+**Date**: 2026-12-03T17:24:42Z
+**Verdict ID**: GATE plan-v610-736-voice-pack-custody-reconciliation iteration 2 VETO (session 2026-12-03T1654-ce3125; report .failsafe/governance/evidence/issue-736/AUDIT-PLAN-iter2.md; ledger Entry #1058, branch-local)
+**Failure Mode**: specification drift from moving a responsibility between modules without moving its failure rule and its test; an undeclared interface member; promised behaviours without tests
+
+### What Failed
+Iteration 2 of the #736 custody plan. It closed every iteration-1 ground, and the G1 fix was proven red/green under execution.
+
+### Why It Failed
+- Staging removal moved from the swap into the installer. The swap had turned a removal exception into a warning (pinned by an existing test); the plan stated only the "foreign" result for the new site, so a throw after the commit falls into the failure path. The plan also claimed every existing swap test still passes, including the one whose subject it removed.
+- A new cleanup step called io.rmdirSync on an exported ops interface that lacks that member.
+- Two new promised behaviours (remove the just-created directory on capture failure; report, never delete, a leftover backup) had no test.
+
+### Pattern to Avoid
+- When a responsibility moves between modules, move its error-handling rule and its test with it, and re-check every "existing tests pass unchanged" claim against the tests whose subject moved.
+- Every io member a plan calls must exist on the declared io type, or the addition must be declared.
+- Every behaviour a plan promises in an amendment needs a named test, even a small one.
+
+### Remediation Attempted
+None by the Judge. Required: amend the plan for H1-H3 and re-run /qor-audit.
+
+## Failure Entry #385
+
+**Date**: 2026-12-03T17:32:12Z
+**Verdict ID**: GATE plan-v610-736-voice-pack-custody-reconciliation iteration 3 VETO (session 2026-12-03T1654-ce3125; report .failsafe/governance/evidence/issue-736/AUDIT-PLAN-iter3.md; ledger Entry #1059, branch-local)
+**Failure Mode**: a remediation added a new post-commit step without the post-commit isolation rule the two previous grounds established; plan-text type contradiction
+
+### What Failed
+Iteration 3 of the #736 custody plan. H1-H3 were closed and verified.
+
+### Why It Failed
+- The N3 answer added a directory listing after the commit point inside the swap. Nothing says its exceptions become warnings, so a committed install can again be reported as failed. This is the third instance of the class after G5 (progress callback) and H1 (staging removal).
+- One locked decision typed every helper with an io type the caller cannot satisfy, while another offered two alternatives and "picks the first".
+
+### Pattern to Avoid
+- Define one rule for the commit point: every step after it (reports, removals, listings, warnings) is best-effort and can only add warnings. Apply that rule to each new step as it is added, rather than fixing one step per audit round.
+- Do not leave alternatives in locked decisions; state one type per function.
+
+### Remediation Attempted
+None by the Judge. Required: amend the plan for J1-J2 and re-run /qor-audit.
+
+## Failure Entry #386
+
+**Date**: 2026-12-03T17:48:00Z
+**Verdict ID**: GATE plan-v610-736-voice-pack-custody-reconciliation iteration 4 VETO (session 2026-12-03T1654-ce3125; report .failsafe/governance/evidence/issue-736/AUDIT-PLAN-iter4.md; ledger Entry #1061, branch-local)
+**Failure Mode**: SPECIFICATION_DRIFT - a helper was made to throw on unexpected errors, but the failure path that calls it was given no rule for that exception
+
+### What Failed
+Iteration 4 of the #736 custody plan. J1 (post-commit isolation) and J2 (typing, accounting) were closed and verified.
+
+### Why It Failed
+- LD5 now rethrows every non-ENOENT lstat error from holdsIdentity and removeOwnedDir. The swap's rollback decision, recovery classification and catch-path prepared cleanup all call these helpers. The plan does not say what such an exception produces there, so it can replace the primary error, and no recovery state describes a backup whose identity could not be checked. This contradicts "every failure reports a verified recovery state".
+
+### Pattern to Avoid
+- When a helper's error contract changes, re-walk every caller on both the success path and the failure path. State one failure-path rule: cleanup and verification errors never replace the primary error, and an unverifiable state has a truthful name.
+
+### Remediation Attempted
+None by the Judge. Required: amend the plan for K1 and re-run /qor-audit.
+
+## Failure Entry #387
+
 **Date**: 2026-12-03T16:54:23Z
-**Verdict ID**: RESEARCH research-brief-723-publication-scope (session 2026-12-03T1651-b6fe26; brief docs/research-brief-723-publication-scope-2026-12-03.md; ledger Entry #1056, branch-local #976)
+**Verdict ID**: RESEARCH research-brief-723-publication-scope (session 2026-12-03T1651-b6fe26; brief docs/research-brief-723-publication-scope-2026-12-03.md; ledger Entry #1070, branch-local #976)
 **Failure Mode**: consent scope narrower than publication scope (approval binds the last commit; a branch-name push publishes the branch)
 
 ### What Failed
@@ -4231,10 +4319,10 @@ Draft PR #723 governed commit at 1ce100c4. Exact-file consent, staged-index owne
 ### Remediation Attempted
 Native plan for PR #723 (exact-base, immutable-SHA, create-only publication guard inside commitPushOpenPr), pending /qor-audit.
 
-## Failure Entry #384
+## Failure Entry #388
 
 **Date**: 2026-12-03T17:14:16Z
-**Verdict ID**: AUDIT plan-723-publication-scope iteration 1 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter1.md; ledger Entry #1058, branch-local #978)
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 1 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter1.md; ledger Entry #1072, branch-local #978)
 **Failure Mode**: COMPLEXITY_VIOLATION and unprovable evidence claims in a sound L3 design (test-failure, coverage-gap, infrastructure-mismatch, razor-overage)
 
 ### What Failed
@@ -4255,10 +4343,10 @@ The L3 plan for the #723 exact-base, immutable-SHA, create-only publication guar
 ### Remediation Attempted
 None by the Judge (no plan or source edits). Required: amend the plan for V1-V4 and re-run /qor-audit.
 
-## Failure Entry #385
+## Failure Entry #389
 
 **Date**: 2026-12-03T17:27:11Z
-**Verdict ID**: AUDIT plan-723-publication-scope iteration 2 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter2.md; ledger Entry #1060, branch-local #980)
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 2 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter2.md; ledger Entry #1074, branch-local #980)
 **Failure Mode**: SECURITY_STUB risk by test seam, and an allowlist that strips unvalidated values (coverage-gap)
 
 ### What Failed
@@ -4276,10 +4364,10 @@ Iteration 2 of the #723 publication-scope plan. It closed every iteration-1 grou
 ### Remediation Attempted
 None by the Judge (no plan or source edits). Required: amend the plan for V1-V2 and re-run /qor-audit.
 
-## Failure Entry #386
+## Failure Entry #390
 
 **Date**: 2026-12-03T19:50:10Z
-**Verdict ID**: SUBSTANTIATE plan-723-publication-scope iteration 3 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/SEAL-VETO.md; ledger Entry #1064)
+**Verdict ID**: SUBSTANTIATE plan-723-publication-scope iteration 3 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/SEAL-VETO.md; ledger Entry #1078)
 **Failure Mode**: GHOST_PATH (publication-boundary claim asserted without the measurement it names): raw test-runner logs committed as evidence carry absolute local paths, and the boundary result was reported from a truncated lint listing
 
 ### What Failed

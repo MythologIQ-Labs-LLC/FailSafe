@@ -1,0 +1,9 @@
+B1 owned staging cleanup                 safe removed
+B2 absent staging                        safe primary
+B3 replacement staging dir               UNSAFE foreign deleted
+B4 junction-substituted staging          UNSAFE link removed; target survives
+B5 never-owned dir                       UNSAFE never-owned deleted
+B6 foreign backup rollback               UNSAFE foreign promoted as final
+B7 post-success backup substitution      UNSAFE foreign backup deleted
+B8 copy-failure prepared substitution    UNSAFE foreign prepared deleted; err=copy inj
+win32 v24.19.0

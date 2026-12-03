@@ -1,0 +1,11 @@
+## M10 side rename dropped (the original removed, as before Phase 5)
+unmutated: 4 pass, 0 fail
+mutated:   0 pass, 4 fail
+  RED   TC3 a directory substituted at the staging path survives failure cleanup -- ENOENT: no such file or directory, lstat '<home>\AppData\Local\Temp\failsafe-710-swap-tUZTiK\stage-original-side'
+  RED   TC4 a link substituted at the staging path and its target both survive -- ENOENT: no such file or directory, lstat '<home>\AppData\Local\Temp\failsafe-710-swap-mP6qh8\stage-original-side'
+  RED   TC15 a foreign staging directory after the swap is a warning, not a deletion -- ENOENT: no such file or directory, lstat '<home>\AppData\Local\Temp\failsafe-voice-tmp-aSOBwB\side-original-staging'
+  RED   TC16 staging replaced during the held download survives the checksum failure -- ENOENT: no such file or directory, lstat '<home>\AppData\Local\Temp\failsafe-voice-tmp-AM7sRe\side-original-staging'
+## M11 replacement holds the recorded staging identity (models immediate inode reuse; TC3 only, TC4 substitutes a junction, foreign by type)
+unmutated: 1 pass, 0 fail
+mutated:   0 pass, 1 fail
+  RED   TC3 a directory substituted at the staging path survives failure cleanup -- replacement shares the recorded staging identity

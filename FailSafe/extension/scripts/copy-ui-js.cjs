@@ -5,6 +5,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { mirrorTestPin } = require("./voice-publisher-release-gate.cjs");
 
 const ROOT = path.resolve(__dirname, "..");
 const SRC = path.join(ROOT, "src");
@@ -43,6 +44,9 @@ for (const src of walk(SRC)) {
   copied += 1;
 }
 console.log(`copy-ui-js: mirrored ${copied} .js file(s) src/ → out/`);
+// Keep the unbundled extension-host test path aligned with installed output:
+// a stale pin is always removed, then only validated canonical bytes are written (#736 LD3).
+mirrorTestPin(ROOT, path.join(OUT, "voice-pack", "publisher-public-key.pem"));
 
 // Educational Component (v5.2.0): emit BROWSER-ESM builds of the education
 // modules. `out/education/*.js` is tsc's CommonJS output — required by the
