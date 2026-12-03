@@ -1,0 +1,15 @@
+{
+ "number": 1059,
+ "title": "PLAN - plan-699-ssdf-governance-emit (iteration 3)",
+ "fields": {
+  "Timestamp": "2026-12-03T17:42:52Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-03T1705-beec03`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 3, sha256 ada820574a9c447aa9b17ac2cfee5aac5af6b5cbc340bceb4e28358bb6f8e019; supersedes iteration 2 e72e3673, preserved at .failsafe/governance/evidence/issue-699/plan-iter2.md)",
+  "Answers": "GATE TRIBUNAL VETO Entry #1058, report `.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter2.md`",
+  "Gate": "`.qor/gates/2026-12-03T1705-beec03/plan-iter3.json` (singleton plan.json is identical; supersedes_plan_sha256 = iteration 2; ai_provenance plan / claude)"
+ },
+ "body": "PLAN iteration 3 for the recovered #699 SSDF emitter, plan text only, answering audit VETO #1058. V6: the first auditor option, fail-closed. If any lane lands on main before #699 merges, #699 merges main, resolves the conflicts (the tools/governance/README.md add/add collision with #701, plus docs/META_LEDGER.md, .agent/staging/AUDIT_REPORT.md and .qor/session/current), treats the README resolution as a source change, and returns through implement and substantiate with a new pre-seal head, new pinned base and fresh Q1 recomputation; the unconditional unchanged claim in Phase 3 step 5 is deleted and the pushed-head definition excludes a post-seal merge of main. V7 (A08): the emitter executes ssdf_source_binding.py from its source bytes through the existing _PinnedSource source-only loader, never spec_from_file_location; a planted-bytecode test writes a matching-header .pyc for the binding module and shows the guard still refuses a pending source file and emits the genuine line; mutant M18 restores spec_from_file_location and is killed by it; LD15 states the bytecode-cache behaviour (Governor reproduction: file-location loading printed PLANTED, source-only loading genuine, a script run ignores its planted .pyc). Notes: N2 case 1 cites M3, M12, M13 (and M18), not M14; N3 ASCII-only [0-9] session pattern with a non-ASCII-digit test value; N4 intent-lock files committed by implement before the pre-seal head; N1 and N5 acknowledged. No guard growth beyond these fixes; Phase 1 byte-exact recovery kept; binding module at most 150 lines, emitter at most 215. Tests 27, mutants M1-M18. No source edit, push or GitHub write."
+}

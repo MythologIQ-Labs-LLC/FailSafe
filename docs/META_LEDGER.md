@@ -38562,3 +38562,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for the recovered #699 SSDF emitter plan iteration 2, by a fresh-context independent Judge (solo, codex-plugin shortfall emitted). The five iteration 1 grounds are closed on their terms: the three-part Step 4.6.14 rule holds at f85e435f (added files 0; META_LEDGER 26=26, SHADOW_GENOME 4=4; repo-wide 698 equals main); LD12 re-verified on 42410fd3, b0b6c530, fbeeda57, 4f9e5109 and 749099ce (one issue directory, one session directory, four docs files); issue and session pins, plan blob pin and base pin answer owner case 3 and case 4; the iteration 1 skip-worktree and assume-unchanged fixture is refused by the planned git ls-files -v rule; lane facts corrected; pre-seal head, pinned base and pushed head defined and used consistently. LD15 reproduces and file-location loading resists a planted module on sys.path. The guard is still proportionate to the owner's recover-not-rebuild directive, tied to the 17:26 cases. Grounds, both plan-text: V6 the re-chain and pushed-head rules contradict each other when another lane lands first, because merging main puts other lanes' paths into the two-dot pre-seal..pushed diff, and #701 adds a different tools/governance/README.md (merge-tree conflicts in README, .agent/staging/AUDIT_REPORT.md, .qor/session/current, META_LEDGER), so a re-chain is not ledger-only; V7 (A08) spec_from_file_location executes a planted matching-header __pycache__ .pyc under python -I (reproduced: genuine then PLANTED), and the planned .gitignore line hides the plant from the guard. No plan or source edit, push or GitHub write by the Judge. Shadow Genome Failure Entry #384.
 
 ---
+
+### Entry #1059: PLAN - plan-699-ssdf-governance-emit (iteration 3)
+
+**Timestamp**: 2026-12-03T17:42:52Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 3, sha256 ada820574a9c447aa9b17ac2cfee5aac5af6b5cbc340bceb4e28358bb6f8e019; supersedes iteration 2 e72e3673, preserved at .failsafe/governance/evidence/issue-699/plan-iter2.md)
+**Answers**: GATE TRIBUNAL VETO Entry #1058, report `.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter2.md`
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/plan-iter3.json` (singleton plan.json is identical; supersedes_plan_sha256 = iteration 2; ai_provenance plan / claude)
+
+**Content Hash**: `ada820574a9c447aa9b17ac2cfee5aac5af6b5cbc340bceb4e28358bb6f8e019`
+**Previous Hash**: `0fac3ed9a88ba6abfab07b42ea764680b02d9f68c80e1ecd975fdf75823537db`
+**Chain Hash (Merkle seal)**: `2a34e9a601e31eba8db8f55a90e2b853052118d278762eb3fd1ff80c37d55246`
+
+**Decision**: PLAN iteration 3 for the recovered #699 SSDF emitter, plan text only, answering audit VETO #1058. V6: the first auditor option, fail-closed. If any lane lands on main before #699 merges, #699 merges main, resolves the conflicts (the tools/governance/README.md add/add collision with #701, plus docs/META_LEDGER.md, .agent/staging/AUDIT_REPORT.md and .qor/session/current), treats the README resolution as a source change, and returns through implement and substantiate with a new pre-seal head, new pinned base and fresh Q1 recomputation; the unconditional unchanged claim in Phase 3 step 5 is deleted and the pushed-head definition excludes a post-seal merge of main. V7 (A08): the emitter executes ssdf_source_binding.py from its source bytes through the existing _PinnedSource source-only loader, never spec_from_file_location; a planted-bytecode test writes a matching-header .pyc for the binding module and shows the guard still refuses a pending source file and emits the genuine line; mutant M18 restores spec_from_file_location and is killed by it; LD15 states the bytecode-cache behaviour (Governor reproduction: file-location loading printed PLANTED, source-only loading genuine, a script run ignores its planted .pyc). Notes: N2 case 1 cites M3, M12, M13 (and M18), not M14; N3 ASCII-only [0-9] session pattern with a non-ASCII-digit test value; N4 intent-lock files committed by implement before the pre-seal head; N1 and N5 acknowledged. No guard growth beyond these fixes; Phase 1 byte-exact recovery kept; binding module at most 150 lines, emitter at most 215. Tests 27, mutants M1-M18. No source edit, push or GitHub write.
+
+---
