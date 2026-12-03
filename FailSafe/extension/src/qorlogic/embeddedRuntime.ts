@@ -43,7 +43,7 @@ function insideAny(candidate: string, folders: ReadonlyArray<string>, platform: 
   const c = fold(candidate);
   return folders.some((f) => {
     const rel = path.relative(fold(f), c);
-    return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
+    return rel === '' || (rel !== '..' && !rel.startsWith('..' + path.sep) && !path.isAbsolute(rel));
   });
 }
 
