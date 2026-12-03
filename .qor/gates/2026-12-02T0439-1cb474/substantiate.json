@@ -1,0 +1,34 @@
+{
+  "phase": "substantiate",
+  "session_id": "2026-12-02T0439-1cb474",
+  "ts": "2026-12-02T06:57:30Z",
+  "verdict": "PASS",
+  "merkle_seal": "404c6f50b7595155495f38681c14badd08fbcaddaadbd729800c8f8f6a6ef8b9",
+  "content_hash": "4b9dd2a5e0d16be6b7ef3bfccc2656e1db649947ef5a83cd07b4538467a50fcb",
+  "previous_hash": "7198c7cb4562668ddd349e3abe62571a1ce4da7b75bde55238785be8ab06269c",
+  "ledger_entry": 1055,
+  "reality_check": {
+    "missing": [],
+    "unplanned": [],
+    "matches": 17
+  },
+  "intent_lock_state": "verified",
+  "boundary_scope": "structural",
+  "report_path": ".failsafe/governance/evidence/issue-682/SEAL-iter2.md",
+  "source_revision": "8db00760",
+  "plan_sha256": "4b9dd2a5e0d16be6b7ef3bfccc2656e1db649947ef5a83cd07b4538467a50fcb",
+  "sealed": true,
+  "pending": "exact-head CI on draft #682; required before merge evidence",
+  "observations": [
+    "O1 closed by 30d557ce (Codex P2)",
+    "O3 seal_artifacts layout unresolvable: SKIP gate_skipped_prerequisite_absent"
+  ],
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "pass",
+    "ts": "2026-12-02T06:58:28Z"
+  }
+}

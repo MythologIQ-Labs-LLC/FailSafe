@@ -1,0 +1,60 @@
+
+### Entry #976: GATE TRIBUNAL - plan-731-g4-modular-record-publication (iteration 1) VETO
+
+**Timestamp**: 2026-11-29T02:25:08Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T0214-0294e7`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-731-g4-modular-record-publication.md` (iteration 1, sha256 4495233d132f322bde858c34b0a5798dc9bc7eed5de315c34b17fa1c61cb7a05)
+**Report**: `.failsafe/governance/evidence/issue-660/AUDIT-PLAN-iter1.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T0214-0294e7/audit-iter1.json` (singleton `audit.json` identical)
+
+**Content Hash**: `950d125848e6ba324caf26240682bb632ca3b3e91cfbbf9cf59fdf35e31637fa`
+**Previous Hash**: `b9571093ac543c0e291850bfe05627da2e4e2e8cfbd584a68a60c9f031413510`
+**Chain Hash (Merkle seal)**: `d3885cbc4b15c81dc0e5e33f2c301b1b2e3841c0c40a08947afc2e0c2c3ebd05`
+
+**Decision**: GATE TRIBUNAL VETO for plan-731-g4-modular-record-publication.md iteration 1 (PR #731 head bcc1a9a26d1610e55fbd722f563d8dc1b2dc9b6b, main cabef6167267f4b78dc0181ff93f8088cf7ee012, modular candidate from owner comment 7248882566), by a fresh-context independent Judge, solo mode; risk grade L3. Independently reproduced: payload sha256 48919fe9..., blobs bf95438e/76a41b79, all 10 candidate sha256 and line counts, 30/29/1-skip and 19/19 on Node 22.23.5 Windows, the 25 original test names and bodies preserved, and LD5 natively (original records.cjs 3/6 failing 'no reply.tsr in the foreign directory', candidate 6/6). Security, OWASP, orphan, macro and filter-order passes clean. V1 razor-overage: nested ternaries at candidate record-io.cjs:35-39 and g4TsaOwnership.test.cjs:30 while Phase 1 mandates byte-identical integration (ARCHITECTURE_PLAN.md:91). V2 infrastructure-mismatch: E1-E3 imprint check names ts.tokenInfo, which returns no imprint (timestamp.cjs:67-76); use ts.verifyToken against base.tsa.rootPath. V3 specification-drift: A5 cites G4_WITNESS_OPERATIONS.md:34-42, which omits the TSA-await stage-identity guarantee and still lists Windows installed-host and crash/restart qualification the plan neither produces nor amends. Notes N1-N11 (test:node double-run of g4TsaOwnership, undeclared scratch entrypoint draft, workflow comment now inaccurate, Windows ino precision, ledger renumbering vs main). Next: Governor amends plan, re-run /qor-audit.
+
+---
+
+### Entry #977: GATE TRIBUNAL - plan-731-g4-modular-record-publication (iteration 2) VETO
+
+**Timestamp**: 2026-11-29T02:37:46Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T0214-0294e7`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-731-g4-modular-record-publication.md` (iteration 2, sha256 875ba242f899c5cac74cc7b7cb2340206da54d16caac10863103d98383306fda)
+**Report**: `.failsafe/governance/evidence/issue-660/AUDIT-PLAN-iter2.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T0214-0294e7/audit-iter2.json` (singleton `audit.json` identical)
+
+**Content Hash**: `dec352c0593990703a2027a2c3fc40ee69c687b19fbbff70fa9be3d2d1790bb9`
+**Previous Hash**: `d3885cbc4b15c81dc0e5e33f2c301b1b2e3841c0c40a08947afc2e0c2c3ebd05`
+**Chain Hash (Merkle seal)**: `18549929456ed1252f07c65961512ce52bb14514e0005d68d272e4b27890e5d4`
+
+**Decision**: GATE TRIBUNAL VETO for plan-731-g4-modular-record-publication.md iteration 2 (PR #731 head bcc1a9a26d1610e55fbd722f563d8dc1b2dc9b6b, main cabef6167267f4b78dc0181ff93f8088cf7ee012, LD1a candidate set plus staged suite sha256 32a220a5...), closure re-check by the iteration-1 Judge, solo mode; risk grade L3. Iteration-1 grounds closed under execution: V1 the two nested ternaries replaced by behavior-preserving table lookups (diff limited to the declared expressions, hashes 43b47da4/619ee259, Razor measured equal to LD7); V2 E1-E3 use ts.verifyToken against base.tsa.rootPath; V3 Phase 3 doc revision with installed-host and crash/restart moved to Not claimed. Scratch: entrypoint 36 tests 35 pass 1 skip, g4KeyTransition 19/19, mutation on original records.cjs 3/6 (E4-E6 fail on no reply.tsr in the foreign directory). New grounds: V1 specification-drift, Phase 3 doc text says replacement refuses RECORD_BUSY but output-directory replacement refuses RECORD_PATH (record-paths.cjs:52-60, measured); V2 specification-drift, LD8 re-chain omits docs/SHADOW_GENOME.md where branch Failure Entry #337 duplicates main's #337 and cites ledger Entry #976, which on main is a different entry. Notes N1-N7 (workflow file absent from Affected Files, optional negative verifyToken control, CRLF working copies vs committed LF blobs, test:node CI command unexercised). Next: Governor amends plan, re-run /qor-audit.
+
+---
+
+### Entry #978: GATE TRIBUNAL - plan-731-g4-modular-record-publication (iteration 3) PASS
+
+**Timestamp**: 2026-11-29T04:45:45Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-29T0214-0294e7`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-731-g4-modular-record-publication.md` (iteration 3, sha256 fdf8722f972cda2739519e4bd27ac97276f9672752d6deba2e788838269b2efb)
+**Report**: `.failsafe/governance/evidence/issue-660/AUDIT-PLAN-iter3.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-29T0214-0294e7/audit-iter3.json` (singleton `audit.json` identical)
+
+**Content Hash**: `a3fd4a8ad214fdf4607ecb9fdd64595ba67fedd41f276be56e386a72a9d239dd`
+**Previous Hash**: `18549929456ed1252f07c65961512ce52bb14514e0005d68d272e4b27890e5d4`
+**Chain Hash (Merkle seal)**: `ec2e142f5f464d512776b61a1001ed710e52029bd00c3318baafe97074419399`
+
+**Decision**: GATE TRIBUNAL PASS for plan-731-g4-modular-record-publication.md iteration 3 (PR #731 head bcc1a9a26d1610e55fbd722f563d8dc1b2dc9b6b, main cabef6167267f4b78dc0181ff93f8088cf7ee012, LD1a candidate set plus staged suite sha256 32a220a5...), closure re-check by the Judge of iterations 1-2, solo mode; risk grade L3. Iteration-2 grounds closed: Phase 3 wording now names RECORD_BUSY for lock or stage replacement and RECORD_PATH for the output directory or ancestors, matching record-paths.cjs and the measured probe; LD8 now re-chains both META_LEDGER.md and SHADOW_GENOME.md with cross-references updated and every move recorded in LEDGER-RECHAIN.md, and the unchanged claim is narrowed to report Content Hash and Decision text. The workflow file is in Phase 1 Affected Files (comment line, owner GO) and committed hashes are the LF Git blobs. Candidate and suite unchanged since the iteration-2 audit (11/11 hashes), so its results stand: entrypoint 36 tests 35 pass 1 skip, g4KeyTransition 19/19, mutation on the original records.cjs 3/6. All passes clean. Binding conditions C1-C6: exact LD1/LD1a set with LF blob hashes; post-merge verify_post_anchor and governance:ledger-fork recorded; mutation record; workflow change limited to the LD6 comment with owner GO; per-leg CI counts and local test:node before push; Phase 3 text and Not-claimed items as planned. Next: /qor-implement.
+
+---

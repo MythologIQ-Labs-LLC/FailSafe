@@ -1,0 +1,33 @@
+{
+  "phase": "substantiate",
+  "session_id": "2026-11-29T1625-7fd869",
+  "ts": "2026-11-30T17:41:58Z",
+  "verdict": "FAIL",
+  "merkle_seal": "93005c06c39360e4e774a4a2fdf6bf172e2561ea111504f790fac732628e8023",
+  "content_hash": "23266e698e60f43f7190d2f5c8cf4f778ade333420982770c88cde087cbed9fc",
+  "ledger_entry": 1030,
+  "reality_check": {
+    "missing": [],
+    "unplanned": [
+      "FailSafe/extension/src/test/scripts/embeddedRuntimeFixtures.cjs",
+      "docs/ARCHITECTURE_PLAN.md"
+    ],
+    "matches": 36
+  },
+  "intent_lock_state": "verified",
+  "boundary_scope": "structural",
+  "report_path": ".failsafe/governance/evidence/issue-463/SEAL-PR1.md",
+  "source_revision": "39042745af3eada7ae08c7a6eca033d8dac95756",
+  "plan_sha256": "c1a5893efc32fd1e921c1a4a93467562a5112b5288bd469ff9dafe8397034db2",
+  "abort_step": "4.7 doc_integrity strict: multiple registered architecture authorities (ARCHITECTURE_INDEX.md, ARCHITECTURE_PLAN.md); declared term 'embedded governance runtime' has no glossary entry; DoD D4 local test:node and local probe clauses not met (Smart App Control)",
+  "qualification_run": "46471074706",
+  "sealed": false,
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "veto",
+    "ts": "2026-11-30T17:42:35Z"
+  }
+}

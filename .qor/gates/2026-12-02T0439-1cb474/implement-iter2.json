@@ -1,0 +1,38 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-02T0439-1cb474",
+  "ts": "2026-12-02T06:45:15Z",
+  "files_touched": [
+    "FailSafe/extension/src/integrations/mcp/McpClientHost.ts",
+    "FailSafe/extension/src/integrations/mcp/mcpSession.ts",
+    "FailSafe/extension/src/integrations/mcp/mcpDiscovery.ts",
+    "FailSafe/extension/src/integrations/mcp/mcpDeadline.ts",
+    "FailSafe/extension/src/integrations/mcp/protocolCaptureTransport.ts",
+    "FailSafe/extension/src/integrations/mcp/index.ts"
+  ],
+  "commits": [
+    "30d557ce",
+    "a89a7c32201f6648bb17432359dc2c130fc3de1b"
+  ],
+  "test_summary": {
+    "command": "npm run test:node; npm test (vscode-test); npm run test:runner-coverage",
+    "passed": 6267,
+    "failed": 0,
+    "skipped": 34,
+    "full_gate": "test:node 1283 (1272 pass, 0 fail, 11 skipped); vscode-test 6267 passing 0 failing; FX800 15/15; admission 16/16 + QST 11/11; real-SDK QST-35 8/8; Bicameral and Open Design suites green; runner-coverage PASS"
+  },
+  "source_revision": "a89a7c32201f6648bb17432359dc2c130fc3de1b",
+  "audited_source_revision": "37729c0b",
+  "plan_sha256": "4b9dd2a5e0d16be6b7ef3bfccc2656e1db649947ef5a83cd07b4538467a50fcb",
+  "report_path": ".failsafe/governance/evidence/issue-682/IMPLEMENTATION-fix1.md",
+  "report_content_hash": "e51e793ff69d8fa38f6d34b1f65740bba3e470a6018bd03bc4fe5488e8d119ab",
+  "delivery_status": "implemented; not sealed, merged or released",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-02T06:45:15Z"
+  }
+}

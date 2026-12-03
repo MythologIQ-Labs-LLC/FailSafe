@@ -82,6 +82,10 @@ The artifact is kept for 90 days. After that, an interrupted release can only be
 
 Never delete `release.yml` runs for a tag. Their history is what tells the build job that publishing already started, and unlike a marketplace answer it does not lag.
 
+## When a job stops at "Refuse a release set that contains the embedded runtime"
+
+From #463 PR-1 (owner decision 9) the platform VSIXs carry the embedded Qor-logic runtime, and the release pipeline refuses every such set: the build job before it uploads `vsix-targets`, each marketplace job and the GitHub Release job before they act, and `release-artifacts.cjs publish-release` (the manual attach path above) before anything else. This is intentional, not a failure to recover from. No release can ship until the release-integration plan lands; that plan adds Windows signing of the runtime binaries, signed-file verification and the 8-target qualification gate, and it replaces this block. Do not bypass the step.
+
 ## Checking a finished release
 
 ```
@@ -94,7 +98,7 @@ Every check reports pass, fail or inconclusive. The exit code is:
 - `1`: a check failed;
 - `3`: nothing failed, but something could not be confirmed yet.
 
-The release-candidate rehearsal (`native-vsix-qualification.yml`) also runs these lookups for its own version and requires nothing to be published yet. It fails by design once that version has shipped.
+The release-candidate rehearsal (`native-vsix-qualification.yml`) also runs these lookups for its own version and requires nothing to be published yet. It fails by design once that version has shipped. To qualify the targets of a version that has already shipped, the owner dispatches it with `qualification_only` set to true, which skips only those published lookups (#463 PR-1, owner decision 12); such a run is not release evidence, and `release.yml` keeps its own unconditional guard.
 
 
 

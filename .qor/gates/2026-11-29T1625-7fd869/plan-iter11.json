@@ -1,0 +1,90 @@
+{
+  "phase": "plan",
+  "session_id": "2026-11-29T1625-7fd869",
+  "ts": "2026-11-30T17:02:53Z",
+  "plan_path": ".failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md",
+  "phases": [
+    "Runtime build, launchers, packaging, validation, license, SBOM, probe, release block"
+  ],
+  "open_questions": [],
+  "doc_tier": "system",
+  "terms": [
+    {
+      "term": "embedded governance runtime",
+      "home": "docs/architecture/integrations/qor-logic-consumer.md"
+    },
+    {
+      "term": "runtime lock",
+      "home": "docs/architecture/integrations/qor-logic-consumer.md"
+    },
+    {
+      "term": "runtime integrity manifest",
+      "home": "docs/architecture/integrations/qor-logic-consumer.md"
+    }
+  ],
+  "change_class": "feature",
+  "originating_remediation": "FailSafe #463 (program plan iteration 6 split, owner decision 10)",
+  "boundaries": {
+    "limitations": [
+      "runtime built, validated and probed; no extension code uses it until PR-2; no release ships it (owner decision 9)",
+      "reviewed stdlib allowlist verified per target on its runner; an unprobed path importing an omitted module fails",
+      "Windows launcher stub accepts at most 64 KiB after its zip; later signing must respect it",
+      "POSIX modes verified only on POSIX hosts and in POSIX VSIX entries",
+      "term homes written in PR-2"
+    ],
+    "non_goals": [
+      "extension runtime changes (PR-2)",
+      "skill exposure (PR-2)",
+      "provider interface (PR-3)",
+      "qualification records and docs (PR-4)",
+      "signing and release qualification gate (release-integration plan)",
+      "modifying Qor-logic upstream or editing the frozen wheel's code (one owner-approved omission)",
+      "raising the 30 MiB ceiling",
+      "initiating a release"
+    ],
+    "exclusions": []
+  },
+  "feature_inventory_touches": [
+    {
+      "entry_id": "FX974",
+      "operation": "MODIFIED",
+      "test_path": "src/test/scripts/releaseWorkflow.test.cjs",
+      "test_descriptor": "no release set containing the embedded runtime is uploaded, published or attached; verifySet unchanged; qualification_only skips only the rehearsal published lookup (T1.25)"
+    },
+    {
+      "entry_id": "FX950",
+      "operation": "MODIFIED",
+      "test_path": "src/test/scripts/packageAllTargetsRuntime.test.ts",
+      "test_descriptor": "default packager passes --with-runtime, default validator --require-runtime, targets.json records manifest digest and sizes (T1.22)"
+    },
+    {
+      "entry_id": "FX911",
+      "operation": "MODIFIED",
+      "test_path": "src/test/scripts/validateVsixRuntime.test.cjs",
+      "test_descriptor": "hygiene gate checks a present runtime and leaves runtime-less VSIXs as today"
+    }
+  ],
+  "ci_commands": [
+    "npm run compile",
+    "npm run test:node",
+    "npm test",
+    "node scripts/package-target.cjs win32-x64 --with-runtime --out <tmp>/failsafe-win32-x64.vsix; node scripts/validate-vsix.cjs <tmp>/failsafe-win32-x64.vsix --require-runtime",
+    "node scripts/embedded-runtime/probe-runtime.cjs <tmp>/failsafe-win32-x64.vsix",
+    "node scripts/package-target.cjs linux-x64 --out <tmp>/plain.vsix; node scripts/validate-vsix.cjs <tmp>/plain.vsix",
+    "native-vsix-qualification.yml (owner-dispatched only; qualification_only=true while the version is published)",
+    "actionlint (pinned scratchpad binary) on native-vsix-qualification.yml and release.yml",
+    "qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md"
+  ],
+  "iteration": 11,
+  "supersedes_plan_sha256": "e30281d445abb2aff15f28ec7d7f343dd0b85fd86702d949784a5e308c2296a3",
+  "source_revision": "1f7e5c44db3af8c9b412a91dabe21d974c02e2de",
+  "plan_sha256": "c1a5893efc32fd1e921c1a4a93467562a5112b5288bd469ff9dafe8397034db2",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-11-30T17:02:53Z"
+  }
+}
