@@ -1,116 +1,80 @@
 # AUDIT REPORT
 
-**Tribunal Date**: 2026-12-03T17:48:04Z
-**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 3, sha256 ada820574a9c447aa9b17ac2cfee5aac5af6b5cbc340bceb4e28358bb6f8e019, committed at `6c47a049`; committed blob and working copy have the same digest)
-**Plan binding**: `.qor/gates/2026-12-03T1705-beec03/plan.json` is byte-identical to `plan-iter3.json` (`iteration: 3`, `plan_sha256` = file digest, `supersedes_plan_sha256` = iteration 2 `e72e3673...`, model_family claude); `check_prior_artifact` found and valid. The iteration 2 copy `evidence/issue-699/plan-iter2.md` hashes to `e72e3673...`. Ledger #1059 PLAN reproduces: content = plan digest, `chain_hash(content, #1058 chain 0fac3ed9...)` = `2a34e9a6...55246`.
-**Baseline**: protected `main@ad94b9dd`; `git ls-remote origin refs/heads/main` still returns `ad94b9dd`. Installed frozen qor-logic 0.176.1.
+**Tribunal Date**: 2026-12-03T17:59:23Z
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31, committed at `f94f3e7b`; committed blob and working copy have the same digest)
+**Plan binding**:
+- `.qor/gates/2026-12-03T1705-beec03/plan.json` is byte-identical to `plan-iter5.json`: `iteration: 5`, `plan_sha256` equals the file digest, `supersedes_plan_sha256` is iteration 4 (`c1335f07...`), model_family claude. `check_prior_artifact` found it and it is valid.
+- Iteration 3 is preserved as `evidence/issue-699/plan-iter3.md` (`ada82057...`) and iteration 4 as `plan-iter4.md` (`c1335f07...`).
+- Ledger #1061 PLAN iteration 4 (chain `c522902a...`) and #1062 PLAN iteration 5 (chain `b9ca01e7...608c`) reproduce from #1060 `25f6518b...` with each plan's digest.
+- Iteration 4 was superseded before audit and receives no verdict.
+**Baseline**: protected `main@ad94b9dd` (`git ls-remote` unchanged); installed frozen qor-logic 0.176.1.
 **Session**: `2026-12-03T1705-beec03`.
 **Risk Grade**: L2
-**Auditor**: the Qor-logic Judge, a fresh-context subagent that wrote neither the plan nor the implementation. It issued the iteration 1 and 2 VETOs (#1057, #1058). Solo; `audit_risk_score` returned `option_b_required: false`.
-**Step 0**: `plan_iteration_status_lint` 0. Unchanged-plan short-circuit `should_skip=False`. Cycle-count `check` and `check_session_total` both None: the iteration 1 and 2 VETO categories differ.
+**Auditor**: the Qor-logic Judge, a fresh-context subagent that wrote neither the plan nor the implementation. It also issued the VETOs at #1057, #1058 and #1060. Solo; `audit_risk_score` returned `option_b_required: false`.
+**Step 0**:
+- `plan_iteration_status_lint` 0.
+- Unchanged-plan short-circuit `should_skip=False`.
+- Cycle-count `check` and `check_session_total` both None.
 **Health and ledger**: `governance-health --profile skill-entry` 8/8 OK; `verify-ledger --post-anchor --boundary 382` post-anchor clean.
 
 ---
 
-## VERDICT: VETO
+## VERDICT: PASS
 
 ---
 
 ### Executive Summary
 
-Iteration 3 closes V6 and V7 as asked. The added guard scope is limited to those two fixes plus the folded-in notes. One defect remains, and it sits inside the V7 fix itself. To justify ignoring `tools/governance/__pycache__/`, the plan claims that "no bytecode cache is ever executed for the emitter or the binding module". The claim holds for the emitter run as a script, but not for the test harness. The test modules import the emitter by name, and an import reads `__pycache__/ssdf_governance_emit.cpython-311.pyc`, which is exactly the file LD13 says the tests generate. A planted emitter `.pyc` in that now-ignored directory replaces the emitter for every in-process test. That includes the verification-order tests that are the only killers of M8 and M9. This is a one-ground VETO with a small fix.
+Iteration 5 closes V8, the one remaining ground, in plan text only:
+- The no-bytecode claim now covers only what holds: the emitter run as a script, and the binding module on every path.
+- New LD16 redirects the bytecode cache for every local test, red-run, mutation and seal-replay command with `-X pycache_prefix=<fresh mktemp directory>`. It hands the same prefix to every emitter child a test starts.
+- The production run keeps `python -I`.
 
-### Closure of the iteration 2 grounds
+I re-tested each point the coordinator raised against this host and found no remaining violation. The recovery is exact (iteration 1). The guard is answerable to the owner's four 17:26 cases (iterations 2-3). All earlier grounds V1-V8 are closed. Guard scope has not grown since iteration 3: iteration 5 adds only the test helper `_xprefix()` and command-line flags.
 
-**V6, closed.** The plan takes my option (a), which is fail-closed.
-- If any lane lands on main before #699 merges, #699 merges main and resolves every conflict.
-- The four conflicts are named: the `tools/governance/README.md` add/add, `docs/META_LEDGER.md`, `.agent/staging/AUDIT_REPORT.md` and `.qor/session/current`. I re-ran `git merge-tree --write-tree --name-only HEAD fix/701-nested-manifest-applicability` at `2879055c` and got the same four CONFLICT lines.
-- The README resolution and any other non-ledger conflict count as source changes.
-- #699 then returns through implement and substantiate with a new pre-seal head, a new pinned base and a fresh Q1 recomputation.
-- The pushed head never contains a merge of main made after the pre-seal head.
-- The unconditional "unchanged" claim is gone.
-- Definitions, Phase 3 steps 1, 4 and 5, and Delivery 6 now agree.
-- Lane facts verified: #701 at `2879055c` (#1056-#1057); local `feat/463-pr2-embedded-consumption` at `0694026c` (#1096); #742 pushed head `58a11e2d` (#1084).
+### V8 closure: verification
 
-**V7, closed for the production path.**
-- `_load_binding` reads the source bytes and executes them through `_PinnedSource` under `spec_from_loader`. It never calls `spec_from_file_location`.
-- The planted-bytecode test is non-vacuous on this host:
-  - In my iteration 2 probe, `spec_from_file_location` under `python -I` executed a planted matching-header `.pyc` (`genuine`, then `PLANTED`). The test's in-process control asserts that the plant is effective.
-  - The copied emitter runs as a subprocess, which is a script path, so it compiles from source.
-  - Under M18 the copy would load the planted no-op `check_state`. It would then accept the untracked `qor/scripts/new_tool.py` and exit 0, so M18 is killed.
+**1. Mechanism under `-I`.**
+- `python -I -X pycache_prefix="$(mktemp -d)" -c ...` reports `sys.pycache_prefix` set and `sys.flags.safe_path` `True`.
+- So the seal-time emitter run keeps the `safe_path` protection from LD15 and still redirects the cache.
+- LD16's statement that `-I` ignores `PYTHONPYCACHEPREFIX` matches the frozen interpreter's documented behaviour (`-I` implies `-E`). I did not rely on that variable.
 
-**Notes N2, N3 and N4, folded in correctly.**
-- N2: case 1 now cites M3, M12, M13 and M18.
-- N3: the patterns use explicit ASCII `[0-9]`, and a U+0662 test value is written as a `\u` escape.
-- N4: the intent lock is committed at implement, citing precedents `9a5d3ddb` and `0f0b2be9`.
+**2. The planted-bytecode test is non-vacuous under the prefix.** Judge probe on a disposable copy:
+- The parent ran under `-X pycache_prefix=<fresh>` and wrote a matching-header `.pyc` at `importlib.util.cache_from_source(<copy>/binding.py)`. The prefix directory then contained the planted tree.
+- A child started with `[sys.executable, "-X", f"pycache_prefix={sys.pycache_prefix}", ...]` loaded the copy through `spec_from_file_location` and printed `PLANTED`. That is the M18 behaviour, so M18 is killed.
+- The same child without `-X` printed `genuine`.
+- So `_xprefix()` is exactly what keeps the plant reachable. If a run is started without any prefix, `_xprefix()` returns `[]` and the plant falls beside the copy, where an unprefixed child also reads it. The test is non-vacuous in both modes.
+- The parent and child use the identical `sys.pycache_prefix` string, so they compute the same cache path.
 
-### Unregistered binding module: what still works (coordinator question)
+**3. No import path reads an unprefixed `__pycache__` beside the repository sources.**
+- *unittest parent* (`python -X pycache_prefix=... -m unittest`): every import, including both test modules, the emitter imported as `E`, and the standard library, resolves its cache inside the fresh prefix. Nothing is there, so everything compiles from source. The in-process `main` calls (verification order, no-git-on-refusal, class rule, `class_sets`) therefore run the reviewed source.
+- *Emitter children*: `cli()`, the shadow-package and verification-order argv lists, and the planted child all carry `_xprefix()`. The `runpy` child compiles the emitter from source anyway.
+- *Mutation copies*: `copytree` with `shutil.ignore_patterns("__pycache__")`, plus a fresh prefix per mutant child. The grandchildren inherit that prefix through `_xprefix()`.
+- *Remaining children read no repository bytecode*:
+  - The frozen-CLI parity oracle `[sys.executable, "-m", "qor.scripts.ssdf_tagger", ...]` has no `_xprefix()`. It imports only the installed package and the standard library, whose caches live in site-packages and the standard library, not beside repository sources.
+  - The shadow-control child imports a shadow package in a temporary directory.
+  - Both fall under the trusted interpreter and installation (see N2).
+- *Sourceless bytecode*: a sourceless `.pyc` placed directly in `tools/governance/` would be importable by a child that has the script directory on `sys.path`. But `.gitignore` does not ignore `*.pyc` (only `tools/governance/__pycache__/` after Phase 2; `git check-ignore` on `tools/governance/ast.pyc` matches nothing). Such a file is therefore visible as untracked and is refused by the production run's pending-state check. No hidden path opens.
+- *Hosted CI*: `git ls-files '*.pyc' '*.pyo'` returns 0 files.
 
-Judge probe: I executed a stand-in module through the emitter's own `load_tagger` (`_PinnedSource`, not registered in `sys.modules`). The stand-in has `from __future__ import annotations`, a `Callable` type alias, a `Refusal(Exception)` and a function that raises it.
+**4. Omitting `-I` in test children does not open a gap that matters.**
+- Without `-I`, a test child has its script directory first on `sys.path` and inherits the environment.
+- The shadow-package test plants a shadow `qor` package and needs `PYTHONPATH` for that.
+- The emitter never imports `qor`, and the recovered test proves a shadow `qor` package cannot change its line.
+- A planted `.py` or sourceless `.pyc` in `tools/governance/` is untracked and visible, and the seal-time `-I` run refuses it.
+- Environment variables the operator sets fall under the trusted interpreter.
+- The production line comes only from the `-I` run.
 
-| Behaviour | Result |
-|---|---|
-| Calling functions | works |
-| Raising the module's `Refusal` and catching it through the module attribute | works (`__module__` is the private name) |
-| `typing.get_type_hints` | works (it resolves through `__globals__`, not `sys.modules`) |
-| `pickle.dumps(Refusal(...))` | fails with `PicklingError` |
-| `@dataclasses.dataclass` | fails with `AttributeError` |
+**5. Path form on Windows.**
+- Under Git Bash, `"$(mktemp -d)"` yields `/tmp/tmp.XXXX`. MSYS converts the `pycache_prefix=/tmp/...` argument to the Windows form: the child sees a drive-letter path to `tmp.XXXX` in the user's system temporary directory, which the mktemp call just created empty.
+- From PowerShell, `$(mktemp -d)` resolves Git's `mktemp`, but no conversion happens. Python receives `/tmp/tmp.XXXX`, a drive-relative path to a directory that does not exist. That is still a fresh, empty prefix, so it is still effective, but Python creates it outside the system temporary directory (see N1).
 
-- Nothing in the plan pickles a `Refusal`: no multiprocessing and no parallel unittest. So the pickle failure is a recorded constraint, not a defect.
-- The plan already forbids dataclasses in the binding module.
-- No relative imports are planned.
-- One implementation obligation follows (see N1). `mock.patch.object(E, "_git")` in the recorder tests reaches the binding checks only if `_run` passes the emitter's `_git` by a global lookup at call time. A string-target patch on the binding module's private name would fail, because that name is not in `sys.modules`.
+### Earlier grounds (all closed)
 
-### Guard growth (coordinator question)
-
-There is no growth beyond the two fixes.
-- New elements: `_load_binding`, which replaces the file-location loader at the same size; one test (planted bytecode); one mutant (M18); one argument-validation value (N3); the merge-path text (V6); and the intent-lock statement (N4). No new check, argument or allow-list entry.
-- The budgets are unchanged: emitter at most 215 lines, binding module at most 150, function and nesting limits restated.
-- 27 tests (14 recovered plus 13 Phase 2 groups) match D4.
-- Proportionality, as ruled in iteration 2: proportionate, at its limit.
-
-### Ground
-
-**V8 (infrastructure-mismatch; Plan-text): the plan's "never executed" bytecode claim is false for the test harness, and the planned ignore rule rests on it.**
-
-The plan makes the claim in three places:
-- The boundaries: "the emitter runs as a script and executes the binding module from its source bytes, so no bytecode cache is ever executed for either".
-- LD15's consequence: "The bytecode cache, ignored or not, is never executed for the emitter or the binding module".
-- The `.gitignore` rationale: "Hiding that directory from `git status` is safe only because no bytecode there is ever executed for the emitter or the binding module".
-
-This is untrue for the in-process tests:
-- `test_ssdf_governance_emit.py:23-24` puts the tool directory on `sys.path` and runs `import ssdf_governance_emit as E`.
-- The Phase 2 module imports the Phase 1 helpers, and its verification-order cases call `main` in-process with a recorder.
-- An import goes through `SourceFileLoader`, which executes `tools/governance/__pycache__/ssdf_governance_emit.cpython-311.pyc` whenever its header's source mtime and size match.
-
-Judge reproduction (disposable copy of the current emitter, CPython 3.11.9):
-
-| Run | Result |
-|---|---|
-| Import before the plant | `PINNED_VERSION = 0.176.1` |
-| Import after writing a matching-header `.pyc` whose code ends with `PINNED_VERSION = 'PLANTED'` | `PLANTED` |
-| Same, with `PYTHONDONTWRITEBYTECODE=1` | `PLANTED` |
-| Same, with `python -B` | `PLANTED` |
-| Same, with `PYTHONPYCACHEPREFIX` set to an empty directory | `0.176.1` |
-| The same file run as a script | compiled from source |
-
-Consequences:
-- After Phase 2 the `__pycache__` directory is gitignored, so a planted or stale emitter `.pyc` is invisible to `git status` and to the guard.
-- The in-process evidence would run against that bytecode, not the reviewed source. Affected:
-  - verification order (the only killer of M8 and M9);
-  - no-git-process-on-refusal;
-  - class-rule refusal;
-  - `class_sets`;
-  - the pinned-class partition;
-  - the `resolve_base` and `files_touched` direct calls.
-- The test modules themselves are also imported, so the same applies to them.
-- The production SSDF line is not affected, because it is a script path. What fails is the plan's stated basis for D4's test and mutation evidence, and for the safety of the ignore rule.
-
-**Required next action**: Governor amends LD15, the boundaries and the `.gitignore` rationale so the claim covers only what holds: the emitter run as a script, and the binding module everywhere. Then do one of the following:
-- (a) Require every test and mutation command (CI Commands, D4, the red run, the implement record and the seal judge's replay) to run with `PYTHONPYCACHEPREFIX` set to a fresh, empty temporary directory, so no `__pycache__` beside the sources is read. Record that in the committed summaries.
-- (b) Or have the test modules load the emitter from source bytes, the way the emitter loads the binding module, and state how the test modules themselves are protected.
-
-Then re-run `/qor-audit`.
+- **V1-V5** (iteration 1): closed in iteration 2 and unchanged since. Rule (b) for Step 4.6.14 still holds: across 51 branch-changed files, META_LEDGER is 26/26 and SHADOW_GENOME 4/4 against the base, and added files have 0 findings.
+- **V6 and V7** (iteration 2): closed in iteration 3 and unchanged. `git merge-tree` against #701, now at `8b16b9a8` (it was `2879055c` when the plan was written; the plan discloses the lane as volatile), reports the same four conflicts. #742 is unchanged at `0694026c` locally and `58a11e2d` pushed.
+- **V8** (iteration 3): closed above.
+- **N1 and N2** (iteration 3): recorded in the plan as implementation obligations. `_run` must look up the module-global `_git` at call time, and the in-process control must not register its module in `sys.modules`.
 
 ### Audit passes
 
@@ -118,26 +82,31 @@ Then re-run `/qor-audit`.
 |---|---|
 | Prompt injection | clean (exit 0) |
 | Version applicability | governance, version-not-applicable |
-| Security (L3) | no auth surface or stubs; L2 correct |
-| OWASP | A03 and A04 clean; A08: the production loader is fixed (V7 closed); the test-harness loader claim is false (V8, filed as infrastructure-mismatch because the defect is the claim and the evidence basis, not the runtime line) |
+| Security (L3) | no auth surface, secrets, stubs or bypass; L2 correct |
+| OWASP A03/A04/A05/A08 | list-form argv, `shell=False`, `--end-of-options`, pattern-validated arguments, fail-closed refusals; A08: binding module run from source bytes, emitter run as a script, evidence produced under a fresh cache prefix; no deserialization; no secrets |
 | Ghost UI | not applicable |
-| Section 4 Razor | budgets unchanged and plausible |
-| Self-application | "never execute unreviewed code for the guard". Applied to the plan, the claim must cover the code that produces its own evidence (V8) |
-| Test functionality | 27 behavioural tests; M1-M18 each mapped; planted-bytecode test non-vacuous |
+| Section 4 Razor | emitter at most 215 lines (176 now), binding module at most 150, Phase 1 test module at most 245 (223 now, plus `_xprefix` of about 3 lines), new module at most 240; functions at most 40; nesting at most 3; no nested ternary |
+| Self-application | "never emit from an unbound source, and never produce evidence from unreviewed code". Applied to the plan, no violation remains |
+| Test functionality | 27 tests, all behavioural (subprocess or in-process `main`, asserting exit, stdout, stderr or recorded argv); M1-M18 each have a named killer |
 | Dependency | standard library only |
-| Macro architecture | unchanged, sound |
-| Infrastructure alignment | LD1-LD14 as before; LD15 second half false for imports (V8); lane facts and merge-tree conflicts reproduce |
-| Feature test coverage | exempt |
-| Filter-stage ordering | topological |
+| Macro architecture | consumer-side tool plus stdlib binding module under `tools/governance/`; no `qor` import; one source for the pins |
+| Infrastructure alignment | LD1-LD16 reproduce on this host; lane facts disclosed as volatile |
+| Feature test coverage | exempt (no `src/`) |
+| Filter-stage ordering | pins verified, then repository, prefixes, head, state, plan, base, diff, emit: topological |
 | Orphan detection | none |
 | Documentation drift | none |
-| Lints | `plan_test_lint`, `plan_enumeration_lint`, `plan_text_consistency_lint`, `delivery_branch_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_feature_tdd_lint` exit 0; `gate_schema_freeze_lint` 0; `plan_grep_lint` the same 11 false positives |
-| Boundary | 39 branch-changed files; added files 0; META_LEDGER 26/26 and SHADOW_GENOME 4/4 against base; no owner identifiers in `git diff 2c92bfba 6c47a049` |
+| Lints | `plan_test_lint`, `plan_enumeration_lint`, `plan_text_consistency_lint`, `delivery_branch_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_feature_tdd_lint` 0; `gate_schema_freeze_lint` 0; `plan_grep_lint` the same 11 false positives as iterations 1-3 |
+| Boundary and identifiers | branch-added files 0 findings; no owner account or name string in `git diff 014987ad f94f3e7b` |
 
-### Notes (non-blocking)
+### Notes (non-blocking; carried to implement and substantiate)
 
-- **N1**: Implementation obligation. `_run` must pass the emitter's `_git` to the binding checks by a global lookup at call time, so that `mock.patch.object(E, "_git")` reaches them. A `Refusal` cannot be pickled (unregistered module). That is acceptable because nothing pickles it.
-- **N2**: In the planted-bytecode test, the in-process control loads the copied binding with `spec_from_file_location`. It must not register the copy in `sys.modules`, or a later in-process import in the same run could pick it up.
+- **N1**: An empty `-X pycache_prefix=` value leaves `sys.pycache_prefix` as `None` and the cache unredirected, with no error. Probe: `python -X pycache_prefix="$(false)"` prints `None`. If `mktemp` ever fails, the command silently loses the LD16 protection.
+  - LD16 requires the committed summary to record the prefix basename and that it was empty at start, so a missing prefix shows up in the record. The implementer and the seal judge must confirm that before relying on a run.
+  - From PowerShell, the unconverted `/tmp/...` path still gives a fresh prefix, but Python creates it at the root of the current drive.
+  - Run the LD16 commands from Git Bash as written.
+- **N2**: The frozen-CLI parity oracle child and the shadow-control child do not receive `_xprefix()`. Both read only installation, standard-library or temporary-directory bytecode, which falls under the trusted interpreter. LD16's "beside the sources" claim is accurate for them.
+- **N3**: Standing Step 7.4 adoption of the emitter stays the owner's explicit decision after native PASS (owner comment 17:13). This PASS authorizes `/qor-implement` for this plan only.
+- **N4**: If the README collision with #701 or any other lane changes main before #699 merges, Phase 3 step 5 applies, and nothing from a seal carries over.
 
 ### Process Pattern Advisory
 
@@ -146,4 +115,4 @@ No repeated-VETO pattern detected in the last 2 sealed phases.
 
 ### Required next action
 
-Governor: amend the plan for V8 (plan text only), write a new plan gate, and re-run `/qor-audit` as iteration 4.
+`/qor-implement` for plan iteration 5 (sha256 `2a13853d...ee31`): Phase 2 tests red first under LD16, then the guard, then Phase 3 records, as specified.

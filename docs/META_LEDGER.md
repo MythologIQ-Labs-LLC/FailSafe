@@ -38639,3 +38639,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: PLAN iteration 5 for the recovered #699 SSDF emitter, plan text only. Iteration 4 forbade -I and -E because python -I ignores PYTHONPYCACHEPREFIX; that would have dropped the LD15 safe_path protection against planted modules on sys.path. Iteration 5 keeps -I and switches LD16 to one mechanism: -X pycache_prefix=<fresh mktemp directory outside the repository> on every local test, red-run, mutation and seal-replay command line, never the environment variable. The seal-time emitter run is python -I -X pycache_prefix=...; unittest and the mutation script use the same -X form. -X options are not inherited, so a Phase 1 fixture helper _xprefix() passes -X pycache_prefix=<sys.pycache_prefix> explicitly into every emitter child argv, and the mutation script passes its own fresh directory per mutant child. Recovered emitter children do not gain -I, which would ignore PYTHONPATH and make the recovered shadow-package test unable to fail on that path. The planted-bytecode test stays non-vacuous: cache_from_source resolves inside the prefix and the child receives the same prefix, so under M18 the child looks up exactly the planted path. Governor checks: -X honoured under -I; PYTHONPYCACHEPREFIX ignored under -I; a plain child does not inherit -X, an explicit -X child does. The -I/-E prohibition is removed. No other change; budgets, 27 tests and M1-M18 unchanged. No source edit, push or GitHub write.
 
 ---
+
+### Entry #1063: GATE TRIBUNAL - plan-699-ssdf-governance-emit (iteration 5) PASS
+
+**Timestamp**: 2026-12-03T18:00:28Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31, committed at f94f3e7b; supersedes iteration 4 c1335f07, which was superseded before audit; PLAN #1062)
+**Report**: `.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter5.md` (Content Hash = SHA256, LF-normalized; copy at .agent/staging/AUDIT_REPORT.md)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/audit-iter4.json` (fourth audit of the session; target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `4eddea530ac618cb782b58fa71614d142944bec0ab0fe5875919c350241825f8`
+**Previous Hash**: `b9ca01e7b2b9e671e961061794a9144c75fab33c18e6b7d29808881ad55a608c`
+**Chain Hash (Merkle seal)**: `8676d75d2e8d3915f22c92e08d86066e33cf347a554fc9a6e1056ccbecfbf190`
+
+**Decision**: GATE TRIBUNAL PASS for the recovered #699 SSDF emitter plan iteration 5, by a fresh-context independent Judge (solo, codex-plugin shortfall emitted). V8 closed: the no-bytecode claim is narrowed to the emitter run as a script and the binding module everywhere, and LD16 redirects the cache with -X pycache_prefix=<fresh mktemp directory> for every local test, red-run, mutation and seal-replay command, passed to every emitter child through _xprefix(); the seal-time run keeps python -I. Judge probes on this host: -I with -X keeps safe_path True and sets the prefix; a matching-header .pyc planted at cache_from_source under the prefix is executed by a child given the parent's prefix (PLANTED) and not by an unprefixed child (genuine), so the planted-bytecode test stays non-vacuous and kills M18; under the prefix the unittest parent, both test modules, the emitter imported in-process and the mutation copies (no __pycache__, fresh prefix per mutant) read no bytecode beside the repository sources; omitting -I in test children opens no gap that reaches the -I production line (sourceless .pyc in tools/governance is not gitignored, so it is visible and refused); under Git Bash MSYS converts the mktemp path to a Windows path for the child. V1-V7 stay closed (boundary rule b: META_LEDGER 26/26, SHADOW_GENOME 4/4; merge-tree against #701 at 8b16b9a8 gives the same four conflicts). No guard growth since iteration 3; 27 tests, M1-M18. Notes: an empty -X pycache_prefix value silently disables the redirect, so the recorded prefix basename must be checked; run LD16 commands from Git Bash; standing Step 7.4 adoption stays the owner's decision. Next: /qor-implement. No plan or source edit, push or GitHub write by the Judge.
+
+---

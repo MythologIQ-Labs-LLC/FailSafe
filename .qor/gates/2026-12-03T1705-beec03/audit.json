@@ -1,21 +1,19 @@
 {
   "phase": "audit",
   "session_id": "2026-12-03T1705-beec03",
-  "ts": "2026-12-03T17:48:58Z",
+  "ts": "2026-12-03T18:00:28Z",
   "target": ".failsafe/governance/plans/plan-699-ssdf-governance-emit.md",
-  "verdict": "VETO",
+  "verdict": "PASS",
   "report_path": ".agent/staging/AUDIT_REPORT.md",
   "risk_grade": "L2",
-  "findings_categories": [
-    "infrastructure-mismatch"
-  ],
-  "target_content_hash": "ada820574a9c447aa9b17ac2cfee5aac5af6b5cbc340bceb4e28358bb6f8e019",
+  "findings_categories": [],
+  "target_content_hash": "2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
-    "human_oversight": "veto",
-    "ts": "2026-12-03T17:48:58Z"
+    "human_oversight": "pass",
+    "ts": "2026-12-03T18:00:28Z"
   }
 }
