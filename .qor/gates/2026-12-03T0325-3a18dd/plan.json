@@ -1,28 +1,31 @@
 {
   "phase": "plan",
   "session_id": "2026-12-03T0325-3a18dd",
-  "ts": "2026-12-03T16:50:57Z",
+  "ts": "2026-12-03T19:12:26Z",
   "plan_path": ".failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md",
   "phases": [
-    "manifest correction and full inventory verification",
-    "audiovisual, privacy and retained-asset qualification",
+    "kit text corrections, derivatives and manifests",
+    "boundary, privacy and rights qualification; owner package",
     "reconciliation, exact-head qualification, seal and merge admission"
   ],
   "open_questions": [],
   "doc_tier": "minimal",
   "doc_tier_rationale": "docs and media package only; no product code, no new terms, no contracted behaviour",
   "change_class": "governance",
-  "pr_target": "MythologIQ-Labs-LLC/FailSafe#680",
-  "originating_remediation": "Owner PR #680 comment 7365667842: two stale provenance digests in the v6.0.13 kit manifests (100/102 committed entries matched)",
+  "originating_remediation": "Owner HOLD directive 2026-12-03 on PR #680: AI-audio disclosure and rights basis, errata E1-E5, retained assets listed-not-verified, classify and resolve 95 publication-boundary findings, recalculate manifests, re-audit, substantiate, qualify; supply both films for watch-and-listen",
   "feature_inventory_touches": [],
   "ci_commands": [
-    "`python -I pr680_verify.py <worktree> HEAD` (scratchpad verifier; 102/102 and 98/98 committed matches)",
-    "`python -I pr680_md_digests.py <worktree> HEAD --expect 27/7/3` (scratchpad markdown digest audit)",
+    "`python -I apply680i5.py <worktree>` (scratchpad; LD5 all-or-nothing application, production constants)",
+    "`python -I verify680i5.py <worktree> HEAD` (scratchpad; 102/102, 98/98, 10/10, re-derivation, semantic equivalence, unchanged 80/80, residuals)",
+    "`python -I pr680_md_digests.py <worktree> HEAD --expect 29/8/0` (scratchpad markdown digest audit)",
+    "`python -I boundary_at.py <worktree> HEAD` (scratchpad; identity diff against `origin/main`)",
+    "`qor-logic scripts publication_boundary_lint` (unchanged installed lint; expected `733 finding(s) [scope: structural]`)",
     "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md`",
     "`qor-logic governance-health --profile skill-entry`",
     "`qor-logic verify-ledger --post-anchor --boundary 382`",
     "`npm run governance:ledger-fork` (in `FailSafe/extension`)",
     "`npm run test:node` (in `FailSafe/extension`)",
+    "`qor-logic scripts secret_scanner --staged`",
     "exact-head CI on PR #680"
   ],
   "required_gate_artifacts": [
@@ -31,20 +34,22 @@
     "implement",
     "substantiate"
   ],
-  "iteration": 4,
-  "source_revision": "d1e03ca60ad0d76063195ffb19826b81458fc567",
-  "plan_sha256": "9a1c743c33bf14243807de58c664282a2df8bd6317e2d6868200efd6a31d8b79",
+  "iteration": 5,
+  "source_revision": "f8d8b720bf311a3117fd23c2839455ff19ae4e6d",
+  "plan_sha256": "2f9eacd577b82237a540344d697dca8ab6a2827a8987cbee8ef916bf90e40891",
   "prior_research_artifact": {
     "found": true,
     "valid": true
   },
-  "supersedes_plan_sha256": "68005db1858f046b2c3145ebe706c0a44e694e6565d9e203016b18aca69f47f6",
+  "research_brief_path": "docs/research-brief-680-remediation-2026-12-03.md",
+  "supersedes_plan_sha256": "9a1c743c33bf14243807de58c664282a2df8bd6317e2d6868200efd6a31d8b79",
+  "superseded_plan_preserved_at": ".failsafe/governance/evidence/issue-673/plan-iter4.md",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-03T16:50:57Z"
+    "ts": "2026-12-03T19:12:26Z"
   }
 }
