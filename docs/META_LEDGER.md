@@ -39454,3 +39454,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: PLAN iteration 23 for #463 PR-2 after the seal (#1100, head 4092da0e), answering the required CodeQL check on draft PR #742 (2 alerts attributed to the PR). C1 (js/incomplete-sanitization, alert #55, embeddedRuntime.test.cjs:39): test-only; the T2.2 helper rejectsCorrupt compares the rejection message by strict string equality instead of building a RegExp that escapes only dots; red-first shown on a scratch harness (old matcher accepts a mismatched message for 3 of 3 metacharacter paths and the true one for 0 of 3; the new check is exact) and required again in-repository at implement. Sweep of the 43 PR-2 test files: the helper is the only RegExp built from a variable that PR-2 adds. C2 (js/missing-rate-limiting, ConsoleRouteRegistrar.ts:485): pre-existing alert #31 (open on main at line 487 since 2026-06-25; same alert number on the PR head, fingerprint matched across the 2-line shift); PR-2's only hunk in the file (286-294) is about 190 lines away; exactly the 2 open alerts in PR-modified files were reported and the 6 in unmodified files were not, so the attribution is file-level on a large diff. Restoring line positions or leaving the file untouched is not legitimate (the latter reverses V18/LD2). Recorded as owner decision P2-1, reserved to the owner: recommended (a) dismissal of #31 as won't fix with the rationale already recorded on sibling #30 (/console/tracker), alternatives (b) rate limiter on main under a separate owned issue, (c) accept the failing check. No production change, no LD or RC change, reachability delta none. Lints: plan_test, plan_enumeration, plan_text_consistency --check, delivery_branch, plan_signature_widening_caller, plan_data_round_trip, plan_feature_tdd, plan_iteration_status, gate_schema_freeze rc 0; plan_grep rc 0 with 18 WARNs, identical to iteration 22 at this head; citation-parity rc 0. Next: independent /qor-audit of iteration 23, then implement and substantiate. Not claimed: audit, implementation, CI, alert disposition, merge.
 
 ---
+
+### Entry #1102: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 23) PASS
+
+**Timestamp**: 2026-12-03T20:51:31Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 23, sha256 9893a4ec0b4abc82c492a35a1eaeb2dd5a1f15e3e1dfe38934b7c4ab468a313c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter23.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter23.json` (singleton `audit.json`)
+
+**Content Hash**: `5cf0f9de8eb35beaeec24e818c8730579878b3a9a03450f82048d2a65410efe1`
+**Previous Hash**: `c5dfe60b9ff46e1986beb86cf77c2369be5c514b83d02f08b91326dc689bde0b`
+**Chain Hash (Merkle seal)**: `37af6f2a299d1722928713eeaa66ef8e5f45d8fe13e7f5a78f2e39d390cea921`
+
+**Decision**: GATE PASS for #463 PR-2 plan iteration 23 (post-seal CodeQL amendment) by a fresh-context independent Judge. C1: the T2.2 helper defect is confirmed at embeddedRuntime.test.cjs:39; the planned strict-equality validator is exact; an independent probe against the compiled resolver showed the old helper accepts metacharacter aliases for all 3 T2.2 mutations (vacuous) while the new one rejects them and accepts only the true message. Sweep: across the whole PR-2 diff the helper is the only added `new RegExp(`; the 8 pre-existing dynamic RegExp constructions in PR-2 test files escape fully, use constants or literal keys, or (integration-contracts.test.cjs:841) interpolate a parsed id without partial escaping, all outside PR-2 hunks. C2 verified via read-only code-scanning API: alert #31 created 2026-06-25, open on main (ad94b9dd:487) and PR-1 (b2199ecd:487), same number on refs/pull/742/head at 485; PR-2's only hunk in the file is 286-294; of 8 open PR alerts only the 2 in PR-modified files were reported; check summary cites a too-large change (383 files). Owner decision P2-1 is the correct disposition; sibling #27-#30 won't-fix precedent confirmed (#30 adjacent /console/tracker; TrackerRoute.ts reads only). No production change (9cb2188a touches nothing under FailSafe/). Lints rc 0 (plan_grep 18 WARNs identical to iteration 22); citation-parity rc 0; plan gate sidecars verify; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health OK. Next: /qor-implement of iteration 23. Not claimed: implementation, CI, alert disposition, merge.
+
+---

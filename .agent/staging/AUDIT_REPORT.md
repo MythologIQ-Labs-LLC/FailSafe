@@ -1,160 +1,108 @@
-# AUDIT REPORT
+# AUDIT REPORT - #463 PR-2 plan iteration 23 (post-seal CodeQL amendment)
 
-**Date**: 2026-12-03T17:28:26Z
-**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 22, sha256 6835d5f754a44e9a5ee89af6bd2d2a8febf2a13a97e936195409271f5f72147e)
-**Baseline**: branch `feat/463-pr2-embedded-consumption`, HEAD ce64d039 (local), on top of the iteration-21 audit commit 23b0d9ac. The iteration-22 commit touches only the plan, `pr2-plan-iter21.md` and the plan gate files. No file under `FailSafe/` changed.
-**Prior**: iteration 21 (0bb041d1..., preserved at `pr2-plan-iter21.md`, which matches), audit VETO #1095 (`AUDIT-PR2-PLAN-iter21.md`, Shadow Genome #407); remediation #1094 (`REMEDIATE-463-PR2.md`)
+**Date**: 2026-12-03
+**Phase**: GATE (independent /qor-audit, native Qor-logic 0.176.1, fresh context)
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md`, iteration 23, sha256 9893a4ec0b4abc82c492a35a1eaeb2dd5a1f15e3e1dfe38934b7c4ab468a313c
+**Supersedes**: iteration 22, sha256 6835d5f754a44e9a5ee89af6bd2d2a8febf2a13a97e936195409271f5f72147e (preserved at `.failsafe/governance/evidence/issue-463/pr2-plan-iter22.md`; recomputed: byte-identical to the plan at `4092da0e`)
+**Head audited**: `9cb2188a` on the sealed head `4092da0e` (seal #1100); ledger #1101 (PLAN)
 **Session**: `2026-12-02T0315-a147ec`
 **Risk Grade**: L3
-**Mode**: solo, independent Judge (Option B: I did not write the plan, the remediation, any implementation or seal). I audited iteration 21 (#1095). I am fresh to the author's context, but not to iteration 21, which is disclosed here. No Codex plugin and no external reviewer is configured, so a `capability_shortfall` (codex-plugin) was emitted.
 
 ## Verdict: PASS
 
-V41 is closed. Both RCR-2 corrections are closed. N104-N107 are closed. The whole-table reachability pass required by RCR-A1 found no pre-emption.
+## Scope
 
-**Reachability pass: 94 active RC lines (99 ids, 5 retired, 11 module-only) and 38 mutation entries walked over the whole flow (I1-I8e, R1-R5, C1, L1, and the V module-level calls); 0 pre-emptions found.**
-- The 38 entries are T2.21 M1-M14 plus the T2.15 (5), T2.16 (5), T2.17 (7), T2.18 (4) and T2.19/T2.20 (3) lists.
-- T2.16 now has five entries: `sameDestinationSet`, the skipped backup `authorizeWrites`, the moved `writePlannedBackup`, the seam-run pair, and the I4-timed layered run.
-- Every RC line's fixture reaches its code with no earlier refusal (RCR-4).
-- Every mutation's walked outcome differs from the expected code and equals the stated outcome (RCR-5, RCR-2).
+Iteration 23 changes the plan in four places only: an iteration-23 amendment block (C1, C1 sweep, C2, reachability delta none), owner decision P2-1, the Affected Files note for `embeddedRuntime.test.cjs`, and the T2.2 acceptance text (exact message by string equality). `git diff 4092da0e 9cb2188a -- FailSafe/` is empty: the amendment commit changes no source, test or build file. No LD, RC line or CI command changes.
 
-**Step 0.5 escalation (state recorded, no action taken)**:
-- `check`: `None`.
-- `check_session_total`: `EscalationRecommendation(suggested_skill='/qor-remediate', escalation_reason='session-total', signature='3de72aeb48f32473', cycle_count=3)`, unchanged.
-- No owner override is recorded for that signature. /qor-remediate #1094 was the response.
-- I recorded no override and no decline.
-- Because this audit is a PASS with `reviews-remediate:.qor/gates/2026-12-02T0315-a147ec/remediate.json`, the Step 4.2 two-stage flip was invoked for process shadow event 4012c073 (closure enforcer `/qor-audit Step 3`). See Checks.
+## Findings
 
-## Preflight
+### C1 - js/incomplete-sanitization (PR alert #55, `embeddedRuntime.test.cjs:39`)
 
-- **Plan hash and gate**:
-  - Plan sha256 6835d5f7..., raw and with CR stripped, which matches. It is LF, ASCII only.
-  - `pr2-plan-iter21.md` has sha256 0bb041d1..., which matches.
-  - `plan-iter23.json` records `iteration: 22` and that `plan_sha256`.
-  - `check_prior_artifact`: found and valid.
-  - Step 0.4: `should_skip=False`.
-- **Iteration-21 text preserved**: a word-level diff of `pr2-plan-iter21.md` against the plan shows only additions and restatements in these places:
-  - the header;
-  - history line 165;
-  - LD16 (seam declaration);
-  - RC2, RC8, RC19, RC24, RC25, RC26, RC41, RC43, RC60, RC68 and RC92;
-  - T2.15, T2.16, T2.17 and T2.21 mutation outcomes;
-  - the T2.21 N106 post-install fixture paragraph and the N107 preconditions;
-  - D3, with N104 restored and binding `AUDIT-PR2-PLAN-iter22.md`.
+- **Defect confirmed in the tree.** Line 39 at HEAD builds `new RegExp` from `expectPath` with only `.` escaped. The production message is `embedded-runtime-corrupt:${problemPath(problems[0])}` (`src/qorlogic/embeddedRuntime.ts:85`), so the exact expected value is `'embedded-runtime-corrupt:' + expectPath`.
+- **The fix is exact.** A validation function `e instanceof Error && e.message === 'embedded-runtime-corrupt:' + expectPath` passed to `assert.rejects` is strict equality on the message. `assert.rejects` with a validation function fails with `ERR_ASSERTION` when the function returns anything other than `true`, so a mismatch cannot pass silently.
+- **The red step works (independent probe).** A scratch script outside the repository loaded the real fixtures and the compiled `out/qorlogic/embeddedRuntime.js` (Node 24.19.0). It ran the 3 distinct T2.2 mutations (extra `__pycache__/x.pyc`, deleted `launchers/qor-logic`, changed `Lib/site-packages/qor/__init__.py`), each against 3 expected spellings:
 
-  No requirement, code, row or bound was dropped.
-- **Lints**: `plan_iteration_status_lint` rc 0. Prompt-injection canaries rc 0; the only hits are WARN-level `<script` code spans in `META_LEDGER.md` and in the plan's T2.12 XSS description.
-- **Host**: Windows 11 (10.0.26300), Node 24.19.0, unelevated.
+  | Expected spelling | Old helper | New helper |
+  |---|---|---|
+  | true path | accept | accept |
+  | metacharacter alias (`__pycache__/x.py[c]`, `launchers/qor-logi.`, `Lib/site-packages/qor/__init__.p+y`) | **accept** (vacuous) | reject |
+  | wrong suffix (`...x`) | reject | reject |
 
-## Reachability model (scratchpad `audit21/`)
+  The plan's in-repository red step (`__pycache__/x.py[c]`: the old helper accepts it, the new one rejects it) matches this result.
+- **No other effect.** The 4 call sites and their expected paths are unchanged. The file has 246 lines at HEAD, and a one-line helper body keeps it at net 0, within the 250-line budget (LD12). No nested ternary and no new dependency.
 
-I extended my own iteration-21 model independently. I did not read or run the author's `m22` scripts. New and changed files:
-- **`flow22a.cjs`**: my `flow21.cjs` with four changes:
-  - the S2-receipt `case-mismatch` mapping;
-  - the `skill-install-` prefix for post-install codes;
-  - the receipt's 1 MiB upper bound;
-  - the `onBeforeSourceRead(rel, index)` seam, called in the write loop after the pre-pass and before each pre-read re-check.
-- **`restore22.cjs`**: new.
-  - R1 `newestBackup`/`readManifest`.
-  - R3 `planRestore`: S6 `dir`, then the `backup.json` checks (base, count, digest), then per file `relIsSafe`, S6 stored file, size, digest and S5 destination.
-  - R4 `authorizeWrites` with the iteration-11 `evaluateDestination` semantics, including verdict object shapes, `refusalText` and the mutation switches.
-  - R5 `restoreBackup`: authorized-set check, re-verification, `makeDirs` with the `onLevel` S5 re-check and an `onAfterMkdir` hook, then temporary write and rename.
-  - C1 (S7) and L1.
-- **Runners**: `run22.cjs`, `run22b.cjs`, `runR22.cjs`, `runj22.cjs`.
+### C1 sweep
 
-The model ran on real NTFS:
-- ordinary, dangling and volume-GUID junctions;
-- hard links;
-- case-variant and junction root spellings;
-- the KELVIN, ANGSTROM and OHM siblings (in-root names spelled with Latin `k`, U+00C5 and U+03A9);
-- `fsutil` case sensitivity on a directory the model created.
+- Base `ad94b9dd` is the merge-base with `main`. `git diff --name-only ad94b9dd HEAD -- FailSafe/extension/src` filtered to tests gives 43 paths (38 present, 5 deleted).
+- Added lines across the whole PR-2 diff (all paths, not only tests) that match `new RegExp(`: one in source, the T2.2 helper. The only other hit is the plan's own text quoting it. Added `RegExp`/`.replace(/[` lines in `src`: `asciiUpper` and `upper` (`/[a-z]/g` case folds), the ISO-timestamp `replace(/[:.]/g, '-')` and two `instanceof RegExp` dispatches. None of these builds a pattern from input.
+- Full-file `RegExp(` in the 38 present test files: 9 constructions. The one PR-2 adds is line 39. The 8 pre-existing ones are not in PR-2's hunks (`integration-contracts.test.cjs` has a 1-line PR-2 change, the deleted-installer path; the PR-2 changes to `no-bare-exec.test.cjs` and `pythonResolution.tempHygiene.test.cjs` touch no `RegExp` line):
+  - `integration-contracts.test.cjs` 314, 351, 959 and 988 use `escapeRe`, which escapes every metacharacter.
+  - `no-bare-exec.test.cjs` 169 uses `esc`, which also escapes every metacharacter.
+  - `no-bare-exec.test.cjs` 27 interpolates the constant `NAMES`.
+  - `pythonResolution.tempHygiene.test.cjs` 57 interpolates literal keys.
+  - `integration-contracts.test.cjs` 841 interpolates a parsed backlog item id without escaping. It is pre-existing and does no partial escaping, so it is not the `js/incomplete-sanitization` pattern, and PR-2 does not touch it. The plan's parenthetical names three representative sites. The claim that matters, that PR-2 adds no other partially escaped RegExp built from a variable, holds.
+- The sweep is complete for the defect class.
 
-No `subst` was used, and the plan's free-letter rule was not exercised. Symlink cells (priv) were walked through their junction or directory counterparts.
+### C2 - js/missing-rate-limiting, alert #31 (`ConsoleRouteRegistrar.ts:485`)
 
-| Line / row | Spec outcome (measured) | Mutation outcome (measured) = stated |
-|---|---|---|
-| **V41 seam, hard link at the second source** | RC26 naming `skills/qor-audit/SKILL.md`; first source written, no `backup.json`, 0 spawns | pre-read re-check and identity together: outside bytes copied, then I6a RC41 at that file; either alone: RC26 (unchanged) |
-| **V41 seam, junction-swapped parent** | RC26 | together: I6a RC38 (`destination-parent-linked`); either alone: RC26 |
-| **V41 seam, size change** | RC26 | together: host succeeds with the changed bytes; either alone: RC26 |
-| RC26 I4-timed hard link (layered) | RC26 (pre-pass first) | pre-pass, pre-read and identity removed: I6a RC41 |
-| RC24 T2.16 (a) | RC24 | backup `authorizeWrites` skipped, no set: RC25 at I6, 0 spawns |
-| RC41 T2.17 (i3), destination and receipt runs | RC41 | M4: RC43 `destination-set-changed` (both) |
-| RC2 / N105 | RC2 for non-JSON; a JSON receipt without `files`: no backup, host succeeds | post-install, the same receipt: RC45 |
-| RC60 (h), (i): missing, `''`, `'   '` | `verdict-malformed` | `refusalText` returning `text`: missing gives restore writes; `''` and `'   '` refuse with that blank text |
-| RC60 (j): DENY, `allow`, no status, null | `evaluation-failed` | final return `undefined`: restores (all four) |
-| RC59 | RC59 | gate check removed: RC60 `evaluation-failed` |
-| RC62-RC71 (S6, S5; (c), (d), (e)-junction, (f), (l), (r), directory) | each as stated | M1, M2, M3, M4, M5, M8, M13 as stated |
-| RC68 R5 `onAfterMkdir` (N107 precondition: `qor-audit` parent absent) | RC68 | M5: restore writes |
-| RC61, RC94, RC95, RC96 (module-only) | as stated | check removed: writes / `ok` / duplicate authorized |
-| RC97 (inside, case variant), RC98, RC99 (all six arguments) | as stated | check removed: scan runs |
-| RC1-RC57 install lines from iteration 21 (re-run on `flow22a`, 93 runs) | all as stated, including RC7 `receipt-case-mismatch` and RC48-RC50 `skill-install-*-write` | as stated |
-| (q1a), (q1b), (t), (t2), (t3), (q2) at S2 source and post | as stated | M10, M14, M12 as stated |
-| (j spelled) post, K/A/O, FX-0, old spelling only (N106) | RC51 | M7: host succeeds (all three) |
+All claims below were checked with read-only `gh api` code-scanning and check-run endpoints. Nothing was dismissed and nothing was written to GitHub.
 
-The seven DIFF lines `run22.cjs` prints are my iteration-21 expectations for the I4-timed runs ("changed bytes copied"), kept on purpose. They reproduce V41 and are superseded by the iteration-22 text, which my model matches.
+- **The alert predates PR-2.** Alert #31 was created 2026-06-25T02:01:49Z and is open. Its instances:
+  - `refs/heads/main` at `ad94b9dd`, line 487 (open)
+  - `refs/pull/740/head` (PR-1) at `b2199ecd`, line 487 (open)
+  - `refs/pull/742/head` at `4092da0e`, line 485 (open)
+  - `refs/pull/658/head`, line 487 (fixed)
 
-## Adjudication of the author's claims about my iteration-21 model
+  The alert number is the same across the 2-line shift, so the fingerprint matched. It is not a new alert.
+- **PR-2's change to the file is far from the alert.** `git diff ad94b9dd 4092da0e -- ConsoleRouteRegistrar.ts` has one hunk, `@@ -286,11 +286,9 @@`: the disabled `loadShadowGenome` call loses its stub `run` and `python` (V18/LD2), which shifts the following lines up by 2. Line 485 at HEAD is `app.get("/api/v1/tracker", ...)`, about 190 lines below the hunk.
+- **The check attributes alerts by file.**
+  - The PR's open-alert list has 8 entries: #55, #54, #53, #52, #51, #31, #24, #9.
+  - Only `embeddedRuntime.test.cjs` (#55) and `ConsoleRouteRegistrar.ts` (#31) are in the PR-2 diff. The files of #54, #53, #52/#51, #24 and #9 are not modified.
+  - The CodeQL check summary at `4092da0e` reads "Alerts not introduced by this pull request might have been detected because the code changes were too large", over a diff of 383 files against `ad94b9dd`.
+  - So the plan is right that this is file-level attribution on a large diff.
+- **The disposition is correct.**
+  - Padding the line positions back would be cosmetic: the file stays in the diff.
+  - Leaving the file untouched would require the disabled call to keep a stub spawner, which reverses V18/LD2.
+  - Recording P2-1 as an owner decision, with no agent dismissal, is the correct governance disposition for a security-control alert.
+- **The precedent for option (a) checks out.** Siblings #27-#30 are `won't fix`, dismissed 2026-10-22, with the comment "Read-only loopback route ... Console binds 127.0.0.1 ...; consoleHostGuard refuses non-loopback Host on every route ...; no CORS". #30 is the adjacent `/console/tracker` route (main line 486). `TrackerRoute.ts` has `readFileSync` and `existsSync` calls only and no write. `ConsoleServer.ts:47` binds `127.0.0.1`. Option (a) is a factual extension of the recorded rationale. The choice stays with the owner.
 
-The author's reported totals (94/94 lines, 390 cases, 183 mutated runs, 0 mismatches) are theirs. I did not run their harness and do not adopt those numbers.
+### Production behaviour
 
-1. **S2-receipt `case-mismatch` mapping missing.** Valid. I disclosed it in `AUDIT-PR2-PLAN-iter21.md` as a model artifact. The reaching step was right; the printed code was wrong. Fixed in `flow22a.cjs`; RC7 now prints `skill-backup-refused:receipt-case-mismatch:...`.
-2. **`skill-install-` prefix artifacts at RC7/RC48-RC50.** Valid for RC48-RC50 and disclosed in iteration 21. RC7 was the S2-receipt mapping in claim 1, not the prefix. Fixed.
-3. **"Shared receipt size limit".** Not accurate as stated about my model. `flow21.cjs` had no receipt upper bound at all and did not read `backup.json`, so there was nothing to share. The real point is that my model omitted the 1 MiB receipt bound. That is valid, but no RC outcome I reported depended on it, because no iteration-21 fixture approached 1 MiB. Fixed. The RC8 fixture clarification (ordinary-length entries keep the receipt under 1 MiB) is a sound plan precision.
-4. **Missing verdict shapes.** Valid, and it hid a plan error I should have caught in iteration 21. My gate returned strings only, and I accepted RC60's `refusalText` outcome ("(h), (i) restore and write") by hand. Measured now: only the missing-field subcases restore; `''` and `'   '` refuse with the blank text. That is a fourth mis-walked outcome my iteration-21 pass missed. It never made a mutation inert, because every subcase still differs from `verdict-malformed`. Iteration 22 corrects it at RC60 and T2.15.
+None. The amendment commit touches no file under `FailSafe/`. The planned change is test-only (one helper in one test file).
 
-## Verified (no ground)
+### Plan consistency
 
-- **V41 closed**:
-  - LD16 (plan line 244) declares the seam `onBeforeSourceRead(rel, index)` as an optional `writePlannedBackup` option, like `tempSuffix` and `onAfterMkdir`, called after the pre-pass and immediately before each pre-read re-check.
-  - The seam is a test-only option with no production caller. Its sibling `onAfterMkdir` is also declared only in LD16/LD18/T2.21 and not as a separate Affected Files line, so this follows established precedent.
-  - The `skillBackupPlan.ts` bound (at most 150 lines), the LD12 per-function limit of 40 lines and nesting depth 3 are unchanged, and the plan restates them.
-  - Every walked outcome matches the table above.
-  - The named mutation removes the pre-read re-check and the identity comparison together; each alone catches all three seam runs. "Either removed alone changes no seam run" is stated, so this is not presented as a single-check mutation.
-- **RCR-2 corrections**:
-  - RC41 under M4 gives RC43, at RC41, RC43, T2.17 (i3) and T2.21 M4 (both S3 and S4).
-  - RC24's mutation is defined as skipped with no set and gives RC25, at RC24, RC25 and T2.16.
-- **N104**: D3 requires the implement record to list, for each recorded mutation, the rows observed failing.
-- **N105**: RC2 no longer claims "no `files` array"; I8b's RC45 covers the post-install case.
-- **N106**: the M7/M12/M14 post-install fixture is FX-0 with the old spelling only, and the whole-operation (q2) under M12 stops at RC12 at I2d.
-- **N107**: the RC19/RC68/T2.21 `onAfterMkdir` preconditions are stated.
-- **RC8 and RC92 fixtures** are now feasible as bounded: 2048 ordinary-length entries stay under 1 MiB; at least 16 sources each at most 8 MiB.
-- **RCR-1, RCR-3, RCR-6, RCR-7, RCR-8**:
-  - The table structure is unchanged.
-  - Every row, cell and mutation cites RC ids.
-  - The reachability delta lists RC2, RC8, RC19, RC24, RC25, RC26, RC41, RC43, RC60, RC68 and RC92, and no code is added, retired or moved.
-  - Never-skip rows are reachable unelevated (measured).
-  - The module-only lines are unchanged.
-- **D3**: binds `AUDIT-PR2-PLAN-iter22.md` and iteration 22, listing VETO #1085-#1093 and #1095.
-- **No regression against V33-V41.** The primitive and `rebase` text are unchanged, and the V33-V40 rows re-ran unchanged on `flow22a`.
-- **The other Step 3 passes are unchanged from iteration 20/21**: Security/L3, OWASP (A03 list-form argv, A04 fail-closed everywhere, A05, A08), Ghost UI, Razor, Dependency (none new), Macro, Orphan, Infrastructure Alignment (8 known `plan_grep_lint` false positives), Filter-stage. The seam adds no acceptance path.
+- The amendment text matches the tree: 4 call sites, 246 lines, alert numbers, line numbers, the dates, the 8/2/6 alert split, 383 files and the 286-294 hunk.
+- T2.2 and the Affected Files entry agree with C1.
+- P2-1 uses a PR-local number and does not collide with program decisions 1-20.
+- The reachability delta is none, which is consistent with a test-matcher change that adds, moves and removes no check.
 
-## Notes (non-blocking)
+## Audit Checklist
 
-- **N108**: `writePlannedBackup` now holds the set check, pre-pass, per-level `onLevel`, mkdir, the per-file seam, pre-read re-check, `fstat` identity, read, nested `makeDirs`, the write and `backup.json`. The implementer should split it into helpers to keep the LD12 40-line function limit; the implement record measures it (D2/D3).
-- **N59**: owner confirmation pending, not blocking.
+- [x] Section 4 Razor: no function changes length (one-line helper body). No nesting. No nested ternary.
+- [x] No security stubs, no logic stubs, no hardcoded allow/deny.
+- [x] No ghost paths; no UI change.
+- [x] No hallucinated dependency (`node:assert` only).
+- [x] Build path connected: `embeddedRuntime.test.cjs` runs under test:node (unchanged).
+- [x] Merkle chain valid.
 
-## Checks
+## Checks (run by this auditor at `9cb2188a`)
 
-- **`qor-logic governance-health --profile skill-entry`**: all OK.
-- **Step 0.5**: `check` `None`; `check_session_total` signature 3de72aeb48f32473, count 3. No override or decline was recorded.
-- **Step 1.a**: `should_run_adversarial_mode()` False, and `capability_shortfall` (codex-plugin) was emitted. Option B is satisfied by an independent Judge (`audit_risk_score` `option_b_required: true`).
 - **Plan lints**:
-  - rc 0: `plan_test_lint`, `plan_enumeration_lint`, `plan_text_consistency_lint --check`, `delivery_branch_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_feature_tdd_lint`, `gate_schema_freeze_lint`, `plan_iteration_status_lint`.
-  - `plan_grep_lint`: rc 0, with the 8 known WARNs.
-  - Repository-wide WARN-only signals unchanged from #1095. `sg_closure_lint` and version applicability: SKIP (prerequisite absent, as in #1095).
-- **Step 4.2**: the gate `audit-iter22.json` (PASS, `reviews_remediate_gate` `.qor/gates/2026-12-02T0315-a147ec/remediate.json`) was written first. `remediate_mark_addressed.mark_addressed(['4012c073...'], review_pass_artifact_path=audit.json, closure_enforcer='/qor-audit Step 3')` returned `MarkResult(changed=1, missing=[], skipped=[])`. The event in `docs/PROCESS_SHADOW_GENOME.md` now has `addressed: true`, `addressed_reason: remediated` and `addressed_ts` 2026-12-03T17:28:27Z.
-- **`verify-ledger --post-anchor --boundary 382`** and **`governance:ledger-fork`**: run after Entry #1096; results in the coordinator report.
+  - rc 0, no findings: `plan_test_lint`, `plan_enumeration_lint`, `plan_text_consistency_lint --check`, `delivery_branch_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_feature_tdd_lint`, `plan_iteration_status_lint`.
+  - `gate_schema_freeze_lint`: rc 0, 0 unjustified new schemas.
+  - `plan_grep_lint`: rc 0 with 18 WARNs, the same set as on the preserved iteration-22 copy (diff empty after path and line normalization).
+- **Citation parity**: `test:citation-parity` rc 0 (56 tracked plans).
+- **Gate**:
+  - `plan.json` is byte-equal to `plan-iter24.json` (payload `iteration: 23`, `plan_sha256` 9893a4ec..., `supersedes_plan_sha256` 6835d5f7..., `source_revision` 4092da0e).
+  - Both HMAC sidecars verify (payload_ok, hmac_ok).
+  - The `4092da0e` copy `plan-iter23.json` keeps payload `iteration: 22`.
+- **Ledger**:
+  - `verify-ledger --post-anchor --boundary 382`: post-anchor clean, including #1101.
+  - `governance:ledger-fork`: rc 0.
+  - #1101: Content Hash equals the plan sha256, and Previous Hash equals the #1100 seal c6871c1c....
+- **`governance-health --profile skill-entry`**: all OK.
 
-## Process Pattern Advisory
+## Required Actions
 
-<!-- qor:veto-pattern-advisory -->
-No repeated-VETO pattern detected in the last 2 sealed phases.
-
-## Disposition
-
-PASS. Next phase is `/qor-implement` of iteration 22. Per D3, the implementer first captures the intent lock against this plan and this report.
-
-## Machine state
-
-- **Before and after**: `subst` showed only `Q:\: => ...\scratchpad\vmstage`; `net use` had no entries.
-- **During**: no `subst`, `net use` or drive mapping was created. Probe trees (junctions, hard links, one case-sensitive directory) exist only under `scratchpad\audit21\` (`w22`, `w2b`, `wr22`, `wj22`). The owner's `Q:` was untouched.
+None. Next: `/qor-implement` of iteration 23 (C1 helper change, in-repository red step recorded in the implement record), then substantiation. P2-1 stays with the owner. No agent dismisses alert #31.
