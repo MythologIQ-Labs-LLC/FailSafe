@@ -38620,3 +38620,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: PLAN iteration 4 for the recovered #699 SSDF emitter, plan text only, answering audit VETO #1060 ground V8. The bytecode claim is narrowed in the boundaries, LD15 and the .gitignore rationale to what holds: the emitter run as a script and the binding module everywhere never execute a bytecode cache; an import by name does. First auditor option, no guard growth: new LD16 requires every local test, red-run, mutation and seal-replay command to run with PYTHONPYCACHEPREFIX set to a fresh, empty directory created per run in the system temporary directory, never in the repository, recorded path-free in committed summaries (CI Commands, D4, red run, implement record, seal replay, mutation script with a pycache-free copy and a fresh prefix per mutant). Governor checks recorded in LD16: cache_from_source resolves under the prefix, children inherit it, python -I ignores it while -X pycache_prefix is honoured, so no top-level command and no emitter child uses -I or -E. Hosted CI starts from a fresh checkout with no tracked .pyc, so no workflow change is needed or proposed. Auditor note N1 recorded as an implementation obligation (_run looks up the emitter's _git at call time so mock.patch.object(E, "_git") reaches the binding checks); N2 folded into the planted-bytecode test (control not registered in sys.modules). Budgets, 27 tests and mutants M1-M18 unchanged. No source edit, push or GitHub write.
 
 ---
+
+### Entry #1062: PLAN - plan-699-ssdf-governance-emit (iteration 5)
+
+**Timestamp**: 2026-12-03T17:55:48Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31; supersedes iteration 4 c1335f07, preserved at .failsafe/governance/evidence/issue-699/plan-iter4.md; iteration 4 amended before audit)
+**Answers**: Coordinator decision to keep python -I (iteration 4 had forbidden -I and -E); still answers GATE TRIBUNAL VETO Entry #1060 V8
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/plan-iter5.json` (singleton plan.json is identical; supersedes_plan_sha256 = iteration 4; ai_provenance plan / claude)
+
+**Content Hash**: `2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31`
+**Previous Hash**: `c522902a080b01e41801cfc92073bde68645fd38810a790ec08911e1e57c6002`
+**Chain Hash (Merkle seal)**: `b9ca01e7b2b9e671e961061794a9144c75fab33c18e6b7d29808881ad55a608c`
+
+**Decision**: PLAN iteration 5 for the recovered #699 SSDF emitter, plan text only. Iteration 4 forbade -I and -E because python -I ignores PYTHONPYCACHEPREFIX; that would have dropped the LD15 safe_path protection against planted modules on sys.path. Iteration 5 keeps -I and switches LD16 to one mechanism: -X pycache_prefix=<fresh mktemp directory outside the repository> on every local test, red-run, mutation and seal-replay command line, never the environment variable. The seal-time emitter run is python -I -X pycache_prefix=...; unittest and the mutation script use the same -X form. -X options are not inherited, so a Phase 1 fixture helper _xprefix() passes -X pycache_prefix=<sys.pycache_prefix> explicitly into every emitter child argv, and the mutation script passes its own fresh directory per mutant child. Recovered emitter children do not gain -I, which would ignore PYTHONPATH and make the recovered shadow-package test unable to fail on that path. The planted-bytecode test stays non-vacuous: cache_from_source resolves inside the prefix and the child receives the same prefix, so under M18 the child looks up exactly the planted path. Governor checks: -X honoured under -I; PYTHONPYCACHEPREFIX ignored under -I; a plain child does not inherit -X, an explicit -X child does. The -I/-E prohibition is removed. No other change; budgets, 27 tests and M1-M18 unchanged. No source edit, push or GitHub write.
+
+---

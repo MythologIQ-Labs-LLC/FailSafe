@@ -1,0 +1,15 @@
+{
+ "number": 1062,
+ "title": "PLAN - plan-699-ssdf-governance-emit (iteration 5)",
+ "fields": {
+  "Timestamp": "2026-12-03T17:55:48Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-03T1705-beec03`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31; supersedes iteration 4 c1335f07, preserved at .failsafe/governance/evidence/issue-699/plan-iter4.md; iteration 4 amended before audit)",
+  "Answers": "Coordinator decision to keep python -I (iteration 4 had forbidden -I and -E); still answers GATE TRIBUNAL VETO Entry #1060 V8",
+  "Gate": "`.qor/gates/2026-12-03T1705-beec03/plan-iter5.json` (singleton plan.json is identical; supersedes_plan_sha256 = iteration 4; ai_provenance plan / claude)"
+ },
+ "body": "PLAN iteration 5 for the recovered #699 SSDF emitter, plan text only. Iteration 4 forbade -I and -E because python -I ignores PYTHONPYCACHEPREFIX; that would have dropped the LD15 safe_path protection against planted modules on sys.path. Iteration 5 keeps -I and switches LD16 to one mechanism: -X pycache_prefix=<fresh mktemp directory outside the repository> on every local test, red-run, mutation and seal-replay command line, never the environment variable. The seal-time emitter run is python -I -X pycache_prefix=...; unittest and the mutation script use the same -X form. -X options are not inherited, so a Phase 1 fixture helper _xprefix() passes -X pycache_prefix=<sys.pycache_prefix> explicitly into every emitter child argv, and the mutation script passes its own fresh directory per mutant child. Recovered emitter children do not gain -I, which would ignore PYTHONPATH and make the recovered shadow-package test unable to fail on that path. The planted-bytecode test stays non-vacuous: cache_from_source resolves inside the prefix and the child receives the same prefix, so under M18 the child looks up exactly the planted path. Governor checks: -X honoured under -I; PYTHONPYCACHEPREFIX ignored under -I; a plain child does not inherit -X, an explicit -X child does. The -I/-E prohibition is removed. No other change; budgets, 27 tests and M1-M18 unchanged. No source edit, push or GitHub write."
+}
