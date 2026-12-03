@@ -4208,3 +4208,34 @@ The plan ported a tested candidate and added deadlines, a protocol wrapper and a
 None by the Judge, who may not edit plans. Required: amend LD5-LD9, Phase 1 Affected Files, Unit Tests and the Feature Inventory for V1-V6, then re-run /qor-audit as iteration 2.
 
 ---
+
+## Failure Entry #383
+
+**Date**: 2026-12-03T17:23:53Z
+**Verdict ID**: GATE TRIBUNAL plan-699-ssdf-governance-emit iteration 1 VETO (session 2026-12-03T1705-beec03; report .failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter1.md; ledger Entry #1057, branch-local)
+**Failure Mode**: specification-drift (unsatisfiable boundary-lint Definition of Done; admissible-state rule wider than its evidence and admitting the plan; two definitions of the seal head), coverage-gap (index flags hide modified tracked source from git status), infrastructure-mismatch (stale ledger-lane facts)
+
+### What Failed
+The plan recovered a sealed emitter exactly and added a source-binding guard for the owner's 2026-11-17 comment. Five things went wrong:
+- D3 requires 0 findings in every branch-changed file, but docs/META_LEDGER.md changes in every cycle and holds 26 pre-existing findings (V1).
+- The admissible prefixes .failsafe/governance/ and .qor/ admit an uncommitted plan edit, although the comment asks to pin plan identity, and the seal-commit evidence supports only evidence/issue-N/ and .qor/gates/<session>/ (V2).
+- skip-worktree and assume-unchanged entries make git status silent about modified tracked source, so the guard would pass (V3).
+- The ledger-lane facts were stale minutes after research: #742 ends at #1084, and the #701 branch already holds #1056 (V4).
+- Q1 recomputes at the sealed head, while Delivery names the pushed head, which includes a seal commit that adds RV.1.1 and RV.1.2 (V5).
+
+### Why It Failed
+- The evidence rule was written for added files and then generalised to "changed" files without checking which changed files already carry debt.
+- The admissible set was derived from the ignore rules and skill text, not from the paths actual seal commits touch.
+- git status was treated as a complete oracle of worktree state.
+- Volatile facts were copied from the research brief without re-checking at plan time.
+
+### Pattern to Avoid
+- When defining a zero-findings gate over changed files, separate added files (zero) from modified files (count unchanged against the base).
+- Derive an admissible-state allow-list from observed seal commits, and never admit the plan or source being bound.
+- When git status is the source-binding oracle, account for index flags (git ls-files -v) or declare them trusted.
+- Re-check competing-lane ledger tails at plan time and name every lane.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend Phase 2, Phase 3, D1, D3, Q1 and Delivery 6 for V1-V5, write a new plan gate, then re-run /qor-audit as iteration 2.
+
+---

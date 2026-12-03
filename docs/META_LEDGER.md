@@ -38522,3 +38522,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Research for a fresh #699 cycle on branch fix/699-ssdf-governance-emit. Candidate cdeb4077 is git cherry-pick -x of the sealed source commit 7227df3f onto origin/main ad94b9dd; its three tools/governance files are blob-identical to the source. The sealed line's records (that line's Entries #970-#973, seal #973) are not carried and do not apply: their numbers collide with main's #707 entries and their evidence holds local paths that the owner's #699 decisions keep local. Frozen qor-logic 0.176.1 facts re-verified on this host: pinned SHA-256 of ssdf_tagger.py and version_applicability.py match, the schema accepts governance, the validator lists it as non-release, only the CLI choices list rejects it (negative control exit 2). The #698 stacking dependency is gone (glossary home on main). DRIFT: the sealed design takes the file set from git diff base...HEAD only; a disposable fixture shows the emitter and the frozen CLI both omit staged and untracked changes, so the owner's 2026-11-17 source-binding comment is unanswered; recommended a narrow guard (expected-HEAD pin, refusal of dirty paths outside the governance records substantiation writes). Python tests run locally only; tools/governance/__pycache__ is not ignored. Repository-wide publication_boundary_lint has 698 pre-existing findings on main and the candidate adds none. Branch-local numbering from #1056; draft PR #742 also holds #1056-#1094, so whichever merges second re-chains. Advisory only; delegation to /qor-plan. No source changed in this phase.
 
 ---
+
+### Entry #1057: GATE TRIBUNAL - plan-699-ssdf-governance-emit (iteration 1) VETO
+
+**Timestamp**: 2026-12-03T17:23:53Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 1, sha256 631e80657306a566bc6572d613a312c5e5ab557cb95adac6d0da1eb3b142b68c, committed at 38456310)
+**Report**: `.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter1.md` (Content Hash = SHA256, LF-normalized; copy at .agent/staging/AUDIT_REPORT.md)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/audit-iter1.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `5b3369065bba9a08e6a7b44e63ce999ce1bcd213744d2c91a75f9ab82a87ec8d`
+**Previous Hash**: `45d5ebe827745cd0c6c4425ee2d5556ec7557cc9fbfec87401db2e0dcf9ebddd`
+**Chain Hash (Merkle seal)**: `fd7563a4cafef07b6a6b72f28190ce26ceb62e8763950f2eb9709f6ed4382b7f`
+
+**Decision**: GATE TRIBUNAL VETO for the recovered #699 SSDF emitter plan iteration 1, by a fresh-context independent Judge (solo, codex-plugin shortfall emitted; option_b_required false). Recovery is exact: README, emitter and test blobs are identical at 7227df3f, cdeb4077 and HEAD; cdeb4077 carries the cherry-pick -x trailer on parent ad94b9dd; the 14 recovered tests pass; LD1-LD13 reproduce against main ad94b9dd and installed qor-logic 0.176.1 (pins match; frozen CLI rejects governance, exit 2); the #698 dependency is gone; the frozen package and vendored skills are untouched. The two non-reproducing plan_grep_lint citations (append_epoch_entry.py:23, glossary.md:97) hold their quoted text; all 11 WARNs are false positives. Research is native (no override event); model_family unknown is the ai_provenance env fallback, not a legitimacy defect. Phase 2 source-binding guard kept as justified scope: the owner's 2026-11-17 17:26 comment makes the four source-binding cases a precondition of accepting the plan and the bare recovery fails cases 1-2 (reproduced). Grounds, all plan-text: V1 D3 and the Phase 3 evidence rule are unsatisfiable because docs/META_LEDGER.md is branch-changed and holds 26 pre-existing findings at both base and head (define added-file zero plus per-file count unchanged plus repo-wide equal to main); V2 admissible prefixes .failsafe/governance/ and .qor/ are wider than the seal-commit evidence, admit an uncommitted plan edit, and no case-by-case disposition answers owner case 3 plan and base identity; V3 skip-worktree and assume-unchanged index flags hide modified tracked source from git status, so D1 overclaims; V4 lane facts stale (#742 holds #1056-#1084 at 58a11e2d; the #701 branch already holds a branch-local #1056); V5 Q1 sealed head versus Delivery 6 pushed head conflict (seal commits touch PROCESS_SHADOW_GENOME, which adds RV.1.1 and RV.1.2). Branch files give 0 boundary findings; repo-wide 698 equals main. Branch-local ledger, re-chained at merge. Shadow Genome Failure Entry #383. No plan or source edit, push or GitHub write by the Judge.
+
+---
