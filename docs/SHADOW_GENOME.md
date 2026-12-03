@@ -4239,3 +4239,30 @@ The plan recovered a sealed emitter exactly and added a source-binding guard for
 None by the Judge, who may not edit plans. Required: amend Phase 2, Phase 3, D1, D3, Q1 and Delivery 6 for V1-V5, write a new plan gate, then re-run /qor-audit as iteration 2.
 
 ---
+
+## Failure Entry #384
+
+**Date**: 2026-12-03T17:36:18Z
+**Verdict ID**: GATE TRIBUNAL plan-699-ssdf-governance-emit iteration 2 VETO (session 2026-12-03T1705-beec03; report .failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter2.md; ledger Entry #1058, branch-local)
+**Failure Mode**: specification-drift (the re-chain is described as ledger-only, but merging main breaks the pushed-head path rule and collides with another lane's source file), owasp-violation A08 (the guard module is loaded through a bytecode cache that the plan's own ignore rule hides)
+
+### What Failed
+Iteration 2 closed all five iteration 1 grounds. Its new additions introduced two defects:
+- Phase 3 says a re-chain touches only admissible records and leaves the pre-seal head and line unchanged. Merging main adds other lanes' paths to the two-dot pre-seal..pushed diff. #701 also adds a different tools/governance/README.md, which conflicts on merge (V6).
+- The binding module is loaded with spec_from_file_location. That runs a matching-header .pyc from __pycache__ even under python -I, and the planned .gitignore line makes such a plant invisible to the pending-state guard (V7).
+
+### Why It Failed
+- The pushed-head rule was written for the simple case (the seal commit on top) and then reused for the merge case without diffing a real merge.
+- "Load by file location" was checked against sys.path hijacking only, not against the import system's bytecode cache.
+- Nobody tested whether the ignore rule added for hygiene interacts with the guard's own blind spot (ignored files).
+
+### Pattern to Avoid
+- Never compare trees across a merge of main with a two-dot diff. Compare each side's three-dot change set against its own base.
+- Before planning a re-chain, run git merge-tree against every competing lane and list the non-ledger conflicts.
+- When integrity matters, load sibling code from source bytes through a source-only loader. Never let importlib read __pycache__.
+- When adding an ignore rule, check whether it hides anything a guard relies on seeing.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend Phase 3 steps 1, 4 and 5 and the pushed-head definition (V6), and the Phase 2 loader, its test, a mutant and LD15 (V7). Then re-run /qor-audit as iteration 3.
+
+---
