@@ -35,7 +35,7 @@ const { createEmbeddedRun } = req('qorlogic', 'embeddedRun.js');
 const { createRuntimeReadiness } = req('qorlogic', 'embeddedReadiness.js');
 const { resolveEmbeddedRuntime, RUNTIME_DIR_VARIABLE } = req('qorlogic', 'embeddedRuntime.js');
 const { classifyLegacyInstalls } = req('qorlogic', 'legacyInstalls.js');
-const { makeRuntime } = require('./embeddedRuntimeFixtures.cjs');
+const { makeRuntime, variantRoot, ALLOW_GATE } = require('./embeddedRuntimeFixtures.cjs');
 const { AdapterService } = req('roadmap', 'services', 'AdapterService.js');
 const { EventBus } = req('shared', 'EventBus.js');
 let te = {};
@@ -136,7 +136,7 @@ const reset = () => { clearMarks(); recorded.length = 0; configure({ workspaceDi
  */
 function embeddedSpawner(command = BASE_PY, resolution = { ok: true, version: '0.176.1' }) {
   const runtime = resolution.ok
-    ? { root: path.dirname(command), command, launcherDir: path.join(path.dirname(command), 'launchers'), python: '3.11.18', qorLogic: '0.176.1', target: 'test' }
+    ? { root: variantRoot(fs.mkdtempSync(path.join(base, 'vrt-'))), command, launcherDir: path.join(path.dirname(command), 'launchers'), python: '3.11.18', qorLogic: '0.176.1', target: 'test' }
     : undefined;
   const readiness = createRuntimeReadiness();
   readiness.fromResolution(resolution);
@@ -212,7 +212,7 @@ test('T13 POSIX attacker-writable PATH folder', { skip: WIN && 'POSIX modes' }, 
 
 test('T13 (a): the skill ingestor spawns only the embedded interpreter, never a planted one', async () => {
   reset();
-  const ing = new QorLogicSkillIngestor(ws, embeddedSpawner(), async () => {}, output);
+  const ing = new QorLogicSkillIngestor(ws, embeddedSpawner(), async () => {}, output, () => ALLOW_GATE);
   await ing.installHost('claude', 'repo');
   noPlant();
   assert.ok(recorded.length >= 1);
@@ -232,7 +232,7 @@ test('T13 (d): a user-level pythonPath (here the plant) is never spawned, only r
   reset();
   const plantPy = path.join(plantDir, WIN ? 'python.exe' : path.join('bin', 'python'));
   classifyLegacyInstalls(ws, embeddedSpawner().runtime, { pythonPathHint: plantPy });
-  await new QorLogicSkillIngestor(ws, embeddedSpawner(), async () => {}, output).installHost('claude', 'repo');
+  await new QorLogicSkillIngestor(ws, embeddedSpawner(), async () => {}, output, () => ALLOW_GATE).installHost('claude', 'repo');
   noPlant();
   assert.deepEqual(recorded.filter((r) => r.cmd !== BASE_PY), [], 'only the embedded interpreter was started');
 });
@@ -286,7 +286,7 @@ test('T13 (i): a missing embedded runtime rejects embedded-runtime-missing and s
   await resolveEmbeddedRuntime({ extensionPath: ext, mode: 'production', env: process.env, workspaceFolders: [ws] })
     .then(() => assert.fail('resolved'), (e) => { reason = e.message; });
   assert.equal(reason, 'embedded-runtime-missing');
-  const ing = new QorLogicSkillIngestor(ws, embeddedSpawner(BASE_PY, { ok: false, reason }), async () => {}, output);
+  const ing = new QorLogicSkillIngestor(ws, embeddedSpawner(BASE_PY, { ok: false, reason }), async () => {}, output, () => ALLOW_GATE);
   const h = await ing.installHost('claude', 'repo');
   assert.equal(h.error, 'embedded-runtime-unavailable:embedded-runtime-missing');
   assert.equal(recorded.length, 0, 'nothing was started');

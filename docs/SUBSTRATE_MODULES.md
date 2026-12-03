@@ -23,7 +23,7 @@ This is a deliberate **WARN-only governance signal** disposition (see *Terms* be
 
 | Module | Implementation | Default Args | Expected Baseline | Notes |
 |---|---|---|---|---|
-| `secret_scanner` | `python -m qor.scripts.secret_scanner` (gitleaks v8 underneath) | `--staged --out dist/secrets.findings.json` | 0 findings on a clean working tree | Findings JSON written to `dist/` (gitignored). Each finding maps to one SubstrateFinding with severity=`warn`. |
+| `secret_scanner` | `python -m qor.scripts.secret_scanner` (gitleaks v8 underneath) | `--staged --out <private temp dir>/findings.json` | 0 findings on a clean working tree | Findings JSON written to a private temporary directory outside the workspace, read once and removed. When the temporary folder lies inside the workspace (for example `TMPDIR` set inside it, or a workspace opened at an ancestor of the temporary folder such as the home directory on Windows), the secret scan always refuses with `secret-scan-refused:temp-inside-workspace` and writes nothing. Each finding maps to one SubstrateFinding with severity=`warn`. |
 | `feature_index_verify` | **TS-local adapter** (NOT subprocess) | n/a | 0 findings when every FEATURE_INDEX entry is `verified` with a populated test-path cell | Reads `docs/FEATURE_INDEX.md`. Upstream column-naming DRIFT corrected locally (FailSafe uses `Status` column header; upstream expects `verification status`). |
 | `model_pinning_lint` | `python -m qor.scripts.model_pinning_lint --repo-root <ws>` | n/a | 0 findings against FailSafe's `.claude/skills/` layout (upstream module walks `qor/skills/`) | The 0-finding baseline is **expected silent-no-op**, NOT a broken lint. Documented in `summary.note` on every run. |
 | `dependency_admission_lint` | **TS-local module** (NOT subprocess; Node port of `qor.scripts.dependency_admission_lint`, B-SUBSTRATE-2) | n/a (reads `FailSafe/extension/package.json` + `docs/META_LEDGER.md`) | 0 findings when no dep changed vs base, or every changed version is ≥14 days old / overridden | Diffs direct deps vs `git merge-base origin/main HEAD`, queries the npm registry for each new/bumped version's publish time, and WARNs on versions inside the 14-day cooling window lacking a `**Dependency admission override**: <pkg>@<ver>; upload_age_days=N; justification=...` entry in `docs/META_LEDGER.md`. **Outbound network egress to `registry.npmjs.org`** — the only v1 substrate module that makes a network call (mirrors the upstream PyPI query); degrades to an `info` finding when the registry is unreachable. WARN-only. v1 boundary: direct deps with a concrete-version spec (lockfile-resolved transitive coverage deferred). |
@@ -82,7 +82,7 @@ WARN-only posture means: the appearance of findings is informational. They shoul
 
 - **Operator-triggered only.** No auto-invocation during `/qor-substantiate`, no pre-commit hook, no CI integration. (See v2 roadmap below.)
 - **Hard-coded module list.** The 3 v1 modules are wired in `src/extension/substrate-command.ts`. Adding a module currently requires a code change. A registry pattern is being considered for v2+.
-- **No persistent run history.** Each run's findings are surfaced in-channel + in-event. No on-disk run log beyond `dist/secrets.findings.json` (which is gitignored and overwritten on each run).
+- **No persistent run history.** Each run's findings are surfaced in-channel + in-event. No on-disk run log: the findings file exists only during the run, in a private temporary directory outside the workspace.
 - **`dependency_admission_lint` deferred to v2.** The upstream module is Python-archetype-specific (reads `pyproject.toml` / `requirements*.txt`). FailSafe is a Node/TS extension; a v2 plan will either npm-port the check or contribute upstream cross-archetype support.
 
 ## v2 roadmap
@@ -98,7 +98,7 @@ Tracked in `docs/BACKLOG.md` as `B-SUBSTRATE-2` through `B-SUBSTRATE-6`:
 ## Compliance posture
 
 - **EU AI Act Annex III**: Substrate is observability/transparency tooling. No scoring, grading, or inference is performed on operator behavior; findings cite source artifacts (file/line) and rule ids only.
-- **GDPR**: Findings are session-ephemeral in the transparency stream + Output channel. The only persistent disk write is `dist/secrets.findings.json`, which is gitignored.
+- **GDPR**: Findings are session-ephemeral in the transparency stream + Output channel. There is no persistent disk write: the redacted findings JSON exists only during the run in a private `os.tmpdir()` directory, removed when the run ends, including on error.
 - **Scope boundary**: Substrate is an extension-side observer + WARN-emitter only. No daemon work is involved.
 
 ## Terms

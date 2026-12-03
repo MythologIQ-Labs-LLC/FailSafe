@@ -13,6 +13,8 @@ export async function runQorlogicCli(
   workspaceRoot: string,
   extra: ReadonlyArray<string>,
 ): Promise<{ stdout: string; stderr: string; code: number | null }> {
+  // LD17: only the read-only subcommands of 0.176.1 (`_do_list`, `_do_info`); `install` runs only through LD15.
+  if (extra[0] !== 'list' && extra[0] !== 'info') return { stdout: '', stderr: `qor-cli-refused:not-read-only:${extra[0] ?? 'none'}`, code: -1 };
   const unavailable = spawnerUnavailable(spawner);
   if (unavailable || !spawner.runtime) {
     return { stdout: '', stderr: `embedded-runtime-unavailable:${unavailable ?? 'embedded-runtime-unresolved'}`, code: -1 };

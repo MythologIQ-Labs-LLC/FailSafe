@@ -91,7 +91,7 @@ async function offerGovernedCommit(
 import { readEducationConfig } from "../education/educationConfig";
 import { catalogConfigKeys } from "../integrations/catalog/integration-catalog";
 import { collectLegacy, embeddedRuntimeStatus } from "../qorlogic/embeddedStatus";
-import { setEmbeddedHubRefresh } from "./embeddedRuntimeActivation";
+import { getEmbeddedWriteGate, setEmbeddedHubRefresh } from "./embeddedRuntimeActivation";
 import { ConsoleThemeAuthority } from "../roadmap/services/ConsoleThemeAuthority";
 import { consoleThemeSettingStore } from "./consoleThemeSetting";
 
@@ -311,7 +311,7 @@ export async function bootstrapServers(
   // Risk Auto-Derivation pipeline (plan-qor-model-sourced-risks Phase 3).
   const { wireRiskAutoDerivation } = await import("../qorelogic/risk/wireAutoDerivation");
   wireRiskAutoDerivation(consoleServer, deps.eventBus, riskManager, deps.workspaceRoot, outputChannel);
-  const skillIngestor = new QorLogicSkillIngestor(deps.workspaceRoot, deps.spawner, async () => undefined, outputChannel);
+  const skillIngestor = new QorLogicSkillIngestor(deps.workspaceRoot, deps.spawner, async () => undefined, outputChannel, getEmbeddedWriteGate);
   setEmbeddedHubRefresh((reason) => consoleServer.broadcastEvent({ type: "hub.refresh", reason }));
   consoleServer.setScaffoldCallback(createInstallSkillsHandler(context, skillIngestor, {
     onProgress: (invocation) => consoleServer.broadcastEvent({ type: "skills.install.progress", invocation }),

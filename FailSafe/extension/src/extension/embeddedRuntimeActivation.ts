@@ -13,13 +13,13 @@ import { createRuntimeReadiness } from '../qorlogic/embeddedReadiness';
 import { createEmbeddedRun, type EmbeddedSpawner } from '../qorlogic/embeddedRun';
 import { applyRuntimePath } from '../qorlogic/runtimePathContribution';
 import { newestBackup, planRestore, restoreBackup, type RestoreResult } from '../qorlogic/skillBackups';
-import { authorizeRestore, type RestoreGate } from '../qorlogic/restoreAuthorization';
+import { authorizeWrites, type WriteGate } from '../qorlogic/writeAuthorization';
 import { HOST_INSTALL_LAYOUTS, type QorLogicHost } from '../qorlogic/hostLayouts';
 
 const DEPRECATION_SHOWN_KEY = 'failsafe.qorlogic.pythonPathDeprecationNoticeShown';
 let activeContext: vscode.ExtensionContext | undefined;
 let hubRefresh: ((reason: string) => void) | undefined;
-let restoreGate: RestoreGate | undefined;
+let writeGate: WriteGate | undefined;
 
 function modeName(mode: vscode.ExtensionMode): ExtensionModeName {
   if (mode === vscode.ExtensionMode.Development) return 'development';
@@ -74,16 +74,21 @@ export function setEmbeddedHubRefresh(cb: (reason: string) => void): void {
   hubRefresh = cb;
 }
 
-/** main.ts sets this once bootstrapGovernance returns; until then restore is refused (LD5). */
-export function setEmbeddedRestoreGate(gate: RestoreGate | undefined): void {
-  restoreGate = gate;
+/** main.ts sets this once bootstrapGovernance returns; until then restore, backup and install are refused (LD5, LD14). */
+export function setEmbeddedWriteGate(gate: WriteGate | undefined): void {
+  writeGate = gate;
+}
+
+/** The activation's write gate, read at each install (the ingestor's fifth argument). */
+export function getEmbeddedWriteGate(): WriteGate | undefined {
+  return writeGate;
 }
 
 export function deactivateEmbeddedRuntime(): void {
   if (activeContext) applyRuntimePath(activeContext.environmentVariableCollection, undefined);
   activeContext = undefined;
   hubRefresh = undefined;
-  restoreGate = undefined; // N44
+  writeGate = undefined; // N44
 }
 
 function hostsWithBackups(workspaceRoot: string): { host: QorLogicHost; dir: string; timestamp: string; fileCount: number }[] {
@@ -127,7 +132,7 @@ export async function restoreSkillsCommand(): Promise<void> {
 async function authorizedRestore(workspaceRoot: string, host: QorLogicHost, dir: string): Promise<RestoreResult> {
   const plan = planRestore(workspaceRoot, host, dir);
   if (!plan.ok) return plan;
-  const auth = await authorizeRestore(restoreGate, plan.destinations, () => new Date().toISOString());
+  const auth = await authorizeWrites(writeGate, 'skill-restore', plan.destinations, () => new Date().toISOString());
   return auth.ok ? restoreBackup(workspaceRoot, host, dir, { authorized: auth.authorized }) : auth;
 }
 

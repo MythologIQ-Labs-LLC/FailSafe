@@ -2,7 +2,7 @@
  * #463 PR-2 (LD5) T2.8 restore hardening: written-file re-hash, exclusive
  * unpredictable temp files (no planted path is followed), and the host
  * receipt restored with the skills so the previous install verifies again.
- * T2.15 (E1): restore asks EnforcementEngine (a fake RestoreGate here) about
+ * T2.15 (E1): restore asks EnforcementEngine (a fake WriteGate here) about
  * every destination and writes nothing unless every verdict is ALLOW.
  * Runs after `npm run compile`: node --test src/test/qorlogic/skillBackupRestore.test.cjs
  */
@@ -16,8 +16,9 @@ const os = require('os');
 const path = require('path');
 
 const OUT = path.resolve(__dirname, '..', '..', '..', 'out', 'qorlogic');
-const { backupReceiptFiles, planRestore, restoreBackup } = require(path.join(OUT, 'skillBackups.js'));
-const { authorizeRestore } = require(path.join(OUT, 'restoreAuthorization.js'));
+const { planRestore, restoreBackup } = require(path.join(OUT, 'skillBackups.js'));
+const { planBackup, writePlannedBackup } = require(path.join(OUT, 'skillBackupPlan.js'));
+const { authorizeWrites, destinationKey } = require(path.join(OUT, 'writeAuthorization.js'));
 const { verifyHostInstallReceipt } = require(path.join(OUT, 'qorHostReceiptVerify.js'));
 const { classifyLegacyInstalls } = require(path.join(OUT, 'legacyInstalls.js'));
 
@@ -38,13 +39,18 @@ function install(ws, content) {
   write(path.join(hb, RECEIPT), JSON.stringify({ files: [{ path: f, sha256: sha(Buffer.from(content)) }] }));
   return hb;
 }
+const keys = (dests) => new Set(dests.map((d) => destinationKey(d.path)));
+/** LD16 fixture: plan the backup and write exactly its destination set (the gate is exercised in skillBackupAuthorization). */
+const backupReceiptFiles = (ws, host, now) => { const p = planBackup(ws, host, now); return p.ok && p.plan ? writePlannedBackup(p.plan, keys(p.plan.destinations)) : p; };
+/** LD14 fixture: restore exactly the planned destination set. */
+const restoreAll = (ws, host, dir, opts = {}) => { const p = planRestore(ws, host, dir); return p.ok ? restoreBackup(ws, host, dir, { ...opts, authorized: keys(p.destinations) }) : p; };
 const skillOf = (hb) => fs.readFileSync(path.join(hb, ...SKILL.split('/')), 'utf8');
 
 test('T2.8 a restored file whose written bytes differ from the manifest digest fails the restore', () => {
   const ws = fresh('rw'); install(ws, '# original'); const b = backupReceiptFiles(ws, 'claude');
   const real = fs.writeSync;
   fs.writeSync = (fd) => real(fd, Buffer.from('changed in flight'));
-  try { assert.match(restoreBackup(ws, 'claude', b.dir).error, /^skill-restore-failed:written-digest-mismatch:skills\/qor-audit\/SKILL\.md/); } finally { fs.writeSync = real; }
+  try { assert.match(restoreAll(ws, 'claude', b.dir).error, /^skill-restore-failed:written-digest-mismatch:skills\/qor-audit\/SKILL\.md/); } finally { fs.writeSync = real; }
 });
 
 test('T2.8 a path planted at the temp name is never followed or written; restore fails and the plant is unchanged', () => {
@@ -58,7 +64,7 @@ test('T2.8 a path planted at the temp name is never followed or written; restore
     else {
       try { fs.symlinkSync(outside, plant, 'file'); } catch (e) { if (WIN && e.code === 'EPERM') continue; throw e; } // Windows without symlink privilege: the regular-file plant covers the exclusive create
     }
-    const r = restoreBackup(ws, 'claude', b.dir, { tempSuffix: () => 'fixed' });
+    const r = restoreAll(ws, 'claude', b.dir, { tempSuffix: () => 'fixed' });
     assert.match(String(r.error), /^skill-restore-failed:temp-exists:skills\/qor-audit\/SKILL\.md/, kind);
     assert.equal(fs.readFileSync(outside, 'utf8'), 'outside target', `${kind}: outside target unchanged`);
     assert.equal(skillOf(hb), '# reinstalled', `${kind}: destination untouched`);
@@ -73,7 +79,7 @@ test('T2.8 a linked destination is refused before any write; the outside target 
   const dest = path.join(hb, ...SKILL.split('/'));
   fs.rmSync(dest);
   fs.symlinkSync(outsideDir, dest, WIN ? 'junction' : 'dir');
-  const r = restoreBackup(ws, 'claude', b.dir);
+  const r = restoreAll(ws, 'claude', b.dir);
   assert.match(String(r.error), /^skill-restore-refused:/);
   assert.equal(fs.readFileSync(path.join(outsideDir, 'SKILL.md'), 'utf8'), 'outside');
 });
@@ -81,7 +87,7 @@ test('T2.8 a linked destination is refused before any write; the outside target 
 test('T2.8 temp names are unpredictable and leave nothing behind after a successful restore', () => {
   const ws = fresh('ok'); const hb = install(ws, '# original'); const b = backupReceiptFiles(ws, 'claude');
   fs.writeFileSync(path.join(hb, ...SKILL.split('/')), '# reinstalled');
-  assert.equal(restoreBackup(ws, 'claude', b.dir).ok, true);
+  assert.equal(restoreAll(ws, 'claude', b.dir).ok, true);
   assert.equal(skillOf(hb), '# original');
   assert.deepEqual(fs.readdirSync(path.join(hb, 'skills', 'qor-audit')).filter((f) => f.includes('.failsafe-restore-')), []);
 });
@@ -100,7 +106,7 @@ test('T2.8 round trip: the receipt is backed up and restored last, so the previo
   write(path.join(sp, 'qor', 'dist', 'variants', 'claude', ...SKILL.split('/')), '# v0.169.0 audit');
   const classify = (key) => classifyLegacyInstalls(ws, undefined, { pathEnv: path.join(pkg, 'bin'), pythonPathHint: key, platform: process.platform }).hosts.claude;
   assert.equal(classify('before').state, 'unknown');
-  assert.equal(restoreBackup(ws, 'claude', b.dir).ok, true);
+  assert.equal(restoreAll(ws, 'claude', b.dir).ok, true);
   assert.equal(verifyHostInstallReceipt(ws, 'claude').ok, true, 'the restored receipt matches the restored files');
   assert.deepEqual(classify('after'), { state: 'equal', version: '0.169.0' });
   assert.equal(skillOf(hb), '# v0.169.0 audit');
@@ -144,7 +150,7 @@ function changedBackup(tag) {
 async function gatedRestore(gate, ws, dir, timeoutMs) {
   const plan = planRestore(ws, 'claude', dir);
   if (!plan.ok) return plan;
-  const auth = await authorizeRestore(gate, plan.destinations, NOW, timeoutMs);
+  const auth = await authorizeWrites(gate, 'skill-restore', plan.destinations, NOW, timeoutMs);
   return auth.ok ? restoreBackup(ws, 'claude', dir, { authorized: auth.authorized }) : auth;
 }
 const refused = (rel, why) => `skill-restore-refused:enforcement:${rel}:${why}`;

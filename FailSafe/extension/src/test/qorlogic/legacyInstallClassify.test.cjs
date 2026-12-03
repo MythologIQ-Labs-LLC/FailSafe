@@ -42,10 +42,11 @@ const req = (...p) => require(path.join(OUT, ...p));
 const { classifyLegacyInstalls, detectExternalInstall } = req('qorlogic', 'legacyInstalls.js');
 const { resolveEmbeddedRuntime } = req('qorlogic', 'embeddedRuntime.js');
 const { createRuntimeReadiness } = req('qorlogic', 'embeddedReadiness.js');
-const { backupReceiptFiles, newestBackup, restoreBackup } = req('qorlogic', 'skillBackups.js');
+const { newestBackup, planRestore, restoreBackup } = req('qorlogic', 'skillBackups.js');
+const { planBackup, writePlannedBackup } = req('qorlogic', 'skillBackupPlan.js'); const { destinationKey } = req('qorlogic', 'writeAuthorization.js');
 const { MAX_FILES, MAX_FILE_BYTES, MAX_TOTAL_BYTES } = req('qorlogic', 'qorHostReceiptVerify.js');
 const { QorLogicSkillIngestor } = req('qorlogic', 'QorLogicSkillIngestor.js');
-const { restoreSkillsCommand, setEmbeddedRestoreGate } = req('extension', 'embeddedRuntimeActivation.js');
+const { restoreSkillsCommand, setEmbeddedWriteGate } = req('extension', 'embeddedRuntimeActivation.js');
 const { makeRuntime } = require('./embeddedRuntimeFixtures.cjs');
 
 const WIN = process.platform === 'win32';
@@ -57,6 +58,11 @@ const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const write = (f, d) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, d); };
 const SKILL = 'skills/qor-audit/SKILL.md';
 const SP = WIN ? 'Lib/site-packages' : 'lib/python3.11/site-packages';
+const keys = (dests) => new Set(dests.map((d) => destinationKey(d.path))); // LD16/LD14 fixtures: write or restore exactly the planned set
+const backupReceiptFiles = (ws, host) => { const p = planBackup(ws, host); return p.ok && p.plan ? writePlannedBackup(p.plan, keys(p.plan.destinations)) : p; };
+const restoreAll = (ws, host, dir) => { const p = planRestore(ws, host, dir); return p.ok ? restoreBackup(ws, host, dir, { authorized: keys(p.destinations) }) : p; };
+const allowGate = (seen = []) => ({ evaluateAction: async (a) => { seen.push(a.targetPath); return { status: 'ALLOW', reason: 'ok', intentId: 'i' }; }, getActiveIntentId: async () => 'i' });
+const VARIANT = { [`${SP}/qor/dist/variants/claude/manifest.json`]: JSON.stringify({ files: [SKILL, 'agents/a.md'].map((r) => ({ install_rel_path: r })) }), [`${SP}/qor/dist/variants/claude/agents/a.md`]: '# agent' };
 function treeHash(dir) {
   const h = crypto.createHash('sha256');
   const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
@@ -79,8 +85,8 @@ function external(root, bin, launcher, sp, version, variants = {}) {
   for (const [host, data] of Object.entries(variants)) write(path.join(root, sp, 'qor', 'dist', 'variants', host, ...SKILL.split('/')), data);
   return path.join(root, bin);
 }
-async function embedded(content = '# embedded audit') {
-  const { ext } = makeRuntime({ base, files: { [`${SP}/qor/dist/variants/claude/${SKILL}`]: content, [`${SP}/qor/dist/variants/codex/${SKILL}`]: content } });
+async function embedded(content = '# embedded audit', variant = {}) {
+  const { ext } = makeRuntime({ base, files: { [`${SP}/qor/dist/variants/claude/${SKILL}`]: content, [`${SP}/qor/dist/variants/codex/${SKILL}`]: content, ...variant } });
   return resolveEmbeddedRuntime({ extensionPath: ext, mode: 'production', env: {}, workspaceFolders: [] });
 }
 
@@ -130,7 +136,7 @@ test('T2.6 host receipts classify as equal / below / above / unknown against emb
 
 /** An ingestor over a recording fake spawner; `seen` records whether backup.json existed at spawn time. */
 async function ingestorFor(ws, count = 1) {
-  const rt = await embedded();
+  const rt = await embedded(undefined, VARIANT);
   const readiness = createRuntimeReadiness();
   readiness.fromResolution({ ok: true, version: rt.qorLogic });
   const calls = [];
@@ -139,7 +145,7 @@ async function ingestorFor(ws, count = 1) {
     calls.push({ cmd, args, backupAtSpawn: b ? b.fileCount : 0 });
     return { stdout: `Installed ${count} files to claude\n`, stderr: '', code: 0, timedOut: false };
   };
-  return { ing: new QorLogicSkillIngestor(ws, { runtime: rt, readiness, run }, async () => {}, { appendLine() {} }), calls };
+  return { ing: new QorLogicSkillIngestor(ws, { runtime: rt, readiness, run }, async () => {}, { appendLine() {} }, () => allowGate()), calls };
 }
 
 test('T2.8 installHost and ingest back up receipt-listed files before the install spawn', async () => {
@@ -150,8 +156,7 @@ test('T2.8 installHost and ingest back up receipt-listed files before the instal
     if (viaIngest) await ing.ingest({ hosts: ['claude'], scope: 'repo' }); else await ing.installHost('claude', 'repo');
     assert.equal(calls.length, 1);
     assert.equal(calls[0].backupAtSpawn, 3, 'the backup (two skills and the receipt) existed before the spawn');
-    const nb = newestBackup(ws, 'claude');
-    const m = JSON.parse(fs.readFileSync(path.join(nb.dir, 'backup.json'), 'utf8'));
+    const m = JSON.parse(fs.readFileSync(path.join(newestBackup(ws, 'claude').dir, 'backup.json'), 'utf8'));
     const rec = JSON.parse(fs.readFileSync(path.join(hb, '.qorlogic-installed.json'), 'utf8'));
     assert.deepEqual(m.files.filter((f) => f.rel !== '.qorlogic-installed.json').map((f) => f.sha256).sort(), rec.files.map((f) => f.sha256).sort());
   }
@@ -160,9 +165,9 @@ test('T2.8 installHost and ingest back up receipt-listed files before the instal
 test('T2.8 a backup write failure returns skill-backup-failed and spawns nothing', async () => {
   const ws = fresh('bkfail');
   receipt(ws, 'claude', { [SKILL]: '# v1' });
-  write(path.join(ws, '.failsafe', 'backups'), 'a file where the folder belongs');
   const { ing, calls } = await ingestorFor(ws);
-  const r = await ing.installHost('claude', 'repo');
+  const realOpen = fs.openSync; fs.openSync = (f, flags, ...r) => { if (flags === 'wx') throw Object.assign(new Error('injected'), { code: 'EIO' }); return realOpen(f, flags, ...r); };
+  const r = await ing.installHost('claude', 'repo').finally(() => { fs.openSync = realOpen; }); // an injected write fault after authorization
   assert.equal(r.error, 'skill-backup-failed');
   assert.equal(calls.length, 0);
 });
@@ -172,18 +177,16 @@ test('T2.8 restoreSkills reproduces the original bytes only after the modal conf
   const hb = receipt(ws, 'claude', { [SKILL]: '# original' });
   assert.equal(backupReceiptFiles(ws, 'claude').ok, true);
   fs.writeFileSync(path.join(hb, ...SKILL.split('/')), '# replaced by install');
-  vscodeStub.workspace.workspaceFolders = [{ uri: { fsPath: ws } }];
-  confirmAnswer = undefined;
+  vscodeStub.workspace.workspaceFolders = [{ uri: { fsPath: ws } }]; confirmAnswer = undefined;
   const before = treeHash(hb);
-  const evaluated = []; // LD5: a recording all-ALLOW RestoreGate, cleared afterwards
-  setEmbeddedRestoreGate({ evaluateAction: async (a) => { evaluated.push(a.targetPath); return { status: 'ALLOW', reason: 'ok', intentId: 'i' }; }, getActiveIntentId: async () => 'i' });
+  const evaluated = []; setEmbeddedWriteGate(allowGate(evaluated)); // LD5: a recording all-ALLOW WriteGate, cleared afterwards
   try {
     await restoreSkillsCommand();
     assert.equal(treeHash(hb), before, 'declined: nothing written');
     assert.equal(evaluated.length, 0, 'declined: nothing evaluated');
     confirmAnswer = 'Restore';
     await restoreSkillsCommand();
-  } finally { setEmbeddedRestoreGate(undefined); }
+  } finally { setEmbeddedWriteGate(undefined); }
   assert.equal(evaluated.length, 2, 'the skill and the receipt were each evaluated');
   assert.equal(fs.readFileSync(path.join(hb, ...SKILL.split('/')), 'utf8'), '# original');
 });
@@ -238,12 +241,9 @@ test('T2.8 restore refuses hostile or oversized backups and leaves the host dire
     const ws = fresh('rt');
     const hb = receipt(ws, 'claude', { [SKILL]: '# original' });
     const b = backupReceiptFiles(ws, 'claude');
-    const mf = path.join(b.dir, 'backup.json');
-    const m = JSON.parse(fs.readFileSync(mf, 'utf8'));
-    fn(m, b.dir, hb);
-    fs.writeFileSync(mf, JSON.stringify(m));
-    const before = treeHash(hb);
-    const r = restoreBackup(ws, 'claude', b.dir);
+    const mf = path.join(b.dir, 'backup.json'); const m = JSON.parse(fs.readFileSync(mf, 'utf8'));
+    fn(m, b.dir, hb); fs.writeFileSync(mf, JSON.stringify(m));
+    const before = treeHash(hb); const r = restoreAll(ws, 'claude', b.dir);
     assert.equal(r.error, `skill-restore-refused:${EXPECT[name]}`, name);
     assert.equal(treeHash(hb), before, `${name}: host directory unchanged`);
   }

@@ -22,6 +22,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { removeTempTree } = require('../shared/removeTempTree.cjs');
+const { variantRoot, ALLOW_GATE } = require('./embeddedRuntimeFixtures.cjs'); // LD15 variant manifests; LD14 the ingestor's fifth argument
 const { spawnSync } = require('child_process');
 
 const EXT = path.resolve(__dirname, '..', '..', '..');
@@ -78,7 +79,7 @@ const output = { appendLine() {} };
 const recorded = [];
 /** #463 PR-2: an activation spawner over a real interpreter standing in for the embedded one. */
 function realSpawner() {
-  const runtime = { root: path.dirname(PY), command: PY, launcherDir: path.join(path.dirname(PY), 'launchers'), python: '3.x', qorLogic: '0.176.1', target: 'test' };
+  const runtime = { root: variantRoot(fs.mkdtempSync(path.join(base, 'vrt-'))), command: PY, launcherDir: path.join(path.dirname(PY), 'launchers'), python: '3.x', qorLogic: '0.176.1', target: 'test' };
   const readiness = createRuntimeReadiness();
   readiness.fromResolution({ ok: true, version: runtime.qorLogic });
   const inner = createEmbeddedRun(runtime, readiness);
@@ -97,7 +98,7 @@ test('T11 precondition: a real Python 3.11+ is available and -m from the workspa
 test('T11: QorLogicSkillIngestor.installHost never imports from the workspace', async () => {
   clearMarks();
   recorded.length = 0;
-  const ing = new QorLogicSkillIngestor(ws, realSpawner(), async () => {}, output);
+  const ing = new QorLogicSkillIngestor(ws, realSpawner(), async () => {}, output, () => ALLOW_GATE);
   await ing.installHost('claude', 'repo');
   assert.deepEqual(marks(), []);
   assert.ok(recorded.length >= 1 && recorded.every(guarded), `embedded argv: ${JSON.stringify(recorded)}`);
@@ -115,7 +116,7 @@ test('T11: QorScriptInvoker.invoke never imports from the workspace', async () =
 test('T11: the Console skill-enumeration runner never imports from the workspace', async () => {
   clearMarks();
   recorded.length = 0;
-  await runQorlogicCli(realSpawner(), ws, ['--version']);
+  await runQorlogicCli(realSpawner(), ws, ['list']);
   assert.deepEqual(marks(), []);
   assert.ok(recorded.length === 1 && guarded(recorded[0]), JSON.stringify(recorded));
 });

@@ -9,12 +9,13 @@ import {
   type QorLogicHost,
 } from '../../qorlogic/QorLogicSkillIngestor';
 import type { EmbeddedSpawner } from '../../qorlogic/embeddedRun';
-import { fakeSpawner } from './fakeEmbeddedSpawner';
+import { allowGate, fakeSpawner, variantRuntime } from './fakeEmbeddedSpawner';
 
-/** #463 PR-2 (LD2): the ingestor spawns only through the activation's spawner. */
+/** #463 PR-2 (LD2, LD15): the activation's spawner, over a runtime whose variant manifests list the files these tests install. */
 function spawnerOf(run: InstallerRun, opts: { unavailable?: boolean } = {}): EmbeddedSpawner {
-  return fakeSpawner(run, opts).spawner;
+  return fakeSpawner(run, { ...opts, runtime: variantRuntime(`${tmpDir}-rt`, ['skills/qor-audit/SKILL.md', 'skills/log-decision.md', 'agents/agent-architect.md']) }).spawner;
 }
+const ALLOW = () => allowGate; // LD14: the all-ALLOW fifth argument
 
 interface RecordedRun {
   cmd: string;
@@ -81,11 +82,11 @@ function fakeInstallRecord(host: string, base: string, files: string[]): void {
 suite('QorLogicSkillIngestor: command dispatch', function () {
   this.timeout(10000);
   setup(() => { tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ingestor-')); });
-  teardown(() => { try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch { /* */ } });
+  teardown(() => { for (const d of [tmpDir, `${tmpDir}-rt`]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* */ } } });
 
   test('#463: empty or unknown host input refuses before any spawn or backup', async () => {
     const { run, calls } = makeRun(() => ok());
-    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel);
+    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel, ALLOW);
     for (const hosts of [[], ['__proto__'], ['claude', 'claude']] as QorLogicHost[][]) {
       const result = await ingestor.ingest({ hosts, scope: 'repo' });
       assert.equal(result.ok, false);
@@ -99,7 +100,7 @@ suite('QorLogicSkillIngestor: command dispatch', function () {
 
   test('#463: explicit subset and [] refuse direct installHost with zero spawns', async () => {
     const { run, calls } = makeRun(() => ok());
-    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel);
+    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel, ALLOW);
     for (const selection of [['qor-audit'], []]) {
       const result = await ingestor.installHost('claude', 'repo', selection);
       assert.equal(result.ok, false);
@@ -113,7 +114,7 @@ suite('QorLogicSkillIngestor: command dispatch', function () {
 
   test('#463: direct single-host positive stdout but no receipt is a failure', async () => {
     const { run, calls } = makeRun(() => ok('Installed 1 files to claude\n'));
-    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel);
+    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel, ALLOW);
     const outcome = await ingestor.installHost('claude', 'repo');
     assert.equal(outcome.ok, false);
     if (!outcome.ok) assert.equal(outcome.error, 'install-receipt-missing');
@@ -123,7 +124,7 @@ suite('QorLogicSkillIngestor: command dispatch', function () {
   test('#463: direct host stale receipt with no positive CLI output is refused', async () => {
     fakeInstallRecord('claude', '.claude', ['skills/qor-audit/SKILL.md']);
     const { run, calls } = makeRun(() => ok(''));
-    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel);
+    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel, ALLOW);
     const out = await ingestor.installHost('claude', 'repo');
     assert.equal(out.ok, false);
     if (!out.ok) assert.equal(out.error, 'install-confirmation-missing-or-invalid');
@@ -133,7 +134,7 @@ suite('QorLogicSkillIngestor: command dispatch', function () {
   test('#463: direct host confirmed file count must match hashed receipt', async () => {
     fakeInstallRecord('claude', '.claude', ['skills/qor-audit/SKILL.md']);
     const { run, calls } = makeRun(() => ok('Installed 2 files to claude\n'));
-    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel);
+    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel, ALLOW);
     const out = await ingestor.installHost('claude', 'repo');
     assert.equal(out.ok, false);
     if (!out.ok) assert.equal(out.error, 'install-output-receipt-count-mismatch');
@@ -142,7 +143,7 @@ suite('QorLogicSkillIngestor: command dispatch', function () {
 
   test('#463: direct global-scope request cannot run the CLI or inspect credentials', async () => {
     const { run, calls } = makeRun(() => ok());
-    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel);
+    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel, ALLOW);
     const outcome = await ingestor.installHost('claude', 'global');
     assert.equal(outcome.ok, false);
     if (!outcome.ok) assert.equal(outcome.error, 'global-scope-receipt-unverified');
@@ -152,7 +153,7 @@ suite('QorLogicSkillIngestor: command dispatch', function () {
   test('invokes <embedded python> -I -B -X utf8 -m qor.cli install --host claude --scope repo', async () => {
     const { run, calls } = makeRun(() => ok());
     const spawner = spawnerOf(run);
-    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawner, async () => undefined, sinkChannel);
+    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawner, async () => undefined, sinkChannel, ALLOW);
 
     await ingestor.ingest({ hosts: ['claude'], scope: 'repo' });
 
@@ -163,7 +164,7 @@ suite('QorLogicSkillIngestor: command dispatch', function () {
 
   test('runs both hosts sequentially', async () => {
     const { run, calls } = makeRun(() => ok());
-    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel);
+    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel, ALLOW);
 
     await ingestor.ingest({ hosts: ['claude', 'codex'], scope: 'repo' });
 
@@ -176,7 +177,7 @@ suite('QorLogicSkillIngestor: command dispatch', function () {
       if (call.args.includes('claude')) return fail('claude broke');
       return ok('Installed 1 files to codex\n');
     });
-    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel);
+    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel, ALLOW);
 
     const result = await ingestor.ingest({ hosts: ['claude', 'codex'], scope: 'repo' });
 
@@ -190,7 +191,7 @@ suite('QorLogicSkillIngestor: command dispatch', function () {
 
   test('passes QORLOGIC_PROJECT_DIR env and cwd=workspaceRoot', async () => {
     const { run, calls } = makeRun(() => ok());
-    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel);
+    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel, ALLOW);
 
     await ingestor.ingest({ hosts: ['claude'], scope: 'repo' });
 
@@ -200,7 +201,7 @@ suite('QorLogicSkillIngestor: command dispatch', function () {
 
   test('honors scope=global', async () => {
     const { run, calls } = makeRun(() => ok());
-    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel);
+    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel, ALLOW);
 
     const out = await ingestor.ingest({ hosts: ['claude'], scope: 'global' });
     assert.equal(out.ok, false);
@@ -212,13 +213,13 @@ suite('QorLogicSkillIngestor: command dispatch', function () {
 suite('QorLogicSkillIngestor: install record (canonical truth)', function () {
   this.timeout(10000);
   setup(() => { tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ingestor-')); });
-  teardown(() => { try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch { /* */ } });
+  teardown(() => { for (const d of [tmpDir, `${tmpDir}-rt`]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* */ } } });
 
 
   test('reports skillCount + destinations from the install record after successful CLI run', async () => {
     fakeInstallRecord('claude', '.claude', ['skills/qor-audit/SKILL.md', 'skills/log-decision.md', 'agents/agent-architect.md']);
     const { run } = makeRun(() => ok('Installed 3 files to claude\n'));
-    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel);
+    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel, ALLOW);
 
     const result = await ingestor.ingest({ hosts: ['claude'], scope: 'repo' });
 
@@ -237,7 +238,7 @@ suite('QorLogicSkillIngestor: install record (canonical truth)', function () {
   test('#463: stale valid receipt cannot substitute for a new install confirmation', async () => {
     fakeInstallRecord('claude', '.claude', ['skills/qor-audit/SKILL.md']);
     const { run } = makeRun(() => ok(''));
-    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel);
+    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel, ALLOW);
     const result = await ingestor.ingest({ hosts: ['claude'], scope: 'repo' });
     assert.equal(result.ok, false);
     assert.deepEqual(result.installedHosts, []);
@@ -247,7 +248,7 @@ suite('QorLogicSkillIngestor: install record (canonical truth)', function () {
   test('#463: reported host write count must equal verified receipt count', async () => {
     fakeInstallRecord('claude', '.claude', ['skills/qor-audit/SKILL.md']);
     const { run } = makeRun(() => ok('Installed 2 files to claude\n'));
-    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel);
+    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel, ALLOW);
     const result = await ingestor.ingest({ hosts: ['claude'], scope: 'repo' });
     assert.equal(result.ok, false);
     assert.deepEqual(result.installedHosts, []);
@@ -261,7 +262,7 @@ suite('QorLogicSkillIngestor: install record (canonical truth)', function () {
     fs.writeFileSync(path.join(ws, '.claude', 'skills', 'user-custom-skill', 'SKILL.md'), '# user-owned');
     fakeInstallRecord('claude', '.claude', ['skills/qor-audit/SKILL.md']);
     const { run } = makeRun(() => ok('Installed 1 files to claude\n'));
-    const ingestor = new QorLogicSkillIngestor(ws, spawnerOf(run), async () => undefined, sinkChannel);
+    const ingestor = new QorLogicSkillIngestor(ws, spawnerOf(run), async () => undefined, sinkChannel, ALLOW);
 
     await ingestor.ingest({ hosts: ['claude'], scope: 'repo' });
 
@@ -276,7 +277,7 @@ suite('QorLogicSkillIngestor: install record (canonical truth)', function () {
   test('returns hostStatuses[].installed=false when install record is absent', async () => {
     // CLI reports a positive write but creates no receipt on disk.
     const { run } = makeRun(() => ok('Installed 1 files to claude\n'));
-    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel);
+    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => undefined, sinkChannel, ALLOW);
 
     const result = await ingestor.ingest({ hosts: ['claude'], scope: 'repo' });
 
@@ -290,12 +291,12 @@ suite('QorLogicSkillIngestor: install record (canonical truth)', function () {
 suite('QorLogicSkillIngestor: rescan + prerequisites', function () {
   this.timeout(10000);
   setup(() => { tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ingestor-')); });
-  teardown(() => { try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch { /* */ } });
+  teardown(() => { for (const d of [tmpDir, `${tmpDir}-rt`]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* */ } } });
 
   test('calls rescan exactly once after all hosts complete', async () => {
     const { run } = makeRun(() => ok());
     let rescanCount = 0;
-    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => { rescanCount += 1; }, sinkChannel);
+    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => { rescanCount += 1; }, sinkChannel, ALLOW);
 
     await ingestor.ingest({ hosts: ['claude', 'codex'], scope: 'repo' });
 
@@ -305,7 +306,7 @@ suite('QorLogicSkillIngestor: rescan + prerequisites', function () {
   test('rescan is called even when all hosts fail', async () => {
     const { run } = makeRun(() => fail());
     let rescanCount = 0;
-    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => { rescanCount += 1; }, sinkChannel);
+    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run), async () => { rescanCount += 1; }, sinkChannel, ALLOW);
 
     await ingestor.ingest({ hosts: ['claude'], scope: 'repo' });
 
@@ -314,7 +315,7 @@ suite('QorLogicSkillIngestor: rescan + prerequisites', function () {
 
   test('an unavailable embedded runtime never spawns, backs up or writes skills', async () => {
     const { run, calls } = makeRun(() => ok());
-    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run, { unavailable: true }), async () => undefined, sinkChannel);
+    const ingestor = new QorLogicSkillIngestor(withTmpDir(), spawnerOf(run, { unavailable: true }), async () => undefined, sinkChannel, ALLOW);
     const outcome = await ingestor.ingest({ hosts: ['claude', 'codex'], scope: 'repo' });
     assert.equal(outcome.ok, false);
     assert.deepEqual(outcome.failures.map((f) => f.error), [

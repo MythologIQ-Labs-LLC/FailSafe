@@ -40,4 +40,18 @@ function makeRuntime(opts = {}) {
   return { ext, root, manifest, interp };
 }
 
-module.exports = { makeRuntime, hostTargetFor, EXT };
+/** #463 PR-2 (LD15): a runtime root (non-win32 layout) whose variant manifest for each host lists `files`, each present. */
+function variantRoot(root, files = ['skills/a/SKILL.md'], hosts = ['claude', 'codex']) {
+  for (const h of hosts) {
+    const v = path.join(root, 'lib', 'python3.11', 'site-packages', 'qor', 'dist', 'variants', h);
+    for (const rel of files) { fs.mkdirSync(path.dirname(path.join(v, rel)), { recursive: true }); fs.writeFileSync(path.join(v, rel), `# ${rel}
+`); }
+    fs.writeFileSync(path.join(v, 'manifest.json'), JSON.stringify({ files: files.map((r) => ({ install_rel_path: r })) }));
+  }
+  return root;
+}
+
+/** #463 PR-2 (LD14): an all-ALLOW write gate, the ingestor's fifth argument in fixtures that exercise spawning, not authorization. */
+const ALLOW_GATE = { evaluateAction: async () => ({ status: 'ALLOW' }), getActiveIntentId: async () => null };
+
+module.exports = { makeRuntime, hostTargetFor, variantRoot, ALLOW_GATE, EXT };

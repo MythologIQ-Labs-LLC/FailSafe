@@ -9,7 +9,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { makeRuntime, EXT } = require('./embeddedRuntimeFixtures.cjs');
+const { makeRuntime, variantRoot, ALLOW_GATE, EXT } = require('./embeddedRuntimeFixtures.cjs'); // PR-2: LD15 variant manifests, LD14 the ingestor's fifth argument
 const { removeTempTree } = require('../shared/removeTempTree.cjs');
 
 const OUT = path.join(EXT, 'out', 'qorlogic');
@@ -132,16 +132,16 @@ function tempWs() { const ws = fs.mkdtempSync(path.join(os.tmpdir(), 'fs-ert-ws-
 async function everySite(spawner, ws) {
   return {
     invoke: await new QorScriptInvoker(spawner).invoke({ module: 'secret_scanner', args: [], cwd: ws }),
-    ingest: await new QorLogicSkillIngestor(ws, spawner, async () => {}, output).ingest({ hosts: ['claude', 'codex'], scope: 'repo' }),
-    installHost: await new QorLogicSkillIngestor(ws, spawner, async () => {}, output).installHost('claude', 'repo'),
-    cli: await runQorlogicCli(spawner, ws, ['--version']),
+    ingest: await new QorLogicSkillIngestor(ws, spawner, async () => {}, output, () => ALLOW_GATE).ingest({ hosts: ['claude', 'codex'], scope: 'repo' }),
+    installHost: await new QorLogicSkillIngestor(ws, spawner, async () => {}, output, () => ALLOW_GATE).installHost('claude', 'repo'),
+    cli: await runQorlogicCli(spawner, ws, ['list']),
     genome: await loadShadowGenome({ enabled: true, spawner }),
   };
 }
 
 test('T2.4 every spawn site passes the embedded argv; the spawn env is isolated', async () => {
   const ws = tempWs();
-  const rt = fakeRuntime();
+  const rt = { ...fakeRuntime(), root: variantRoot(tempWs()) };
   const { spawner, calls } = recordingSpawner(rt, verifiedReadiness());
   await everySite(spawner, ws);
   assert.equal(calls.length, 6, 'invoker, two ingest hosts, installHost, cli, genome');

@@ -1,20 +1,19 @@
 /**
- * #463 PR-2 (LD5, V8, V12): back up the receipt-listed skill files before a
- * consented install, and restore them only after verifying everything.
- * Containment reuses the receipt verifier's rule (`within`, `loadReceipt` and
- * its bounds). Backups live under `.failsafe/backups/qor-skills/<host>/<ts>/`
- * inside the workspace; `manifestSha256` detects corruption only, so restore's
- * defenses are containment in the workspace's own host root, the digest and
- * exact-set check of every stored file, the bounds and the user's confirmation.
+ * #463 PR-2 (LD5, V8, V12; LD16, LD18 S5, S6): the restore half of skill backups (the backup half is
+ * `skillBackupPlan.ts`). Backups live under `.failsafe/backups/qor-skills/<host>/<ts>/` inside the workspace;
+ * `manifestSha256` detects corruption only, so restore's defenses are the containment primitive on the backup
+ * chain (S6) and on every destination under the raw host base (S5), the digest and exact-set check of every
+ * stored file, the bounds, the user's confirmation and the evaluated destination set (LD14).
  */
 
 import { createHash, randomBytes } from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
 import { HOST_INSTALL_LAYOUTS, type QorLogicHost } from './hostLayouts';
-import { loadReceipt, within, MAX_FILES, MAX_FILE_BYTES, MAX_TOTAL_BYTES } from './qorHostReceiptVerify';
-import { makeDirs, mkdirOne, realDirChain, removeIfPresent, writeExclusive } from './skillBackupFs';
-import type { RestoreDestination } from './restoreAuthorization';
+import { MAX_FILES, MAX_FILE_BYTES, MAX_TOTAL_BYTES } from './qorHostReceiptVerify';
+import { checkContained, siteCode, type CodeTable } from './containment';
+import { makeDirs, removeIfPresent, writeExclusive } from './skillBackupFs';
+import { sameDestinationSet, type WriteDestination } from './writeAuthorization';
 
 export interface BackupEntry { rel: string; size: number; sha256: string }
 export interface BackupManifest { host: string; base: string; files: BackupEntry[]; manifestSha256: string }
@@ -24,76 +23,18 @@ export type RestoreResult = { ok: true; restored: number } | { ok: false; error:
 const BACKUP_JSON_MAX = 1024 * 1024;
 const TS = /^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z$/;
 const sha = (b: Buffer): string => createHash('sha256').update(b).digest('hex');
-const manifestDigest = (files: BackupEntry[]): string =>
+export const manifestDigest = (files: BackupEntry[]): string =>
   sha(Buffer.from(JSON.stringify(files.map((f) => ({ rel: f.rel, size: f.size, sha256: f.sha256 })))));
+
+/** LD18 reason-to-code tables: S6 backup directory, S6 stored file, S5 destination. */
+const S6_DIR: CodeTable = { 'link-in-chain': 'backup-dir-linked', 'not-a-directory': 'backup-dir-linked', 'outside-root': 'backup-dir-redirected', redirected: 'backup-dir-redirected' };
+const S6_FILE: CodeTable = { ...S6_DIR, 'not-a-file': 'stored-not-a-file', hardlinked: 'stored-hardlinked' };
+const S5: CodeTable = { 'link-in-chain': 'destination-parent-linked', 'not-a-directory': 'destination-parent-linked', 'not-a-file': 'destination-not-a-file',
+  hardlinked: 'destination-hardlinked', 'outside-root': 'destination-outside-host-root', redirected: 'destination-outside-host-root' };
+const wsRel = (ws: string, p: string): string => path.relative(ws, p).split(path.sep).join('/');
 
 export function backupsRoot(workspaceRoot: string, host: string): string {
   return path.join(workspaceRoot, '.failsafe', 'backups', 'qor-skills', host);
-}
-
-function hostRootFor(workspaceRoot: string, host: QorLogicHost): string | undefined {
-  try {
-    const root = fs.realpathSync(path.join(workspaceRoot, HOST_INSTALL_LAYOUTS[host].base));
-    return within(fs.realpathSync(workspaceRoot), root) ? root : undefined;
-  } catch { return undefined; }
-}
-
-/** Check one receipt-listed source; returns its entry, 'skip' when absent, or a refusal reason. */
-function checkSource(p: unknown, base: string, total: number): BackupEntry | 'skip' | string {
-  if (typeof p !== 'string' || !path.isAbsolute(p)) return 'not-absolute';
-  if (!fs.existsSync(p)) return 'skip';
-  const st = fs.lstatSync(p);
-  if (st.isSymbolicLink() || !st.isFile()) return 'not-a-regular-file';
-  if (!within(base, fs.realpathSync(p))) return 'outside-host-root';
-  if (st.size > MAX_FILE_BYTES || total + st.size > MAX_TOTAL_BYTES) return 'too-large';
-  return { rel: path.relative(base, fs.realpathSync(p)).split(path.sep).join('/'), size: st.size, sha256: '' };
-}
-
-/** LD5: copy the receipt-listed files before an install; refuse on any hostile entry. */
-export function backupReceiptFiles(workspaceRoot: string, host: QorLogicHost, now: Date = new Date()): BackupResult {
-  const layout = HOST_INSTALL_LAYOUTS[host];
-  if (!layout || !fs.existsSync(path.join(workspaceRoot, layout.recordPath))) return { ok: true, skipped: [] };
-  const loaded = loadReceipt(workspaceRoot, layout.base, path.join(workspaceRoot, layout.recordPath));
-  if (!loaded.ok) return loaded.error === 'install-receipt-missing' ? { ok: true, skipped: [] } : { ok: false, error: 'skill-backup-refused:receipt-unreadable' };
-  const listed = loaded.record?.files ?? [];
-  if (listed.length + 1 > MAX_FILES) return { ok: false, error: 'skill-backup-refused:too-many-files' }; // +1: the receipt
-  const files: BackupEntry[] = [];
-  const skipped: string[] = [];
-  let total = 0;
-  for (const item of listed) {
-    const r = checkSource(item?.path, loaded.base, total);
-    if (r === 'skip') { skipped.push(String(item.path)); continue; }
-    if (typeof r === 'string') return { ok: false, error: `skill-backup-refused:${r}` };
-    total += r.size;
-    files.push(r);
-  }
-  const rec = files.length > 0 ? checkSource(path.resolve(workspaceRoot, layout.recordPath), loaded.base, total) : 'skip';
-  if (typeof rec === 'string' && rec !== 'skip') return { ok: false, error: `skill-backup-refused:receipt-${rec}` };
-  if (typeof rec !== 'string') files.push(rec); // the receipt last, so restore writes it after every skill file
-  return writeBackup(workspaceRoot, host, layout.base, loaded.base, files, skipped, now);
-}
-
-function writeBackup(
-  workspaceRoot: string, host: string, layoutBase: string, base: string,
-  files: BackupEntry[], skipped: string[], now: Date,
-): BackupResult {
-  if (files.length === 0) return { ok: true, skipped };
-  const root = backupsRoot(workspaceRoot, host);
-  const dir = path.join(root, now.toISOString().replace(/[:.]/g, '-'));
-  try {
-    if (!makeDirs(workspaceRoot, path.relative(workspaceRoot, root)) || !realDirChain(workspaceRoot, root)) return { ok: false, error: 'skill-backup-failed' };
-    if (!mkdirOne(dir)) return { ok: false, error: 'skill-backup-refused:exists' }; // a fresh directory only, never one planted in advance
-    const fresh = new Set([dir]);
-    for (const f of files) {
-      const data = fs.readFileSync(path.join(base, ...f.rel.split('/')));
-      f.sha256 = sha(data);
-      if (!makeDirs(dir, path.posix.dirname(f.rel), fresh)) return { ok: false, error: 'skill-backup-refused:nested-path-exists' };
-      if (writeExclusive(path.join(dir, ...f.rel.split('/')), data)) return { ok: false, error: 'skill-backup-failed' };
-    }
-    const manifest: BackupManifest = { host, base: layoutBase, files, manifestSha256: manifestDigest(files) };
-    if (writeExclusive(path.join(dir, 'backup.json'), Buffer.from(JSON.stringify(manifest, null, 1)))) return { ok: false, error: 'skill-backup-failed' };
-    return { ok: true, dir, skipped };
-  } catch { return { ok: false, error: 'skill-backup-failed' }; }
 }
 
 /** The newest backup for a host: its directory, timestamp and file count. */
@@ -120,24 +61,27 @@ function readManifest(dir: string): BackupManifest | string {
   } catch { return 'manifest-unreadable'; }
 }
 
-function relIsSafe(rel: unknown): rel is string {
+export function relIsSafe(rel: unknown): rel is string {
   return typeof rel === 'string' && rel.length > 0 && !path.isAbsolute(rel) && !/^[A-Za-z]:/.test(rel)
     && !rel.split(/[\\/]/).some((seg) => seg === '..');
 }
 
-/** Shape and bounds of one stored file from `lstat` alone (V12: no byte read); a reason or undefined. */
-function checkStored(dir: string, realDir: string, f: BackupEntry, total: number): string | undefined {
+/** S6 on one stored file, shape and bounds from `lstat` alone (V12: no byte read); its returned path or a reason. */
+function checkStored(ws: string, dir: string, f: BackupEntry, total: number): { path: string } | string {
   if (!relIsSafe(f.rel)) return 'unsafe-path';
-  const stored = path.join(dir, ...f.rel.split('/'));
-  if (!fs.existsSync(stored)) return 'stored-file-missing';
-  const st = fs.lstatSync(stored);
-  if (st.isSymbolicLink() || !st.isFile()) return 'stored-not-a-file';
-  if (st.size > MAX_FILE_BYTES || total + st.size > MAX_TOTAL_BYTES) return 'too-large';
-  if (!within(realDir, fs.realpathSync(stored))) return 'stored-outside-backup';
-  return st.size === f.size ? undefined : 'digest-mismatch';
+  const c = checkContained(ws, path.join(dir, ...f.rel.split('/')), 'file', dir);
+  if (!c.ok) return siteCode(S6_FILE, c.reason, f.rel, c.onDisk);
+  if (!c.exists || !c.identity) return 'stored-file-missing';
+  const size = Number(c.identity.size);
+  if (size > MAX_FILE_BYTES || total + size > MAX_TOTAL_BYTES) return 'too-large';
+  return size === f.size ? { path: c.path } : 'digest-mismatch';
 }
 
-const digestMatches = (dir: string, f: BackupEntry): boolean => sha(fs.readFileSync(path.join(dir, ...f.rel.split('/')))) === f.sha256;
+/** S5 on one destination under the raw host base: a regular file or absent, every parent a real directory inside it. */
+function checkDestination(ws: string, base: string, rel: string): WriteDestination | string {
+  const c = checkContained(ws, path.join(base, ...rel.split('/')), 'file', base);
+  return c.ok ? { path: c.path, exists: c.exists, rel } : siteCode(S5, c.reason, rel, c.onDisk);
+}
 
 function listStored(dir: string, base = dir, out: string[] = []): string[] {
   for (const d of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -148,97 +92,102 @@ function listStored(dir: string, base = dir, out: string[] = []): string[] {
   return out;
 }
 
-/** Destination is a regular file or absent, under a real parent within the host root. */
-function checkDestination(hostRoot: string, rel: string): string | undefined {
-  const dest = path.join(hostRoot, ...rel.split('/'));
-  let parent = path.dirname(dest);
-  while (!fs.existsSync(parent) && within(hostRoot, parent)) parent = path.dirname(parent);
-  const pst = fs.lstatSync(parent);
-  if (pst.isSymbolicLink() || !pst.isDirectory()) return 'destination-parent-linked';
-  const real = fs.realpathSync(parent);
-  if (real !== hostRoot && !within(hostRoot, real)) return 'destination-outside-host-root';
-  if (fs.existsSync(dest)) {
-    const st = fs.lstatSync(dest);
-    if (st.isSymbolicLink() || !st.isFile()) return 'destination-not-a-file';
-  }
-  return undefined;
-}
+interface Verified { m: BackupManifest; base: string; stored: string[]; dests: WriteDestination[] }
 
-function verifyRestore(workspaceRoot: string, host: QorLogicHost, dir: string): { hostRoot: string; m: BackupManifest } | string {
-  const hostRoot = hostRootFor(workspaceRoot, host);
-  if (!hostRoot) return 'host-root-unresolved';
-  if (!realDirChain(workspaceRoot, dir) || !fs.existsSync(dir)) return 'backup-dir-linked';
-  const m = readManifest(dir);
+/** S6 on the backup directory, then the `backup.json` checks; the manifest and the directory's returned path, or a reason. */
+function verifyManifest(ws: string, host: QorLogicHost, dir: string): { m: BackupManifest; dir: string } | string {
+  const d = checkContained(ws, dir, 'dir', backupsRoot(ws, host));
+  if (!d.ok) return siteCode(S6_DIR, d.reason, wsRel(ws, dir), d.onDisk);
+  if (!d.exists) return 'backup-dir-linked';
+  const m = readManifest(d.path);
   if (typeof m === 'string') return m;
   if (m.base !== HOST_INSTALL_LAYOUTS[host].base) return 'base-mismatch';
   if (m.files.length > MAX_FILES) return 'too-many-files';
   if (m.manifestSha256 !== manifestDigest(m.files)) return 'manifest-digest-mismatch';
-  const realDir = fs.realpathSync(dir);
+  return { m, dir: d.path };
+}
+
+/** R3: per file `relIsSafe`, S6 stored file, S5 destination; then the stored-set check and every digest. */
+function verifyRestore(ws: string, host: QorLogicHost, dir: string): Verified | string {
+  const checked = verifyManifest(ws, host, dir);
+  if (typeof checked === 'string') return checked;
+  const { m } = checked;
+  const out: Verified = { m, base: path.join(ws, HOST_INSTALL_LAYOUTS[host].base), stored: [], dests: [] };
   let total = 0;
   for (const f of m.files) {
-    const bad = checkStored(dir, realDir, f, total) ?? checkDestination(hostRoot, f.rel);
-    if (bad) return bad;
-    total += f.size;
+    const st = checkStored(ws, checked.dir, f, total);
+    if (typeof st === 'string') return st;
+    const dest = checkDestination(ws, out.base, f.rel);
+    if (typeof dest === 'string') return dest;
+    total += f.size; out.stored.push(st.path); out.dests.push(dest);
   }
   const listed = new Set(m.files.map((f) => f.rel));
-  if (listStored(dir).some((r) => r !== 'backup.json' && !listed.has(r))) return 'stored-file-not-listed';
-  return m.files.every((f) => digestMatches(dir, f)) ? { hostRoot, m } : 'digest-mismatch';
+  if (listStored(checked.dir).some((r) => r !== 'backup.json' && !listed.has(r))) return 'stored-file-not-listed';
+  return out.stored.every((p, i) => sha(fs.readFileSync(p)) === m.files[i].sha256) ? out : 'digest-mismatch';
 }
 
-/** Test seam: the temp-name suffix source (default: 96 random bits); `authorized`: the evaluated destination set. */
-export interface RestoreOptions { tempSuffix?: () => string; authorized?: ReadonlySet<string> }
-export type RestorePlan = { ok: true; destinations: RestoreDestination[] } | { ok: false; error: string };
+/** Test seams: the temp-name suffix source (default: 96 random bits) and a hook after each level made (N84). */
+export interface RestoreOptions { tempSuffix?: () => string; authorized: ReadonlySet<string>; onAfterMkdir?: (dir: string) => void }
+export type RestorePlan = { ok: true; destinations: WriteDestination[] } | { ok: false; error: string };
 const randomSuffix = (): string => randomBytes(12).toString('hex');
 
-function verifiedRestore(workspaceRoot: string, host: QorLogicHost, dir: string): { hostRoot: string; m: BackupManifest } | string {
+function verifiedRestore(workspaceRoot: string, host: QorLogicHost, dir: string): Verified | string {
   try { return verifyRestore(workspaceRoot, host, dir); } catch { return 'unreadable'; }
 }
-
-const destinationsOf = (hostRoot: string, m: BackupManifest): RestoreDestination[] => m.files.map((f) => {
-  const dest = path.join(hostRoot, ...f.rel.split('/'));
-  return { path: dest, exists: fs.existsSync(dest), rel: f.rel };
-});
-
-/** The re-verified destination set must equal the evaluated set (it may not change between authorization and write). */
-const sameSet = (authorized: ReadonlySet<string>, dests: RestoreDestination[]): boolean =>
-  new Set(dests.map((d) => d.path)).size === authorized.size && dests.every((d) => authorized.has(d.path));
 
 /** LD5 Restore authorization: verify (no write) and list each absolute destination in manifest order. */
 export function planRestore(workspaceRoot: string, host: QorLogicHost, dir: string): RestorePlan {
   const checked = verifiedRestore(workspaceRoot, host, dir);
   if (typeof checked === 'string') return { ok: false, error: `skill-restore-refused:${checked}` };
-  return { ok: true, destinations: destinationsOf(checked.hostRoot, checked.m) };
+  return { ok: true, destinations: checked.dests };
 }
 
 /**
- * Restore a backup after verifying everything; writes nothing on any refusal.
+ * Restore exactly the authorized set after re-verifying everything; writes nothing on any refusal.
  * The receipt is the manifest's last entry, so it is restored after every skill file.
  */
-export function restoreBackup(workspaceRoot: string, host: QorLogicHost, dir: string, opts: RestoreOptions = {}): RestoreResult {
+export function restoreBackup(workspaceRoot: string, host: QorLogicHost, dir: string, opts?: RestoreOptions): RestoreResult {
+  if (!(opts?.authorized instanceof Set)) return { ok: false, error: 'skill-restore-refused:unauthorized-destination' };
   const checked = verifiedRestore(workspaceRoot, host, dir);
   if (typeof checked === 'string') return { ok: false, error: `skill-restore-refused:${checked}` };
-  const { hostRoot, m } = checked;
-  if (opts.authorized && !sameSet(opts.authorized, destinationsOf(hostRoot, m))) return { ok: false, error: 'skill-restore-refused:unauthorized-destination' };
+  if (!sameDestinationSet(opts.authorized, checked.dests.map((d) => d.path))) return { ok: false, error: 'skill-restore-refused:unauthorized-destination' };
   const suffix = opts.tempSuffix ?? randomSuffix;
-  for (const [i, f] of m.files.entries()) {
-    const bad = writeRestored(hostRoot, dir, f, suffix());
-    if (bad) return { ok: false, error: `skill-restore-failed:${bad}:${f.rel} (${i} of ${m.files.length} restored)` };
+  for (const [i, f] of checked.m.files.entries()) {
+    const target = { ws: workspaceRoot, base: checked.base, dest: checked.dests[i].path, stored: checked.stored[i] };
+    const bad = writeRestored(target, f, suffix(), opts.onAfterMkdir);
+    if (bad && typeof bad !== 'string') return { ok: false, error: `skill-restore-refused:${bad.refused}` };
+    if (bad) return { ok: false, error: `skill-restore-failed:${bad}:${f.rel} (${i} of ${checked.m.files.length} restored)` };
   }
-  return { ok: true, restored: m.files.length };
+  return { ok: true, restored: checked.m.files.length };
 }
 
-/** LD5: exclusive temp file, rename, refuse a linked result, then re-hash against the manifest digest. */
-function writeRestored(hostRoot: string, dir: string, f: BackupEntry, suffix: string): string | undefined {
-  const dest = path.join(hostRoot, ...f.rel.split('/'));
-  const tmp = `${dest}.failsafe-restore-${suffix}`;
-  try { if (!makeDirs(hostRoot, path.posix.dirname(f.rel))) return 'destination-parent-linked'; } catch { return 'write-failed'; }
-  const created = writeExclusive(tmp, fs.readFileSync(path.join(dir, ...f.rel.split('/'))));
+interface RestoreTarget { ws: string; base: string; dest: string; stored: string }
+
+/** S5 per level (N84): the level (`dir`) and the destination (`file`, scope the raw host base); a refusal code or undefined. */
+function levelRefusal(t: RestoreTarget, rel: string, dir: string): string | undefined {
+  const lvl = checkContained(t.ws, dir, 'dir');
+  if (!lvl.ok) return siteCode(S5, lvl.reason, rel, lvl.onDisk);
+  const c = checkContained(t.ws, t.dest, 'file', t.base);
+  return c.ok ? undefined : siteCode(S5, c.reason, rel, c.onDisk);
+}
+
+/** LD5: parents one level at a time (each re-checked), exclusive temp file, rename, refuse a linked result, re-hash. */
+function writeRestored(t: RestoreTarget, f: BackupEntry, suffix: string, onAfterMkdir?: (dir: string) => void): string | { refused: string } | undefined {
+  const tmp = `${t.dest}.failsafe-restore-${suffix}`;
+  let refused: string | undefined;
+  const onLevel = (dir: string): boolean => { onAfterMkdir?.(dir); refused = levelRefusal(t, f.rel, dir); return refused === undefined; };
+  try {
+    if (!makeDirs(t.base, path.posix.dirname(f.rel), undefined, onLevel)) return { refused: refused ?? 'destination-parent-linked' };
+    refused = levelRefusal(t, f.rel, path.dirname(t.dest)); // before the temporary file is created
+    if (refused) return { refused };
+  } catch { return 'write-failed'; }
+  const created = writeExclusive(tmp, fs.readFileSync(t.stored));
   if (created === 'temp-exists') return created; // a planted path is left exactly as found
   try {
     if (created) return created;
-    fs.renameSync(tmp, dest);
-    const st = fs.lstatSync(dest);
+    fs.renameSync(tmp, t.dest);
+    const st = fs.lstatSync(t.dest);
     if (st.isSymbolicLink() || !st.isFile()) return 'destination-linked';
-    return sha(fs.readFileSync(dest)) === f.sha256 ? undefined : 'written-digest-mismatch';
+    return sha(fs.readFileSync(t.dest)) === f.sha256 ? undefined : 'written-digest-mismatch';
   } catch { return 'write-failed'; } finally { removeIfPresent(tmp); }
 }

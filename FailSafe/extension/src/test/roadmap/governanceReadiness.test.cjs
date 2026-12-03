@@ -34,7 +34,9 @@ const { createEmbeddedRun } = req('qorlogic', 'embeddedRun.js');
 const { resolveEmbeddedRuntime } = req('qorlogic', 'embeddedRuntime.js');
 const { embeddedRuntimeStatus, collectLegacy } = req('qorlogic', 'embeddedStatus.js');
 const { getQorLogicInstallStatus } = req('qorlogic', 'qorLogicInstallRecord.js');
-const { backupReceiptFiles } = req('qorlogic', 'skillBackups.js');
+const { planBackup, writePlannedBackup } = req('qorlogic', 'skillBackupPlan.js'); const { destinationKey } = req('qorlogic', 'writeAuthorization.js');
+/** LD16 fixture: plan the backup and write exactly its destination set. */
+const backupReceiptFiles = (ws, host) => { const p = planBackup(ws, host); return p.ok && p.plan ? writePlannedBackup(p.plan, new Set(p.plan.destinations.map((d) => destinationKey(d.path)))) : p; };
 const { assembleServiceHubPayload } = req('roadmap', 'services', 'hub-payload-assembler.js');
 const { createSubstrateRunner } = req('extension', 'substrate-command.js');
 const { makeRuntime } = require('../qorlogic/embeddedRuntimeFixtures.cjs');
