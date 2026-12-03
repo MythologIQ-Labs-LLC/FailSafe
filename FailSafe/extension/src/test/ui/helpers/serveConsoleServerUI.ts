@@ -37,6 +37,7 @@ import type {
   TimelineEvent,
 } from "./consoleServerFixtures";
 import type { HubFixture, ShieldEntry } from "./ledgerFixtures";
+import { attachVoicePackFixture } from "./voicePackConsoleFixture";
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { privateNode } = require("../../../../src/test/shared/privateNode.cjs") as { privateNode: (base: string) => string };
@@ -402,15 +403,7 @@ export async function serveConsoleServerUI(
     }));
   }
 
-  const voicePackVersion = fixtures.voicePackVersion ?? '5.2.0';
-  const releaseVoiceTrust = fixtures.voicePackInstalled ? acquireUiVoiceTrust() : () => undefined;
-  const voicePackGlobalStorage = setupVoicePackFixture(workspaceRoot, fixtures, voicePackVersion);
-  if (fixtures.voicePackInstalled) {
-    (server as unknown as { setVoicePackPath: (p: string) => void }).setVoicePackPath(
-      path.join(voicePackGlobalStorage, 'voice-pack'),
-    );
-  }
-  registerVoicePackRouteOnHarness(server, voicePackGlobalStorage, voicePackVersion);
+  const releaseVoiceTrust = attachVoicePackFixture(server, workspaceRoot, fixtures);
 
   const app = (server as unknown as { app: Application }).app;
   // B-EM-4: /api/hub override. ConsoleServer's constructor already registered
@@ -449,111 +442,5 @@ export async function serveConsoleServerUI(
   return Object.assign(controller, {
     themeKey: server.getThemeKey(),
     setTheme: (theme: string) => server.getThemeAuthority().set(theme),
-  });
-}
-
-interface UiVoiceTrust {
-  privatePem: string; publicPem: string; refs: number;
-  restore: () => void;
-}
-let uiVoiceTrust: UiVoiceTrust | undefined;
-function acquireUiVoiceTrust(): () => void {
-  if (!uiVoiceTrust) {
-    const { generateKeyPairSync } = require('crypto') as typeof import('crypto');
-    const pair = generateKeyPairSync('ed25519');
-    const privatePem = pair.privateKey.export({ type: 'pkcs8', format: 'pem' }).toString();
-    const publicPem = pair.publicKey.export({ type: 'spki', format: 'pem' }).toString();
-    const auth = require('../../../voice-pack/publisher-auth') as
-      typeof import('../../../voice-pack/publisher-auth');
-    const old = auth.loadPinnedVoicePublisherKey;
-    (auth as { loadPinnedVoicePublisherKey: () => string })
-      .loadPinnedVoicePublisherKey = () => publicPem;
-    uiVoiceTrust = { privatePem, publicPem, refs: 0, restore: () => {
-      (auth as { loadPinnedVoicePublisherKey: () => string })
-        .loadPinnedVoicePublisherKey = old;
-    } };
-  }
-  uiVoiceTrust.refs++;
-  let finished = false;
-  return () => {
-    if (finished || !uiVoiceTrust) return;
-    finished = true;
-    if (--uiVoiceTrust.refs === 0) {
-      uiVoiceTrust.restore();
-      uiVoiceTrust = undefined;
-    }
-  };
-}
-
-function setupVoicePackFixture(
-  workspaceRoot: string,
-  fixtures: ConsoleServerFixtures,
-  version: string,
-): string {
-  // Per-fixture globalStoragePath sibling to workspaceRoot.
-  const globalStoragePath = path.join(workspaceRoot, '.test-globalStorage');
-  fs.mkdirSync(globalStoragePath, { recursive: true });
-  if (fixtures.voicePackInstalled) {
-    const packDir = path.join(globalStoragePath, 'voice-pack');
-    const { VOICE_ASSETS } = require('../../../voice-pack/safe-archive') as typeof import('../../../voice-pack/safe-archive');
-    const { createHash } = require('crypto') as typeof import('crypto');
-    const sha256: Record<string, string> = {};
-    for (const rel of VOICE_ASSETS) {
-      const asset = path.join(packDir, rel);
-      fs.mkdirSync(path.dirname(asset), { recursive: true });
-      const data = 'STUB-VOICE-ASSET:' + rel;
-      fs.writeFileSync(asset, data, 'utf8');
-      sha256[rel] = createHash('sha256').update(data).digest('hex');
-    }
-    const manifest = Buffer.from(JSON.stringify({
-      version,
-      builtAt: new Date().toISOString(),
-      expectedFiles: [...VOICE_ASSETS],
-      sha256,
-    }), 'utf8');
-    fs.writeFileSync(path.join(packDir, 'voice-pack.manifest.json'), manifest);
-    const signCandidate = require(path.resolve(__dirname, '../../../../scripts/voice-pack-auth.cjs'))
-      .signCandidate as (candidate: unknown, priv: string, pub: string) =>
-        { payload: Buffer; signature: Buffer };
-    if (!uiVoiceTrust) throw new Error('UI voice publisher fixture not initialized');
-    const signed = signCandidate({
-      status: 'UNSIGNED_CANDIDATE_ONLY',
-      repository: 'MythologIQ-Labs-LLC/FailSafe', version,
-      sourceSha: 'a'.repeat(40), filename: 'failsafe-voice-pack-' + version + '.tar.gz',
-      archiveSha256: 'b'.repeat(64),
-      manifestSha256: createHash('sha256').update(manifest).digest('hex'),
-      filesVerified: 6,
-    }, uiVoiceTrust.privatePem, uiVoiceTrust.publicPem);
-    fs.writeFileSync(path.join(packDir, 'voice-pack-release.json'), signed.payload);
-    fs.writeFileSync(path.join(packDir, 'voice-pack-release.json.sig'),
-      signed.signature.toString('base64') + '\n');
-  }
-  return globalStoragePath;
-}
-
-function registerVoicePackRouteOnHarness(
-  server: ConsoleServer,
-  globalStoragePath: string,
-  version: string,
-): void {
-  const { setupVoicePackRoutes } = require('../../../roadmap/routes/VoicePackRoute') as typeof import('../../../roadmap/routes/VoicePackRoute');
-  const app = (server as unknown as { app: Application }).app;
-  setupVoicePackRoutes(app, {
-    rejectIfRemote: () => false, // tests run on 127.0.0.1; allow
-    broadcast: (data) => {
-      const wsm = (server as unknown as { wsManager: { broadcast: (d: Record<string, unknown>) => void } }).wsManager;
-      wsm.broadcast(data);
-    },
-    globalStoragePath,
-    extensionVersion: version,
-    onPackStateChanged: async () => {
-      // Re-probe + update voicePackPath on the harness server so subsequent
-      // /vendor mount reflects post-install/uninstall state.
-      const { probeVoicePackState } = require('../../../voice-pack/voice-pack-detector') as typeof import('../../../voice-pack/voice-pack-detector');
-      const state = await probeVoicePackState(globalStoragePath, version);
-      const packDir = path.join(globalStoragePath, 'voice-pack');
-      (server as unknown as { setVoicePackPath: (p: string | null) => void })
-        .setVoicePackPath(state.state === 'installed' ? packDir : null);
-    },
   });
 }

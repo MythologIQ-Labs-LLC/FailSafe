@@ -1,230 +1,224 @@
-/**
- * #710: failure-atomic replacement of an already-validated optional Voice Pack.
- *
- * This does NOT validate a tar archive or authenticate a downloaded manifest.
- * Call only after extraction to a private staging directory and complete
- * content/provenance verification.
- */
+/** #710/#736: failure-atomic replacement of an already-validated optional Voice Pack.
+ * Call only after extraction to private staging and full content/provenance checks.
+ * It removes, promotes or restores only directories whose identity it holds (LD5-LD8);
+ * after its commit every step is best-effort (LD14); after a failure the primary error
+ * is never replaced (LD15). */
 import * as fs from 'fs';
 import * as path from 'path';
-import { createHash, randomBytes } from 'crypto';
-import { VOICE_ASSETS } from './safe-archive';
+import { randomBytes } from 'crypto';
 import { assertRemovableVoicePack } from './uninstall-boundary';
-import * as publisher from './publisher-auth';
+import { copyPayload, verifyPrepared } from './prepared-pack';
+import {
+  createOwnedChildDir, DirIdentity, holdsIdentity, identifyRealDir, IdentityState, OwnedDirOps, removeOwnedDir,
+} from './owned-dir';
 
-export interface VoiceSwapOps {
-  existsSync: typeof fs.existsSync;
-  lstatSync: typeof fs.lstatSync;
-  readFileSync: typeof fs.readFileSync;
-  readdirSync: typeof fs.readdirSync;
-  mkdirSync: typeof fs.mkdirSync;
-  copyFileSync: typeof fs.copyFileSync;
-  renameSync: typeof fs.renameSync;
-  rmSync: typeof fs.rmSync;
-}
-export interface VoiceSwapResult {
-  staleBackup?: string;
-  cleanupWarnings: string[];
-}
+export type VoiceSwapOps = Pick<typeof fs, 'existsSync' | 'lstatSync' | 'readFileSync' | 'readdirSync' |
+  'mkdirSync' | 'copyFileSync' | 'renameSync' | 'rmSync' | 'rmdirSync'>;
+export interface VoiceSwapResult { staleBackup?: string; cleanupWarnings: string[] }
+export interface VoiceSwapRequest { staging: DirIdentity; storageRoot: DirIdentity; stagingTarball: string }
+export type VoiceRecovery = { state: 'untouched' } | { state: 'restored'; path: string } |
+  { state: 'retained'; path: string } | { state: 'unverified' | 'indeterminate'; movedTo: string };
 
-const REQUIRED_FILES = new Set([...VOICE_ASSETS, 'voice-pack.manifest.json']);
-const SIGNED_FILES = ['voice-pack-release.json', 'voice-pack-release.json.sig'] as const;
-const KNOWN_FILES = new Set([...REQUIRED_FILES, ...SIGNED_FILES]);
-const REQUIRED_DIRS = new Set(['piper', 'whisper']);
-
-/** The copy phase must not trust a mutable staging directory's inventory. */
-function copyPayload(
-  source: string, target: string, stagingTarball: string, io: VoiceSwapOps,
-  seen: Set<string>, prefix = '',
-): void {
-  for (const ent of io.readdirSync(source, { withFileTypes: true })) {
-    const src = path.join(source, ent.name);
-    if (src === stagingTarball) continue;
-    const rel = prefix ? prefix + '/' + ent.name : ent.name;
-    const dest = path.join(target, ent.name);
-    if (ent.isSymbolicLink()) throw new Error('voice pack contains a symlink: ' + rel);
-    if (ent.isDirectory()) {
-      if (!REQUIRED_DIRS.has(rel)) throw new Error('unlisted staged voice directory: ' + rel);
-      io.mkdirSync(dest, { recursive: false, mode: 0o700 });
-      copyPayload(src, dest, stagingTarball, io, seen, rel);
-    } else if (ent.isFile()) {
-      if (!KNOWN_FILES.has(rel) || seen.has(rel)) throw new Error('unlisted staged voice asset: ' + rel);
-      io.copyFileSync(src, dest, fs.constants.COPYFILE_EXCL);
-      seen.add(rel);
-    } else {
-      throw new Error('voice pack contains unsupported filesystem entry: ' + rel);
-    }
+/** The primary error is errors[0]; secondaries follow in occurrence order (LD15). */
+export class VoiceSwapError extends AggregateError {
+  constructor(errors: Error[], message: string, readonly recovery: VoiceRecovery) {
+    super(errors, message); this.name = 'VoiceSwapError';
   }
 }
 
-/** Recheck copied final bytes, not only the previously validated archive. */
-function verifyPrepared(prepared: string, seen: Set<string>, io: VoiceSwapOps, tarball: string): void {
-  const requested = /^failsafe-voice-pack-(\d+\.\d+\.\d+)\.tar\.gz$/.exec(path.basename(tarball));
-  if (!requested) throw new Error('unexpected voice archive filename for promotion');
-  if ([...REQUIRED_FILES].some(name => !seen.has(name)) ||
-      seen.size !== REQUIRED_FILES.size +
-        SIGNED_FILES.filter(name => seen.has(name)).length) {
-    throw new Error('incomplete staged voice asset inventory');
-  }
-  if (SIGNED_FILES.some(name => seen.has(name)) &&
-      !SIGNED_FILES.every(name => seen.has(name))) {
-    throw new Error('partial publisher attestation cannot be promoted');
-  }
-  let parsed: unknown;
-  try { parsed = JSON.parse(io.readFileSync(path.join(prepared, 'voice-pack.manifest.json'), 'utf8')); }
-  catch { throw new Error('prepared voice manifest cannot be read'); }
-  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-    throw new Error('prepared voice manifest schema mismatch');
-  }
-  const m = parsed as { version?: unknown; builtAt?: unknown; expectedFiles?: unknown; sha256?: unknown };
-  if (m.version !== requested[1] || typeof m.builtAt !== 'string') {
-    throw new Error('prepared voice manifest version differs from requested archive');
-  }
-  const expected = [...VOICE_ASSETS].sort();
-  const hashes = m.sha256;
-  if (!Array.isArray(m.expectedFiles) || JSON.stringify([...m.expectedFiles].sort()) !== JSON.stringify(expected) ||
-      !hashes || typeof hashes !== 'object' || Array.isArray(hashes) ||
-      JSON.stringify(Object.keys(hashes).sort()) !== JSON.stringify(expected)) {
-    throw new Error('prepared voice manifest inventory mismatch');
-  }
-  for (const name of VOICE_ASSETS) {
-    const value = (hashes as Record<string, unknown>)[name];
-    if (typeof value !== 'string' || !/^[a-f0-9]{64}$/.test(value) ||
-        createHash('sha256').update(io.readFileSync(path.join(prepared, name))).digest('hex') !== value) {
-      throw new Error('prepared voice asset checksum mismatch: ' + name);
-    }
-  }
-  // Existing rollback unit fixtures may contain legacy unsigned packs.
-  // An installer-created signed pack must reverify the copied bytes, including
-  // the signed raw-manifest digest, before any existing pack is displaced.
-  if (SIGNED_FILES.every(name => seen.has(name))) {
-    const rawManifest = io.readFileSync(path.join(prepared, 'voice-pack.manifest.json'));
-    const manifestSha = createHash('sha256').update(rawManifest).digest('hex');
-    publisher.verifyInstalledVoiceAttestation(
-      io.readFileSync(path.join(prepared, SIGNED_FILES[0])),
-      io.readFileSync(path.join(prepared, SIGNED_FILES[1])),
-      publisher.loadPinnedVoicePublisherKey(), requested[1], manifestSha);
-  }
+const TOKEN = /^[a-zA-Z0-9_-]{1,64}$/;
+const LEFTOVER = /^voice-pack\.old-[A-Za-z0-9_-]{1,64}$/;
+const UNACQUIRED = ' path left untouched (not acquired by this transaction): ';
+const PREVIOUS_REFUSAL = 'voice pack destination no longer holds the previous voice pack identity';
+
+interface SwapTx { io: VoiceSwapOps; req: VoiceSwapRequest; final: string; backup: string; prepared: string;
+  previous?: DirIdentity; moved: boolean; postMove?: IdentityState; promoted: boolean }
+
+/** Always a primitive string, whatever was thrown (N18). */
+export function describeError(e: unknown): string {
+  try {
+    const m: unknown = e instanceof Error ? e.message : e;
+    return typeof m === 'string' ? m : String(m);
+  } catch { return 'unknown error'; }
+}
+
+/** Normalize without letting a hostile prototype trap throw (N21). */
+function asError(e: unknown): Error {
+  try { if (e instanceof Error) return e; } catch { /* fall through to a plain Error */ }
+  return new Error(describeError(e));
+}
+
+/** LD14: a post-commit step's failure is one warning; the commit stands. */
+export function afterCommit(warnings: string[], label: string, step: () => void): void {
+  try { step(); } catch (e) { warnings.push(label + ': ' + describeError(e)); }
+}
+
+/** LD15: a failure-path step's exception is a secondary error; this cannot throw. */
+function duringFailure<T>(secondaries: Error[], step: () => T): T | undefined {
+  try { return step(); } catch (e) { secondaries.push(asError(e)); return undefined; }
 }
 
 function entryExists(file: string, io: VoiceSwapOps): boolean {
   try { io.lstatSync(file); return true; }
-  catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return false;
-    throw error;
-  }
+  catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return false; throw error; }
 }
 
-function requireRealDestination(final: string, io: VoiceSwapOps): boolean {
-  if (!entryExists(final, io)) return false;
-  const stat = io.lstatSync(final);
-  if (stat.isSymbolicLink() || !stat.isDirectory()) {
-    throw new Error('voice pack destination must be a real directory');
-  }
-  // Never replace an unrelated directory and then delete its backup.
-  assertRemovableVoicePack(final);
-  return true;
+function requireHeld(id: DirIdentity, what: string, io: VoiceSwapOps): void {
+  const state = holdsIdentity(id, id.path, io);
+  if (state !== 'match') throw new Error('voice pack ' + what + ' directory changed during installation');
 }
 
-function checkSwapPaths(stage: string, dest: string, tar: string, io: VoiceSwapOps) {
-  if (!path.isAbsolute(stage) || !path.isAbsolute(dest)) {
+function checkSwapPaths(req: VoiceSwapRequest): string {
+  if (!path.isAbsolute(req.staging.path) || !path.isAbsolute(req.storageRoot.path)) {
     throw new Error('voice pack installation requires absolute paths');
   }
-  const staging = path.resolve(stage);
-  const final = path.resolve(dest);
-  const stagingStat = io.lstatSync(staging);
-  if (!stagingStat.isDirectory() || stagingStat.isSymbolicLink()) {
-    throw new Error('voice pack staging root must be a real directory');
-  }
+  const staging = path.resolve(req.staging.path);
+  const final = path.join(path.resolve(req.storageRoot.path), 'voice-pack');
   if (staging === final || staging.startsWith(final + path.sep) || final.startsWith(staging + path.sep)) {
     throw new Error('staging and destination must be disjoint');
   }
-  if (path.resolve(tar) !== path.join(staging, path.basename(tar))) {
+  if (path.resolve(req.stagingTarball) !== path.join(staging, path.basename(req.stagingTarball))) {
     throw new Error('voice pack tarball must be directly within staging');
   }
-  return { staging, final };
+  return final;
 }
 
-function promotePrepared(prepared: string, final: string, backup: string, io: VoiceSwapOps): boolean {
-  const movedOld = requireRealDestination(final, io);
-  if (movedOld) io.renameSync(final, backup);
-  try { io.renameSync(prepared, final); }
-  catch (installError) {
-    if (!movedOld) throw installError;
-    try { io.renameSync(backup, final); }
-    catch (restoreError) {
-      throw new AggregateError(
-        [installError, restoreError],
-        'Voice pack promotion and rollback failed. Prior installation is preserved at ' + backup,
-      );
-    }
-    throw installError;
+function identifyPrevious(final: string, io: VoiceSwapOps): DirIdentity {
+  const stat = io.lstatSync(final);
+  if (stat.isSymbolicLink() || !stat.isDirectory()) throw new Error('voice pack destination must be a real directory');
+  return identifyRealDir(final, io);
+}
+
+/** LD7/LD9 order: identify, validate, then recheck immediately before the move (G1). */
+function displacePrevious(tx: SwapTx, prepared: DirIdentity): void {
+  const { io, final } = tx;
+  if (!entryExists(final, io)) return;
+  const previous = identifyPrevious(final, io);
+  assertRemovableVoicePack(final, io);
+  requireHeld(tx.req.storageRoot, 'storage root', io);
+  if (holdsIdentity(previous, final, io) !== 'match') throw new Error(PREVIOUS_REFUSAL);
+  requireHeld(prepared, 'prepared', io);
+  io.renameSync(final, tx.backup);
+  tx.previous = previous;
+  tx.moved = true;
+  tx.postMove = holdsIdentity(previous, tx.backup, io); // W1: a throw is the primary
+  if (tx.postMove !== 'match') throw new Error(PREVIOUS_REFUSAL);
+}
+
+function promote(tx: SwapTx, prepared: DirIdentity): VoiceSwapResult {
+  const { io, req } = tx;
+  const seen = new Set<string>();
+  copyPayload(req.staging.path, tx.prepared, path.resolve(req.stagingTarball), io, seen);
+  requireHeld(prepared, 'prepared', io);
+  verifyPrepared(tx.prepared, seen, io, req.stagingTarball);
+  displacePrevious(tx, prepared);
+  requireHeld(req.storageRoot, 'storage root', io); // W2
+  requireHeld(prepared, 'prepared', io);
+  io.renameSync(tx.prepared, tx.final); // W3, the commit point
+  tx.promoted = true;
+  return finishCommitted(tx);
+}
+
+function listLeftoverBackups(tx: SwapTx, warnings: string[]): void {
+  const own = path.basename(tx.backup);
+  const earlier = 'previous voice pack backup from an earlier install left untouched: ';
+  for (const name of tx.io.readdirSync(tx.req.storageRoot.path)) {
+    if (LEFTOVER.test(name) && name !== own) warnings.push(earlier + path.join(tx.req.storageRoot.path, name));
   }
-  return movedOld;
 }
 
-function cleanupAfterPromotion(
-  staging: string, backup: string, movedOld: boolean, io: VoiceSwapOps,
-): VoiceSwapResult {
+/** LD14 S1-S3: everything after rename(prepared, final) is best-effort. */
+function finishCommitted(tx: SwapTx): VoiceSwapResult {
   const warnings: string[] = [];
-  if (movedOld) {
-    try { io.rmSync(backup, { recursive: true, force: true }); }
-    catch (e) { warnings.push('Previous voice pack backup cleanup failed: ' + String(e)); }
+  let staleBackup: string | undefined;
+  const previous = tx.previous;
+  if (previous) {
+    const moved = { ...previous, path: tx.backup };
+    afterCommit(warnings, 'previous voice pack backup cleanup failed', () => {
+      const removal = removeOwnedDir(moved, tx.io);
+      if (removal === 'foreign') warnings.push('previous voice pack backup' + UNACQUIRED + tx.backup);
+    });
+    afterCommit(warnings, 'previous voice pack backup verification failed', () => {
+      if (holdsIdentity(previous, tx.backup, tx.io) === 'match') staleBackup = tx.backup;
+    });
   }
-  try { io.rmSync(staging, { recursive: true, force: true }); }
-  catch (e) { warnings.push('Temporary voice pack cleanup failed: ' + String(e)); }
-  return {
-    staleBackup: movedOld && io.existsSync(backup) ? backup : undefined,
-    cleanupWarnings: warnings,
-  };
+  afterCommit(warnings, 'voice pack storage listing failed for ' + tx.req.storageRoot.path,
+    () => listLeftoverBackups(tx, warnings));
+  return { staleBackup, cleanupWarnings: warnings };
 }
 
-/** Recoverably install a validated staging directory without trusting existing transaction links. */
+/** LD15 W1 and R1-R4: decide rollback and classify recovery; never rolls back on doubt. */
+function recoverPrevious(tx: SwapTx, secondaries: Error[]): VoiceRecovery {
+  const { backup: movedTo, previous } = tx;
+  if (!tx.moved || !previous) return { state: 'untouched' };
+  if (tx.postMove === undefined) return { state: 'indeterminate', movedTo };
+  if (tx.postMove !== 'match') return { state: 'unverified', movedTo };
+  const r1 = duringFailure(secondaries, () => holdsIdentity(previous, movedTo, tx.io));
+  if (r1 === undefined) return { state: 'indeterminate', movedTo };
+  if (r1 !== 'match') return { state: 'unverified', movedTo };
+  const finalAbsent = duringFailure(secondaries, () => !entryExists(tx.final, tx.io));
+  if (finalAbsent !== true) return { state: 'retained', path: movedTo };
+  const restored = duringFailure(secondaries, () => { tx.io.renameSync(movedTo, tx.final); return true; });
+  if (restored) return { state: 'restored', path: tx.final };
+  const r4 = duringFailure(secondaries, () => holdsIdentity(previous, movedTo, tx.io));
+  if (r4 === undefined) return { state: 'indeterminate', movedTo };
+  return r4 === 'match' ? { state: 'retained', path: movedTo } : { state: 'unverified', movedTo };
+}
+
+/** LD8: one fixed phrase per state; the consumers show the message verbatim. */
+function recoveryPhrase(r: VoiceRecovery): string {
+  if (r.state === 'untouched') return 'no previous voice pack was moved';
+  if (r.state === 'restored') return 'previous voice pack restored at ' + r.path;
+  if (r.state === 'retained') return 'previous voice pack retained at ' + r.path + '; restore failed';
+  const nothing = '; nothing was restored or deleted';
+  const moved = 'the directory moved to ' + r.movedTo;
+  if (r.state === 'unverified') return moved + ' no longer has the previous voice pack identity' + nothing;
+  return 'whether ' + r.movedTo + ' still holds the previous voice pack could not be checked' + nothing;
+}
+
+/** LD15 C1 and C2: guarded prepared cleanup, then one composition. */
+function failSwap(tx: SwapTx, prepared: DirIdentity, primary: unknown): unknown {
+  const secondaries: Error[] = [];
+  const recovery = recoverPrevious(tx, secondaries);
+  const cleanup = tx.promoted ? undefined : duringFailure(secondaries, () => removeOwnedDir(prepared, tx.io));
+  if (cleanup === 'foreign') secondaries.push(new Error('prepared voice pack' + UNACQUIRED + prepared.path));
+  const bare = recovery.state === 'untouched' || recovery.state === 'restored';
+  if (bare && secondaries.length === 0) return primary;
+  return new VoiceSwapError([asError(primary), ...secondaries],
+    'Voice pack installation failed: ' + describeError(primary) + '; ' + recoveryPhrase(recovery), recovery);
+}
+
+/** Recoverably install a validated staging directory, acting only on held identities. */
 export function atomicSwapVoicePack(
-  stagingDir: string,
-  finalDir: string,
-  stagingTarball: string,
-  options: { ops?: VoiceSwapOps; token?: string } = {},
+  req: VoiceSwapRequest, options: { ops?: VoiceSwapOps; token?: string } = {},
 ): VoiceSwapResult {
   const io: VoiceSwapOps = options.ops ?? fs;
-  const { staging, final } = checkSwapPaths(stagingDir, finalDir, stagingTarball, io);
+  const final = checkSwapPaths(req);
   const token = options.token ?? randomBytes(12).toString('hex');
-  if (!/^[a-zA-Z0-9_-]{1,64}$/.test(token)) throw new Error('invalid transaction token');
-  const backup = final + '.old-' + token;
-  const prepared = final + '.new-' + token;
-  if (entryExists(backup, io) || entryExists(prepared, io)) {
-    throw new Error('voice pack transaction path collision; refusing overwrite');
-  }
-  requireRealDestination(final, io);
-  io.mkdirSync(path.dirname(final), { recursive: true });
-  try {
-    io.mkdirSync(prepared, { recursive: false, mode: 0o700 });
-    const seen = new Set<string>();
-    copyPayload(staging, prepared, path.resolve(stagingTarball), io, seen);
-    verifyPrepared(prepared, seen, io, stagingTarball);
-    const movedOld = promotePrepared(prepared, final, backup, io);
-    return cleanupAfterPromotion(staging, backup, movedOld, io);
-  } catch (error) {
-    if (entryExists(prepared, io)) {
-      try { io.rmSync(prepared, { recursive: true, force: true }); }
-      catch { /* leave forensic evidence of interrupted preparation; keep original error */ }
-    }
-    throw error;
-  }
+  if (!TOKEN.test(token)) throw new Error('invalid transaction token');
+  const tx: SwapTx = { io, req, final, backup: final + '.old-' + token,
+    prepared: final + '.new-' + token, moved: false, promoted: false };
+  requireHeld(req.staging, 'staging', io);
+  requireHeld(req.storageRoot, 'storage root', io);
+  const collision = entryExists(tx.backup, io) || entryExists(tx.prepared, io);
+  if (collision) throw new Error('voice pack transaction path collision; refusing overwrite');
+  const prepared = createOwnedChildDir(tx.prepared, io);
+  try { return promote(tx, prepared); }
+  catch (error) { throw failSwap(tx, prepared, error); }
 }
 
-/** Keep both installer and staging-cleanup errors instead of hiding the recovery cause. */
+/** LD15 IF2: keep both installer and staging-cleanup errors; delete only held staging. */
 export function preserveVoiceInstallFailure(
-  stagingDir: string, original: unknown, io: Pick<VoiceSwapOps, 'rmSync'> = fs,
+  staging: DirIdentity, original: unknown, io: Omit<OwnedDirOps, 'mkdtempSync'> = fs,
 ): Error {
-  const primary = original instanceof Error ? original : new Error(String(original));
-  try { io.rmSync(stagingDir, { recursive: true, force: true }); }
-  catch (cleanupError) {
-    return new AggregateError(
-      [primary, cleanupError], 'Voice pack install and cleanup failed: ' + primary.message,
-    );
+  const primary = asError(original);
+  const secondaries: Error[] = [];
+  if (duringFailure(secondaries, () => removeOwnedDir(staging, io)) === 'foreign') {
+    secondaries.push(new Error('voice pack staging' + UNACQUIRED + staging.path));
   }
-  return primary;
+  if (secondaries.length === 0) return primary;
+  return new AggregateError([primary, ...secondaries],
+    'Voice pack install and cleanup failed: ' + describeError(primary));
 }
 
 /** Diagnostic channels may be disposed while an upgrade completes. Never misreport success. */

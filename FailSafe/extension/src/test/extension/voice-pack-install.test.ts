@@ -6,6 +6,7 @@ import {
   buildFixturePackEntries, buildFixturePackTar, buildFixtureTar, installFetchStub, makeInstallFixture, sha256OfBytes,
   unstubFetch, type InstallFixture,
 } from "./voice-pack-install-test-helpers";
+import { linkDirectory } from "../voice-pack/link-fixture";
 
 let fixture: InstallFixture;
 
@@ -90,12 +91,11 @@ suite("voice-pack install-handler — storage boundary (#710)", () => {
   registerVoicePackInstallHooks();
 
   test("a symlinked storage root refuses installation before any network request", async () => {
-    if (process.platform === "win32") return; // symlink privilege varies
     const outside = path.join(fixture.globalStoragePath, "outside-storage");
     const linked = path.join(fixture.globalStoragePath, "linked-storage");
     fs.mkdirSync(outside);
     fs.writeFileSync(path.join(outside, "sentinel.txt"), "UNTOUCHED");
-    fs.symlinkSync(outside, linked, "dir");
+    linkDirectory(outside, linked);
     const { calls } = installFetchStub([]);
     await assert.rejects(
       () => installVoicePack({ globalStoragePath: linked, version: "5.2.0" }),
@@ -108,13 +108,12 @@ suite("voice-pack install-handler — storage boundary (#710)", () => {
   });
 
   test("linked storage ancestor refuses install and uninstall without touching outside data", async () => {
-    if (process.platform === "win32") return; // symlink privilege varies
     const outside = path.join(fixture.globalStoragePath, "outside");
     const linked = path.join(fixture.globalStoragePath, "linked-ancestor");
     const nested = path.join(linked, "nested");
     fs.mkdirSync(outside);
     fs.writeFileSync(path.join(outside, "sentinel.txt"), "KEEP");
-    fs.symlinkSync(outside, linked, "dir");
+    linkDirectory(outside, linked);
     const { calls } = installFetchStub([]);
     await assert.rejects(
       () => installVoicePack({ globalStoragePath: nested, version: "5.2.0" }),
@@ -149,12 +148,11 @@ suite("voice-pack install-handler — storage boundary (#710)", () => {
   });
 
   test("uninstall refuses a linked voice-pack destination and preserves its target", () => {
-    if (process.platform === "win32") return; // symlink privilege varies
     const outside = path.join(fixture.globalStoragePath, "other-data");
     fs.mkdirSync(outside);
     fs.writeFileSync(path.join(outside, "sentinel.txt"), "KEEP");
     const linked = path.join(fixture.globalStoragePath, "voice-pack");
-    fs.symlinkSync(outside, linked, "dir");
+    linkDirectory(outside, linked);
     assert.throws(() => uninstallVoicePack(fixture.globalStoragePath), /destination is not a real directory/);
     assert.equal(fs.lstatSync(linked).isSymbolicLink(), true);
     assert.equal(fs.readFileSync(path.join(outside, "sentinel.txt"), "utf8"), "KEEP");

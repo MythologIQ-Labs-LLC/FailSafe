@@ -3,106 +3,21 @@
 
 import { strict as assert } from 'assert';
 import * as fs from 'fs';
-import * as os from 'os';
 import * as path from 'path';
-import { createHash, generateKeyPairSync } from 'crypto';
-import * as publisher from '../../voice-pack/publisher-auth';
-
 import { probeVoicePackState } from '../../voice-pack/voice-pack-detector';
 import { VOICE_ASSETS } from '../../voice-pack/safe-archive';
-import type { VoicePackManifest } from '../../voice-pack/types';
-
-interface TestSigner { privatePem: string; publicPem: string }
-let activeSigner: TestSigner | undefined;
-const signCandidate = require('../../../scripts/voice-pack-auth.cjs').signCandidate as
-  (candidate: unknown, privatePem: string, publicPem: string) =>
-    { payload: Buffer; signature: Buffer };
-
-function mkTempDir(prefix: string): string {
-  return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
-}
-
-function sha256OfFile(p: string): string {
-  return createHash('sha256').update(fs.readFileSync(p)).digest('hex');
-}
-
-interface FixtureOptions {
-  manifestVersion: string;
-  files?: Array<{ rel: string; content: string }>;
-  omitManifest?: boolean;
-  corruptOneFile?: boolean;
-  /** Override manifest contents AFTER files written (used for sha256 desync tests). */
-  manifestOverride?: VoicePackManifest;
-}
-
-function writePackFixture(globalStoragePath: string, opts: FixtureOptions): VoicePackManifest {
-  const packDir = path.join(globalStoragePath, 'voice-pack');
-  fs.mkdirSync(packDir, { recursive: true });
-
-  const sha256: Record<string, string> = {};
-  const files = opts.files ?? VOICE_ASSETS.map(rel => ({ rel, content: 'verified-' + rel }));
-  for (const f of files) {
-    const abs = path.join(packDir, f.rel);
-    fs.mkdirSync(path.dirname(abs), { recursive: true });
-    fs.writeFileSync(abs, f.content, 'utf8');
-    sha256[f.rel] = sha256OfFile(abs);
-  }
-
-  if (opts.corruptOneFile && files.length > 0) {
-    const first = path.join(packDir, files[0].rel);
-    fs.writeFileSync(first, 'CORRUPTED PAYLOAD', 'utf8');
-  }
-
-  const manifest: VoicePackManifest = opts.manifestOverride ?? {
-    version: opts.manifestVersion,
-    builtAt: new Date().toISOString(),
-    expectedFiles: files.map((f) => f.rel),
-    sha256,
-  };
-
-  if (!opts.omitManifest) {
-    const raw = Buffer.from(JSON.stringify(manifest, null, 2), 'utf8');
-    fs.writeFileSync(path.join(packDir, 'voice-pack.manifest.json'), raw);
-    if (activeSigner) {
-      const candidate = {
-        status: 'UNSIGNED_CANDIDATE_ONLY',
-        repository: 'MythologIQ-Labs-LLC/FailSafe',
-        version: opts.manifestVersion,
-        sourceSha: 'a'.repeat(40),
-        filename: 'failsafe-voice-pack-' + opts.manifestVersion + '.tar.gz',
-        archiveSha256: 'b'.repeat(64),
-        manifestSha256: createHash('sha256').update(raw).digest('hex'),
-        filesVerified: 6,
-      };
-      const signed = signCandidate(candidate, activeSigner.privatePem, activeSigner.publicPem);
-      fs.writeFileSync(path.join(packDir, 'voice-pack-release.json'), signed.payload);
-      fs.writeFileSync(path.join(packDir, 'voice-pack-release.json.sig'),
-        signed.signature.toString('base64') + '\n');
-    }
-  }
-  return manifest;
-}
+import { mkTempDir, sha256OfFile, useTestPublisher, writePackFixture } from './voice-pack-detector-fixture';
+import { linkDirectory } from './link-fixture';
 
 suite('voice-pack-detector — probeVoicePackState', () => {
   let globalStoragePath: string;
-
-  let originalPublisher: typeof publisher.loadPinnedVoicePublisherKey;
+  let restorePublisher: () => void;
   setup(() => {
     globalStoragePath = mkTempDir('failsafe-voice-pack-detector-');
-    const keys = generateKeyPairSync('ed25519');
-    activeSigner = {
-      privatePem: keys.privateKey.export({ type: 'pkcs8', format: 'pem' }).toString(),
-      publicPem: keys.publicKey.export({ type: 'spki', format: 'pem' }).toString(),
-    };
-    originalPublisher = publisher.loadPinnedVoicePublisherKey;
-    (publisher as { loadPinnedVoicePublisherKey: () => string })
-      .loadPinnedVoicePublisherKey = () => activeSigner!.publicPem;
+    restorePublisher = useTestPublisher();
   });
-
   teardown(() => {
-    (publisher as { loadPinnedVoicePublisherKey: () => string })
-      .loadPinnedVoicePublisherKey = originalPublisher;
-    activeSigner = undefined;
+    restorePublisher();
     fs.rmSync(globalStoragePath, { recursive: true, force: true });
   });
 
@@ -113,10 +28,7 @@ suite('voice-pack-detector — probeVoicePackState', () => {
   });
 
   test('returns installed with version + manifestPath when manifest + files valid', async () => {
-    writePackFixture(globalStoragePath, {
-      manifestVersion: '5.2.0',
-
-    });
+    writePackFixture(globalStoragePath, { manifestVersion: '5.2.0' });
     const result = await probeVoicePackState(globalStoragePath, '5.2.0');
     assert.strictEqual(result.state, 'installed');
     assert.strictEqual(result.version, '5.2.0');
@@ -124,10 +36,7 @@ suite('voice-pack-detector — probeVoicePackState', () => {
   });
 
   test('returns stale when manifest version < required minimum', async () => {
-    writePackFixture(globalStoragePath, {
-      manifestVersion: '5.1.0',
-
-    });
+    writePackFixture(globalStoragePath, { manifestVersion: '5.1.0' });
     const result = await probeVoicePackState(globalStoragePath, '5.2.0');
     assert.strictEqual(result.state, 'stale');
     assert.strictEqual(result.version, '5.1.0');
@@ -146,11 +55,7 @@ suite('voice-pack-detector — probeVoicePackState', () => {
   });
 
   test('returns corrupt when manifest exists but a referenced file fails sha256', async () => {
-    writePackFixture(globalStoragePath, {
-      manifestVersion: '5.2.0',
-
-      corruptOneFile: true,
-    });
+    writePackFixture(globalStoragePath, { manifestVersion: '5.2.0', corruptOneFile: true });
     const result = await probeVoicePackState(globalStoragePath, '5.2.0');
     assert.strictEqual(result.state, 'corrupt');
     assert.ok(
@@ -208,23 +113,21 @@ suite('voice-pack-detector — probeVoicePackState', () => {
   });
 
   test('linked Piper directory is refused even when every target asset matches', async () => {
-    if (process.platform === 'win32') return;
     writePackFixture(globalStoragePath, { manifestVersion: '5.2.0' });
     const root = path.join(globalStoragePath, 'voice-pack');
     const linked = path.join(root, 'piper');
     const elsewhere = path.join(globalStoragePath, 'outside-piper');
     fs.renameSync(linked, elsewhere);
-    fs.symlinkSync(elsewhere, linked, 'dir');
+    linkDirectory(elsewhere, linked);
     const result = await probeVoicePackState(globalStoragePath, '5.2.0');
     assert.equal(result.state, 'corrupt');
     assert.ok(fs.existsSync(path.join(elsewhere, 'piper.min.js')));
   });
 
   test('linked pack directory is corrupt rather than following its content', async () => {
-    if (process.platform === 'win32') return;
     const other = fs.mkdtempSync(path.join(globalStoragePath, 'real-'));
     writePackFixture(other, { manifestVersion: '5.2.0' });
-    fs.symlinkSync(path.join(other, 'voice-pack'), path.join(globalStoragePath, 'voice-pack'));
+    linkDirectory(path.join(other, 'voice-pack'), path.join(globalStoragePath, 'voice-pack'));
     assert.equal((await probeVoicePackState(globalStoragePath, '5.2.0')).state, 'corrupt');
   });
 

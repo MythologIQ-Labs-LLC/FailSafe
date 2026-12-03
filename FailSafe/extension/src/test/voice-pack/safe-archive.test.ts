@@ -6,6 +6,7 @@ import * as path from 'path';
 import { spawnSync } from 'child_process';
 import { extractValidatedVoiceArchive, VOICE_ASSETS } from '../../voice-pack/safe-archive';
 import { buildFixturePackEntries, buildFixtureTar, sha256OfBytes, TarFixtureEntry } from '../extension/voice-pack-install-test-helpers';
+import { linkDirectory } from './link-fixture';
 
 function fixture(run: (root: string, stage: string, archive: string) => void): void {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'failsafe-voice-safe-tar-'));
@@ -120,12 +121,11 @@ suite('voice pack strict archive reader #710', () => {
     deny(edit(m => { m.expectedFiles.push('../outside'); }), /file inventory mismatch/);
   });
   test('preexisting staging links cannot be overwritten', function () {
-    if (process.platform === 'win32') this.skip();
     fixture((root, stage, archive) => {
       write(archive, buildFixturePackEntries());
       const outside = path.join(root, 'outside');
       fs.mkdirSync(outside);
-      fs.symlinkSync(outside, path.join(stage, 'piper'), 'dir');
+      linkDirectory(outside, path.join(stage, 'piper'));
       assert.throws(() => extractValidatedVoiceArchive(archive, stage, '5.2.0'), /staging path already exists/);
       assert.deepEqual(fs.readdirSync(outside), []);
     });

@@ -1,0 +1,50 @@
+## M1 LD14 afterCommit replaced by a direct call
+unmutated: 2 pass, 0 fail
+mutated:   0 pass, 2 fail
+  RED   TC24 a storage listing failure after promotion is one warning
+  RED   TC25 every post-commit step failing still returns the committed swap
+## M2 LD15 duringFailure replaced by a direct call
+unmutated: 2 pass, 0 fail
+mutated:   0 pass, 2 fail
+  RED   TC26 a throwing backup check after a failed promotion is indeterminate
+  RED   TC27 a throwing prepared check during failure cleanup is a secondary error
+## M3 N18 describeError returns e.message unconverted
+unmutated: 1 pass, 0 fail
+mutated:   0 pass, 1 fail
+  RED   TC28 describeError always returns a primitive string
+## M4 G1 LD7 in the iteration-1 order (validate, identify, move)
+unmutated: 1 pass, 0 fail
+mutated:   0 pass, 1 fail
+  RED   TC20 a final directory substituted during validation is never moved or deleted
+## M5 custody reverted (any present path counts as held, as at d642913d)
+unmutated: 17 pass, 0 fail
+mutated:   8 pass, 9 fail
+  RED   TC3 a directory substituted at the staging path survives failure cleanup
+  RED   TC4 a link substituted at the staging path and its target both survive
+  RED   TC5 a pre-existing directory moved onto an identity path is foreign
+  RED   TC6 a foreign backup after a failed promotion is never restored
+  RED   TC7 a backup substituted after promotion is left untouched and not stale
+  RED   TC8 a prepared directory substituted during a failing copy survives
+  RED   TC9 a storage root replaced by a link before the move is refused
+  RED   TC16 staging replaced during the held download survives the checksum failure
+  RED   TC19 uninstall refuses a pack directory substituted during validation
+  green TC1 owned staging is removed and the original error instance is returned
+  green TC2 absent staging returns the original error instance without throwing
+  green TC10 double rename failure keeps both errors and reports the retained backup
+  green TC11 uninstall inside the swap boundary fails the swap untouched
+  green TC14 partial preparation removes prepared and rethrows the original error
+  green TC17 identity capture refuses ino 0, a link or a file
+  green TC18 restored rollback rethrows the original error with the previous pack at final
+  green TC23 an earlier leftover backup is kept and reported after a successful swap
+## M6 LD6 reportCommitted replaced by a direct emit
+unmutated: 1 pass, 0 fail
+mutated:   0 pass, 1 fail
+  RED   TC21 a throwing success callback cannot fail a committed installation
+## M7 LD14 I3 staging removal unwrapped
+unmutated: 1 pass, 0 fail
+mutated:   0 pass, 1 fail
+  RED   TC22 a staging removal failure after the commit is a warning
+## M8 LD8 leftover listing removed
+unmutated: 1 pass, 0 fail
+mutated:   0 pass, 1 fail
+  RED   TC23 an earlier leftover backup is kept and reported after a successful swap

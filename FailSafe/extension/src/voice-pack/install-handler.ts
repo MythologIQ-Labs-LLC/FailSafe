@@ -1,9 +1,9 @@
 // Voice-pack install-handler — operator-triggered download + verify + extract.
 // Plan: docs/plan-qor-voice-substrate-extraction.md Phase 1.
-// #538 (B261): redirects are followed one hop at a time by fetchAllowlisted —
-// each hop checked against the GitHub host allowlist before it is requested,
-// each response checked for a redirect the fetch followed by itself — so no
-// body reaches disk from a non-GitHub host.
+// #538 (B261): redirects are followed one hop at a time by fetchAllowlisted, each
+// hop checked against the GitHub host allowlist, so no non-GitHub body reaches disk.
+// #736: staging stays bound to its creation identity across every await (LD6);
+// after the swap commits nothing can report the install as failed (LD14).
 
 import * as fs from 'fs';
 import * as os from 'os';
@@ -12,18 +12,17 @@ import { Readable, Transform } from 'stream';
 import { pipeline } from 'stream/promises';
 import { createHash } from 'crypto';
 import { extractValidatedVoiceArchive } from './safe-archive';
-import { assertRemovableVoicePack } from './uninstall-boundary';
 import { fetchAllowlisted } from './allowlisted-fetch';
 import * as publisher from './publisher-auth';
 import { verifyPublisherBeforePromotion } from './release-attestation-fetch';
 import { refuseSignedVoiceDowngrade } from './signed-version-guard';
-import { atomicSwapVoicePack, preserveVoiceInstallFailure, reportVoiceCleanupWarning } from './transactional-swap';
 import {
-  InstallReport,
-  InstallVoicePackOptions,
-  InstallProgressEvent,
-  VoicePackDownloadProvenance,
-  VoicePackManifest,
+  atomicSwapVoicePack, describeError, preserveVoiceInstallFailure, reportVoiceCleanupWarning, VoiceSwapResult,
+} from './transactional-swap';
+import { createOwnedTempDir, DirIdentity, holdsIdentity, identifyRealDir, removeOwnedDir } from './owned-dir';
+import { requireVoiceStorageRoot, uninstallVoicePackWith } from './voice-storage';
+import {
+  InstallReport, InstallVoicePackOptions, InstallProgressEvent, VoicePackDownloadProvenance, VoicePackManifest,
 } from './types';
 
 const SEMVER_RE = /^\d+\.\d+\.\d+$/;
@@ -41,9 +40,7 @@ export function resolveVoicePackUrl(version: string): string {
 }
 
 /** Resolve the companion sha256 file URL. */
-function resolveVoicePackChecksumUrl(version: string): string {
-  return `${resolveVoicePackUrl(version)}.sha256`;
-}
+const resolveVoicePackChecksumUrl = (version: string): string => `${resolveVoicePackUrl(version)}.sha256`;
 
 /** Resolve and verify both voice release downloads before touching installed assets. */
 async function downloadAndVerifyPack(
@@ -53,7 +50,6 @@ async function downloadAndVerifyPack(
   emit(opts, { phase: 'download', status: 'running' });
   const tarball = await downloadToFile(tarballUrl, stagingTarball);
   emit(opts, { phase: 'download', status: 'success' });
-
   emit(opts, { phase: 'verify', status: 'running' });
   const { expected, provenance: checksum } = await fetchChecksum(checksumUrl, path.basename(stagingTarball));
   const actual = sha256OfFile(stagingTarball);
@@ -65,107 +61,100 @@ async function downloadAndVerifyPack(
   return { tarball, checksum, actual };
 }
 
-/**
- * The VS Code globalStorage path is trusted only when it names a real local
- * directory. Never follow a link at the application storage boundary into
- * another directory during an opt-in install or uninstall.
- */
-function requireVoiceStorageRoot(root: string): string {
-  if (!path.isAbsolute(root)) throw new Error('voice pack storage root must be absolute');
-  const canonical = path.resolve(root);
-  if (canonical === path.parse(canonical).root) {
-    throw new Error('voice pack storage root must not be a filesystem root');
+interface StagedPack { manifest: VoicePackManifest; stagingTarball: string; actual: string;
+  tarball: VoicePackDownloadProvenance; checksum: VoicePackDownloadProvenance }
+
+function requireStagingHeld(staging: DirIdentity): void {
+  if (holdsIdentity(staging) !== 'match') throw new Error('voice pack staging directory changed during installation');
+}
+
+/** Download, verify, extract and authenticate into held staging; nothing installed yet. */
+async function stageAuthenticatedPack(
+  opts: InstallVoicePackOptions, staging: DirIdentity, storageRoot: string, pinnedPublisher: string,
+): Promise<StagedPack> {
+  const { version } = opts;
+  const stagingTarball = path.join(staging.path, PACK_FILENAME(version));
+  await refuseSignedVoiceDowngrade(storageRoot, version);
+  requireStagingHeld(staging);
+  const downloaded = await downloadAndVerifyPack(opts, resolveVoicePackUrl(version),
+    resolveVoicePackChecksumUrl(version), stagingTarball);
+  requireStagingHeld(staging);
+  emit(opts, { phase: 'extract', status: 'running' });
+  // No external tar: header, path, type, size, manifest and SHA-256 checks precede any write.
+  const manifest = extractValidatedVoiceArchive(stagingTarball, staging.path, version);
+  emit(opts, { phase: 'extract', status: 'success' });
+  emit(opts, { phase: 'manifest-verify', status: 'success' });
+  // A publisher signature bound to *this* archive and manifest bytes precedes any displacement.
+  const signed = await verifyPublisherBeforePromotion(version, downloaded.actual,
+    path.join(staging.path, 'voice-pack.manifest.json'), pinnedPublisher);
+  // Persist the authenticated receipt so the next launch's read-only probe can reauthenticate.
+  requireStagingHeld(staging);
+  fs.writeFileSync(path.join(staging.path, 'voice-pack-release.json'),
+    signed.record, { flag: 'wx', mode: 0o600 });
+  fs.writeFileSync(path.join(staging.path, 'voice-pack-release.json.sig'),
+    signed.signature, { flag: 'wx', mode: 0o600 });
+  emit(opts, { phase: 'verify', status: 'success' });
+  return { ...downloaded, manifest, stagingTarball };
+}
+
+/** The last await is the downgrade probe; the storage-root recheck and swap are synchronous. */
+async function promoteStagedPack(
+  opts: InstallVoicePackOptions, staging: DirIdentity, storageRoot: DirIdentity, staged: StagedPack,
+): Promise<VoiceSwapResult> {
+  // A newer, still-authentic pack must not be replaced mid-download.
+  await refuseSignedVoiceDowngrade(storageRoot.path, opts.version);
+  requireStagingHeld(staging);
+  if (holdsIdentity(storageRoot, requireVoiceStorageRoot(opts.globalStoragePath)) !== 'match') {
+    throw new Error('voice pack storage root directory changed during installation');
   }
-  let cursor = path.parse(canonical).root;
-  // Check each existing ancestor before creating a missing child: recursive
-  // mkdir would otherwise follow a linked parent outside VS Code's storage.
-  for (const segment of canonical.slice(cursor.length).split(path.sep).filter(Boolean)) {
-    cursor = path.join(cursor, segment);
-    try {
-      const stat = fs.lstatSync(cursor);
-      if (!stat.isDirectory() || stat.isSymbolicLink()) {
-        throw new Error('voice pack storage root must be a real directory, without linked ancestors');
-      }
-    } catch (e) {
-      if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
-      fs.mkdirSync(cursor, { mode: 0o700 });
-    }
-  }
-  return canonical;
+  return atomicSwapVoicePack({ staging, storageRoot, stagingTarball: staged.stagingTarball });
+}
+
+/** LD14 I1-I4: after the commit every report and the staging removal are best-effort. */
+function finishCommitted(opts: InstallVoicePackOptions, staging: DirIdentity, staged: StagedPack,
+  swap: VoiceSwapResult, finalPath: string): InstallReport {
+  reportCommitted(opts, { phase: 'install', status: 'success' });
+  for (const warning of swap.cleanupWarnings) reportVoiceCleanupWarning(opts.output, warning);
+  const stagingWarning = removeStagingAfterCommit(staging);
+  if (stagingWarning) reportVoiceCleanupWarning(opts.output, stagingWarning);
+  return { ok: true, version: staged.manifest.version, finalPath,
+    provenance: { tarball: staged.tarball, checksum: staged.checksum, sha256: staged.actual } };
+}
+
+function removeStagingAfterCommit(staging: DirIdentity): string | undefined {
+  const left = 'voice pack staging left in place at ' + staging.path;
+  try { return removeOwnedDir(staging) === 'foreign' ? left + ' (not acquired by this transaction)' : undefined; }
+  catch (e) { return left + '; cleanup failed: ' + describeError(e); }
+}
+
+/** LD15 IF1-IF3: the primary error is preserved; reporting cannot replace it. */
+function failInstall(opts: InstallVoicePackOptions, staging: DirIdentity, err: unknown): Error {
+  const originalMessage = describeError(err);
+  const failure = preserveVoiceInstallFailure(staging, err);
+  try { emit(opts, { phase: currentPhaseFromError(originalMessage), status: 'error', error: failure.message }); }
+  catch { /* a reporting callback must not replace the installation failure */ }
+  return failure;
 }
 
 /** Public entry — download, verify, extract, atomic-rename. Throws on failure. */
 export async function installVoicePack(opts: InstallVoicePackOptions): Promise<InstallReport> {
-  const { globalStoragePath, version } = opts;
-  const tarballUrl = resolveVoicePackUrl(version);
-  const checksumUrl = resolveVoicePackChecksumUrl(version);
-
-  // Refuse linked/untrusted storage before downloading unverified archive bytes.
-  const storageRoot = requireVoiceStorageRoot(globalStoragePath);
-  // The canonical public key is part of the reviewed VSIX, never a field
-  // supplied by the caller or downloaded alongside the Voice Pack.
+  // Refuse linked storage, and load the reviewed VSIX's publisher pin, before any download.
+  const storageRoot = identifyRealDir(requireVoiceStorageRoot(opts.globalStoragePath));
   const pinnedPublisher = publisher.loadPinnedVoicePublisherKey();
-  const stagingDir = fs.mkdtempSync(path.join(os.tmpdir(), 'failsafe-voice-pack-staging-'));
-  const stagingTarball = path.join(stagingDir, PACK_FILENAME(version));
-
+  const staging = createOwnedTempDir(path.join(os.tmpdir(), 'failsafe-voice-pack-staging-'));
+  let staged: StagedPack;
+  let swap: VoiceSwapResult;
   try {
-    await refuseSignedVoiceDowngrade(storageRoot, version);
-    const { tarball, checksum, actual } = await downloadAndVerifyPack(opts, tarballUrl, checksumUrl, stagingTarball);
-
-    emit(opts, { phase: 'extract', status: 'running' });
-    // No external tar extraction. Complete header, path, type, size, manifest
-    // and SHA-256 validation before any voice asset is written to staging.
-    const manifest = extractValidatedVoiceArchive(stagingTarball, stagingDir, version);
-    emit(opts, { phase: 'extract', status: 'success' });
-    emit(opts, { phase: 'manifest-verify', status: 'success' });
-
-    // Require a publisher signature bound to *this* archive and the exact
-    // verified manifest bytes, before displacing any existing installation.
-    const signed = await verifyPublisherBeforePromotion(version, actual,
-      path.join(stagingDir, 'voice-pack.manifest.json'), pinnedPublisher);
-    // Persist the exact authenticated receipt with the payload. On the next
-    // launch the read-only probe can independently reauthenticate the files.
-    fs.writeFileSync(path.join(stagingDir, 'voice-pack-release.json'),
-      signed.record, { flag: 'wx', mode: 0o600 });
-    fs.writeFileSync(path.join(stagingDir, 'voice-pack-release.json.sig'),
-      signed.signature, { flag: 'wx', mode: 0o600 });
-    emit(opts, { phase: 'verify', status: 'success' });
-
-    const finalDir = path.join(storageRoot, 'voice-pack');
-    // A newer, still-authentic pack must not be replaced mid-download.
-    await refuseSignedVoiceDowngrade(storageRoot, version);
-    const swap = atomicSwapVoicePack(stagingDir, finalDir, stagingTarball);
-    for (const warning of swap.cleanupWarnings) {
-      reportVoiceCleanupWarning(opts.output, warning);
-    }
-
-    return { ok: true, version: manifest.version, finalPath: finalDir, provenance: { tarball, checksum, sha256: actual } };
+    staged = await stageAuthenticatedPack(opts, staging, storageRoot.path, pinnedPublisher);
+    swap = await promoteStagedPack(opts, staging, storageRoot, staged);
   } catch (err) {
-    const originalMessage = err instanceof Error ? err.message : String(err);
-    const failure = preserveVoiceInstallFailure(stagingDir, err);
-    try {
-      emit(opts, { phase: currentPhaseFromError(originalMessage), status: 'error', error: failure.message });
-    } catch { /* a reporting callback must not replace the installation failure */ }
-    throw failure;
+    throw failInstall(opts, staging, err);
   }
+  return finishCommitted(opts, staging, staged, swap, path.join(storageRoot.path, 'voice-pack'));
 }
 
-/** Public entry — rm-rf <globalStoragePath>/voice-pack/. Idempotent. */
-export function uninstallVoicePack(globalStoragePath: string): void {
-  const storageRoot = requireVoiceStorageRoot(globalStoragePath);
-  const packDir = path.join(storageRoot, 'voice-pack');
-  let stat: fs.Stats;
-  try { stat = fs.lstatSync(packDir); }
-  catch (e) {
-    if ((e as NodeJS.ErrnoException).code === 'ENOENT') return;
-    throw e;
-  }
-  if (!stat.isDirectory() || stat.isSymbolicLink()) {
-    throw new Error('voice pack uninstall refused: destination is not a real directory');
-  }
-  assertRemovableVoicePack(packDir);
-  fs.rmSync(packDir, { recursive: true, force: false });
-}
+/** Public entry — remove <globalStoragePath>/voice-pack/ by identity. Idempotent. */
+export function uninstallVoicePack(globalStoragePath: string): void { uninstallVoicePackWith(globalStoragePath, fs); }
 
 // ── Internals ──────────────────────────────────────────────────────────
 
@@ -174,6 +163,11 @@ function emit(opts: InstallVoicePackOptions, evt: InstallProgressEvent): void {
   if (opts.output && evt.status !== 'running') {
     opts.output.appendLine(`[voice-pack] ${evt.phase} ${evt.status}${evt.error ? `: ${evt.error}` : ''}`);
   }
+}
+
+/** LD6/LD14: same shape as reportVoiceCleanupWarning, for post-commit progress. */
+function reportCommitted(opts: InstallVoicePackOptions, evt: InstallProgressEvent): void {
+  try { emit(opts, evt); } catch { /* a reporting callback cannot undo a committed installation */ }
 }
 
 function logProvenance(opts: InstallVoicePackOptions, what: string, p: VoicePackDownloadProvenance, sha256: string): void {
@@ -212,8 +206,7 @@ async function fetchChecksum(url: string, expectedFilename: string): Promise<{ e
     chunks.push(Buffer.from(chunk));
   }
   const text = Buffer.concat(chunks).toString('utf8');
-  // Require the one exact output from our packager, not a digest prefix
-  // followed by a different asset name, extra records, or a shell marker.
+  // Exactly our packager's one line: no other asset name, extra records or shell marker.
   const match = /^([a-f0-9]{64}) {2}([^\r\n]+)\r?\n?$/i.exec(text);
   if (!match || match[2] !== expectedFilename) {
     throw new Error('checksum fetch failed: malformed or mismatched archive filename');
@@ -225,7 +218,6 @@ function sha256OfFile(p: string): string {
   return createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 }
 
-
 /** Classify by the failure prefix only; a message can quote a hostname (#538). */
 function currentPhaseFromError(msg: string): InstallProgressEvent['phase'] {
   if (msg.startsWith('download failed')) return 'download';
@@ -233,7 +225,6 @@ function currentPhaseFromError(msg: string): InstallProgressEvent['phase'] {
       msg.startsWith('publisher authentication refused')) return 'verify';
   if (msg.startsWith('tar extract')) return 'extract';
   if (/^(extracted |manifest )/.test(msg)) return 'manifest-verify';
-  // A failed filesystem promotion or unsafe storage root must not tell the
-  // operator the network download failed. The exact cause remains in error.
+  // A failed promotion or unsafe storage root is not a network failure; the cause stays in error.
   return 'install';
 }

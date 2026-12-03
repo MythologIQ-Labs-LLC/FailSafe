@@ -40,67 +40,72 @@ function requirePrivateKey() {
  * This is a synchronous best-effort rollback, NOT a race-free filesystem
  * capability or multi-file crash-atomic transaction.
  */
+function writeOneOwned(item, io, owned) {
+  if (!item.bytes.length || item.bytes.length > 65536) {
+    throw new Error("voice signer output is missing or oversized");
+  }
+  const fd = io.openSync(item.file, "wx", 0o600);
+  try {
+    const stat = io.fstatSync(fd, { bigint: true });
+    if (!stat.isFile() || stat.ino === 0n) {
+      throw new Error("voice signer cannot prove exclusive file identity");
+    }
+    owned.push({ file: item.file, dev: stat.dev, ino: stat.ino });
+    for (let offset = 0; offset < item.bytes.length;) {
+      const wrote = io.writeSync(fd, item.bytes, offset, item.bytes.length - offset, offset);
+      if (!Number.isInteger(wrote) || wrote <= 0) {
+        throw new Error("voice signer output write made no progress");
+      }
+      offset += wrote;
+    }
+    io.fsyncSync(fd);
+  } finally {
+    io.closeSync(fd);
+  }
+}
+/** Unlink only exact regular-file identities this invocation created; return warnings. */
+function rollbackOwned(dir, folder, owned, io) {
+  const warnings = [];
+  let currentFolder;
+  try { currentFolder = io.lstatSync(dir, { bigint: true }); }
+  catch { warnings.push(new Error("signing output directory disappeared")); }
+  if (!currentFolder || !currentFolder.isDirectory() || currentFolder.isSymbolicLink() ||
+      currentFolder.dev !== folder.dev || currentFolder.ino !== folder.ino) {
+    warnings.push(new Error("signing output directory identity changed"));
+    return warnings;
+  }
+  for (const item of owned.reverse()) {
+    let current;
+    try { current = io.lstatSync(item.file, { bigint: true }); }
+    catch (e) {
+      if (e.code !== "ENOENT") warnings.push(new Error("unable to inspect owned signing output"));
+      continue;
+    }
+    if (!current.isFile() || current.isSymbolicLink() ||
+        current.dev !== item.dev || current.ino !== item.ino) {
+      warnings.push(new Error("foreign signing output preserved: " + path.basename(item.file)));
+      continue;
+    }
+    try { io.unlinkSync(item.file); }
+    catch (e) { warnings.push(new Error("owned signing output cleanup failed: " + e.message)); }
+  }
+  return warnings;
+}
 function writeSignedArtifacts(dir, payload, signature, io = fs) {
-  const folder = io.lstatSync(dir);
-  if (!folder.isDirectory() || folder.isSymbolicLink() || folder.ino === 0) {
+  const folder = io.lstatSync(dir, { bigint: true });
+  if (!folder.isDirectory() || folder.isSymbolicLink() || folder.ino === 0n) {
     throw new Error("voice signer output directory is not a verifiable real directory");
   }
   const recordPath = path.join(dir, "voice-pack-release.json");
-  const sigPath = recordPath + ".sig";
   const writes = [
     { file: recordPath, bytes: Buffer.from(payload) },
-    { file: sigPath, bytes: Buffer.from(signature.toString("base64") + "\n", "utf8") },
+    { file: recordPath + ".sig", bytes: Buffer.from(signature.toString("base64") + "\n", "utf8") },
   ];
   const owned = [];
   try {
-    for (const item of writes) {
-      if (!item.bytes.length || item.bytes.length > 65536) {
-        throw new Error("voice signer output is missing or oversized");
-      }
-      const fd = io.openSync(item.file, "wx", 0o600);
-      try {
-        const stat = io.fstatSync(fd);
-        if (!stat.isFile() || stat.ino === 0) {
-          throw new Error("voice signer cannot prove exclusive file identity");
-        }
-        owned.push({ file: item.file, dev: stat.dev, ino: stat.ino });
-        for (let offset = 0; offset < item.bytes.length;) {
-          const wrote = io.writeSync(fd, item.bytes, offset, item.bytes.length - offset, offset);
-          if (!Number.isInteger(wrote) || wrote <= 0) {
-            throw new Error("voice signer output write made no progress");
-          }
-          offset += wrote;
-        }
-        io.fsyncSync(fd);
-      } finally {
-        io.closeSync(fd);
-      }
-    }
+    for (const item of writes) writeOneOwned(item, io, owned);
   } catch (primary) {
-    const warnings = [];
-    let currentFolder;
-    try { currentFolder = io.lstatSync(dir); }
-    catch (e) { warnings.push(new Error("signing output directory disappeared")); }
-    if (!currentFolder || !currentFolder.isDirectory() || currentFolder.isSymbolicLink() ||
-        currentFolder.dev !== folder.dev || currentFolder.ino !== folder.ino) {
-      warnings.push(new Error("signing output directory identity changed"));
-    } else {
-      for (const item of owned.reverse()) {
-        let current;
-        try { current = io.lstatSync(item.file); }
-        catch (e) {
-          if (e.code !== "ENOENT") warnings.push(new Error("unable to inspect owned signing output"));
-          continue;
-        }
-        if (!current.isFile() || current.isSymbolicLink() ||
-            current.dev !== item.dev || current.ino !== item.ino) {
-          warnings.push(new Error("foreign signing output preserved: " + path.basename(item.file)));
-          continue;
-        }
-        try { io.unlinkSync(item.file); }
-        catch (e) { warnings.push(new Error("owned signing output cleanup failed: " + e.message)); }
-      }
-    }
+    const warnings = rollbackOwned(dir, folder, owned, io);
     if (warnings.length) {
       throw new AggregateError([primary, ...warnings],
         "voice signer refused: unknown output ownership; manual inspection required");

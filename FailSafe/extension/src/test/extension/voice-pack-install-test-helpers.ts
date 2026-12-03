@@ -43,9 +43,7 @@ function autoSignedHandlers(handlers: FetchHandler[]): FetchHandler[] {
   // Sign the bytes of the terminal mock, not the empty redirect response.
   const entry = handlers.find(h => typeof h.url === 'string'
     ? h.url === tarUrl : h.url.test(tarUrl));
-  const match = entry?.body instanceof Uint8Array ? entry
-    : entry?.location ? handlers.find(h => typeof h.url === 'string' &&
-      h.url === entry.location && h.body instanceof Uint8Array) : undefined;
+  const match = terminalSignedHandler(handlers, entry);
   if (!match || !(match.body instanceof Uint8Array)) return handlers;
   const rawManifest = buildFixturePackEntries().find(x => x.name === 'voice-pack.manifest.json')?.body;
   if (typeof rawManifest !== 'string') throw new Error('signed fixture manifest not present');
@@ -68,6 +66,48 @@ function autoSignedHandlers(handlers: FetchHandler[]): FetchHandler[] {
     { url: /\/voice-pack-release\.json$/, body: receipt.payload },
     { url: /\/voice-pack-release\.json\.sig$/, body: receipt.signature.toString('base64') + '\n' },
   ];
+}
+function terminalSignedHandler(
+  handlers: FetchHandler[], entry: FetchHandler | undefined,
+): FetchHandler | undefined {
+  if (!entry) return undefined;
+  if (entry.body instanceof Uint8Array) return entry;
+  if (!entry.location) return undefined;
+  return handlers.find(h => typeof h.url === 'string' &&
+    h.url === entry.location && h.body instanceof Uint8Array);
+}
+interface FetchHold { url: RegExp; arrive: () => void; gate: Promise<void> }
+const pendingHolds: FetchHold[] = [];
+/** #736: hold the next fetch of `url` until released (a promise barrier, no sleeps). */
+export function holdFetch(url: RegExp): { reached: Promise<void>; release: () => void } {
+  let arrive: () => void = () => undefined;
+  let release: () => void = () => undefined;
+  const reached = new Promise<void>(resolve => { arrive = resolve; });
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  pendingHolds.push({ url, arrive, gate });
+  return { reached, release };
+}
+async function passHold(requested: string): Promise<void> {
+  const index = pendingHolds.findIndex(hold => hold.url.test(requested));
+  if (index < 0) return;
+  const [hold] = pendingHolds.splice(index, 1);
+  hold.arrive();
+  await hold.gate;
+}
+const TEMP_VARS = ['TMPDIR', 'TEMP', 'TMP'] as const;
+/** #736: a per-test temp root for os.tmpdir(), set and restored in-process. */
+export function useTempRoot(): { root: string; restore: () => void } {
+  const root = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'failsafe-voice-tmp-'));
+  const saved = TEMP_VARS.map(name => [name, process.env[name]] as const);
+  for (const name of TEMP_VARS) process.env[name] = root;
+  const restore = () => {
+    for (const [name, value] of saved) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+    fs.rmSync(root, { recursive: true, force: true });
+  };
+  return { root, restore };
 }
 const PLATFORM_REDIRECT_LIMIT = 20;
 const REQUIRED = [
@@ -158,6 +198,7 @@ export function installFetchStub(handlers: FetchHandler[], options: FetchStubOpt
     return handler;
   };
   (globalThis as { fetch?: unknown }).fetch = async (url: string, init?: RequestInit) => {
+    await passHold(String(url));
     let current = String(url);
     let handler = requestOne(current, init);
     const follow = init?.redirect !== "manual" || options.ignoreManual === true;
@@ -172,6 +213,7 @@ export function installFetchStub(handlers: FetchHandler[], options: FetchStubOpt
   return { calls };
 }
 export function unstubFetch(): void {
+  pendingHolds.length = 0;
   if (HAD_FETCH) (globalThis as { fetch?: unknown }).fetch = ORIGINAL_FETCH;
   else delete (globalThis as { fetch?: unknown }).fetch;
 }

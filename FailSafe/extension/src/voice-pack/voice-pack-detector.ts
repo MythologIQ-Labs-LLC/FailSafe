@@ -100,40 +100,50 @@ function hashBounded(file: string, before: fs.Stats): string {
   }
 }
 
+/** Record unexpected group entries; false when the group directory itself is unusable. */
+function checkGroupEntries(packDir: string, group: string, groupFiles: string[], bad: string[]): boolean {
+  const folder = path.join(packDir, group);
+  try {
+    const st = fs.lstatSync(folder);
+    if (!st.isDirectory() || st.isSymbolicLink()) throw new Error('linked voice directory');
+    const allowed = new Set(groupFiles.map(name => path.basename(name)));
+    for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
+      if (!allowed.has(entry.name) || !entry.isFile() || entry.isSymbolicLink()) {
+        bad.push(group + '/' + entry.name);
+      }
+    }
+    return true;
+  } catch {
+    bad.push(...groupFiles);
+    return false;
+  }
+}
+
+/** Returns the running byte total; a bad, unreadable or over-budget file is recorded. */
+function checkPayloadFile(
+  packDir: string, rel: string, manifest: VoicePackManifest, total: number, bad: string[],
+): number {
+  let next = total;
+  try {
+    const file = path.join(packDir, rel);
+    const st = regular(file, MAX_FILE);
+    next += st.size;
+    if (next > MAX_TOTAL || hashBounded(file, st) !== manifest.sha256[rel]) bad.push(rel);
+  } catch { bad.push(rel); }
+  return next;
+}
+
 function verifyPayload(packDir: string, manifest: VoicePackManifest): string[] {
   const bad: string[] = [];
   const top = fs.readdirSync(packDir, { withFileTypes: true });
   const allowedTop = new Set([MANIFEST, 'piper', 'whisper',
     'voice-pack-release.json', 'voice-pack-release.json.sig']);
   for (const entry of top) if (!allowedTop.has(entry.name)) bad.push(entry.name);
-
   let total = 0;
   for (const group of ['piper', 'whisper']) {
-    const folder = path.join(packDir, group);
     const groupFiles = EXPECTED.filter(name => name.startsWith(group + '/'));
-    try {
-      const st = fs.lstatSync(folder);
-      if (!st.isDirectory() || st.isSymbolicLink()) throw new Error('linked voice directory');
-      const allowed = new Set(groupFiles.map(name => path.basename(name)));
-      for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
-        if (!allowed.has(entry.name) || !entry.isFile() || entry.isSymbolicLink()) {
-          bad.push(group + '/' + entry.name);
-        }
-      }
-    } catch {
-      bad.push(...groupFiles);
-      continue;
-    }
-    for (const rel of groupFiles) {
-      try {
-        const file = path.join(packDir, rel);
-        const st = regular(file, MAX_FILE);
-        total += st.size;
-        if (total > MAX_TOTAL || hashBounded(file, st) !== manifest.sha256[rel]) {
-          bad.push(rel);
-        }
-      } catch { bad.push(rel); }
-    }
+    if (!checkGroupEntries(packDir, group, groupFiles, bad)) continue;
+    for (const rel of groupFiles) total = checkPayloadFile(packDir, rel, manifest, total, bad);
   }
   return [...new Set(bad)];
 }
@@ -148,36 +158,23 @@ function compareVersions(a: string, b: string): number {
   return 0;
 }
 
-/** Read-only status; any untrusted or malformed installed tree is CORRUPT. */
-export async function probeVoicePackState(
-  globalStoragePath: string,
-  requiredMinVersion: string,
-): Promise<VoicePackProbeResult> {
-  if (!path.isAbsolute(globalStoragePath) ||
-      globalStoragePath.split(/[\\/]/).includes('..')) {
-    throw new Error('unsafe globalStoragePath: absolute path without traversal required');
-  }
-  const packDir = path.join(globalStoragePath, 'voice-pack');
-  const manifestPath = path.join(packDir, MANIFEST);
-  const corrupt = (names: string[] = [MANIFEST]): VoicePackProbeResult =>
-    ({ state: 'corrupt', manifestPath, missingFiles: names });
-
-  let pack: fs.Stats;
-  try { pack = fs.lstatSync(packDir); }
-  catch (e) {
-    if ((e as NodeJS.ErrnoException).code === 'ENOENT') return { state: 'absent' };
-    return corrupt();
-  }
-  if (!pack.isDirectory() || pack.isSymbolicLink()) return corrupt();
-  let manifest: unknown;
-  let manifestSha = '';
+function readBoundedManifest(manifestPath: string): { manifest: VoicePackManifest; manifestSha: string } | undefined {
   try {
     const raw = readBoundedBytes(manifestPath, MAX_MANIFEST);
-    manifestSha = createHash('sha256').update(raw).digest('hex');
-    manifest = JSON.parse(raw.toString('utf8'));
-  } catch { return corrupt(); }
-  if (!validManifest(manifest)) return corrupt();
+    const manifest: unknown = JSON.parse(raw.toString('utf8'));
+    if (!validManifest(manifest)) return undefined;
+    return { manifest, manifestSha: createHash('sha256').update(raw).digest('hex') };
+  } catch { return undefined; }
+}
 
+/** Classify a pack whose manifest is valid: payload, publisher receipt, then version. */
+function classifyPack(
+  packDir: string, manifestPath: string, read: { manifest: VoicePackManifest; manifestSha: string },
+  requiredMinVersion: string,
+): VoicePackProbeResult {
+  const { manifest, manifestSha } = read;
+  const corrupt = (names: string[] = [MANIFEST]): VoicePackProbeResult =>
+    ({ state: 'corrupt', manifestPath, missingFiles: names });
   let bad: string[];
   try { bad = verifyPayload(packDir, manifest); }
   catch { return corrupt(); }
@@ -196,4 +193,28 @@ export async function probeVoicePackState(
     return { state: 'stale', version: manifest.version, manifestPath };
   }
   return { state: 'installed', version: manifest.version, manifestPath };
+}
+
+/** Read-only status; any untrusted or malformed installed tree is CORRUPT. */
+export async function probeVoicePackState(
+  globalStoragePath: string,
+  requiredMinVersion: string,
+): Promise<VoicePackProbeResult> {
+  if (!path.isAbsolute(globalStoragePath) ||
+      globalStoragePath.split(/[\\/]/).includes('..')) {
+    throw new Error('unsafe globalStoragePath: absolute path without traversal required');
+  }
+  const packDir = path.join(globalStoragePath, 'voice-pack');
+  const manifestPath = path.join(packDir, MANIFEST);
+  const corrupt: VoicePackProbeResult = { state: 'corrupt', manifestPath, missingFiles: [MANIFEST] };
+  let pack: fs.Stats;
+  try { pack = fs.lstatSync(packDir); }
+  catch (e) {
+    if ((e as NodeJS.ErrnoException).code === 'ENOENT') return { state: 'absent' };
+    return corrupt;
+  }
+  if (!pack.isDirectory() || pack.isSymbolicLink()) return corrupt;
+  const read = readBoundedManifest(manifestPath);
+  if (!read) return corrupt;
+  return classifyPack(packDir, manifestPath, read, requiredMinVersion);
 }
