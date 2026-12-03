@@ -4275,3 +4275,23 @@ Iteration 2 of the #723 publication-scope plan. It closed every iteration-1 grou
 
 ### Remediation Attempted
 None by the Judge (no plan or source edits). Required: amend the plan for V1-V2 and re-run /qor-audit.
+
+## Failure Entry #386
+
+**Date**: 2026-12-03T19:50:10Z
+**Verdict ID**: SUBSTANTIATE plan-723-publication-scope iteration 3 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/SEAL-VETO.md; ledger Entry #1064)
+**Failure Mode**: GHOST_PATH (publication-boundary claim asserted without the measurement it names): raw test-runner logs committed as evidence carry absolute local paths, and the boundary result was reported from a truncated lint listing
+
+### What Failed
+The session seal for #723 (draft PR #723). The code, tests, chain and merge all verified, but unpushed commit 11a57587 adds a red-run log whose Node stack frames name the implementer's absolute local worktree path (four lines). The record's boundary claim (added files 0 findings, repo-wide 698) did not match the measured 733 versus main's 698.
+
+### Why It Failed
+- Red/green evidence was captured by redirecting raw `node --test` and Mocha output into committed files; stack traces embed absolute paths.
+- `publication_boundary_lint` prints only the first 200 findings, so a listing-based comparison of HEAD and main can show no new findings while the totals differ.
+
+### Pattern to Avoid
+- Before committing captured test output, rewrite absolute paths to repository-relative ones (or capture with a reporter that omits stacks) and scan the added lines of `HEAD --not --remotes`.
+- Compare boundary findings by total and by file through `collect_findings`, never from the 200-line CLI listing.
+
+### Remediation Attempted
+None by the Judge (records only). Required: redact the four lines in the unpushed history, correct the boundary claim, then re-run /qor-substantiate.
