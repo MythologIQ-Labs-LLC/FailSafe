@@ -131,6 +131,11 @@ jobs:
       - name: Verify complete release set including required PDF
         working-directory: FailSafe/extension
         run: node scripts/release-artifacts.cjs verify-set "dist-vsix" --version "${VSIX_VERSION}"
+      # #463 PR-1 (owner decision 9): no release ships the embedded runtime until the
+      # release-integration plan adds signing and the 8-target qualification gate.
+      - name: Refuse a release set that contains the embedded runtime
+        working-directory: FailSafe/extension
+        run: node scripts/release-artifacts.cjs runtime-release-block "dist-vsix"
       - name: Assert the complete target set
         working-directory: FailSafe/extension/dist-vsix
         run: |
@@ -174,6 +179,11 @@ jobs:
       - name: Verify the authoritative target set
         working-directory: FailSafe/extension
         run: node scripts/release-artifacts.cjs verify-set "${GITHUB_WORKSPACE}/vsix-targets" --version "${VSIX_VERSION}"
+      # #463 PR-1 (owner decision 9): no release ships the embedded runtime until the
+      # release-integration plan adds signing and the 8-target qualification gate.
+      - name: Refuse a release set that contains the embedded runtime
+        working-directory: FailSafe/extension
+        run: node scripts/release-artifacts.cjs runtime-release-block "${GITHUB_WORKSPACE}/vsix-targets"
       - name: Verify the target set before publishing
         working-directory: vsix-targets
         run: |
@@ -227,6 +237,11 @@ jobs:
       - name: Verify the authoritative target set
         working-directory: FailSafe/extension
         run: node scripts/release-artifacts.cjs verify-set "${GITHUB_WORKSPACE}/vsix-targets" --version "${VSIX_VERSION}"
+      # #463 PR-1 (owner decision 9): no release ships the embedded runtime until the
+      # release-integration plan adds signing and the 8-target qualification gate.
+      - name: Refuse a release set that contains the embedded runtime
+        working-directory: FailSafe/extension
+        run: node scripts/release-artifacts.cjs runtime-release-block "${GITHUB_WORKSPACE}/vsix-targets"
       - name: Verify the target set before publishing
         working-directory: vsix-targets
         run: |
@@ -289,6 +304,11 @@ jobs:
       - name: Verify the target set before attaching it
         working-directory: FailSafe/extension
         run: node scripts/release-artifacts.cjs verify-set "${GITHUB_WORKSPACE}/vsix-targets" --version "${VSIX_VERSION}"
+      # #463 PR-1 (owner decision 9): no release ships the embedded runtime until the
+      # release-integration plan adds signing and the 8-target qualification gate.
+      - name: Refuse a release set that contains the embedded runtime
+        working-directory: FailSafe/extension
+        run: node scripts/release-artifacts.cjs runtime-release-block "${GITHUB_WORKSPACE}/vsix-targets"
       # Both marketplaces must serve exactly these bytes before the Release
       # carries them (Open VSX can take about 40 minutes to serve a new version).
       - name: Wait until both marketplaces serve these exact packages

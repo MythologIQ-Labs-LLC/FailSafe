@@ -1,0 +1,132 @@
+{
+  "phase": "plan",
+  "session_id": "2026-11-26T0731-e7a823",
+  "ts": "2026-11-26T07:37:30Z",
+  "plan_path": ".failsafe/governance/plans/plan-v610-463-embedded-governance.md",
+  "phases": [
+    "Reproducible trimmed runtime, packaging, validation, license (PR-1)",
+    "Embedded discovery and verification replaces external provisioning (PR-2)",
+    "Bundled skills through native host mechanisms (PR-2)",
+    "Governance-provider interface and gated Qortara adapter (PR-3)",
+    "Installed qualification, conformance, documentation (PR-4)"
+  ],
+  "open_questions": [],
+  "doc_tier": "system",
+  "terms": [
+    {
+      "term": "embedded governance runtime",
+      "home": "docs/architecture/integrations/qor-logic-consumer.md"
+    },
+    {
+      "term": "runtime lock",
+      "home": "docs/architecture/integrations/qor-logic-consumer.md"
+    },
+    {
+      "term": "runtime integrity manifest",
+      "home": "docs/architecture/integrations/qor-logic-consumer.md"
+    },
+    {
+      "term": "governance provider",
+      "home": "docs/architecture/integrations/governance-provider.md"
+    },
+    {
+      "term": "capability route",
+      "home": "docs/architecture/integrations/governance-provider.md"
+    }
+  ],
+  "change_class": "feature",
+  "originating_remediation": "FailSafe #463 / #668 / #679",
+  "boundaries": {
+    "limitations": [
+      "integrity verified against a lock in the bundle; same-user rewrite of bundle and runtime out of scope",
+      "verification once per activation; TOCTOU between verify and spawn not detected",
+      "trimmed stdlib from the 0.176.1 import closure; an omitted module fails ModuleNotFoundError",
+      "git remains a prerequisite; gh and node only for optional scripts",
+      "PATH launcher reaches only shells under VS Code's environment collection",
+      "skill text using bare python -c needs a system Python",
+      "only win32-x64 executable on this host; other targets untested until Q9",
+      "hosted Qortara adapter limited to served read-only evaluators",
+      "cold start compiles sources in memory (-B); measured, not optimized"
+    ],
+    "non_goals": [
+      "modifying Qor-logic upstream or the frozen wheel's code/skills",
+      "changing .github/workflows/**",
+      "bundling Qortara Logic",
+      "retiring any qor-* skill",
+      "Agent Failsafe adapter and Bicameral Python paths",
+      "raising the 30 MiB ceiling",
+      "the native qortara_status pilot (PR #682)"
+    ],
+    "exclusions": []
+  },
+  "feature_inventory_touches": [
+    {
+      "entry_id": "FX003",
+      "operation": "MODIFIED",
+      "test_path": "src/test/extension/installSkillsHandler.test.ts",
+      "test_descriptor": "failsafe.bootstrap installs skills through the embedded runtime without a wheel dialog"
+    },
+    {
+      "entry_id": "FX033",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/embeddedRuntime.test.cjs",
+      "test_descriptor": "a set failsafe.qorlogic.pythonPath does not change the spawned interpreter (T2.5)"
+    },
+    {
+      "entry_id": "FX360",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/embeddedRuntime.test.cjs",
+      "test_descriptor": "skill ingestion argv uses the embedded interpreter with -I -B (T2.4)"
+    },
+    {
+      "entry_id": "FX361",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/embeddedRuntime.test.cjs",
+      "test_descriptor": "interpreter auto-detection replaced by embedded verification; corrupt tree rejected (T2.2)"
+    },
+    {
+      "entry_id": "FX362",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/legacyReceiptClassify.test.cjs",
+      "test_descriptor": "existing receipts classified without writes (T2.6)"
+    },
+    {
+      "entry_id": "FX363",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/embeddedRuntime.test.cjs",
+      "test_descriptor": "version status exact 0.176.1 from the verified runtime (T2.1)"
+    },
+    {
+      "entry_id": "FX369",
+      "operation": "n/a-justified",
+      "test_path": "src/test/qorlogic/qorHostReceiptVerify.test.ts",
+      "test_descriptor": "receipt verification unchanged, reused by LD15"
+    },
+    {
+      "entry_id": "FX370",
+      "operation": "n/a-justified",
+      "test_path": "src/test/qorlogic/qorHostInstallOutput.test.ts",
+      "test_descriptor": "install output parsing unchanged"
+    }
+  ],
+  "ci_commands": [
+    "npm run compile && npm run bundle",
+    "npm run test:node",
+    "node scripts/package-target.cjs win32-x64 --out <tmp>/failsafe-win32-x64.vsix; node scripts/validate-vsix.cjs <tmp>/failsafe-win32-x64.vsix win32-x64",
+    "runtime/python.exe -I -B -c \"import qor.cli, jsonschema, yaml, rpds; print('ok')\"; runtime/bin/qor-logic.cmd --version",
+    "npm test",
+    "node scripts/qor-conformance-probe.cjs --embedded runtime",
+    "qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-embedded-governance.md"
+  ],
+  "iteration": 1,
+  "source_revision": "cabef6167267f4b78dc0181ff93f8088cf7ee012",
+  "plan_sha256": "d0b16b1f47d4d3e840afeba0d44dc79cd81b1bb6f82a7800b1bfae367bfd8fc8",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-11-26T07:37:30Z"
+  }
+}

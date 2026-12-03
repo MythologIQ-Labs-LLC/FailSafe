@@ -255,22 +255,26 @@ suite('FX800 — McpClientHost lifecycle', () => {
     );
   });
 
-  test('case 13: postConnectAssertion observes a populated capability set (runs AFTER fetchCapabilities)', async () => {
+  test('case 13: postConnectAssertion receives the private admission (runs AFTER discovery, before publication)', async () => {
     const fake = makeFakeClient({}, [], {
       toolsList: [{ name: 'observed.tool' }],
     });
-    const observed: { caps: Set<string> | null } = { caps: null };
+    const observed: { caps: ReadonlySet<string> | null; keys: string[]; publicSize: number } = { caps: null, keys: [], publicSize: -1 };
     const host = new McpClientHost({
       ...baseOpts,
       clientFactory: () => fake as never,
       transportFactory: () => ({} as never),
-      postConnectAssertion: () => {
-        // The host should have populated capabilities before invoking the hook.
-        observed.caps = host.getCapabilities();
+      postConnectAssertion: (_client, admission) => {
+        // #682 LD1: the discovered set arrives privately; the public view stays empty until admission.
+        observed.caps = admission.capabilities;
+        observed.keys = Object.keys(admission).sort();
+        observed.publicSize = host.getCapabilities().size;
       },
     });
     await host.connect();
     assert.ok(observed.caps !== null, 'postConnectAssertion was not invoked');
+    assert.deepEqual(observed.keys, ['capabilities', 'declarations', 'protocolVersion']);
+    assert.equal(observed.publicSize, 0, 'public capabilities are empty while the assertion is pending');
     assert.equal(observed.caps.size, 1);
     assert.ok(observed.caps.has('observed.tool'));
   });

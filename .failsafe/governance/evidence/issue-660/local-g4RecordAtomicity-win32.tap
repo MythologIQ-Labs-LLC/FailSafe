@@ -1,0 +1,226 @@
+TAP version 13
+# Subtest: G4 \#660: complete three-record publish, data intact, never overwrite even with retry
+ok 1 - G4 \#660: complete three-record publish, data intact, never overwrite even with retry
+  ---
+  duration_ms: 351.5311
+  type: 'test'
+  ...
+# Subtest: G4 \#660: failed hardlink 1/3 rolls back only owned files and is safely retriable
+ok 2 - G4 \#660: failed hardlink 1/3 rolls back only owned files and is safely retriable
+  ---
+  duration_ms: 23.0868
+  type: 'test'
+  ...
+# Subtest: G4 \#660: failed hardlink 2/3 rolls back only owned files and is safely retriable
+ok 3 - G4 \#660: failed hardlink 2/3 rolls back only owned files and is safely retriable
+  ---
+  duration_ms: 21.5642
+  type: 'test'
+  ...
+# Subtest: G4 \#660: failed hardlink 3/3 rolls back only owned files and is safely retriable
+ok 4 - G4 \#660: failed hardlink 3/3 rolls back only owned files and is safely retriable
+  ---
+  duration_ms: 22.0032
+  type: 'test'
+  ...
+# Subtest: G4 \#660: failed publication does not remove unrelated preexisting trust records
+ok 5 - G4 \#660: failed publication does not remove unrelated preexisting trust records
+  ---
+  duration_ms: 24.1801
+  type: 'test'
+  ...
+# Subtest: G4 \#660: staged partial write or ENOSPC publishes no evidence, retry works
+ok 6 - G4 \#660: staged partial write or ENOSPC publishes no evidence, retry works
+  ---
+  duration_ms: 15.3293
+  type: 'test'
+  ...
+# Subtest: G4 \#660: silently corrupted staged bytes are refused before publishing trust files
+ok 7 - G4 \#660: silently corrupted staged bytes are refused before publishing trust files
+  ---
+  duration_ms: 16.261
+  type: 'test'
+  ...
+# Subtest: G4 \#660: directory fsync I/O failure rolls back every published output
+ok 8 - G4 \#660: directory fsync I/O failure rolls back every published output
+  ---
+  duration_ms: 22.6699
+  type: 'test'
+  ...
+# Subtest: G4 \#660: concurrent same-record writer is refused while first holds exclusive lock
+ok 9 - G4 \#660: concurrent same-record writer is refused while first holds exclusive lock
+  ---
+  duration_ms: 12.7837
+  type: 'test'
+  ...
+# Subtest: G4 \#660: tampered final pathname during failure is never deleted by rollback
+ok 10 - G4 \#660: tampered final pathname during failure is never deleted by rollback
+  ---
+  duration_ms: 12.1063
+  type: 'test'
+  ...
+# Subtest: G4 \#660: pre-existing file or dangling symlink never gets replaced
+ok 11 - G4 \#660: pre-existing file or dangling symlink never gets replaced # SKIP file symlink denied by runner
+  ---
+  duration_ms: 3.044
+  type: 'test'
+  ...
+# Subtest: G4 \#660: symlinked parent refuses before publication
+ok 12 - G4 \#660: symlinked parent refuses before publication
+  ---
+  duration_ms: 2.4437
+  type: 'test'
+  ...
+# Subtest: G4 \#660: mismatched record inventory cannot publish
+ok 13 - G4 \#660: mismatched record inventory cannot publish
+  ---
+  duration_ms: 2.9122
+  type: 'test'
+  ...
+# Subtest: G4 \#660: replaced lock after asynchronous staging cannot delete foreign evidence
+ok 14 - G4 \#660: replaced lock after asynchronous staging cannot delete foreign evidence
+  ---
+  duration_ms: 4.9997
+  type: 'test'
+  ...
+# Subtest: G4 \#660: foreign file inside owned stage survives successful publication cleanup
+ok 15 - G4 \#660: foreign file inside owned stage survives successful publication cleanup
+  ---
+  duration_ms: 12.7396
+  type: 'test'
+  ...
+# Subtest: G4 \#660: foreign stage evidence survives an asynchronous builder failure
+ok 16 - G4 \#660: foreign stage evidence survives an asynchronous builder failure
+  ---
+  duration_ms: 3.3431
+  type: 'test'
+  ...
+# Subtest: G4 \#660: unexpected file inside owned lock is retained for manual investigation
+ok 17 - G4 \#660: unexpected file inside owned lock is retained for manual investigation
+  ---
+  duration_ms: 12.4397
+  type: 'test'
+  ...
+# Subtest: G4 \#660: replaced stage directory cannot be deleted as owned evidence
+ok 18 - G4 \#660: replaced stage directory cannot be deleted as owned evidence
+  ---
+  duration_ms: 4.3222
+  type: 'test'
+  ...
+# Subtest: G4 \#660: a foreign file under an expected output name survives failed staging cleanup
+ok 19 - G4 \#660: a foreign file under an expected output name survives failed staging cleanup
+  ---
+  duration_ms: 4.6787
+  type: 'test'
+  ...
+# Subtest: G4 \#660: an output directory replaced during async signing remains foreign and is never published
+ok 20 - G4 \#660: an output directory replaced during async signing remains foreign and is never published
+  ---
+  duration_ms: 4.4174
+  type: 'test'
+  ...
+# Subtest: G4 \#660: foreign request.tsq survives reserved-name cleanup
+ok 21 - G4 \#660: foreign request.tsq survives reserved-name cleanup
+  ---
+  duration_ms: 3.8826
+  type: 'test'
+  ...
+# Subtest: G4 \#660: foreign reply.tsr survives reserved-name cleanup
+ok 22 - G4 \#660: foreign reply.tsr survives reserved-name cleanup
+  ---
+  duration_ms: 3.8526
+  type: 'test'
+  ...
+# Subtest: G4 \#660: owned TSA temporary files are cleaned without blocking a valid record
+ok 23 - G4 \#660: owned TSA temporary files are cleaned without blocking a valid record
+  ---
+  duration_ms: 13.0089
+  type: 'test'
+  ...
+# Subtest: G4 \#660: stage directory replacement during successful async builder cannot publish
+ok 24 - G4 \#660: stage directory replacement during successful async builder cannot publish
+  ---
+  duration_ms: 4.8928
+  type: 'test'
+  ...
+# Subtest: G4 \#660: lock directory replacement during successful async builder cannot publish
+ok 25 - G4 \#660: lock directory replacement during successful async builder cannot publish
+  ---
+  duration_ms: 4.3198
+  type: 'test'
+  ...
+# Subtest: TSA await: substituted stage never receives response
+ok 26 - TSA await: substituted stage never receives response
+  ---
+  duration_ms: 58.5318
+  type: 'test'
+  ...
+# Subtest: TSA await: substituted lock never receives response
+ok 27 - TSA await: substituted lock never receives response
+  ---
+  duration_ms: 63.1094
+  type: 'test'
+  ...
+# Subtest: TSA await: substituted parent never receives response
+ok 28 - TSA await: substituted parent never receives response
+  ---
+  duration_ms: 55.1915
+  type: 'test'
+  ...
+# Subtest: TSA failure on stable owned stage leaves no published token or lock
+ok 29 - TSA failure on stable owned stage leaves no published token or lock
+  ---
+  duration_ms: 52.6651
+  type: 'test'
+  ...
+# Subtest: valid disposable local TSA response publishes once, verifies, and cleans owned staging
+ok 30 - valid disposable local TSA response publishes once, verifies, and cleans owned staging
+  ---
+  duration_ms: 226.9195
+  type: 'test'
+  ...
+# Subtest: G4 \#660 entrypoint notice: publishes a verifiable record and refuses an identical retry
+ok 31 - G4 \#660 entrypoint notice: publishes a verifiable record and refuses an identical retry
+  ---
+  duration_ms: 416.3788
+  type: 'test'
+  ...
+# Subtest: G4 \#660 entrypoint notice: a stage replaced during the TSA request receives no reply and no record is published
+ok 32 - G4 \#660 entrypoint notice: a stage replaced during the TSA request receives no reply and no record is published
+  ---
+  duration_ms: 342.3068
+  type: 'test'
+  ...
+# Subtest: G4 \#660 entrypoint rotation: publishes a verifiable record and refuses an identical retry
+ok 33 - G4 \#660 entrypoint rotation: publishes a verifiable record and refuses an identical retry
+  ---
+  duration_ms: 370.5546
+  type: 'test'
+  ...
+# Subtest: G4 \#660 entrypoint rotation: a stage replaced during the TSA request receives no reply and no record is published
+ok 34 - G4 \#660 entrypoint rotation: a stage replaced during the TSA request receives no reply and no record is published
+  ---
+  duration_ms: 310.7542
+  type: 'test'
+  ...
+# Subtest: G4 \#660 entrypoint recovery: publishes a verifiable record and refuses an identical retry
+ok 35 - G4 \#660 entrypoint recovery: publishes a verifiable record and refuses an identical retry
+  ---
+  duration_ms: 373.0177
+  type: 'test'
+  ...
+# Subtest: G4 \#660 entrypoint recovery: a stage replaced during the TSA request receives no reply and no record is published
+ok 36 - G4 \#660 entrypoint recovery: a stage replaced during the TSA request receives no reply and no record is published
+  ---
+  duration_ms: 303.2308
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 5160.9387

@@ -1,0 +1,36 @@
+{
+  "phase": "substantiate",
+  "session_id": "2026-11-29T0209-dfae46",
+  "ts": "2026-11-29T02:21:38Z",
+  "verdict": "PASS",
+  "merkle_seal": "0957b01c2a42f908450acb1186115369bac3aa04459e9dff71ed55c64021eeec",
+  "content_hash": "cc0192d08ced48afcb77ac980c06fb29529e54943ac980697e9a553180c7f682",
+  "previous_hash": "3fae68ae15ee6cab5136246c571c06e6d42ceb4ee4da2c35e473f39df98d4632",
+  "ledger_entry": 1004,
+  "entry_id": "31338d99bb9b",
+  "reality_check": {
+    "missing": [],
+    "unplanned": [],
+    "matches": 1
+  },
+  "intent_lock_state": "verified",
+  "boundary_scope": "structural",
+  "report_path": ".failsafe/governance/evidence/issue-739/SUBSTANTIATE.md",
+  "source_revision": "9a5d3ddbdb0dfb26089fd7775e7621bba5ba5bfd",
+  "implementation_commit": "f070825b9d8f6276a73b8a9f8157fd10f7a7b106",
+  "plan_sha256": "cc0192d08ced48afcb77ac980c06fb29529e54943ac980697e9a553180c7f682",
+  "ci": "exact-head CI at f070825b all six workflows success (VSIX Proprietary Guardrails 45858415250, Repo Standards Enforcement 45858415254, Cross-platform compile 45858415303, Dependency Review 45858415344, OSS SAST 45858415404, PR Full Test 45858415176); records head 9a5d3ddb not pushed, its .github and FailSafe trees equal f070825b",
+  "conditions": [
+    "exact-head CI at the final pushed records head must be re-checked green (all required workflows) before merge",
+    "owner GO required for merge (protected .github/workflows/**)"
+  ],
+  "sealed": true,
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "pass",
+    "ts": "2026-11-29T02:23:23Z"
+  }
+}

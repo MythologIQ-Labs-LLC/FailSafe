@@ -10,9 +10,21 @@ name: Native VSIX Platform Qualification
 # Triggers: manual dispatch, and a push to a release candidate branch
 # (release/v*-rc*), so each RC is qualified without a tag (any v* tag starts
 # release.yml).
+#
+# #463 PR-1 (owner decision 12): a manual dispatch may set qualification_only to
+# qualify the targets of a version that is already published. It skips only the
+# published lookups below; every other check and all 8 target legs still run.
+# Such a run is not release evidence: release.yml never reads this workflow's
+# runs or artifacts and keeps its own unconditional already-published guard.
 
 on:
   workflow_dispatch:
+    inputs:
+      qualification_only:
+        description: "Qualify the targets of an already-published version: skip only the published lookups. Not release evidence."
+        type: boolean
+        required: false
+        default: false
   push:
     branches: ["release/v*-rc*"]
 
@@ -87,12 +99,22 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/release-artifacts.cjs history-check --workflow "native-vsix-qualification.yml" --ref "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" --self-step "Rehearse the release guard history lookup"
       - name: Rehearse the release guard published lookups
+        if: ${{ github.event_name != 'workflow_dispatch' || !inputs.qualification_only }}
         working-directory: FailSafe/extension
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=$(node -p "require('./dist-vsix/targets.json').version")
           node scripts/release-artifacts.cjs already-published --version "${version}" --tag "v${version}" --repo "${GITHUB_REPOSITORY}" --checks "vscode,openvsx,release"
+      # Owner decision 12: the exact complement of the condition above. It only
+      # reports, so the skipped lookup is visible on the run.
+      - name: Record the qualification-only scope
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.qualification_only }}
+        shell: bash
+        run: |
+          msg="qualification_only: the release guard published lookups were skipped. This run qualifies the target VSIXs only. It is not release evidence, and its rehearsal artifact is not the published build of this version."
+          echo "::notice::${msg}"
+          echo "${msg}" >> "${GITHUB_STEP_SUMMARY}"
       # The same pinned publisher versions release.yml publishes with; a pin that
       # does not resolve fails here, before the production environment.
       - name: Resolve the pinned publish tools
@@ -121,6 +143,7 @@ jobs:
           - { os: ubuntu-latest, target: linux-x64 }
           - { os: ubuntu-24.04-arm, target: linux-arm64 }
           - { os: ubuntu-latest, target: alpine-x64, docker: "node:22-alpine" }
+          - { os: ubuntu-24.04-arm, target: alpine-arm64, docker: "node:22-alpine" }
           - { os: windows-latest, target: win32-x64 }
           - { os: windows-11-arm, target: win32-arm64 }
           - { os: macos-15-intel, target: darwin-x64 }
@@ -152,3 +175,17 @@ jobs:
           version=$(jq -r .version vsix/targets.json)
           docker run --rm -v "$PWD:/w" -w /w "${{ matrix.docker }}" \
             node FailSafe/extension/scripts/smoke-packaged-sqlite.cjs "vsix/mythologiq-failsafe-${version}-${{ matrix.target }}.vsix"
+      # #463 PR-1 (owner decision 7): the 13-step embedded-runtime probe, run from the VSIX on
+      # this target's own runner (in the musl container for the alpine legs).
+      - name: Probe the embedded runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(jq -r .version vsix/targets.json)
+          vsix="vsix/mythologiq-failsafe-${version}-${{ matrix.target }}.vsix"
+          probe=FailSafe/extension/scripts/embedded-runtime/probe-runtime.cjs
+          if [ -n "${{ matrix.docker }}" ]; then
+            docker run --rm -v "$PWD:/w" -w /w "${{ matrix.docker }}" node "$probe" "$vsix"
+          else
+            node "$probe" "$vsix"
+          fi

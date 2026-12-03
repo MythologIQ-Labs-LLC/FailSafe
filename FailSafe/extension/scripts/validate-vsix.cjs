@@ -3,6 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const { checkNativeBinary, findNativeAddons } = require("./native-targets.cjs");
 const { requirePublisherPinForRelease } = require("./voice-publisher-release-gate.cjs");
+const { validateRuntimeIfPresent } = require("./embedded-runtime/validate-runtime.cjs");
 
 const root = path.resolve(__dirname, "..");
 
@@ -277,6 +278,7 @@ function main() {
     );
   }
   console.log("[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries");
+  const runtimeProblems = validateRuntimeIfPresent(vsixPath, args); if (runtimeProblems.length) fail(`Embedded runtime (#463): ${runtimeProblems.join(", ")}`);
 
   console.log(`[PASS] VSIX validated: ${vsixPath}`);
 }
