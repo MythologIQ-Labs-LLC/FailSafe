@@ -1,146 +1,203 @@
 # AUDIT REPORT
 
-**Tribunal Date**: 2026-11-09
-**Target**: `.failsafe/governance/plans/plan-v6012-release-governance.md` (iteration 3). The committed blob's sha256 (LF; equal to the gate's `plan_content_hash`) is `13539396f256c9972dd4f8b85fbd0acf828c57afe4398caecd9e9152f8385475`. The working-tree CRLF bytes hash to `d772fa3c563ae01b526ae327d54eb06df9235da290ea77eb0f3ec4a476f41e63`. Appendix `plan-v6012-release-governance-inventory.md`: committed blob `69c09cf1e5b8cffa5d1f24769778e92bc27275ba1dbdb794b00ea680da2c5d5f`. Gate `.qor/gates/2026-11-09T1958-754dfc/plan.json`: iteration 3, sha256 `c03b2fe01f6dfc125cae15c712ed6e7936a433c5ecb1ffa90d3b13f25aec0352`.
-**Candidate**: `3dc230ce6477cf7800262a9774c50a28afa446d5`. Remediation since VETO #918 (`4425059d`) is `5a7b55ff` (code, tests, changelogs and plan) and `3dc230ce` (inventory and gate). In source, only `settings.js`, `theme-sync.js` and `themeRegistryParity.test.cjs` changed.
-**Session**: `2026-11-09T1958-754dfc`
-**Risk Grade**: L3
-**Auditor**: The Qor-logic Judge, running an independent fresh-context audit, iteration 3, solo mode (Option B)
+**Date**: 2026-12-03
+**Phase**: GATE (/qor-audit, Qor-logic 0.176.1)
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 1, sha256 5386a2f5100ec21b7cc584963cfbf2199c417cd53f1871d207c1ffb3cd47a472, verified)
+**Branch / head**: local `pr723/fix-719-publication-scope` at 558ae51ee3fbee0a32d44df49ac2ef840b1ebab1 (tracks `origin/fix/719-preconsent-discovery` at 1ce100c4a361563c0fb66004eaa1434bf3dd02c6); origin/main ad94b9dd5ee299eb05659f19a678dacb918e5ea9
+**Session**: `2026-12-03T1651-b6fe26` (research #976, plan #977)
+**Risk Grade**: L3 (what a governed commit publishes under the operator's credentials)
+**Mode**: solo, by a fresh-context Judge that did not author the plan or brief. `audit_risk_score` set `option_b_required: true` (high-citation-surface); this independent audit is the Option B review. Codex plugin not declared (capability shortfall, solo).
 
-**Ordering**: this is a RETROSPECTIVE, post-implementation, pre-release review, conducted under the declared ordering inversion. It covers the RC1 delta (`v6.0.11..3d722d02`), #619 and the iteration-2 and iteration-3 remediation. It is also a PROSPECTIVE design review of G4. This verdict is **not a pre-implementation PASS** and must never be described as one. The #633 files under PASS #916 were not re-audited, except where RC1 or a remediation iteration also changed them. VETO #917 and VETO #918 remain unchanged in the ledger. Entry #918's Content Hash equals the sha256 of the iteration-2 report preserved at `4425059d` (`3c9f6fff…`). The October VETOs #610–#612 and event `7126134e` remain UNKNOWN/UNRESOLVED. This audit does not close, reinterpret or rely on them, and it does not count them for or against the plan.
+## Verdict: VETO
 
----
+Categories: `test-failure`, `coverage-gap`, `infrastructure-mismatch`, `razor-overage`.
 
-## VERDICT: PASS
+### Summary
 
----
+The security design is sound, and the Judge reproduced it. On Git 2.55.0.windows.3 with disposable local bare remotes and no network, both leak variants publish an unapproved path through the 1ce100c4 sequence. They are a fresh branch inheriting an unpublished commit, and an existing local branch reused through the `checkout` fallback. The plan's guard refuses both, through the raw single parent compared with the base. An existing remote branch is refused by the empty-lease create-only push. The guard publishes only the approved object when it accepts. No attack in the Judge's matrix gets an unapproved path past LD2 to LD6. The matrix covered replace refs, `GIT_REPLACE_REF_BASE`, grafts, shallow clones, mirror config, `push.followTags`, `push.default=matching`, `remote.origin.push` globs, `submodule.recurse`, `push.useForceIfIncludes`, multiple remote URLs, `pushInsteadOf` and `insteadOf`, mode-only changes, renames, gitlinks under `ignore=all`, empty commits and two-parent commits.
 
-### Executive Summary
+The plan still cannot proceed. Four plan-text defects would leave the L3 cycle with false or unprovable evidence:
 
-The only blocking finding of #918 (B1, `settings.js` at 252 lines) is closed. `settings.js` is now 241 lines and holds no theme literal. The chip metadata sits beside the `THEMES` copy in `theme-sync.js` (182 lines). The parity test covers that metadata and refuses a literal reintroduced in `settings.js`. Five other changes were checked:
-- The absolute razor rescan claimed by the plan is true.
-- No item first crosses a limit inside the delta.
-- Every over-limit item that grew in the delta is now in the disclosed v6.0.11 debt list.
-- The changelog additions (N3, N5) match the source.
-- The G4 refinements make the disposition procedure complete.
+1. The red-first deliverable (D4) cannot be met as written.
+2. The no-egress-before-consent test (F2) checks a denylist and would not catch a regression.
+3. Affected Files misses a test and two FX1003 contract files that the planned changes break, and it calls a conflicting merge "conflict-free".
+4. The Razor declarations do not cover a modified 46-line function or the sizes of the test files.
 
-The code, the plan and the G4 design pass. **The v6.0.12 release stays NO-GO** until the G4 disposition exists and has been reviewed (see the ruling below). It is a separate release gate, not a condition of this verdict.
+All four are plan-text grounds. None needs a design change.
 
-### Steps run / not run
+## Step 0 and preflight
 
-| Step | Status | Result |
+| Check | Result |
+|---|---|
+| `governance-health --profile skill-entry` | all 8 artifacts OK |
+| Plan hash | 5386a2f5... equals the expected value and the #977 Content Hash |
+| Step 0 prior artifact | `.qor/gates/2026-12-03T1651-b6fe26/plan.json` found, valid, errors [] |
+| Step 0.3 `plan_iteration_status_lint` | rc 0 (not draft) |
+| Step 0.4 unchanged-plan | should_skip false (no prior audit) |
+| Step 0.5 `cce.check` / `check_session_total` | None / None |
+| `current_phase_plan_path()` | raises InterdictionError (branch `pr723/fix-719-publication-scope` is not a phase branch); plan path supplied from plan.json `plan_path` |
+| Step 0.6 lints | plan_test, plan_enumeration, plan_grep (5 citations truth-checked), plan_text_consistency, delivery_branch, signature_widening, data_round_trip, feature_tdd, gate_schema_freeze: rc 0. ci_coverage: WARN, `oss-sast.yml::semgrep` pip install not covered. workspace_fragility: rc 1 (repo-wide signals: 333 pre-anchor ledger chain failures, 64 branches). plan_live_progress: 18 pre-existing repo findings, none in plan scope. sg_closure_lint: crashes (no `qor/references/doctrine-shadow-genome-countermeasures.md` in this consumer). publication_boundary_lint: rc 1, 540 structural findings (repo-wide, pre-existing class). runtime_contract_walk: 0 findings. All WARN-only. |
+| Step 0.7 spec delta | none declared; LD12 (no `qor/specs`; `ls qor` -> `references`) verified |
+| Prompt injection canaries | rc 0. Four WARN `<script` code-span hits inside historical META_LEDGER entries; none in the plan or brief |
+| Version applicability | SKIP (`pyproject.toml` absent; `change_class: feature`, no bump in scope) |
+| `prose_test_lint --enforce` | rc 0 (`tests/` and `FailSafe/extension/src/test`) |
+| `verify-ledger --post-anchor --boundary 382` | post-anchor clean |
+| `governance:ledger-fork` (FailSafe/extension) | rc 0, 995 entries inspected |
+| FX1003 at HEAD | 91/91 pass |
+
+## Judge real-Git experiments (scratch, disposable bare remotes, no network)
+
+Environment: `GIT_CONFIG_NOSYSTEM=1`, an empty `GIT_CONFIG_GLOBAL` file in the scratchpad and `GIT_TERMINAL_PROMPT=0`, all process-local. No global, system or registry configuration was touched.
+
+| # | Case | Observed |
 |---|---|---|
-| Native `governance-health --profile skill-entry` | RUN | all OK |
-| Native `verify-ledger` | RUN | only the disclosed pre-anchor BREAK at #382 and the gap WARN [158, 298]. #917 and #918 add no new break |
-| Native `plan_iteration_status_lint`, `plan_grep_lint`, `plan_test_lint` (`--plan`) | RUN | rc 0 / 0 / 0 |
-| Native `prompt_injection_canaries --files <plan> <inventory>` | RUN | rc 0 |
-| Gate check | RUN | `plan.json` iteration 3, with `plan_content_hash` equal to the committed blob. `open_questions` holds only G4, which matches the plan's corrected Open questions |
-| `npm run compile` | RUN | exit 0 |
-| `npm run lint` | RUN | exit 0; 0 errors, 136 warnings |
-| `npm run test:node` | RUN | 998 tests: 978 pass, 2 fail, 18 skipped. Both failures are `bundleDeps.test.cjs` reporting "no bundle at dist/extension/main.js". `dist/` was being rewritten at 17:55–17:56 by the concurrent run on this machine. Re-running the file once the bundle was present gave 2/0. This is environmental, and no bundle source changed in the remediation. The orchestrator reports 980/0 |
-| Focused `node --test` | RUN | `themeRegistryParity` 7/0, `zodBoundedCollections` 3/0, `releasePdf` 9/0, `bundleDeps` (re-run) 2/0 |
-| Focused mocha on compiled `out/` | RUN | `theme-sync` 13. Settings suites: `console-xss-genome-settings` 25, `settings-coherence` 15, `settings-renderer` 11, `settings-bicameral` 3. `console-routes-xss` 11. Voice-settings suites: 19 across 5 files. 0 failing |
-| Focused Playwright: `monitor-theme-inheritance`, `settings-cards`, `command-center-settings` | RUN | 13 passed, 2 skipped |
-| Razor | RUN | `razor.cjs`: `settings.js` 241 lines (`render` 40 at depth 1, `onEvent` 35); `theme-sync.js` 182 lines with no function over 25. The delta scanner (v6.0.11 vs HEAD, every changed non-test source file) finds no file or function that first crosses a limit in the delta. Every item that grew is in the plan's disclosed debt list |
-| Theme-parity drift mutations (scratch copy) | RUN | each case failed exactly one test: dropping a `THEME_META` entry; an id/key mismatch in `THEME_META`; importing `THEMES` as `THEME_CHOICES` in `settings.js`; adding a theme literal to `settings.js` |
-| Changelog parity and claims | RUN | the `[6.0.12]` sections of the root and extension changelogs are identical after CRLF normalization. The button label `MANAGE SAVED AUDIO` exists in the Mind Map template (`brainstorm-templates.js:139`). The v6.0.11 save-without-consent behavior was confirmed at the `v6.0.11` tag (`brainstorm-voice-wiring.js:32-35`, `storeAudio`) |
-| Inventory | RUN | 94 rows. The range is `v6.0.11..5a7b55ff`; 3dc230ce changes no inventoried file, so the file set is current. Each file's Audit evidence column now names every lane that touched it: `.vscode-test.mjs` (RC1 and the #633 follow-up), `settings.js` (RC1, #916 and iterations 2–3), and `theme-sync.js`, `qor-conformance-probe.cjs`, `aider-wrapper.ts` and `continue-wrapper.ts` (the lanes recorded in each row) |
-| Carried from iteration 2 (unchanged since `689f2682` outside the three files above) | CARRIED | behavior-preservation review and mutations (stale-client, rollback, lock); zod 4.6.7 in the manifest, lockfile and `node_modules`; `npm audit --omit=dev` 0; MCP/ACP SDK smoke; PDF render with a margin footer on all pages |
-| NOT RUN (per instruction) | | The VS Code extension-host suites, the full Playwright suite, `validate.ps1`, the 8-target package, `verify-set` and the installed-VSIX run. The orchestrator reports 1.122.1 green on the iteration-2 tree, with 1.145.2 still running and no run yet on `3dc230ce`. This report asserts none of those results |
+| V1 | fresh branch on HEAD carrying an unpublished commit; old `push -u origin <b>` | remote tree `approved.txt base.txt outside-approval.txt` (LEAK). Guard: REFUSE, parent != base |
+| V2 | existing local branch with a draft commit; `checkout -b` fails, fallback `checkout`; old push | remote tree `approved.txt base.txt secret-draft.txt` (LEAK). Guard: REFUSE, parent != base; LD9 also refuses at checkout |
+| V3 | remote branch already exists | create-only push rc 1 `[rejected] (stale info)`; remote branch unchanged |
+| P1 | `push.followTags`, `push.default=matching`, `remote.origin.push` heads and tags globs, `submodule.recurse`, annotated tag on the commit, lightweight tag on another branch | rc 0 `[new branch]`; remote refs only `refs/heads/fix/p1` and `main` (no tags, no side branch) |
+| P2 | `remote.origin.mirror=true` | rc 128 `--mirror can't be combined with refspecs`; nothing published |
+| P3 | `refs/replace` with fake parent = base; `.git/info/grafts`; `GIT_REPLACE_REF_BASE` | without the flag, the fake parent is shown; `--no-replace-objects cat-file` shows the real parent, so the guard refuses. A graft changes `log %P` but not raw `cat-file`, so the guard refuses. The flag also defeats `GIT_REPLACE_REF_BASE` |
+| P4 | two-parent commit; empty commit; mode-only change; rename; gitlink; gitlink with `.gitmodules ignore=all` | 2 parents means REFUSE. Empty: path set [] means REFUSE. Mode-only lists the path. `--no-renames` lists both paths, so a rename approved only as the new path is refused. Gitlink path listed even under `ignore=all` |
+| P5 | `ls-remote --refs origin refs/heads/main ...` with remote ref `refs/heads/x/refs/heads/main` | two lines returned (tail matching); see N3 |
+| P6 | two `remote.origin.url` values; `pushInsteadOf`; `insteadOf` | `get-url --push --all` lists both URLs, so `inspectPushBinding` refuses (exactly one). `pushInsteadOf` shows in the push URL; `insteadOf` shows in both |
+| P7 | loose `refs/heads/FIX/Case` on NTFS | `rev-parse refs/heads/fix/case` resolves it (case-insensitive, fail-closed); after `pack-refs` it is absent and `checkout -b fix/case` coexists; see N4 |
+| P8 | depth-1 clone | guard ACCEPT on a clean single parent; push by SHA `[new branch]` |
+| P9 | `pre-push` hook | receives exactly `<sha> refs/heads/<b> <zero>`; cannot alter the refspec, but runs arbitrary code (limitation disclosed) |
+| X1 | same-SHA concurrent creator | rc 0 `=  ... [up to date]`; no overwrite (confirms the plan's limitation, which the brief had not re-run) |
+| X2 | `push.useForceIfIncludes=true`, new ref | create-only lease still creates `[new branch]` |
+| X3 | `remote.origin.vcs=<helper>` | invisible to `remote get-url`; transport runs `git-remote-<helper>`; see N5 |
 
-### Audit Results
+Scripts and outputs (Judge scratch, not committed): `exp1.sh`, `exp1.out`, `exp2.sh`, `exp2.out` in the session scratchpad.
 
-#### Security Pass (L3)
-**Result**: PASS. Iteration 3 moves a static display table between two browser modules. `THEME_CHOICES` is frozen and derived from the frozen `THEMES`, and chips still go through the existing escaping render path; the settings XSS suites pass. No route, guard, key, consent or lock code changed. Iteration 2 introduced no security boundary changes (see #918), and that still holds.
+## Security Pass (L3)
 
-#### OWASP Top 10 Pass
-**Result**: PASS. No new input surface.
+- [x] No placeholder auth logic, no hardcoded credentials, no mock auth returns, no disabled checks. The plan removes the `requireExactRemoteApproval` opt-in and makes the scope mandatory in the lower layer (LD1, LD11).
+- [x] Direct-caller bypass. Production callers of `commitPushOpenPr`: only `governedCommitFlow.ts:79`. `runGovernedCommitFlow` is called only by `bootstrapServers.ts:68`. Tests call both directly. With LD1, a call without `approvedPublication` and `approvedFiles` commits locally only. A forged scope is checked against the commit's raw parent and the actual remote (LD2, LD5), so it cannot publish more than one approved commit (F6).
+- [x] Refusal path: LD10 keeps work local and deletes nothing; LD9 refuses before staging.
+- [x] Consent contents (LD8) name the repository, the base ref and full SHA labelled as a local tracking ref, the new branch, create-only, and per file the state, mode and blob. The refusal wording says nothing is pushed.
 
-#### Ghost UI Pass
-**Result**: PASS. The chips render from `THEME_CHOICES` and call `requestTheme`. The settings Playwright specs pass.
+## OWASP Top 10 Pass
 
-#### Section 4 Razor Pass
-**Result**: PASS.
-- All the files #917 and #918 named are within limits: `settings.js` is 241 lines, and the iteration-2 measurements are unchanged.
-- In the files the remediation touched, the only items still over a limit are unchanged since v6.0.11: `ConsoleServer.ts` at 396 lines (397 at v6.0.11), `buildRouteHost` at 51, and the `ConsoleServerSupport.ts` arrow at depth 4.
-- **Ruling on disclosed pre-existing debt:** it is acceptable for this release and is not blocking. Every item in the list was already over the limit at v6.0.11 and grew by 1–9 lines of issue wiring. The list now includes the three functions #918 found missing (`openRoadmapExternal`, `bindToolbar`, `handleServerMessage`). It matches my delta scan exactly and is tracked as v6.0.13 debt.
+A03: Git is called through the injected argv runner, with no shell and `check-ref-format` on names. A04: every unverifiable state refuses, and refusals return a lower rung with a warning. A05: push stderr passes through `redactUrlCredentials`. A08: no deserialization. No violation.
 
-#### Self-Application Sub-Pass
-#918 found a regression that the remediation had introduced. Iteration 3 re-applied the razor to every touched file in absolute terms, and my scan confirms it.
+## Ghost UI Pass
 
-#### Test Functionality Pass
-**Result**: PASS. The parity test was updated rather than weakened. It now also asserts that `settings.js` holds no theme literal and that `THEME_CHOICES` derives from `THEMES`. Four drift mutations were each caught. No test was deleted.
+The only UI is the modal confirmation string, and each element it names is enforced after consent (LD2 to LD6). No progress UI. No violation.
 
-#### Dependency Pass
-**Result**: PASS. Nothing changed since iteration 2: zod is 4.6.7 and the production audit reports 0. The unbounded-array residual remains fairly non-blocking (N3).
+## Section 4 Razor Pass
 
-#### Macro-Level Architecture Pass
-**Result**: PASS. `CONSOLE_THEMES` is the registry. The sidebar derives from it. The browser copy (`theme-sync.js` `THEMES` plus `THEME_META`), the manifest enum and default, and the CSS blocks are checked in order. `settings.js` holds no copy.
+| Check | Limit | Blueprint proposes | Status |
+|---|---|---|---|
+| `governedCommitPublication.ts` | 250 file / 40 fn / nesting 3 | declared (plan:66, D2) | OK |
+| `governedCommit.ts` file | 250 | 407 -> at most 365, disclosed pre-existing reduction | OK (precedent below) |
+| `commitPushOpenPr` | 40 | 227 -> at most 185, disclosed, "no new logic" | OK (precedent below) |
+| `runGovernedCommitFlow` (`governedCommitFlow.ts:47-92`) | 40 | 46 lines today; the plan adds scope read, branch hoist and `approvedPublication`; no target or exclusion | **FAIL (V4)** |
+| New test files (guard: L0+G1-G15; flow: F1-F7; fixture) | 250 | no bound stated | **FAIL (V4)** |
+| Modified test files already over 250 | 250 | `governedCommitLink.test.ts` 455, `github-token-egress.test.ts` 425, `credentialConsumers.test.ts` 351, `governedCommit.test.ts` 285; no non-growth commitment | **FAIL (V4)** |
+| Nested ternaries | 0 | none proposed | OK |
 
-#### Infrastructure Alignment Pass
-**Result**: PASS. The claims I checked (npm audit, file counts, lane attribution, razor rescan, button label) are true at the candidate.
+Precedent. #703 (AUDIT-PLAN-iter1 V4, iter2 to iter4 Razor tables) accepted pre-existing over-limit files only when the plan stated their resulting size and that size did not grow past origin/main. It required that "no added or changed function or test body" exceed 40, apart from disclosed `suite()` callbacks. The governedCommit.ts exclusion is disclosed with a strict reduction and no new logic. The Judge accepts it, as #707 did for the disclosed `bundle.cjs` main exclusion. The other changed function and the test files are neither measured nor disclosed, and #703 iteration 1 was vetoed for exactly that.
 
-#### Filter-Stage Ordering / Orphan Pass
-**Result**: PASS. Nothing changed since iteration 2. `THEME_CHOICES` is consumed by `settings.js`.
+## Test Functionality Pass
 
-### Finding closure
+| Test | Invokes unit? | Asserts output? | Verdict |
+|---|---|---|---|
+| L0, G1, G2, G4-G7, G9-G11, G14, G15 | yes | yes (return value plus remote refs and trees) | PASS |
+| G3, G12, G13 | yes | yes | PASS individually; see V1 for the red-first claim |
+| G8 followTags | yes | only "remote has 0 tags" | **VETO (V1)**: a `pushCreateOnly` that pushes nothing also passes |
+| F1, F3-F7 | yes | yes | PASS |
+| F2 no egress before consent | yes | denylist only (`fetch`, `ls-remote`, `push`) | **VETO (V2)** |
+| FX1003 anchors | yes | yes | PASS |
 
-| Finding | Status | Evidence |
+Closed-enum coverage: not applicable.
+
+## Dependency Audit
+
+No new package. Real Git is already a test prerequisite (`githubPushBinding.realGit.security.test.ts`). PASS.
+
+## Macro-Level Architecture Pass
+
+- [x] One-way import: the new module takes only types from `governedCommit.ts`, as `governedCommitSelection.ts` does. `redactUrlCredentials` is re-exported, so its import path does not change.
+- [x] No cycle: `githubPushBinding.ts` already uses `import type` from `governedCommit.ts`, and the new module only calls into it.
+- [x] Single source of truth: the scope value object replaces three loose deps fields.
+- [x] No new `no-bare-git` or `no-bare-exec` sites (D3).
+
+PASS.
+
+## Feature Test Coverage Pass
+
+FX885 (two rows) names behavioural descriptors. FX1008 n/a-justified has a behavioural descriptor (the bound commit is still offered). PASS, subject to V1 and V2 on the named tests.
+
+## Infrastructure Alignment Pass
+
+Locked Decision citations re-walked at 1ce100c4 and at HEAD: `governedCommit.ts:91` and `:41`, `:287`, `:144` and `githubPushBinding.ts:18` all match. Research F3 caller list confirmed. Governed-commit-pr.md cites `governedCommit.ts:287` at line 35, confirmed. Re-chain precedents `a1922f6b` (an ancestor of origin/main) and `.failsafe/governance/evidence/issue-660/LEDGER-RECHAIN-R2.md` exist on origin/main. Failures are recorded under V3.
+
+## Filter-Stage Ordering Coherence
+
+`publishApprovedCommit` runs: scope/manifest presence, `validScopeShape`, `verifyPublishableCommit` (local), `verifyDestination`, `verifyRemoteRefs(null)`, `verifyDestination`, `pushCreateOnly`, then (if a token is set) `verifyDestination`, `verifyRemoteRefs(sha)` and `createPullRequest`. Each stage's precondition comes before it. The destination is verified before the first egress, and the base equality proven by LD5 is what makes LD2's single-parent result mean "one new commit on the remote base". No inversion.
+
+## Orphan Detection
+
+| Proposed file | Connection | Status |
 |---|---|---|
-| #918 B1 (razor-overage) | **Closed** | `settings.js` is 241 lines; the absolute rescan is clean apart from the disclosed v6.0.11 debt |
-| #918 N1 (plan staleness) | Closed | Open questions and Sequence step 1 are corrected |
-| #918 N2 (incomplete debt list) | Closed | The three functions are added |
-| #918 N3 (#465 framing) | Closed | A Security entry states that v6.0.11 saved every capture without consent, and that those recordings stay in `.failsafe/audio` until deleted with **Manage saved audio** |
-| #918 N4 (inventory attribution) | Closed | The lane-attributed evidence column is in place |
-| #918 N5 (zod UUID strictness) | Closed | The changelog states it. It says "RFC 4122", while zod 4 follows RFC 9562, which supersedes RFC 4122; the substance is the same |
-| #918 N6 (G4 wording) | Closed | The manifest is hashed as its exact persisted bytes. The imprint is `"FailSafe-G4-v1\0"` ‖ u64be(len) ‖ manifest ‖ u64be(len) ‖ signature. The revocation anchor is named: the registry digest and version in each manifest, with refusal when a registry is older than the latest verified checkpoint names |
-| #918 N7 (lock recovery overclaim) | Closed | The plan now says no recovery document exists. Recovery and a specific save message are scheduled for v6.0.13 |
-| #918 N8, N9 | Carried | Deferred or environmental, as ruled |
-| #917 V1–V5, PDF footer, Playwright | Remain closed | See #918. Nothing regressed in iteration 3 |
-
-### Violations Found
-
-None.
-
-### Non-blocking findings (deferred improvements, not release defects)
-
-- **N1** The plan's iteration-2 V2 paragraph still says `settings.js` "builds its chips from `theme-sync.js`'s `THEMES` and only names and colors them". The iteration-3 section supersedes it, but the earlier wording is stale.
-- **N2** The changelog's UUID sentence cites RFC 4122. zod 4 follows RFC 9562. This is cosmetic.
-- **N3** Carried for v6.0.13:
-  - unbounded zod arrays (local MCP peers and files only);
-  - `consoleRequestGuard` on the audio POST and DELETE routes;
-  - stale `.capture-write.lock` recovery and a specific busy message on save;
-  - the brand images packaged in every VSIX;
-  - the disclosed razor debt list.
-- **N4** Release-commit obligations stay open: README marker flip, `validate.ps1`, the 8-target package, the PDF, `verify-set` and the installed-VSIX run. The VS Code host runs still have to be completed on this exact candidate: 1.145.2 is still running, and 1.122.1 was run on the iteration-2 tree, before `5a7b55ff`. These belong to `/qor-substantiate` and the release, not to this tribunal.
-- **N5** `test:node` is fragile on a shared machine: the `bundleDeps` race with a concurrent `dist/` rebuild, and the `ArchitectureLinks` event-loop-lag check. Neither is in the delta.
-
-### G4 release disposition ruling
-
-- **Is the procedure sound and complete?** Yes. It has three steps:
-  1. The owner records a decision in a committed file (`docs/releases/V6_0_12_G4_DISPOSITION.md`), written by the owner or on the owner's explicit instruction. Its SHA-256 is cited in the item 81 amendment and in the seal. The decision names the residual risk and the compensating controls. It expires at the v6.0.13 release or on an owner-set calendar date, whichever comes first (2027-02-28 is proposed), and any later release without G4 needs a new decision.
-  2. The owner authorizes the amendment of RC1 checklist item 81 in the PR #631 body.
-  3. The Judge reviews the recorded file and the amended text after both exist. Nothing is accepted in advance, and this PASS is not that acceptance.
-
-  The procedure never presumes owner consent, binds acceptance to exact bytes, is time-bound, and leaves the release notes' disclosure that G4 is not implemented in place. My #918 refinements (a), (b) and (c) are each satisfied.
-- **Current status:** PENDING. No decision file exists, item 81 has not been amended, and the Judge has not accepted anything. This report does not accept the deferral.
-- **Is this PASS conditional on it?** No. This binary verdict covers the code, the plan and the G4 design. The G4 disposition is a separate release gate. **v6.0.12 is NO-GO** until steps 1–3 are complete, or until G4 is implemented and qualified for v6.0.12 instead.
+| `governedCommitPublication.ts` | imported by `governedCommit.ts` (`publishApprovedCommit`, re-export) and `governedCommitFlow.ts` (`readPublicationScope`); flow <- `bootstrapServers.ts:68` | Connected |
+| `publicationGitFixture.ts` | imported by both new real-Git suites | Connected |
+| two new `*.realGit.test.ts` | `npm test` extension-host glob, same as `githubPushBinding.realGit.security.test.ts` | Connected |
 
 ## Documentation Drift
 
-<!-- qor:drift-section -->
-Non-VETO advisory: plan N1 (a stale iteration-2 sentence) only.
+`doc_integrity.render_drift_section`: empty (glossary clean; `terms: []`).
+
+## Grounds (VETO)
+
+### V1 (test-failure): D4 red-first claim is unsatisfiable as written
+
+Plan:115 and D4 (plan:219) state that L0, G1-G13 and G15 "fail on a stub returning `ok: true`" and that G14 "passes on the stub". The stub is never defined.
+
+- If every exported function is stubbed to `ok: true` with no side effect, G8 still passes, because a push that never happens leaves 0 tags (G8 asserts only the tag count, plan:108). G14 then fails, because its remote branch is never created (plan:112).
+- If only the checks are stubbed and `pushCreateOnly` is real, G3, G8 and G12 pass on the stub. The real push publishes the SHA, sends no tags, and fails closed under mirror config (Judge P1, P2).
+
+Either way D4 cannot be recorded truthfully, and an implement report would have to misstate red-first evidence (NR-002).
+
+**Required next action:** Governor: define the red-first baseline per function, for example the 1ce100c4 behaviour or a no-op `ok: true` per export, and list the expected red and green for each case. Make G8 also assert that the remote branch equals the approved SHA. Re-run `/qor-audit`.
+
+### V2 (coverage-gap): F2 cannot detect a pre-consent egress regression
+
+LD7 enumerates the only commands allowed before consent. F2 (plan:170) asserts only that the call log contains no `fetch`, `ls-remote` or `push`. A regression that reads the base with `git remote show origin` or `git remote set-head origin --auto` (both contact the remote), `git fetch-pack`, or a configured alias would pass F2, even though it violates the L3 invariant D1 states ("nothing leaves the machine before Yes"). No existing test enforces a pre-consent allowlist. The PreEgress suite filters by denylist, and the flow and discovery suites check only filters and index writes.
+
+**Required next action:** Governor: amend F2 to assert that every Git argv recorded before `confirm` resolves is in an explicit allowlist: the LD7 commands plus the existing pre-consent discovery and snapshot commands, named. Keep the denylist assertion for the No path. Re-run `/qor-audit`.
+
+### V3 (infrastructure-mismatch): Affected Files and the reconciliation claim do not match the repository
+
+1. `FailSafe/extension/src/test/extension/governedCommitDiscovery.test.ts:170` asserts an end-anchored regex: `Exact changed files to commit (2):` followed by the lines ` <U+2022> a.md` and ` <U+2022> b.md`, then `$`. The LD8 rendering `path (XY, mode, blob <12 hex>|deleted)` and the appended scope label break it, and the file is not listed. Other prompt assertions in `governedCommitSelection.test.ts` are unanchored, but that suite calls `commitPushOpenPr` and `runGovernedCommitFlow` directly (lines 33-424), so its behaviour under LD1 and LD8 is also unlisted.
+2. FX1003 checks `docs/architecture/integrations/github-checks.md:12`, which cites `governedCommit.ts:309` (`const pr = await createPullRequest(`). It also checks `docs/architecture/INTEGRATION_PORTFOLIO.md:197`, which cites `governedCommit.ts:293` (`!deps.token.trim()`). Plan:150 and plan:156 move both statements into `governedCommitPublication.ts`, but Phase 3 lists only `governed-commit-pr.md` and `FEATURE_INDEX.md`.
+3. Plan:191 says the `git merge origin/main` is "conflict-free per research F4". F4 measured 1ce100c4. At the branch head the plan will be merged on, `git merge-tree --write-tree 558ae51e origin/main` reports CONFLICT in `.qor/session/current`, `docs/GOVERNANCE_INDEX.md`, `docs/META_LEDGER.md` and `docs/SHADOW_GENOME.md`. The re-chain rule covers the ledger and Shadow Genome only.
+
+**Required next action:** Governor: add the missing test and contract files to Affected Files, with the intent each keeps. Replace "conflict-free" with the expected record conflicts and a resolution rule for `GOVERNANCE_INDEX.md` and `.qor/session/current`. Re-run `/qor-audit`.
+
+### V4 (razor-overage): undeclared over-limit function and test-file sizes
+
+`runGovernedCommitFlow` is 46 lines (`governedCommitFlow.ts:47-92`), and Phase 2 adds logic to it (plan:160-162). The plan sets a file target of 215 lines but gives the function no target and no exclusion. The new guard and flow suites and the fixture have no stated size, and four modified test files are already over 250 lines (455, 425, 351, 285) with no non-growth commitment. Under the #703 precedent this is a Razor violation.
+
+**Required next action:** `/qor-refactor` scope in the plan. Bring `runGovernedCommitFlow` to 40 lines or fewer (or disclose a measured exclusion with a reduction). State the maximum length of each new test file (at most 250, splitting the suites if needed), and state that the over-limit test files do not grow past origin/main. Then the Governor amends the plan and re-runs `/qor-audit`.
+
+## Notes (non-blocking, for the next iteration)
+
+- **N1 (owner fencing).** Plan:38 cites a "2026-12-03 owner directive (single-parent default, refusal instead of refresh)". It appears in no PR #723 comment (five comments, 2026-11-19 to 2026-11-29, read with gh GET) and in no repository file. The 2026-11-29 design already allows "refuse or offer separately authorized refresh", so refusal is within it. Record where the directive lives, or drop it, so that O1 (policy acceptance pending) is not read as already answered.
+- **N2 (issue closure).** Correct and fenced. #715 OPEN, #476 OPEN, #719 a CLOSED draft pull request; the PR #723 body has no closing keyword, so merge auto-closes nothing. Step 8 makes #715 closure conditional on O1-O3, keeps #476 open, and gives #719 only a pointer comment.
+- **N3 (ls-remote tail matching).** `ls-remote` patterns match by suffix (Judge P5). The plan's "extra line refuses" rule is fail-closed, but anyone with push access to the remote can then block governed publication by creating `refs/heads/<x>/refs/heads/<base>`. The implementation must compare full ref names, and the contract should state this residual.
+- **N4 (case-insensitive refs).** On NTFS loose refs, the pre-consent `refs/heads/<branch>` probe matches case variants, which fails closed. Packed variants are not matched. The branch name is FailSafe-generated (`fix/<action>-<14 digits>`), and the push is by SHA, so no publication impact.
+- **N5 (transport config).** `remote.<name>.vcs`, `core.sshCommand`, `remote.<name>.receivepack`, credential helpers and hooks can run programs and are invisible to `inspectPushBinding`. The plan's same-principal limitation covers them. The contract text should name them.
+- **N6 (grafts).** `bindCommit` reads parents with `git log --format=%P`, which a graft changes (Judge P3). LD2's raw `cat-file` is the binding check for publication, so this does not widen scope.
+- **N7 (CI budget).** The plan validates locally before one push, keeps the PR draft, re-runs at most once and adds no workflow change. Consistent with the budget rules.
+- **N8 (research gate).** The research and plan gates exist with ai_provenance. #976 and #977 Content Hashes recompute: the brief, LF-normalised, gives 753c3817...; the plan gives 5386a2f5.... The chain verifies post-anchor clean. The owner archive is honestly declared unavailable.
+- **N9 (feasibility).** L0, G1-G15 and F1-F7 are feasible on this Windows host: every primitive ran under Git 2.55.0.windows.3 here. The isolated-config pattern already runs in `npm test` (`githubPushBinding.realGit.security.test.ts`).
 
 ## Process Pattern Advisory
 
 <!-- qor:veto-pattern-advisory -->
-Two VETOs (#917 and #918) were followed by a PASS. The #918 ground was a regression that the remediation itself introduced, and iteration 3 closed it by rescanning all touched files against the absolute limits. No course correction is indicated.
+No repeated-VETO pattern detected in the last 2 sealed phases.
 
-### Verdict Hash
+## Disposition
 
-The orchestrator records SHA256(this report, LF-normalized) as the Content Hash of the META_LEDGER GATE TRIBUNAL entry for session `2026-11-09T1958-754dfc`.
-
----
-**Verdict**: PASS (Risk Grade L3). This is a retrospective, post-implementation PASS under the declared ordering inversion, not a pre-implementation PASS. The v6.0.12 release remains NO-GO until the G4 disposition is recorded and reviewed, and until the release-commit gates in N4 pass.
-
-_This verdict opens the plan gate for `/qor-implement` and `/qor-substantiate` on the exact candidate. It authorizes no merge, tag or publication._
+VETO. Governor: amend the plan for V1 to V4 (plan text only; the guard design LD1 to LD12 stands) and re-run `/qor-audit`. No implementation may begin.

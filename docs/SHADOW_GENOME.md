@@ -3250,3 +3250,27 @@ Draft PR #723 governed commit at 1ce100c4. Exact-file consent, staged-index owne
 
 ### Remediation Attempted
 Native plan for PR #723 (exact-base, immutable-SHA, create-only publication guard inside commitPushOpenPr), pending /qor-audit.
+
+## Failure Entry #338
+
+**Date**: 2026-12-03T17:14:16Z
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 1 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter1.md; ledger Entry #978, branch-local)
+**Failure Mode**: COMPLEXITY_VIOLATION and unprovable evidence claims in a sound L3 design (test-failure, coverage-gap, infrastructure-mismatch, razor-overage)
+
+### What Failed
+The L3 plan for the #723 exact-base, immutable-SHA, create-only publication guard. The guard itself held under the Judge's real-Git attack matrix; the plan text did not.
+
+### Why It Failed
+- A red-first deliverable named "a stub returning ok: true" without defining it; under any reading at least one case (G8 zero tags, G14 positive control) contradicts the claim, so the implement report could not state it truthfully.
+- The no-egress-before-consent test was a denylist (fetch, ls-remote, push); network-capable commands outside it (remote show, remote set-head --auto, fetch-pack) would pass.
+- Affected Files was enumerated from tests that fake push, missing a test that asserts the prompt text and FX1003 contract anchors on moved lines; the reconciliation claim was measured before the cycle's own record commits created merge conflicts.
+- The Razor disclosure covered the headline file and function but not a second modified over-limit function or test-file sizes.
+
+### Pattern to Avoid
+- Define every red-first baseline concretely (per export, with expected red/green per case) and make each negative test also assert the positive effect it depends on.
+- Prove "nothing before consent" with an allowlist of permitted commands, not a denylist of known egress commands.
+- Enumerate affected files by every consumer of the changed behaviour (prompt text, contract anchors, direct callers), not by one mechanism; re-measure merge cleanliness at the head that will actually be merged.
+- Measure and disclose every changed function and every created or grown file against Section 4, not only the largest.
+
+### Remediation Attempted
+None by the Judge (no plan or source edits). Required: amend the plan for V1-V4 and re-run /qor-audit.
