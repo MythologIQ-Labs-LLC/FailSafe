@@ -1,0 +1,19 @@
+{
+  "phase": "audit",
+  "session_id": "2026-12-02T0315-a147ec",
+  "ts": "2026-12-03T21:40:40Z",
+  "target": ".failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md",
+  "verdict": "PASS",
+  "report_path": ".failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter24.md",
+  "risk_grade": "L3",
+  "target_content_hash": "69f4b88832a9d7d3bbfd419d891fb1462259b93aba567e2fb9ff5b198e36ae7f",
+  "findings_categories": [],
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "pass",
+    "ts": "2026-12-03T21:40:40Z"
+  }
+}
