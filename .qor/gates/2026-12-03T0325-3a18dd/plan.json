@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-03T0325-3a18dd",
-  "ts": "2026-12-03T03:44:28Z",
+  "ts": "2026-12-03T04:00:03Z",
   "plan_path": ".failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md",
   "phases": [
     "manifest correction and full inventory verification",
@@ -31,20 +31,20 @@
     "implement",
     "substantiate"
   ],
-  "iteration": 2,
-  "source_revision": "c2e5b4454a768170093d79958f5c49588397eb7d",
-  "plan_sha256": "631ad2627482f5dfec24061dedd32ad0b28b17180c7ce179d1943b80c8273c5a",
+  "iteration": 3,
+  "source_revision": "1396310fd649d7202e39276c3202f5316c7b4e92",
+  "plan_sha256": "68005db1858f046b2c3145ebe706c0a44e694e6565d9e203016b18aca69f47f6",
   "prior_research_artifact": {
     "found": true,
     "valid": true
   },
-  "supersedes_plan_sha256": "830a119783e59b5b22edf225f43258cc995a6674c928040e81a231e3608ca828",
+  "supersedes_plan_sha256": "631ad2627482f5dfec24061dedd32ad0b28b17180c7ce179d1943b80c8273c5a",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-03T03:44:28Z"
+    "ts": "2026-12-03T04:00:03Z"
   }
 }
