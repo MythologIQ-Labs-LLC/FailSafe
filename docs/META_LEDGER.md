@@ -39351,3 +39351,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Independent L3 audit (Option B; same Judge as #1095, not the author) of #463 PR-2 plan iteration 22 at HEAD ce64d039 (source unchanged), remediation #1094 RCR-A1..A3 applied. PASS. Reachability pass: 94 active RC lines (99 ids, 5 retired, 11 module-only) and 38 mutation entries (M1-M14 plus 24 in T2.15-T2.20) walked over the whole flow (I1-I8e, R1-R5, C1, L1, V) with the Judge's own independently extended model (scratchpad audit21: flow22a, restore22, run22/run22b/runR22/runj22; the author's m22 harness not used); 0 pre-emptions found. V41 closed: seam onBeforeSourceRead declared in LD16 as an optional writePlannedBackup test option (precedent onAfterMkdir; skillBackupPlan.ts <=150, LD12 40-line/nesting-3 limits restated); measured: seam hard-link run copies then I6a RC41, junction run I6a RC38, size run host succeeds, either check alone changes no seam run; I4-timed run layered (all three removed -> RC41). RCR-2 corrections closed (RC41/M4 -> RC43; RC24 skip -> RC25). N104-N107 closed; RC2 (N105 -> RC45), RC8, RC92 fixtures and the RC60 refusalText outcome (blank-text refusal for '' and whitespace) verified. Author's claims on the Judge's iteration-21 model adjudicated: S2-receipt case-mismatch mapping and skill-install- prefix valid (disclosed artifacts); shared receipt bound inaccurate as stated (the model had no upper bound; omission valid, no outcome affected); missing verdict shapes valid and it hid the RC60 mis-walk the iteration-21 audit missed. D3 binds iteration 22; no regression V33-V41. Note N108 (writePlannedBackup function length); N59 owner-pending. Step 0.5: check None; check_session_total still fires (session-total, signature 3de72aeb48f32473, count 3); no override or decline recorded by the Judge. Step 4.2 flip: MarkResult(changed=1, missing=[], skipped=[]). capability_shortfall codex-plugin emitted. Lints rc 0 except the 8 known plan_grep_lint false positives. Machine state: no subst or net use created; owner's Q: untouched; probe trees only under scratchpad audit21. No push, GitHub write, plan or source edit by the Judge. Next: /qor-implement iteration 22 (D3 intent-lock capture first).
 
 ---
+
+### Entry #1097: IMPLEMENT - plan-v610-463-pr2-embedded-consumption (iteration 22); not sealed
+
+**Timestamp**: 2026-12-03T19:00:08Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 22, sha256 6835d5f754a44e9a5ee89af6bd2d2a8febf2a13a97e936195409271f5f72147e)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-fix6.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/implement.json`
+
+**Content Hash**: `767a80d56b8efb0cdc29fbe51bb87df3f82053ba2dfb120e482e93f34efeb712`
+**Previous Hash**: `b5bf72681c1685c78aa80f015a7631d960e6efcf206bbe142e54d053f9c46d9f`
+**Chain Hash (Merkle seal)**: `edd63540e608b33768da6980ac26a5f446b6acd7ce6deb0c32e4f23c5dc18feb`
+
+**Decision**: IMPLEMENT record for #463 PR-2 plan iteration 22 (audit PASS #1096), answering the Codex P1 backup-authorization bypass on draft PR #742. Step 5.5 first: intent_lock LOCKED and VERIFIED for session 2026-12-02T0315-a147ec, plan 6835d5f7 (iteration 22), audit 4929bd41, head 0694026c; verdict_reconcile 0 findings. Commit d2b6f5ef: LD18 containment primitive at S1-S7, LD14 authorizeWrites for skill-backup, skill-install and skill-restore, LD16 backup plan and write evaluated before any byte, LD15 install order with predicted destinations, (6a) re-plan and (8b)-(8c) post-install containment and membership, LD17 scanner temp outside the workspace and qor CLI list/info allowlist. Red-first recorded on every new suite (Codex P1 probe: backup.json outside the workspace, 0 evaluations, 1 spawn); green after; M1-M14 and per-test mutations red as named except M9 S2 (n) (plan defect, M9+dotdot red) and existsSync-for-lstat (EPERM-skipped row). test:node 1526 (1495 pass, 2 fail pre-existing T13 (g) and LD20, identical on baseline); vscode-test 6256 passing 34 pending 7 failing (593/593; 5 load timeouts pass alone, 2 bicameral install-handler fail identically on baseline 0694026c), architecture 19; lint 0 errors. Not a seal, merge or release.
+
+---
