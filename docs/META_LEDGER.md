@@ -39393,3 +39393,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: SUBSTANTIATE VETO for #463 PR-2 plan iteration 22 (Codex P1 backup-authorization remediation, d2b6f5ef and record 1caa412c) by a fresh-context independent Judge; the session is NOT sealed and nothing is pushed. S1 (publication boundary): AUDIT-PR2-PLAN-iter14.md line 78 (7c9e5733, ledger #1087, unpushed) quotes the operator's real Windows profile path including the account name; repo-wide 715 findings vs 698 at main; the other 15 added findings are synthetic vectors justified individually; files added by d2b6f5ef/1caa412c have 0. Owner decision on redacting the hash-bound report required. S2 (LD12): nested ternaries at containmentMatrix.read.test.cjs:74 and containmentMatrix.write.test.cjs:112. S3 (reality vs plan): T2.21 S4 cells at (6a) for (e), (i) (never-skip junction), (g), (j), (o), (a), (b) absent; M3's named S4 (i) (6a) row missing; disclosure 7 understated. Behaviour verified: independent Codex P1 probe (10 install and 6 restore scenarios incl. junctions planted during evaluation) refused before any spawn or outside write at HEAD; base 0694026c evaluated nothing and spawned without a gate. Seam-timed race left one empty outside directory level, inside the plan's declared TOCTOU boundary. New suites green at HEAD, red on base source. M9: plan defect (LD16 dotdot check pre-empts RC12 (n)); M9+dotdot red. existsSync-for-lstat: observable unprivileged via a dangling junction at the destination (survives all suites); no code fix, row recommended. D4: test:node 1526/1495/2 fail (T13 (g), LD20) and bicameral pip pair fail identically on main ad94b9dd; five vscode timeouts pass alone; unmet but pre-existing, disclosed. Disclosures 1-4, 8, 9 accepted; 5 accepted as plan defect; 6 accepted with corrected reasoning; 7 rejected as stated. intent_lock VERIFIED; Razor 0 new on source; verify-ledger post-anchor clean; ledger-fork no fork (1115); governance-health 8/8; doc_integrity strict PASS; FX1026-FX1029 present. No push, dispatch, comment, merge or release by the Judge.
 
 ---
+
+### Entry #1099: IMPLEMENTATION ADDENDUM - plan-v610-463-pr2-embedded-consumption (iteration 22); not sealed
+
+**Timestamp**: 2026-12-03T19:50:53Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 22, sha256 6835d5f754a44e9a5ee89af6bd2d2a8febf2a13a97e936195409271f5f72147e)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-fix6-addendum.md` (Content Hash = SHA256, LF-normalized; amends `IMPLEMENTATION-PR2-fix6.md`, #1097)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/implement.json`
+
+**Content Hash**: `ed659d971a48150ec383a7321d0c029d2ef928f59efb93960105e8ebee7738a1`
+**Previous Hash**: `fc553aaeb4ddf254cfb5cac5bc1110bd53a865681811ee04c252a5b7ee25a443`
+**Chain Hash (Merkle seal)**: `b979eee053d06b530d1c0c52c032188f6f5c86b3a99332abcc6c953361202d2f`
+
+**Decision**: IMPLEMENTATION ADDENDUM for #463 PR-2 plan iteration 22, answering SUBSTANTIATE VETO #1098 grounds S2 and S3 (S1 is answered by the iteration-14 redaction and the #1087-#1098 re-chain, REDACTION-PR2-iter14.md). Step 5.5: the intent lock was re-captured after the S1 history rewrite (head 0694026c became 0a57d07f; plan 6835d5f7 and audit 4929bd41 unchanged; new head e202986f; VERIFIED); verdict_reconcile 0 findings. Commit 6f47cc68 (test-only): S2 replaces the two nested ternaries in the T2.21 matrix files with a shared UNSAFE lookup; S3 adds the missing S4 (6a) cells (a), (b), (e) file and junction, (f), (g), (i), (j), (o) and the S3 (6a) file cells (a), (e), (f), plus an unprivileged dangling-junction-at-destination row (RC30). Mutations: M3 turns S4 (i) (6a) RC38 into RC40 as named, existsSync-for-lstat turns the dangling-junction row red (10 rows), M1/M2/M13 redden the new (g), (j), (o) cells. Disclosure 7 corrected. test:node 1539 (1503 pass, 2 fail pre-existing T13 (g) and LD20, 34 skipped); lint 0 errors. Not a seal, merge or release.
+
+---

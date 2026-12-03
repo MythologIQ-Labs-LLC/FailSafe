@@ -1,66 +1,45 @@
 {
   "phase": "implement",
   "session_id": "2026-12-02T0315-a147ec",
-  "ts": "2026-12-03T19:00:08Z",
+  "ts": "2026-12-03T19:50:53Z",
   "files_touched": [
-    "FailSafe/extension/src/qorlogic/containment.ts",
-    "FailSafe/extension/src/qorlogic/writeAuthorization.ts",
-    "FailSafe/extension/src/qorlogic/restoreAuthorization.ts",
-    "FailSafe/extension/src/qorlogic/skillBackupPlan.ts",
-    "FailSafe/extension/src/qorlogic/skillBackupFs.ts",
-    "FailSafe/extension/src/qorlogic/skillBackups.ts",
-    "FailSafe/extension/src/qorlogic/governedSkillInstall.ts",
-    "FailSafe/extension/src/qorlogic/qorHostReceiptVerify.ts",
-    "FailSafe/extension/src/qorlogic/QorLogicSkillIngestor.ts",
-    "FailSafe/extension/src/qorlogic/substrate/SecretScannerModule.ts",
-    "FailSafe/extension/src/qorlogic/qorCliRun.ts",
-    "FailSafe/extension/src/extension/embeddedRuntimeActivation.ts",
-    "FailSafe/extension/src/extension/main.ts",
-    "FailSafe/extension/src/extension/bootstrapServers.ts",
     "FailSafe/extension/src/test/qorlogic/containmentFixtures.cjs",
     "FailSafe/extension/src/test/qorlogic/containmentMatrix.write.test.cjs",
-    "FailSafe/extension/src/test/qorlogic/containmentMatrix.read.test.cjs",
-    "FailSafe/extension/src/test/qorlogic/skillBackupAuthorization.test.cjs",
-    "FailSafe/extension/src/test/qorlogic/skillInstallAuthorization.test.cjs",
-    "FailSafe/extension/src/test/qorlogic/writeAuthorization.test.cjs",
-    "FailSafe/extension/src/test/qorlogic/substrate/secretScannerOutput.test.cjs",
-    "FailSafe/extension/src/test/qorlogic/skillBackupRestore.test.cjs",
-    "FailSafe/extension/src/test/qorlogic/legacyInstallClassify.test.cjs",
-    "FailSafe/extension/src/test/qorlogic/QorLogicSkillIngestor.test.ts",
-    "docs/architecture/integrations/qor-logic-consumer.md",
-    "docs/SUBSTRATE_MODULES.md",
-    "docs/FEATURE_INDEX.md"
+    "FailSafe/extension/src/test/qorlogic/containmentMatrix.read.test.cjs"
   ],
   "commits": [
-    "d2b6f5ef",
-    "d2b6f5efffb78cba826544ba483193c38938e52c"
+    "6f47cc68",
+    "6f47cc68b2a023d79a7fdcc36d512fa532a21ac8"
   ],
   "test_summary": {
-    "command": "npm run test:node; npm test (vscode-test); test:runner-coverage; integration-contracts; lint",
-    "passed": 6256,
-    "failed": 7,
+    "command": "npm run compile; npm run lint; npm run test:node; PR-2 suites; test:runner-coverage; integration-contracts",
+    "passed": 1503,
+    "failed": 2,
     "skipped": 34,
-    "full_gate": "tree d2b6f5ef: compile 0; lint 0 errors 137 warnings; test:node 1526 (1495 pass, 2 fail: T13 (g) and LD20, pre-existing and failing identically on baseline 0694026c, 29 skipped); vscode-test 6256 passing 34 pending 7 failing (593/593; 5 load timeouts pass alone, 2 bicameral install-handler fail identically on baseline 0694026c), architecture 19; runner-coverage PASS 791; integration-contracts 91/91; red-first, M1-M14 and per-test mutation evidence in report"
+    "full_gate": "tree 6f47cc68: compile 0; lint 0 errors 137 warnings; test:node 1539 (1503 pass, 2 fail: T13 (g) and LD20, pre-existing as at #1097/#1098, 34 skipped); matrix write 88 (72 pass, 16 skip EPERM), matrix read 41 pass 6 skip; runner-coverage PASS 791; integration-contracts 91/91; mutations M1 43, M2 36, M3 34, M13 12, existsSync-for-lstat 10 (new rows red as named); vscode-test not re-run (node --test files only)"
   },
-  "source_revision": "d2b6f5efffb78cba826544ba483193c38938e52c",
-  "audited_source_revision": "0694026c",
+  "source_revision": "6f47cc68b2a023d79a7fdcc36d512fa532a21ac8",
+  "audited_source_revision": "0a57d07f",
   "plan_sha256": "6835d5f754a44e9a5ee89af6bd2d2a8febf2a13a97e936195409271f5f72147e",
   "intent_lock": {
     "plan_hash": "6835d5f754a44e9a5ee89af6bd2d2a8febf2a13a97e936195409271f5f72147e",
     "audit_hash": "4929bd4143c0fe7b221594c84ab9cfd71e7b5df17d679c172f4dbe5b46d51535",
-    "head_commit": "0694026cc4a02ae4b76f94b50ecffe5079e2820f",
-    "captured_ts": "2026-12-03T17:30:44.864828Z",
-    "verify": "VERIFIED: 2026-12-02T0315-a147ec"
+    "head_commit": "e202986f34a5c9cf800e7c7c13ab496fde75439c",
+    "captured_ts": "2026-12-03T19:47:57.922522Z",
+    "verify": "VERIFIED: 2026-12-02T0315-a147ec",
+    "recaptured_after": "S1 history rewrite (captured head 0694026c became 0a57d07f)"
   },
-  "report_path": ".failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-fix6.md",
-  "report_content_hash": "767a80d56b8efb0cdc29fbe51bb87df3f82053ba2dfb120e482e93f34efeb712",
-  "delivery_status": "implemented; not sealed, merged or released",
+  "amends": ".failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-fix6.md",
+  "answers": "SUBSTANTIATE VETO #1098 S2, S3",
+  "report_path": ".failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-fix6-addendum.md",
+  "report_content_hash": "ed659d971a48150ec383a7321d0c029d2ef928f59efb93960105e8ebee7738a1",
+  "delivery_status": "implemented (addendum); not sealed, merged or released",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-03T19:00:08Z"
+    "ts": "2026-12-03T19:50:53Z"
   }
 }
