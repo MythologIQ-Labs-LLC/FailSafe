@@ -4272,3 +4272,25 @@ Pending: Governor runs /qor-research to contract or records the override (withdr
 **Lesson**: A structural lint count is not a privacy result, and a block disclosure is not a classification. In a consumer repository, check the lint's notion of "self" and its unscanned extensions before reading its count. Classify every finding against the detector rule that produced it, and never write a detector-matching string into a record that will later be hash-bound.
 
 **Countermeasure applied**: research brief `docs/research-brief-680-remediation-2026-12-03.md` classifies all 95 findings individually with detector-line evidence, measures history exposure on every remote ref, and pins an in-memory build of the corrections. Plan-680 iteration 5 edits the 59 editable kit findings (plus same-class lines in unscanned rig scripts) into placeholder derivatives, keeps the sealed originals byte-identical in history, and expects exactly 734 findings (698 + 36 classified). No scanner change and no suppression marker.
+
+## SG Event 2026-12-03: A bounded remediation that fixes the bytes but leaves known-false public claims in place (plan-680 iter 5, ledger #1064)
+
+**Date**: 2026-12-03
+**Verdict ID**: Entry #1064 - GATE TRIBUNAL - VETO (session `2026-12-03T0325-3a18dd`)
+**Failure Mode**: GHOST_PATH
+
+### What Failed
+
+Plan-680 iteration 5 reproduced exactly (22 kit texts, both manifests, 95-row boundary classification, expected 733) but chose the "narrower option" for public text that its own evidence shows is wrong: the kit still says its sources rebuild the film and its exports are rebuildable, against an owner directive not to claim reproducibility; a sibling project name stays in a published script while the Definition of Done says none remains; licence and watermark claims recorded as unevidenced stay unqualified. Its boundary identity test also compared line numbers in a file the branch modifies.
+
+### Why It Failed
+
+"Narrowest scope" was applied to the edit list instead of to the outcome. Deferring a correction to the owner is not narrower when the owner already ordered it, and a DoD statement was written from the scanned subset rather than from the whole published tree.
+
+### Pattern to Avoid
+
+Before routing an item to the owner, check whether the owner directive already decides it. Check every DoD claim against the whole published tree, not only against the files in scope. An identity diff must not compare line numbers for files that the branch modifies.
+
+### Remediation
+
+Pending: Governor amends to iteration 6 per AUDIT-PLAN-iter5.md required actions 1-6 and re-runs /qor-audit.

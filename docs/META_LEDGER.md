@@ -38682,3 +38682,30 @@ SHA256(content_hash + "|" + previous_hash)
 **Decision**: RESEARCH BRIEF for the owner-directed bounded remediation of draft PR #680 (#673) at sealed head 8494bb1c, under /qor-research. F1: publication_boundary_lint 793 at head vs 698 at main ad94b9dd; all 95 extra findings in branch-added files (65 kit, 30 lane governance); the installed lint fixes its self-repository to Qor-logic (line 20), matches bare drive-root names (line 43), skips .ps1/.cmd/.cjs/.sh (line 57) and carves out third-party attribution by path only (line 64); 59 kit findings editable (51 working and tool paths, 3 redacted-profile paths, 5 fixture-path mentions), 36 are self-references (10), OFL attribution (1), bare drive-root names (21), bare profile roots (3) or a fixture path (1), the governance ones in hash-bound records. F2: all strings public on refs/pull/680/head and the PR branch, kit strings also on refs/pull/678/head and media/673 since 3ec3b1f6 (including the E4 initials); none of the kit strings on main; options reported, no rewrite planned. F3: music has engine, model revision and MIT licence recorded in its generation log; the voice has a tool and model label but no model identifier, licence record or watermark measurement beyond prose; third-party screen permissions absent. F4: E1-E5 confirmed; E5 correct file alt-signedout/qa-transcription.json exists; observations O1 (alt line 23 cites the main decision list) and O2 (rebuildable wording) for the owner. F5: retained 1 match, 9 absent; complete reproducibility not claimable. F6: in-memory build changes 22 kit text files and both manifests (sizes unchanged), no media byte. DRIFT: iteration-4 no-edit constraint (superseded by owner), kit rebuild wording, voice licence evidence gap. Shadow Genome event recorded. Gate: .qor/gates/2026-12-03T0325-3a18dd/research-iter3.json.
 
 ---
+
+### Entry #1064: GATE TRIBUNAL - plan-680-marketing-kit-manifest-correction (iteration 5) - VETO
+
+**Timestamp**: 2026-12-03T19:25:08Z
+**Phase**: AUDIT
+**Author**: Judge
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+**Verdict**: VETO
+
+**Content Hash**:
+```
+SHA256(.failsafe/governance/evidence/issue-673/AUDIT-PLAN-iter5.md, LF, CR stripped)
+= ebc54e096efb73385e92419fd2044505c7f9515206c9b93934a12179c2a7e5c5
+```
+
+**Previous Hash**: `f9bea90059156b9470258f63459bc78716cf8bf5cf89495381da502ab60f9c00` (Entry #1063 Chain Hash)
+
+**Chain Hash**:
+```
+SHA256(content_hash + "|" + previous_hash)
+= 1e85d5597a4c404f6cc4376c889ee520e9e50b78a69db19a2d388cd2d141dd86
+```
+
+**Decision**: VETO of plan-680 iteration 5 (sha256 2f9eacd5...0891, audited at fe69aea3), fresh-context independent Judge. Reproduced: boundary 698 main, 793 sealed head, 792 now, expected 733 after Phase 1 (brief's 734 corrected in plan, acceptable); all 95 LD7 rows match by file and line; the 36 kept findings individually justified. All 22 kit texts, both manifests (200bb490...796e, 98e9ed3b...1162) and E1-E5 reproduced; films unchanged. Grounds: V1 directive 3 not met - published rebuild/reproducibility claims kept (docs/marketing/README.md lines 3 and 19, RETAINED-OUTSIDE-GIT.md line 3 and six rebuildable notes, kit README line 26 not inventoried); V2 DoD D1 false - a sibling project name remains in source/tools/failsafe_narration.py line 12; V3 boundary identity test unsatisfiable (SYSTEM_STATE.md line shift of main findings); V4 unsupported Apache-2.0 and watermark claims left unqualified in both PROVENANCE files, licence claim missing from the not-edited inventory. Report: .failsafe/governance/evidence/issue-673/AUDIT-PLAN-iter5.md. Shadow Genome event recorded.
+
+---
