@@ -38763,3 +38763,23 @@ SHA256(content_hash + "|" + previous_hash)
 **Decision**: PASS of plan-680 iteration 7 (sha256 f4c463e3...157f, audited at 593e63e3), fresh-context independent Judge. V5 of #1065 closed: note N names exactly the 18 placeholder-only files (LD1 rows 5-22) and the three rig residual lines, and points to KIT-REMEDIATION-ITER7.md, committed in Phase 1 with an existence check. Reproduced from 8494bb1c: rows 3, 4, 24, 26 (af0ce0bb, 4cf147b0, 616e7621, 4115abec) and manifests 7b15e8a5...286c (23 rows) and ee2ff75f...9755 (26 rows). Own sentence-level truth pass over every inserted or rewritten published sentence: all true. Planned-tree searches: four negations, no outside names, three residual paths. Identity rule at simulated Phase 1 head: 733, on-main rule PASS, 35 added rows, control fails as required. Report: .failsafe/governance/evidence/issue-673/AUDIT-PLAN-iter7.md.
 
 ---
+
+### Entry #1067: IMPLEMENTATION - plan-680-marketing-kit-manifest-correction (iteration 7, Phases 1-3)
+
+**Timestamp**: 2026-12-03T20:41:41Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+**Verdict**: N/A
+**Target**: `cc80ca5b` (kit remediation) and `90b633b9` (qualification and owner package) on feat/673-v6013-marketing-kit, draft PR #680 (HOLD; local commits, not pushed)
+**Report**: `.failsafe/governance/evidence/issue-673/IMPLEMENT-PR680-ITER7.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T0325-3a18dd/implement.json` (implement-iter2)
+
+**Content Hash**: `f3374dbde71f561e599929beac75074f667125818325851437622e3f294bf629`
+**Previous Hash**: `83be75b300e3cc28e518ed505082f1a8ba05717b365c7a857f050ca00eef2b57` (Entry #1066 Chain Hash)
+**Chain Hash (Merkle seal)**: `94dac0f76529cde6674ea1e977ef59eb67d6ad7344c5da1da8d5dd76e389e1df`
+
+**Decision**: IMPLEMENTATION of plan-680 iteration 7 (PASS #1066; plan sha256 f4c463e3...157f). Phase 1 cc80ca5b: the 28 LD1 kit files by the all-or-nothing LD5 script, every digest equal to the LD1/LD4 pins (full manifest 7b15e8a5...286c, committed manifest ee2ff75f...9755); films byte-identical (44bbd970..., e3eb7778...); KIT-REMEDIATION-ITER7.md and RIGHTS-BASIS.md added. Verifier in git mode at cc80ca5b: RESULT PASS (102/102, 98/98, 10/10, unchanged 76/76, re-derivation 26/26, semantic 11/11, residuals 3, negations 4/4, outside names other 0, note N PASS); red at 39ea5a7c and every negative control detected. Digest audit 29/8/0. Phase 2 90b633b9: identity rule PASS at the Phase 1 head, lint 733 = main 698 + 35 kept rows, every other added file 0 findings; identifier re-scan 0 new hits; media unchanged. test:node at 90b633b9: 1283 tests, 1269 pass, 3 fail (bundleDeps, pre-existing on main), 11 skipped. Deviations disclosed in the report (line-ending profile, README autocrlf, digest-tool copy, late intent lock). Owner items 1-7 open; no push, seal or merge.
+
+---
