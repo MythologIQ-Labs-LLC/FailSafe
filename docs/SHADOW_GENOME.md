@@ -4729,3 +4729,24 @@ Rows written per site were not re-walked against the operation's step order afte
 None by the Judge, who may not edit plans. Required: restate the receipt-target planning cells or reorder planning as iteration 21, resolve the session-total escalation with the owner, and re-run /qor-audit.
 
 ---
+
+## Failure Entry #407
+
+**Date**: 2026-12-03T17:02:30Z
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 21 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter21.md; ledger Entry #1095)
+**Failure Mode**: GHOST_PATH (a mutation entry whose walked outcome equals the row's expected code, so the row it claims to turn red stays green)
+
+### What Failed
+RC26 / T2.16 (f) names the mutation "removing the pre-read re-check" with the outcome "the changed bytes are copied and the host proceeds". The fixture changes the source during the backup evaluation (I4). Step I6 then re-checks the source in its pre-pass and compares the planned identity at read time, and either check still refuses skill-backup-refused:source-changed, which is the expected code. So the mutation cannot turn the row red. The same whole-table pass found two other mutation outcomes stated without a walk: RC41 under M4 ends in destination-set-changed (N86 at I6a), not "the host succeeds"; and skipping the backup authorizeWrites ends in unauthorized-destination at I6, not "the host spawns".
+
+### Why It Failed
+The Refusal-Code Reachability table was built by reasoning, not by walking the flow. Mutation outcomes carried over from earlier iterations (iteration 14 N64) were re-stated without a walk through every check between the fixture's change and the step the mutation removes (redundant re-checks at the same step, and N86's exists comparison).
+
+### Pattern to Avoid
+- For each mutation, list every check between the fixture's change point and the removed check. A redundant check that refuses with the same code makes the mutation inert.
+- Walk mutation outcomes through comparisons that are not containment checks (set and exists equality, authorized-set checks), not only through the primitive.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required in iteration 22: re-time or re-target the RC26 mutation and state its walked outcome; correct the RC41 M4 and RC24 skip-mutation outcomes; record a reachability delta; re-run /qor-audit with a whole-table pass.
+
+---
