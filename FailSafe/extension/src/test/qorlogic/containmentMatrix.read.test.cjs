@@ -89,6 +89,33 @@ test('T2.21 S5 onAfterMkdir: a junction planted in a level restore just created 
   assert.deepEqual(fs.readdirSync(o), [], 'nothing written through the planted junction');
 });
 
+/** FX-B0 (C6): FX-B with the host base `.claude` removed after the backup; `o` an empty outside folder, `m` the backup manifest. */
+async function fxB0() {
+  const f = await fxB(); fs.rmSync(F.join(f.ws, '.claude'), { recursive: true });
+  f.o = path.join(f.out, 'hb'); fs.mkdirSync(f.o); f.m = JSON.parse(fs.readFileSync(path.join(f.dir, 'backup.json'), 'utf8'));
+  return f;
+}
+test('T2.21 S5 (hb1) a deleted host base is created from the workspace root and every file is restored (RC68, C6)', async () => {
+  const f = await fxB0(); const { r, gate } = await restore(f.ws, f.dir);
+  assert.deepEqual(r, { ok: true, restored: f.m.files.length }); assert.equal(gate.actions.length, f.m.files.length, 'one evaluation per destination');
+  for (const e of f.m.files) assert.equal(F.sha(fs.readFileSync(F.join(f.ws, `.claude/${e.rel}`))), e.sha256, e.rel);
+});
+const HB = { hb2: ['a junction', (f) => (x) => F.junction(f.o, x)], hb3: ['a regular file', () => (x) => fs.writeFileSync(x, 'x')] };
+for (const [id, [what, plant]] of Object.entries(HB)) {
+  test(`T2.21 S5 (${id}) onAfterMkdir: the host base level restore just created, replaced by ${what}, refuses (RC68, C6)`, async () => {
+    const f = await fxB0(); const onAfterMkdir = (d) => { if (d === path.join(f.ws, '.claude')) F.swap(d, plant(f)); };
+    const { r } = await restore(f.ws, f.dir, F.fakeGate(), { onAfterMkdir });
+    assert.equal(r.error, `${RS}destination-parent-linked`); assert.deepEqual(fs.readdirSync(f.o), [], 'nothing created through the host base');
+  });
+}
+test('T2.21 S5 (hb4) a junction planted at the absent host base after authorization refuses at re-verification (RC68, C6)', async () => {
+  const f = await fxB0(); const { planRestore, authorizeWrites, restoreBackup } = lib();
+  const auth = await authorizeWrites(F.fakeGate(), 'skill-restore', planRestore(f.ws, 'claude', f.dir).destinations, () => 'now');
+  F.junction(f.o, F.join(f.ws, '.claude'));
+  assert.equal(restoreBackup(f.ws, 'claude', f.dir, { authorized: auth.authorized }).error, `${RS}destination-parent-linked`); assert.deepEqual(fs.readdirSync(f.o), []);
+});
+for (const v of ['b', 'c', 'e']) rcell(`S5 (hb5 ${v}) RC68 at the host base itself`, { v, where: at('.claude'), code: `${RS}destination-parent-linked` });
+
 /** A receipt listing `entries` (absolute strings) with the digests of the in-root counterparts (N96). */
 const receiptOf = (f, entries) => fs.writeFileSync(F.join(f.ws, RP), JSON.stringify({ files: entries.map(([p, rel]) => ({ path: p, sha256: F.sha(fs.readFileSync(F.join(f.ws, rel))) })) }));
 const verifies = (f) => lib().verifyHostInstallReceipt(f.ws, 'claude');
