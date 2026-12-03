@@ -39064,3 +39064,29 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for #723 Phase 4 (plan iteration 4, LD14; audit PASS #1067). Commit 650e7c91 adds --ignore-submodules=all to the snapshotExactSelection pre-consent status (governedCommitSelection.ts:133; no -c added), so Git starts no child process in a submodule and runs no submodule-only filter driver before consent; a gitlink in a selected directory is excluded and a submodule-only selection refuses before the prompt. Red first on the unchanged source: D6, D7 (marker created), F2 (status lacks the flag) and F8 (positive control; plan predicted green, disclosed) red, 12 pass 4 fail; green 16/16 after the edit. F8 (f) red at label f against the 215f8dd9 allowlist prefix in a scratch copy. preConsentAllowlist status prefix requires the flag; governed-commit-pr.md :98 residual clause and :136 rewrite with FX1003 anchor (91/91); FX885 updated. test:node 1278/0 fail; vscode-test 6391 passing, 9 failing (tar PATH artifact and load timeouts; isolated re-run 83/0); test:ui 263/1 (FX589 passes alone). Boundary 728 = 728. Committed locally; not pushed. Owner items O1-O3 open. Not a seal, merge or release.
 
 ---
+
+### Entry #1083: SESSION SEAL - plan-723-publication-scope (iteration 4, Phase 4 LD14), re-seal after the post-seal amendment
+
+**Timestamp**: 2026-12-03T23:17:12Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Entry ID**: `7987e2d34a9e`
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 4, sha256 4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff; plan #1080; audit PASS L3 #1081; implement #1082)
+**Target**: local `pr723/fix-719-publication-scope` at merge 442609c9 (parents c303fb41 and origin/main 33d3d2f6b332a1f57313c08a56dea21a1c7a14fa); draft PR #723 head 215f8dd9fde0225d8a7d2fbf5e6b4a44629d6362
+**Report**: `.failsafe/governance/evidence/issue-723/SEAL-iter4.md` (Content Hash = SHA256, LF-normalized); merge admission `.failsafe/governance/evidence/issue-723/MERGE-ADMISSION.md`
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/substantiate.json` (verdict PASS)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1
+**Feature Inventory**: Total: 813 / verified: 773 / unverified: 0 / n/a: 40
+**Newly unverified**: none (feature_index_verify --snapshot 2026-12-02T0439-1cb474 rc 0)
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `f290b9394bb3bd47ce4955cbfd6d669ee07fe08ca3dfbc2101665ee9d1b5f736`
+**Previous Hash**: `5705e3a9e28f6c4f819ef0178b32b5cbf0c5e5f06a4cdef8c675b20a70cb9a41`
+**Chain Hash (Merkle seal)**: `1b8a3bac4b7ab3f4bcb8dfa92442526059c2608aa24b544a9e8bd330e419cc66`
+
+**Decision**: SESSION SEAL for the #723 Phase 4 post-seal amendment (plan iteration 4, LD14) by an independent fresh-context Judge, on merge 442609c9. Merge verified: true two-parent merge (c303fb41, 33d3d2f6), 215f8dd9 ancestor, conflicts only in the five record files and the merge tree otherwise equal to the automatic merge; main's META_LEDGER and SHADOW_GENOME are byte prefixes of the merged files (#1056-#1069 and Failure #383-#386 verbatim); lane #1056-#1068 re-chained as #1070-#1082 with only number, Previous and Chain changed, all 13 round-2 rows recomputed and matching; Shadow Genome #387-#390 and Verdict ID mapping consistent; GOVERNANCE_INDEX and SYSTEM_STATE union drops nothing from main; plan 4f852d38 and audit b141a607 bytes unchanged. LD14 re-run at 442609c9: governedCommitSelection.ts at 215f8dd9 gives D6, D7, F2 (and F8 positive control) red, 12 pass 4 fail; restored 16/16. Independent GIT_TRACE fixture: old argv runs a child git status in the submodule and its filter; --ignore-submodules=all runs none. Tests: compile rc 0; test:node 1333/1346, 0 fail, 13 skipped; FX1003 91/91; citation-parity rc 0; vscode-test 6500 passing, 35 pending, 0 failing plus architecture 19; test:ui 264 passed, 4 skipped; no failure to adjudicate. verify-ledger post-anchor clean (boundary 382), ledger-fork rc 0, governance-health 8/8, intent lock VERIFIED, verdict_reconcile 0, feature_index_verify rc 0, secret_scanner rc 0. Boundary: main 698, merge 728, the 30 extra are fictional fixture slugs in six #723 files and main's files keep main's counts; unpushed lane commits carry no owner identifier or local path. Five implementer deviations accepted. Owner note: a gitlink inside a selected directory is excluded without mention in the consent prompt. Codex P1 4791182643 remediated in code; thread not resolved. Not merge-admissible: O1-O3, #701/#723 re-chain order, ARCHITECTURE_PLAN drift (reported), exact-head CI, two pre-existing fake test credentials (MERGE-ADMISSION.md). Branch-local ledger.
+
+---
