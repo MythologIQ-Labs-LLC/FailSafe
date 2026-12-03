@@ -14,25 +14,36 @@ function requiresPublisherPin(version) {
   const [major, minor] = match.slice(1).map(Number);
   return major > 6 || (major === 6 && minor >= 1);
 }
-function readApprovedPin(root) {
-  const file = path.join(root, "src", "voice-pack", "publisher-public-key.pem");
-  let before;
-  try { before = fs.lstatSync(file); }
-  catch { throw new Error("voice publisher release gate: approved public key missing"); }
-  assert.ok(before.isFile() && !before.isSymbolicLink() && before.size > 0 &&
-    before.size <= 8192, "voice publisher release gate: unsafe public key");
+const CANONICAL_REFUSAL =
+  "voice publisher release gate: pin must be exactly one canonical Ed25519 SPKI public PEM";
+// #736 LD2: the canonical publisher pin is the exact SPKI PEM export of one
+// Ed25519 public key (LF or CRLF). Errors never echo input or OpenSSL text.
+function parseCanonicalPublisherPin(bytes) {
+  const input = Buffer.from(bytes);
+  let key;
+  try { key = crypto.createPublicKey(input); }
+  catch { throw new Error(CANONICAL_REFUSAL); }
+  if (key.asymmetricKeyType !== "ed25519") throw new Error(CANONICAL_REFUSAL);
+  const canonical = key.export({ type: "spki", format: "pem" });
+  const allowed = [canonical, canonical.replace(/\n/g, "\r\n")];
+  if (!allowed.some(text => input.equals(Buffer.from(text, "utf8")))) {
+    throw new Error(CANONICAL_REFUSAL);
+  }
+  return key;
+}
+const pinPath = root => path.join(root, "src", "voice-pack", "publisher-public-key.pem");
+function readBoundedRegular(file, before) {
   const flags = fs.constants.O_RDONLY |
     (fs.constants.O_NOFOLLOW || 0) | (fs.constants.O_NONBLOCK || 0);
   let fd;
   try { fd = fs.openSync(file, flags); }
   catch { throw new Error("voice publisher release gate: unable to open regular key"); }
-  let bytes;
   try {
     const now = fs.fstatSync(fd);
     assert.ok(now.isFile() && now.size === before.size &&
       now.dev === before.dev && now.ino === before.ino,
     "voice publisher release gate: key changed during inspection");
-    bytes = Buffer.alloc(now.size);
+    const bytes = Buffer.alloc(now.size);
     let offset = 0;
     while (offset < bytes.length) {
       const n = fs.readSync(fd, bytes, offset, bytes.length - offset, null);
@@ -41,14 +52,51 @@ function readApprovedPin(root) {
     }
     assert.equal(fs.readSync(fd, Buffer.alloc(1), 0, 1, null), 0,
       "voice publisher release gate: key grew during inspection");
+    return bytes;
   } finally { fs.closeSync(fd); }
-  let key;
-  try { key = crypto.createPublicKey(bytes); }
-  catch { throw new Error("voice publisher release gate: invalid Ed25519 SPKI"); }
-  assert.equal(key.asymmetricKeyType, "ed25519",
-    "voice publisher release gate: wrong publisher key algorithm");
+}
+function readPinAfterStat(file, before) {
+  assert.ok(before.isFile() && !before.isSymbolicLink() && before.size > 0 &&
+    before.size <= 8192, "voice publisher release gate: unsafe public key");
+  const bytes = readBoundedRegular(file, before);
+  const key = parseCanonicalPublisherPin(bytes);
   return { bytes, id: "sha256:" + crypto.createHash("sha256").update(
     key.export({ type: "spki", format: "der" })).digest("hex") };
+}
+function readApprovedPin(root) {
+  const file = pinPath(root);
+  let before;
+  try { before = fs.lstatSync(file); }
+  catch { throw new Error("voice publisher release gate: approved public key missing"); }
+  return readPinAfterStat(file, before);
+}
+function readApprovedPinIfPresent(root) {
+  const file = pinPath(root);
+  let before;
+  try { before = fs.lstatSync(file); }
+  catch (error) {
+    if (error && error.code === "ENOENT") return null;
+    throw new Error("voice publisher release gate: approved public key unreadable");
+  }
+  return readPinAfterStat(file, before);
+}
+// #736 LD3: packaging writes the validated bytes, never re-reading the source.
+function writeBundledPin(root, dest) {
+  const pin = readApprovedPinIfPresent(root);
+  if (!pin) {
+    console.log("bundle: owner-approved Voice Pack publisher pin unavailable; installs fail closed");
+    return "absent";
+  }
+  fs.writeFileSync(dest, pin.bytes, { flag: "wx" });
+  return "written";
+}
+function mirrorTestPin(root, dest) {
+  fs.rmSync(dest, { force: true }); // Never reuse a stale previous-build pin.
+  const pin = readApprovedPinIfPresent(root);
+  if (!pin) return "absent";
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.writeFileSync(dest, pin.bytes, { flag: "wx" });
+  return "written";
 }
 function requirePublisherPinForRelease(version, options = {}) {
   if (!requiresPublisherPin(version)) return { required: false };
@@ -66,4 +114,6 @@ function requirePublisherPinForRelease(version, options = {}) {
   }
   return { required: true, publisherKeyId: id };
 }
-module.exports = { requirePublisherPinForRelease, requiresPublisherPin };
+module.exports = { requirePublisherPinForRelease, requiresPublisherPin,
+  parseCanonicalPublisherPin, readApprovedPin, readApprovedPinIfPresent,
+  writeBundledPin, mirrorTestPin };

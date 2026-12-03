@@ -197,3 +197,13 @@ test("signer partial write is rolled back using the owned descriptor inode", () 
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("the signer pin accepts only a canonical public PEM (#736 LD4)", () => {
+  const k = keys();
+  const der = crypto.createPublicKey(k.publicKey).export({ format: "der", type: "spki" });
+  assert.equal(publisherKeyId(k.publicKey),
+    "sha256:" + crypto.createHash("sha256").update(der).digest("hex"));
+  assert.throws(() => publisherKeyId(k.privateKey), /canonical Ed25519 SPKI public PEM/);
+  assert.throws(() => publisherKeyId(k.publicKey + "trailing\n"),
+    /canonical Ed25519 SPKI public PEM/);
+});

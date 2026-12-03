@@ -27,11 +27,21 @@ export function loadPinnedVoicePublisherKey(): string {
   catch { return refuse('owner-approved publisher trust root not provisioned'); }
   if (!stat.isFile() || stat.isSymbolicLink() ||
       stat.size === 0 || stat.size > 8192) return refuse('invalid pinned trust root');
-  const pem = fs.readFileSync(ROOT, 'utf8');
+  return parseCanonicalPinnedKey(fs.readFileSync(ROOT, 'utf8'));
+}
+
+/** #736 LD4: the pin must be exactly one canonical Ed25519 SPKI public PEM
+ * (LF or CRLF), the same contract as scripts/voice-publisher-release-gate.cjs. */
+export function parseCanonicalPinnedKey(pem: string): string {
+  let canonical: string;
   try {
-    const k = createPublicKey(pem);
-    if (k.asymmetricKeyType !== 'ed25519') return refuse('non-Ed25519 trust root');
+    const key = createPublicKey(pem);
+    if (key.asymmetricKeyType !== 'ed25519') return refuse('invalid pinned trust root');
+    canonical = key.export({ type: 'spki', format: 'pem' }).toString();
   } catch { return refuse('invalid pinned trust root'); }
+  if (pem !== canonical && pem !== canonical.replace(/\n/g, '\r\n')) {
+    return refuse('invalid pinned trust root');
+  }
   return pem;
 }
 

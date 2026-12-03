@@ -1,0 +1,41 @@
+✔ matched pinned publisher signs a purpose-bound exact candidate (4.9889ms)
+✔ an unrecognized signing key cannot sign under the pinned owner key (0.8765ms)
+✔ a valid signature from another signer is refused under the pinned key (1.1628ms)
+✔ altered signed archive digest, source or version is refused (1.2588ms)
+✔ tampered version is refused by schema and corrupted signature by Ed25519 (0.8919ms)
+✔ wrong signature size and missing publisher pin fail closed (0.5643ms)
+✔ unexpected JSON fields and noncanonical encoding cannot be signed substitutes (0.6322ms)
+✔ a record for a different repository or asset name cannot be issued (0.6499ms)
+✔ signer CLI refuses when no owner key or signing credential is provisioned (49.7271ms)
+✔ signer rollback preserves a foreign replacement after signature EEXIST (5.3981ms)
+✔ signer signature collision rolls back only its own first output (3.8022ms)
+✔ signer partial write is rolled back using the owned descriptor inode (1.145ms)
+✖ the signer pin accepts only a canonical public PEM (#736 LD4) (0.6164ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142.2836
+
+✖ failing tests:
+
+test at src\test\scripts\voicePackAuth.test.cjs:201:1
+✖ the signer pin accepts only a canonical public PEM (#736 LD4) (0.6164ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePackAuth.test.cjs:206:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /canonical Ed25519 SPKI public PEM/,
+    operator: 'throws',
+    diff: 'simple'
+  }

@@ -3,6 +3,7 @@
 // six-asset candidate. No production key is embedded or generated here.
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
+const { parseCanonicalPublisherPin } = require("./voice-publisher-release-gate.cjs");
 
 const DOMAIN = Buffer.from("MythologIQ/FailSafe/VoicePack/v1\0", "utf8");
 const REPO = "MythologIQ-Labs-LLC/FailSafe";
@@ -15,9 +16,7 @@ const sha256 = data => crypto.createHash("sha256").update(data).digest("hex");
 
 function parseEd25519Public(pem) {
   assert.ok(pem, "publisher trust root not provisioned");
-  const key = crypto.createPublicKey(pem);
-  assert.equal(key.asymmetricKeyType, "ed25519", "publisher key is not Ed25519");
-  return key;
+  return parseCanonicalPublisherPin(pem); // #736 LD4: same contract as the release gate
 }
 function publisherKeyId(pem) {
   const der = parseEd25519Public(pem).export({ format: "der", type: "spki" });

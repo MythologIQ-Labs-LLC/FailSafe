@@ -1,7 +1,7 @@
 import { strict as assert } from 'assert';
 import { generateKeyPairSync } from 'crypto';
 import * as path from 'path';
-import { verifyVoicePublisherAttestation } from '../../voice-pack/publisher-auth';
+import { parseCanonicalPinnedKey, verifyVoicePublisherAttestation } from '../../voice-pack/publisher-auth';
 
 interface SignedFixture { receipt: Buffer; sig: Buffer; pem: string;
   archive: string; manifest: string }
@@ -80,5 +80,17 @@ suite('publisher-auth — signer/client cryptographic contract #732', () => {
     assert.throws(() => verifyVoicePublisherAttestation(
       x.receipt, Buffer.from(x.sig.toString('base64') + '\n'),
       x.pem, '6.1.1', x.archive, x.manifest), /content digest/);
+  });
+
+  test('the runtime pin accepts only an exact canonical public PEM (#736 LD4)', () => {
+    const pair = generateKeyPairSync('ed25519');
+    const pem = pair.publicKey.export({ type: 'spki', format: 'pem' }).toString();
+    const priv = pair.privateKey.export({ type: 'pkcs8', format: 'pem' }).toString();
+    assert.equal(parseCanonicalPinnedKey(pem), pem);
+    const crlf = pem.replace(/\n/g, '\r\n');
+    assert.equal(parseCanonicalPinnedKey(crlf), crlf);
+    for (const refused of [priv, pem + signed().pem, pem + 'trailing\n']) {
+      assert.throws(() => parseCanonicalPinnedKey(refused), /invalid pinned trust root/);
+    }
   });
 });
