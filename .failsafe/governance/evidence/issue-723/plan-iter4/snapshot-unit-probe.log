@@ -1,0 +1,5 @@
+probe: node snapshot-unit-probe.cjs <out js built from 215f8dd9> super MARKER <sub file> <selection>...
+"vendor" marker=true {"ok":true,"selection":{"files":[{"path":"vendor/new.txt","state":"??","blob":"3e757656cf36eca53338e520d134963a44f793f8","mode":"100644"}]}}
+"vendor/" marker=true {"ok":true,"selection":{"files":[{"path":"vendor/new.txt","state":"??","blob":"3e757656cf36eca53338e520d134963a44f793f8","mode":"100644"}]}}
+"vendor/sub" marker=true {"ok":true,"selection":{"files":[]}}
+"vendor/sub/a.txt" marker=false {"ok":true,"selection":{"files":[]}}

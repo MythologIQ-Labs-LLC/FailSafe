@@ -1,12 +1,13 @@
 {
   "phase": "plan",
   "session_id": "2026-12-03T1651-b6fe26",
-  "ts": "2026-12-03T17:31:34Z",
+  "ts": "2026-12-03T21:13:52Z",
   "plan_path": ".failsafe/governance/plans/plan-723-publication-scope.md",
   "phases": [
     "Publication guard module and real-Git guard tests",
     "Integration into commitPushOpenPr and the consent flow",
-    "Contract, inventory, reconciliation and qualification"
+    "Contract, inventory, reconciliation and qualification",
+    "Phase 4 (iteration 4): submodule-inert pre-consent manifest (Codex P1 4791182643)"
   ],
   "open_questions": [],
   "owner_items": [
@@ -34,7 +35,8 @@
       "pre-consent base SHA is the local tracking ref, verified against the remote only after consent; no fetch",
       "exact-selection consent, not content review",
       "decoy refs ending in refs/heads/<base> can force refusal by exceeding the 4 KiB ls-remote cap; never wider publication",
-      "program-running transport config (remote.<name>.vcs, core.sshCommand, receivepack/uploadpack, credential helpers, hooks) is not contained"
+      "program-running transport config (remote.<name>.vcs, core.sshCommand, receivepack/uploadpack, credential helpers, hooks) is not contained",
+      "iteration 4: a moved, staged or dirty gitlink inside a selected directory is excluded from the pre-consent manifest instead of refusing; it is never committed or published; a submodule-only selection refuses"
     ],
     "non_goals": [
       "automatic fetch or refresh of the tracking ref",
@@ -76,6 +78,12 @@
       "test_descriptor": "no production source file or the built bundle names the red-baseline switch, and the production modules import the guard statically; inserting the name into a temp copy of a production file or the bundle makes the scan report it"
     },
     {
+      "entry_id": "FX885",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/extension/governedCommitDiscovery.test.ts",
+      "test_descriptor": "(iteration 4) a selected directory containing an initialized submodule, or the submodule itself, never runs that submodule's own clean filter before consent; the gitlink is excluded and a submodule-only selection refuses"
+    },
+    {
       "entry_id": "FX1008",
       "operation": "n/a-justified",
       "test_path": "FailSafe/extension/src/test/extension/governedCommitLink.test.ts",
@@ -90,6 +98,7 @@
     "npm run test:node",
     "node --test src/test/docs/integration-contracts.test.cjs",
     "npm run test:citation-parity",
+    "npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitDiscovery.test.js out/test/extension/governedCommitPublication.flow.realGit.test.js",
     "npm test",
     "npm run test:ui",
     "npm run governance:ledger-fork",
@@ -97,20 +106,20 @@
     "qor-logic governance-health --profile skill-entry",
     "powershell -NoProfile -ExecutionPolicy Bypass -File tools/reliability/prepush-validate.ps1"
   ],
-  "iteration": 3,
-  "source_revision": "1ce100c4a361563c0fb66004eaa1434bf3dd02c6",
+  "iteration": 4,
+  "source_revision": "215f8dd9fde0225d8a7d2fbf5e6b4a44629d6362",
   "main_revision": "ad94b9dd5ee299eb05659f19a678dacb918e5ea9",
-  "plan_sha256": "7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4",
+  "plan_sha256": "4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff",
   "research_brief": "docs/research-brief-723-publication-scope-2026-12-03.md",
-  "supersedes_plan_sha256": "b16722aea2d10a0e9e26cfa7079bbae2ca285023ea5e5007913dcba72ec910b5",
-  "answers_audit": "#980 VETO V1-V2 (.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter2.md); notes N1-N2 dispositioned",
-  "branch_head": "415ecd32",
+  "supersedes_plan_sha256": "7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4",
+  "answers_audit": "none (post-seal amendment); answers Codex P1 review comment 4791182643 on exact head 215f8dd9 (governedCommitSelection.ts:133); finding verified on git 2.55.0.windows.3 (.failsafe/governance/evidence/issue-723/plan-iter4/)",
+  "branch_head": "215f8dd9",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-03T17:31:34Z"
+    "ts": "2026-12-03T21:13:52Z"
   }
 }

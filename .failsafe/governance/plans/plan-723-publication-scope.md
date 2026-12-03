@@ -1,6 +1,6 @@
 # Plan: #723 governed commit publication scope (exact-base, immutable-SHA, create-only)
 
-**iteration**: 3 (supersedes iteration 2, sha256 b16722aea2d10a0e9e26cfa7079bbae2ca285023ea5e5007913dcba72ec910b5, preserved at `.failsafe/governance/evidence/issue-723/plan-iter2.md`; iteration 1 at `.failsafe/governance/evidence/issue-723/plan-iter1.md`. Answers audit #980 VETO V1-V2 and notes N1-N2 in `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter2.md`; audit #978 grounds stay closed; LD1-LD12 stand, LD13 added)
+**iteration**: 4 (amendment after seal #1065; supersedes iteration 3, sha256 7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4, preserved in Git as blob 3aa4948d592c98ee894f278982feaa9243fdea84 (`git show 215f8dd9:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied, so the public tree gains no duplicate fixture-slug findings); iteration 2 at `.failsafe/governance/evidence/issue-723/plan-iter2.md`; iteration 1 at `.failsafe/governance/evidence/issue-723/plan-iter1.md`. Answers Codex P1 review comment 4791182643 on exact head 215f8dd9 (`governedCommitSelection.ts:133`, submodule traversal by the pre-consent status). Phases 1-3 are implemented and sealed at #1065 and are not reopened; this iteration adds LD14 and Phase 4 only. LD1-LD13 stand. Iteration 3 answered audit #980 VETO V1-V2; audit #978 grounds stay closed)
 
 **change_class**: feature
 
@@ -20,6 +20,7 @@
   - Consent is exact-selection consent (files, modes, raw blob ids, base, branch), not review of content.
   - Anyone with push access to the remote can block governed publication by creating many refs whose names end in `refs/heads/<base>` (for example `refs/heads/x/refs/heads/main`) until `ls-remote` output exceeds the 4 KiB cap. Such decoys never satisfy or replace the exact base (LD5, G16); the effect is refusal, not wider publication.
   - Transport configuration that runs programs is invisible to `inspectPushBinding`: `remote.<name>.vcs` (a `git-remote-<helper>`), `core.sshCommand`, `remote.<name>.receivepack` and `uploadpack`, credential helpers and hooks. They are same-principal configuration and are not contained (audit N5).
+  - (iteration 4) Submodule changes inside a selected directory are not offered: a moved, staged or dirty gitlink is excluded from the pre-consent manifest instead of refusing the selection (LD14). It is never committed or published, because staging uses the exact listed files and the post-consent index checks and LD3 run with `--ignore-submodules=none`. A selection that names only a submodule (or a path inside one) refuses because it yields no verifiable files.
 - non_goals:
   - Automatic fetch or refresh of the remote-tracking ref, before or after consent.
   - Publication of pre-existing local history, multi-parent commits or reuse of an existing local or remote branch.
@@ -61,6 +62,11 @@ Design dialogue record: the governing design is the owner's 2026-11-29 PR #723 c
 - **LD11 scope is a value.** `PublicationScope` is an immutable record created before consent and passed unchanged to `commitPushOpenPr`; `commitPushOpenPr` re-validates every field (full 40/64-hex names, `check-ref-format`, `base !== branch`, `scope.branch === req.branch`, `scope.baseRef === req.base`) because a direct caller can construct one.
 - **LD12 no spec delta.** This repository holds contracted integration behavior in `docs/architecture/integrations/governed-commit-pr.md` (checked by FX1003); no `qor/specs` corpus exists (`ls qor` -> `references`). Matches the #682 and #703 seals (`spec_fold: no deltas declared`).
 - **LD13 the red baseline cannot reach production.** Only files under `FailSafe/extension/src/test/**` may define or read `FAILSAFE_PUBLICATION_BASELINE`, `guardUnderTest` or `baselineGuard`. `governedCommit.ts` imports `publishApprovedCommit` and `governedCommitFlow.ts` imports `readPublicationScope` with static `import { ... } from './governedCommitPublication'` statements; no production module selects a guard implementation, uses a dynamic `import()` or `require` for it, or reads `process.env` in `governedCommitPublication.ts`. Enforced by `publicationBaselineIsolation.test.cjs` (Phase 1).
+- **LD14 (iteration 4) the pre-consent manifest never enters a submodule.** The `git status` in `snapshotExactSelection` gains `--ignore-submodules=all`, the same flag `statusPaths` already passes, so the superproject starts no child process inside any submodule before consent. The argv becomes exactly `[...guard, 'status', '--porcelain=v1', '-z', '--untracked-files=all', '--ignore-submodules=all', '--', ...selectors]`. No `-c` setting is added (the F2/F8 exact-value allowlist is unchanged except for this one status prefix). Fail-closed outcomes: a gitlink in the selection is excluded, never hashed or staged; a selection containing no other changed file refuses (directory: `directory selection has no verifiable changed files`; exact file inside a submodule: `selected file manifest is incomplete or duplicated`). Evidence (grep on 215f8dd9):
+  - git show 215f8dd9:FailSafe/extension/src/extension/governedCommitSelection.ts | grep -nE "'status', '--porcelain=v1'" -> 132:    ...guard, 'status', '--porcelain=v1', '-z', '--untracked-files=all', '--',
+  - git show 215f8dd9:FailSafe/extension/src/extension/governedCommit.ts | grep -nE "ignore-submodules=all" -> 318:  const res = await git([...guard, 'status', '--porcelain=v1', '-z', '--ignore-submodules=all', '--', '.'], cwd);
+  - git show 215f8dd9:FailSafe/extension/src/test/shared/preConsentAllowlist.ts | grep -nE "'status'" -> 29:  ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--'],
+  - git show 215f8dd9:docs/architecture/integrations/governed-commit-pr.md | grep -c "filter drivers configured only in that submodule are not blanked" -> 1 (the residual this LD closes, already disclosed at line 136)
 
 ## Phase 1: Publication guard module and real-Git guard tests
 
@@ -283,6 +289,98 @@ Mock-suite updates keep each test's original assertion intent; no security check
 
 - `FailSafe/extension/src/test/docs/integration-contracts.test.cjs` - FX1003 verifies every new `path:line` anchor in `governed-commit-pr.md` resolves to the cited source text.
 
+## Phase 4 (iteration 4): submodule-inert pre-consent manifest (Codex P1 4791182643)
+
+Phases 1-3 are implemented and sealed (#1063-#1065). Phase 4 is the only work this iteration authorizes. It runs on the local branch `pr723/fix-719-publication-scope` from 215f8dd9; no merge of main is required (no source, test or contract conflict is expected; any conflict stops for a plan amendment, Phase 3 rules apply to records).
+
+### Finding verification (performed by this plan, not assumed)
+
+Host Git `git version 2.55.0.windows.3` (the reviewer used 2.43). Disposable fixture: a source repository with `a.txt` and a committed `.gitattributes` `* filter=evil`; a superproject that adds it as submodule `sub` with a command-scoped `-c protocol.file.allow=always`; the clean driver `filter.evil.clean` (appends to a marker file, then `cat`) written only to the submodule's own config `super/.git/modules/sub/config`. The superproject's `config -z --name-only --get-regexp ^filter\.` exits 1 with empty output, so `preConsentGitOptions` returns only `--no-optional-locks -c core.fsmonitor=false` and blanks nothing. Before each probe `sub/a.txt` is touched (same content, newer mtime), so any status inside the submodule must re-read the file through its clean filter. Script and redacted output: `.failsafe/governance/evidence/issue-723/plan-iter4/submodule-filter-repro.sh` and `submodule-filter-repro.log`.
+
+| Probe | Marker | Result |
+|---|---|---|
+| A: the 215f8dd9 argv, selector `:(literal)sub/` | created (filter ran twice) | rc 0, empty output |
+| B: same, selector `:(literal)./` (directory containing the submodule) | created | rc 0 |
+| C: same, selector `:(literal)sub/a.txt` (path inside the submodule) | none | rc 0, empty (pathspec does not match the gitlink) |
+| D, E: A and B with `--ignore-submodules=all` | none | rc 0 |
+| F: A with `--ignore-submodules=dirty` | none | rc 0 (moved gitlink still reported) |
+| G: A with `--ignore-submodules=untracked` | created | insufficient |
+| H: D plus `-c submodule.recurse=true -c status.submoduleSummary=true -c diff.submodule=diff` | none | the flag holds against these settings |
+| I: E plus `-c submodule.sub.ignore=none` | none | the command-line flag outranks per-submodule config and `.gitmodules` |
+| R: A without the flag but `-c diff.ignoreSubmodules=all` | none | status honors it, but it is redundant with the flag and would widen the `-c` allowlist |
+| S: submodule HEAD moved (gitlink changed), 215f8dd9 argv | created | ` M sub`; the existing refusal comes after the program ran |
+| T: S with `--ignore-submodules=all` | none | gitlink not reported (excluded) |
+| U: untracked nested repository (not a submodule) with its own clean driver | none | ` ?? nested/`, later refused as not a regular file |
+
+`GIT_TRACE=1` on A shows `run_command: cd sub; unset GIT_PREFIX; GIT_DIR=.git git status --porcelain=2` followed by `run_command` of the driver; with `--ignore-submodules=all` no child command is started at all. Command-line `-c` settings travel to that child through `GIT_CONFIG_PARAMETERS`, which is why `core.fsmonitor=false` and the blanked superproject drivers already held there; only driver names defined solely in the submodule escaped.
+
+Unit-level red proof: `.failsafe/governance/evidence/issue-723/plan-iter4/snapshot-unit-probe.cjs` calls the compiled `snapshotExactSelection` (out/ built from source unchanged since 9afcac2f, identical at 215f8dd9; 0 occurrences of `ignore-submodules`) on a superproject with submodule `vendor/sub`, its local driver, and a new `vendor/new.txt` (`snapshot-unit-probe.log`): `vendor` and `vendor/` return `ok: true` listing only `vendor/new.txt` with the marker created; `vendor/sub` returns `ok: true` with no files and the marker created; `vendor/sub/a.txt` creates no marker. With a moved gitlink, `sub` and `sub/` refuse `status includes a file outside the selection` after the marker was created. **Verdict: the finding is confirmed on Git 2.55**; the contract had already disclosed it as a residual (LD14 evidence).
+
+### Sweep of every Git invocation before consent
+
+Pre-consent callers: `runGovernedCommitFlow` (via `prepareDirectorySelection` / `prepareExactFileSelection`, `readPublicationScope`) and the offer path in `bootstrapServers.ts` (`statusPaths`). `describeAffectedArchitecture` runs no Git (its header: "Nothing here runs git").
+
+| # | Invocation (site at 215f8dd9) | Submodule path? | Disposition |
+|---|---|---|---|
+| 1 | `config -z --name-only --get-regexp ^filter\.` (`preConsentGitOptions`, selection:46) | reads superproject config files only; starts nothing (probe Q) | keep |
+| 2 | `-c core.fsmonitor=false ls-files -z -- :(literal)<p>` (`requiresExactSelection`, selection:99; only for a missing path) | index read; no refresh, no filter, no child; `submodule.recurse` does not apply to ls-files (git-config docs; probes J, L) | keep |
+| 3 | `rev-parse --is-inside-work-tree` (selection:119) | no pathspec, no child (probe M) | keep |
+| 4 | `rev-parse --show-prefix` (selection:121) | same (probe N) | keep |
+| 5 | `[guard] status --porcelain=v1 -z --untracked-files=all -- <selectors>` (selection:131-134) | **enters an initialized submodule matched by a selector and runs its own filters (probes A, B, S)** | **fix: LD14 `--ignore-submodules=all`** |
+| 6 | `hash-object --no-filters -- <path>` (selection:200) | reached only after `lstat` proves a regular file inside the workspace; a gitlink is a directory and is refused first (selection:186); a file inside a submodule is never listed by the superproject status (probe C); `--no-filters` runs no driver (probe O; on a gitlink directory rc 128, probe P) | keep |
+| 7 | `ls-files --stage -z -- :(literal)<path>` (selection:215, win32 mode) | index read of a path already proven a regular file (probe K shows a gitlink reads as mode 160000 without a child; the mode regex refuses 160000 anyway) | keep |
+| 8 | `[guard] rev-parse --show-prefix` and `[guard] status --porcelain=v1 -z --ignore-submodules=all -- .` (`statusPaths`, governedCommit:315, 318) | already submodule-inert | keep; Phase 4 aligns #5 with it |
+| 9 | `remote get-url origin` (publication:173) | config read | keep |
+| 10 | `remote get-url --push --all origin` (`inspectPushBinding`, githubPushBinding:28) | config read | keep |
+| 11 | `check-ref-format refs/heads/<name>` x2 (publication:159) | string check | keep |
+| 12 | `--no-replace-objects rev-parse --verify --quiet` of `refs/remotes/origin/<base>`, `HEAD`, `refs/heads/<branch>` (publication:151, 185) | ref reads | keep |
+| - | `hash-object --path=`, `diff` (any form), `status.submoduleSummary`, `diff.submodule=diff` | no `--path` hash and no `diff` runs before consent (`hash-object --path` is post-consent at governedCommit:215; the diffs at governedCommit:114, 134, 159 and publication:87 are post-consent); `status.submoduleSummary` only affects long-format status and is suppressed by `--ignore-submodules=all` (probe H) | ruled out |
+| - | `-c submodule.recurse=false`, `-c diff.ignoreSubmodules=all` | status does not consult `submodule.recurse` (git-config docs list; probe H with it set to true); `diff.ignoreSubmodules` is outranked by the command-line flag (probe I); adding either would widen the F2 exact-value `-c` allowlist for no effect | rejected |
+| - | `--ignore-submodules=dirty` instead of `all` | prevents the child (probe F) but still resolves submodule refs in-process to report moved gitlinks; `all` touches nothing in the submodule and matches `statusPaths` | rejected |
+
+Post-consent commands (`commitPushOpenPr`, `recheckSelection`) are outside this boundary; `recheckSelection` reuses `snapshotExactSelection` and inherits LD14.
+
+### Affected Files
+
+- `FailSafe/extension/src/extension/governedCommitSelection.ts` (238 lines) - line 132 gains `'--ignore-submodules=all',` before `'--'`; the comment above the call (lines 127-128) names submodules. Line count at most 240; no function grows past 40 lines (`snapshotExactSelection` is a pre-existing long function: measured and disclosed in the implement report, growth at most 1 line).
+- `FailSafe/extension/src/test/extension/governedCommitDiscovery.test.ts` (175) - new helper `addSubmoduleWithLocalFilter` (at most 20 lines) and tests D6, D7 below. At most 250 lines; each test body at most 40 lines.
+- `FailSafe/extension/src/test/shared/preConsentAllowlist.ts` (83) - the status prefix becomes `['status', '--porcelain=v1', '-z', '--untracked-files=all', '--ignore-submodules=all', '--']`; header comment notes it. At most 120 lines.
+- `FailSafe/extension/src/test/extension/governedCommitPublication.flow.realGit.test.ts` (161) - F8's `status` constant takes the new argv (so cases (a)-(c) still fail on the `-c` value, not on the prefix) and adds case (f). At most 250 lines.
+- `docs/architecture/integrations/governed-commit-pr.md` - line 136: the residual "the directory manifest snapshot can still inspect a submodule ... not blanked" is replaced by a statement that the snapshot also passes `--ignore-submodules=all`, anchored `FailSafe/extension/src/extension/governedCommitSelection.ts:<line>` (`'--ignore-submodules=all'`) with the line measured after the edit; "submodule changes are not offered" stays. The existing anchor `governedCommitSelection.ts:43-58` is unaffected (no line above 131 moves). Line 98's #723 paragraph gains one residual clause matching the new limitation.
+- `docs/FEATURE_INDEX.md` - FX885 row: append that the pre-consent manifest never enters a submodule (`governedCommitDiscovery.test.ts` D6-D7).
+- Records at implement and seal (IMPLEMENTATION addendum, gates, ledger, GOVERNANCE_INDEX) as in Phases 1-3.
+
+No new dependency, no `.github/workflows/**` change, no new `no-bare-git` or `no-bare-exec` allowlist entry (the module spells no new `-c`).
+
+### Unit Tests (red first)
+
+Fixture helper `addSubmoduleWithLocalFilter(root, repo, marker)` in `governedCommitDiscovery.test.ts`: creates `root/subsrc` (committed `a.txt` and `.gitattributes` `a.txt filter=mark`, same `user.*`, `commit.gpgsign=false`, `core.autocrlf=false` as the suite's setup); runs `git -c protocol.file.allow=always submodule add -q <subsrc with forward slashes> vendor/sub` in `repo` (command-scoped only: no user, global or system config is written, and the setting is never part of a pre-consent argv) and commits; commits one change inside the submodule (moving the gitlink) before any driver exists; then writes `filter.mark.clean = <markerCommand> clean` with `git -C vendor/sub config` (the submodule's own config) and touches `vendor/sub/a.txt` with a newer mtime. Returns a `dirty()` function that re-touches it.
+
+- **D6 (directory containing a submodule)**: precondition, non-vacuous: the superproject's `config --name-only --get-regexp ^filter\.mark\.` exits 1 (the driver exists only in the submodule), and the 215f8dd9 argv run directly (`--no-optional-locks -c core.fsmonitor=false status --porcelain=v1 -z --untracked-files=all -- :(literal)vendor/`) creates the marker and reports ` M vendor/sub`. Then, marker removed and `dirty()`: with a new `vendor/new.txt`, `snapshotExactSelection(defaultGitRunner, repo, ['vendor'])` and `[... 'vendor/']` each return `ok: true` with exactly one file `vendor/new.txt` (state `??`); the marker does not exist after either call; `.git/index` sha256 unchanged.
+- **D7 (selection of the submodule itself, through the flow)**: after `dirty()`, `runGovernedCommitFlow('organize', ['vendor/sub'], ...)` with a recording `confirm` returns `noop` with warning matching `no verifiable changed files`, `confirm` is never called, the marker does not exist, and HEAD and the submodule gitlink in the index are unchanged. Then `runGovernedCommitFlow('organize', ['vendor'], ...)` answered No: the prompt lists exactly one file line ` • vendor/new.txt (??, 100644, blob <12 hex>)` and no `vendor/sub` line; the marker does not exist.
+- **F8 (f)** in `governedCommitPublication.flow.realGit.test.ts`: a pre-consent `status --porcelain=v1 -z --untracked-files=all -- :(literal)a/` without `--ignore-submodules=all` (no `-c`) is a violation; cases (a)-(e) unchanged in intent and use the new status argv.
+- **F2** unchanged in text; it now requires the new status prefix to be seen and every status to carry the flag.
+
+Red-first protocol (implement phase, recorded per case in the implement report; deviations reported, not relabelled). From `FailSafe/extension`, after writing the tests and the allowlist change but before the source edit, `npm run compile`, then in Git Bash:
+
+`npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitDiscovery.test.js out/test/extension/governedCommitPublication.flow.realGit.test.js`
+
+| Case | 215f8dd9 source | After LD14 | Why |
+|---|---|---|---|
+| D6 | red | green | precondition passes; the marker is created by `snapshotExactSelection` (measured by the unit probe), and with the moved gitlink the result is the refusal `selected path is a symlink or not a regular file` instead of the one-file manifest |
+| D7 | red | green | the marker is created during the pre-consent snapshot, and the warning is `status includes a file outside the selection` (the moved gitlink ` M vendor/sub` against selector `vendor/sub/`), not `no verifiable changed files` |
+| F2 | red | green | the unchanged source's status lacks the flag, so the updated allowlist reports it |
+| F8 | green | green | matcher-only; (f) is red against the 215f8dd9 allowlist (old prefix accepts it), shown by running F8 with the old prefix restored in a scratch copy, not in the tree |
+| D1-D5, F1, F3-F7 | green | green | unchanged behavior |
+
+Then the source edit, the same command (exit 0), then the full CI Commands below. The D6 precondition proves the fixture executes the driver on every host that runs the suite, so a host where Git never enters the submodule fails the precondition instead of passing vacuously.
+
+Windows and Git Bash constraints: Git 2.38+ refuses local `file` transport for submodules by default; the fixture passes `-c protocol.file.allow=always` on the `submodule add` command only (it reaches the clone child through `GIT_CONFIG_PARAMETERS`). Paths given to Git use forward slashes. The marker program is `markerCommand` (node via its absolute `process.execPath`), already used by D1, so no `sh` script is needed. The suite is plain-Mocha compatible (no `vscode` import) and also runs under `npm test`.
+
+### Publication boundary (repository is public)
+
+Measured with `qor.scripts.publication_boundary_lint.collect_findings` on `git archive` trees, structural scope: added files 0 findings; each modified file keeps its 215f8dd9 count; repository total 729 at 215f8dd9, and any change is justified per finding. No absolute local path, user name or owner identifier in committed text, logs or commit messages (evidence logs use `<work>` placeholders). Ledger text ASCII only.
+
 ## Boundary regressions each test must catch (audit #980 advisory)
 
 | L3 boundary | Regression | Test that fails under it |
@@ -296,6 +394,7 @@ Mock-suite updates keep each test's original assertion intent; no security check
 | exact base | unpublished ancestor, replacement parent, moved base, decoy ref accepted as base | G1, G6, G11, G16 |
 | exact paths | extra, missing or duplicate path accepted | G2, G10 |
 | destination | changed push URL reaches `ls-remote` or push | G15 |
+| no program before consent, submodules (iteration 4) | the pre-consent status loses `--ignore-submodules=all` (or uses `untracked`), letting an initialized submodule's own clean filter run | D6, D7 (marker), F2 and F8 (f) (allowlist) |
 
 ## Section 4 Razor declarations
 
@@ -308,6 +407,8 @@ Mock-suite updates keep each test's original assertion intent; no security check
 | `governedCommitFlow.ts` | 208 | at most 215 | within limit |
 | new test files, `publicationGitFixture.ts`, `preConsentAllowlist.ts`, `publicationBaselineIsolation.test.cjs` | new | at most 250 (fixture at most 150; allowlist helper and isolation check at most 120) | new |
 | `governedCommitLink.test.ts`, `github-token-egress.test.ts`, `governedCommitSelection.test.ts`, `credentialConsumers.test.ts`, `governedCommit.test.ts` | 455, 425, 428, 351, 285 | no growth | pre-existing, disclosed |
+| (iteration 4) `governedCommitSelection.ts` | 238 at 215f8dd9 | at most 240; `snapshotExactSelection` grows at most 1 line (pre-existing length measured and disclosed) | within file limit |
+| (iteration 4) `governedCommitDiscovery.test.ts`, `governedCommitPublication.flow.realGit.test.ts`, `preConsentAllowlist.ts` | 175, 161, 83 at 215f8dd9 | at most 250, 250, 120 | within limit |
 
 ## Audit note dispositions (iteration 1)
 
@@ -327,6 +428,10 @@ Mock-suite updates keep each test's original assertion intent; no security check
 - **N2**: the baseline run is plain Mocha with a one-process `VAR=value` prefix (commands named in Phase 1); never `vscode-test`; no environment change outside that process.
 - **N3-N5**: no action required.
 
+## Review dispositions (iteration 4)
+
+- **Codex P1 4791182643** (215f8dd9, `governedCommitSelection.ts:133`): confirmed on Git 2.55.0.windows.3 (Phase 4 verification); answered by LD14 and Phase 4. The reviewer's suggested flag is adopted as `--ignore-submodules=all`; the reviewer's regression is D6-D7, plus the allowlist pin F2/F8 (f).
+
 ## Feature Inventory Touches
 
 | entry_id | operation | test_path | test_descriptor |
@@ -335,6 +440,7 @@ Mock-suite updates keep each test's original assertion intent; no security check
 | FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitPublication.remote.realGit.test.ts | a replacement parent, invalid approvals, changed destination or missing exact base (decoy refs ignored) refuses; a clean single-parent commit on the remote base, including from a nested workspace, is accepted with exactly the approved paths |
 | FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitPublication.flow.realGit.test.ts | the prompt names repository, base ref and SHA, branch and per-file blob; every Git command before Yes is on the pre-consent allowlist, with only the exact blanking -c values for drivers the run named; local history off the base or a direct call without a scope commits locally and pushes nothing |
 | FX885 | MODIFIED | FailSafe/extension/src/test/shared/publicationBaselineIsolation.test.cjs | no production source file or the built bundle names the red-baseline switch, and the production modules import the guard statically; inserting the name into a temp copy of a production file or the bundle makes the scan report it |
+| FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitDiscovery.test.ts | (iteration 4) a selected directory containing an initialized submodule, or the submodule itself, never runs that submodule's own clean filter before consent; the gitlink is excluded and a submodule-only selection refuses |
 | FX1008 | n/a-justified | FailSafe/extension/src/test/extension/governedCommitLink.test.ts | the bound commit (parent, tree, message, tip) is still offered for linking after committed, pushed and pr |
 
 ## Definition of Done
@@ -360,6 +466,13 @@ Mock-suite updates keep each test's original assertion intent; no security check
 - **D3**: `LEDGER-RECHAIN.md` table (number, old and new Previous and Chain Hash, unchanged Content Hash); verify-ledger post-anchor clean; ledger-fork rc 0.
 - **D4**: the local gate counts and the exact-head CI job ids recorded in the seal report.
 
+### Deliverable: submodule-inert pre-consent manifest (iteration 4)
+
+- **D1**: before consent, no Git command started by FailSafe enters a submodule; a submodule-local filter driver never runs; the contract states it and drops the residual.
+- **D2**: `snapshotExactSelection` status argv is exactly the LD14 argv; no new `-c`, dependency or workflow change; `preConsentAllowlist.ts` status prefix requires the flag.
+- **D3**: plan-iter4 gate, ledger PLAN entry chained from #1065, audit, implement and seal entries after it; FX885 row and `governed-commit-pr.md` updated with FX1003-resolving anchors; publication boundary as stated in Phase 4.
+- **D4**: D6, D7, F2 red on the 215f8dd9 source and green after LD14; F8 (f) red against the old allowlist; D1-D5, F1-F8 and the full CI Commands green; observed results per case in the implement report.
+
 ## CI Commands
 
 Run from `FailSafe/extension` unless noted:
@@ -371,6 +484,7 @@ Run from `FailSafe/extension` unless noted:
 - `npm run test:node` - node suites, including `no-bare-git` and `no-bare-exec`
 - `node --test src/test/docs/integration-contracts.test.cjs` - FX1003 contract anchors
 - `npm run test:citation-parity` - plan citation structure
+- `npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitDiscovery.test.js out/test/extension/governedCommitPublication.flow.realGit.test.js` - (iteration 4) red-first and green run of D6, D7, F2, F8 under plain Mocha
 - `npm test` - extension-host Mocha, including the new real-Git suites
 - `npm run test:ui` - Playwright
 - `npm run governance:ledger-fork` - duplicate entry numbers and Previous Hash forks
