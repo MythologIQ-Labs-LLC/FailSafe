@@ -39474,3 +39474,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE PASS for #463 PR-2 plan iteration 23 (post-seal CodeQL amendment) by a fresh-context independent Judge. C1: the T2.2 helper defect is confirmed at embeddedRuntime.test.cjs:39; the planned strict-equality validator is exact; an independent probe against the compiled resolver showed the old helper accepts metacharacter aliases for all 3 T2.2 mutations (vacuous) while the new one rejects them and accepts only the true message. Sweep: across the whole PR-2 diff the helper is the only added `new RegExp(`; the 8 pre-existing dynamic RegExp constructions in PR-2 test files escape fully, use constants or literal keys, or (integration-contracts.test.cjs:841) interpolate a parsed id without partial escaping, all outside PR-2 hunks. C2 verified via read-only code-scanning API: alert #31 created 2026-06-25, open on main (ad94b9dd:487) and PR-1 (b2199ecd:487), same number on refs/pull/742/head at 485; PR-2's only hunk in the file is 286-294; of 8 open PR alerts only the 2 in PR-modified files were reported; check summary cites a too-large change (383 files). Owner decision P2-1 is the correct disposition; sibling #27-#30 won't-fix precedent confirmed (#30 adjacent /console/tracker; TrackerRoute.ts reads only). No production change (9cb2188a touches nothing under FailSafe/). Lints rc 0 (plan_grep 18 WARNs identical to iteration 22); citation-parity rc 0; plan gate sidecars verify; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health OK. Next: /qor-implement of iteration 23. Not claimed: implementation, CI, alert disposition, merge.
 
 ---
+
+### Entry #1103: IMPLEMENT - plan-v610-463-pr2-embedded-consumption (iteration 23, C1); not sealed
+
+**Timestamp**: 2026-12-03T20:57:52Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 23, sha256 9893a4ec0b4abc82c492a35a1eaeb2dd5a1f15e3e1dfe38934b7c4ab468a313c)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-iter23-C1.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/implement.json`
+
+**Content Hash**: `57b815c28601e77871d0175ab307bc8be2672c0ab19c0b038244d0804325b80e`
+**Previous Hash**: `37af6f2a299d1722928713eeaa66ef8e5f45d8fe13e7f5a78f2e39d390cea921`
+**Chain Hash (Merkle seal)**: `3d95352e0a9496a20bb625eeb741f5c6ed8280eb67f6cf46d68779d76c05aed7`
+
+**Decision**: IMPLEMENT record for #463 PR-2 plan iteration 23 (audit PASS #1102), C1 only (CodeQL js/incomplete-sanitization, alert #55). Step 5.5: intent_lock LOCKED and VERIFIED (plan 9893a4ec, audit 5cf0f9de, head 468b57f8); verdict_reconcile reported one report-format finding (Target line followed by a comma, not matched by the dialect), disclosed. Commit 81de773a (test-only): T2.2 rejectsCorrupt compares the message by string equality through an assert.rejects validation function; call sites unchanged; 246 lines. Red step in-repo: expected path __pycache__/x.py[c] passed under the old helper and failed ERR_ASSERTION under the new one. Alert #31 untouched (owner decision P2-1). test:node 1539 (1505 pass, 0 fail, 34 skipped); lint 0 errors; citation-parity rc 0. Not a seal, merge or release.
+
+---
