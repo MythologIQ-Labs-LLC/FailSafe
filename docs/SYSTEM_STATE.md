@@ -1,6 +1,6 @@
 # SYSTEM STATE
 
-**Last Updated:** 2026-12-03 (PR #680 v6.0.13 Marketing Kit manifest correction (#673) sealed on branch `feat/673-v6013-marketing-kit` (draft PR #680) at ledger #1062 after main ad94b9dd was merged and the lane's entries re-chained to #1056-#1061; governance class, no version, CHANGELOG, tag or publication; not merged. Previously: #682 shared MCP admission correction re-sealed at ledger #1055 and merged to main as ad94b9dd.)
+**Last Updated:** 2026-12-03 (PR #680 v6.0.13 Marketing Kit bounded remediation (#673, plan-680 iteration 7) sealed on branch `feat/673-v6013-marketing-kit` (draft PR #680) at ledger #1068; the PR stays on owner HOLD; governance class, no version, CHANGELOG, tag or publication; not merged. Previously: the iteration-4 manifest correction sealed at ledger #1062.)
 **Current development:** v6.1.0 is planned and in progress under [#679](https://github.com/MythologIQ-Labs-LLC/FailSafe/issues/679), with the published v6.0.13 baseline unchanged. The root [Architecture Index](../ARCHITECTURE_INDEX.md) remains the design-authority entry point; the [Governance Index](GOVERNANCE_INDEX.md) governs artifact tiers and freshness. No v6.1.0 release or skill cutover is authorized by this status snapshot.
 **Live pull-request queue:** [GitHub's open PR list](https://github.com/MythologIQ-Labs-LLC/FailSafe/pulls?q=is%3Apr+is%3Aopen) is authoritative. This document deliberately does not label historical PR numbers or local branch names as currently open; earlier #442–#447 and September sprint references belong to historical context.
 **Current Release:** v6.0.13 (2026-11-13): sealed (#968) and G4-witnessed (genesis `g4-000001`, release verification PASS on H and M), published 2026-11-13 (tag `v6.0.13` object `62a28fc1` on `26c1161a`, release run 43337880053; VS Code Marketplace, Open VSX and GitHub Release verified byte-identical; ledger #969). Previous published release: v6.0.12 (2026-11-10, tag `v6.0.12` on `0e70e539`, release run 42842387243).
@@ -12,6 +12,12 @@
 **Doctrine additions since 2026-05-22:** `feedback_no_pipeline_reshape_for_marketplace_issues` (2026-05-27, v5.2.2 hold-pat precedent) · `feedback_verify_external_names_at_plan_time` (2026-05-27, Citation Inventory Pass — broke 4-cycle Plan-Time Hallucination loop at Entry #405)
 
 ---
+
+## 2026-12-03 - PR #680 kit bounded remediation (SESSION SEAL #1068; draft PR #680 on HOLD, not merged)
+
+- 28 files under `docs/marketing/` changed: AI-generated narration and music disclosure in both public descriptions; errata E1-E5 corrected; voice licence and watermark statements qualified as not independently verified; retained assets described as listed, not verified, with no reproducibility claim; workstation paths in 18 source files written as placeholders; both kit manifests recomputed. Both films and every media file are byte-identical to the iteration-4 seal.
+- Evidence in `.failsafe/governance/evidence/issue-673/` (kit remediation, rights basis, qualification, owner package, implementation record, seal report `SEAL-PR680-ITER7.md`, merge admission `MERGE-ADMISSION-ITER7.md`). Owner items open: disclosure wording, rights fields, retained-asset disposition, watch-and-listen, acceptance of the 35 kept boundary findings, history exposure and merge method, merge GO.
+- Product code unchanged: `FailSafe/` equals main ad94b9dd.
 
 ## 2026-12-03 - PR #680 v6.0.13 Marketing Kit manifest correction (SESSION SEAL #1062; draft PR #680, not merged)
 

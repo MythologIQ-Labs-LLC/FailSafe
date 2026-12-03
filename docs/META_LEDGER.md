@@ -38783,3 +38783,29 @@ SHA256(content_hash + "|" + previous_hash)
 **Decision**: IMPLEMENTATION of plan-680 iteration 7 (PASS #1066; plan sha256 f4c463e3...157f). Phase 1 cc80ca5b: the 28 LD1 kit files by the all-or-nothing LD5 script, every digest equal to the LD1/LD4 pins (full manifest 7b15e8a5...286c, committed manifest ee2ff75f...9755); films byte-identical (44bbd970..., e3eb7778...); KIT-REMEDIATION-ITER7.md and RIGHTS-BASIS.md added. Verifier in git mode at cc80ca5b: RESULT PASS (102/102, 98/98, 10/10, unchanged 76/76, re-derivation 26/26, semantic 11/11, residuals 3, negations 4/4, outside names other 0, note N PASS); red at 39ea5a7c and every negative control detected. Digest audit 29/8/0. Phase 2 90b633b9: identity rule PASS at the Phase 1 head, lint 733 = main 698 + 35 kept rows, every other added file 0 findings; identifier re-scan 0 new hits; media unchanged. test:node at 90b633b9: 1283 tests, 1269 pass, 3 fail (bundleDeps, pre-existing on main), 11 skipped. Deviations disclosed in the report (line-ending profile, README autocrlf, digest-tool copy, late intent lock). Owner items 1-7 open; no push, seal or merge.
 
 ---
+
+### Entry #1068: SESSION SEAL - plan-680-marketing-kit-manifest-correction (iteration 7)
+
+**Timestamp**: 2026-12-03T21:00:39Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Entry ID**: `37556e6fb73c`
+**Plan**: `.failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md` (iteration 7, sha256 f4c463e3b663f4295a7ef9c6500a1ed35e7cc7f3cc0d0f3bb36dbaf52cbc157f; audit PASS L2 #1066; implement #1067)
+**Target**: branch `feat/673-v6013-marketing-kit` (draft PR #680, owner HOLD), records head d2023a0b (Phase 1 cc80ca5b, Phase 2 90b633b9); main ad94b9dd unchanged and merged
+**Report**: `.failsafe/governance/evidence/issue-673/SEAL-PR680-ITER7.md` (Content Hash = SHA256, LF-normalized, CR stripped)
+**Gate**: `.qor/gates/2026-12-03T0325-3a18dd/substantiate.json` (verdict PASS)
+**SSDF Practices**: not emitted (ssdf_tagger rejects change_class governance; disclosed seal skip per plan)
+**Feature Inventory**: Total: 811 / verified: 771 / unverified: 0 / n/a: 40 (no feature touched)
+**Newly unverified**: none
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `b65a672e017371dc1c5889905b2589462c0d729c626338330f01a380081c52fb`
+**Previous Hash**: `94dac0f76529cde6674ea1e977ef59eb67d6ad7344c5da1da8d5dd76e389e1df`
+**Chain Hash (Merkle seal)**: `03e9072a3300ce6a998d28b0cffb63eea6291c260e83f39fc0abcd2e022c4e06`
+
+**Decision**: SESSION SEAL for the PR #680 v6.0.13 Marketing Kit bounded remediation after owner HOLD (#673, plan-680 iteration 7, governance class) by an independent Judge that authored none of the iteration 5-7 plans, audits or implementation. Reality = Promise, measured with the Judge's own code: R1-R7 prefixes recovered by pinned hash and LD2 edits implemented from the plan text reproduce all 26 changed texts from 8494bb1c (18/18 rule files, 8/8 edited files); LD1 pins 28/28 and the changed set is exactly the 28 paths; manifests 7b15e8a5...286c (11637 B, rows equal LD4) and ee2ff75f...9755 (10462 B, rows equal LD4); entries 102/102, 98/98, retained rows 10/10, retained digests unchanged; 76/76 untouched files and both films (44bbd970...1231, e3eb7778...e5a4) byte-identical; JSON semantic equivalence 11/11; caption deltas identical; digest quotes 29/8/0; three residual rig paths only; claim search four negations; outside names, identifiers and initials 0 in published text. Note N true; own sentence-level truth pass true; KIT-REMEDIATION-ITER7 describes old path, initials and sibling-line strings. Identity rule PASS: lint 733 = main 698 + 35, files on main equal by (file, message), added files exactly the 35 kept rows with base messages, every other added file 0; control at 39ea5a7c fails. History scan of 10 unpushed commits and messages: identifiers 0; three quotes of the F1 earlier-film phrase (kept tool name, as in the audited plan), observation. Records at d2023a0b: chains #1063-#1067 and content hashes recomputed; verify-ledger clean; ledger-fork rc 0; governance-health 8/8; doc_integrity strict PASS; plan lint rc 0; intent lock VERIFIED; secret scan 0 over 70 files. test:node 1283/1269 pass/3 fail/11 skipped, the 3 bundleDeps failures reproduced on main ad94b9dd; FailSafe/ and CHANGELOGs equal main, no tag. Deviations 1-6 accepted; #4 (intent lock captured after Phase 2) disclosed-acceptable: locked plan and audit equal the audited bytes, unchanged since 39ea5a7c, build re-derived byte for byte; process event logged. SKIP: version, CHANGELOG stamp, tag, ssdf_tagger; seal_entry_check, seal_artifacts, data_api_acl with events. Single fast-forward push per coordinator: exact-head CI pending at seal. HOLD remains; owner items 1-7 open (disclosure wording, rights fields, retained-asset disposition, watch-and-listen, 35 kept findings, history exposure and merge method, merge GO). No publication, ready-mark, merge or release by the Judge.
+
+---
