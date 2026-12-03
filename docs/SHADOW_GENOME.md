@@ -4266,3 +4266,26 @@ Iteration 2 closed all five iteration 1 grounds. Its new additions introduced tw
 None by the Judge, who may not edit plans. Required: amend Phase 3 steps 1, 4 and 5 and the pushed-head definition (V6), and the Phase 2 loader, its test, a mutant and LD15 (V7). Then re-run /qor-audit as iteration 3.
 
 ---
+
+## Failure Entry #385
+
+**Date**: 2026-12-03T17:48:58Z
+**Verdict ID**: GATE TRIBUNAL plan-699-ssdf-governance-emit iteration 3 VETO (session 2026-12-03T1705-beec03; report .failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter3.md; ledger Entry #1060, branch-local)
+**Failure Mode**: infrastructure-mismatch (an absolute "bytecode is never executed" claim that holds for the script path but not for the test harness's imports, used as the safety basis for ignoring __pycache__)
+
+### What Failed
+The V7 fix moved the binding module to source-byte loading and correctly noted that a script is compiled from source. It then generalised to "the bytecode cache is never executed for the emitter", and used that claim to justify gitignoring tools/governance/__pycache__. But the test modules import the emitter by name. An import executes a matching-header planted .pyc, even with PYTHONDONTWRITEBYTECODE or -B. So the in-process test evidence, including the only killers of M8 and M9, could run against unreviewed bytecode that the new ignore rule hides (V8).
+
+### Why It Failed
+- The fix was verified for the production invocation only, not for every way the code is loaded when its evidence is produced.
+- "-B" was assumed to cover cache reads. It only stops writes.
+
+### Pattern to Avoid
+- When claiming code is never loaded from bytecode, enumerate every loader path: script run, import by tests, runpy, and the mutation harness.
+- To produce test evidence free of the bytecode cache, set PYTHONPYCACHEPREFIX to a fresh empty directory, or load from source bytes. Neither -B nor PYTHONDONTWRITEBYTECODE prevents cache reads.
+- Do not justify an ignore rule with a claim stronger than what was tested.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: scope the LD15, boundaries and .gitignore claims, and run every test and mutation command with a fresh PYTHONPYCACHEPREFIX (or load the emitter from source in tests). Then re-run /qor-audit as iteration 4.
+
+---

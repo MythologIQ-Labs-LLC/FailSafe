@@ -38581,3 +38581,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: PLAN iteration 3 for the recovered #699 SSDF emitter, plan text only, answering audit VETO #1058. V6: the first auditor option, fail-closed. If any lane lands on main before #699 merges, #699 merges main, resolves the conflicts (the tools/governance/README.md add/add collision with #701, plus docs/META_LEDGER.md, .agent/staging/AUDIT_REPORT.md and .qor/session/current), treats the README resolution as a source change, and returns through implement and substantiate with a new pre-seal head, new pinned base and fresh Q1 recomputation; the unconditional unchanged claim in Phase 3 step 5 is deleted and the pushed-head definition excludes a post-seal merge of main. V7 (A08): the emitter executes ssdf_source_binding.py from its source bytes through the existing _PinnedSource source-only loader, never spec_from_file_location; a planted-bytecode test writes a matching-header .pyc for the binding module and shows the guard still refuses a pending source file and emits the genuine line; mutant M18 restores spec_from_file_location and is killed by it; LD15 states the bytecode-cache behaviour (Governor reproduction: file-location loading printed PLANTED, source-only loading genuine, a script run ignores its planted .pyc). Notes: N2 case 1 cites M3, M12, M13 (and M18), not M14; N3 ASCII-only [0-9] session pattern with a non-ASCII-digit test value; N4 intent-lock files committed by implement before the pre-seal head; N1 and N5 acknowledged. No guard growth beyond these fixes; Phase 1 byte-exact recovery kept; binding module at most 150 lines, emitter at most 215. Tests 27, mutants M1-M18. No source edit, push or GitHub write.
 
 ---
+
+### Entry #1060: GATE TRIBUNAL - plan-699-ssdf-governance-emit (iteration 3) VETO
+
+**Timestamp**: 2026-12-03T17:48:58Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 3, sha256 ada820574a9c447aa9b17ac2cfee5aac5af6b5cbc340bceb4e28358bb6f8e019, committed at 6c47a049; supersedes e72e3673; PLAN #1059)
+**Report**: `.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter3.md` (Content Hash = SHA256, LF-normalized; copy at .agent/staging/AUDIT_REPORT.md)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/audit-iter3.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `468b29b9dcda563ec25b8aa6c799e08b141f81bf7971a62c3373ab2bde027f75`
+**Previous Hash**: `2a34e9a601e31eba8db8f55a90e2b853052118d278762eb3fd1ff80c37d55246`
+**Chain Hash (Merkle seal)**: `25f6518bbd6bb0f10967c1335d7fbe16f118e88c7c261d833ccc3fe83090f4c6`
+
+**Decision**: GATE TRIBUNAL VETO for the recovered #699 SSDF emitter plan iteration 3, by a fresh-context independent Judge (solo, codex-plugin shortfall emitted). V6 closed: if any lane lands first, #699 merges main, resolves the four merge-tree conflicts (README add/add with #701 counted as a source change) and re-runs implement and substantiate with a new pre-seal head, pinned base and Q1; the unchanged claim is deleted; lane facts reproduce (main ad94b9dd, #701 2879055c, #742 58a11e2d). V7 closed for the production path: _load_binding executes source bytes through _PinnedSource; the planted-bytecode test is non-vacuous on this host and kills M18. N2-N4 folded in; no guard growth beyond the two fixes; 27 tests, M1-M18. Unregistered binding module: functions, Refusal and get_type_hints work; pickle and dataclass fail, neither used. Ground, plan-text: V8 (infrastructure-mismatch) the claim that no bytecode cache is ever executed for the emitter, used to justify ignoring tools/governance/__pycache__, is false for the test harness: the test modules import the emitter, and an import executes a matching-header planted .pyc (reproduced: 0.176.1, then PLANTED, also with PYTHONDONTWRITEBYTECODE and -B; PYTHONPYCACHEPREFIX to an empty directory gives 0.176.1), so the in-process evidence, including the only killers of M8 and M9, can run against unreviewed bytecode hidden by the new ignore rule. Fix: scope the claim, and run tests and mutants with a fresh PYTHONPYCACHEPREFIX or load the emitter from source in tests. No plan or source edit, push or GitHub write by the Judge. Shadow Genome Failure Entry #385.
+
+---
