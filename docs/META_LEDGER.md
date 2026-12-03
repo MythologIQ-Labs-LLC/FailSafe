@@ -38630,3 +38630,29 @@ SHA256(content_hash + "|" + previous_hash)
 **Decision**: IMPLEMENTATION of plan-680-marketing-kit-manifest-correction.md iteration 4 (PASS #973; plan sha256 9a1c743c...8b79; intent lock at 9d85c6b9). Phase 1 f3cc2efe: only the five LD1 manifest lines changed (full manifest lines 4 and 8, committed manifest lines 5, 8 and 12), by the LD2 script with production constants and no override; files now ca62469c...b55c (11637 bytes) and 5843fb3b...ae70 (10462 bytes); verifier red 100/102 and 96/98 before, green 102/102 and 98/98 after; markdown digest audit 27/7/3 before and after with E1-E3 at their lines; all LD2, verifier and digest-audit negative controls fail as specified (corrected-erratum control fails by count 27/8/2, disclosed deviation from the plan's message text). KNOWN-ERRATA.md records E1-E4, pending owner acceptance. Phase 2 ee618139: AV all PASS (streams, integrity, loudness -16.1/-1.1 and -16.0/-1.1, captions 12 and 10 cues with end deltas at the 300 ms limit, take-envelope sync 12/12 with controls 0/12, transcription with one documented difference, SSIM 1.000, metadata FLAGS 0); privacy: 67/67 console frames, 129 and 124 film frames, 99 boundary frames and 22 clip frames viewed, covered-box max std 0.466 clip and 0.931 film (control 4.432 detected), identifier scan exactly the six pre-declared hits after a passing control, 14 working-path files; retained: music bed match, nine absent. Re-run at ee618139: 102/102, 98/98, 27/7/3; kit diff from 0b46e41c is 5 lines in 2 files. No src, version, CHANGELOG, tag or publication. Owner items 1-5 open. Provisional number under LD7.
 
 ---
+
+### Entry #1062: SESSION SEAL - plan-680-marketing-kit-manifest-correction (iteration 4)
+
+**Timestamp**: 2026-12-03T18:15:00Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Entry ID**: `eda8cca7bae0`
+**Plan**: `.failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md` (iteration 4, sha256 9a1c743c33bf14243807de58c664282a2df8bd6317e2d6868200efd6a31d8b79; audit PASS L2 #1060; implement #1061)
+**Target**: branch `feat/673-v6013-marketing-kit` (draft PR #680), qualified head 0650cbe2 (merge of main ad94b9dd, equal to current origin/main)
+**Report**: `.failsafe/governance/evidence/issue-673/SEAL-PR680.md` (Content Hash = SHA256, LF-normalized, CR stripped)
+**Gate**: `.qor/gates/2026-12-03T0325-3a18dd/substantiate.json` (verdict PASS)
+**SSDF Practices**: not emitted (ssdf_tagger rejects change_class governance; disclosed seal skip per plan)
+**Feature Inventory**: Total: 811 / verified: 771 / unverified: 0 / n/a: 40
+**Newly unverified**: none (feature_index_verify --snapshot 2026-11-29T1625-7fd869 rc 0)
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `4a54b8baf509da8576965b222c36b2663a17c55c8d1ef626747ce4671444cbfd`
+**Previous Hash**: `f109876a29010afa0483943aa26fe57216fc982bde2baca95ce3422243199197`
+**Chain Hash (Merkle seal)**: `4e0e6c367dcea38dbe21d8508b97ee156969a3f4abfc63ffb4dc9725bf644413`
+
+**Decision**: SESSION SEAL for the PR #680 v6.0.13 Marketing Kit manifest correction (#673, plan-680 iteration 4, governance class) by an independent Judge that authored none of the plan, audits, implementation or merge. Reality = Promise, measured with the Judge's own scripts: kit diff from 0b46e41c is the five LD1 lines in two manifests; ca62469c...b55c 11637 B and 5843fb3b...ae70 10462 B; 102/102 and 98/98 committed entries match blob and working-tree bytes; manifest path set equals the tracked kit set; 10/10 retained rows equal; FailSafe/ tree equals main ad94b9dd; merge conflicts exactly the five LD7 files, resolved per LD7; CHANGELOGs unchanged, no tag. Digest-quote audit 27/7/3 with E1-E3 at PROVENANCE.md:53, alt:36, alt:29; errata E1-E4 pending owner acceptance. Spot re-measurement reproduces streams, decode integrity, loudness (-16.1/-1.1, -16.0/-1.1), caption deltas (end +300 ms each), retained music-bed sha256 by two tools, and the identifier scan (pre-declared kit hits only, 0 in lane text). Intent lock VERIFIED; #1055-#1061 chains and content hashes recomputed; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health 8/8; doc_integrity strict PASS; plan_text_consistency_lint rc 0; exact-head CI 13/13 SUCCESS at 0650cbe2. test:node 1283/1267 pass/5 fail/11 skipped; the same 5 fail on a main ad94b9dd checkout (bundleDeps x3, T13 (g), LD20), unrelated. Deviations: CR in audit gate hash, erratum-control message, branch-local citations, caption margin accepted; DESCRIPTION.md AI-audio disclosure and alt PROVENANCE line 38 to owner; untracked LEDGER-RECHAIN and branch-local originals committed at seal. N1 publication_boundary_lint rc 1, 698 main to 793 head, all 95 in files added before the seal (kit working paths and lane root-directory names, no user name), modified files at base counts, seal files 0. SKIP: version, CHANGELOG stamp, tag, ssdf_tagger (governance class); seal_entry_check and seal_artifacts (fail identically on main / no numeric phase) and data_api_acl with events. Owner items open: rights and AI disclosure; retained-asset disposition a/b/c; watch-and-listen; errata E1-E4; merge GO. No publication, ready-mark, merge or release by the Judge.
+
+---

@@ -1,0 +1,42 @@
+{
+  "phase": "substantiate",
+  "session_id": "2026-12-03T0325-3a18dd",
+  "ts": "2026-12-03T18:15:00Z",
+  "verdict": "PASS",
+  "merkle_seal": "4e0e6c367dcea38dbe21d8508b97ee156969a3f4abfc63ffb4dc9725bf644413",
+  "content_hash": "4a54b8baf509da8576965b222c36b2663a17c55c8d1ef626747ce4671444cbfd",
+  "previous_hash": "f109876a29010afa0483943aa26fe57216fc982bde2baca95ce3422243199197",
+  "ledger_entry": 1062,
+  "reality_check": {
+    "missing": [],
+    "unplanned": [],
+    "matches": 15
+  },
+  "intent_lock_state": "verified",
+  "boundary_scope": "structural",
+  "report_path": ".failsafe/governance/evidence/issue-673/SEAL-PR680.md",
+  "source_revision": "0650cbe204c847b79f8e846c2707d466fab330d9",
+  "plan_sha256": "9a1c743c33bf14243807de58c664282a2df8bd6317e2d6868200efd6a31d8b79",
+  "change_class": "governance",
+  "sealed": true,
+  "owner_items_open": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "observations": [
+    "N1 publication_boundary_lint 698 main -> 793 head; 95 in files added before the seal; seal files 0",
+    "N2 version, CHANGELOG stamp, tag, ssdf_tagger SKIP (governance class)",
+    "N3 seal_entry_check, seal_artifacts, data_api_acl SKIP with gate_skipped_prerequisite_absent"
+  ],
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "pass",
+    "ts": "2026-12-03T18:07:56Z"
+  }
+}
