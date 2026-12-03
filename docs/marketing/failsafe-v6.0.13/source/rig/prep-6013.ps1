@@ -3,9 +3,9 @@
 # Never touches the owner's own VS Code or browser profiles.
 param([string]$Workspace = 'C:\demo\tasklet-6013')
 $ErrorActionPreference = 'Stop'
-$W = 'C:\dev\mythologiq\failsafe\_work\v6013-demo'; $R = "$W\rig"; $I = "$R\iso"; $Src = "$W\rig-src"
-$Code = 'C:\dev\mythologiq\FailSafe-6012-qual\vscode-test\vscode-win32-x64-archive-1.145.2'
-$Fixture = 'C:\dev\mythologiq\failsafe-demo-workspace'
+$W = '<repo>\_work\v6013-demo'; $R = "$W\rig"; $I = "$R\iso"; $Src = "$W\rig-src"
+$Code = '<vscode-archive-1.145.2>'
+$Fixture = '<fixture-source>'
 
 Get-CimInstance Win32_Process -Filter "Name='Code.exe'" | Where-Object { $_.CommandLine -like '*v6013-demo\rig\iso*' -and $_.CommandLine -notlike '*--type=*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
 Start-Sleep 2

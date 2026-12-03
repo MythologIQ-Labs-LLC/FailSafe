@@ -21,15 +21,15 @@ from PIL import Image, ImageDraw, ImageFont
 
 TAKE, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 PROVISIONAL = "--provisional" in sys.argv
-W = Path(r"C:\dev\mythologiq\failsafe\_work\v6013-demo")
+W = Path(r"<repo>\_work\v6013-demo")
 BUILD = OUT / "build"
 BUILD.mkdir(parents=True, exist_ok=True)
-SR = r"C:\LocalAI\Voice\Chatterbox\demo-v091\app\Sonic Rift"
+SR = r"<sonic-rift-app>"
 FPS = 30
 EXT = W / "rig" / "iso" / "ext" / "mythologiq.mythologiq-failsafe-6.0.13-win32-x64"
 LOGO = EXT / "assets" / "release-branding" / "source-failsafe-studio.png"      # published 6.0.13 VSIX copy
 MARK = EXT / "assets" / "release-branding" / "source-mythologiq-studio.webp"   # published 6.0.13 VSIX copy
-FONT = Path(r"C:\dev\mythologiq\bob-media-handoff\bob-find-your-next-step-v1-review\brand\opener-source\DMSans[opsz,wght].ttf")
+FONT = Path(r"<font-source>\DMSans[opsz,wght].ttf")
 NAVY = (9, 14, 28)
 WHITE, SILVER, DIM = (255, 255, 255, 255), (0xD4, 0xD5, 0xDA, 255), (0x9A, 0xA3, 0xB5, 255)
 RELEASE = "https://github.com/MythologIQ-Labs-LLC/FailSafe/releases/tag/v6.0.13"
@@ -232,7 +232,7 @@ MIX = BUILD / "mix"
 __import__("shutil").rmtree(MIX, ignore_errors=True); MIX.mkdir()  # fresh Studio project each build
 json.dump(cues, open(MIX / "cues.json", "w", encoding="utf-8"), indent=1)
 env = dict(**__import__("os").environ, PROJECT_NAME="failsafe-6.0.13-statewright", FILM_SECONDS=f"{TOTAL:.3f}", FADE_IN="1.5", FADE_OUT="3.0",
-           MUSIC=str(Path(r"C:\dev\mythologiq\failsafe\docs\marketing\failsafe-v6.0.12\audio\music-candidates\MUSIC_bed_takeC.wav")),
+           MUSIC=str(Path(r"<repo>\docs\marketing\failsafe-v6.0.12\audio\music-candidates\MUSIC_bed_takeC.wav")),
            MUSIC_GAIN_DB="-12", DUCK_DB="-9")
 run(Path(SR) / ".venv" / "Scripts" / "python.exe", W / "source" / "tools" / "mix_narration_6013.py", SR, W / "audio" / "profiles" / "studio-6013",
     MIX / "cues.json", MIX, env=env)

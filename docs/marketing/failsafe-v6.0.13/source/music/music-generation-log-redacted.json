@@ -17,9 +17,9 @@
  "dialogs": [],
  "app": {
   "version": "0.9.1",
-  "root": "C:\\LocalAI\\Voice\\Chatterbox\\demo-v091\\app\\Sonic Rift",
-  "python": "C:\\LocalAI\\Voice\\Chatterbox\\demo-v091\\app\\Sonic Rift\\.venv\\Scripts\\python.exe",
-  "profile": "C:\\dev\\mythologiq\\failsafe\\_work\\v6012-film\\profiles\\sonic-rift-music"
+  "root": "<sonic-rift-app>",
+  "python": "<sonic-rift-app>\\.venv\\Scripts\\python.exe",
+  "profile": "<repo>\\_work\\v6012-film\\profiles\\sonic-rift-music"
  },
  "caption_chars": 431,
  "music": {
@@ -49,9 +49,9 @@
   ],
   "takes": [
    {
-    "file": "C:\\dev\\mythologiq\\failsafe\\docs\\marketing\\failsafe-v6.0.12\\audio\\music-candidates\\MUSIC_bed_takeA.wav",
+    "file": "<repo>\\docs\\marketing\\failsafe-v6.0.12\\audio\\music-candidates\\MUSIC_bed_takeA.wav",
     "take": {
-     "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\sonic_rift_music_3j62sus4\\take_1_seed20261110.wav",
+     "path": "<user-home>\\AppData\\Local\\Temp\\sonic_rift_music_3j62sus4\\take_1_seed20261110.wav",
      "seed": 20261110,
      "seconds": 116.0,
      "sample_rate": 48000,
@@ -75,9 +75,9 @@
     }
    },
    {
-    "file": "C:\\dev\\mythologiq\\failsafe\\docs\\marketing\\failsafe-v6.0.12\\audio\\music-candidates\\MUSIC_bed_takeB.wav",
+    "file": "<repo>\\docs\\marketing\\failsafe-v6.0.12\\audio\\music-candidates\\MUSIC_bed_takeB.wav",
     "take": {
-     "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\sonic_rift_music_3j62sus4\\take_2_seed20261111.wav",
+     "path": "<user-home>\\AppData\\Local\\Temp\\sonic_rift_music_3j62sus4\\take_2_seed20261111.wav",
      "seed": 20261111,
      "seconds": 116.0,
      "sample_rate": 48000,
@@ -101,9 +101,9 @@
     }
    },
    {
-    "file": "C:\\dev\\mythologiq\\failsafe\\docs\\marketing\\failsafe-v6.0.12\\audio\\music-candidates\\MUSIC_bed_takeC.wav",
+    "file": "<repo>\\docs\\marketing\\failsafe-v6.0.12\\audio\\music-candidates\\MUSIC_bed_takeC.wav",
     "take": {
-     "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\sonic_rift_music_3j62sus4\\take_3_seed20261112.wav",
+     "path": "<user-home>\\AppData\\Local\\Temp\\sonic_rift_music_3j62sus4\\take_3_seed20261112.wav",
      "seed": 20261112,
      "seconds": 116.0,
      "sample_rate": 48000,

@@ -3,13 +3,13 @@
 every WAV is a take the app saved.
 
 The narrator is the existing synthetic "Guide" voice design (Qwen3 voice design, owner-picked 2026-10-30 for
-the Sonic Rift film): Voices > New voice > Clone with the design clip as is, saved as a clip voice, then
+an earlier film): Voices > New voice > Clone with the design clip as is, saved as a clip voice, then
 Speech with Qwen3 voice cloning, TAKES takes of each line.
 
     QT_SCALE_FACTOR=1.5 MEDIA_PROFILE=<fresh profile> DESIGN=<guide-A.wav> LINES_FILE=<lines-spoken.json> [TAKES=4] \
         [ONLY=S03,S05] [TAKE_PREFIX=r2-] "<install>\.venv\Scripts\python.exe" failsafe_narration.py "<install>" <out dir> dark 1600x900
 
-Adapted from demo-v091/tools/gen_guide.py and the B.O.B. film's sonic_rift_narration.py, which drive the same app.
+Adapted from earlier narration drivers for the same app.
 """
 import json
 import os

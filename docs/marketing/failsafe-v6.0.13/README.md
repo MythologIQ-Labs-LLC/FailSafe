@@ -23,7 +23,7 @@ The narration says FailSafe does not import Statewright history or enforce its w
 | `PROVENANCE.md` | Extension version and install source, VSIX hash, VS Code build, capture method, voice and music sources and licences, privacy checks |
 | `SHA256SUMS.txt` | Checksums of every file in this folder |
 | `SHA256SUMS-full-deliverable.txt` | Checksums of the complete deliverable, including the files in `RETAINED-OUTSIDE-GIT.md` |
-| `RETAINED-OUTSIDE-GIT.md` | Files of 20 MB or more and rebuildable exports that are kept outside Git |
+| `RETAINED-OUTSIDE-GIT.md` | Files of 20 MB or more and mix exports kept outside Git, listed by size and SHA-256 (the music bed verified, nine listed, not verified) |
 | `alt-signedout/` | An earlier cut showing Statewright's signed-out login page, kept for reference only |
 | `source/` | Captures, narration takes, music provenance, the Sonic Rift Studio mix project, the edit decision list, the build, mix and QA tools, rig scripts, and the DM Sans font with its OFL licence |
 

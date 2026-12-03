@@ -4,8 +4,8 @@
 # Never touches the owner's own VS Code or Chrome profiles.
 param([string]$Workspace = 'C:\demo\tasklet-6013', [switch]$FreshChrome)
 $ErrorActionPreference = 'Stop'
-$R = 'C:\dev\mythologiq\failsafe\_work\v6013-demo\rig'; $I = "$R\iso"
-$Code = 'C:\dev\mythologiq\FailSafe-6012-qual\vscode-test\vscode-win32-x64-archive-1.145.2'
+$R = '<repo>\_work\v6013-demo\rig'; $I = "$R\iso"
+$Code = '<vscode-archive-1.145.2>'
 
 Get-CimInstance Win32_Process -Filter "Name='Code.exe'" | Where-Object { $_.CommandLine -like '*v6013-demo\rig\iso*' -and $_.CommandLine -notlike '*--type=*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
 Get-CimInstance Win32_Process -Filter "Name='chrome.exe'" | Where-Object { $_.CommandLine -like '*v6013-demo\rig\chrome-profile*' -and $_.CommandLine -notlike '*--type=*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }

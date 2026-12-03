@@ -39,7 +39,7 @@
  "narration": [
   {
    "scene": "N1",
-   "file": "C:\\dev\\mythologiq\\failsafe\\_work\\v6013-demo\\audio\\takes\\VO_N1_m3-take3.wav",
+   "file": "<repo>\\_work\\v6013-demo\\audio\\takes\\VO_N1_m3-take3.wav",
    "take": "VO_N1_m3-take3.wav",
    "start": 0.5,
    "seconds": 6.419,
@@ -48,7 +48,7 @@
   },
   {
    "scene": "N2",
-   "file": "C:\\dev\\mythologiq\\failsafe\\_work\\v6013-demo\\audio\\takes\\VO_N2_m3-take1.wav",
+   "file": "<repo>\\_work\\v6013-demo\\audio\\takes\\VO_N2_m3-take1.wav",
    "take": "VO_N2_m3-take1.wav",
    "start": 7.4,
    "seconds": 4.728,
@@ -57,7 +57,7 @@
   },
   {
    "scene": "N3",
-   "file": "C:\\dev\\mythologiq\\failsafe\\_work\\v6013-demo\\audio\\takes\\VO_N3_m3-take3.wav",
+   "file": "<repo>\\_work\\v6013-demo\\audio\\takes\\VO_N3_m3-take3.wav",
    "take": "VO_N3_m3-take3.wav",
    "start": 22.205,
    "seconds": 8.315,
@@ -66,7 +66,7 @@
   },
   {
    "scene": "N4",
-   "file": "C:\\dev\\mythologiq\\failsafe\\_work\\v6013-demo\\audio\\takes\\VO_N4_m3-take3.wav",
+   "file": "<repo>\\_work\\v6013-demo\\audio\\takes\\VO_N4_m3-take3.wav",
    "take": "VO_N4_m3-take3.wav",
    "start": 33.811,
    "seconds": 4.787,
@@ -75,7 +75,7 @@
   },
   {
    "scene": "N5",
-   "file": "C:\\dev\\mythologiq\\failsafe\\_work\\v6013-demo\\audio\\takes\\VO_N5_m3-take1.wav",
+   "file": "<repo>\\_work\\v6013-demo\\audio\\takes\\VO_N5_m3-take1.wav",
    "take": "VO_N5_m3-take1.wav",
    "start": 39.78,
    "seconds": 11.617,
@@ -84,7 +84,7 @@
   },
   {
    "scene": "N6",
-   "file": "C:\\dev\\mythologiq\\failsafe\\_work\\v6013-demo\\audio\\takes\\VO_N6_m3-take1.wav",
+   "file": "<repo>\\_work\\v6013-demo\\audio\\takes\\VO_N6_m3-take1.wav",
    "take": "VO_N6_m3-take1.wav",
    "start": 53.319,
    "seconds": 7.318,

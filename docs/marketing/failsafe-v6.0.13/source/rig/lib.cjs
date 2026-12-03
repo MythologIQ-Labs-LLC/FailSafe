@@ -1,8 +1,8 @@
 // Director helpers: connects to the isolated VS Code (CDP 9345) and, once VS Code has opened it, to the
 // Console's Chrome window (CDP 9346). Editor/terminal actions go through the disposable driver extension's queue.
 const fs = require('fs'), path = require('path');
-const pw = require('C:/dev/mythologiq/FailSafe-6012md/FailSafe/extension/node_modules/playwright-core');
-const R = 'C:/dev/mythologiq/failsafe/_work/v6013-demo/rig';
+const pw = require('<playwright-core>');
+const R = '<repo>/_work/v6013-demo/rig';
 const CTL = R + '/iso/ctl';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const events = [];

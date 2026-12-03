@@ -1,6 +1,6 @@
 {
  "sonic_rift_version": "0.9.1",
- "app": "C:\\LocalAI\\Voice\\Chatterbox\\demo-v091\\app\\Sonic Rift",
+ "app": "<sonic-rift-app>",
  "project": "failsafe-6.0.13-statewright.sonicrift.json",
  "export": "export-failsafe-6.0.13-statewright",
  "cues": [
