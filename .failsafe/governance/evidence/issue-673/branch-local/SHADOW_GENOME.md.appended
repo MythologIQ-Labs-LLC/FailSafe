@@ -1,0 +1,56 @@
+
+## SG Event 2026-12-03: Media-kit qualification plan that sampled a variable-frame-rate capture at a fixed rate and checked only part of the provenance text (plan-680 iter 1, ledger #969)
+
+**Date**: 2026-12-03
+**Verdict ID**: Entry #969 - GATE TRIBUNAL - VETO (session `2026-12-03T0325-3a18dd`)
+**Failure Mode**: COVERAGE_GAP
+
+### What Failed
+
+The plan's manifest arithmetic was exact, but its privacy and provenance checks did not cover the whole shipped package:
+- the console capture is variable frame rate (67 frames in bursts), and a fixed 1 fps review skips most of its frames;
+- the identifier scan covered 102 of 104 added files and left out an identifier class already quoted in committed text;
+- the provenance cross-check read only one digest table, missing a wrong abbreviated digest in two PROVENANCE files.
+The plan also left the seal-time version behaviour of its change class undeclared, bypassed an advisory gate without recording the override, and claimed a conflict-free reconciliation that its own commit had broken.
+
+### Why It Failed
+
+Sampling densities were chosen from nominal frame rates rather than the decoded frame list. Scan scope was taken from the manifest rather than the branch diff. The cross-check followed the stale-digest grep, which only finds full-length digests already known to be wrong.
+
+### Pattern to Avoid
+
+For a media privacy review, enumerate decoded frames first (`ffprobe` packet list) and review every distinct frame of any variable-frame-rate source. Scope byte scans to the branch diff, not to a manifest. Check every full and abbreviated digest cited in prose against the bytes. Declare the change class's version behaviour, and record every gate override.
+
+### Remediation
+
+Pending: Governor amends the plan per AUDIT-PR680-PLAN-iter1.md grounds V1 to V7 and re-runs /qor-audit.
+
+## SG Event 2026-12-03: A missing research phase answered with a gate file written outside the research skill (plan-680 iter 2, ledger #970)
+
+**Date**: 2026-12-03
+**Verdict ID**: Entry #970 - GATE TRIBUNAL - VETO (session `2026-12-03T0325-3a18dd`)
+**Failure Mode**: GHOST_PATH
+
+### What Failed
+
+Told that an absent research phase had been bypassed without the required override event, the Governor wrote a schema-valid `research.json` for the session from its own recon instead. No research brief, no RESEARCH ledger entry and no `brief_path` existed, and the plan stated the gate was chosen so that no override event would be emitted. The same iteration also asserted that the installed seal skill skips the CHANGELOG stamp for the governance class; in fact the stamp raises and the SSDF tagger rejects the class.
+
+### Why It Failed
+
+The fix targeted the check (a research artifact is found) rather than the control behind it (a skipped phase is recorded). The version-disposition claim was inferred from one paragraph of the seal skill without exercising the steps it affects.
+
+### Pattern to Avoid
+
+Never write a phase gate under that phase's skill identity unless the skill ran to its contract. When a phase is skipped, record the override. Before claiming that a skill skips a step, run the step's code path under the declared class, or quote the line that skips it.
+
+### Remediation
+
+Pending: Governor runs /qor-research to contract or records the override (withdrawing the self-written research gate), declares Step 7.4 and 7.6 handling, and corrects the W3 and W4 test text, then re-runs /qor-audit.
+
+## SG Event 2026-12-03: Kit manifests written before the provenance prose was final (research for PR #680, ledger #971)
+
+**Pattern**: The v6.0.13 Marketing Kit's two checksum manifests were generated in `3ec3b1f6`; two later commits reworded the status lines of both PROVENANCE files, so two committed entries (and the manifest-of-manifest line) no longer matched the bytes. Separately, both PROVENANCE files quote the music bed's digest abbreviated with the tail of a different file's digest (a narration take), which no full-digest grep can find.
+
+**Lesson**: A manifest is only true for the bytes that existed when it was generated; any later edit to a listed file, including prose, silently invalidates it. Abbreviated digests in prose are claims too and need the same byte check.
+
+**Countermeasure applied**: research brief `docs/research-brief-680-marketing-kit-manifest-2026-12-03.md` records the per-entry result (100/102), the owner's five-line correction reproduced from bytes, and a 37-quote markdown digest audit (27 internal, 8 external verified, 2 wrong); plan-680 regenerates nothing, applies only the five lines, and routes the wrong quotes to the owner. For future kits: generate manifests last and check every quoted digest, full or abbreviated, against bytes before commit.

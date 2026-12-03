@@ -1,0 +1,86 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-03T0325-3a18dd",
+  "ts": "2026-12-03T20:41:27Z",
+  "plan_path": ".failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md",
+  "plan_content_hash": "f4c463e3b663f4295a7ef9c6500a1ed35e7cc7f3cc0d0f3bb36dbaf52cbc157f",
+  "plan_iteration": 7,
+  "audit_ledger_entry": 1066,
+  "audit_report_content_hash": "11a951ee91c1af758b21bbd3bb97ceba3c0b1279dcb8d1f84bb3d0623d34c289",
+  "files_touched": [
+    ".failsafe/governance/evidence/issue-673/KIT-REMEDIATION-ITER7.md",
+    ".failsafe/governance/evidence/issue-673/OWNER-ACCEPTANCE-ITER7.md",
+    ".failsafe/governance/evidence/issue-673/QUALIFICATION-ITER7.md",
+    ".failsafe/governance/evidence/issue-673/RIGHTS-BASIS.md",
+    "docs/marketing/README.md",
+    "docs/marketing/failsafe-v6.0.13/DESCRIPTION.md",
+    "docs/marketing/failsafe-v6.0.13/PROVENANCE.md",
+    "docs/marketing/failsafe-v6.0.13/README.md",
+    "docs/marketing/failsafe-v6.0.13/RETAINED-OUTSIDE-GIT.md",
+    "docs/marketing/failsafe-v6.0.13/SHA256SUMS-full-deliverable.txt",
+    "docs/marketing/failsafe-v6.0.13/SHA256SUMS.txt",
+    "docs/marketing/failsafe-v6.0.13/alt-signedout/DESCRIPTION.md",
+    "docs/marketing/failsafe-v6.0.13/alt-signedout/PROVENANCE.md",
+    "docs/marketing/failsafe-v6.0.13/alt-signedout/edit-decision-list.json",
+    "docs/marketing/failsafe-v6.0.13/alt-signedout/mix/cues.json",
+    "docs/marketing/failsafe-v6.0.13/alt-signedout/mix/mix-log-failsafe-6.0.13-statewright.json",
+    "docs/marketing/failsafe-v6.0.13/source/edit/edit-decision-list.json",
+    "docs/marketing/failsafe-v6.0.13/source/mix/cues.json",
+    "docs/marketing/failsafe-v6.0.13/source/mix/mix-log-failsafe-6.0.13-statewright.json",
+    "docs/marketing/failsafe-v6.0.13/source/music/music-generation-log-redacted.json",
+    "docs/marketing/failsafe-v6.0.13/source/narration/picks-signedout.json",
+    "docs/marketing/failsafe-v6.0.13/source/narration/picks.json",
+    "docs/marketing/failsafe-v6.0.13/source/narration/scores-6013-n5v2.json",
+    "docs/marketing/failsafe-v6.0.13/source/narration/scores-6013.json",
+    "docs/marketing/failsafe-v6.0.13/source/rig/launch-6013.ps1",
+    "docs/marketing/failsafe-v6.0.13/source/rig/lib.cjs",
+    "docs/marketing/failsafe-v6.0.13/source/rig/open-console.cmd",
+    "docs/marketing/failsafe-v6.0.13/source/rig/prep-6013.ps1",
+    "docs/marketing/failsafe-v6.0.13/source/tools/build_6013.py",
+    "docs/marketing/failsafe-v6.0.13/source/tools/failsafe_narration.py",
+    "docs/marketing/failsafe-v6.0.13/source/tools/run_narration.sh",
+    "docs/marketing/failsafe-v6.0.13/source/tools/run_narration_n5v2.sh",
+    ".failsafe/governance/evidence/issue-673/IMPLEMENT-PR680-ITER7.md",
+    "docs/META_LEDGER.md",
+    "docs/GOVERNANCE_INDEX.md"
+  ],
+  "commits": [
+    "cc80ca5baa8c997b5fe640c1e8c1beba44c02f18",
+    "90b633b9a5ca856d2fa8d88044f09c7e7ad6ee12"
+  ],
+  "test_summary": {
+    "passed": 1269,
+    "failed": 3,
+    "skipped": 11
+  },
+  "test_summary_note": "npm run test:node at 90b633b9: 1283 tests; the 3 failures are bundleDeps (C2 T5), pre-existing on origin/main ad94b9dd; FailSafe tree equal to main. Plan checks: verifier git mode at cc80ca5b RESULT PASS (102/102, 98/98, 10/10, 76/76, 26/26, 11/11, residuals 3, negations 4/4, names other 0, note N PASS); digest audit 29/8/0; identity rule PASS, lint 733",
+  "manifest_digests": {
+    "SHA256SUMS-full-deliverable.txt": "7b15e8a5693880861a67bf8a4d7e10f94bc21588ef0ea672c4c4c1494299286c",
+    "SHA256SUMS.txt": "ee2ff75feed78cf6eccc92edb9eea90ad05a3071ddc2aa05c82de8726a3a9755"
+  },
+  "boundary_findings": {
+    "head": 733,
+    "main": 698,
+    "kept_added_rows": 35
+  },
+  "implementation_record": ".failsafe/governance/evidence/issue-673/IMPLEMENT-PR680-ITER7.md",
+  "implementation_record_content_hash": "f3374dbde71f561e599929beac75074f667125818325851437622e3f294bf629",
+  "change_class": "governance",
+  "owner_items_open": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-03T20:41:27Z"
+  }
+}

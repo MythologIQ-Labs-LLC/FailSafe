@@ -1,0 +1,59 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-03T0325-3a18dd",
+  "ts": "2026-12-03T17:20:21Z",
+  "plan_path": ".failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md",
+  "plan_content_hash": "9a1c743c33bf14243807de58c664282a2df8bd6317e2d6868200efd6a31d8b79",
+  "audit_ledger_entry": 973,
+  "audit_report_content_hash": "150a524e862fb3c15d6f2d8c1c3666b02ea1b401eee858444111c35c0d3c511e",
+  "files_touched": [
+    "docs/marketing/failsafe-v6.0.13/SHA256SUMS-full-deliverable.txt",
+    "docs/marketing/failsafe-v6.0.13/SHA256SUMS.txt",
+    ".failsafe/governance/evidence/issue-673/MANIFEST-VERIFICATION.md",
+    ".failsafe/governance/evidence/issue-673/KNOWN-ERRATA.md",
+    ".failsafe/governance/evidence/issue-673/AV-QUALIFICATION.md",
+    ".failsafe/governance/evidence/issue-673/PRIVACY-REVIEW.md",
+    ".failsafe/governance/evidence/issue-673/RETAINED-ASSETS.md",
+    ".failsafe/governance/evidence/issue-673/OWNER-ACCEPTANCE.md",
+    ".failsafe/governance/evidence/issue-673/IMPLEMENT-PR680.md",
+    "docs/META_LEDGER.md"
+  ],
+  "commits": [
+    "f3cc2efee0851dc563a8cb77f2aac4d9f0a50e51",
+    "ee618139ebec823cb3b0df926be95177807e4a7e"
+  ],
+  "test_summary": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+  },
+  "test_summary_note": "plan-named checks at ee618139: verifier 102/102 and 98/98 exit 0; markdown digest audit 27/7/3 exit 0; all LD2/LD3/LD4/LD5/LD6 negative or positive controls detected; no product tests apply (no src change)",
+  "manifest_digests": {
+    "SHA256SUMS-full-deliverable.txt": "ca62469cd2805a3c0351daed578a5263ad0f963d2fdd8b50936d20c28ddeb55c",
+    "SHA256SUMS.txt": "5843fb3ba22c4ef34e9d8f753aa9a2406fa5da6733dc1ace45614793a0e7ae70"
+  },
+  "retained_assets": {
+    "match": 1,
+    "mismatch": 0,
+    "absent": 9
+  },
+  "identifier_scan_hits": 6,
+  "implementation_record": ".failsafe/governance/evidence/issue-673/IMPLEMENT-PR680.md",
+  "implementation_record_content_hash": "7cf8ba7a92e7816bbbcf6759570afc4dd85ccb691dfc518fd6935ede80215ddd",
+  "change_class": "governance",
+  "owner_items_open": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-03T17:20:21Z"
+  }
+}

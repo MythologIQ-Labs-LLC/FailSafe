@@ -1,0 +1,46 @@
+{
+  "phase": "substantiate",
+  "session_id": "2026-12-03T0325-3a18dd",
+  "ts": "2026-12-03T21:00:39Z",
+  "verdict": "PASS",
+  "merkle_seal": "03e9072a3300ce6a998d28b0cffb63eea6291c260e83f39fc0abcd2e022c4e06",
+  "content_hash": "b65a672e017371dc1c5889905b2589462c0d729c626338330f01a380081c52fb",
+  "previous_hash": "94dac0f76529cde6674ea1e977ef59eb67d6ad7344c5da1da8d5dd76e389e1df",
+  "ledger_entry": 1068,
+  "reality_check": {
+    "missing": [],
+    "unplanned": [],
+    "matches": 28
+  },
+  "intent_lock_state": "verified",
+  "boundary_scope": "structural",
+  "report_path": ".failsafe/governance/evidence/issue-673/SEAL-PR680-ITER7.md",
+  "source_revision": "d2023a0b8795f4b6e642e557831010d354af608a",
+  "plan_sha256": "f4c463e3b663f4295a7ef9c6500a1ed35e7cc7f3cc0d0f3bb36dbaf52cbc157f",
+  "change_class": "governance",
+  "sealed": true,
+  "hold": true,
+  "owner_items_open": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "pending": "exact-head CI on the single pushed head",
+  "observations": [
+    "deviation 4 intent lock captured after Phase 2: disclosed-acceptable",
+    "O1 three quotes of the F1 earlier-film phrase in governance records (kept tool name)",
+    "boundary 733 = main 698 + 35 kept rows under the LD7 identity rule"
+  ],
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "pass",
+    "ts": "2026-12-03T21:01:13Z"
+  }
+}

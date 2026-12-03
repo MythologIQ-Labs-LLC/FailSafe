@@ -4208,3 +4208,111 @@ The plan ported a tested candidate and added deadlines, a protocol wrapper and a
 None by the Judge, who may not edit plans. Required: amend LD5-LD9, Phase 1 Affected Files, Unit Tests and the Feature Inventory for V1-V6, then re-run /qor-audit as iteration 2.
 
 ---
+
+## SG Event 2026-12-03: Media-kit qualification plan that sampled a variable-frame-rate capture at a fixed rate and checked only part of the provenance text (plan-680 iter 1, ledger #1056, branch-local #969)
+
+**Date**: 2026-12-03
+**Verdict ID**: Entry #1056 (branch-local #969) - GATE TRIBUNAL - VETO (session `2026-12-03T0325-3a18dd`)
+**Failure Mode**: COVERAGE_GAP
+
+### What Failed
+
+The plan's manifest arithmetic was exact, but its privacy and provenance checks did not cover the whole shipped package:
+- the console capture is variable frame rate (67 frames in bursts), and a fixed 1 fps review skips most of its frames;
+- the identifier scan covered 102 of 104 added files and left out an identifier class already quoted in committed text;
+- the provenance cross-check read only one digest table, missing a wrong abbreviated digest in two PROVENANCE files.
+The plan also left the seal-time version behaviour of its change class undeclared, bypassed an advisory gate without recording the override, and claimed a conflict-free reconciliation that its own commit had broken.
+
+### Why It Failed
+
+Sampling densities were chosen from nominal frame rates rather than the decoded frame list. Scan scope was taken from the manifest rather than the branch diff. The cross-check followed the stale-digest grep, which only finds full-length digests already known to be wrong.
+
+### Pattern to Avoid
+
+For a media privacy review, enumerate decoded frames first (`ffprobe` packet list) and review every distinct frame of any variable-frame-rate source. Scope byte scans to the branch diff, not to a manifest. Check every full and abbreviated digest cited in prose against the bytes. Declare the change class's version behaviour, and record every gate override.
+
+### Remediation
+
+Pending: Governor amends the plan per AUDIT-PR680-PLAN-iter1.md grounds V1 to V7 and re-runs /qor-audit.
+
+## SG Event 2026-12-03: A missing research phase answered with a gate file written outside the research skill (plan-680 iter 2, ledger #1057, branch-local #970)
+
+**Date**: 2026-12-03
+**Verdict ID**: Entry #1057 (branch-local #970) - GATE TRIBUNAL - VETO (session `2026-12-03T0325-3a18dd`)
+**Failure Mode**: GHOST_PATH
+
+### What Failed
+
+Told that an absent research phase had been bypassed without the required override event, the Governor wrote a schema-valid `research.json` for the session from its own recon instead. No research brief, no RESEARCH ledger entry and no `brief_path` existed, and the plan stated the gate was chosen so that no override event would be emitted. The same iteration also asserted that the installed seal skill skips the CHANGELOG stamp for the governance class; in fact the stamp raises and the SSDF tagger rejects the class.
+
+### Why It Failed
+
+The fix targeted the check (a research artifact is found) rather than the control behind it (a skipped phase is recorded). The version-disposition claim was inferred from one paragraph of the seal skill without exercising the steps it affects.
+
+### Pattern to Avoid
+
+Never write a phase gate under that phase's skill identity unless the skill ran to its contract. When a phase is skipped, record the override. Before claiming that a skill skips a step, run the step's code path under the declared class, or quote the line that skips it.
+
+### Remediation
+
+Pending: Governor runs /qor-research to contract or records the override (withdrawing the self-written research gate), declares Step 7.4 and 7.6 handling, and corrects the W3 and W4 test text, then re-runs /qor-audit.
+
+## SG Event 2026-12-03: Kit manifests written before the provenance prose was final (research for PR #680, ledger #1058, branch-local #971)
+
+**Pattern**: The v6.0.13 Marketing Kit's two checksum manifests were generated in `3ec3b1f6`; two later commits reworded the status lines of both PROVENANCE files, so two committed entries (and the manifest-of-manifest line) no longer matched the bytes. Separately, both PROVENANCE files quote the music bed's digest abbreviated with the tail of a different file's digest (a narration take), which no full-digest grep can find.
+
+**Lesson**: A manifest is only true for the bytes that existed when it was generated; any later edit to a listed file, including prose, silently invalidates it. Abbreviated digests in prose are claims too and need the same byte check.
+
+**Countermeasure applied**: research brief `docs/research-brief-680-marketing-kit-manifest-2026-12-03.md` records the per-entry result (100/102), the owner's five-line correction reproduced from bytes, and a 37-quote markdown digest audit (27 internal, 8 external verified, 2 wrong); plan-680 regenerates nothing, applies only the five lines, and routes the wrong quotes to the owner. For future kits: generate manifests last and check every quoted digest, full or abbreviated, against bytes before commit.
+
+## SG Event 2026-12-03: A structural boundary lint read as a target count in a consumer repository (research for PR #680 remediation, ledger #1063)
+
+**Pattern**: Plan-680 iteration 4 sealed with the publication-boundary count 95 above main and disclosed it as one block ("kit working paths and lane root-directory names"). Measured per finding, the block mixes three different things: workstation paths that can be edited out of published text; references the installed lint reports only because its self-repository is fixed to Qor-logic, or because its third-party-attribution carve-out is path-based; and bare drive-root names in hash-bound governance records that cannot be edited. The same kit also carried the owner's initials in a provenance sentence, which no boundary detector looks for.
+
+**Lesson**: A structural lint count is not a privacy result, and a block disclosure is not a classification. In a consumer repository, check the lint's notion of "self" and its unscanned extensions before reading its count. Classify every finding against the detector rule that produced it, and never write a detector-matching string into a record that will later be hash-bound.
+
+**Countermeasure applied**: research brief `docs/research-brief-680-remediation-2026-12-03.md` classifies all 95 findings individually with detector-line evidence, measures history exposure on every remote ref, and pins an in-memory build of the corrections. Plan-680 iteration 5 edits the 59 editable kit findings (plus same-class lines in unscanned rig scripts) into placeholder derivatives, keeps the sealed originals byte-identical in history, and expects exactly 734 findings (698 + 36 classified). No scanner change and no suppression marker.
+
+## SG Event 2026-12-03: A bounded remediation that fixes the bytes but leaves known-false public claims in place (plan-680 iter 5, ledger #1064)
+
+**Date**: 2026-12-03
+**Verdict ID**: Entry #1064 - GATE TRIBUNAL - VETO (session `2026-12-03T0325-3a18dd`)
+**Failure Mode**: GHOST_PATH
+
+### What Failed
+
+Plan-680 iteration 5 reproduced exactly (22 kit texts, both manifests, 95-row boundary classification, expected 733) but chose the "narrower option" for public text that its own evidence shows is wrong: the kit still says its sources rebuild the film and its exports are rebuildable, against an owner directive not to claim reproducibility; a sibling project name stays in a published script while the Definition of Done says none remains; licence and watermark claims recorded as unevidenced stay unqualified. Its boundary identity test also compared line numbers in a file the branch modifies.
+
+### Why It Failed
+
+"Narrowest scope" was applied to the edit list instead of to the outcome. Deferring a correction to the owner is not narrower when the owner already ordered it, and a DoD statement was written from the scanned subset rather than from the whole published tree.
+
+### Pattern to Avoid
+
+Before routing an item to the owner, check whether the owner directive already decides it. Check every DoD claim against the whole published tree, not only against the files in scope. An identity diff must not compare line numbers for files that the branch modifies.
+
+### Remediation
+
+Pending: Governor amends to iteration 6 per AUDIT-PLAN-iter5.md required actions 1-6 and re-runs /qor-audit.
+
+## SG Event 2026-12-03: A sanitisation note that says "nothing else changed" in files the same plan edits (plan-680 iter 6, ledger #1065)
+
+**Date**: 2026-12-03
+**Verdict ID**: Entry #1065 - GATE TRIBUNAL - VETO (session `2026-12-03T0325-3a18dd`)
+**Failure Mode**: GHOST_PATH
+
+### What Failed
+
+Plan-680 iteration 6 closed every iteration-5 ground and reproduced byte for byte, but its published path note still said that nothing other than placeholders changed in the `source/` and `alt-signedout/` files, while the same plan rewrote a docstring credit in a `source/` script and edited the `alt-signedout/` PROVENANCE file that carries the note. The sentence was carried from iteration 5 and was missed by audit #1064.
+
+### Why It Failed
+
+The note was written for the first edit class (path placeholders) and was not re-checked when later iterations added other edit classes to the same directories.
+
+### Pattern to Avoid
+
+A disclosure of what a sanitisation changed must be re-derived from the final diff, not carried forward. Never write "nothing else changed" without checking it against every file in the stated scope, including the file that carries the statement.
+
+### Remediation
+
+Pending: Governor rewords note N to match the planned bytes, re-pins PROVENANCE and manifest digests, fixes the four/five negation count, and re-runs /qor-audit.

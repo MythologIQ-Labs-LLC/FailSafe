@@ -1,0 +1,28 @@
+{
+  "phase": "audit",
+  "session_id": "2026-12-03T0325-3a18dd",
+  "ts": "2026-12-03T20:06:25Z",
+  "target": ".failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md",
+  "verdict": "PASS",
+  "risk_grade": "L2",
+  "report_path": ".failsafe/governance/evidence/issue-673/AUDIT-PLAN-iter7.md",
+  "findings_categories": [],
+  "violations": [],
+  "target_content_hash": "f4c463e3b663f4295a7ef9c6500a1ed35e7cc7f3cc0d0f3bb36dbaf52cbc157f",
+  "report_content_hash": "11a951ee91c1af758b21bbd3bb97ceba3c0b1279dcb8d1f84bb3d0623d34c289",
+  "iteration": 7,
+  "ledger_entry": 1066,
+  "ledger_chain_hash": "83be75b300e3cc28e518ed505082f1a8ba05717b365c7a857f050ca00eef2b57",
+  "audited_candidate": "593e63e3",
+  "supersedes_audit": "audit-iter6.json (#1065; V5 closed by iteration 7)",
+  "mode": "solo; fresh-context independent auditor",
+  "merge_obligations": "implement Phases 1-3 per iteration 7; KIT-REMEDIATION-ITER7.md describes old path shapes and the F2 line rather than reproducing them; boundary 733 with LD7 identity rule; exact-head CI; governance-class seal; owner items 1-7; no publication",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "pass",
+    "ts": "2026-12-03T20:06:41Z"
+  }
+}

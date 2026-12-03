@@ -1,0 +1,50 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-03T0325-3a18dd",
+  "ts": "2026-12-03T16:50:57Z",
+  "plan_path": ".failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md",
+  "phases": [
+    "manifest correction and full inventory verification",
+    "audiovisual, privacy and retained-asset qualification",
+    "reconciliation, exact-head qualification, seal and merge admission"
+  ],
+  "open_questions": [],
+  "doc_tier": "minimal",
+  "doc_tier_rationale": "docs and media package only; no product code, no new terms, no contracted behaviour",
+  "change_class": "governance",
+  "pr_target": "MythologIQ-Labs-LLC/FailSafe#680",
+  "originating_remediation": "Owner PR #680 comment 7365667842: two stale provenance digests in the v6.0.13 kit manifests (100/102 committed entries matched)",
+  "feature_inventory_touches": [],
+  "ci_commands": [
+    "`python -I pr680_verify.py <worktree> HEAD` (scratchpad verifier; 102/102 and 98/98 committed matches)",
+    "`python -I pr680_md_digests.py <worktree> HEAD --expect 27/7/3` (scratchpad markdown digest audit)",
+    "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md`",
+    "`qor-logic governance-health --profile skill-entry`",
+    "`qor-logic verify-ledger --post-anchor --boundary 382`",
+    "`npm run governance:ledger-fork` (in `FailSafe/extension`)",
+    "`npm run test:node` (in `FailSafe/extension`)",
+    "exact-head CI on PR #680"
+  ],
+  "required_gate_artifacts": [
+    "plan",
+    "audit",
+    "implement",
+    "substantiate"
+  ],
+  "iteration": 4,
+  "source_revision": "d1e03ca60ad0d76063195ffb19826b81458fc567",
+  "plan_sha256": "9a1c743c33bf14243807de58c664282a2df8bd6317e2d6868200efd6a31d8b79",
+  "prior_research_artifact": {
+    "found": true,
+    "valid": true
+  },
+  "supersedes_plan_sha256": "68005db1858f046b2c3145ebe706c0a44e694e6565d9e203016b18aca69f47f6",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-03T16:50:57Z"
+  }
+}

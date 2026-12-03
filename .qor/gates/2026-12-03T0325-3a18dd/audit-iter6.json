@@ -1,0 +1,35 @@
+{
+  "phase": "audit",
+  "session_id": "2026-12-03T0325-3a18dd",
+  "ts": "2026-12-03T19:50:31Z",
+  "target": ".failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md",
+  "verdict": "VETO",
+  "risk_grade": "L2",
+  "report_path": ".failsafe/governance/evidence/issue-673/AUDIT-PLAN-iter6.md",
+  "findings_categories": [
+    "specification-drift"
+  ],
+  "violations": [
+    {
+      "id": "V5",
+      "category": "specification-drift",
+      "summary": "path note N in both PROVENANCE files says nothing else changed in source/ and alt-signedout/ files; false at planned head (failsafe_narration.py docstring, alt-signedout PROVENANCE/DESCRIPTION edits)"
+    }
+  ],
+  "target_content_hash": "7446fc8911ef6b5e9c946c1931f650fab5c9afb2889fdfad0a66a7c8d14fa0c6",
+  "report_content_hash": "d980014e657702eb1bab67ba9e792e62e375c3289f32c0062dda665736dbd563",
+  "iteration": 6,
+  "ledger_entry": 1065,
+  "ledger_chain_hash": "33442533979ea4ca3fc1fafe842ccfddfff1b4ca5ff9a93419b814917bb105e4",
+  "audited_candidate": "e9cf015f",
+  "supersedes_audit": "audit-iter5.json (#1064; V1-V4 closed by iteration 6)",
+  "mode": "solo; fresh-context independent auditor",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "veto",
+    "ts": "2026-12-03T19:50:57Z"
+  }
+}

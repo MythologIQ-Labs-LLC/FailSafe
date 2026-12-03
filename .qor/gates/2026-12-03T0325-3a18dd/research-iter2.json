@@ -1,0 +1,79 @@
+{
+  "phase": "research",
+  "session_id": "2026-12-03T0325-3a18dd",
+  "ts": "2026-12-03T03:57:16Z",
+  "target": "PR #680 v6.0.13 Marketing Kit (docs/marketing/failsafe-v6.0.13 at 0b46e41c), issue #673",
+  "brief_path": "docs/research-brief-680-marketing-kit-manifest-2026-12-03.md",
+  "brief_content_hash": "560464d49ae18a5b66f30c262cfd990c5d066f3a6bf5b882f29383de0c8a6e3d",
+  "ledger_entry": 971,
+  "risk_grade": "L2",
+  "questions": [
+    "Which committed kit entries fail their manifest digest at 0b46e41c, and does the owner's five-line correction reproduce?",
+    "Are all digests quoted in the kit markdown correct?",
+    "Which retained-outside-Git assets are present on this workstation, and do they match?",
+    "What media facts must qualification expect?",
+    "What reconciliation with main and ledger handling does the branch need?",
+    "How does the installed seal skill treat change_class governance?"
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "status": "DRIFT",
+      "evidence": "SHA256SUMS.txt:5 and :12, SHA256SUMS-full-deliverable.txt:4 and :8 stale; 100/102 and 96/98 match; correction gives ca62469c... and 5843fb3b..."
+    },
+    {
+      "id": "F2",
+      "status": "VERIFIED",
+      "evidence": "8818c869 (PROVENANCE.md:3,:71) and 0b46e41c (alt-signedout/PROVENANCE.md:3,:65) edited after 3ec3b1f6 wrote the manifests"
+    },
+    {
+      "id": "F3",
+      "status": "DRIFT",
+      "evidence": "37 quotes: 27 internal, 8 external verified, 2 wrong at PROVENANCE.md:53 and alt-signedout/PROVENANCE.md:36"
+    },
+    {
+      "id": "F4",
+      "status": "DRIFT",
+      "evidence": "RETAINED-OUTSIDE-GIT.md:3 location absent; music bed present and matching; nine absent"
+    },
+    {
+      "id": "F5",
+      "status": "VERIFIED",
+      "evidence": "console.mkv VFR 67 frames pts 16.874-42.468; MP4s 1929/1855 frames; redacted clip 600 frames"
+    },
+    {
+      "id": "F6",
+      "status": "VERIFIED",
+      "evidence": "merge-tree conflicts in 4 files plus GOVERNANCE_INDEX; chain SHA256(content|previous)"
+    },
+    {
+      "id": "F7",
+      "status": "DRIFT",
+      "evidence": "ssdf_tagger.py:78 choices exclude governance; Step 7.6 stamp raises with new_version None; main seals #1000, #1004"
+    }
+  ],
+  "drifts": [
+    "F1",
+    "F3",
+    "F4",
+    "F7"
+  ],
+  "recommendation": "apply only the owner's five digest replacements all-or-nothing; route wrong quotes and the avatar description to the owner; declare seal Steps 7.4 and 7.6 as disclosed skips",
+  "sources": [
+    "PR #680 comment 7365667842",
+    "git objects at 0b46e41c, 3ec3b1f6, 8818c869, v6.0.13, origin/main ad94b9dd",
+    "docs/ARCHITECTURE_PLAN.md (no marketing claim)",
+    "installed qor-substantiate SKILL.md Steps 7.4, 7.5, 7.6, 9.5.5; qor/scripts/ssdf_tagger.py:78",
+    ".failsafe/governance/evidence/issue-673/AUDIT-PR680-PLAN-iter2.md"
+  ],
+  "supersedes": ".qor/gates/2026-12-03T0325-3a18dd/research-iter1.json (written outside /qor-research; rejected by audit #970 W1)",
+  "next_phase": "plan",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-03T03:57:16Z"
+  }
+}

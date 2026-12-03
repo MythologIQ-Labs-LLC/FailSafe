@@ -1,0 +1,73 @@
+{
+  "phase": "audit",
+  "session_id": "2026-12-03T0325-3a18dd",
+  "ts": "2026-12-03T03:36:12Z",
+  "target": ".failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md",
+  "verdict": "VETO",
+  "report_path": ".failsafe/governance/evidence/issue-673/AUDIT-PR680-PLAN-iter1.md",
+  "risk_grade": "L2",
+  "findings_categories": [
+    "coverage-gap",
+    "specification-drift",
+    "infrastructure-mismatch"
+  ],
+  "target_content_hash": "830a119783e59b5b22edf225f43258cc995a6674c928040e81a231e3608ca828",
+  "report_content_hash": "e03b89f5604614eaa3b24c81fcc55e673472530f1bfb43cca042568646e27920",
+  "iteration": 1,
+  "ledger_entry": 969,
+  "ledger_chain_hash": "23d8f0b1b78ec46ebad346d5f166d5bbcb98bd49731708ae8bae05a578715afc",
+  "audited_candidate": "220b6f7816125bc333d89b19eb5a4f09d0c132b2",
+  "mode": "solo; Option B fresh-context independent auditor",
+  "violations": [
+    {
+      "id": "V1",
+      "category": "coverage-gap",
+      "location": "LD5/LD4",
+      "description": "console.mkv is VFR with 67 frames; a 1 fps review skips most frames; no expected stream facts"
+    },
+    {
+      "id": "V2",
+      "category": "coverage-gap",
+      "location": "LD5",
+      "description": "scan scope 102 of 104 branch files; identifier set omits the owner's initials already quoted in PROVENANCE.md section 3"
+    },
+    {
+      "id": "V3",
+      "category": "coverage-gap",
+      "location": "Recon/LD3",
+      "description": "both PROVENANCE files cite the music-bed digest with a wrong tail; LD3 checks only the section 8 table"
+    },
+    {
+      "id": "V4",
+      "category": "specification-drift",
+      "location": "LD2",
+      "description": "whole-file pre-digests not asserted; result check after write; partial-write possible"
+    },
+    {
+      "id": "V5",
+      "category": "specification-drift",
+      "location": "change_class/LD9",
+      "description": "hotfix is release-class (bump and tag at seal) but no target declared and LD9 forbids a release"
+    },
+    {
+      "id": "V6",
+      "category": "specification-drift",
+      "location": "plan gate",
+      "description": "research artifact absent without the required emit_gate_override event; not disclosed"
+    },
+    {
+      "id": "V7",
+      "category": "infrastructure-mismatch",
+      "location": "LD7/Phase 3",
+      "description": ".qor/session/current conflicts with origin/main after the plan commit; undeclared"
+    }
+  ],
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "veto",
+    "ts": "2026-12-03T03:36:12Z"
+  }
+}

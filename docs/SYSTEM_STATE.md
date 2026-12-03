@@ -1,6 +1,6 @@
 # SYSTEM STATE
 
-**Last Updated:** 2026-12-02 (#682 shared MCP admission correction re-sealed on branch `plan/v610-668-qortara-native-status-pilot` (draft #682) at ledger #1055 after the post-seal `withDeadline` abort fix (#1054; first seal #1053), not merged or released, exact-head CI pending; earlier, #463 PR-1 reproducible embedded Qor-logic 0.176.1 runtime sealed on draft PR #740 at ledger #1049, not merged or released, exact-head CI at the pushed head pending; earlier, #660 G4 modular record publication sealed on PR #731 at ledger #1009, not merged or released; PR #739 actions/dependency-review-action v5.0.1 pin sealed at ledger #1004; #708 PR workflow job timeouts sealed on PR #738 at ledger #1000; #696 G4 CLI witness fixtures sealed on PR #737 at ledger #995; #722/#702 Tier-1 currency, publication census and glossary fence sealed on PR #721 at ledger #991, and #703 Delivery review form and refresh races sealed on PR #706 at ledger #984; historical release events remain in their dated sections below).
+**Last Updated:** 2026-12-03 (PR #680 v6.0.13 Marketing Kit bounded remediation (#673, plan-680 iteration 7) sealed on branch `feat/673-v6013-marketing-kit` (draft PR #680) at ledger #1068; the PR stays on owner HOLD; governance class, no version, CHANGELOG, tag or publication; not merged. Previously: the iteration-4 manifest correction sealed at ledger #1062.)
 **Current development:** v6.1.0 is planned and in progress under [#679](https://github.com/MythologIQ-Labs-LLC/FailSafe/issues/679), with the published v6.0.13 baseline unchanged. The root [Architecture Index](../ARCHITECTURE_INDEX.md) remains the design-authority entry point; the [Governance Index](GOVERNANCE_INDEX.md) governs artifact tiers and freshness. No v6.1.0 release or skill cutover is authorized by this status snapshot.
 **Live pull-request queue:** [GitHub's open PR list](https://github.com/MythologIQ-Labs-LLC/FailSafe/pulls?q=is%3Apr+is%3Aopen) is authoritative. This document deliberately does not label historical PR numbers or local branch names as currently open; earlier #442–#447 and September sprint references belong to historical context.
 **Current Release:** v6.0.13 (2026-11-13): sealed (#968) and G4-witnessed (genesis `g4-000001`, release verification PASS on H and M), published 2026-11-13 (tag `v6.0.13` object `62a28fc1` on `26c1161a`, release run 43337880053; VS Code Marketplace, Open VSX and GitHub Release verified byte-identical; ledger #969). Previous published release: v6.0.12 (2026-11-10, tag `v6.0.12` on `0e70e539`, release run 42842387243).
@@ -12,6 +12,18 @@
 **Doctrine additions since 2026-05-22:** `feedback_no_pipeline_reshape_for_marketplace_issues` (2026-05-27, v5.2.2 hold-pat precedent) · `feedback_verify_external_names_at_plan_time` (2026-05-27, Citation Inventory Pass — broke 4-cycle Plan-Time Hallucination loop at Entry #405)
 
 ---
+
+## 2026-12-03 - PR #680 kit bounded remediation (SESSION SEAL #1068; draft PR #680 on HOLD, not merged)
+
+- 28 files under `docs/marketing/` changed: AI-generated narration and music disclosure in both public descriptions; errata E1-E5 corrected; voice licence and watermark statements qualified as not independently verified; retained assets described as listed, not verified, with no reproducibility claim; workstation paths in 18 source files written as placeholders; both kit manifests recomputed. Both films and every media file are byte-identical to the iteration-4 seal.
+- Evidence in `.failsafe/governance/evidence/issue-673/` (kit remediation, rights basis, qualification, owner package, implementation record, seal report `SEAL-PR680-ITER7.md`, merge admission `MERGE-ADMISSION-ITER7.md`). Owner items open: disclosure wording, rights fields, retained-asset disposition, watch-and-listen, acceptance of the 35 kept boundary findings, history exposure and merge method, merge GO.
+- Product code unchanged: `FailSafe/` equals main ad94b9dd.
+
+## 2026-12-03 - PR #680 v6.0.13 Marketing Kit manifest correction (SESSION SEAL #1062; draft PR #680, not merged)
+
+- `docs/marketing/failsafe-v6.0.13/SHA256SUMS-full-deliverable.txt` (lines 4, 8) and `SHA256SUMS.txt` (lines 5, 8, 12) now carry the current digests of both PROVENANCE files and of the full manifest; all 102 committed entries and the 98 committed paths of the full manifest verify. No other kit byte changed and no media was regenerated.
+- Qualification evidence in `.failsafe/governance/evidence/issue-673/` (AV, privacy, retained assets, known errata E1-E4, owner acceptance, rechain map); seal report `SEAL-PR680.md`; merge-admission package `MERGE-ADMISSION.md`. Owner items open: rights and AI disclosure, retained-asset disposition, watch-and-listen, errata acceptance, merge GO.
+- Product code unchanged: `FailSafe/` equals main ad94b9dd.
 
 ## 2026-12-02 - #682 post-seal abort fix and re-seal (SESSION SEAL #1055; draft #682, not merged)
 

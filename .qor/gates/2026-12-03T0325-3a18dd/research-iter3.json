@@ -1,0 +1,72 @@
+{
+  "phase": "research",
+  "session_id": "2026-12-03T0325-3a18dd",
+  "ts": "2026-12-03T19:03:27Z",
+  "target": "PR #680 v6.0.13 Marketing Kit remediation after owner HOLD (sealed head 8494bb1c, ledger tip #1062), issue #673",
+  "brief_path": "docs/research-brief-680-remediation-2026-12-03.md",
+  "brief_content_hash": "2cbfff895148d3b9078579c845bc6c4db95b1a647ee712e6192bd4568adf1ce8",
+  "ledger_entry": 1063,
+  "ledger_chain_hash": "f9bea90059156b9470258f63459bc78716cf8bf5cf89495381da502ab60f9c00",
+  "risk_grade": "L2",
+  "questions": [
+    "What is each of the 95 publication-boundary findings the head adds over main, and which detector rule produced it?",
+    "Which of those strings are already in pushed history on origin, what do they expose, and what are the options?",
+    "What distribution-rights evidence does the repository hold for the narration voice and the music?",
+    "Are errata E1-E5 confirmed against the bytes, and does the correct file for E5 exist?",
+    "What retained-asset facts support a listed-not-verified disposition?",
+    "What does an in-memory build of the corrections change, and does any media byte change?"
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "status": "VERIFIED",
+      "evidence": "793 head vs 698 main; 95 in added files (65 kit, 30 governance); installed lint lines 20, 43, 57, 64 decide the classes; 59 editable, 36 classified"
+    },
+    {
+      "id": "F2",
+      "status": "VERIFIED",
+      "evidence": "refs/pull/680/head and feat branch 8494bb1c; refs/pull/678/head and media/673 branch 3ec3b1f6; main ad94b9dd carries no kit string; repository public"
+    },
+    {
+      "id": "F3",
+      "status": "DRIFT",
+      "evidence": "music-generation-log-redacted.json:26-29,149-152 engine, revision, MIT; voice model id, licence record and watermark measurement absent (prose only, PROVENANCE.md:52)"
+    },
+    {
+      "id": "F4",
+      "status": "DRIFT",
+      "evidence": "E1 PROVENANCE.md:53, E2 alt:36, E3 alt:29, E4 PROVENANCE.md:27, E5 alt:38 -> alt-signedout/qa-transcription.json exists; O1 alt:23, O2 rebuildable wording"
+    },
+    {
+      "id": "F5",
+      "status": "VERIFIED",
+      "evidence": "RETAINED-ASSETS.md: 1 match, 9 absent; complete reproducibility not claimable"
+    },
+    {
+      "id": "F6",
+      "status": "VERIFIED",
+      "evidence": "in-memory build: 22 kit text files + both manifests, sizes 11637 and 10462 unchanged, no media byte"
+    }
+  ],
+  "drifts": [
+    "F3",
+    "F4"
+  ],
+  "recommendation": "edit the 59 editable kit findings into placeholder derivatives with sealed originals preserved in history; classify the 36 others per finding (expected 734); correct E1-E5; add AI-audio disclosure; document rights evidence and route gaps to the owner; prepare listed-not-verified; report history options without a rewrite",
+  "sources": [
+    "installed qor/scripts/publication_boundary_lint.py (0.176.1) lines 20, 43, 57, 64, 120, 133",
+    "qor/references/doctrine-publication-boundary.md lines 18, 24, 31, 76",
+    "git objects at 8494bb1c, 0b46e41c, 3ec3b1f6, 26c1161a, ad94b9dd, v6.0.13",
+    "git ls-remote origin (read-only)",
+    ".failsafe/governance/evidence/issue-673/SEAL-PR680.md, RETAINED-ASSETS.md, PRIVACY-REVIEW.md, OWNER-ACCEPTANCE.md"
+  ],
+  "next_phase": "plan",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-03T19:03:27Z"
+  }
+}

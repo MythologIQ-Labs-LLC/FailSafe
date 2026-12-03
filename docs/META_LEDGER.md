@@ -38504,3 +38504,308 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Re-seal of the #682 shared MCP admission correction after the post-seal fix, by a fresh-context independent Judge that authored none of the plan, audits, implementation or fix. Diff 42410fd3..HEAD touches only mcpDeadline.ts (+3/-2), the new mcpDeadline.abort.test.cjs and governance records; every other #1053 finding stands. Fix 30d557ce attaches the work handlers before the already-aborted check; finish() still settles once; no other behaviour change; closes seal O1 and Codex P2. Judge replay: abort test 1 pass / 1 fail against the reverted 42410fd3 module, 2/2 on head. compile 0; lint 0 errors 139 warnings; test:node 1283 tests, 1272 pass, 0 fail, 11 skipped; vscode-test (PowerShell, System32 first) 6267 passing, 34 pending, 0 failing, architecture configuration 19 passing; runner-coverage PASS 784 files; strict Step 4.7 PASS; verify-ledger post-anchor clean; ledger-fork rc 0; intent lock VERIFIED; #1054 hashes reproduce. Six Codex threads (five P1 from 89962fd8, P2 from 42410fd3) each addressed with evidence in the report; the outdated Open Design oracle thread is covered by FX806. O3/O5 SKIPs from #1053 unchanged. Version bump, CHANGELOG stamp and tag SKIP (no release). Pending: exact-head CI on draft #682. Branch-local ledger; whichever of #682 and #463 PR-2 merges second re-chains. No commit, push, dispatch, comment, merge or release by the Judge.
 
 ---
+
+### Entry #1056: GATE TRIBUNAL - plan-680-marketing-kit-manifest-correction (iteration 1) VETO
+
+**Timestamp**: 2026-12-03T03:34:20Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md` (sha256 830a119783e59b5b22edf225f43258cc995a6674c928040e81a231e3608ca828)
+**Report**: `.failsafe/governance/evidence/issue-673/AUDIT-PR680-PLAN-iter1.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T0325-3a18dd/audit-iter1.json`
+
+**Content Hash**: `e03b89f5604614eaa3b24c81fcc55e673472530f1bfb43cca042568646e27920`
+**Previous Hash**: `404c6f50b7595155495f38681c14badd08fbcaddaadbd729800c8f8f6a6ef8b9`
+**Chain Hash (Merkle seal)**: `26fe5f1e465aabb078e3be349ebd5e5ea656420f88de46c06b451aa9ec259f68`
+
+**Decision**: GATE TRIBUNAL VETO for plan-680-marketing-kit-manifest-correction.md iteration 1 (exact audited commit 220b6f7816125bc333d89b19eb5a4f09d0c132b2 on feat/673-v6013-marketing-kit, draft PR #680, parent 0b46e41c10fc5ea6c6912d7e6908d8b799ea65ee; issue #673), by a fresh-context independent auditor; risk grade L2. Confirmed by independent recomputation from exact blob bytes: SHA256SUMS.txt 100 of 102 and the full manifest 96 of 98 committed rows match at 0b46e41c, the two PROVENANCE files being the only mismatches; original digests 317651bf...5ba0 and 5bea6564...9411; the five LD1 replacements change exactly lines 4 and 8 and lines 5, 8 and 12, keep sizes 11637 and 10462, and yield ca62469c...b55c and 5843fb3b...ae70 with 102 of 102 and 98 of 98 virtual matches; retained table consistent; retained-asset handling honest. Seven grounds: V1 coverage-gap, the console capture is variable frame rate with 67 frames and a 1 fps review skips most of them; V2 coverage-gap, the identifier scan covers 102 of the 104 branch files and omits the owner's initials already quoted in PROVENANCE section 3; V3 coverage-gap, both PROVENANCE files cite a wrong music-bed digest tail that LD3 does not detect; V4 specification-drift, LD2 does not assert whole-file pre-digests or finish all assertions before writing; V5 specification-drift, change_class hotfix implies a seal-time version bump and tag that contradict LD9 and are undeclared; V6 specification-drift, the absent research gate was bypassed without the required emit_gate_override event; V7 infrastructure-mismatch, the plan commit's .qor/session/current change conflicts with origin/main and is undeclared. Provisional number under LD7; to be re-chained after main's tip at reconciliation. No plan, manifest or media change was made.
+
+---
+
+### Entry #1057: GATE TRIBUNAL - plan-680-marketing-kit-manifest-correction (iteration 2) VETO
+
+**Timestamp**: 2026-12-03T03:51:21Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md` (sha256 631ad2627482f5dfec24061dedd32ad0b28b17180c7ce179d1943b80c8273c5a)
+**Report**: `.failsafe/governance/evidence/issue-673/AUDIT-PR680-PLAN-iter2.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T0325-3a18dd/audit-iter2.json`
+
+**Content Hash**: `3276bfa0a26d1d554dbb81093997af99f004999e0b426f315b494e26d351d5ee`
+**Previous Hash**: `26fe5f1e465aabb078e3be349ebd5e5ea656420f88de46c06b451aa9ec259f68`
+**Chain Hash (Merkle seal)**: `c88aaf518fddbd697c47da7729ac0a8fce9ba64c085a999396d4a3a2bfedeb1b`
+
+**Decision**: GATE TRIBUNAL VETO for plan-680-marketing-kit-manifest-correction.md iteration 2 (exact audited commit a86655d0e25b27bad35f181630f3936531aafd48 on feat/673-v6013-marketing-kit, draft PR #680, parent c2e5b445), by a fresh-context independent auditor; risk grade L2. Iteration-1 grounds V1, V3, V4 and V7 resolved and verified by the auditor (console.mkv passthrough extraction gives 67 frames, fps=1 gives 26; markdown digest audit 27 internal, 8 external re-verified at v6.0.13 and on main, 2 wrong; LD2 all-or-nothing; merge-tree conflicts exactly the four declared, session-current precedent holds); V2 and V5 resolved in substance. Four grounds: W1 specification-drift, research.json was written by the plan author outside /qor-research (no brief, no RESEARCH ledger entry, no brief_path) explicitly to avoid the override event, so the research skip is still unrecorded; W2 infrastructure-mismatch, under governance the installed substantiate Step 7.6 CHANGELOG stamp raises TypeError and the Step 7.4 SSDF tagger rejects the class, which the plan neither states nor declares; W3 specification-drift, the identifier-scan scope includes lane text containing the pattern description, not pre-declared, and the scanner test contradicts the three pre-declared placeholder hits; W4 specification-drift, an LD2 negative test names an unreachable step. Provisional number under LD7. No plan, manifest or media change was made.
+
+---
+
+### Entry #1058: RESEARCH BRIEF - PR #680 v6.0.13 Marketing Kit manifest integrity (#673)
+
+**Timestamp**: 2026-12-03T03:56:47Z
+**Phase**: RESEARCH
+**Author**: Analyst
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+
+**Content Hash**:
+```
+SHA256(docs/research-brief-680-marketing-kit-manifest-2026-12-03.md, LF)
+= 560464d49ae18a5b66f30c262cfd990c5d066f3a6bf5b882f29383de0c8a6e3d
+```
+
+**Previous Hash**: `c88aaf518fddbd697c47da7729ac0a8fce9ba64c085a999396d4a3a2bfedeb1b` (Entry #1057 Chain Hash)
+
+**Chain Hash**:
+```
+SHA256(content_hash + "|" + previous_hash)
+= 991ce0af4ff69befa95435172b00aaeccc48ca21b1ce5018fcb5bc43bb5ed421
+```
+
+**Decision**: RESEARCH BRIEF for draft PR #680 (#673), the v6.0.13 Marketing Kit at head 0b46e41c, under /qor-research. F1: SHA256SUMS.txt 102 entries, 100 match exact blob bytes, lines 5 and 12 (both PROVENANCE files) stale; the full manifest's 98 committed rows show the same two at lines 4 and 8; the owner's five-line correction (comment 7365667842) reproduces ca62469c... and 5843fb3b... exactly. F2: stale because 8818c869 and 0b46e41c reworded both PROVENANCE files after 3ec3b1f6 wrote the manifests. F3: 37 digest quotes in kit markdown, 27 internal matches, 8 external references verified (VSIX record on main, handoff source and both logos at tag v6.0.13), 2 wrong (music bed quoted ...14e3b at PROVENANCE.md:53 and alt-signedout/PROVENANCE.md:36, actual ...d5282). F4: 1 of 10 retained assets present on this workstation (music bed, match); nine absent; size search incomplete. F5: console.mkv is variable frame rate, 67 decoded frames. F6: merge with main conflicts in five files including this GOVERNANCE_INDEX refresh; chain formula SHA256(content|previous). F7: under change_class governance the installed substantiate skips bump and tag, but Step 7.4 ssdf_tagger rejects the class and Step 7.6 changelog stamp raises with no version; main seals #1000 and #1004 disclose the same. DRIFT: kit manifests (F1), PROVENANCE music-bed quotes (F3), retained-asset location (F4), plan-680 iteration-2 seal claim (F7). Supersedes the self-written research-iter1 gate of session 2026-12-03T0325-3a18dd (rejected by audit #970, ground W1; kept, not deleted). Shadow Genome event recorded. Gate: .qor/gates/2026-12-03T0325-3a18dd/research-iter2.json. Provisional number under plan-680 LD7.
+
+---
+
+### Entry #1059: GATE TRIBUNAL - plan-680-marketing-kit-manifest-correction (iteration 3) PASS
+
+**Timestamp**: 2026-12-03T04:04:08Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md` (sha256 68005db1858f046b2c3145ebe706c0a44e694e6565d9e203016b18aca69f47f6)
+**Report**: `.failsafe/governance/evidence/issue-673/AUDIT-PR680-PLAN-iter3.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T0325-3a18dd/audit-iter3.json`
+
+**Content Hash**: `d81aa9f7e64938cdd58ae16b83f584cfcbc81848108c7d93ca646859c2981a7e`
+**Previous Hash**: `991ce0af4ff69befa95435172b00aaeccc48ca21b1ce5018fcb5bc43bb5ed421`
+**Chain Hash (Merkle seal)**: `fcedf77987946f00c32f2bd22e58b05d490af540374c1ab15943c2bdefd06197`
+
+**Decision**: GATE TRIBUNAL PASS for plan-680-marketing-kit-manifest-correction.md iteration 3 (exact audited commit a69008be9d133607e221017dd6da1c3a88c49657 on feat/673-v6013-marketing-kit, draft PR #680; research commit 1396310f), by a fresh-context independent auditor; risk grade L2. Iteration-2 grounds resolved and verified by the auditor: W1, /qor-research ran to contract (brief LF hash equals ledger #971 content hash, #971 chains from #970, gate research-iter2.json with brief_path and research provenance; the self-written research-iter1.json kept unchanged and recorded as superseded); W2, Steps 7.4 and 7.6 declared as disclosed seal skips quoting installed ssdf_tagger.py line 78 and the stamp TypeError, with a CHANGELOG-unchanged seal test; skipping is judged more accurate than tagging as hotfix (RV.2.1); W3, plan and brief carry no literal user-profile pattern and the auditor's scan of 136 changed paths plus lane-added ledger, Shadow Genome and index lines gives exactly the six pre-declared hits; W4, negative tests (a)-(d) each reach their named step, overrides test-only with DoD digests as backstop. No regression: LD1 recompute (100/102, 96/98; ca62469c...b55c and 5843fb3b...ae70; lines [4,8] and [5,8,12]), console.mkv all-67-frame review, 37-quote digest audit (27/8/2), LD2 atomicity; merge-tree with origin/main ad94b9dd conflicts in exactly the five declared files. Next: /qor-implement Phase 1. Owner-only items 1-6 remain open; no publication. Provisional number under LD7.
+
+---
+
+### Entry #1060: GATE TRIBUNAL - plan-680-marketing-kit-manifest-correction (iteration 4) PASS
+
+**Timestamp**: 2026-12-03T16:55:49Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md` (sha256 9a1c743c33bf14243807de58c664282a2df8bd6317e2d6868200efd6a31d8b79)
+**Report**: `.failsafe/governance/evidence/issue-673/AUDIT-PR680-PLAN-iter4.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T0325-3a18dd/audit-iter4.json`
+
+**Content Hash**: `150a524e862fb3c15d6f2d8c1c3666b02ea1b401eee858444111c35c0d3c511e`
+**Previous Hash**: `fcedf77987946f00c32f2bd22e58b05d490af540374c1ab15943c2bdefd06197`
+**Chain Hash (Merkle seal)**: `cd4306c7ce97e0e7d7826fe5d6c429042bdce013087c48701aa76a65d81e02b4`
+
+**Decision**: GATE TRIBUNAL PASS for plan-680-marketing-kit-manifest-correction.md iteration 4 (exact audited commit 925f77835351766aef632c24c4f7f3f89f80ad99 on feat/673-v6013-marketing-kit, draft PR #680), by a fresh-context independent auditor; risk grade L2. Auditor correction recorded: audits #970 and #972 reported the kit markdown digest quotes as 27 internal / 8 external / 2 wrong because the auditor compared the alt-signedout/PROVENANCE.md line 29 logo quote by eye; full prefix and suffix comparison gives 27 / 7 / 3 (37 quotes: 14 PROVENANCE.md, 13 alt-signedout/PROVENANCE.md, 10 RETAINED-OUTSIDE-GIT.md), the third wrong quote being 74d5e8c6...f80e53cb0 against actual ...e80f53cb0; this audit supersedes #972. Verified: LD10 errata E1-E4 exact and complete for SHA-256 quotes plus the avatar description; accept path fenced as Owner-only item 4 and presented for owner acceptance, not accepted; the three LD3 negative controls reach what they claim (the suffix control can only be rejected by suffix comparison); author digest audit prints 27/7/3 PASS. No regression: LD1 recompute unchanged (ca62469c...b55c, 5843fb3b...ae70, lines [4,8] and [5,8,12]); console.mkv 67 frames; identifier scan exactly six pre-declared hits; LD2 atomicity and tests; governance-class seal skips with CHANGELOG test against the merged main parent; research phase valid; merge-tree conflicts exactly the five declared files. Next: /qor-implement Phase 1. Owner items 1-5 open; no publication. Provisional number under LD7.
+
+---
+
+### Entry #1061: IMPLEMENTATION - plan-680-marketing-kit-manifest-correction (iteration 4, Phases 1-2)
+
+**Timestamp**: 2026-12-03T17:20:31Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+**Verdict**: N/A
+**Target**: `f3cc2efe` (manifest correction) and `ee618139` (qualification evidence) on feat/673-v6013-marketing-kit, draft PR #680
+**Report**: `.failsafe/governance/evidence/issue-673/IMPLEMENT-PR680.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T0325-3a18dd/implement.json`
+
+**Content Hash**: `7cf8ba7a92e7816bbbcf6759570afc4dd85ccb691dfc518fd6935ede80215ddd`
+**Previous Hash**: `cd4306c7ce97e0e7d7826fe5d6c429042bdce013087c48701aa76a65d81e02b4`
+**Chain Hash (Merkle seal)**: `f109876a29010afa0483943aa26fe57216fc982bde2baca95ce3422243199197`
+
+**Decision**: IMPLEMENTATION of plan-680-marketing-kit-manifest-correction.md iteration 4 (PASS #973; plan sha256 9a1c743c...8b79; intent lock at 9d85c6b9). Phase 1 f3cc2efe: only the five LD1 manifest lines changed (full manifest lines 4 and 8, committed manifest lines 5, 8 and 12), by the LD2 script with production constants and no override; files now ca62469c...b55c (11637 bytes) and 5843fb3b...ae70 (10462 bytes); verifier red 100/102 and 96/98 before, green 102/102 and 98/98 after; markdown digest audit 27/7/3 before and after with E1-E3 at their lines; all LD2, verifier and digest-audit negative controls fail as specified (corrected-erratum control fails by count 27/8/2, disclosed deviation from the plan's message text). KNOWN-ERRATA.md records E1-E4, pending owner acceptance. Phase 2 ee618139: AV all PASS (streams, integrity, loudness -16.1/-1.1 and -16.0/-1.1, captions 12 and 10 cues with end deltas at the 300 ms limit, take-envelope sync 12/12 with controls 0/12, transcription with one documented difference, SSIM 1.000, metadata FLAGS 0); privacy: 67/67 console frames, 129 and 124 film frames, 99 boundary frames and 22 clip frames viewed, covered-box max std 0.466 clip and 0.931 film (control 4.432 detected), identifier scan exactly the six pre-declared hits after a passing control, 14 working-path files; retained: music bed match, nine absent. Re-run at ee618139: 102/102, 98/98, 27/7/3; kit diff from 0b46e41c is 5 lines in 2 files. No src, version, CHANGELOG, tag or publication. Owner items 1-5 open. Provisional number under LD7.
+
+---
+
+### Entry #1062: SESSION SEAL - plan-680-marketing-kit-manifest-correction (iteration 4)
+
+**Timestamp**: 2026-12-03T18:15:00Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Entry ID**: `eda8cca7bae0`
+**Plan**: `.failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md` (iteration 4, sha256 9a1c743c33bf14243807de58c664282a2df8bd6317e2d6868200efd6a31d8b79; audit PASS L2 #1060; implement #1061)
+**Target**: branch `feat/673-v6013-marketing-kit` (draft PR #680), qualified head 0650cbe2 (merge of main ad94b9dd, equal to current origin/main)
+**Report**: `.failsafe/governance/evidence/issue-673/SEAL-PR680.md` (Content Hash = SHA256, LF-normalized, CR stripped)
+**Gate**: `.qor/gates/2026-12-03T0325-3a18dd/substantiate.json` (verdict PASS)
+**SSDF Practices**: not emitted (ssdf_tagger rejects change_class governance; disclosed seal skip per plan)
+**Feature Inventory**: Total: 811 / verified: 771 / unverified: 0 / n/a: 40
+**Newly unverified**: none (feature_index_verify --snapshot 2026-11-29T1625-7fd869 rc 0)
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `4a54b8baf509da8576965b222c36b2663a17c55c8d1ef626747ce4671444cbfd`
+**Previous Hash**: `f109876a29010afa0483943aa26fe57216fc982bde2baca95ce3422243199197`
+**Chain Hash (Merkle seal)**: `4e0e6c367dcea38dbe21d8508b97ee156969a3f4abfc63ffb4dc9725bf644413`
+
+**Decision**: SESSION SEAL for the PR #680 v6.0.13 Marketing Kit manifest correction (#673, plan-680 iteration 4, governance class) by an independent Judge that authored none of the plan, audits, implementation or merge. Reality = Promise, measured with the Judge's own scripts: kit diff from 0b46e41c is the five LD1 lines in two manifests; ca62469c...b55c 11637 B and 5843fb3b...ae70 10462 B; 102/102 and 98/98 committed entries match blob and working-tree bytes; manifest path set equals the tracked kit set; 10/10 retained rows equal; FailSafe/ tree equals main ad94b9dd; merge conflicts exactly the five LD7 files, resolved per LD7; CHANGELOGs unchanged, no tag. Digest-quote audit 27/7/3 with E1-E3 at PROVENANCE.md:53, alt:36, alt:29; errata E1-E4 pending owner acceptance. Spot re-measurement reproduces streams, decode integrity, loudness (-16.1/-1.1, -16.0/-1.1), caption deltas (end +300 ms each), retained music-bed sha256 by two tools, and the identifier scan (pre-declared kit hits only, 0 in lane text). Intent lock VERIFIED; #1055-#1061 chains and content hashes recomputed; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health 8/8; doc_integrity strict PASS; plan_text_consistency_lint rc 0; exact-head CI 13/13 SUCCESS at 0650cbe2. test:node 1283/1267 pass/5 fail/11 skipped; the same 5 fail on a main ad94b9dd checkout (bundleDeps x3, T13 (g), LD20), unrelated. Deviations: CR in audit gate hash, erratum-control message, branch-local citations, caption margin accepted; DESCRIPTION.md AI-audio disclosure and alt PROVENANCE line 38 to owner; untracked LEDGER-RECHAIN and branch-local originals committed at seal. N1 publication_boundary_lint rc 1, 698 main to 793 head, all 95 in files added before the seal (kit working paths and lane root-directory names, no user name), modified files at base counts, seal files 0. SKIP: version, CHANGELOG stamp, tag, ssdf_tagger (governance class); seal_entry_check and seal_artifacts (fail identically on main / no numeric phase) and data_api_acl with events. Owner items open: rights and AI disclosure; retained-asset disposition a/b/c; watch-and-listen; errata E1-E4; merge GO. No publication, ready-mark, merge or release by the Judge.
+
+---
+
+### Entry #1063: RESEARCH BRIEF - PR #680 kit remediation after owner HOLD (#673)
+
+**Timestamp**: 2026-12-03T19:02:27Z
+**Phase**: RESEARCH
+**Author**: Analyst
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+
+**Content Hash**:
+```
+SHA256(docs/research-brief-680-remediation-2026-12-03.md, LF, CR stripped)
+= 2cbfff895148d3b9078579c845bc6c4db95b1a647ee712e6192bd4568adf1ce8
+```
+
+**Previous Hash**: `4e0e6c367dcea38dbe21d8508b97ee156969a3f4abfc63ffb4dc9725bf644413` (Entry #1062 Chain Hash)
+
+**Chain Hash**:
+```
+SHA256(content_hash + "|" + previous_hash)
+= f9bea90059156b9470258f63459bc78716cf8bf5cf89495381da502ab60f9c00
+```
+
+**Decision**: RESEARCH BRIEF for the owner-directed bounded remediation of draft PR #680 (#673) at sealed head 8494bb1c, under /qor-research. F1: publication_boundary_lint 793 at head vs 698 at main ad94b9dd; all 95 extra findings in branch-added files (65 kit, 30 lane governance); the installed lint fixes its self-repository to Qor-logic (line 20), matches bare drive-root names (line 43), skips .ps1/.cmd/.cjs/.sh (line 57) and carves out third-party attribution by path only (line 64); 59 kit findings editable (51 working and tool paths, 3 redacted-profile paths, 5 fixture-path mentions), 36 are self-references (10), OFL attribution (1), bare drive-root names (21), bare profile roots (3) or a fixture path (1), the governance ones in hash-bound records. F2: all strings public on refs/pull/680/head and the PR branch, kit strings also on refs/pull/678/head and media/673 since 3ec3b1f6 (including the E4 initials); none of the kit strings on main; options reported, no rewrite planned. F3: music has engine, model revision and MIT licence recorded in its generation log; the voice has a tool and model label but no model identifier, licence record or watermark measurement beyond prose; third-party screen permissions absent. F4: E1-E5 confirmed; E5 correct file alt-signedout/qa-transcription.json exists; observations O1 (alt line 23 cites the main decision list) and O2 (rebuildable wording) for the owner. F5: retained 1 match, 9 absent; complete reproducibility not claimable. F6: in-memory build changes 22 kit text files and both manifests (sizes unchanged), no media byte. DRIFT: iteration-4 no-edit constraint (superseded by owner), kit rebuild wording, voice licence evidence gap. Shadow Genome event recorded. Gate: .qor/gates/2026-12-03T0325-3a18dd/research-iter3.json.
+
+---
+
+### Entry #1064: GATE TRIBUNAL - plan-680-marketing-kit-manifest-correction (iteration 5) - VETO
+
+**Timestamp**: 2026-12-03T19:25:08Z
+**Phase**: AUDIT
+**Author**: Judge
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+**Verdict**: VETO
+
+**Content Hash**:
+```
+SHA256(.failsafe/governance/evidence/issue-673/AUDIT-PLAN-iter5.md, LF, CR stripped)
+= ebc54e096efb73385e92419fd2044505c7f9515206c9b93934a12179c2a7e5c5
+```
+
+**Previous Hash**: `f9bea90059156b9470258f63459bc78716cf8bf5cf89495381da502ab60f9c00` (Entry #1063 Chain Hash)
+
+**Chain Hash**:
+```
+SHA256(content_hash + "|" + previous_hash)
+= 1e85d5597a4c404f6cc4376c889ee520e9e50b78a69db19a2d388cd2d141dd86
+```
+
+**Decision**: VETO of plan-680 iteration 5 (sha256 2f9eacd5...0891, audited at fe69aea3), fresh-context independent Judge. Reproduced: boundary 698 main, 793 sealed head, 792 now, expected 733 after Phase 1 (brief's 734 corrected in plan, acceptable); all 95 LD7 rows match by file and line; the 36 kept findings individually justified. All 22 kit texts, both manifests (200bb490...796e, 98e9ed3b...1162) and E1-E5 reproduced; films unchanged. Grounds: V1 directive 3 not met - published rebuild/reproducibility claims kept (docs/marketing/README.md lines 3 and 19, RETAINED-OUTSIDE-GIT.md line 3 and six rebuildable notes, kit README line 26 not inventoried); V2 DoD D1 false - a sibling project name remains in source/tools/failsafe_narration.py line 12; V3 boundary identity test unsatisfiable (SYSTEM_STATE.md line shift of main findings); V4 unsupported Apache-2.0 and watermark claims left unqualified in both PROVENANCE files, licence claim missing from the not-edited inventory. Report: .failsafe/governance/evidence/issue-673/AUDIT-PLAN-iter5.md. Shadow Genome event recorded.
+
+---
+
+### Entry #1065: GATE TRIBUNAL - plan-680-marketing-kit-manifest-correction (iteration 6) - VETO
+
+**Timestamp**: 2026-12-03T19:50:31Z
+**Phase**: AUDIT
+**Author**: Judge
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+**Verdict**: VETO
+
+**Content Hash**:
+```
+SHA256(.failsafe/governance/evidence/issue-673/AUDIT-PLAN-iter6.md, LF, CR stripped)
+= d980014e657702eb1bab67ba9e792e62e375c3289f32c0062dda665736dbd563
+```
+
+**Previous Hash**: `1e85d5597a4c404f6cc4376c889ee520e9e50b78a69db19a2d388cd2d141dd86` (Entry #1064 Chain Hash)
+
+**Chain Hash**:
+```
+SHA256(content_hash + "|" + previous_hash)
+= 33442533979ea4ca3fc1fafe842ccfddfff1b4ca5ff9a93419b814917bb105e4
+```
+
+**Decision**: VETO of plan-680 iteration 6 (sha256 7446fc89...a0c6, audited at e9cf015f), fresh-context independent Judge. V1-V4 of #1064 closed. Reproduced from 8494bb1c: all 26 changed texts, manifests 3e5acd3b...d632 (23 rows) and b5df114b...6ece (26 rows); identity rule PASS with 35 added rows and simulated count 733, non-vacuous (new or duplicate finding in a modified file fails; pure line shift passes); claim search 4 negations only; outside-name search clean; new rewording claims evidence-backed. Ground V5: path note N in both PROVENANCE files states nothing else changed in the source/ and alt-signedout/ files, false at the planned head (failsafe_narration.py docstring, alt-signedout PROVENANCE and DESCRIPTION edits). Nit: plan line 410 says five negations, LD6 and measurement give four. Report: .failsafe/governance/evidence/issue-673/AUDIT-PLAN-iter6.md. Shadow Genome event recorded.
+
+---
+
+### Entry #1066: GATE TRIBUNAL - plan-680-marketing-kit-manifest-correction (iteration 7) - PASS
+
+**Timestamp**: 2026-12-03T20:06:25Z
+**Phase**: AUDIT
+**Author**: Judge
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+**Verdict**: PASS
+
+**Content Hash**:
+```
+SHA256(.failsafe/governance/evidence/issue-673/AUDIT-PLAN-iter7.md, LF, CR stripped)
+= 11a951ee91c1af758b21bbd3bb97ceba3c0b1279dcb8d1f84bb3d0623d34c289
+```
+
+**Previous Hash**: `33442533979ea4ca3fc1fafe842ccfddfff1b4ca5ff9a93419b814917bb105e4` (Entry #1065 Chain Hash)
+
+**Chain Hash**:
+```
+SHA256(content_hash + "|" + previous_hash)
+= 83be75b300e3cc28e518ed505082f1a8ba05717b365c7a857f050ca00eef2b57
+```
+
+**Decision**: PASS of plan-680 iteration 7 (sha256 f4c463e3...157f, audited at 593e63e3), fresh-context independent Judge. V5 of #1065 closed: note N names exactly the 18 placeholder-only files (LD1 rows 5-22) and the three rig residual lines, and points to KIT-REMEDIATION-ITER7.md, committed in Phase 1 with an existence check. Reproduced from 8494bb1c: rows 3, 4, 24, 26 (af0ce0bb, 4cf147b0, 616e7621, 4115abec) and manifests 7b15e8a5...286c (23 rows) and ee2ff75f...9755 (26 rows). Own sentence-level truth pass over every inserted or rewritten published sentence: all true. Planned-tree searches: four negations, no outside names, three residual paths. Identity rule at simulated Phase 1 head: 733, on-main rule PASS, 35 added rows, control fails as required. Report: .failsafe/governance/evidence/issue-673/AUDIT-PLAN-iter7.md.
+
+---
+
+### Entry #1067: IMPLEMENTATION - plan-680-marketing-kit-manifest-correction (iteration 7, Phases 1-3)
+
+**Timestamp**: 2026-12-03T20:41:41Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+**Verdict**: N/A
+**Target**: `cc80ca5b` (kit remediation) and `90b633b9` (qualification and owner package) on feat/673-v6013-marketing-kit, draft PR #680 (HOLD; local commits, not pushed)
+**Report**: `.failsafe/governance/evidence/issue-673/IMPLEMENT-PR680-ITER7.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T0325-3a18dd/implement.json` (implement-iter2)
+
+**Content Hash**: `f3374dbde71f561e599929beac75074f667125818325851437622e3f294bf629`
+**Previous Hash**: `83be75b300e3cc28e518ed505082f1a8ba05717b365c7a857f050ca00eef2b57` (Entry #1066 Chain Hash)
+**Chain Hash (Merkle seal)**: `94dac0f76529cde6674ea1e977ef59eb67d6ad7344c5da1da8d5dd76e389e1df`
+
+**Decision**: IMPLEMENTATION of plan-680 iteration 7 (PASS #1066; plan sha256 f4c463e3...157f). Phase 1 cc80ca5b: the 28 LD1 kit files by the all-or-nothing LD5 script, every digest equal to the LD1/LD4 pins (full manifest 7b15e8a5...286c, committed manifest ee2ff75f...9755); films byte-identical (44bbd970..., e3eb7778...); KIT-REMEDIATION-ITER7.md and RIGHTS-BASIS.md added. Verifier in git mode at cc80ca5b: RESULT PASS (102/102, 98/98, 10/10, unchanged 76/76, re-derivation 26/26, semantic 11/11, residuals 3, negations 4/4, outside names other 0, note N PASS); red at 39ea5a7c and every negative control detected. Digest audit 29/8/0. Phase 2 90b633b9: identity rule PASS at the Phase 1 head, lint 733 = main 698 + 35 kept rows, every other added file 0 findings; identifier re-scan 0 new hits; media unchanged. test:node at 90b633b9: 1283 tests, 1269 pass, 3 fail (bundleDeps, pre-existing on main), 11 skipped. Deviations disclosed in the report (line-ending profile, README autocrlf, digest-tool copy, late intent lock). Owner items 1-7 open; no push, seal or merge.
+
+---
+
+### Entry #1068: SESSION SEAL - plan-680-marketing-kit-manifest-correction (iteration 7)
+
+**Timestamp**: 2026-12-03T21:00:39Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Entry ID**: `37556e6fb73c`
+**Plan**: `.failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md` (iteration 7, sha256 f4c463e3b663f4295a7ef9c6500a1ed35e7cc7f3cc0d0f3bb36dbaf52cbc157f; audit PASS L2 #1066; implement #1067)
+**Target**: branch `feat/673-v6013-marketing-kit` (draft PR #680, owner HOLD), records head d2023a0b (Phase 1 cc80ca5b, Phase 2 90b633b9); main ad94b9dd unchanged and merged
+**Report**: `.failsafe/governance/evidence/issue-673/SEAL-PR680-ITER7.md` (Content Hash = SHA256, LF-normalized, CR stripped)
+**Gate**: `.qor/gates/2026-12-03T0325-3a18dd/substantiate.json` (verdict PASS)
+**SSDF Practices**: not emitted (ssdf_tagger rejects change_class governance; disclosed seal skip per plan)
+**Feature Inventory**: Total: 811 / verified: 771 / unverified: 0 / n/a: 40 (no feature touched)
+**Newly unverified**: none
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `b65a672e017371dc1c5889905b2589462c0d729c626338330f01a380081c52fb`
+**Previous Hash**: `94dac0f76529cde6674ea1e977ef59eb67d6ad7344c5da1da8d5dd76e389e1df`
+**Chain Hash (Merkle seal)**: `03e9072a3300ce6a998d28b0cffb63eea6291c260e83f39fc0abcd2e022c4e06`
+
+**Decision**: SESSION SEAL for the PR #680 v6.0.13 Marketing Kit bounded remediation after owner HOLD (#673, plan-680 iteration 7, governance class) by an independent Judge that authored none of the iteration 5-7 plans, audits or implementation. Reality = Promise, measured with the Judge's own code: R1-R7 prefixes recovered by pinned hash and LD2 edits implemented from the plan text reproduce all 26 changed texts from 8494bb1c (18/18 rule files, 8/8 edited files); LD1 pins 28/28 and the changed set is exactly the 28 paths; manifests 7b15e8a5...286c (11637 B, rows equal LD4) and ee2ff75f...9755 (10462 B, rows equal LD4); entries 102/102, 98/98, retained rows 10/10, retained digests unchanged; 76/76 untouched files and both films (44bbd970...1231, e3eb7778...e5a4) byte-identical; JSON semantic equivalence 11/11; caption deltas identical; digest quotes 29/8/0; three residual rig paths only; claim search four negations; outside names, identifiers and initials 0 in published text. Note N true; own sentence-level truth pass true; KIT-REMEDIATION-ITER7 describes old path, initials and sibling-line strings. Identity rule PASS: lint 733 = main 698 + 35, files on main equal by (file, message), added files exactly the 35 kept rows with base messages, every other added file 0; control at 39ea5a7c fails. History scan of 10 unpushed commits and messages: identifiers 0; three quotes of the F1 earlier-film phrase (kept tool name, as in the audited plan), observation. Records at d2023a0b: chains #1063-#1067 and content hashes recomputed; verify-ledger clean; ledger-fork rc 0; governance-health 8/8; doc_integrity strict PASS; plan lint rc 0; intent lock VERIFIED; secret scan 0 over 70 files. test:node 1283/1269 pass/3 fail/11 skipped, the 3 bundleDeps failures reproduced on main ad94b9dd; FailSafe/ and CHANGELOGs equal main, no tag. Deviations 1-6 accepted; #4 (intent lock captured after Phase 2) disclosed-acceptable: locked plan and audit equal the audited bytes, unchanged since 39ea5a7c, build re-derived byte for byte; process event logged. SKIP: version, CHANGELOG stamp, tag, ssdf_tagger; seal_entry_check, seal_artifacts, data_api_acl with events. Single fast-forward push per coordinator: exact-head CI pending at seal. HOLD remains; owner items 1-7 open (disclosure wording, rights fields, retained-asset disposition, watch-and-listen, 35 kept findings, history exposure and merge method, merge GO). No publication, ready-mark, merge or release by the Judge.
+
+---
