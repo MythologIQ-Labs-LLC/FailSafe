@@ -37001,3 +37001,24 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: PLAN iteration 5 answers GATE VETO #981. K1: NEW LD15 is the failure-path counterpart of LD14. One rule covers every step after the first failure: the primary error is never replaced, and secondaries from rollback, identity checks or cleanup are attached only as an AggregateError (VoiceSwapError in the swap) with errors[0] the primary instance. When nothing is attached and recovery is untouched or restored, the primary instance itself is rethrown. Every step runs in a non-throwing duringFailure wrapper. The steps are enumerated against the failure path at d642913d and the new design: W1 post-move check, R1 rollback decision, R2 final-absent check, R3 rollback, R4 classification, C1 prepared cleanup, C2 composition, and installer IF1-IF4 plus the pre-try case. One real-code finding: at d642913d the catch-path entryExists(prepared) on line 208 is outside the line 209-210 guard, so a non-ENOENT lstat error replaces the primary today; C1 covers it. A throwing backup check means no rollback and NEW recovery state indeterminate. LD8 gives each of the five states a fixed message phrase; the consumers show the message verbatim and map no states; D1 and the FEATURE_INDEX descriptor are updated. LD5 capture-failure cleanup uses the same attachment shape. NEW TC26 (backup lstat EACCES after the promote rename fails: no rollback, indeterminate, rename error errors[0]), TC27 (prepared lstat EACCES during catch cleanup: copy error errors[0], prepared kept) and TC28 (N18: describeError always returns a primitive string). N19 wording: promoted = true. The sweep of both paths leaves no throwing step without a rule. LD1-LD4, the merge blobs e8ad26bb/8fcda747/6bd1efa5 and A1-A3 are unchanged. No source edit, push or GitHub write.
 
 ---
+
+### Entry #983: GATE TRIBUNAL - plan-v610-736-voice-pack-custody-reconciliation (iteration 5) PASS
+
+**Timestamp**: 2026-12-03T18:05:00Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T1654-ce3125`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-736-voice-pack-custody-reconciliation.md` (iteration 5, sha256 fe83deec4e523f3cbe76d68fe05a2c140ba28c707d77f639bf22d7c76cdb0bb8; plan gate plan-iter6.json = plan.json), HEAD 20ad9406, PR head d642913d, origin/main ad94b9dd5ee299eb05659f19a678dacb918e5ea9
+**Report**: `.failsafe/governance/evidence/issue-736/AUDIT-PLAN-iter5.md` (copied to `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1654-ce3125/audit.json` (audit-iter5, verdict PASS, ai_provenance human_oversight pass)
+**Branch-local numbering**: chains from #982 on the PR branch; main's tip is #1055. Renumbered and re-chained after main's tip at the Phase 1 merge per the MERGE.md re-chain map (precedent a1922f6b).
+
+**Content Hash**: `9a4ed5610ab198beb1a845c1a021c29df4d7ff2fd40f5fe946fbbce8646659c3`
+**Previous Hash**: `87b2785528b3581a0c5334c7803639f81361034caf6a8c6248bc1614458f1dd1`
+**Chain Hash (Merkle seal)**: `551e440414951017e539b1f5b0a117c476abeccbb4148ef65ef4629d39390d16`
+
+**Decision**: GATE PASS on a full re-audit of iteration 5 by an independent non-author Judge (Option B; reviewer continuity from iteration 4 disclosed). K1 closed: LD15 states one failure-path rule (primary never replaced; secondaries only via AggregateError/VoiceSwapError with errors[0] = primary; bare primary only when nothing is attached and recovery is untouched or restored; no rollback after a throwing backup check) and enumerates W1, R1-R4, C1, C2, IF1-IF4 against d642913d, whose line 208 unguarded entryExists and line 144 String(err) were confirmed. AggregateError compiles under target/lib ES2022 and is already used in production; consumers (VoicePackRoute, install command) only display the message; existing swap tests :115, :248, :260 and the installer prefix-message tests keep their assertions under LD15. TC26-TC28 go red as claimed (describeError executed on this host). No catch-path or post-commit statement remains outside LD14 or LD15. The five recovery states are consistent across LD8, D1, the inventory descriptor and LD13. LD1-LD4, LD6, LD9-LD13, E1-E3 and A1-A3 are unchanged. Notes N20 (assert TC26 phrases, not bare words), N21 (instanceof outside the guard) and N22 (retained phrase when the restore is not attempted). The doc_integrity glossary terms remain a Phase 4 deliverable. No plan or source edit, push, GitHub write, download or key.
+
+---
