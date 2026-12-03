@@ -1,0 +1,35 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-03T1651-b6fe26",
+  "ts": "2026-12-03T19:31:01Z",
+  "files_touched": [
+    "FailSafe/extension/src/extension/governedCommitPublication.ts",
+    "FailSafe/extension/src/extension/governedCommit.ts",
+    "FailSafe/extension/src/extension/governedCommitFlow.ts"
+  ],
+  "commits": [
+    "fc71abc3",
+    "11a5758752962f4b0ab825231e18577a1ab2350b"
+  ],
+  "test_summary": {
+    "command": "npm run compile; npm run lint; npm run test:node; npm test (vscode-test); plain mocha 11.8.0 baseline and module runs; npm run test:runner-coverage; npm run test:citation-parity",
+    "passed": 6392,
+    "failed": 6,
+    "skipped": 34,
+    "full_gate": "baseline exit 14 with exactly the planned 14 red rows (L0, G1-G8, G10, G11, G13, G15, G16); module 27/27; isolation I1-I6 6/6; test:node 1289 tests, 1276 pass, 2 fail (host pip: T13 (g), LD20; identical on main-based tree), 11 skipped; vscode-test 6392 passing, 6 failing, isolated re-run 109 passing 2 failing (bicameral install-handler, host pip, identical on main-based tree; load timeouts pass alone); lint 0 errors; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health OK"
+  },
+  "source_revision": "11a5758752962f4b0ab825231e18577a1ab2350b",
+  "audited_source_revision": "8e80b094",
+  "plan_sha256": "7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4",
+  "report_path": ".failsafe/governance/evidence/issue-723/IMPLEMENTATION.md",
+  "report_content_hash": "e6a165b40d50a617476a05fd834caf14b3caa8aa280fbf7d80c2dfa85cf70e8f",
+  "delivery_status": "implemented on draft PR #723 branch; committed locally, not pushed, sealed, merged or released",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-03T19:31:01Z"
+  }
+}
