@@ -38656,3 +38656,29 @@ SHA256(content_hash + "|" + previous_hash)
 **Decision**: SESSION SEAL for the PR #680 v6.0.13 Marketing Kit manifest correction (#673, plan-680 iteration 4, governance class) by an independent Judge that authored none of the plan, audits, implementation or merge. Reality = Promise, measured with the Judge's own scripts: kit diff from 0b46e41c is the five LD1 lines in two manifests; ca62469c...b55c 11637 B and 5843fb3b...ae70 10462 B; 102/102 and 98/98 committed entries match blob and working-tree bytes; manifest path set equals the tracked kit set; 10/10 retained rows equal; FailSafe/ tree equals main ad94b9dd; merge conflicts exactly the five LD7 files, resolved per LD7; CHANGELOGs unchanged, no tag. Digest-quote audit 27/7/3 with E1-E3 at PROVENANCE.md:53, alt:36, alt:29; errata E1-E4 pending owner acceptance. Spot re-measurement reproduces streams, decode integrity, loudness (-16.1/-1.1, -16.0/-1.1), caption deltas (end +300 ms each), retained music-bed sha256 by two tools, and the identifier scan (pre-declared kit hits only, 0 in lane text). Intent lock VERIFIED; #1055-#1061 chains and content hashes recomputed; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health 8/8; doc_integrity strict PASS; plan_text_consistency_lint rc 0; exact-head CI 13/13 SUCCESS at 0650cbe2. test:node 1283/1267 pass/5 fail/11 skipped; the same 5 fail on a main ad94b9dd checkout (bundleDeps x3, T13 (g), LD20), unrelated. Deviations: CR in audit gate hash, erratum-control message, branch-local citations, caption margin accepted; DESCRIPTION.md AI-audio disclosure and alt PROVENANCE line 38 to owner; untracked LEDGER-RECHAIN and branch-local originals committed at seal. N1 publication_boundary_lint rc 1, 698 main to 793 head, all 95 in files added before the seal (kit working paths and lane root-directory names, no user name), modified files at base counts, seal files 0. SKIP: version, CHANGELOG stamp, tag, ssdf_tagger (governance class); seal_entry_check and seal_artifacts (fail identically on main / no numeric phase) and data_api_acl with events. Owner items open: rights and AI disclosure; retained-asset disposition a/b/c; watch-and-listen; errata E1-E4; merge GO. No publication, ready-mark, merge or release by the Judge.
 
 ---
+
+### Entry #1063: RESEARCH BRIEF - PR #680 kit remediation after owner HOLD (#673)
+
+**Timestamp**: 2026-12-03T19:02:27Z
+**Phase**: RESEARCH
+**Author**: Analyst
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+
+**Content Hash**:
+```
+SHA256(docs/research-brief-680-remediation-2026-12-03.md, LF, CR stripped)
+= 2cbfff895148d3b9078579c845bc6c4db95b1a647ee712e6192bd4568adf1ce8
+```
+
+**Previous Hash**: `4e0e6c367dcea38dbe21d8508b97ee156969a3f4abfc63ffb4dc9725bf644413` (Entry #1062 Chain Hash)
+
+**Chain Hash**:
+```
+SHA256(content_hash + "|" + previous_hash)
+= f9bea90059156b9470258f63459bc78716cf8bf5cf89495381da502ab60f9c00
+```
+
+**Decision**: RESEARCH BRIEF for the owner-directed bounded remediation of draft PR #680 (#673) at sealed head 8494bb1c, under /qor-research. F1: publication_boundary_lint 793 at head vs 698 at main ad94b9dd; all 95 extra findings in branch-added files (65 kit, 30 lane governance); the installed lint fixes its self-repository to Qor-logic (line 20), matches bare drive-root names (line 43), skips .ps1/.cmd/.cjs/.sh (line 57) and carves out third-party attribution by path only (line 64); 59 kit findings editable (51 working and tool paths, 3 redacted-profile paths, 5 fixture-path mentions), 36 are self-references (10), OFL attribution (1), bare drive-root names (21), bare profile roots (3) or a fixture path (1), the governance ones in hash-bound records. F2: all strings public on refs/pull/680/head and the PR branch, kit strings also on refs/pull/678/head and media/673 since 3ec3b1f6 (including the E4 initials); none of the kit strings on main; options reported, no rewrite planned. F3: music has engine, model revision and MIT licence recorded in its generation log; the voice has a tool and model label but no model identifier, licence record or watermark measurement beyond prose; third-party screen permissions absent. F4: E1-E5 confirmed; E5 correct file alt-signedout/qa-transcription.json exists; observations O1 (alt line 23 cites the main decision list) and O2 (rebuildable wording) for the owner. F5: retained 1 match, 9 absent; complete reproducibility not claimable. F6: in-memory build changes 22 kit text files and both manifests (sizes unchanged), no media byte. DRIFT: iteration-4 no-edit constraint (superseded by owner), kit rebuild wording, voice licence evidence gap. Shadow Genome event recorded. Gate: .qor/gates/2026-12-03T0325-3a18dd/research-iter3.json.
+
+---
