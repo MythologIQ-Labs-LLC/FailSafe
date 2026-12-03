@@ -3228,3 +3228,25 @@ The session seal for PR #712 (#707 voice dependency isolation). The implementati
 
 ### Remediation Attempted
 None by the Judge, who may not edit source or governance. Required: point the glossary home at an existing tracked file (recorded as UNPLANNED in the seal entry), add the pre-existing ledger fixture token to .qor/secret-scanner-allowlist before staging, and re-run /qor-substantiate.
+
+## Failure Entry #337
+
+**Date**: 2026-12-03T16:54:23Z
+**Verdict ID**: RESEARCH research-brief-723-publication-scope (session 2026-12-03T1651-b6fe26; brief docs/research-brief-723-publication-scope-2026-12-03.md; ledger Entry #976, branch-local)
+**Failure Mode**: consent scope narrower than publication scope (approval binds the last commit; a branch-name push publishes the branch)
+
+### What Failed
+Draft PR #723 governed commit at 1ce100c4. Exact-file consent, staged-index ownership and #716 commit binding all held, yet `git push -u origin <branch>` published paths the operator never approved: an existing branch was reused on checkout fallback, and a fresh branch inherited unpublished local commits from HEAD. Reported by the owner on 2026-11-25 and reproduced on Git 2.55.0.windows.3 against a local bare remote.
+
+### Why It Failed
+- Every check bound the new commit to the HEAD read just before it, never that HEAD to the destination base.
+- The push named a mutable branch, not the immutable approved commit, and inherited push config (follow tags, submodule recursion).
+- The prompt named files and destination but not the base ref, base SHA or branch, so the operator could not see the published diff.
+
+### Pattern to Avoid
+- Bind consent to what leaves the machine: the base-relative published diff and the exact object pushed, not only the last local change.
+- Push an immutable SHA to a create-only ref; never push a branch name after a commit-level check.
+- A local remote-tracking ref is a claim, not proof of the remote; verify it against the remote after consent, before push and before the PR.
+
+### Remediation Attempted
+Native plan for PR #723 (exact-base, immutable-SHA, create-only publication guard inside commitPushOpenPr), pending /qor-audit.
