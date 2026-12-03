@@ -3274,3 +3274,24 @@ The L3 plan for the #723 exact-base, immutable-SHA, create-only publication guar
 
 ### Remediation Attempted
 None by the Judge (no plan or source edits). Required: amend the plan for V1-V4 and re-run /qor-audit.
+
+## Failure Entry #339
+
+**Date**: 2026-12-03T17:27:11Z
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 2 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter2.md; ledger Entry #980, branch-local)
+**Failure Mode**: SECURITY_STUB risk by test seam, and an allowlist that strips unvalidated values (coverage-gap)
+
+### What Failed
+Iteration 2 of the #723 publication-scope plan. It closed every iteration-1 ground, but the remediation itself introduced two unproven boundaries.
+
+### Why It Failed
+- To make a red baseline runnable, the plan added an environment switch that swaps the L3 guard for the old branch-name push. It placed the switch in a test fixture, but stated no prohibition and no check that production code or the shipped bundle never reads it.
+- The no-egress allowlist normalised argv by stripping whole option families (-c core.fsmonitor=*, -c filter.<d>.*=*) instead of their exact safe values, so the normaliser could hide the very program execution the pre-consent options exist to suppress.
+
+### Pattern to Avoid
+- Any seam that can disable or replace a security guard must come with a stated scope (test-only paths) and a test that scans production source and the packaged artifact for it.
+- An allowlist normaliser may only strip exact, known-safe tokens. Stripping a key with any value turns the allowlist back into a denylist for that key.
+- When a remediation adds mechanism (switches, matchers), audit the mechanism against the same boundary it was added to prove.
+
+### Remediation Attempted
+None by the Judge (no plan or source edits). Required: amend the plan for V1-V2 and re-run /qor-audit.
