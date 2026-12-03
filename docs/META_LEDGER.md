@@ -38687,3 +38687,29 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for the #736 Voice Pack custody reconciliation (plan iteration 5, audit PASS #1063 after the re-chain). Commits 036a6f23 (main ad94b9dd merged, the three owner-fixed blobs reproduced, branch-local #976-#983 re-chained after #1055 as #1056-#1063), d228d491 (public-only canonical publisher pin, LD2-LD4), edf06411 (transaction-acquired directory custody, five recovery states, LD14 afterCommit and LD15 duringFailure isolation, Section 4 splits, Windows junction coverage) and the records commit (FX1003 citations rebound, voice-pack.md threat boundary and recovery states, glossary terms transaction-acquired directory and canonical publisher pin, FEATURE_INDEX FX491/FX492 updated and FX1025-FX1026 added). TC1-TC28 red first (compile) and green; mutation reds M1-M9 as recorded, TC11 isolated by M9 rather than the identity revert (deviation 3). N16, N20-N22 addressed. No workflow file changed (owner item A1 not granted). Branch-local; local commits only. Not a seal, merge or release.
 
 ---
+
+### Entry #1065: SESSION SEAL - plan-v610-736-voice-pack-custody-reconciliation (iteration 5)
+
+**Timestamp**: 2026-12-03T19:17:15Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-03T1654-ce3125`
+**Risk Grade**: L3
+**Verdict**: PASS (Reality = Promise)
+**Entry ID**: `d6bb30b1da3c`
+**Plan**: `.failsafe/governance/plans/plan-v610-736-voice-pack-custody-reconciliation.md` (iteration 5, sha256 fe83deec4e523f3cbe76d68fe05a2c140ba28c707d77f639bf22d7c76cdb0bb8; audit PASS L3 #1063; implement #1064)
+**Target**: branch `fix/732-persist-signed-voice-activation` (draft PR #736), verified head fb9e341c (base main ad94b9dd, equal to current origin/main)
+**Report**: `.failsafe/governance/evidence/issue-736/SEAL.md` (Content Hash = SHA256, LF-normalized); admission record `.failsafe/governance/evidence/issue-736/MERGE-ADMISSION.md`
+**Gate**: `.qor/gates/2026-12-03T1654-ce3125/substantiate.json` (verdict PASS)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1
+**Feature Inventory**: Total: 813 / verified: 773 / unverified: 0 / n/a: 40
+**Newly unverified**: none (feature_index_verify --snapshot 2026-12-02T0439-1cb474 rc 0)
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `977c59528ebd740c131e11681b349f71a00e276a1971fcd6ddb94e3d3117d82d`
+**Previous Hash**: `dd8eddaa253aca0629bf3b0480a49ffd4695950b670e67d6d91f9a5c628cb896`
+**Chain Hash (Merkle seal)**: `b9267a9689f0feb77c6b5399a0a3f6e68e976c5137952f544e8e82138db98177`
+
+**Decision**: Independent L3 substantiation of the #736 Voice Pack custody reconciliation by a Judge that authored none of the plan, audits or implementation. Merge: the three LD1 blobs reproduce at 036a6f23 and from an independent merge-tree of d642913d and ad94b9dd; the merge differs from the automatic merge only in the five conflicted files; main is a byte prefix of the ledger and Shadow Genome; #1056-#1063 keep the #976-#983 bodies and the chain #1050-#1064 recomputes; Shadow Genome #383-#386 renumbering verified. Deviation 1 (four extra governance conflicts) accepted under Ledger coordination; deviation 4 (reportVoiceCleanupWarning for I2/I4) accepted as equivalent isolation; deviation 5 (verdict_reconcile comma) accepted, 0 findings once normalized. LD14/LD15: every post-commit swap step is under afterCommit, every failure-path step under duringFailure, installer post-commit outside the try, primary never replaced; the five recovery phrases match LD8, voice-pack.md and FX1025. Judge re-run: focused mocha 125 passing 1 pending, TC1-TC28 green; mutations M1-M9 reproduce. Deviation 3 ruled D4 satisfied (TC11 is behavioural and falsified by the M9 custody-state revert); record correction: at d642913d the TC11 scenario also rethrows the bare ENOENT, so M9's "d642913d unconditional rollback" label and the plan's "TC11 red against d642913d" are inaccurate. LD2-LD4: the canonical parser, release gate (0 archive reads on refusal), bundle, mirror and runtime parser refuse private, dual, leading, trailing, RSA and non-PEM input; the d642913d gate accepted all four non-canonical cases; no private key material added. test:node 1340/1322 pass/5 fail/13 skipped, failing set identical to main ad94b9dd on this host (dist-absent and planted-Python); offline bundle makes the dist cases pass. Lint 0 errors, +11 test-only no-var-requires accepted. build:package not required for the seal (exact-head CI runs it). Razor clean with E1-E3 in bounds; doc_integrity strict PASS; intent lock VERIFIED; verify-ledger post-anchor clean (boundary 382); ledger-fork rc 0; governance-health 8/8; publication boundary 698 equal to main, 0 added. No workflow path changed after d642913d except by the main merge. Version bump, CHANGELOG stamp and tag SKIP (no release). Open owner admission: A1 workflow content GO, A2 merge GO, A3 #732 stays open and #710 closes only if item 6 is accepted or waived. Pending: exact-head CI, the codex review round and the per-issue evidence comments. Branch-local; not merged or released.
+
+---
