@@ -5,6 +5,8 @@
  * exact blanking values (core.fsmonitor=false, and filter.<d>.clean=,
  * filter.<d>.process=, filter.<d>.required=false for drivers <d> the same run's
  * `config -z --name-only --get-regexp ^filter\.` named). Test-only.
+ * The status prefix requires `--ignore-submodules=all` (LD14), so a pre-consent
+ * status that could enter a submodule and run its own filters is a violation.
  */
 import type { GitRunner } from '../../extension/governedCommit';
 
@@ -26,7 +28,7 @@ export const PRE_CONSENT_PREFIXES: ReadonlyArray<ReadonlyArray<string>> = [
   CONFIG_LIST,
   ['rev-parse', '--is-inside-work-tree'],
   ['rev-parse', '--show-prefix'],
-  ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--'],
+  ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--ignore-submodules=all', '--'],
   ['ls-files', '-z', '--', ':(literal)*'],
   ['ls-files', '--stage', '-z', '--', ':(literal)*'],
   ['hash-object', '--no-filters', '--'],

@@ -47,6 +47,29 @@ function makeRacy(repo: string, rel: string, sameSizeText: string): void {
   fs.utimesSync(path.join(repo, rel), now, now);
 }
 
+// #723 LD14: submodule vendor/sub with a moved gitlink and a clean driver defined only in its own
+// config. Returns dirty(), which gives vendor/sub/a.txt a newer mtime so a status inside it re-reads it.
+function addSubmoduleWithLocalFilter(root: string, repo: string, marker: string): () => void {
+  const src = path.join(root, 'subsrc');
+  const sub = path.join(repo, 'vendor', 'sub');
+  const ident = (dir: string) => [['user.name', 'FailSafe test'], ['user.email', 'fixture@failsafe.invalid'],
+    ['commit.gpgsign', 'false'], ['core.autocrlf', 'false']].forEach(([k, v]) => git(dir, 'config', k, v));
+  git(root, 'init', '-q', '-b', 'main', 'subsrc');
+  ident(src);
+  write(src, 'a.txt', 'a\n');
+  write(src, '.gitattributes', 'a.txt filter=mark\n');
+  git(src, 'add', '-A');
+  git(src, 'commit', '-qm', 'submodule base');
+  git(repo, '-c', 'protocol.file.allow=always', 'submodule', 'add', '-q', src.replace(/\\/g, '/'), 'vendor/sub');
+  git(repo, 'commit', '-qm', 'add submodule');
+  ident(sub);
+  git(sub, 'commit', '-q', '--allow-empty', '-m', 'move the gitlink');
+  git(sub, 'config', 'filter.mark.clean', markerCommand(root, marker) + ' clean');
+  const dirty = () => { const f = path.join(sub, 'a.txt'), t = new Date(fs.statSync(f).mtimeMs + 60e3); fs.utimesSync(f, t, t); };
+  dirty();
+  return dirty;
+}
+
 function offerDeps(repo: string, prompts: string[], answer: boolean) {
   return {
     workspaceRoot: repo, git: defaultGitRunner,
@@ -171,5 +194,53 @@ suite('#719 D1-D5 pre-consent discovery, real Git', () => {
     assert.ok(prompts[0].endsWith(`Exact changed files to commit (2):\n${line('a.md')}\n${line('b.md')}`), prompts[0]);
     assert.equal(r.step, 'committed', JSON.stringify(r));
     assert.equal(git(repo, 'show', '--format=', '--name-only', 'HEAD'), 'a.md\nb.md');
+  });
+
+  // #723 LD14: the pre-consent manifest never enters a submodule; a gitlink is excluded, never offered.
+  test('D6: a directory containing a submodule lists only its own new file and runs no submodule filter', async () => {
+    const marker = path.join(root, 'marker.txt');
+    const dirty = addSubmoduleWithLocalFilter(root, repo, marker);
+    const own = spawnSync('git', ['config', '--name-only', '--get-regexp', '^filter\\.mark\\.'], { cwd: repo });
+    assert.equal(own.status, 1, 'precondition: the driver exists only in the submodule');
+    const unguarded = spawnSync('git', ['--no-optional-locks', '-c', 'core.fsmonitor=false', 'status', '--porcelain=v1',
+      '-z', '--untracked-files=all', '--', ':(literal)vendor/'], { cwd: repo, encoding: 'utf8' });
+    assert.equal(unguarded.stdout, ' M vendor/sub\0', 'precondition: the moved gitlink is reported');
+    assert.ok(fs.existsSync(marker), 'precondition: the status without the flag runs the submodule filter');
+    fs.rmSync(marker);
+    write(repo, 'vendor/new.txt', 'n\n');
+    const index = sha(path.join(repo, '.git', 'index'));
+    for (const selector of ['vendor', 'vendor/']) {
+      dirty();
+      const snap = await snapshotExactSelection(defaultGitRunner, repo, [selector]);
+      assert.equal(fs.existsSync(marker), false, `no submodule filter before consent (${selector})`);
+      assert.equal(snap.ok, true, JSON.stringify(snap));
+      const files = snap.ok ? snap.selection.files.map(f => [f.path, f.state]) : [];
+      assert.deepEqual(files, [['vendor/new.txt', '??']], selector);
+      assert.equal(sha(path.join(repo, '.git', 'index')), index, `index unchanged (${selector})`);
+    }
+  });
+
+  test('D7: selecting the submodule refuses before the prompt; its parent directory offers only the new file', async () => {
+    const marker = path.join(root, 'marker.txt');
+    const dirty = addSubmoduleWithLocalFilter(root, repo, marker);
+    const head = git(repo, 'rev-parse', 'HEAD');
+    const gitlink = git(repo, 'ls-files', '--stage', '--', 'vendor/sub');
+    const prompts: string[] = [];
+    const r = await runGovernedCommitFlow('organize', ['vendor/sub'], ['vendor/sub'], offerDeps(repo, prompts, true));
+    assert.equal(fs.existsSync(marker), false, 'no submodule filter before consent');
+    assert.equal(r.step, 'noop', JSON.stringify(r));
+    assert.match((r as { warning?: string }).warning ?? '', /no verifiable changed files/);
+    assert.equal(prompts.length, 0, 'confirm is never called');
+    assert.equal(git(repo, 'rev-parse', 'HEAD'), head);
+    assert.equal(git(repo, 'ls-files', '--stage', '--', 'vendor/sub'), gitlink);
+    write(repo, 'vendor/new.txt', 'n\n');
+    dirty();
+    const declined = await runGovernedCommitFlow('organize', ['vendor'], ['vendor'], offerDeps(repo, prompts, false));
+    assert.equal(fs.existsSync(marker), false, 'no submodule filter before the parent prompt');
+    assert.equal(declined.step, 'declined', JSON.stringify(declined));
+    const blob = git(repo, 'hash-object', '--no-filters', 'vendor/new.txt').slice(0, 12);
+    const fileLines = prompts[0].split('\n').filter(l => l.startsWith(' \u2022 '));
+    assert.deepEqual(fileLines, [` \u2022 vendor/new.txt (??, 100644, blob ${blob})`]);
+    assert.equal(prompts[0].split('\n').some(l => l.includes('vendor/sub')), false, 'no gitlink line');
   });
 });

@@ -125,11 +125,12 @@ export async function snapshotExactSelection(
   const selectors = await Promise.all(requested.map(async p =>
     await requiresExactSelection(git, cwd, p) && !p.endsWith('/') ? p + '/' : p));
   // Git status can execute core.fsmonitor or filters, or write the index, before
-  // the owner approves anything. Command-scoped options prevent all three.
+  // the owner approves anything. Command-scoped options prevent all three, and
+  // --ignore-submodules=all keeps status out of submodules and their own filters.
   const guard = await preConsentGitOptions(git, cwd);
   if (!guard) return refuse('Git filter configuration could not be verified');
   const status = await git([
-    ...guard, 'status', '--porcelain=v1', '-z', '--untracked-files=all', '--',
+    ...guard, 'status', '--porcelain=v1', '-z', '--untracked-files=all', '--ignore-submodules=all', '--',
     ...selectors.map(p => ':(literal)' + p),
   ], cwd);
   if (status.code !== 0 || status.stdout.length > MAX_STATUS_BYTES ||

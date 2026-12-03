@@ -145,13 +145,15 @@ suite('#723 governed commit publication through the flow (real Git)', () => {
 
   test('F8: the allowlist rejects program-running options and accepts the recorded F2 log', async () => {
     const config = (stdout: string): RecordedCall => ({ args: ['config', '-z', '--name-only', '--get-regexp', '^filter\\.'], stdout });
-    const status = ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--'];
+    const status = ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--ignore-submodules=all', '--'];
     const cases: Array<[string, RecordedCall[]]> = [
       ['a', [config(''), { args: ['-c', 'core.fsmonitor=/tmp/x', ...status], stdout: '' }]],
       ['b', [config('filter.evil.clean\0'), { args: ['-c', 'filter.evil.clean=/tmp/x', ...status], stdout: '' }]],
       ['c', [config('filter.evil.clean\0'), { args: ['-c', 'filter.other.clean=', ...status], stdout: '' }]],
       ['d', [config(''), { args: ['-c', 'core.hooksPath=/tmp', 'ls-files', '-z', '--', ':(literal)a.md'], stdout: '' }]],
       ['e', [config(''), { args: ['remote', 'show', 'origin'], stdout: '' }]],
+      // (f) LD14: a status that can enter a submodule (no --ignore-submodules=all) is off the allowlist.
+      ['f', [config(''), { args: ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--', ':(literal)a/'], stdout: '' }]],
     ];
     for (const [label, log] of cases) assert.equal(preConsentViolations(log).length, 1, label);
     const run = await runFlow(false);
