@@ -1,0 +1,84 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-02T0439-1cb474",
+  "ts": "2026-12-02T04:51:21Z",
+  "plan_path": ".failsafe/governance/plans/plan-v610-682-mcp-admission.md",
+  "phases": [
+    "shared host correction"
+  ],
+  "open_questions": [],
+  "doc_tier": "standard",
+  "terms": [
+    {
+      "term": "admitted MCP session",
+      "home": "FailSafe/extension/src/integrations/mcp/McpClientHost.ts"
+    }
+  ],
+  "change_class": "feature",
+  "originating_remediation": "FailSafe #682 shared MCP admission correction (program plan LD25/LD26; split from the #668 pilot)",
+  "boundaries": {
+    "limitations": [
+      "a deadline or abort stops FailSafe waiting and discards the result",
+      "it does not prove the server stopped work it already started",
+      "strict discovery reads one `tools/list` page and refuses any `nextCursor` rather than paginating (enough for the first strict consumer, which declares few tools)",
+      "the legacy discovery behaviour of Bicameral and Open Design (a failed `tools/list` leaves them connected with no capabilities) is kept because their contracts permit it",
+      "real-SDK evidence uses a local stdio fixture server, not a third-party server"
+    ],
+    "non_goals": [
+      "any Qortara adapter, status pilot activation, routing, provider interface or hosted transport (the #463 PR-3 plan and the prospective #682 pilot plan)",
+      "the program plan's LD25 (c) remote transport option",
+      "catalog pins and schema digests against a reviewed contract (program LD26, PR-3)",
+      "widening any consumer allowlist or restoring an Open Design write approval path (#481)",
+      "changing Bicameral or Open Design public APIs",
+      "release, signing or packaging changes (the PR-1 release block stays)"
+    ],
+    "exclusions": []
+  },
+  "feature_inventory_touches": [
+    {
+      "entry_id": "FX800",
+      "operation": "MODIFIED",
+      "test_path": "src/test/integrations/mcp/McpClientHost.test.ts",
+      "test_descriptor": "the host publishes a session only after connect, discovery, protocol capture and assertion succeed for the current generation; case 13 sees the private admission argument and empty public capabilities while pending"
+    },
+    {
+      "entry_id": "FX806",
+      "operation": "MODIFIED",
+      "test_path": "src/test/integrations/open-design/OpenDesignMcpClient.test.ts",
+      "test_descriptor": "both `create_artifact` entry points reject with `WRITE_TOOL_NOT_APPROVED` and make zero transport calls, with or without a claimed approval argument"
+    },
+    {
+      "entry_id": "NEW (MCP admission safety)",
+      "operation": "NEW",
+      "test_path": "src/test/integrations/mcp/McpClientHost.admission.test.ts",
+      "test_descriptor": "atomic admission, generation-owned teardown, strict discovery refusal, bounded and generation-checked calls (A1-A16, QST-28..34, QST-36)"
+    },
+    {
+      "entry_id": "NEW (MCP real-SDK lifecycle)",
+      "operation": "NEW",
+      "test_path": "src/test/integrations/mcp/McpClientHost.sdkStdio.test.ts",
+      "test_descriptor": "against the locked SDK and a stdio fixture server: protocol capture, chained close, timeout, abort and strict discovery refusal (QST-35)"
+    }
+  ],
+  "ci_commands": [
+    "`npm run compile` (in `FailSafe/extension`)",
+    "`npm run lint`",
+    "`npm test` (vscode-test) - FX800, admission, real-SDK, Bicameral and Open Design suites",
+    "`npm run test:node` (includes FX1003 `integration-contracts.test.cjs` for the re-anchored citations)",
+    "`npm run test:runner-coverage`",
+    "exact-head CI on the #682 PR",
+    "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-682-mcp-admission.md`"
+  ],
+  "iteration": 2,
+  "source_revision": "37729c0b1d81adac8501b9b9eed4194c4cc32f78",
+  "plan_sha256": "4b9dd2a5e0d16be6b7ef3bfccc2656e1db649947ef5a83cd07b4538467a50fcb",
+  "supersedes_plan_sha256": "68fb3fed9095218cb222f854ff3f7558ed047009e422db5370e190b79ef35772",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-02T04:51:21Z"
+  }
+}

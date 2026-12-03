@@ -1,0 +1,93 @@
+{
+  "phase": "plan",
+  "session_id": "2026-11-29T1625-7fd869",
+  "ts": "2026-12-02T02:02:55Z",
+  "plan_path": ".failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md",
+  "phases": [
+    "Runtime build, launchers, packaging, validation, license, SBOM, probe, release block"
+  ],
+  "open_questions": [],
+  "doc_tier": "standard",
+  "terms": [
+    {
+      "term": "embedded governance runtime",
+      "home": "docs/ARCHITECTURE_PLAN.md"
+    },
+    {
+      "term": "runtime lock",
+      "home": "FailSafe/extension/scripts/embedded-runtime/runtime-lock.json"
+    },
+    {
+      "term": "runtime integrity manifest",
+      "home": "FailSafe/extension/scripts/embedded-runtime/runtime-manifest.cjs"
+    }
+  ],
+  "change_class": "feature",
+  "originating_remediation": "FailSafe #463 (program plan iteration 6 split, owner decision 10)",
+  "boundaries": {
+    "limitations": [
+      "runtime built, validated and probed; no extension code uses it until PR-2; no release ships it (owner decision 9)",
+      "reviewed stdlib allowlist verified per target on its runner; an unprobed path importing an omitted module fails",
+      "Windows launcher stub accepts at most 64 KiB after its zip; later signing must respect it",
+      "POSIX modes verified only on POSIX hosts and in POSIX VSIX entries",
+      "glossary entries in qor/references/glossary.md (LD20); system doc tier not satisfiable in this repo (owner decision 15)",
+      "Windows probe and test:node evidence reused from runs 46471074706 and 46471074112 at code identical to the candidate (LD22, owner decision 19)"
+    ],
+    "non_goals": [
+      "extension runtime changes (PR-2)",
+      "skill exposure (PR-2)",
+      "provider interface (PR-3)",
+      "qualification records and docs (PR-4)",
+      "signing and release qualification gate (release-integration plan)",
+      "modifying Qor-logic upstream or editing the frozen wheel's code (one owner-approved omission)",
+      "raising the 30 MiB ceiling",
+      "initiating a release"
+    ],
+    "exclusions": []
+  },
+  "feature_inventory_touches": [
+    {
+      "entry_id": "FX974",
+      "operation": "MODIFIED",
+      "test_path": "src/test/scripts/releaseWorkflow.test.cjs",
+      "test_descriptor": "no release set containing the embedded runtime is uploaded, published or attached; verifySet unchanged; qualification_only skips only the rehearsal published lookup (T1.25)"
+    },
+    {
+      "entry_id": "FX950",
+      "operation": "MODIFIED",
+      "test_path": "src/test/scripts/packageAllTargetsRuntime.test.ts",
+      "test_descriptor": "default packager passes --with-runtime, default validator --require-runtime, targets.json records manifest digest and sizes (T1.22)"
+    },
+    {
+      "entry_id": "FX911",
+      "operation": "MODIFIED",
+      "test_path": "src/test/scripts/validateVsixRuntime.test.cjs",
+      "test_descriptor": "hygiene gate checks a present runtime and leaves runtime-less VSIXs as today"
+    }
+  ],
+  "ci_commands": [
+    "`npm run compile` (in `FailSafe/extension`)",
+    "`npm run test:node` - fixture-only cases",
+    "`npm test` (vscode-test) - includes `packageAllTargetsRuntime.test.ts` (T1.22, T1.24) and `packageAllTargets.test.ts`",
+    "`node scripts/package-target.cjs win32-x64 --with-runtime --out <tmp>/failsafe-win32-x64.vsix` then `node scripts/validate-vsix.cjs <tmp>/failsafe-win32-x64.vsix --require-runtime` - development host, twice for the reproduction check, VSIX sha256 recorded with the head commit",
+    "`node scripts/embedded-runtime/probe-runtime.cjs <vsix>` - all 13 steps on every hosted leg of run 46471074706 (LD22); once on the development host, recorded as the Smart App Control result",
+    "`npm run test:all` in run 46471074112 (LD22); `npm run test:node` once on the development host, recorded as the Smart App Control result; `git diff --name-only 39042745 <sealed head>` at the seal (code identity, LD22); the exact-head CI run after the final push",
+    "`doc_integrity.run_all_checks_from_plan(..., strict=True)` at `standard` (seal Step 4.7)",
+    "`node scripts/package-target.cjs linux-x64 --out <tmp>/plain.vsix` then `node scripts/validate-vsix.cjs <tmp>/plain.vsix` - per-PR path unchanged",
+    "`native-vsix-qualification.yml` - owner-dispatched only, at a head code-identical to the PR head (run 46471074706, LD22; `-f qualification_only=true` while the branch version is already published, owner decision 12); not repeated while the code is unchanged",
+    "actionlint (the owner-approved pinned, checksum-verified scratchpad binary) on `native-vsix-qualification.yml` and `release.yml`",
+    "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-pr1-embedded-runtime.md`"
+  ],
+  "iteration": 22,
+  "supersedes_plan_sha256": "aad04b9907a056cb074af966803d92be36f3f3d734df2cd54551fc606b7cfbdf",
+  "source_revision": "5d7e7ad7bc35d55f14e0cf40f8fc0ebb0e9fe5f2",
+  "plan_sha256": "d19675709fdff4ebd811ea25aa86efe16743f7d77acc7bc2144300bb9cecea76",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-02T02:02:55Z"
+  }
+}

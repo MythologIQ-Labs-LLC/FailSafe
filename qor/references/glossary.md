@@ -108,7 +108,7 @@ definition: |
   (inspects 0 sessions and prints "completeness is unverified, not confirmed" before exiting 0), secret_scanner
   --staged (0 staged bytes), governance-index --cross-check-ledger (0 bytes of output on both pass and fail),
   and the post-anchor ledger fork guard (only reachable when the forked entry is the ledger's high-water mark).
-home: .failsafe/governance/RESEARCH_BRIEF_qor169-alignment-2026-09-03.md
+home: docs/SYSTEM_STATE.md
 introduced_in_plan: plan-qor169-sprint1-seal-unblock
 referenced_by:
   - docs/FEATURE_INDEX.md
@@ -338,6 +338,8 @@ introduced_in_plan: plan-475-isolated-agent-runs
 referenced_by:
   - docs/FEATURE_INDEX.md
   - FailSafe/extension/src/integrations/agent-cli/README.md
+```
+
 ## Sentry import outcome
 
 ```yaml
@@ -354,4 +356,56 @@ introduced_in_plan: plan-478-sentry-import-completion
 referenced_by:
   - docs/FEATURE_INDEX.md
   - FailSafe/extension/src/integrations/sentry/README.md
+```
+
+```yaml
+term: embedded governance runtime
+definition: |
+  The trimmed, per-target Qor-logic 0.176.1 interpreter tree (python-build-standalone CPython 3.11.18,
+  a reviewed standard-library allowlist, the pinned wheels and two launchers) that FailSafe packages under
+  `runtime/` in a platform VSIX. The build reproduces it from the runtime lock without executing the target
+  interpreter; VSIX validation and the 13-step runtime probe compare the packaged tree with its runtime
+  integrity manifest. No release ships it until the release-integration plan signs it (#463, owner decision 9).
+home: docs/ARCHITECTURE_PLAN.md
+introduced_in_plan: plan-v610-463-pr1-embedded-runtime
+referenced_by:
+  - FailSafe/extension/THIRD_PARTY_NOTICES.md
+```
+
+```yaml
+term: runtime lock
+definition: |
+  `scripts/embedded-runtime/runtime-lock.json`: the committed pin set for the embedded governance runtime.
+  It records every input's URL and sha256 (interpreter archives, wheels, sdist, launcher stubs), the sha256 of
+  each checkout-sourced input, and the expected runtime integrity manifest digest for each of the 8 targets,
+  so a build that does not reproduce a digest fails closed.
+home: FailSafe/extension/scripts/embedded-runtime/runtime-lock.json
+introduced_in_plan: plan-v610-463-pr1-embedded-runtime
+referenced_by:
+  - docs/ARCHITECTURE_PLAN.md
+```
+
+```yaml
+term: runtime integrity manifest
+definition: |
+  `runtime/MANIFEST.json` inside a platform VSIX: `target`, `python`, `qorLogic`, `signed` (false) and
+  `files`, the sorted list of every runtime file with its path, size, sha256 and normalized mode (0755 or
+  0644). VSIX validation and the runtime probe compare the packaged tree with it exactly; the runtime lock
+  pins the sha256 of its bytes.
+home: FailSafe/extension/scripts/embedded-runtime/runtime-manifest.cjs
+introduced_in_plan: plan-v610-463-pr1-embedded-runtime
+referenced_by:
+  - docs/ARCHITECTURE_PLAN.md
+```
+
+```yaml
+term: admitted MCP session
+definition: |
+  An MCP stdio session that McpClientHost has published: connect, tool discovery, negotiated protocol capture
+  and the optional postConnectAssertion all succeeded for the current generation. Only an admitted session is
+  visible to isConnected, getCapabilities and callRaw; a pending, failed or superseded session is never seen.
+home: FailSafe/extension/src/integrations/mcp/McpClientHost.ts
+introduced_in_plan: plan-v610-682-mcp-admission
+referenced_by:
+  - FailSafe/extension/src/integrations/mcp/README.md
 ```

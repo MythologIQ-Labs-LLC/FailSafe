@@ -1,0 +1,23 @@
+{
+  "phase": "audit",
+  "session_id": "2026-11-29T0214-0294e7",
+  "ts": "2026-11-29T02:25:08Z",
+  "target": ".failsafe/governance/plans/plan-731-g4-modular-record-publication.md",
+  "target_content_hash": "4495233d132f322bde858c34b0a5798dc9bc7eed5de315c34b17fa1c61cb7a05",
+  "verdict": "VETO",
+  "report_path": ".failsafe/governance/evidence/issue-660/AUDIT-PLAN-iter1.md",
+  "risk_grade": "L3",
+  "findings_categories": [
+    "razor-overage",
+    "infrastructure-mismatch",
+    "specification-drift"
+  ],
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "veto",
+    "ts": "2026-11-29T02:26:59Z"
+  }
+}

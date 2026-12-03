@@ -18,33 +18,33 @@ const { noticeImprint } = require("./notices.cjs");
 const { SCHEMA, transitionImprint } = require("./transition.cjs");
 
 /** Request a granted RFC 3161 token for `imprintHex`; returns its bytes. */
-async function requestToken(imprintHex, tsa, stageDir) {
+async function requestToken(imprintHex, tsa, stageDir, markStageFile, assertStage = () => {}) {
   const bin = ts.requireOpenssl();
   const tsq = path.join(stageDir, "request.tsq");
   const tsr = path.join(stageDir, "reply.tsr");
+  // Reserved TSA temp names are not permission to overwrite foreign evidence.
+  // Register each exclusive create before invoking OpenSSL or awaiting the TSA.
+  assertStage();
+  const queryFd = fs.openSync(tsq, "wx", 0o600);
+  try { if (markStageFile) markStageFile("request.tsq", queryFd); }
+  finally { fs.closeSync(queryFd); }
+  assertStage();
   ts.buildQuery(bin, imprintHex, tsq);
+  assertStage();
   const bytes = await tsa.request(fs.readFileSync(tsq));
   if (!bytes || bytes.length === 0) throw block("TSA_OFFLINE", "the TSA returned no token");
-  fs.writeFileSync(tsr, bytes);
+  assertStage();
+  const replyFd = fs.openSync(tsr, "wx", 0o600);
+  try {
+    if (markStageFile) markStageFile("reply.tsr", replyFd);
+    fs.writeFileSync(replyFd, bytes);
+  } finally { fs.closeSync(replyFd); }
+  assertStage();
   if (!ts.tokenInfo(bin, tsr).granted) throw block("TSA_REJECTED", "the TSA did not grant the request");
   return bytes;
 }
 
-/** Write `files` ({ rel: bytes }) under repoRoot only if none exists yet, after `make` succeeds. */
-async function writeNew(repoRoot, rels, make) {
-  for (const rel of rels) if (fs.existsSync(path.join(repoRoot, rel))) throw refuse("RECORD_EXISTS", `${rel} already exists; records are never replaced`);
-  const stage = fs.mkdtempSync(path.join(path.dirname(path.join(repoRoot, layout.REGISTRY_PATH)), ".g4-stage-"));
-  try {
-    const out = await make(stage);
-    for (const [rel, bytes] of Object.entries(out)) {
-      fs.mkdirSync(path.dirname(path.join(repoRoot, rel)), { recursive: true });
-      fs.writeFileSync(path.join(repoRoot, rel), bytes);
-    }
-    return Object.keys(out);
-  } finally {
-    fs.rmSync(stage, { recursive: true, force: true });
-  }
-}
+const { writeNew } = require("./record-transaction.cjs");
 
 /** Timestamp the registry version committed at `commit` (default HEAD). */
 async function stampRegistry({ repoRoot, tsa, commit = "HEAD" }) {
@@ -52,7 +52,7 @@ async function stampRegistry({ repoRoot, tsa, commit = "HEAD" }) {
   const { version } = registry.parse(bytes);
   if (version < 2) throw refuse("REGISTRY_UNCHANGED", "registry version 1 needs no notice token");
   const rel = layout.noticeTokenPath(version);
-  return writeNew(repoRoot, [rel], async (stage) => ({ [rel]: await requestToken(noticeImprint(bytes), tsa, stage) }));
+  return writeNew(repoRoot, [rel], async (stage, markStageFile, assertStage) => ({ [rel]: await requestToken(noticeImprint(bytes), tsa, stage, markStageFile, assertStage) }));
 }
 
 /**
@@ -71,11 +71,11 @@ async function writeTransition({ repoRoot, kind, fromFingerprint, toFingerprint,
   const signatureBytes = signer.sign(recordBytes);
   if (!verifySignature(recordBytes, signatureBytes, loadCertificate(signer.certificateDer))) throw refuse("SIGNATURE_INVALID", "signer output does not verify");
   const p = layout.transitionPaths(fromFingerprint);
-  return writeNew(repoRoot, [p.record, p.signature, p.token], async (stage) => ({
+  return writeNew(repoRoot, [p.record, p.signature, p.token], async (stage, markStageFile, assertStage) => ({
     [p.record]: recordBytes,
     [p.signature]: signatureBytes,
-    [p.token]: await requestToken(transitionImprint(recordBytes, signatureBytes), tsa, stage),
+    [p.token]: await requestToken(transitionImprint(recordBytes, signatureBytes), tsa, stage, markStageFile, assertStage),
   }));
 }
 
-module.exports = { requestToken, stampRegistry, writeTransition };
+module.exports = { requestToken, stampRegistry, writeTransition, writeNew };

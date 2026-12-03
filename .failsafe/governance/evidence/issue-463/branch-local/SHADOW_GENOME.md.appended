@@ -1,0 +1,22 @@
+
+## Failure Entry #349
+
+**Date**: 2026-11-26T07:47:17Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 1 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter1.md; ledger Entry #1001)
+**Failure Mode**: COMPLEXITY_VIOLATION (properties of the frozen package and host tooling assumed rather than exercised: guardrail patterns, child-process isolation, launcher argument parsing, transport type)
+
+### What Failed
+The plan asserted that a build rule mirrors "the workflow's four patterns" (the workflow has six), and it never ran the rule over the frozen wheel's own file list, where `qor/scripts/configure_pypi_environment.py` matches `.env`. It asserted that every spawn uses `-I -B`, but the frozen `qor/cli.py:286` re-spawns `sys.executable -m` without flags, so a workspace cwd hijacks `qor-logic scripts`, and child bytecode writes break the runtime integrity check. It put a `.cmd` launcher on PATH that is injectable through a quote-and-ampersand argument, and it routed a remote adapter through a stdio-only MCP host. It also deleted modules whose callers and contract-doc citations were left to a later PR, and it mis-keyed five Feature Inventory rows.
+
+### Why It Failed
+The evidence was gathered for the facts the plan wanted (digests, line citations, import closure size). The interactions that decide feasibility and security were not tried: the real wheel through the real rule, a grandchild process from a hostile cwd, the launcher under CreateProcess quoting, and the transport class the adapter would actually use.
+
+### Pattern to Avoid
+- When a plan mirrors an external rule, copy the full rule from source and run the planned inputs (including frozen third-party content) through it before claiming compatibility.
+- An isolation flag on the parent does not reach children that re-spawn `sys.executable`. Isolation must be inherited (environment) and tested on a grandchild.
+- Never put a `.cmd` or `.bat` file on PATH as an argument-forwarding launcher without a metacharacter-safe design and an injection test.
+- When deleting a module, grep all callers, tests, contract docs and citation tests in the same PR that deletes it.
+- Key Feature Inventory rows by reading FEATURE_INDEX, not from memory.
+
+### Remediation Attempted
+None by the Judge, who may not edit source or the plan. Required: amend the plan for V1-V10 (with owner decisions for V1, V7 and V9), then re-run /qor-audit as iteration 2.
