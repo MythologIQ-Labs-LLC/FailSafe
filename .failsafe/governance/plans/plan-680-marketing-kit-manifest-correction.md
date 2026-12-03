@@ -3,7 +3,7 @@
 **change_class**: governance
 **doc_tier**: minimal
 **doc_tier_rationale**: docs and media package only; no product code, no new terms, no contracted behaviour
-**iteration**: 6
+**iteration**: 7
 **Risk Grade**: L2 (no runtime code; changes public text and integrity manifests of a published media package, and classifies publication-boundary findings that a reviewer must accept)
 **Version disposition**: version-not-applicable, unchanged from iteration 4. Under the installed `/qor-substantiate` (Qor-logic 0.176.1) with `change_class: governance`:
 - the skill itself skips Step 7.5 (bump) and Step 9.5.5 (tag);
@@ -12,16 +12,16 @@
 No version file, CHANGELOG, tag or release changes.
 **Baseline**:
 - Sealed head `8494bb1cdf85916f708fb889dac4606401a0a318`: branch `feat/673-v6013-marketing-kit`, worktree `.failsafe/worktrees/pr680`, PR #680 draft, 13/13 required checks SUCCESS.
-- Commits since the seal: research `f8d8b720`, iteration 5 `fe69aea3`, audit VETO `a1a95479`.
+- Commits since the seal: research `f8d8b720`, iteration 5 `fe69aea3`, audit VETO `a1a95479`, iteration 6 `e9cf015f`, audit VETO `29c3aadf`.
 - `origin/main` = `ad94b9dd5ee299eb05659f19a678dacb918e5ea9`, already merged into the head (`0650cbe2`).
-- Ledger tip: #1064 (iteration-5 VETO), chain `1e85d5597a4c404f6cc4376c889ee520e9e50b78a69db19a2d388cd2d141dd86`.
+- Ledger tip: #1065 (iteration-6 VETO), chain `33442533979ea4ca3fc1fafe842ccfddfff1b4ca5ff9a93419b814917bb105e4`.
 **Issues**: #673 (media), PR #680
-**Source of the remediation**: owner HOLD directive, 2026-12-03 (chat), recorded verbatim under Owner decisions; audit #1064 required actions 1-6.
+**Source of the remediation**: owner HOLD directive, 2026-12-03 (chat), recorded verbatim under Owner decisions; audit #1064 required actions 1-6; audit #1065 required actions 1-3.
 **Research phase**: `/qor-research` ran to its contract on 2026-12-03:
 - brief `docs/research-brief-680-remediation-2026-12-03.md`, content hash `2cbfff895148d3b9078579c845bc6c4db95b1a647ee712e6192bd4568adf1ce8` (LF, CR stripped);
 - META_LEDGER #1063 RESEARCH BRIEF, chain hash `f9bea90059156b9470258f63459bc78716cf8bf5cf89495381da502ab60f9c00`;
 - gate `.qor/gates/2026-12-03T0325-3a18dd/research-iter3.json`, also `research.json`.
-Iteration 6 adds no new research question: every new fact below was measured from the same base blobs.
+Iterations 6 and 7 add no new research question: every new fact below was measured from the same base blobs.
 
 ## Iteration history
 
@@ -33,6 +33,11 @@ Iteration 6 adds no new research question: every new fact below was measured fro
   - **V4** (unsupported licence and watermark claims left unqualified) -> LD2 P6, P7, A9 and A10 qualify "(Apache-2.0)" and "AI watermark on" in both PROVENANCE files. `RIGHTS-BASIS.md` moves to Phase 1 because the qualified text cites it.
   - **K5 rationale** -> corrected in LD7. Doctrine line 76 grants the exception by path; this line is kept by analogy to the legally-required-text rationale (doctrine lines 73-74).
   - **Notes** -> O1 is folded in (LD2 A8). The stale `<user>` sentence at `alt-signedout/PROVENANCE.md` line 48 is reworded (LD2 A11). The CI command text names the identity rule.
+- **Iteration 6** (`.failsafe/governance/evidence/issue-673/plan-iter6.md`, byte-identical, sha256 `7446fc8911ef6b5e9c946c1931f650fab5c9afb2889fdfad0a66a7c8d14fa0c6`) was vetoed by audit #1065. Report: `.failsafe/governance/evidence/issue-673/AUDIT-PLAN-iter6.md`. The auditor reproduced every pinned value, the identity rule (non-vacuous both ways) and the count of 733, and closed V1-V4. Disposition:
+  - **V5** (note N said "Nothing else in those files changed", which is false at the planned head) -> LD2 N is rewritten. It now names the 18 placeholder-only files (LD1 rows 5-22), says the placeholders are their only change, names the three rig lines that keep an absolute path, and points every other text change to `KIT-REMEDIATION-ITER7.md`. The Phase 1 contents of that file now list every LD2 edit.
+  - **Literal-truth pass** -> LD16 checks every sentence the plan inserts into or rewrites in published text against the planned bytes, and records the result. Three more corrections came out of it: T1 said that size and SHA-256 "also appear" in the full manifest, which carries digests only (now: "the SHA-256 also appears"); M1 and M2 in `docs/marketing/README.md` spoke for every release folder and all scripts (now scoped to v6.0.13 and to scripts that contain placeholders); and N and M1 now say such scripts "work" only after substitution.
+  - **Non-veto items** -> the Phase 1 unit test now expects four negations, and the LD1 note on reproduced rows is corrected.
+  - Re-pinned: LD1 rows 3, 4, 24, 26, 27 and 28, and LD4.
 - **Research correction (carried from iteration 5)**: the brief, the research gate and the #1063 Shadow Genome event expect 734. The correct figure is 733, because writing a plan gate replaces the `plan.json` singleton and removes one finding. The brief and gate are hash-bound and are not edited.
 
 ## Open Questions
@@ -49,7 +54,7 @@ None blocking the audit. Owner inputs are listed under Owner-only items; each ph
    5. Recalculate affected manifests, re-plan, independently audit, substantiate and qualify the resulting exact head.
    6. Supply the two final films for owner watch-and-listen acceptance.
    No merge authorization is implied.
-2. The design follows the directive, the research brief and the coordinator's iteration-6 instruction, which folds V1-V4, O1 and the line-48 wording into scope. No history rewrite is planned, and the disclosure goes only into the descriptions.
+2. The design follows the directive, the research brief and the coordinator's iteration-6 and iteration-7 instructions, which fold V1-V5, O1, the line-48 wording and the literal-truth pass into scope. No history rewrite is planned, and the disclosure goes only into the descriptions.
 
 ## Recon (read-only, at `8494bb1c` unless stated)
 
@@ -60,7 +65,7 @@ None blocking the audit. Owner inputs are listed under Owner-only items; each ph
   - `grep -nE '^_CARVE_OUT_PREFIXES' <installed lint>` -> `64:_CARVE_OUT_PREFIXES = ("qor/vendor/",)`;
   - in the installed doctrine (`doctrine-publication-boundary.md`, Qor-logic 0.176.1 package, sha256 `d3ffa8d4c7bf37b8386bf134eded65036bf68e1e1d9033893fb69e9dce96fe55`): line 18 `or a synthetic fixture identifier.`, line 24 `- local paths that reveal an outside workspace or repository;`, line 31 `References to Qor-logic itself are permitted.`, lines 73-74 (standing exceptions exist "because the text is legally required and is not this project's to rewrite"), line 76 (the vendor-tree exception, granted by path);
   - `git remote get-url origin` names the FailSafe repository of the same organisation.
-- **Identity rule, measured** (scratchpad `identity6.py`, sha256 recorded in the evidence) at `a1a95479` against `ad94b9dd`:
+- **Identity rule, measured** (scratchpad `identity6.py`, sha256 recorded in the evidence) at `e9cf015f` against `ad94b9dd`:
   - modified files: the (file, message) multisets are equal for all 7 (`docs/META_LEDGER.md` 26, `docs/SHADOW_GENOME.md` 4, `docs/SYSTEM_STATE.md` 4, the other four 0);
   - added files: 94 findings (the 95 rows less row 25).
 - **History exposure** (brief F2): every string is public on `refs/pull/680/head` and the PR branch. The kit strings, including the E4 initials, are also on `refs/pull/678/head` and `refs/heads/media/673-v6.0.13-marketing-kit`. None of the kit strings is on main. The repository is public.
@@ -79,7 +84,7 @@ None blocking the audit. Owner inputs are listed under Owner-only items; each ph
   - Music: engine, model revision and `"license": "MIT License"` at `source/music/music-generation-log-redacted.json` lines 26-29 and 149-152.
   - Voice: only the model label (`source/tools/failsafe_narration.py` lines 5, 7, 34, 85). "(Apache-2.0)" and "AI watermark on" appear only in PROVENANCE prose (`PROVENANCE.md` line 52, `alt-signedout/PROVENANCE.md` line 35).
 - **Byte storage**: kit `.gitattributes` is `* -text`. Every file to be changed is LF-only with one final LF (measured; no CR in any of the 28).
-- **Builder**: scratchpad `build680i6.py`, sha256 `ba88e113f1deba6cc251036a1faf41f28406344173789c6b5cda99240a92179f`, run with `python -I`. It reads `git cat-file blob 8494bb1c:<path>` only and never writes into the repository. It produced every value in LD1-LD4. Values for files unchanged from iteration 5 equal the audit-reproduced iteration-5 values.
+- **Builder**: scratchpad `build680i7.py`, sha256 `15a89379de426ee774d1f5931cd65201fb7acced2087aa629007751cb176a710`, run with `python -I`. It reads `git cat-file blob 8494bb1c:<path>` only and never writes into the repository. It produced every value in LD1-LD4. Values for files unchanged from iteration 6 equal the values audit #1065 reproduced. An absolute-path scan of every tracked text file of the kit in the planned tree (installed lint `_ABS_PATH_RE`, scratchpad `abspaths7.py`) finds exactly the three LD3 residual lines.
 - **Governance**: `governance-health --profile skill-entry` 8/8 OK; `workspace_fragility_check` high / `branch_only` (this plan is branch-only); `cycle_count_escalator` no escalation.
 
 ## Locked decisions
@@ -94,8 +99,8 @@ None blocking the audit. Owner inputs are listed under Owner-only items; each ph
 |---|---|---|---|---|---|
 | 1 | `DESCRIPTION.md` | LD2 D1 | `999ef4743afad14fa0355268124ba0ab90acbf98bf4ad0982dec5ea70d8e7821` | `aa77add33f0e47677fc8e60c47ce7076f878bd92b7ee60c84dc314e5e46f19d5` | 792 -> 930 |
 | 2 | `alt-signedout/DESCRIPTION.md` | LD2 D2 | `517fa16541c73ae342ba98b0c49e197eb1eeba4f6f0d873268a5efe74297189f` | `668e8f2a0f6a2c2c5481e641eac1ece3ee680bf108a4aa05409aaedc2b3466cc` | 660 -> 798 |
-| 3 | `PROVENANCE.md` | LD2 P1-P7 (lines 15, 27, 52, 53, 69; one line inserted after 70) | `585575b7b8e87fbce62f56c25e050befac932b00b50020bccac72670f5cbd5b3` | `c5deda95de340c0df49c0408d9032c67717afba5bd6b376d3454be9b25c6f065` | 11190 -> 11779 |
-| 4 | `alt-signedout/PROVENANCE.md` | LD2 A1-A11 (lines 14, 23, 26, 29, 35, 36, 38, 46, 48; one line inserted after 48) | `0c4e0ff236b705ab44b52e4ee9547f7bed5fbae7e5c9b975c1bb43caebe959d5` | `799c5584b620b515419d1cdc91c022fdecb63b77f62802ba97af4c356730cad7` | 10005 -> 10652 |
+| 3 | `PROVENANCE.md` | LD2 P1-P7 (lines 15, 27, 52, 53, 69; one line inserted after 70) | `585575b7b8e87fbce62f56c25e050befac932b00b50020bccac72670f5cbd5b3` | `af0ce0bba0caadfcaa65b88417759d7b54e31d219f15243c80a1018c43fa4993` | 11190 -> 12619 |
+| 4 | `alt-signedout/PROVENANCE.md` | LD2 A1-A11 (lines 14, 23, 26, 29, 35, 36, 38, 46, 48; one line inserted after 48) | `0c4e0ff236b705ab44b52e4ee9547f7bed5fbae7e5c9b975c1bb43caebe959d5` | `4cf147b0724c987450dcf4533fd09f31f319bbf4446f874bfc676e903c7a546f` | 10005 -> 11492 |
 | 5 | `alt-signedout/edit-decision-list.json` | LD3 R5 x6 (lines 42, 51, 60, 69, 78, 87) | `c8637919563a0dd129bdc181694e23c33e970c47fa30358b4306cd4ea59d48c7` | `1d9eaab0a462066fb6bcf042ac2aba592129c96415dabe4bbf52f9d20c9e91fb` | 3487 -> 3349 |
 | 6 | `alt-signedout/mix/cues.json` | LD3 R5 x6 (lines 4, 13, 22, 31, 40, 49) | `436a0fc66ed942766dd5ccd4dfa7494be60039942ecef6a2436d565721f60c5d` | `a4c0c95d59d94ea494f9ff29f8ccd19d2120a209b25f8a50207c53af0b6d625c` | 1960 -> 1822 |
 | 7 | `alt-signedout/mix/mix-log-failsafe-6.0.13-statewright.json` | LD3 R6 x1 (line 3) | `eb799f01bc8f9aa0885add9631cfc720f87b72cbafa18a54a14825ebccb1fdee` | `a348a147a0debde6921b65260e4b89fa475186149981dd57d676ea4f029be962` | 1978 -> 1936 |
@@ -115,14 +120,14 @@ None blocking the audit. Owner inputs are listed under Owner-only items; each ph
 | 21 | `source/tools/run_narration.sh` | LD3 R5 x2, R6 x1 (lines 3, 4, 6) | `2605cfda66b3f88d207cff296627c96459e570bf9f385da9cc8e1a02851ac132` | `727c07f4cc69f0db0a8a60c106a135fc1b8f4a8ef984a08c4839ffb9c571eab2` | 836 -> 760 |
 | 22 | `source/tools/run_narration_n5v2.sh` | LD3 R5 x2, R6 x1 (lines 3, 4, 6) | `2a5887f86241a95e326b0586b9d6226e09811358c42adbea80abcd2217d3e73c` | `e95e72eeab776621820e85f0f9eb9f880b0e3bc5582145a6fb0bb2e07f09d43d` | 837 -> 761 |
 | 23 | `source/tools/failsafe_narration.py` | LD2 F1-F2 (lines 6, 12) | `4d008d13c59b25ed67d9bf496d158119d0417c4bea3ed2860b2a3599d6258eba` | `cd447fbd1cce81c3bb38e582cc1fa0b8b939c82675697fd8595cd108aacaa80b` | 4298 -> 4236 |
-| 24 | `RETAINED-OUTSIDE-GIT.md` | LD2 T1-T11 (lines 3, 7-16) | `1dca448a3c7c272b33acfeb787c9c157e367fc9803fd354351df95ac0b666736` | `10a19414cb3a1a656e41c0d774a023f52fad0b316c286b4c0171e6f54a75b47c` | 2161 -> 2468 |
+| 24 | `RETAINED-OUTSIDE-GIT.md` | LD2 T1-T11 (lines 3, 7-16) | `1dca448a3c7c272b33acfeb787c9c157e367fc9803fd354351df95ac0b666736` | `616e7621f8d811951c46c85e4eea6119e1c03a63a5565acabb15987ee3a1d5c5` | 2161 -> 2475 |
 | 25 | `README.md` (kit) | LD2 K1 (line 26) | `553664678febed69270086bf8f8861bf936298c24d7efbf33c62f7db954b2bdd` | `8fa971319776e6dd2c383a75b4e9ed3c1bd83f99e04a11df77a6997b35d1e9e8` | 2279 -> 2342 |
-| 26 | `../README.md` (`docs/marketing/README.md`, in no manifest) | LD2 M1-M2 (lines 3, 19) | `b7b05d2ab5a50c662b9a02dbf249bcdb940f2cfd254ce473ff4df2f34ec87e9e` | `bc89bc461df1689d3d9f596d8f5d7314aa93079de48d0bec55c0e1e22cb790f3` | 1556 -> 1767 |
-| 27 | `SHA256SUMS-full-deliverable.txt` | LD4 | `ca62469cd2805a3c0351daed578a5263ad0f963d2fdd8b50936d20c28ddeb55c` | `3e5acd3b279c282e2a7c39fd825e7bf8f23371a4ee20b909fc75b6e8ccdad632` | 11637 -> 11637 |
-| 28 | `SHA256SUMS.txt` | LD4 | `5843fb3ba22c4ef34e9d8f753aa9a2406fa5da6733dc1ace45614793a0e7ae70` | `b5df114b02ea6b699b3074d99bd6628cc38774e20e141e7cc4cb9c2743cf6ece` | 10462 -> 10462 |
+| 26 | `../README.md` (`docs/marketing/README.md`, in no manifest) | LD2 M1-M2 (lines 3, 19) | `b7b05d2ab5a50c662b9a02dbf249bcdb940f2cfd254ce473ff4df2f34ec87e9e` | `4115abec15a8fa58d312e75cb70b8a23914c5d02e67afa103c31c3204fa306e9` | 1556 -> 1824 |
+| 27 | `SHA256SUMS-full-deliverable.txt` | LD4 | `ca62469cd2805a3c0351daed578a5263ad0f963d2fdd8b50936d20c28ddeb55c` | `7b15e8a5693880861a67bf8a4d7e10f94bc21588ef0ea672c4c4c1494299286c` | 11637 -> 11637 |
+| 28 | `SHA256SUMS.txt` | LD4 | `5843fb3ba22c4ef34e9d8f753aa9a2406fa5da6733dc1ace45614793a0e7ae70` | `ee2ff75feed78cf6eccc92edb9eea90ad05a3071ddc2aa05c82de8726a3a9755` | 10462 -> 10462 |
 
   - The old digests of rows 1-25 equal the sealed committed-manifest rows at `8494bb1c`.
-  - Rows 5-16 and 1-4 were reproduced by audit #1064. Rows 3 and 4 have new digests here because of the added edits P6-P7 and A8-A11 and the longer note N.
+  - Audit #1064 reproduced rows 5-22, and audit #1065 reproduced every iteration-6 value (rows 1-28). Iteration 7 changes four text digests: rows 3 and 4 (note N rewritten, V5; LD16 items 14, 16 and 17), row 24 (T1 corrected, LD16 item 21) and row 26 (M1 and M2 scoped, LD16 items 23 and 24). Rows 27 and 28 follow from them.
   - Rows 17-22 are the same exposure class in files whose extensions the boundary lint does not scan (installed lint line 57).
 - **LD2 (exact text edits)**: line numbers refer to the file at `8494bb1c`. Each `old` occurs exactly once on its line, and only that substring is replaced; edits on the same line apply in the listed order. Where old text contains a path shape it is described rather than reproduced, so this plan adds no finding. The LD1 digests pin the exact bytes.
   - **D1** `DESCRIPTION.md` line 3 and **D2** `alt-signedout/DESCRIPTION.md` line 3 (owner item 1):
@@ -174,7 +179,7 @@ None blocking the audit. Owner inputs are listed under Owner-only items; each ph
   - **W**:
     - old: `AI watermark on`
     - new: `AI watermark setting reported as on (not independently verified)`
-  - **N** (exact inserted line): ``- **Workstation paths:** in this published copy, absolute workstation paths in the `source/` and `alt-signedout/` files are written as placeholders (`<repo>`, `<sonic-rift-app>`, `<user-home>`, `<vscode-archive-1.145.2>`, `<playwright-core>`, `<font-source>`, `<fixture-source>`). Nothing else in those files changed. The build and rig scripts run only after these placeholders are replaced with local paths.``
+  - **N** (exact inserted line, rewritten for V5): ``- **Workstation paths:** in this published copy, the workstation paths in 18 files are written as placeholders (`<repo>`, `<sonic-rift-app>`, `<user-home>`, `<vscode-archive-1.145.2>`, `<playwright-core>`, `<font-source>`, `<fixture-source>`). The 18 are the edit-decision lists, cue sheets and mix logs of both cuts, the music-generation log, the two narration picks files, the two narration score files, `source/tools/build_6013.py`, `source/rig/launch-6013.ps1`, `source/rig/prep-6013.ps1`, `source/rig/open-console.cmd`, `source/rig/lib.cjs` and the two `source/tools/run_narration*.sh` scripts; the placeholders are the only change to them. Three rig lines keep an absolute path that is not a workstation path: the fictional fixture-workspace default in `launch-6013.ps1` and `prep-6013.ps1`, and the vendor's default Chrome install path in `open-console.cmd`. Every other text change in this copy, among them the AI-audio disclosure in both descriptions, errata E1-E5, the licence and watermark qualifiers, the retained-asset wording and the narration-driver docstring, is listed in `.failsafe/governance/evidence/issue-673/KIT-REMEDIATION-ITER7.md`. Scripts that contain these placeholders work only after they are replaced with local paths.``
   - **F1 (V2)** `source/tools/failsafe_narration.py` line 6:
     - old: `the Sonic Rift film):`
     - new: `an earlier film):`
@@ -183,7 +188,7 @@ None blocking the audit. Owner inputs are listed under Owner-only items; each ph
     - new: `Adapted from earlier narration drivers for the same app.`
   - **T1 (V1)** `RETAINED-OUTSIDE-GIT.md` line 3:
     - old: `or are mix exports that can be rebuilt from the committed Sonic Rift project, narration takes and music bed. Their SHA-256 also appears in `SHA256SUMS-full-deliverable.txt`. The owner workstation keeps them under `_work/v6013-demo/deliver/`.`
-    - new: `or are mix exports of the committed Sonic Rift project. Each is listed by size and SHA-256, which also appear in `SHA256SUMS-full-deliverable.txt`. Only the music bed has been verified against a retained copy. The other nine are listed, not verified, and are not claimed to be reproducible from the committed sources.`
+    - new: `or are mix exports of the committed Sonic Rift project. Each is listed by size and SHA-256; the SHA-256 also appears in `SHA256SUMS-full-deliverable.txt`. Only the music bed has been verified against a retained copy. The other nine are listed, not verified, and are not claimed to be reproducible from the committed sources.`
   - **T2-T11 (V1)**, the Note column of every row (lines 7-16; digests and sizes unchanged):
     - line 7: `| lossless VS Code window capture (take1) |` -> `| lossless VS Code window capture (take1); cannot be rebuilt; listed, not verified |`;
     - line 8: `| music bed take C, the same file as in the v6.0.12 kit |` -> `| music bed take C, the same file as in the v6.0.12 kit; verified by size and SHA-256 against a retained copy |`;
@@ -195,10 +200,10 @@ None blocking the audit. Owner inputs are listed under Owner-only items; each ph
     - new: `| Files of 20 MB or more and mix exports kept outside Git, listed by size and SHA-256 (the music bed verified, nine listed, not verified) |`
   - **M1 (V1)** `docs/marketing/README.md` line 3:
     - old: `and the editable sources needed to rebuild it.`
-    - new: `and the editable sources and tools used to make it, as far as they can be published. A complete rebuild is not claimed: files kept outside Git are listed by digest, and published scripts use path placeholders.`
+    - new: `and the editable sources and tools used to make it, as far as they can be published. For v6.0.13 a complete rebuild is not claimed: files kept outside Git are listed by digest, and scripts that contain path placeholders need local paths before they work.`
   - **M2 (V1)** `docs/marketing/README.md` line 19:
     - old: `Mix exports that can be rebuilt are left out.`
-    - new: `Mix exports are left out too; they are listed by digest and are not verified as reproducible.`
+    - new: `Mix exports are left out too; for v6.0.13 they are listed by digest and are not verified as reproducible.`
   After the edits, none of the 26 changed text files contains an owner identifier, a reproducibility claim or an outside-project name, and the only path shapes left are the three LD3 residuals.
   The "listed, not verified" wording in the kit states a measured fact: nine files are absent and unverified. The owner's acceptance of that disposition remains open (LD10).
 - **LD3 (publication-safe derivatives: placeholder rules R1-R7)**, unchanged from iteration 5 and reproduced by audit #1064:
@@ -220,10 +225,10 @@ None blocking the audit. Owner inputs are listed under Owner-only items; each ph
   - Every derived JSON file parses, and `build_6013.py` and `failsafe_narration.py` compile.
   - **Preservation of the sealed originals**: the original bytes of all 28 files stay byte-identical, and reachable, at the sealed commits `8494bb1c` and `0b46e41c`, both on origin. For rows 1-25 their digests are the sealed manifest rows. No history is rewritten. If the owner later chooses a rewrite, the originals must first be retained outside Git under their recorded digests (owner item 6).
 - **LD4 (manifest recomputation)**: only the 64-character digest of a row changes. Separators, row order, line count, LF endings and the final LF are preserved, so the sizes stay 11637 and 10462.
-  - `SHA256SUMS-full-deliverable.txt`: 23 rows, one for each LD1 row 1-23 path it lists: rows 1, 4, 5, 8, 9, 10, 16, 27, 33, 39, 41, 48, 49, 50, 51, 88, 89, 91, 93, 99, 100, 103 and 104. The full manifest does not list `README.md`, `RETAINED-OUTSIDE-GIT.md`, `.gitattributes` or the two manifests. Result: `3e5acd3b279c282e2a7c39fd825e7bf8f23371a4ee20b909fc75b6e8ccdad632`.
-  - `SHA256SUMS.txt`: 26 rows. These are rows 2, 5, 6, 7, 9, 12, 13, 14, 16, 26, 32, 34, 35, 42, 43, 44, 45, 82, 83, 85, 87, 93, 94, 97 and 98 (the 25 kit paths of LD1 rows 1-25), plus row 8 (the full manifest -> `3e5acd3b...d632`). Result: `b5df114b02ea6b699b3074d99bd6628cc38774e20e141e7cc4cb9c2743cf6ece`.
+  - `SHA256SUMS-full-deliverable.txt`: 23 rows, one for each LD1 row 1-23 path it lists: rows 1, 4, 5, 8, 9, 10, 16, 27, 33, 39, 41, 48, 49, 50, 51, 88, 89, 91, 93, 99, 100, 103 and 104. The full manifest does not list `README.md`, `RETAINED-OUTSIDE-GIT.md`, `.gitattributes` or the two manifests. Result: `7b15e8a5693880861a67bf8a4d7e10f94bc21588ef0ea672c4c4c1494299286c`.
+  - `SHA256SUMS.txt`: 26 rows. These are rows 2, 5, 6, 7, 9, 12, 13, 14, 16, 26, 32, 34, 35, 42, 43, 44, 45, 82, 83, 85, 87, 93, 94, 97 and 98 (the 25 kit paths of LD1 rows 1-25), plus row 8 (the full manifest -> `7b15e8a5...286c`). Result: `ee2ff75feed78cf6eccc92edb9eea90ad05a3071ddc2aa05c82de8726a3a9755`.
   - The 10 retained rows and their digests are unchanged, in the full manifest and in `RETAINED-OUTSIDE-GIT.md`.
-- **LD5 (application method, all-or-nothing)**: a scratchpad script `apply680i6.py`, run with `python -I` from the worktree, embeds LD1-LD4 as constants. Nothing is written until step 5:
+- **LD5 (application method, all-or-nothing)**: a scratchpad script `apply680i7.py`, run with `python -I` from the worktree, embeds LD1-LD4 as constants. Nothing is written until step 5:
   1. Read the 28 files and assert each old SHA-256, no CR, and exactly one final LF.
   2. Assert each LD2 `old` occurs exactly once on its line, and each LD3 rule's per-file hit count and changed-line set equal LD1.
   3. Build the 26 texts in memory and assert each new SHA-256, size and changed-line set.
@@ -240,7 +245,8 @@ None blocking the audit. Owner inputs are listed under Owner-only items; each ph
     - `rebuil|reproduc|regenerat` (case-insensitive): only the four new negations, which claim nothing: "cannot be rebuilt" (`RETAINED-OUTSIDE-GIT.md` line 7), "not claimed to be reproducible" (line 3), "A complete rebuild is not claimed" and "not verified as reproducible" (`docs/marketing/README.md` lines 3 and 19).
     - The sibling-project, earlier-film and demo-folder names of LD2 F1/F2: 0 occurrences.
     - The kept tool and library identities: as listed in Recon.
-  - **Residual paths**: exactly the three LD3 residuals.
+  - **Residual paths**: across every tracked text file of the kit, exactly the three LD3 residual lines.
+  - **Note N truth check**: the 18 files N names equal LD1 rows 5-22, each holds at least one of the seven placeholders and all seven occur; `KIT-REMEDIATION-ITER7.md` exists at the same commit and lists all 28 files and every LD2 edit.
 - **LD7 (boundary classification of all 95, identity rule, expected count)**: classes, resolutions and evidence. The detectors are the installed lint's, unchanged.
   - **K1** (51), organisation working and tool-install paths in scanned kit source files: derivative (LD3 R3, R5, R6).
   - **K2** (3), the already-redacted profile prefix: derivative (R7).
@@ -356,30 +362,30 @@ None blocking the audit. Owner inputs are listed under Owner-only items; each ph
   **Identity rule (V3)**: let S(c) be the findings of the installed `scan_text`, unchanged, over the tracked blobs of commit c. Each finding is parsed into (file, line, message), where the message is the text after `file:line: `, which starts with the detector name. Partition the files by their status at `origin/main` (the merged main parent, today `ad94b9dd`):
   - **Files present on `origin/main`**, whether unchanged or modified by the branch (the modified ones include `docs/META_LEDGER.md`, `docs/SHADOW_GENOME.md`, `docs/SYSTEM_STATE.md` and `docs/GOVERNANCE_INDEX.md`): per file, the multiset of (file, message) at the head equals that at `origin/main`. Line numbers are ignored, so line shifts from the branch's own additions, or from the Phase 3 SYSTEM_STATE refresh, cannot fail the check. A new finding in such a file fails it.
   - **Files absent on `origin/main`** (added by the branch): the multiset of (file, line, detector, message) at the head equals exactly the 35 kept rows above, at the stated files and lines, with rows 18-20 at `ev/plan-iter4.md` lines 73, 73 and 115. Each message must equal the message the same detector produced at that file and line in `8494bb1c` (for `ev/plan-iter4.md`, at the iteration-4 plan path in `8494bb1c`). Every other added file has 0 findings.
-  - Measured at `a1a95479`: the modified-files rule PASSES (7 of 7 files equal) and the added files carry 94 findings. Phase 1 removes 59, leaving 35.
+  - Measured at `a1a95479` and again at `e9cf015f`: the modified-files rule PASSES (7 of 7 files equal) and the added files carry 94 findings. Phase 1 removes 59, leaving 35.
 
   **Expected count**: from the Phase 1 commit to the qualified head, the installed lint run from the repository root, unchanged, reports exactly **733 finding(s) [scope: structural]**, which is main's 698 plus the 35 kept rows. If main moves, the expected count becomes main's new count plus 35, under the same identity rule. No scanner change, no `boundary-lint: ok=` marker, no terms-file change, no waiver.
 - **LD8 (hash-bound records)**: the following are not edited:
   - the ledger;
-  - all audit reports, including `AUDIT-PLAN-iter5.md`;
-  - `plan-iter1.md` to `plan-iter5.md`. Iteration 5 is added in this plan commit, byte-identical, sha256 `2f9eacd5...0891`;
+  - all audit reports, including `AUDIT-PLAN-iter5.md` and `AUDIT-PLAN-iter6.md`;
+  - `plan-iter1.md` to `plan-iter6.md`. Iteration 6 is added in this plan commit, byte-identical, sha256 `7446fc89...a0c6`;
   - both research briefs;
   - the iteration-4 evidence files;
   - every gate and `.provenance` file.
-  Their statements remain true of the commits they describe. This iteration's records supersede them for the remediated head and cite them by path and digest. This plan's gate is `plan-iter6.json` with `supersedes_plan_sha256` `2f9eacd5...0891` and no `pr_target`.
+  Their statements remain true of the commits they describe. This iteration's records supersede them for the remediated head and cite them by path and digest. This plan's gate is `plan-iter7.json` with `supersedes_plan_sha256` `7446fc89...a0c6` and no `pr_target`.
 - **LD9 (distribution-rights basis: evidence only)**: `RIGHTS-BASIS.md` (Phase 1, because the qualified PROVENANCE text cites it) records only what the repository shows, one row per element, with its citation and an owner field for every gap.
   - Music: ACE-Step 1.5 (2B turbo), model revision `19671f40...de22`, `"license": "MIT License"` as written by the generator. Owner fields: licence text and generated-output terms.
   - Narration: Sonic Rift 0.9.1, model label "Qwen3 voice cloning", designed source voice. Apache-2.0 and the watermark setting appear in prose only and are now qualified as such in both PROVENANCE files (LD2 L, W). Owner fields: model identifier and revision, licence record, Sonic Rift terms, watermark evidence.
   - Font: OFL 1.1 text shipped.
   - Logos: own release branding.
   - Third-party screens: no permission record (owner field).
-- **LD10 (retained assets)**: `OWNER-ACCEPTANCE-ITER6.md` lists the nine absent paths of `RETAINED-ASSETS.md` with size, sha256 and the status, recorded verbatim as "listed, not verified". The music bed is recorded as verified.
+- **LD10 (retained assets)**: `OWNER-ACCEPTANCE-ITER7.md` lists the nine absent paths of `RETAINED-ASSETS.md` with size, sha256 and the status, recorded verbatim as "listed, not verified". The music bed is recorded as verified.
   - The disposition is marked prepared, pending owner acceptance.
   - The record states "This remediation does not claim complete source reproducibility", and the published kit now says the same (LD2 T, K, M).
   - No retained file is regenerated, and the 10 retained digests are unchanged.
-- **LD11 (history exposure: assessment only)**: brief F2 options (a)-(d) go to the owner in `OWNER-ACCEPTANCE-ITER6.md`. This plan performs no rewrite, force-push, branch deletion, ref change or merge-method change.
+- **LD11 (history exposure: assessment only)**: brief F2 options (a)-(d) go to the owner in `OWNER-ACCEPTANCE-ITER7.md`. This plan performs no rewrite, force-push, branch deletion, ref change or merge-method change.
 - **LD12 (ledger coordination, reconciliation, push)**:
-  - The plan commit carries no ledger entry, as with iterations 4 and 5. The audit, implement and seal entries follow #1064.
+  - The plan commit carries no ledger entry, as with iterations 4 and 5. The audit, implement and seal entries follow #1065.
   - If `origin/main` has moved by Phase 3, merge it and re-chain this lane's entries after main's tip with unchanged content hashes, as in iteration 4's LD7, recording the re-chain in `.failsafe/governance/evidence/issue-673/LEDGER-RECHAIN-R2.md` with originals in `branch-local/*.appended`.
   - Push 1 is the qualified head after Phase 2 and local validation; push 2 is the records-only seal commit.
   - The PR stays draft. A failed workflow is re-run at most once. No `ci:full` label and no `workflow_dispatch`.
@@ -393,22 +399,50 @@ None blocking the audit. Owner inputs are listed under Owner-only items; each ph
   - the lines it adds to the ledger, Shadow Genome and GOVERNANCE_INDEX.
   Expected: 0 hits. Over the whole lane scope, the only remaining hits are the two pre-declared lines in the preserved `plan-iter1.md` line 58 and `plan-iter2.md` line 82. Any other hit stops the lifecycle.
 - **LD15 (no publication)**: no website, marketplace, social or README publication; no version, CHANGELOG, tag or release. GitHub writes are limited to the LD12 pushes and PR evidence comments. Ready-marking and merge are owner actions.
+- **LD16 (literal-truth pass over every inserted or rewritten published sentence)**: each sentence that LD2 inserts into, or rewrites in, published text was checked against the planned bytes (the builder output) and the cited evidence. Deletion-only edits (P1, P2, A1) add no claim; the surviving text is the sealed text. Result: 24 checks, 24 true after the iteration-7 corrections marked "corrected".
+
+| # | Edit | Sentence or clause (abridged) | Basis in the planned bytes or evidence | Result |
+|---|---|---|---|---|
+| 1 | D1, D2 | the narration is an AI-generated synthetic voice, not a recording of a real person | `PROVENANCE.md` line 52 "designed voice, not a real person"; `alt-signedout/PROVENANCE.md` line 35 "a Qwen3 voice-design voice, not a real person"; takes are app-saved (`failsafe_narration.py` line 3) | true |
+| 2 | D1, D2 | the background music is AI-generated | `source/music/music-generation-log-redacted.json` lines 26-29 (ACE-Step 1.5 generation) | true |
+| 3 | P3, A4 | music-bed digest ends `d5282` (E1, E2) | `RETAINED-OUTSIDE-GIT.md` line 8 digest | true |
+| 4 | A3 | logo digest `74d5e8c6...e80f53cb0` (E3) | tag `v6.0.13` logo blob (audit #1064, #1065) | true |
+| 5 | A5 | QA transcription is `alt-signedout/qa-transcription.json` (E5) | tracked file; `SEAL-PR680.md` line 74 | true |
+| 6 | A8 | alternate edit list is `alt-signedout/edit-decision-list.json` (O1) | that file's line 25, Chrome clip 17.056-53.156 s | true |
+| 7 | P4, A6 | the Console for the `tasklet-6013` demo workspace | workspace row, `PROVENANCE.md` line 15 and alt line 14 | true |
+| 8 | A2 | the address bar shows `localhost:9376/?workspace=` and the demo workspace path, then `statewright.ai/runs` | the sealed sentence quoted that address with the fixture path | true |
+| 9 | L | Apache-2.0 as stated in this record; no licence record from the tool, not independently verified | brief F3: the tool artefacts carry the model label only; the record is the PROVENANCE line itself | true |
+| 10 | L | see `.failsafe/governance/evidence/issue-673/RIGHTS-BASIS.md` | created in the same Phase 1 commit (LD9) | true at the Phase 1 commit |
+| 11 | W | AI watermark setting reported as on (not independently verified) | brief F3: prose only | true |
+| 12 | A11 | in this published copy that prefix reads `<user-home>` | `<user-home>` occurs 3 times in the derived music-generation log, at the redacted prefix (R7) | true |
+| 13 | N | the workstation paths in 18 files are written as the seven placeholders | builder: each of the 18 LD3 files holds at least one placeholder, all seven occur, and no other absolute path remains in them except item 15 | true |
+| 14 | N | the 18 are (named list); the placeholders are the only change to them | the named list equals LD1 rows 5-22 exactly; those rows change by LD3 only (re-derivation, semantic equivalence) | true (corrected, V5) |
+| 15 | N | three rig lines keep an absolute path that is not a workstation path | full-kit absolute-path scan of the planned tree: exactly `launch-6013.ps1` line 5, `prep-6013.ps1` line 4 (fictional fixture, doctrine line 18) and `open-console.cmd` line 6 (vendor default install path) | true |
+| 16 | N | every other text change is listed in `KIT-REMEDIATION-ITER7.md` | Phase 1 contents of that file: all 28 files and every LD2 edit, committed with the kit change | true at the Phase 1 commit (corrected, V5) |
+| 17 | N | scripts that contain these placeholders work only after they are replaced | the placeholders are not resolvable paths; every script among the 18 reads them as paths | true (corrected: "run" -> "work") |
+| 18 | F1 | the voice was owner-picked for an earlier film | the sealed line named a film made before v6.0.12 | true |
+| 19 | F2 | adapted from earlier narration drivers for the same app | the sealed line named two earlier drivers of the same app | true |
+| 20 | T1 | the files are 20 MB or more, or are mix exports of the committed Sonic Rift project | sizes in `RETAINED-OUTSIDE-GIT.md` lines 7-16; the 8 export rows are in the export folders of the mix logs | true |
+| 21 | T1 | each is listed by size and SHA-256; the SHA-256 also appears in the full manifest | 10/10 retained digests are in `SHA256SUMS-full-deliverable.txt`, which carries digests and paths only | true (corrected: iteration 6 said size and SHA-256 "also appear") |
+| 22 | T1, T2-T11, K1 | only the music bed is verified (size and SHA-256, retained copy); the take1 capture cannot be rebuilt; the other nine are listed, not verified, not claimed reproducible | `RETAINED-ASSETS.md` row 2 (match with negative control) and the 9 absent rows; brief F5 for the live capture | true |
+| 23 | M1 | for v6.0.13 a complete rebuild is not claimed: files kept outside Git are listed by digest, and scripts that contain path placeholders need local paths before they work | `RETAINED-OUTSIDE-GIT.md`; LD3 | true (corrected: iteration 6 spoke for every release folder and for all scripts) |
+| 24 | M2 | mix exports are left out; for v6.0.13 they are listed by digest and are not verified as reproducible | `RETAINED-OUTSIDE-GIT.md` rows 9-16 | true (corrected: scoped to v6.0.13) |
 
 ## Phase 1: kit text corrections, derivatives, manifests and rights basis
 
 ### Unit Tests
 
-- `scratchpad/apply680i6.py` negative tests. Each runs on a temporary copy, which must be byte-identical to its start afterwards:
+- `scratchpad/apply680i7.py` negative tests. Each runs on a temporary copy, which must be byte-identical to its start afterwards:
   - (a) one byte appended to `source/mix/cues.json`: exits at step 1, naming that path;
   - (b) a CR inserted into `DESCRIPTION.md`, with a test-only starting digest: exits at the step-1 CR check;
   - (c) one LD2 `old` substring removed from `RETAINED-OUTSIDE-GIT.md`, with a test-only starting digest: exits at step 2. The same copy under production constants exits at step 1;
   - (d) a test-only expected digest for `source/tools/failsafe_narration.py` changed by one character: exits at step 3;
   - (e) a test-only expected full-manifest digest changed by one character: exits at step 4.
-- `scratchpad/verify680i6.py` on the Phase 1 commit:
+- `scratchpad/verify680i7.py` on the Phase 1 commit:
   - manifests: exits 0 with `committed_match=102`, `full committed_match=98` and `retained_rows_equal=10`;
-  - re-derivation 26/26; semantic equivalence 11/11; unchanged 76/76 including both film digests; residual paths exactly three.
-  - claim and name searches as LD6: only the five negations; 0 sibling or earlier-film names.
-  - Negative controls on temporary copies: a flipped byte in an untouched WAV fails "unchanged", naming the file; a reverted placeholder fails re-derivation, naming the file and line; re-inserting "rebuildable" into one retained-asset note fails the claim search, naming the file and line.
+  - re-derivation 26/26; semantic equivalence 11/11; unchanged 76/76 including both film digests; residual paths exactly three; note N truth check passes.
+  - claim and name searches as LD6: only the four negations; 0 sibling or earlier-film names.
+  - Negative controls on temporary copies: a flipped byte in an untouched WAV fails "unchanged", naming the file; a reverted placeholder fails re-derivation, naming the file and line; re-inserting "rebuildable" into one retained-asset note fails the claim search, naming the file and line; adding `source/tools/failsafe_narration.py` to the N list in a temporary copy fails the note N truth check.
 - `python -I pr680_md_digests.py <worktree> HEAD --expect 29/8/0`: exits 0. Control: with E1 reverted in a temporary copy, it reports one wrong quote and exits 1.
 
 ### Affected Files
@@ -417,19 +451,19 @@ None blocking the audit. Owner inputs are listed under Owner-only items; each ph
 - `docs/marketing/failsafe-v6.0.13/SHA256SUMS-full-deliverable.txt` - 23 digests (LD4)
 - `docs/marketing/failsafe-v6.0.13/SHA256SUMS.txt` - 26 digests (LD4)
 - `.failsafe/governance/evidence/issue-673/RIGHTS-BASIS.md` - NEW (LD9)
-- `.failsafe/governance/evidence/issue-673/KIT-REMEDIATION-ITER6.md` - NEW. Contents:
+- `.failsafe/governance/evidence/issue-673/KIT-REMEDIATION-ITER7.md` - NEW. Contents:
   - the production command line (no override);
   - per-file old and new digests and sizes;
   - the derivative map (rule, file, lines, original digest from the sealed manifest, derivative digest);
-  - E1-E5, O1, V1 and V4 edits and their basis;
+  - every LD2 edit (D, P, A, L, W, N, F, T, K, M), with old and new text and its basis, so that the reference in note N is true;
   - verifier, digest-audit and claim-search results with negative controls;
   - tool sha256s.
 
 ### Changes
 
 1. Run the digest audit and verifier at `8494bb1c` (27/7/3 and 102/102), then the negative tests.
-2. Apply LD1-LD4 with `apply680i6.py` (production command line) and verify the result.
-3. Write `RIGHTS-BASIS.md` and `KIT-REMEDIATION-ITER6.md`.
+2. Apply LD1-LD4 with `apply680i7.py` (production command line) and verify the result.
+3. Write `RIGHTS-BASIS.md` and `KIT-REMEDIATION-ITER7.md`.
 4. Commit the 28 files and both evidence files: `fix(media #673): publication-safe kit derivatives, AI-audio disclosure, rights qualifiers and errata E1-E5 (plan-680 iter 6)`.
 
 ## Phase 2: boundary, privacy and media qualification; owner package
@@ -447,8 +481,8 @@ None blocking the audit. Owner inputs are listed under Owner-only items; each ph
 
 ### Affected Files
 
-- `.failsafe/governance/evidence/issue-673/QUALIFICATION-ITER6.md` - NEW: identity-rule result and count (LD7), identifier re-scan (LD14), media digests and frame counts (LD13), caption re-check, command lines
-- `.failsafe/governance/evidence/issue-673/OWNER-ACCEPTANCE-ITER6.md` - NEW: owner items 1-7 with the facts each rests on (disclosure wording, rights fields, LD10 disposition verbatim, LD13 film list, LD7 classification, LD11 history options, merge GO)
+- `.failsafe/governance/evidence/issue-673/QUALIFICATION-ITER7.md` - NEW: identity-rule result and count (LD7), identifier re-scan (LD14), media digests and frame counts (LD13), caption re-check, command lines
+- `.failsafe/governance/evidence/issue-673/OWNER-ACCEPTANCE-ITER7.md` - NEW: owner items 1-7 with the facts each rests on (disclosure wording, rights fields, LD10 disposition verbatim, LD13 film list, LD7 classification, LD11 history options, merge GO)
 
 ### Changes
 
@@ -466,14 +500,14 @@ Run the Phase 2 checks and write both evidence files. Each must have 0 boundary 
 
 - `docs/META_LEDGER.md`, `docs/SHADOW_GENOME.md`, `docs/GOVERNANCE_INDEX.md`, `.qor/session/current`, `.agent/staging/AUDIT_REPORT.md` - only on a merge with a moved main (LD12)
 - `.failsafe/governance/evidence/issue-673/LEDGER-RECHAIN-R2.md` and `branch-local/*.appended` - NEW, only on a re-chain
-- `docs/GOVERNANCE_INDEX.md`, `docs/SYSTEM_STATE.md` - seal refresh (iteration-6 evidence registered)
-- `.failsafe/governance/evidence/issue-673/MERGE-ADMISSION-ITER6.md` - NEW: qualified head, CI runs, LD6/LD7/LD14 results, evidence digests, ledger numbers, the two films and digests (LD13), open owner items
+- `docs/GOVERNANCE_INDEX.md`, `docs/SYSTEM_STATE.md` - seal refresh (iteration-7 evidence registered)
+- `.failsafe/governance/evidence/issue-673/MERGE-ADMISSION-ITER7.md` - NEW: qualified head, CI runs, LD6/LD7/LD14 results, evidence digests, ledger numbers, the two films and digests (LD13), open owner items
 
 ### Changes
 
 1. Merge `origin/main` only if it has moved (LD12). Run local validation.
 2. Push once and wait for exact-head CI: every required check must be SUCCESS.
-3. Run `/qor-substantiate` (independent Judge), commit the seal, assemble `MERGE-ADMISSION-ITER6.md` and push the records-only seal commit.
+3. Run `/qor-substantiate` (independent Judge), commit the seal, assemble `MERGE-ADMISSION-ITER7.md` and push the records-only seal commit.
 The PR stays draft; no merge.
 
 ## Owner-only items
@@ -497,14 +531,14 @@ The PR stays draft; no merge.
 ### Deliverable: corrected, publication-safe kit
 
 - **D1**: both descriptions carry the AI-audio disclosure; E1-E5 and O1 are corrected; the unsupported licence and watermark statements are qualified; the published kit text carries no workstation path (apart from the three LD3 residuals), no outside-project name, no owner identifier and no reproducibility claim; no media byte changed.
-- **D2**: exactly the 28 LD1 files differ from `8494bb1c` under `docs/marketing`, with the LD1 digests and sizes. The manifests are `3e5acd3b...d632` and `b5df114b...6ece`, at 11637 and 10462 bytes.
-- **D3**: `KIT-REMEDIATION-ITER6.md` and `RIGHTS-BASIS.md` committed; implement ledger entry after #1064.
+- **D2**: exactly the 28 LD1 files differ from `8494bb1c` under `docs/marketing`, with the LD1 digests and sizes. The manifests are `7b15e8a5...286c` and `ee2ff75f...9755`, at 11637 and 10462 bytes.
+- **D3**: `KIT-REMEDIATION-ITER7.md` and `RIGHTS-BASIS.md` committed; implement ledger entry after the iteration-7 audit entry.
 - **D4**: 102/102, 98/98, 10/10; re-derivation 26/26; semantic equivalence 11/11; unchanged 76/76; digest audit 29/8/0; claim and name searches as LD6; every negative control fails as specified.
 
 ### Deliverable: boundary, privacy and media evidence
 
 - **D1**: each of the 95 findings has a class, a resolution and rule evidence; the identity rule is the LD7 rule.
-- **D2**: `QUALIFICATION-ITER6.md` and `OWNER-ACCEPTANCE-ITER6.md`, with 0 boundary findings and 0 identifier hits.
+- **D2**: `QUALIFICATION-ITER7.md` and `OWNER-ACCEPTANCE-ITER7.md`, with 0 boundary findings and 0 identifier hits.
 - **D3**: the evidence is registered in `docs/GOVERNANCE_INDEX.md` at seal.
 - **D4**: count 733; modified-files rule equal; added files exactly the 35 rows; identifier scan 0 new hits after its control; media digests equal; caption re-check identical.
 
@@ -512,7 +546,7 @@ The PR stays draft; no merge.
 
 - **D1**: the head is reconciled with current main, sealed as a governance cycle, CI-qualified at its exact head, and the two films are supplied at fixed digests.
 - **D2**: no tag; both CHANGELOG files and the `FailSafe/` tree equal main.
-- **D3**: seal entry; `verify-ledger --post-anchor --boundary 382` clean; `governance:ledger-fork` exits 0; `MERGE-ADMISSION-ITER6.md` committed.
+- **D3**: seal entry; `verify-ledger --post-anchor --boundary 382` clean; `governance:ledger-fork` exits 0; `MERGE-ADMISSION-ITER7.md` committed.
 - **D4**: every required check SUCCESS on the pushed exact head.
 
 ## Feature Inventory Touches
@@ -521,8 +555,8 @@ None. The plan touches no `src/` path and no user-touchable feature (docs and me
 
 ## CI Commands
 
-- `python -I apply680i6.py <worktree>` (scratchpad; LD5 all-or-nothing application, production constants)
-- `python -I verify680i6.py <worktree> HEAD` (scratchpad; 102/102, 98/98, 10/10, re-derivation 26/26, semantic equivalence, unchanged 76/76, residuals, claim and name searches)
+- `python -I apply680i7.py <worktree>` (scratchpad; LD5 all-or-nothing application, production constants)
+- `python -I verify680i7.py <worktree> HEAD` (scratchpad; 102/102, 98/98, 10/10, re-derivation 26/26, semantic equivalence, unchanged 76/76, residuals, claim and name searches)
 - `python -I pr680_md_digests.py <worktree> HEAD --expect 29/8/0` (scratchpad markdown digest audit)
 - `python -I identity6.py <worktree> origin/main HEAD` (scratchpad; LD7 identity rule: files on main by (file, message), added files by (file, line, detector, message))
 - `qor-logic scripts publication_boundary_lint` (unchanged installed lint; expected `733 finding(s) [scope: structural]`)

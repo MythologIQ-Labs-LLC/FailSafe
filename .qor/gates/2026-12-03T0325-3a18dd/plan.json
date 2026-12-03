@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-03T0325-3a18dd",
-  "ts": "2026-12-03T19:37:00Z",
+  "ts": "2026-12-03T19:59:20Z",
   "plan_path": ".failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md",
   "open_questions": [],
   "doc_tier": "minimal",
@@ -24,10 +24,10 @@
     "boundary, privacy and media qualification; owner package",
     "reconciliation, exact-head qualification, seal and merge admission"
   ],
-  "originating_remediation": "Owner HOLD directive 2026-12-03 on PR #680: AI-audio disclosure and rights basis, errata E1-E5, retained assets listed-not-verified, classify and resolve 95 publication-boundary findings, recalculate manifests, re-audit, substantiate, qualify; supply both films for watch-and-listen; audit #1064 VETO V1-V4 (reproducibility claims, outside-project name, identity rule, unqualified licence and watermark claims), K5 rationale, O1 and alt PROVENANCE line 48 folded in",
+  "originating_remediation": "Owner HOLD directive 2026-12-03 on PR #680: AI-audio disclosure and rights basis, errata E1-E5, retained assets listed-not-verified, classify and resolve 95 publication-boundary findings, recalculate manifests, re-audit, substantiate, qualify; supply both films for watch-and-listen; audit #1064 VETO V1-V4 (reproducibility claims, outside-project name, identity rule, unqualified licence and watermark claims), K5 rationale, O1 and alt PROVENANCE line 48 folded in; audit #1065 VETO V5 (path note N rewritten to be literally true) and a literal-truth pass over every inserted published sentence",
   "ci_commands": [
-    "`python -I apply680i6.py <worktree>` (scratchpad; LD5 all-or-nothing application, production constants)",
-    "`python -I verify680i6.py <worktree> HEAD` (scratchpad; 102/102, 98/98, 10/10, re-derivation 26/26, semantic equivalence, unchanged 76/76, residuals, claim and name searches)",
+    "`python -I apply680i7.py <worktree>` (scratchpad; LD5 all-or-nothing application, production constants)",
+    "`python -I verify680i7.py <worktree> HEAD` (scratchpad; 102/102, 98/98, 10/10, re-derivation 26/26, semantic equivalence, unchanged 76/76, residuals, claim and name searches)",
     "`python -I pr680_md_digests.py <worktree> HEAD --expect 29/8/0` (scratchpad markdown digest audit)",
     "`python -I identity6.py <worktree> origin/main HEAD` (scratchpad; LD7 identity rule: files on main by (file, message), added files by (file, line, detector, message))",
     "`qor-logic scripts publication_boundary_lint` (unchanged installed lint; expected `733 finding(s) [scope: structural]`)",
@@ -39,17 +39,17 @@
     "`qor-logic scripts secret_scanner --staged`",
     "exact-head CI on PR #680"
   ],
-  "iteration": 6,
-  "source_revision": "a1a9547956c4453796635859a5c0bdb1003d5bdc",
-  "plan_sha256": "7446fc8911ef6b5e9c946c1931f650fab5c9afb2889fdfad0a66a7c8d14fa0c6",
-  "supersedes_plan_sha256": "2f9eacd577b82237a540344d697dca8ab6a2827a8987cbee8ef916bf90e40891",
-  "superseded_plan_preserved_at": ".failsafe/governance/evidence/issue-673/plan-iter5.md",
+  "iteration": 7,
+  "source_revision": "29c3aadfb02981e0ca002c01fbb0809b3f4a28bf",
+  "plan_sha256": "f4c463e3b663f4295a7ef9c6500a1ed35e7cc7f3cc0d0f3bb36dbaf52cbc157f",
+  "supersedes_plan_sha256": "7446fc8911ef6b5e9c946c1931f650fab5c9afb2889fdfad0a66a7c8d14fa0c6",
+  "superseded_plan_preserved_at": ".failsafe/governance/evidence/issue-673/plan-iter6.md",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-03T19:37:00Z"
+    "ts": "2026-12-03T19:59:20Z"
   }
 }
