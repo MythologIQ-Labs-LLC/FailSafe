@@ -38698,3 +38698,26 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENTATION ADDENDUM for the recovered #699 SSDF emitter. The seal Judge vetoed 4b382a24 on one ground: test_ssdf_governance_emit_state.py line 163 held the literal U+0662 character, while plan iteration 5 and audit iteration 3 N3 require a backslash-u escape so the module stays ASCII, and the IMPLEMENT record did not disclose the difference. Root cause: the file-writing tool decodes a backslash-u escape into the literal character, and no byte-level check ran. Commit b280bb01 writes the escape (runtime value unchanged; blob 678c34ff, sha256 73871708...b9e2); grep for non-ASCII bytes finds nothing in the five #699 Python files. Re-runs under LD16: both test modules 27/27, none skipped (prefix tmp.y37PAMJPPG, empty at start); mutants M1-M18 all killed by their named killers at b280bb01 (prefix tmp.ODMkhJfgjB). Deviation 7 added in the addendum; deviations 1-6 stand. Shadow Genome #386 records the pattern: check audit-closed code forms against the committed bytes at implement time. IMPLEMENTATION.md (#1064) is unchanged. origin/main still ad94b9dd. Not a seal, push or merge.
 
 ---
+
+### Entry #1066: SESSION SEAL - plan-699-ssdf-governance-emit (iteration 5); sealed head e4d514e4
+
+**Timestamp**: 2026-12-03T20:04:30Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise)
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31; GATE TRIBUNAL PASS #1063; IMPLEMENT #1064; IMPLEMENTATION ADDENDUM #1065)
+**Sealed head**: e4d514e409642811b22298eabb83ae4460eea65c (pre-seal head; pinned base ad94b9dd5ee299eb05659f19a678dacb918e5ea9)
+**Report**: `.failsafe/governance/evidence/issue-699/SUBSTANTIATE.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/substantiate.json` (ai_provenance substantiate / claude)
+**SSDF Practices**: PS.2.1
+**Spec Corpus Hash**: none (no spec deltas declared)
+
+**Content Hash**: `c1cec0880a9c9cf2a166fceff8d422a81e30443b69aeb175f10c8e44a4866195`
+**Previous Hash**: `5213a7fdfada07f88bab6d4ee96bc38bb72472ad4e803a37e6e04aea873a7b25`
+**Chain Hash (Merkle seal)**: `3f91525807be008ffaa093832b5d6910d1403966cedbc5b68295fdbbb2a1b943`
+
+**Decision**: SESSION SEAL of the recovered #699 SSDF emitter for non-release change classes, by a fresh-context independent Judge that authored none of the research, plan, audits, code, tests or implementation records. Second substantiation: the first, at 4b382a24, was a VETO on one ground (the U+0662 test value written as a literal character instead of the backslash-u escape the plan and audit iteration 3 N3 require); b280bb01 restores the escape and the five #699 Python files are ASCII on the committed blobs. Phase 1 cdeb4077 is byte-exact to 7227df3f (three blobs identical, cherry-pick -x trailer). Phase 2 is limited to plan scope: emitter 204/215, binding 113/150, tests 243/245 and 224/240; _load_binding runs the binding source through _PinnedSource, no spec_from_file_location, no sys.modules registration, no dataclass; _run looks up _git at call time. Under LD16 (fresh, empty -X pycache_prefix per run, basenames in the report) 27/27 tests pass with none skipped at e4d514e4, the 13 Phase 2 tests are red against the pre-guard emitter, and M1-M18 are all killed by their named killers, M10 and M18 included. Deviations 1-7 accepted. Step 7.4 used the emitter, because the frozen ssdf_tagger CLI rejects the governance class (negative control exit 2): python -I -X pycache_prefix with --expect-head e4d514e4 --expect-base ad94b9dd and the audited plan sha256 printed PS.2.1, equal to the independent Q1 recomputation with frozen compute_tags over the 72 files of ad94b9dd...e4d514e4. Sealed-line seal #973 does not apply. test:node failure set at the head (2) is a strict subset of main's (3); the #707 tar failures do not reproduce under the native Windows PATH, and the two bicameral install-handler failures are present on main. Boundary rule: added files 0, META_LEDGER 26/26, SHADOW_GENOME 4/4, repository-wide 698 = main, rc 1 pre-existing. Identifier and path scan of all 16 commits: 0. Intent lock VERIFIED; verify-ledger post-anchor clean; ledger-fork rc 0. origin/main still ad94b9dd. Not merged, released or tagged.
+
+---
