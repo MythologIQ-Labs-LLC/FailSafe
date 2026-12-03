@@ -4708,3 +4708,24 @@ Each change was verified locally (the code was mapped, the primitive was called)
 None by the Judge, who may not edit plans. Required: reorder or consolidate the post-install check as iteration 20 and re-run /qor-audit.
 
 ---
+
+## Failure Entry #406
+
+**Date**: 2026-12-02T23:58:59Z
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 20 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter20.md; ledger Entry #1093)
+**Failure Mode**: GHOST_PATH (a planning-time refusal code for the receipt path that an earlier planning step always pre-empts)
+
+### What Failed
+T2.17 (i) and the T2.21 S4 cells at planning expect skill-install-refused:destination-hardlinked (or destination-not-a-file) when the receipt path itself is hard-linked or a symlink. The backup planning step runs first and loads that receipt through the same containment primitive, so the host always fails with skill-backup-refused:receipt-unreadable, and the nlink mutation leaves the row green.
+
+### Why It Failed
+Rows written per site were not re-walked against the operation's step order after shared helpers (loadReceipt) gained the primitive; the same pattern as Failure Entry #405, at planning time instead of post-install.
+
+### Pattern to Avoid
+- After consolidating checks into one primitive, list every caller order in which the same path is examined twice and confirm which step's code a test can observe.
+- Prototype each test row end to end through the real step order before declaring its expected code.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: restate the receipt-target planning cells or reorder planning as iteration 21, resolve the session-total escalation with the owner, and re-run /qor-audit.
+
+---

@@ -39268,3 +39268,24 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Independent L3 audit of #463 PR-2 plan iteration 19 at HEAD fd6b554f (source unchanged): VETO, one ground. V38 re-targeting holds at S2 source: (q1a) absent case-variant receipt entry is skipped under the spec and refuses outside-host-root under M10. N93 holds: the rebase (ii) old-remainder check refuses an old spelling crossing an in-root junction through junction, subst, nested subst/junction chains, in-root loop junctions, \?\ and \?\Volume spellings, and M14 lets row (t) through. V39 (coverage-gap/specification-drift): S3/S4-post runs after verifyHostInstallReceipt succeeds, but since iteration 17 verifyEntry and loadReceipt run the same primitive with the same kind and scope on the same paths and map every refusal (and an absent entry) to install-receipt-integrity-failed, which installHost and runHosts return first; every skill-install-*-write containment code is therefore unreachable through installHost and ingest, so T2.17 (j), the (c), (j), (t) and (q1b) S3/S4-post rows expect codes the flow cannot produce, and (q1b) stays green under M10 (V38 recurs). Missed by audits #1090 and #1091. Fix: run S3/S4-post before verifyHostInstallReceipt, or declare verifyHostInstallReceipt the post-install check and restate the rows and M10. Notes N97 (no root-equal ancestor case unspecified; read as pass it reopens N93), N98, N99. containment.ts 170 disclosed and plausible. N59 owner-pending, not blocking. Lints clean except the 8 known plan_grep_lint false positives; verify-ledger post-anchor clean; ledger-fork 1109 entries, no fork. Step 0.5 checks returned None; override e0024901 not needed and no new override recorded. Machine state: subst W: created after free-letter checks, remapped once, removed in finally; owner's Q: untouched; probe trees under scratchpad audit19 removed. No push, comment, implementation, plan or source edit by the Judge.
 
 ---
+
+### Entry #1093: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 20) VETO
+
+**Timestamp**: 2026-12-02T23:58:59Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 20, sha256 c9d6551c852bebb6d25f46b5eaf986a2dc5e5b383dccec782cc8df195d95dc77)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter20.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter20.json` (singleton `audit.json`; findings coverage-gap)
+**Shadow Genome**: Failure Entry #406
+
+**Content Hash**: `1738f136877b939656bb7a166941849249c9e2e1b182fb9cd99254c40a6b8bfc`
+**Previous Hash**: `e4cde195fb66af6fa49c892999cc4eb15ee986573187680257ace4c5b984583c`
+**Chain Hash (Merkle seal)**: `8d24c2532b53db99fa6f56e8f842988654bdbfe0749e477243438aed2a880f90`
+
+**Decision**: Independent L3 audit of #463 PR-2 plan iteration 20 at HEAD 664aa90a (source unchanged): VETO, one ground. V39 closed: a model of the post-install order (8a)-(8e) on the iteration-20 primitive produces every stated skill-install-*-write code (T2.17 (j), (c), (j), (t), (t2), (t3), (q1b)) through the flow, each named mutation turns its row red, the (8d) re-check catches a swap between (8c) and (8d), malformed and absent receipts fail closed; N97 (no root-equal ancestor refuses outside-root, throwing ancestors passed over) and N99 (case-only old remainder refuses case-mismatch) hold; V33-V38 rows unchanged. V40 (coverage-gap): a reachability pass over LD14 found T2.17 (i)'s receipt-path run and the T2.21 S4 target cells at planning ((a), (e), (f)) pre-empted: step (2) planBackup loads the present receipt through loadReceipt, which since iteration 17 calls the primitive and refuses, so the host fails skill-backup-refused:receipt-unreadable before step (3) can give destination-hardlinked or destination-not-a-file; measured, and M4 stays green with non-JSON outside bytes. Fix: restate those cells (or a specific LD16 code) and M4's row, or reorder steps (2) and (3). Notes N100-N103. Step 0.5: check None; check_session_total fired (session-total, signature 3de72aeb48f32473, count 3); override e0024901 (signature 31501b86b1c1c0a3, marker 15:45:22Z) does not cover it; no new override recorded; owner decision required. Lints clean except the 8 known plan_grep_lint false positives; verify-ledger post-anchor clean; ledger-fork 1110 entries, no fork. Machine state: subst W: created after free-letter checks, removed in finally; owner's Q: untouched; probe trees under scratchpad audit20 removed. No push, comment, implementation, plan or source edit by the Judge.
+
+---

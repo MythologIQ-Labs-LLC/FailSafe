@@ -1,159 +1,173 @@
 # AUDIT REPORT
 
-**Date**: 2026-12-02T23:48:56Z
-**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 19, sha256 511031f01dcabf082acdbbaaea4f7cb062ade1234b90ecae04f5f38b53d6c525)
-**Baseline**: branch `feat/463-pr2-embedded-consumption`, HEAD fd6b554f. The iteration-19 commit touches only the plan, `pr2-plan-iter18.md` and the plan gate files. No file under `FailSafe/` changed.
-**Prior**: iteration 18 (a1adee16..., preserved at `pr2-plan-iter18.md`, which matches), audit VETO #1091 (`AUDIT-PR2-PLAN-iter18.md`, Shadow Genome #404)
+**Date**: 2026-12-02T23:58:59Z
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 20, sha256 c9d6551c852bebb6d25f46b5eaf986a2dc5e5b383dccec782cc8df195d95dc77)
+**Baseline**: branch `feat/463-pr2-embedded-consumption`, HEAD 664aa90a. The iteration-20 commit touches only the plan, `pr2-plan-iter19.md` and the plan gate files. No file under `FailSafe/` changed.
+**Prior**: iteration 19 (511031f0..., preserved at `pr2-plan-iter19.md`, which matches), audit VETO #1092 (`AUDIT-PR2-PLAN-iter19.md`, Shadow Genome #405)
 **Session**: `2026-12-02T0315-a147ec`
 **Risk Grade**: L3
-**Mode**: solo, independent Judge. I did not write the plan or any implementation or seal. I audited iterations 17 and 18 (#1090, #1091).
+**Mode**: solo, independent Judge. I did not write the plan or any implementation or seal. I audited iterations 17-19 (#1090-#1092).
 
 ## Verdict: VETO
 
-One ground (V39). V38 and N93 are closed as far as the containment logic goes:
-- With M10 applied, (q1a) turns red.
-- The new `rebase` (ii) old-remainder check refuses every link crossing I built, including nested `subst` and junction chains and the `\\?\` and `\\?\Volume{...}` spellings. M14 removes the check and lets (t) through.
+One ground (V40, coverage-gap).
 
-V39 is a reachability defect I missed in audits #1090 and #1091. The plan places S3/S4-post after `verifyHostInstallReceipt` succeeds. Since iteration 17, though, `verifyEntry` runs the same primitive, with the same kind and scope, on the same receipt-listed paths. So every S3/S4-post refusal is pre-empted: the host fails first with `install-receipt-integrity-failed`, and the `skill-install-*-write` codes cannot occur through `installHost` or `ingest`.
+V39 is closed. I modelled the full post-install order (8a)-(8e) on top of the iteration-20 primitive, and every `skill-install-*-write` row comes out with its stated code:
+- T2.17 (j);
+- the (c), (j), (t), (t2) and (t3) rows;
+- (q1b).
 
-As a result, these rows expect codes the flow cannot produce:
-- T2.17 (j) (line 320);
-- the (c) S3/S4-post row;
-- (q1b), which also makes M10's second named row unsatisfiable (V38 again);
-- (t) at S3/S4-post;
-- the (j) S3/S4-post rows.
+Each named mutation turns its row red. The (8d) re-check catches a swap between (8c) and (8d). N97 and N99 behave as written.
+
+The ground comes from a reachability pass over every LD14 code, which the coordinator asked for after V39. One more planning-time code is pre-empted in the same way V39 was:
+- T2.17 (i)'s receipt-path run, and the T2.21 S4 target-vector cells at planning, expect `skill-install-refused:destination-hardlinked` (or `destination-not-a-file`) for `.claude/.qorlogic-installed.json`.
+- Step (2), `planBackup`, runs before step (3) and loads that same receipt through `loadReceipt`. Since iteration 17, `loadReceipt` calls the primitive on it.
+- So the host always fails with `skill-backup-refused:receipt-unreadable` first. M4 also leaves that row green unless the outside file happens to be a valid receipt.
+
+**Step 0.5 escalation fired** (details under Checks):
+- `check_session_total` returned session-total, signature `3de72aeb48f32473`, count 3 (22:35:39Z, 22:49:08Z, 23:48:56Z).
+- Override e0024901 does not cover it. That override names signature `31501b86b1c1c0a3`, and its suppression timestamp (15:45:22Z) is earlier than this signature's anchor.
+- No new override was recorded. The owner must decide between /qor-remediate and a decline.
 
 ## Preflight
 
 - **Plan hash and gate**:
-  - The committed plan has sha256 511031f0..., which matches. It has LF line endings and is ASCII only.
-  - `pr2-plan-iter18.md` has sha256 a1adee16..., which matches.
-  - Gate `plan-iter20.json` records `iteration: 19` and `plan_sha256` 511031f0....
-- **Iteration-18 text preserved**: `diff` changes only:
+  - The committed plan has sha256 c9d6551c..., which matches. It has LF line endings and is ASCII only.
+  - `pr2-plan-iter19.md` has sha256 511031f0..., which matches.
+  - Gate `plan-iter21.json` records `iteration: 20` and `plan_sha256` c9d6551c....
+- **Iteration-19 text preserved**: `diff` changes only:
   - the header;
-  - history lines 146-150 (new);
-  - LD18 (line 225: `onDisk` definition, `link-in-chain` in the `rebase` type, the (ii) old-remainder rule, the code mapping, the 170-line limit);
-  - the Affected Files `containment.ts` row (line 256);
-  - T2.21 (line 323: the N96 precondition, (r) with the file present, (q1) outcome, (q1a), (q1b), (t), M10 re-targeted, M14);
-  - D3 (line 336).
+  - the boundaries clause (line 19);
+  - history lines 151-155 (new);
+  - LD15 step (8) (line 227);
+  - LD18 (line 230);
+  - T2.17 (j) (line 325);
+  - T2.21 (line 328: (t2), (t3), preconditions, M10/M14 lists, the mutation walk);
+  - D3 (line 341).
 
   No requirement, code, row or owner requirement was dropped.
 - **Host**: Windows 11 (10.0.26300), Node 24.19.0, unelevated.
 
-## Prototype results (scratchpad `audit19/proto19.cjs`, `attack19.cjs`)
+## Prototype results (scratchpad `audit20/proto20.cjs`, `flow20.cjs`, `run20.cjs`, `attack20.cjs`, `attack18on20.cjs`)
 
-`proto18` is extended with the iteration-19 `rebase` (ii) step. It finds the shortest ancestor of `path.resolve(p)` whose `canonical` equals `canonical(root)`, and then compares the old remainder with the canonical remainder ordinally. If no such ancestor exists, the prototype refuses `link-in-chain`; N97 covers the alternative reading.
+`proto20` adds the iteration-20 `rebase` (ii) rules to `proto19`:
+- no root-equal ancestor refuses `outside-root`;
+- an ancestor whose canonicalization throws is passed over;
+- a case-only old remainder refuses `case-mismatch`.
 
-| Vector | Spec result | Mutant |
+It also adds M3 and M4 switches. `flow20` models:
+- **planning**: step (2), `planBackup`'s receipt-presence check, `loadReceipt` through the primitive and the S2 sources; then step (3), S3 and S4;
+- **post-install**: (8b) S4-post and a bounded load with the malformed definition; (8c) S3-post through `rebase` and the primitive, then membership by `destinationKey`, first failure wins; (8d) `verifyHostInstallReceipt` with the LD18 receipt verifier, digests and duplicates; (8e) the count check.
+
+| Row (flow) | Spec | Mutant |
 |---|---|---|
-| (q1) case-variant receipt, file present | pass via (i) | M10: pass via (ii) (correctly not named) |
-| (q1a) the same, listed file absent | `exists: false` (skip) | **M10: `outside-root` -> `outside-host-root` (red, as stated)** |
-| Junction-spelled receipt, plain path | pass via (ii) | - |
-| (t) old spelling through in-root junction `.claude\skills\jn` -> `other`, via a junction root and via `subst W:` | `link-in-chain` (old remainder `.claude/skills/jn/...` against canonical `.claude/skills/other/...`) | **M14: pass on `other\SKILL.md` (red, as stated)** |
-| Current spelling through `jn` | `link-in-chain` (step 2), the same class | - |
-| Nested junction chain `j2` -> `jroot` -> `ws`; `subst W:` over `jroot`; `subst W:` over `j2` through `jn` | pass; pass; `link-in-chain` | - |
-| Old spelling `jroot\.claude\loop\.claude\...` with an in-root loop junction `.claude\loop` -> `ws` | `link-in-chain` (the shortest ancestor wins) | - |
-| `outerJ` (-> `ws\.claude`) then `.claude\loop` -> `ws`: the only ancestor equal to the root is reached through an in-root loop junction | pass, on the real in-root file (N98) | - |
-| Outside junction `K` aimed directly at the in-root junction `jn`, or at the host base (no ancestor equals the root) | `link-in-chain` (with "not found" read as refusal) | if "not found" is read as pass: **pass on `other\SKILL.md`** (N97) |
-| 8.3 root alias in an old receipt | pass | - |
-| 8.3 component below the root in an old receipt | `link-in-chain` (fail-safe over-refusal, misleading reason; current spelling gives `redirected`) (N99) | - |
-| Case-variant component below the root in an old receipt (`.CLAUDE`) | `link-in-chain`; the current spelling gives `case-mismatch` (N99) | - |
-| `\\?\` and `\\?\Volume{...}` spellings: plain, and through `jn` | pass; `link-in-chain` | - |
-| UNC (`\\localhost\C$\...`) spelling | `outside-root` (its canonical stays UNC; fails closed, as before) | - |
-| (r) `.Claude`: target present / absent | `case-mismatch` with `onDisk` `.Claude/skills/x/SKILL.md` / `.Claude/skills` (N94 as now specified) | - |
-| (q2) `subst W:` receipt; (q3) after the mapping is removed | pass via (ii); `outside-root` | - |
+| T2.17 (j): an outside name hard-linked to a written destination | `skill-install-hardlinked-write` | M4: host succeeds |
+| T2.17 (j): the destination replaced by a link to an outside file | `skill-install-hardlinked-write` | M4: `install-receipt-integrity-failed` (digest), still red; see N100 |
+| (c) junction planted at a listed file's parent after writing | `skill-install-linked-write` | M3: `skill-install-redirected-write` |
+| (q1b) case-variant receipt with an absent entry | `skill-install-missing-write` | M10: `skill-install-redirected-write` |
+| (t) junction-root and `subst` spellings through in-root `jn` | `skill-install-linked-write` | M14: host succeeds (precondition: `other/SKILL.md` predicted with its digest) |
+| (t2) outside `K` -> in-root `jn` (no root-equal ancestor) | `skill-install-redirected-write` | M14: host succeeds |
+| (t3) old spelling `.CLAUDE` where disk has `.claude` | `skill-install-case-mismatch-write` | M14: host succeeds; with the N99 rule off: `linked-write` |
+| 8.3 old spelling below the root | `skill-install-linked-write` | - |
+| (j) KELVIN sibling entry (N96 precondition) | `skill-install-redirected-write` | M7: host succeeds |
+| Absent entry listed before an unauthorized entry | `skill-install-missing-write` (the host fails; the unauthorized write is not named; N101) | - |
+| Junction swapped in between (8c) and (8d) | `install-receipt-integrity-failed` at (8d) | - |
+| Malformed receipt (relative entry path); absent receipt | `install-receipt-integrity-failed`; `install-receipt-missing` | - |
+| **T2.17 (i) receipt run at planning: outside file hard-linked to the receipt path, non-JSON bytes** | **`skill-backup-refused:receipt-unreadable`** (expected `skill-install-refused:destination-hardlinked:<receipt rel>`) | **M4: `receipt-unreadable` (stays green)** |
+| The same with outside bytes that are a valid empty receipt | **`receipt-unreadable`** | M4: planning ok (red) |
+| T2.17 (i) destination run, no receipt | `skill-install-refused:destination-hardlinked` | - |
+| The same destination also listed in a receipt | `skill-backup-refused:source-hardlinked` (S2 first; N102) | - |
 
-Cleanup:
-- All probe trees and junctions were created under `scratchpad\audit19\` and removed.
-- `subst W:` was created after checking it was free (not a volume, absent from `subst`, `Get-PSDrive` and `net use`). It was remapped once for the nested case, and removed in `finally`.
+`attack20.cjs` re-runs the iteration-19 `rebase` suite on `proto20`, and `attack18on20.cjs` re-runs the iteration-18 suite. They are unchanged except for the intended N97/N99 changes:
+- no root-equal ancestor now gives `outside-root`;
+- an old `.CLAUDE` spelling now gives `case-mismatch`.
+
+All earlier V33-V38 rows hold. Probe trees and junctions were created under `scratchpad\audit20\` and removed. `subst W:` was used by `attack20.cjs` after the free-letter checks and removed in `finally`.
 
 ## Ground
 
-### V39 (coverage-gap / specification-drift): S3/S4-post codes are unreachable because `verifyHostInstallReceipt` refuses the same paths with the same primitive first
+### V40 (coverage-gap): the receipt-path cells at planning are pre-empted by `planBackup`'s receipt load
 
-**LD18 (line 225)** places S3/S4-post "at LD15 step (8), after `verifyHostInstallReceipt` succeeds and after `unauthorizedWrite`'s set comparison, kind `file` with scope the host base on every receipt-listed path and on the receipt". The same LD18 "Receipt verifier" text makes `loadReceipt` and `verifyEntry` call the same primitive:
-- `loadReceipt`: `checkContained(workspaceRoot, recordPath, 'file', <host base>)`;
-- `verifyEntry`: `rebase` followed by `checkContained(workspaceRoot, path.join(workspaceRoot, rel), 'file', <host base>)`.
+**Expectations in the plan:**
+- **T2.17 (i)** (line 325): "`fs.linkSync` from a file outside the workspace ... in a separate run to the receipt path `.claude/.qorlogic-installed.json` -> `skill-install-refused:destination-hardlinked:<rel>`, zero evaluations, zero spawns".
+- **T2.21** (line 328) maps T2.17 (i) to "(f) at S3 and S4, at planning and at (6a)". It also declares (a) and (e), a file symlink and a dangling symlink at the target, applicable at S4, expecting `destination-not-a-file:<rel>`. On POSIX they do not skip.
 
-Any refusal there becomes the `invalid location` throw, or "the entry failure" for an absent entry, and `verifyHostInstallReceipt` maps every throw to `install-receipt-integrity-failed`. `installHost` (`QorLogicSkillIngestor.ts` lines 114-115) and `runHosts` (lines 196-197) return that error before any later step.
+**What the ordering does.** LD15's order (line 227) runs (2) `planBackup` before (3) `planInstallDestinations`:
+1. In each of these fixtures the receipt path is present to `lstat`: a hard link, a symlink or a dangling symlink. So `planBackup`'s receipt-presence check (N66, `lstatOrAbsent`) proceeds to `loadReceipt`.
+2. Since iteration 17, `loadReceipt` is `checkContained(workspaceRoot, recordPath, 'file', <host base>)` (LD18, line 230). It refuses `hardlinked` or `not-a-file`, and "a refusal keeps today's outcomes (`install-receipt-integrity-failed` from `loadReceipt`)".
+3. `planBackup` keeps "the same receipt loading" (LD16, line 228), and today maps that error to `skill-backup-refused:receipt-unreadable` (`skillBackups.ts` line 57).
+4. The host fails with that code before step (3) can produce the S4 code.
 
-So, for every reason S3/S4-post can give (`hardlinked`, `link-in-chain`, `not-a-directory`, `not-a-file`, `outside-root`, `redirected`, `unsafe-name`, `case-mismatch`, `canonicalization-failed`, `stat-failed`, and absent), the host has already failed with `install-receipt-integrity-failed`. The codes cannot occur through `installHost` or `ingest`:
-- `skill-install-hardlinked-write`;
-- `skill-install-linked-write`;
-- `skill-install-not-a-file-write`;
-- `skill-install-redirected-write`;
-- `skill-install-missing-write`;
-- `skill-install-case-mismatch-write`;
-- `skill-install-failed:*`.
+Measured in `flow20`, the hard-linked receipt gives `skill-backup-refused:receipt-unreadable` whether its bytes are JSON or not. Under M4 (the `nlink` check removed) with non-JSON outside bytes, which is the natural fixture, the result is the same, so the row also stays green under its mutation.
 
-The only exception would be a file changing between the two checks. The plan's unauthorized-write set comparison is unaffected.
+The pre-emption predates iteration 20. Since iteration 14, `checkSource` refused the receipt as a hard-linked source, and since iteration 17 `loadReceipt` refuses it directly. My audits #1090-#1092 checked that these codes were mapped, not that they were reached. The (6a) variants (planted by the fake gate after step (2)) are reachable, as is the destination run on a receipt-less fixture.
 
-Rows whose stated expectations the flow cannot produce. T2.21 requires "the exact reason (so a refusal for the wrong reason fails the row)":
-- **T2.17 (j)** (line 320): "the host fails `skill-install-hardlinked-write:<rel>` through `installHost` and through `ingest`". The hard-linked entry fails `verifyEntry` first.
-- **The (c) row at S3/S4-post** (line 323): expects `skill-install-linked-write:<rel>`.
-- **(q1b)** (line 323): expects `skill-install-missing-write:<rel>`. The absent entry fails `verifyEntry`.
-  - Under M10, `verifyEntry` refuses `invalid location` instead. Both end in `install-receipt-integrity-failed`, so (q1b) also stays green under M10.
-  - N90 ("a named row that stays green fails the mutation check") then fails for M10 again. This is V38 recurring.
-- **(t) at S3/S4-post**: expects `skill-install-linked-write:<rel>`.
-- **The (j) S3/S4-post rows under M7**: the spec outcome is `install-receipt-integrity-failed`, not `skill-install-redirected-write`.
+Required. Either:
+1. **Restate the expectations** (T2.17 (i) line 325, T2.21 line 328):
+   - When the receipt itself is the target at planning ((a), (e), (f) at S4), the host fails at step (2) with `skill-backup-refused:receipt-unreadable`, or with a new specific code if LD16 maps `loadReceipt`'s refusal reason (for example `skill-backup-refused:receipt-hardlinked`), added to LD14. Zero evaluations and zero spawns as before.
+   - `destination-hardlinked:<receipt rel>` is expected only at (6a).
+   - Name the M4 row so that it turns red: an outside file whose bytes are a valid receipt, or the (6a) variant.
+2. **Or move step (3) before step (2).** Both are read-only. State that S2 rows then use sources that are not predicted install destinations, otherwise S3 pre-empts them in turn.
 
-This originates in iteration 17 (V34 (a)), when `verifyEntry` gained the primitive. Audits #1090 and #1091 checked that each code was mapped, but not that it could be reached.
-
-Required (LD15 step (8) line 222, LD18 line 225, LD14 line 221, T2.17 line 320, T2.21 line 323). Either:
-1. Run S3/S4-post immediately after `qualifyQorHostExit` and before `verifyHostInstallReceipt`. It reads the receipt's `files[].path` through the bounded loader, takes the receipt itself first, and keeps the `unauthorizedWrite` set comparison there. The specific `skill-install-*-write` codes then surface, and `verifyHostInstallReceipt` stays the digest check. State the new order in LD15 (8) and in both `installHost` and `runHosts`. Or:
-2. Declare `verifyHostInstallReceipt` the post-install containment check:
-   - remove the S3/S4-post containment codes from LD14 and LD18, keeping `skill-install-unauthorized-write`;
-   - restate T2.17 (j), the (c), (j), (t) and (q1b) S3/S4-post rows as `install-receipt-integrity-failed`;
-   - remove (q1b) from M10. M10 is still satisfied by (q1a), so state that M10 names only (q1a).
-   - Note that option 2 loses the specific post-write code that N72 introduced.
+In either case, state that the S3 target-vector rows at planning use a receipt-less fixture (N102).
 
 ## Verified (no ground)
 
-- **V38**: (q1a) at S2 source is reachable. `planBackup` reads the receipt through `loadReceipt`, does not verify digests, and skips an absent listed source. Under M10 it turns red as stated. (q1)'s outcome is stated correctly, and M10 correctly does not name it.
-- **N93**: the (ii) old-remainder check refuses an old spelling that crosses an in-root junction, through:
-  - a junction root, a `subst` root, nested `subst` over a junction or a junction chain;
-  - `\\?\` and `\\?\Volume{...}` spellings;
-  - an in-root loop junction to the root (the shortest ancestor wins).
+- **V39 closed**:
+  - The step-(8) order (8a)-(8e) is identical in `installHost` and `runHosts` (LD15 line 227, LD18 line 230).
+  - Every `skill-install-*-write` row is reachable with its stated code (table above).
+  - The plan's mutation walk is correct: M1, M2, M5, M6, M11 and M13 are untouched by the post-install order; M3, M7, M10 and M14 turn red as measured. M4 turns red in both hard-link directions, but "the host succeeds" holds only for the outside-name direction (N100).
+  - The malformed-receipt definition fails closed before any per-file check. An absent receipt fails `install-receipt-missing`.
+  - No path accepts a listed file unchecked: every entry passes (8c) and then (8d).
+  - First-failure-wins never lets the host succeed; any failure fails the host (N101).
+- **(8d)**: it repeats the (8b)-(8c) primitive on the same inputs (same kind, same scope), so it can refuse only on a change in between; measured with a junction swap. A change after (8d) falls within the declared limitation (line 19).
+- **N97**: no root-equal ancestor refuses `outside-root` ((t2) is reachable unprivileged and never skips; M14 bites). A throwing ancestor is passed over, which cannot dissolve an in-root link: a later root-equal ancestor still carries the crossed link in its remainder, and only a loop to the root itself (N98, safe) can be absorbed.
+- **N99**: a case-only old remainder gives `case-mismatch` with `onDisk` ((t3)). 8.3 aliases and crossed links stay `link-in-chain`.
+- **Other LD14 codes walked for reachability**:
+  - Restore: S6 is checked before S5 per file; the (k)-(m) codes coincide (`skill-restore-refused:unsafe-name:<rel>`).
+  - Backup: S1 needs at least one receipt-listed source for a plan to exist.
+  - Install: `enforcement-unavailable`, `variant-manifest-invalid`, `destination-set-changed` and N86 are reachable.
+  - Scanner: S7.
 
-  Each refusal is the same class as the current spelling's step-(2) `link-in-chain`. M14 bites. The code mapping (S2 `source-parent-linked:<rel>`, `verifyEntry` `invalid location`, S3/S4-post `skill-install-linked-write:<rel>`) is stated, with the S3/S4-post part subject to V39. Links at or above the old root are absorbed, as stated.
-- **N94**: `onDisk` is defined as the nearest present component's remainder with `/` separators. (r) now requires the file to be present; measured `.Claude/skills/x/SKILL.md`, and `.Claude/skills` when absent.
-- **N96**: the M7 and M9 receipt-verifier fixture precondition is stated.
-- **N95**: recorded.
-- **`containment.ts`**: raised to 170 lines and disclosed (lines 150, 225, 256). This is plausible: the prototype with the ancestor walk is about 135 dense lines.
-- **Regressions**:
-  - V33-V37 rows are unchanged: the prototype reproduces the iteration-18 table for (a)-(s), (o), (r), (p1)-(p4) and (q2)-(q3).
-  - Earlier acceptance criteria and owner requirements are preserved.
-  - D3 (line 336) binds `AUDIT-PR2-PLAN-iter19.md` and iteration 19.
+  No other pre-emption found.
+- **Unchanged**:
+  - `containment.ts` stays at most 170 lines and is disclosed.
+  - D3 (line 341) binds `AUDIT-PR2-PLAN-iter20.md` and iteration 20.
+  - No regression against V33-V38.
   - N59 stays owner-pending and is not blocking.
 
 ## Notes (non-blocking)
 
-- **N97**: LD18 does not state what happens when no ancestor of the old spelling canonicalizes to `canonical(root)`. Example: an outside junction aimed at an in-root junction or into the host base.
-  - Read as "refuse `link-in-chain`", the result is fail-safe, and old receipts always have such an ancestor (their old root).
-  - Read as "skip the check", the N93 dissolution returns: measured, `K` -> `.claude\skills\jn` passes on `other\SKILL.md`.
-
-  State the refusal explicitly and add a (t) variant for it. Also state that an ancestor whose canonicalization throws is passed over, not refused.
-- **N98**: the root-equal ancestor can itself be reached through an in-root loop junction (`outerJ` -> `ws\.claude`, then `.claude\loop` -> `ws`). The result is a real in-root file, re-checked from the raw root, so it is safe. Recorded only.
-- **N99**: an old spelling below its root that differs from the on-disk names only by 8.3 aliases or ASCII case refuses `link-in-chain`. In the current spelling the same difference gives `redirected` or `case-mismatch`. This is fail-safe and the child never writes such spellings, but consider mapping a case-only difference to `case-mismatch` for consistency with V37's disclosure.
+- **N100**: T2.17 (j) "hard-links one written destination to a file outside the workspace" can be read in two directions. M4's claim "the host succeeds" holds only when an outside name is linked to the written file (digest intact). When the destination is replaced by a link to an outside file, M4 gives `install-receipt-integrity-failed`, which is still red. State the direction.
+- **N101**: with first-failure-wins, an unauthorized write listed after an absent or otherwise refused entry is not named in the failure code. The host fails either way; consider running the membership check over all entries first, or logging every failing entry.
+- **N102**: the S3 target-vector rows at planning reach S3 only if no receipt lists the destination; otherwise S2 refuses first (`source-hardlinked`, measured). The (6a) variant states its receipt-less fixture; the planning variant should too.
+- **N103**: the `<rel>` label for an entry that `rebase` refuses (spelled outside the root) is not defined. In my model it fell back to a `..` relative or a JavaScript-folded form. Define it, for example as the receipt's own path string, or its basename under the host base.
 
 ## Checks
 
 - **`qor-logic governance-health --profile skill-entry`**: all OK.
-- **Step 0.5**: `cycle_count_escalator.check` and `check_session_total` both returned `None`. Escalation did not fire, so override e0024901 is not needed, and no new override was recorded.
+- **Step 0.5**:
+  - `cycle_count_escalator.check`: `None`.
+  - `check_session_total`: **fired**, `EscalationRecommendation(suggested_skill='/qor-remediate', escalation_reason='session-total', signature='3de72aeb48f32473', cycle_count=3)`, timestamps 22:35:39Z, 22:49:08Z and 23:48:56Z.
+  - Override e0024901 (`docs/PROCESS_SHADOW_GENOME.md`, signature `31501b86b1c1c0a3`, suppression marker 2026-12-02T15:45:22Z) **does not cover it**: the signature is different, and the marker is earlier than this signature's K-window anchor (22:35:39Z).
+  - No new override was recorded. This audit proceeded because the coordinator requested a binding audit. The owner must either run /qor-remediate or record a decline.
 - **Plan lints**:
   - `plan_text_consistency_lint --check`: rc 0.
   - Clean, rc 0: `plan_test_lint`, `plan_enumeration_lint`, `plan_signature_widening_caller_lint`, `plan_feature_tdd_lint`, `plan_data_round_trip_lint`, `plan_iteration_status_lint`.
   - `plan_grep_lint`: rc 0, with the 8 known false-positive WARNs.
-  - `plan_continuity_lint --artifact plan-iter20.json`: SKIP.
+  - `plan_continuity_lint --artifact plan-iter21.json`: SKIP.
 - **`python -m qor.cli verify-ledger --post-anchor --boundary 382`**: post-anchor clean.
-- **`npm run governance:ledger-fork`**: inspected 1109 entries, no fork reported.
+- **`npm run governance:ledger-fork`**: inspected 1110 entries, no fork reported.
 
 ## Required Actions
 
-Choose V39 option 1 (S3/S4-post before `verifyHostInstallReceipt`) or option 2 (`verifyHostInstallReceipt` is the post-install containment check, with the rows and M10 restated). Amend LD14, LD15 (8), LD18, T2.17 and T2.21 as iteration 20, and re-run /qor-audit. N97 is recommended; N98 and N99 are optional.
+1. Fix V40, as iteration 21: restate the receipt-target cells at planning (and M4's named row), or reorder steps (2) and (3), and state the receipt-less fixture for the S3 target rows.
+2. The owner must resolve the Step 0.5 session-total escalation (signature `3de72aeb48f32473`) before the next cycle.
+
+Then re-run /qor-audit. Notes N100-N103 are optional.
 
 ## Machine state
 
 - **Before**: volumes C:, D:; `subst` showed only `Q:\: => ...\scratchpad\vmstage`; `Get-PSDrive` showed C, D, Q; `net use` had no entries.
-- **During**: `subst W:` (verified free), remapped once for the nested case, and removed in `finally`. Probe junctions existed only under `scratchpad\audit19\`.
+- **During**: `subst W:` (verified free) was used by `attack20.cjs`, remapped once for the nested case, and removed in `finally`. Probe trees existed only under `scratchpad\audit20\`.
 - **After**: identical to before. No environment, registry, 8.3 or system setting was changed.
