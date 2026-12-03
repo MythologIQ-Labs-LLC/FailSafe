@@ -38678,3 +38678,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for the recovered #699 SSDF emitter, plan iteration 5. Source commit 688a9417: new tools/governance/ssdf_source_binding.py (stdlib only, no dataclass: head, base and committed-plan pins, admissible pending records, skip-worktree and assume-unchanged refusal), executed by the emitter from its source bytes through _PinnedSource; six required pin arguments; _git looked up at call time; planned check order. Emitter 204/215 lines, binding 113/150, tests 243/245 and 224/240; functions at most 27 lines, nesting at most 3. Every Python run used a fresh, empty -X pycache_prefix (LD16), basenames recorded. 14 recovered tests green at baseline; the 13 new Phase 2 tests red before the guard; 27 pass, none skipped. Mutants M1-M18 all killed by their named killers. Deviations disclosed in the report: the staged-rename test also renames a source into the admissible set, because -z status records print the destination first and M10 otherwise survived; positive controls added; Phase 1 fixture helpers; shared _exec_source; publication census recounted to 80 and 17 of 112 for the new Tier 5 row (eb11d4d5, 58a5fe7a). Intent lock committed in eb11d4d5 before the pre-seal head. test:node failure set equals main's (5); vscode-test 4 failing, a subset of main's 5; compile and lint exit 0; boundary rule (a) 0, (b) 26/26 and 4/4, (c) 698 = main, exit 1 pre-existing. origin/main still ad94b9dd. Not a seal, push or merge.
 
 ---
+
+### Entry #1065: IMPLEMENTATION ADDENDUM - plan-699-ssdf-governance-emit (iteration 5); not sealed
+
+**Timestamp**: 2026-12-03T19:48:56Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31; GATE TRIBUNAL PASS #1063; amends IMPLEMENT #1064)
+**Answers**: SUBSTANTIATE VETO at pre-seal head 4b382a24 (independent Judge, nothing written by the Judge); Shadow Genome Failure Entry #386
+**Report**: `.failsafe/governance/evidence/issue-699/IMPLEMENTATION-addendum.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/implement-iter2.json` (singleton implement.json is identical; ai_provenance implement / claude)
+
+**Content Hash**: `f501cba66d63c66b45fcc8d4ad725b5fdac1dde568c0a0363d63fbc60d3f4477`
+**Previous Hash**: `6860b965d2e14ccfaa31ebe41f78adde62429a2855603126ea4b39d336004cf5`
+**Chain Hash (Merkle seal)**: `5213a7fdfada07f88bab6d4ee96bc38bb72472ad4e803a37e6e04aea873a7b25`
+
+**Decision**: IMPLEMENTATION ADDENDUM for the recovered #699 SSDF emitter. The seal Judge vetoed 4b382a24 on one ground: test_ssdf_governance_emit_state.py line 163 held the literal U+0662 character, while plan iteration 5 and audit iteration 3 N3 require a backslash-u escape so the module stays ASCII, and the IMPLEMENT record did not disclose the difference. Root cause: the file-writing tool decodes a backslash-u escape into the literal character, and no byte-level check ran. Commit b280bb01 writes the escape (runtime value unchanged; blob 678c34ff, sha256 73871708...b9e2); grep for non-ASCII bytes finds nothing in the five #699 Python files. Re-runs under LD16: both test modules 27/27, none skipped (prefix tmp.y37PAMJPPG, empty at start); mutants M1-M18 all killed by their named killers at b280bb01 (prefix tmp.ODMkhJfgjB). Deviation 7 added in the addendum; deviations 1-6 stand. Shadow Genome #386 records the pattern: check audit-closed code forms against the committed bytes at implement time. IMPLEMENTATION.md (#1064) is unchanged. origin/main still ad94b9dd. Not a seal, push or merge.
+
+---

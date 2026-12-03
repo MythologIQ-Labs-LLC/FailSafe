@@ -4289,3 +4289,27 @@ The V7 fix moved the binding module to source-byte loading and correctly noted t
 None by the Judge, who may not edit plans. Required: scope the LD15, boundaries and .gitignore claims, and run every test and mutation command with a fresh PYTHONPYCACHEPREFIX (or load the emitter from source in tests). Then re-run /qor-audit as iteration 4.
 
 ---
+
+## Failure Entry #386
+
+**Date**: 2026-12-03T19:41:25Z
+**Verdict ID**: SUBSTANTIATE plan-699-ssdf-governance-emit iteration 5 VETO at pre-seal head 4b382a24 (session 2026-12-03T1705-beec03; independent Judge, nothing written by the Judge; recorded by the Specialist with the IMPLEMENTATION ADDENDUM, ledger Entry #1065, branch-local)
+**Failure Mode**: plan-reality drift, undisclosed (an audit-closed code form was not carried into the implementation, and the implementation record did not disclose the difference)
+
+### What Failed
+Plan iteration 5 (Phase 2, argument validation) and audit iteration 3 note N3 require the U+0662 test value to be written as a backslash-u escape so that tools/governance/test_ssdf_governance_emit_state.py stays ASCII. The implemented module held the literal UTF-8 character instead. The 27 tests, the mutation map and every other check passed, so nothing behavioural caught it, and IMPLEMENTATION.md listed six deviations but not this one.
+
+### Why It Failed
+- The escape was intended in the authored source, but the file as written held the decoded character. No byte-level check of the written file was run.
+- The implement pass checked behaviour, budgets and mutants. It did not re-read the audit reports' closed notes for code-form obligations (encoding, loader choice, naming) and check each one against the written bytes.
+- The deviation list was built from behaviour differences only, so a form difference had no place in it.
+
+### Pattern to Avoid
+- At implement time, turn every audit-closed code-form obligation into a mechanical check of the committed bytes (for ASCII-only: a grep for any byte above 0x7F in each file), and record the result.
+- Run that check on the committed blob, not on the editor's view of the file. Tools can decode escapes on write.
+- Count a form difference from the plan as a deviation even when behaviour is identical.
+
+### Remediation Attempted
+Commit b280bb01 writes the value as a backslash-u0662 escape followed by P.SESSION[1:] (runtime value unchanged); all five #699 Python files have no non-ASCII byte. Both test modules (27/27) and the M1-M18 mutation check were re-run under LD16 at b280bb01. IMPLEMENTATION-addendum.md records the new blob and digest and the corrected deviation list. The cycle returns to /qor-substantiate with a new pre-seal head.
+
+---
