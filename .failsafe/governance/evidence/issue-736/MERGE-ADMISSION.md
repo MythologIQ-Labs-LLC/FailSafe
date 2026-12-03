@@ -1,7 +1,7 @@
 # MERGE ADMISSION: PR #736 Voice Pack custody reconciliation (#710, #732)
 
-**Status**: sealed (ledger #1065, report `SEAL.md`), NOT admitted. PR #736 stays draft. Owner items A1-A3 are open.
-**Plan**: `.failsafe/governance/plans/plan-v610-736-voice-pack-custody-reconciliation.md`, iteration 5, sha256 `fe83deec4e523f3cbe76d68fe05a2c140ba28c707d77f639bf22d7c76cdb0bb8`
+**Status**: re-sealed (ledger #1069, report `SEAL-iter6.md`; first seal #1065, report `SEAL.md`), NOT admitted. PR #736 stays draft. Owner items A1-A3 are open.
+**Plan**: `.failsafe/governance/plans/plan-v610-736-voice-pack-custody-reconciliation.md`, iteration 6, sha256 `b2b2a0f7af600505aac7e9f96e5463bb6a5d7a28624713fb280c1ae591a69c00` (iteration 5 `fe83deec...` sealed at #1065)
 **Base**: `origin/main` `ad94b9dd5ee299eb05659f19a678dacb918e5ea9`, checked unchanged at seal time
 
 ## Exact-head evidence
@@ -21,6 +21,18 @@
 | Seal #1065 | content `977c5952...` (LF sha256 of `SEAL.md`), previous `dd8eddaa...`, chain `b9267a96...`; the chain #1050-#1065 recomputes; verify-ledger post-anchor clean and ledger-fork rc 0 after the append; substantiate gate written with ai_provenance (skill substantiate, model family claude, oversight pass) |
 | Post-append steps | `governance-index --advance-last-reviewed 2026-12-03 --enforce` rc 0, index unchanged by the tool. `seal_entry_check` SKIP: it cannot derive a numeric phase from this repository's plan filename ("no parseable latest entry"), as in the #682 seals. `gate_chain_completeness` inspected 0 sessions (WARN, same cause). Equivalent proof: the chain recompute above, plus `plan`, `audit`, `implement` and `substantiate` gate files present for session `2026-12-03T1654-ce3125` |
 | Pre-merge evidence still required | exact-head CI on the pushed seal head (Linux TC1-TC28, `build:package` in `voice-pack-candidate.yml`, signing job "Sign candidate with OWNER PIN (never publish)" skipped); the `@codex review` round with each finding answered; per-issue evidence comments on #710 and #732 (plan D4) |
+
+## Re-seal after the post-seal amendment (ledger #1069)
+
+| Item | Value |
+|---|---|
+| Why | CI `test:citation-parity` failed on `c091166c` (plan line 154), and Codex P2 flagged inode recycling in TC3 |
+| Amendment | PLAN #1066 (`c00ad38e`), audit PASS #1067 (`e07f2927`), test-only Phase 5 #1068 (`378c6d7e`, chain `74eab520...`) |
+| Verified head | `378c6d7e8626abad59167648bee5385bf7fa4d23`. The re-seal commit that updates this file adds records only (`SEAL-iter6.md`, this file, META_LEDGER #1069, GOVERNANCE_INDEX, SYSTEM_STATE). |
+| Scope | `c091166c..378c6d7e`: plan, governance records and two test files; nothing under `src/voice-pack` or `.github` |
+| Tests | focused Windows mocha 3 runs, each 125 passing, 1 pending; test:citation-parity rc 0; test:node 1340/1322/5/13 (baseline failing set); M10, M11 and a custody revert show the four changed tests are non-vacuous |
+| Seal #1069 | content `9283f4b0...` (LF sha256 of `SEAL-iter6.md`), previous `74eab520...`, chain `4cc9e101...`; verify-ledger post-anchor clean, ledger-fork rc 0, boundary 698 equal to main |
+| Pre-merge evidence still required | exact-head CI on the pushed re-seal head (including `test:all` citation parity and Linux TC3), the Codex re-review of P2, per-issue evidence comments, and owner items A1-A3 below, which are unchanged |
 
 ## Open owner items
 

@@ -38771,3 +38771,29 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT addendum for plan iteration 6 Phase 5 (audit PASS #1067). Test-only P2 fix: TC3 and TC4 (transactional-swap-substitution) and TC15 and TC16 (voice-pack-install-custody) rename the original staging directory aside instead of removing it, and assert that the replacement's bigint dev/ino differs from the side directory's; TC3 and TC4 also differ from the recorded staging identity (N23). TC15's assertion runs after install resolves because post-commit callback errors are swallowed by design. Red: the new assertions with the old fixtures fail 4/4; green 4/4; M10 (side rename dropped) 4/4 red; M11 (replacement with the recorded identity) TC3 red. No inode reuse on this NTFS host (0/2000). D2: git diff c091166c -- FailSafe/extension/src/voice-pack is empty. D3 focused Windows mocha 5 runs, each 125 passing 1 pending; TC3/TC4/TC15/TC16 30 repeats, 0 failures (N24, no retry needed); test:citation-parity rc 0. No workflow file changed. Local commit only. Not a seal, merge or release.
 
 ---
+
+### Entry #1069: SESSION SEAL - plan-v610-736-voice-pack-custody-reconciliation (iteration 6), re-seal after post-seal amendment
+
+**Timestamp**: 2026-12-03T20:06:01Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-03T1654-ce3125`
+**Risk Grade**: L3
+**Verdict**: PASS (Reality = Promise)
+**Entry ID**: `2e468a8d17fa`
+**Plan**: `.failsafe/governance/plans/plan-v610-736-voice-pack-custody-reconciliation.md` (iteration 6, sha256 b2b2a0f7af600505aac7e9f96e5463bb6a5d7a28624713fb280c1ae591a69c00; PLAN #1066; audit PASS L3 #1067; implement #1068; prior seal #1065)
+**Target**: branch `fix/732-persist-signed-voice-activation` (draft PR #736), verified head 378c6d7e (base main ad94b9dd, equal to current origin/main)
+**Report**: `.failsafe/governance/evidence/issue-736/SEAL-iter6.md` (Content Hash = SHA256, LF-normalized); admission record `.failsafe/governance/evidence/issue-736/MERGE-ADMISSION.md`
+**Gate**: `.qor/gates/2026-12-03T1654-ce3125/substantiate.json` (verdict PASS)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1
+**Feature Inventory**: Total: 813 / verified: 773 / unverified: 0 / n/a: 40
+**Newly unverified**: none
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `9283f4b0af9e22afda6fb6a5f3b9bd28a2892a694da0629a47f5a97580a1755e`
+**Previous Hash**: `74eab52048b558d588753507624fad28f5a977cf18e0d9333413352f849aca58`
+**Chain Hash (Merkle seal)**: `4cc9e101d8efc2ef207276274babdf2678165c59c6ab6ec4079ec72db175ef67`
+
+**Decision**: Independent re-seal of #736 after the post-seal amendment (CI test:citation-parity on c091166c; Codex P2 inode recycling in TC3). Diff c091166c..378c6d7e touches only the plan, governance records and the two test files; nothing under src/voice-pack or .github (D2 holds). P1: the plan line now reads "Implements LD2-LD4."; test:citation-parity rc 0. P2: TC3, TC4, TC15 and TC16 rename the original aside and assert distinct identity; TC3/TC4 compare first against the recorded staging identity (N23). Judge mutations: M10 reds all four, M11 reds TC3 (shared recorded identity), M5 reds TC3, TC4 and TC16, and a custody revert reds TC15, so the tests are non-vacuous. Departure accepted: TC15's identity assertion runs after install() resolves because reportCommitted swallows post-commit callback errors, so an assertion inside onProgress would be vacuous; the side original stays alive throughout. Focused Windows mocha 3 runs, each 125 passing 1 pending; test:node 1340/1322/5/13 with the baseline failing set (one transient T7 gh-probe failure on a first run, unchanged file, 9/9 alone three times, clean on repeat); lint 0 errors 150 warnings unchanged; razor clean; doc_integrity strict PASS; intent lock VERIFIED; chain #1050-#1068 and the #1066-#1068 content hashes recomputed; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health 8/8; boundary 698 equal to main. Owner admission A1, A2 and A3 remain open. Version bump, CHANGELOG and tag SKIP. Branch-local; not merged or released.
+
+---
