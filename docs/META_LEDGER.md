@@ -36731,3 +36731,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for plan-680-marketing-kit-manifest-correction.md iteration 1 (exact audited commit 220b6f7816125bc333d89b19eb5a4f09d0c132b2 on feat/673-v6013-marketing-kit, draft PR #680, parent 0b46e41c10fc5ea6c6912d7e6908d8b799ea65ee; issue #673), by a fresh-context independent auditor; risk grade L2. Confirmed by independent recomputation from exact blob bytes: SHA256SUMS.txt 100 of 102 and the full manifest 96 of 98 committed rows match at 0b46e41c, the two PROVENANCE files being the only mismatches; original digests 317651bf...5ba0 and 5bea6564...9411; the five LD1 replacements change exactly lines 4 and 8 and lines 5, 8 and 12, keep sizes 11637 and 10462, and yield ca62469c...b55c and 5843fb3b...ae70 with 102 of 102 and 98 of 98 virtual matches; retained table consistent; retained-asset handling honest. Seven grounds: V1 coverage-gap, the console capture is variable frame rate with 67 frames and a 1 fps review skips most of them; V2 coverage-gap, the identifier scan covers 102 of the 104 branch files and omits the owner's initials already quoted in PROVENANCE section 3; V3 coverage-gap, both PROVENANCE files cite a wrong music-bed digest tail that LD3 does not detect; V4 specification-drift, LD2 does not assert whole-file pre-digests or finish all assertions before writing; V5 specification-drift, change_class hotfix implies a seal-time version bump and tag that contradict LD9 and are undeclared; V6 specification-drift, the absent research gate was bypassed without the required emit_gate_override event; V7 infrastructure-mismatch, the plan commit's .qor/session/current change conflicts with origin/main and is undeclared. Provisional number under LD7; to be re-chained after main's tip at reconciliation. No plan, manifest or media change was made.
 
 ---
+
+### Entry #970: GATE TRIBUNAL - plan-680-marketing-kit-manifest-correction (iteration 2) VETO
+
+**Timestamp**: 2026-12-03T03:51:21Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md` (sha256 631ad2627482f5dfec24061dedd32ad0b28b17180c7ce179d1943b80c8273c5a)
+**Report**: `.failsafe/governance/evidence/issue-673/AUDIT-PR680-PLAN-iter2.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T0325-3a18dd/audit-iter2.json`
+
+**Content Hash**: `3276bfa0a26d1d554dbb81093997af99f004999e0b426f315b494e26d351d5ee`
+**Previous Hash**: `23d8f0b1b78ec46ebad346d5f166d5bbcb98bd49731708ae8bae05a578715afc`
+**Chain Hash (Merkle seal)**: `77239637158403e42723636204bb646c2ccf5dcaa68df0aba35279c55e985753`
+
+**Decision**: GATE TRIBUNAL VETO for plan-680-marketing-kit-manifest-correction.md iteration 2 (exact audited commit a86655d0e25b27bad35f181630f3936531aafd48 on feat/673-v6013-marketing-kit, draft PR #680, parent c2e5b445), by a fresh-context independent auditor; risk grade L2. Iteration-1 grounds V1, V3, V4 and V7 resolved and verified by the auditor (console.mkv passthrough extraction gives 67 frames, fps=1 gives 26; markdown digest audit 27 internal, 8 external re-verified at v6.0.13 and on main, 2 wrong; LD2 all-or-nothing; merge-tree conflicts exactly the four declared, session-current precedent holds); V2 and V5 resolved in substance. Four grounds: W1 specification-drift, research.json was written by the plan author outside /qor-research (no brief, no RESEARCH ledger entry, no brief_path) explicitly to avoid the override event, so the research skip is still unrecorded; W2 infrastructure-mismatch, under governance the installed substantiate Step 7.6 CHANGELOG stamp raises TypeError and the Step 7.4 SSDF tagger rejects the class, which the plan neither states nor declares; W3 specification-drift, the identifier-scan scope includes lane text containing the pattern description, not pre-declared, and the scanner test contradicts the three pre-declared placeholder hits; W4 specification-drift, an LD2 negative test names an unreachable step. Provisional number under LD7. No plan, manifest or media change was made.
+
+---

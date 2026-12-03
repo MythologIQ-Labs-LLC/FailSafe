@@ -1,0 +1,54 @@
+{
+  "phase": "audit",
+  "session_id": "2026-12-03T0325-3a18dd",
+  "ts": "2026-12-03T03:51:34Z",
+  "target": ".failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md",
+  "verdict": "VETO",
+  "report_path": ".failsafe/governance/evidence/issue-673/AUDIT-PR680-PLAN-iter2.md",
+  "risk_grade": "L2",
+  "findings_categories": [
+    "specification-drift",
+    "infrastructure-mismatch"
+  ],
+  "target_content_hash": "631ad2627482f5dfec24061dedd32ad0b28b17180c7ce179d1943b80c8273c5a",
+  "report_content_hash": "3276bfa0a26d1d554dbb81093997af99f004999e0b426f315b494e26d351d5ee",
+  "iteration": 2,
+  "ledger_entry": 970,
+  "ledger_chain_hash": "77239637158403e42723636204bb646c2ccf5dcaa68df0aba35279c55e985753",
+  "audited_candidate": "a86655d0e25b27bad35f181630f3936531aafd48",
+  "mode": "solo; Option B fresh-context independent auditor",
+  "violations": [
+    {
+      "id": "W1",
+      "category": "specification-drift",
+      "location": "research gate",
+      "description": "research.json written outside /qor-research (no brief, no RESEARCH ledger entry, no brief_path) to avoid the override event; unrecorded bypass persists"
+    },
+    {
+      "id": "W2",
+      "category": "infrastructure-mismatch",
+      "location": "version disposition",
+      "description": "installed substantiate Step 7.6 raises TypeError with new_version None and Step 7.4 ssdf_tagger rejects governance; plan claims a skip the skill does not state and declares neither"
+    },
+    {
+      "id": "W3",
+      "category": "specification-drift",
+      "location": "LD5/Phase 2 test",
+      "description": "lane governance text contains the user-profile pattern text not pre-declared; scanner test 'line-27 and no other' contradicts the three pre-declared music-log hits"
+    },
+    {
+      "id": "W4",
+      "category": "specification-drift",
+      "location": "Phase 1 LD2 test",
+      "description": "altered target digest is refused at step 1, so 'exits at step 3' is unreachable"
+    }
+  ],
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "veto",
+    "ts": "2026-12-03T03:51:34Z"
+  }
+}
