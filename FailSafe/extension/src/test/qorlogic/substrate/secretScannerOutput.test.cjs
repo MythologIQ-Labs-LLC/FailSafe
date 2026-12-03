@@ -6,6 +6,9 @@
  * `dist/secrets.findings.json` is never read. Fixtures carry no
  * credential-shaped string (FX942). RC citations: inside RC97; missing TEMP RC98.
  * These are also T2.21's S7 rows (g), (h), (i) and the missing-TEMP row.
+ * Iteration 24 (C3): (d) the isWithinFolded matrix, rows built from the fixture
+ * root (no drive-letter literal); (e1), (e2) TEMP at a workspace child whose
+ * name begins with two dots refuses (RC97); (e3) the sibling `<ws>..temp` scans.
  * Runs after `npm run compile`: node --test src/test/qorlogic/substrate/secretScannerOutput.test.cjs
  */
 'use strict';
@@ -113,4 +116,81 @@ test('T2.18 (b) S7 (h): TEMP on a subst letter mapped to the workspace refuses (
 test('T2.18 (c) S7 missing TEMP: a temp folder that cannot be canonicalized refuses (RC98)', async () => {
   const ws = F.fresh('scan');
   await refuses(ws, path.join(F.fresh('gone'), 'missing-dir'), 'secret-scan-refused:temp-canonicalization-failed');
+});
+
+const { isWithinFolded } = F.req('qorlogic', 'containment.js');
+const TEMP_INSIDE = 'secret-scan-refused:temp-inside-workspace';
+const upper = (s) => s.replace(/[a-z]/g, (c) => c.toUpperCase());
+const lower = (s) => s.replace(/[A-Z]/g, (c) => c.toLowerCase());
+const fwd = (s) => s.replace(/\\/g, '/');
+const UNC = '\\\\srv\\share\\ws';
+
+/** C3 win32 rows [id, root, path, expected rel (null: absolute), inside], from the canonical fixture root R. */
+function win32Rows(R) {
+  const ws = path.join(R, 'ws'), C = path.parse(R).root;
+  const other = String.fromCharCode((((R.charCodeAt(0) & ~32) - 64) % 26) + 65) + R.slice(1); // the next drive letter
+  return [
+    ['W1', ws, ws, '', true], ['W2', ws, R, '..', false], ['W3', ws, path.join(R, 'x'), '..\\x', false],
+    ['W4', path.join(R, 'a', 'ws'), path.join(R, 'b'), '..\\..\\b', false], ['W5', ws, path.join(R, 'ws2'), '..\\ws2', false],
+    ['W6', ws, path.join(R, 'ws..x'), '..\\ws..x', false], ['W7', ws, path.join(ws, '..temp'), '..temp', true],
+    ['W8', ws, path.join(ws, '..temp', 'x'), '..temp\\x', true], ['W9', ws, path.join(ws, '...'), '...', true],
+    ['W10', ws, path.join(ws, '.hidden'), '.hidden', true], ['W11', ws, path.join(ws, 'inner'), 'inner', true],
+    ['W12', ws, path.join(other, 'ws', 'x'), null, false], ['W13', ws, `${UNC}\\x`, null, false],
+    ['W14', UNC, `${UNC}\\..temp`, '..temp', true], ['W15', UNC, '\\\\srv\\other\\ws', '..\\..\\other\\ws', false],
+    ['W16', ws, `${fwd(ws)}/..temp/x`, '..temp\\x', true], ['W17', fwd(ws), `${path.join(R, 'x')}/y`, '..\\x\\y', false],
+    ['W18', `${ws}\\`, `${ws}\\..temp\\`, '..temp', true], ['W19', `${ws}\\`, ws, '', true],
+    ['W20', upper(ws), `${lower(ws)}\\..temp`, '..temp', true], ['W21', lower(ws), upper(ws), '', true],
+    ['W22', ws, path.join(R, 'WS2'), '..\\WS2', false], ['W23', C, `${C}..temp`, '..temp', true],
+    ['W24', ws, `\\\\?\\${ws}\\x`, null, false], ['W25', path.join(ws, 'a'), path.join(ws, 'x'), '..\\x', false],
+  ];
+}
+
+/** C3 POSIX rows, same shape. */
+function posixRows(R) {
+  const ws = path.join(R, 'ws');
+  return [
+    ['P1', ws, ws, '', true], ['P2', ws, R, '..', false], ['P3', ws, path.join(R, 'x'), '../x', false],
+    ['P4', ws, path.join(R, 'ws2'), '../ws2', false], ['P5', ws, path.join(ws, '..temp'), '..temp', true],
+    ['P6', ws, path.join(ws, '..temp', 'x'), '..temp/x', true], ['P7', ws, path.join(ws, '...'), '...', true],
+    ['P8', ws, path.join(ws, '.hidden'), '.hidden', true], ['P9', ws, `${ws}/..\\x`, '..\\x', true],
+    ['P10', `${ws}/`, `${ws}/..temp/`, '..temp', true], ['P11', ws, path.join(R, 'WS', 'x'), '../WS/x', false],
+    ['P12', '/', '/..temp', '..temp', true], ['P13', ws, `${ws}..x`, '../ws..x', false],
+  ];
+}
+
+/** Asserts every row's relative path is the expected one and its classification is the expected value. */
+function checkRows(rows) {
+  const relOff = (rel, got) => (rel === null ? !path.isAbsolute(got) : got !== rel);
+  const relWrong = rows.filter(([, root, p, rel]) => relOff(rel, path.relative(root, p))).map((r) => r[0]);
+  const misclassified = rows.filter(([, root, p, , inside]) => isWithinFolded(root, p) !== inside).map((r) => r[0]);
+  assert.deepEqual(relWrong, [], 'rows whose path.relative differs from the matrix');
+  assert.deepEqual(misclassified, [], 'rows isWithinFolded misclassifies');
+}
+
+test('T2.18 (d) C3: isWithinFolded is component-aware (W1-W25 on win32, P1-P13 on POSIX)', async (t) => {
+  const R = F.fresh('fold');
+  await t.test('win32 rows W1-W25', { skip: !F.WIN && 'win32 rows run on win32 only' }, () => checkRows(win32Rows(R)));
+  await t.test('POSIX rows P1-P13', { skip: F.WIN && 'POSIX rows do not run on win32' }, () => checkRows(posixRows(R)));
+});
+
+const scanDirs = (d) => fs.readdirSync(d).filter((n) => n.startsWith('failsafe-secret-scan-'));
+
+test('T2.18 (e) C3: TEMP at a workspace child named with two leading dots refuses (RC97); the sibling scans', async (t) => {
+  for (const [id, parts] of [['e1', ['..temp']], ['e2', ['..temp', 'x']]]) {
+    await t.test(`(${id}) <ws>/${parts.join('/')} refuses`, async () => {
+      const ws = F.fresh('scan'); const temp = path.join(ws, ...parts); fs.mkdirSync(temp, { recursive: true });
+      await refuses(ws, temp, TEMP_INSIDE);
+      assert.deepEqual(scanDirs(temp), [], 'nothing is created under the temp folder');
+    });
+  }
+  await t.test('(e3) control: the sibling <ws>..temp lies outside and scans', async () => {
+    const ws = F.fresh('scan'); const sib = `${ws}..temp`; fs.mkdirSync(sib);
+    const inv = fakeInvoker(); const { r, mkdtemps } = await scanWithTemp(ws, sib, inv);
+    assert.equal(inv.calls.length, 1, 'the invoker records one call');
+    assert.equal(mkdtemps, 1, 'fs.mkdtempSync records one call');
+    const out = inv.calls[0].args[inv.calls[0].args.indexOf('--out') + 1];
+    assert.ok(out.startsWith(sib + path.sep), 'the --out lies below the sibling');
+    assert.equal(r.findings.length, 1);
+    assert.equal(fs.existsSync(path.dirname(out)), false, 'the temp dir is removed');
+  });
 });
