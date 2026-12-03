@@ -38752,3 +38752,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: PASS by a fresh-context independent Judge that did not write the plan; every claim re-run on Judge fixtures. Codex P1 4791182643 reproduced on git 2.55.0.windows.3: the 215f8dd9 pre-consent snapshot status starts a child git status in each initialized submodule a selector reaches (dir, dir/, ./, ., submodule path; absorbed gitdir and old-style .git dir; recursing into a nested submodule) and runs the submodule-only clean filter (GIT_TRACE 6-20 children). With --ignore-submodules=all: 0 children and no marker for all 11 selector shapes, moved gitlinks, -c submodule.recurse/status.submoduleSummary/submodule.<n>.ignore=none and hostile .gitmodules ignore/update keys; submodule-local fsmonitor and post-index-change hook never fired (command-line -c and --no-optional-locks reach the child). Compiled-unit probe with a scratch copy patched only at the argv reproduces the D6/D7 red-on-215f8dd9 and green-after-LD14 outcomes and refusal texts. Independent pre-consent sweep equals the plan's 12 rows; only the snapshot status entered submodules (describeAffectedArchitecture and organize spawn nothing). Silent gitlink exclusion is safe under exact-file consent: a Yes run commits only the listed file with gitlinks unchanged; a staged gitlink refuses post-consent (--ignore-submodules=none); staging, outsideSelection, the 100644/100755 row regex and LD3 keep gitlinks out; fail-closed preserved. Tests are functionality tests, non-vacuous (D6 precondition), Windows-feasible; protocol.file.allow is command-scoped and does not persist. No guard weakened, no new -c, dependency or workflow change; Razor within caps (snapshotExactSelection 118 lines pre-existing, growth at most 1, disclosed). Boundary 729 = 729, added files 0, per-file counts unchanged (two line shifts in the plan); 0 local-path or identifier hits; #1066 chain recomputes (8a672c80); verify-ledger post-anchor clean; citation-parity rc 0; governance-health OK; gate provenance HMAC OK; verdict_reconcile 0 findings. Notes N1-N5 for the implement and seal Judges (D7 creates its own vendor/new.txt; contract :98 and :136 land with FX1003 anchors; test-file Razor margin; F8 (f) scratch red proof recorded; statusPaths argv outside F2 unchanged). Next: /qor-implement Phase 4. Branch-local; not pushed.
 
 ---
+
+### Entry #1068: IMPLEMENT - plan-723-publication-scope (iteration 4, Phase 4); not sealed
+
+**Timestamp**: 2026-12-03T22:19:44Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 4, sha256 4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff)
+**Report**: `.failsafe/governance/evidence/issue-723/IMPLEMENTATION-iter4.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/implement.json`
+
+**Content Hash**: `f7dfeb08975b2dfe4232b24d75f61deb9a5ae768e5b28edd46127fe20ff3dcc7`
+**Previous Hash**: `f7c66c59d4356c0a6a0faf24213aad8b664d83bbd705fa8cac65647a489446db`
+**Chain Hash (Merkle seal)**: `b290dd866011288629feb5328fcb54a9dd2bd3569c08ffcbbe6ece1795009c8f`
+
+**Decision**: IMPLEMENT record for #723 Phase 4 (plan iteration 4, LD14; audit PASS #1067). Commit 650e7c91 adds --ignore-submodules=all to the snapshotExactSelection pre-consent status (governedCommitSelection.ts:133; no -c added), so Git starts no child process in a submodule and runs no submodule-only filter driver before consent; a gitlink in a selected directory is excluded and a submodule-only selection refuses before the prompt. Red first on the unchanged source: D6, D7 (marker created), F2 (status lacks the flag) and F8 (positive control; plan predicted green, disclosed) red, 12 pass 4 fail; green 16/16 after the edit. F8 (f) red at label f against the 215f8dd9 allowlist prefix in a scratch copy. preConsentAllowlist status prefix requires the flag; governed-commit-pr.md :98 residual clause and :136 rewrite with FX1003 anchor (91/91); FX885 updated. test:node 1278/0 fail; vscode-test 6391 passing, 9 failing (tar PATH artifact and load timeouts; isolated re-run 83/0); test:ui 263/1 (FX589 passes alone). Boundary 728 = 728. Committed locally; not pushed. Owner items O1-O3 open. Not a seal, merge or release.
+
+---

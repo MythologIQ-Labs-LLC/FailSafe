@@ -1,28 +1,30 @@
 {
   "phase": "implement",
   "session_id": "2026-12-03T1651-b6fe26",
-  "ts": "2026-12-03T19:31:01Z",
+  "ts": "2026-12-03T22:19:44Z",
   "files_touched": [
-    "FailSafe/extension/src/extension/governedCommitPublication.ts",
-    "FailSafe/extension/src/extension/governedCommit.ts",
-    "FailSafe/extension/src/extension/governedCommitFlow.ts"
+    "FailSafe/extension/src/extension/governedCommitSelection.ts",
+    "FailSafe/extension/src/test/extension/governedCommitDiscovery.test.ts",
+    "FailSafe/extension/src/test/extension/governedCommitPublication.flow.realGit.test.ts",
+    "FailSafe/extension/src/test/shared/preConsentAllowlist.ts",
+    "docs/architecture/integrations/governed-commit-pr.md",
+    "docs/FEATURE_INDEX.md"
   ],
   "commits": [
-    "fc71abc3",
-    "11a5758752962f4b0ab825231e18577a1ab2350b"
+    "650e7c91"
   ],
   "test_summary": {
-    "command": "npm run compile; npm run lint; npm run test:node; npm test (vscode-test); plain mocha 11.8.0 baseline and module runs; npm run test:runner-coverage; npm run test:citation-parity",
-    "passed": 6392,
-    "failed": 6,
+    "command": "npm run compile; npm run lint; npm run build:package; npm run test:node; plain mocha 11.8.0 red and green runs of governedCommitDiscovery + governedCommitPublication.flow.realGit; F8 (f) scratch-copy run; npm test (vscode-test) x2 plus isolated re-run; npm run test:ui plus isolated re-run; node --test integration-contracts; npm run test:citation-parity; verify-ledger; ledger-fork; governance-health",
+    "passed": 6391,
+    "failed": 9,
     "skipped": 34,
-    "full_gate": "baseline exit 14 with exactly the planned 14 red rows (L0, G1-G8, G10, G11, G13, G15, G16); module 27/27; isolation I1-I6 6/6; test:node 1289 tests, 1276 pass, 2 fail (host pip: T13 (g), LD20; identical on main-based tree), 11 skipped; vscode-test 6392 passing, 6 failing, isolated re-run 109 passing 2 failing (bicameral install-handler, host pip, identical on main-based tree; load timeouts pass alone); lint 0 errors; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health OK"
+    "full_gate": "red exit 4 (12 pass, 4 fail: D6, D7, F2, F8 positive control) on the unchanged source; green exit 0 (16/16) after LD14; F8 (f) red at label f against the 215f8dd9 allowlist prefix in a scratch copy; test:node 1289 tests, 1278 pass, 0 fail, 11 skipped; vscode-test first run stopped without a summary (re-run), second run 6391 passing, 34 pending, 9 failing (2 #707 tar under Git Bash PATH, 7 B320 delivery-review 15 s timeouts under load), isolated re-run with Windows tar 83 passing 0 failing; test:ui 263 passed 1 failed 4 skipped (FX589 bicameral spec passes alone); FX1003 91/91; citation-parity rc 0; lint 0 errors; boundary 728 = 728; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health OK"
   },
-  "source_revision": "11a5758752962f4b0ab825231e18577a1ab2350b",
-  "audited_source_revision": "8e80b094",
-  "plan_sha256": "7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4",
-  "report_path": ".failsafe/governance/evidence/issue-723/IMPLEMENTATION.md",
-  "report_content_hash": "e6a165b40d50a617476a05fd834caf14b3caa8aa280fbf7d80c2dfa85cf70e8f",
+  "source_revision": "650e7c9178ccd9d4475b92451e73f35a725bf95f",
+  "audited_source_revision": "5d16ac4a",
+  "plan_sha256": "4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff",
+  "report_path": ".failsafe/governance/evidence/issue-723/IMPLEMENTATION-iter4.md",
+  "report_content_hash": "f7dfeb08975b2dfe4232b24d75f61deb9a5ae768e5b28edd46127fe20ff3dcc7",
   "delivery_status": "implemented on draft PR #723 branch; committed locally, not pushed, sealed, merged or released",
   "ai_provenance": {
     "system": "Qor-logic",
@@ -30,6 +32,6 @@
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-03T19:31:01Z"
+    "ts": "2026-12-03T22:19:44Z"
   }
 }
