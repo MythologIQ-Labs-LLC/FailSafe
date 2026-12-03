@@ -38709,3 +38709,30 @@ SHA256(content_hash + "|" + previous_hash)
 **Decision**: VETO of plan-680 iteration 5 (sha256 2f9eacd5...0891, audited at fe69aea3), fresh-context independent Judge. Reproduced: boundary 698 main, 793 sealed head, 792 now, expected 733 after Phase 1 (brief's 734 corrected in plan, acceptable); all 95 LD7 rows match by file and line; the 36 kept findings individually justified. All 22 kit texts, both manifests (200bb490...796e, 98e9ed3b...1162) and E1-E5 reproduced; films unchanged. Grounds: V1 directive 3 not met - published rebuild/reproducibility claims kept (docs/marketing/README.md lines 3 and 19, RETAINED-OUTSIDE-GIT.md line 3 and six rebuildable notes, kit README line 26 not inventoried); V2 DoD D1 false - a sibling project name remains in source/tools/failsafe_narration.py line 12; V3 boundary identity test unsatisfiable (SYSTEM_STATE.md line shift of main findings); V4 unsupported Apache-2.0 and watermark claims left unqualified in both PROVENANCE files, licence claim missing from the not-edited inventory. Report: .failsafe/governance/evidence/issue-673/AUDIT-PLAN-iter5.md. Shadow Genome event recorded.
 
 ---
+
+### Entry #1065: GATE TRIBUNAL - plan-680-marketing-kit-manifest-correction (iteration 6) - VETO
+
+**Timestamp**: 2026-12-03T19:50:31Z
+**Phase**: AUDIT
+**Author**: Judge
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+**Verdict**: VETO
+
+**Content Hash**:
+```
+SHA256(.failsafe/governance/evidence/issue-673/AUDIT-PLAN-iter6.md, LF, CR stripped)
+= d980014e657702eb1bab67ba9e792e62e375c3289f32c0062dda665736dbd563
+```
+
+**Previous Hash**: `1e85d5597a4c404f6cc4376c889ee520e9e50b78a69db19a2d388cd2d141dd86` (Entry #1064 Chain Hash)
+
+**Chain Hash**:
+```
+SHA256(content_hash + "|" + previous_hash)
+= 33442533979ea4ca3fc1fafe842ccfddfff1b4ca5ff9a93419b814917bb105e4
+```
+
+**Decision**: VETO of plan-680 iteration 6 (sha256 7446fc89...a0c6, audited at e9cf015f), fresh-context independent Judge. V1-V4 of #1064 closed. Reproduced from 8494bb1c: all 26 changed texts, manifests 3e5acd3b...d632 (23 rows) and b5df114b...6ece (26 rows); identity rule PASS with 35 added rows and simulated count 733, non-vacuous (new or duplicate finding in a modified file fails; pure line shift passes); claim search 4 negations only; outside-name search clean; new rewording claims evidence-backed. Ground V5: path note N in both PROVENANCE files states nothing else changed in the source/ and alt-signedout/ files, false at the planned head (failsafe_narration.py docstring, alt-signedout PROVENANCE and DESCRIPTION edits). Nit: plan line 410 says five negations, LD6 and measurement give four. Report: .failsafe/governance/evidence/issue-673/AUDIT-PLAN-iter6.md. Shadow Genome event recorded.
+
+---

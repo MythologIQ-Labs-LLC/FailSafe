@@ -1,43 +1,28 @@
 {
   "phase": "audit",
   "session_id": "2026-12-03T0325-3a18dd",
-  "ts": "2026-12-03T19:25:08Z",
+  "ts": "2026-12-03T19:50:31Z",
   "target": ".failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md",
   "verdict": "VETO",
   "risk_grade": "L2",
-  "report_path": ".failsafe/governance/evidence/issue-673/AUDIT-PLAN-iter5.md",
+  "report_path": ".failsafe/governance/evidence/issue-673/AUDIT-PLAN-iter6.md",
   "findings_categories": [
-    "specification-drift",
-    "test-failure"
+    "specification-drift"
   ],
   "violations": [
     {
-      "id": "V1",
+      "id": "V5",
       "category": "specification-drift",
-      "summary": "directive 3: published rebuild/reproducibility claims kept (docs/marketing/README.md 3,19; RETAINED-OUTSIDE-GIT.md 3 and six notes; kit README 26)"
-    },
-    {
-      "id": "V2",
-      "category": "specification-drift",
-      "summary": "DoD D1 false: sibling project name in source/tools/failsafe_narration.py line 12"
-    },
-    {
-      "id": "V3",
-      "category": "test-failure",
-      "summary": "boundary identity test compares line numbers in modified docs/SYSTEM_STATE.md; unsatisfiable"
-    },
-    {
-      "id": "V4",
-      "category": "specification-drift",
-      "summary": "unsupported Apache-2.0 and watermark claims left unqualified in both PROVENANCE files; licence claim missing from inventory"
+      "summary": "path note N in both PROVENANCE files says nothing else changed in source/ and alt-signedout/ files; false at planned head (failsafe_narration.py docstring, alt-signedout PROVENANCE/DESCRIPTION edits)"
     }
   ],
-  "target_content_hash": "2f9eacd577b82237a540344d697dca8ab6a2827a8987cbee8ef916bf90e40891",
-  "report_content_hash": "ebc54e096efb73385e92419fd2044505c7f9515206c9b93934a12179c2a7e5c5",
-  "iteration": 5,
-  "ledger_entry": 1064,
-  "ledger_chain_hash": "1e85d5597a4c404f6cc4376c889ee520e9e50b78a69db19a2d388cd2d141dd86",
-  "audited_candidate": "fe69aea3",
+  "target_content_hash": "7446fc8911ef6b5e9c946c1931f650fab5c9afb2889fdfad0a66a7c8d14fa0c6",
+  "report_content_hash": "d980014e657702eb1bab67ba9e792e62e375c3289f32c0062dda665736dbd563",
+  "iteration": 6,
+  "ledger_entry": 1065,
+  "ledger_chain_hash": "33442533979ea4ca3fc1fafe842ccfddfff1b4ca5ff9a93419b814917bb105e4",
+  "audited_candidate": "e9cf015f",
+  "supersedes_audit": "audit-iter5.json (#1064; V1-V4 closed by iteration 6)",
   "mode": "solo; fresh-context independent auditor",
   "ai_provenance": {
     "system": "Qor-logic",
@@ -45,6 +30,6 @@
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "veto",
-    "ts": "2026-12-03T19:25:21Z"
+    "ts": "2026-12-03T19:50:57Z"
   }
 }

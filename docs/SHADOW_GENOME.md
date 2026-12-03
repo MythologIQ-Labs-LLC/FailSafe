@@ -4294,3 +4294,25 @@ Before routing an item to the owner, check whether the owner directive already d
 ### Remediation
 
 Pending: Governor amends to iteration 6 per AUDIT-PLAN-iter5.md required actions 1-6 and re-runs /qor-audit.
+
+## SG Event 2026-12-03: A sanitisation note that says "nothing else changed" in files the same plan edits (plan-680 iter 6, ledger #1065)
+
+**Date**: 2026-12-03
+**Verdict ID**: Entry #1065 - GATE TRIBUNAL - VETO (session `2026-12-03T0325-3a18dd`)
+**Failure Mode**: GHOST_PATH
+
+### What Failed
+
+Plan-680 iteration 6 closed every iteration-5 ground and reproduced byte for byte, but its published path note still said that nothing other than placeholders changed in the `source/` and `alt-signedout/` files, while the same plan rewrote a docstring credit in a `source/` script and edited the `alt-signedout/` PROVENANCE file that carries the note. The sentence was carried from iteration 5 and was missed by audit #1064.
+
+### Why It Failed
+
+The note was written for the first edit class (path placeholders) and was not re-checked when later iterations added other edit classes to the same directories.
+
+### Pattern to Avoid
+
+A disclosure of what a sanitisation changed must be re-derived from the final diff, not carried forward. Never write "nothing else changed" without checking it against every file in the stated scope, including the file that carries the statement.
+
+### Remediation
+
+Pending: Governor rewords note N to match the planned bytes, re-pins PROVENANCE and manifest digests, fixes the four/five negation count, and re-runs /qor-audit.
