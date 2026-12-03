@@ -340,7 +340,7 @@ An unpublished row is not drift. Whether a given governance doc *should* be publ
 - private-by-default: `docs/`
 - private-by-default: `.failsafe/`
 
-`FailSafe/extension/src/test/governance/governance-index-publication.test.cjs` (FX939) reads those two prefixes from this section — not from a copy of its own — and fails when a registered path is neither tracked nor covered by one. Rows naming a *shape* rather than a file (`plan-*.md`, `AUDIT_REPORT_<plan>.md`, `entry-<N>-body.md`, `evidence/issue-<N>/*.md`) are skipped for existence checks; 17 of the 111 are of that kind.
+`FailSafe/extension/src/test/governance/governance-index-publication.test.cjs` (FX939) reads those two prefixes from this section — not from a copy of its own — and fails when a registered path is neither tracked nor covered by one. Rows naming a *shape* rather than a file (`plan-*.md`, `AUDIT_REPORT_<plan>.md`, `entry-<N>-body.md`, `evidence/issue-<N>/*.md`) are skipped for existence checks; 17 of the 112 are of that kind.
 
 ---
 
