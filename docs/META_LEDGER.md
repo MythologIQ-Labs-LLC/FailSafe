@@ -38685,3 +38685,29 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: SUBSTANTIATE VETO for #723 plan iteration 3 by a fresh-context independent Judge; the session is NOT sealed. Reality matches Promise for the code: plain Mocha 11.8.0 baseline exit 14 with red exactly L0, G1-G8, G10, G11, G13, G15, G16 (plan D4); module guard, remote and flow suites 27/27; I1-I6 6/6 on a freshly built bundle; Judge mutations on compiled out/ (restored by hash) caught: pre-consent ls-remote (F2, F4, F8), scope comparison dropped (githubPushBinding HTTPS-to-SSH, GRB-12, GRB-13; N2 confirmed), lease removed (G5), parent check disabled (L0, G11, F7); chain #1056-#1063 recomputed from main #1055 and the branch-local originals; merge conflicts confined to five records; Razor targets met (commitPushOpenPr 171, governedCommit.ts 331, publication module 250/22/2; pre-existing nested ternary in readBeforeCommit unchanged); test:node 1276/1289 with T13(g) and LD20 failing identically on main ad94b9dd; Bicameral pip pair 17/2 on both trees; FX1003 91/91; intent lock VERIFIED, verify-ledger post-anchor clean, ledger-fork rc 0, governance-health 8/8, strict doc_integrity PASS. Blocking S1: unpushed commit 11a57587 adds implement/red-phase1-isolation.txt whose lines 21, 47, 65, 83 carry the implementer's absolute local worktree path; the publication-boundary claim (added files 0, repo-wide 698) is inaccurate: 733 at HEAD vs 698 on main, +35 all in added or modified #723 files (4 local paths blocking; 31 fictional fixture slugs non-blocking). Deviations 1-11 ruled (10 corrected: the fake credential fixture came from PR commit ca293ecc, not main); Judge-found unplanned INTEGRATION_SCENARIOS.md anchor accepted; ARCHITECTURE_PLAN drift reported, not reconciled. Owner items O1-O3 open; #476 open; #719 closed PR. Required: redact the four lines, keep them out of published history (rewrite the unpushed commits; no force push needed), correct the claim, re-run /qor-substantiate. Shadow Genome #386. No push, comment, label, ready, merge or dispatch.
 
 ---
+
+### Entry #1065: SESSION SEAL - plan-723-publication-scope (iteration 3)
+
+**Timestamp**: 2026-12-03T20:29:51Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Entry ID**: `ead3506cdf7b`
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 3, sha256 7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4; audit PASS L3 #1062; implement #1063; substantiate VETO #1064)
+**Target**: local `pr723/fix-719-publication-scope` at 47e38c9c (merge fc71abc3, implementation 47bee2e9, records 60955edf, VETO records and redaction 47e38c9c); draft PR #723 head 1ce100c4a361563c0fb66004eaa1434bf3dd02c6; origin/main ad94b9dd5ee299eb05659f19a678dacb918e5ea9
+**Report**: `.failsafe/governance/evidence/issue-723/SEAL.md` (Content Hash = SHA256, LF-normalized); merge admission `.failsafe/governance/evidence/issue-723/MERGE-ADMISSION.md`
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/substantiate.json` (verdict PASS)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1
+**Feature Inventory**: Total: 811 / verified: 771 / unverified: 0 / n/a: 40
+**Newly unverified**: none (feature_index_verify --snapshot 2026-12-02T0439-1cb474 rc 0)
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `730b056a9844ff3278bd8e062b3f5203a22b2721a7ff6244bbe75a93295e2875`
+**Previous Hash**: `7ab0df8035fcca06fdded87eab6cffa253c42362ba524cc25623b70d58e03e81`
+**Chain Hash (Merkle seal)**: `d0f7e52c83c2000b4ac0b57c83c486640c236b5e02589ac70bc59a79a934a296`
+
+**Decision**: SESSION SEAL for the #723 governed commit publication scope (plan iteration 3) by the independent Judge that issued VETO #1064, after the S1 redaction. S1 cleared: 11a57587 and 20212e6b are not ancestors of HEAD; 47bee2e9 differs from 11a57587 only in the four redacted lines of implement/red-phase1-isolation.txt (now repository-relative), 60955edf carries a byte-identical diff to 20212e6b, and 20212e6b..HEAD changes no source, test or contract file; the 10 commits not on origin/main carry no local path or owner identifier in added lines, merge resolution or messages; boundary 729 vs main 698, absolute paths 277 on both, +31 fictional fixture slugs. The #1064 code findings stand on the unchanged tree: red baseline exactly the plan rows, module 27/27, I1-I6 6/6, four Judge mutations caught (N2 confirmed), chain #1056-#1063 recomputed, conflicts confined to records, Razor targets met. At this head: vscode-test 6396 passing, 34 pending, 2 failing (Bicameral pip pair, identical on main) plus architecture 19/19; test:ui 264 passed, 4 skipped; test:node 1276/1289 (T13(g), LD20 identical on main); lint 0 errors; runner-coverage PASS; citation-parity rc 0; FX1003 91/91. Intent lock VERIFIED, verify-ledger post-anchor clean, ledger-fork rc 0, governance-health 8/8, strict doc_integrity PASS, governance-index enforce rc 0, feature_index_verify rc 0. Disclosed: a transient host exit in the first full run (suite passes alone and in the re-run); two pre-existing fake test credentials flagged by secret_scanner --files; seal_artifacts, seal_entry_check and gate_chain_completeness SKIP or vacuous as at the #682 seals; doc currency WARN README/CHANGELOG; version bump, stamp and tag SKIP (no release). Not merge-admissible: O1-O3, #701/#723 re-chain order, ARCHITECTURE_PLAN drift (reported, not reconciled), exact-head CI (MERGE-ADMISSION.md). #476 stays open; #719 is a closed PR. Branch-local ledger.
+
+---
