@@ -4772,3 +4772,25 @@ Probe output was pasted into a record without replacing the local path. `npm run
 None by the Judge, which does not edit hash-bound records or tests. Required: owner decision on redacting the iteration-14 audit report; an implement addendum fixing the two ternaries and adding the S4 (6a) cells; re-run /qor-substantiate.
 
 ---
+
+## Failure Entry #409
+
+**Date**: 2026-12-03T23:00:00Z
+**Verdict ID**: PLAN plan-v610-463-pr2-embedded-consumption iteration 25 (session 2026-12-02T0315-a147ec; post-seal Codex review comment 4792307700 on embeddedRuntime.ts:46; iteration 24 PLAN Entry #1105, audit PASS #1106, seal #1108)
+**Failure Mode**: MISCLASSIFIED_SWEEP_SITE (a sweep site with the same defect as the fixed one was recorded report-only as not security-relevant, on reasons that did not hold)
+
+### What Failed
+Iteration 24's C3 sweep found the same lexical two-dot defect in `insideAny` (embeddedRuntime.ts:46) and classified it report-only (O-C3-1): production mode returns before the check, the inputs are operator-supplied, and the runtime is still manifest-verified. The audit and the seal accepted that classification. Codex then reproduced, and iteration 25 re-reproduced at f6936e44, a development-mode override under a workspace child named `..runtime` (and through a parent junction into one) being accepted: the workspace-controlled runtime is recorded verified and its launchers are prepended to the terminal PATH.
+
+### Why It Failed
+The classification argued reachability from who supplies the path string instead of checking what the rail protects (workspace-controlled content at that path). It also cited manifest verification as a mitigation although the manifest sits in the same folder, which the plan's own boundaries declare out of scope. No reproduction was run for the sweep site, while one was run for the fixed site.
+
+### Pattern to Avoid
+- When a sweep finds the same defect at another site, reproduce it there before classifying it; a report-only classification needs the same evidence standard as a fix.
+- Classify a check by the asset it guards, not by the origin of its input string.
+- Do not cite an integrity check as a mitigation when the attacker controls the reference it checks against.
+
+### Remediation Attempted
+Iteration 25 C5: the component-aware predicate at embeddedRuntime.ts:46, red-first T2.3 rows (t1)-(t5) and mutations MA1-MA4; O-C3-2 (legacyInstalls.ts:88) re-checked with a stated reason (read-only, fail-closed, no trust decision follows).
+
+---
