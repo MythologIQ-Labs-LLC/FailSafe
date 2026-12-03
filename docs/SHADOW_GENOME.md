@@ -3278,3 +3278,23 @@ Iteration 2 of the #736 custody plan. It closed every iteration-1 ground, and th
 
 ### Remediation Attempted
 None by the Judge. Required: amend the plan for H1-H3 and re-run /qor-audit.
+
+## Failure Entry #339
+
+**Date**: 2026-12-03T17:32:12Z
+**Verdict ID**: GATE plan-v610-736-voice-pack-custody-reconciliation iteration 3 VETO (session 2026-12-03T1654-ce3125; report .failsafe/governance/evidence/issue-736/AUDIT-PLAN-iter3.md; ledger Entry #979, branch-local)
+**Failure Mode**: a remediation added a new post-commit step without the post-commit isolation rule the two previous grounds established; plan-text type contradiction
+
+### What Failed
+Iteration 3 of the #736 custody plan. H1-H3 were closed and verified.
+
+### Why It Failed
+- The N3 answer added a directory listing after the commit point inside the swap. Nothing says its exceptions become warnings, so a committed install can again be reported as failed. This is the third instance of the class after G5 (progress callback) and H1 (staging removal).
+- One locked decision typed every helper with an io type the caller cannot satisfy, while another offered two alternatives and "picks the first".
+
+### Pattern to Avoid
+- Define one rule for the commit point: every step after it (reports, removals, listings, warnings) is best-effort and can only add warnings. Apply that rule to each new step as it is added, rather than fixing one step per audit round.
+- Do not leave alternatives in locked decisions; state one type per function.
+
+### Remediation Attempted
+None by the Judge. Required: amend the plan for J1-J2 and re-run /qor-audit.
