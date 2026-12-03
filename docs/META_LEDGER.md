@@ -38504,3 +38504,21 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Re-seal of the #682 shared MCP admission correction after the post-seal fix, by a fresh-context independent Judge that authored none of the plan, audits, implementation or fix. Diff 42410fd3..HEAD touches only mcpDeadline.ts (+3/-2), the new mcpDeadline.abort.test.cjs and governance records; every other #1053 finding stands. Fix 30d557ce attaches the work handlers before the already-aborted check; finish() still settles once; no other behaviour change; closes seal O1 and Codex P2. Judge replay: abort test 1 pass / 1 fail against the reverted 42410fd3 module, 2/2 on head. compile 0; lint 0 errors 139 warnings; test:node 1283 tests, 1272 pass, 0 fail, 11 skipped; vscode-test (PowerShell, System32 first) 6267 passing, 34 pending, 0 failing, architecture configuration 19 passing; runner-coverage PASS 784 files; strict Step 4.7 PASS; verify-ledger post-anchor clean; ledger-fork rc 0; intent lock VERIFIED; #1054 hashes reproduce. Six Codex threads (five P1 from 89962fd8, P2 from 42410fd3) each addressed with evidence in the report; the outdated Open Design oracle thread is covered by FX806. O3/O5 SKIPs from #1053 unchanged. Version bump, CHANGELOG stamp and tag SKIP (no release). Pending: exact-head CI on draft #682. Branch-local ledger; whichever of #682 and #463 PR-2 merges second re-chains. No commit, push, dispatch, comment, merge or release by the Judge.
 
 ---
+
+### Entry #1056: RESEARCH BRIEF - #699 SSDF emitter for non-release change classes, recovered onto main
+
+**Timestamp**: 2026-12-03T17:05:00Z
+**Phase**: RESEARCH
+**Author**: Analyst
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Report**: `docs/research-brief-699-ssdf-governance-emit-2026-12-03.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/research.json`
+
+**Content Hash**: `db9e4c96208d54c1a5ddb41311d2806ed182acc9854a4aac225114d3460a747c`
+**Previous Hash**: `404c6f50b7595155495f38681c14badd08fbcaddaadbd729800c8f8f6a6ef8b9`
+**Chain Hash (Merkle seal)**: `45d5ebe827745cd0c6c4425ee2d5556ec7557cc9fbfec87401db2e0dcf9ebddd`
+
+**Decision**: Research for a fresh #699 cycle on branch fix/699-ssdf-governance-emit. Candidate cdeb4077 is git cherry-pick -x of the sealed source commit 7227df3f onto origin/main ad94b9dd; its three tools/governance files are blob-identical to the source. The sealed line's records (that line's Entries #970-#973, seal #973) are not carried and do not apply: their numbers collide with main's #707 entries and their evidence holds local paths that the owner's #699 decisions keep local. Frozen qor-logic 0.176.1 facts re-verified on this host: pinned SHA-256 of ssdf_tagger.py and version_applicability.py match, the schema accepts governance, the validator lists it as non-release, only the CLI choices list rejects it (negative control exit 2). The #698 stacking dependency is gone (glossary home on main). DRIFT: the sealed design takes the file set from git diff base...HEAD only; a disposable fixture shows the emitter and the frozen CLI both omit staged and untracked changes, so the owner's 2026-11-17 source-binding comment is unanswered; recommended a narrow guard (expected-HEAD pin, refusal of dirty paths outside the governance records substantiation writes). Python tests run locally only; tools/governance/__pycache__ is not ignored. Repository-wide publication_boundary_lint has 698 pre-existing findings on main and the candidate adds none. Branch-local numbering from #1056; draft PR #742 also holds #1056-#1094, so whichever merges second re-chains. Advisory only; delegation to /qor-plan. No source changed in this phase.
+
+---
