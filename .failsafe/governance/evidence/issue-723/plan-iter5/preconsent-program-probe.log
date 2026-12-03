@@ -1,0 +1,27 @@
+git: git version 2.55.0.windows.3
+01 config -z --name-only --get-regexp ^filter\.                  children=0 marker=none
+02 -c core.fsmonitor=false ls-files -z -- :(literal)docs/x       children=0 marker=none
+03 rev-parse --is-inside-work-tree                               children=0 marker=none
+04 rev-parse --show-prefix                                       children=0 marker=none
+05 [guard] status ... --ignore-submodules=all -- docs/           children=0 marker=none
+06 hash-object --no-filters -- docs/a.txt                        children=0 marker=none
+07 ls-files --stage -z -- :(literal)docs/a.txt (d7877bbc)        children=4 marker=RAN: fsmonitor 2 1796341669650441600;fsmonitor 1 1796341669650441600;
+07' -c core.fsmonitor=false ls-files --stage (proposed)          children=0 marker=none
+07'' [guard] ls-files --stage (alternative)                      children=0 marker=none
+08a [guard] rev-parse --show-prefix (statusPaths)                children=0 marker=none
+08b [guard] status --porcelain=v1 -z --ignore-submodules=all -- . children=0 marker=none
+09 remote get-url origin                                         children=0 marker=none
+10 remote get-url --push --all origin                            children=0 marker=none
+11 check-ref-format refs/heads/fix/organize-1                    children=0 marker=none
+12a --no-replace-objects rev-parse --verify --quiet refs/remotes/origin/main children=0 marker=none
+12b --no-replace-objects rev-parse --verify --quiet HEAD         children=0 marker=none
+12c --no-replace-objects rev-parse --verify --quiet refs/heads/fix/x children=0 marker=none
+13 config --type=bool --get core.filemode (proposed F3)          children=0 marker=none
+13' [guard] config --type=bool --get core.filemode (proposed F3) children=0 marker=none
+core.filemode value: false
+rc=0
+C1 control: status without guard                                 children=8 marker=RAN: fsmonitor 2 1796341670990804900;fsmonitor 1 1796341670990804900;clean;hook post-index-change;
+C2 control: ls-files (no --stage) without -c                     children=4 marker=RAN: fsmonitor 2 1796341670990806900;fsmonitor 1 1796341670990806900;
+core.filemode='maybe': rev-parse rc=128; config --type=bool --get -> '' rc=128
+core.filemode='2': rev-parse rc=0; config --type=bool --get -> 'true' rc=0
+core.filemode='': rev-parse rc=0; config --type=bool --get -> 'false' rc=0

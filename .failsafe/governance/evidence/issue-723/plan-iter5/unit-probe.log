@@ -1,0 +1,9 @@
+# compiled units from out/ (governedCommitSelection.ts unchanged since 650e7c91, identical at d7877bbc); git 2.55.0.windows.3
+# F1: fixture of preconsent-program-probe.sh (core.fsmonitor marker hook, core.filemode=false), docs/a.txt edited, snapshot of docs/
+{"platform":"win32","mode":"snapshot","selection":["docs/"],"marker":["fsmonitor","fsmonitor"],"result":{"ok":true,"selection":{"files":[{"path":"docs/a.txt","state":" M","blob":"2591f8c3b9389894d4d70123d65be28ff83ca01b","mode":"100755"}]}},"branchBefore":"main","branchAfter":"main","staged":""}
+{"platform":"linux","mode":"snapshot","selection":["docs/"],"marker":[],"result":{"ok":true,"selection":{"files":[{"path":"docs/a.txt","state":" M","blob":"2591f8c3b9389894d4d70123d65be28ff83ca01b","mode":"100644"}]}},"branchBefore":"main","branchAfter":"main","staged":""}
+# F3: fresh repo, core.filemode=false, tracked run.sh at 100755 (update-index --chmod=+x), content edit, flow answered Yes, no origin
+{"platform":"linux","mode":"flow","selection":["run.sh"],"marker":[],"result":{"step":"noop","branch":"fix/organize-20261203120000","warning":"staged executable mode differs from approved file; no commit, push or PR attempted (inspect index)"},"branchBefore":"main","branchAfter":"fix/organize-20261203120000","staged":"run.sh"}
+# F3 control: same fixture reset (branch deleted, index reset), native win32 (cached-mode branch)
+{"platform":"win32","mode":"flow","selection":["run.sh"],"marker":[],"result":{"step":"committed","branch":"fix/organize-20261203120000","commit":"be2a7b0","commitSha":"be2a7b0dbfeabebc5e0ae01faeb1bf60d1053d84","warning":"no approved publication scope; committed locally only, nothing pushed"},"branchBefore":"main","branchAfter":"fix/organize-20261203120000","staged":""}
+# committed mode: 100755

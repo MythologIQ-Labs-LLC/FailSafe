@@ -4383,3 +4383,25 @@ The session seal for #723 (draft PR #723). The code, tests, chain and merge all 
 
 ### Remediation Attempted
 None by the Judge (records only). Required: redact the four lines in the unpushed history, correct the boundary claim, then re-run /qor-substantiate.
+
+## Failure Entry #391
+
+**Date**: 2026-12-03T23:48:37Z
+**Verdict ID**: PLAN plan-723-publication-scope iteration 5 correction of record (session 2026-12-03T1651-b6fe26; Codex review comment 4793033550 on d7877bbc; ledger Entry #1084)
+**Failure Mode**: SECURITY_GAP (a pre-consent invocation dispositioned "keep" from a probe that tested only the hazard in focus)
+
+### What Failed
+Plan iteration 4 swept every pre-consent Git invocation for submodule entry and dispositioned the Windows cached-mode lookup `ls-files --stage -z -- :(literal)<path>` (governedCommitSelection.ts:216) as "index read; keep". Audit #1081 accepted the table. The lookup carries no `-c core.fsmonitor=false`, and on Git 2.55 Windows it runs a configured fsmonitor hook twice before consent (plan-iter5 probe row 07; compiled unit probe). Codex found it on the sealed head d7877bbc.
+
+### Why It Failed
+- The sweep asked one question (does this command enter a submodule?) and recorded the answer as a general safety disposition.
+- "Index read" was treated as inert, but loading the index with `core.fsmonitor` configured invokes the hook.
+- The only fsmonitor regression returned early on win32, and the POSIX path never runs this lookup, so no test ever executed it with a hook configured. The F2 allowlist checked only that any `-c` values were harmless, not that index readers carried the fsmonitor pair.
+
+### Pattern to Avoid
+- A pre-consent sweep probes every invocation against every program-running path (fsmonitor, filters, hooks via core.hooksPath, pager, external diff), with a live control, and counts child processes with GIT_TRACE.
+- Platform-gated code paths need a regression that executes them on some host; a test that returns early on the only platform where the path runs is no coverage.
+- An allowlist for pre-consent commands requires the protective options on index readers; it does not merely tolerate them.
+
+### Remediation Attempted
+Plan iteration 5: LD15 (guard on the lookup, allowlist requires the fsmonitor pair on status and ls-files), M1 red on d7877bbc, full re-verified invocation table with marker hooks and trace counts.
