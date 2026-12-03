@@ -160,7 +160,7 @@ class SourceBindingTests(unittest.TestCase):
         self.emits(cli(repo, "governance"))
         values = [("evidence_issue", value) for value in ("0", "1/../2", "x", "1234567")]
         values += [("session", value) for value in ("../x", "2026-01-01T0000-ABCDEF", "2026-01-01",
-                                                    "٢" + P.SESSION[1:])]
+                                                    "\u0662" + P.SESSION[1:])]
         for name, value in values:
             with self.subTest(name=name, value=ascii(value)):
                 self.refused(cli(repo, "governance", **{name: value}))
