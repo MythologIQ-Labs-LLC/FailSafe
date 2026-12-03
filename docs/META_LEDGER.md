@@ -36961,3 +36961,24 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: PLAN iteration 4 answers GATE VETO #979. J1: NEW LD14 states one rule for every step after a commit point (swap: rename(prepared, final) returns; installer: atomicSwapVoicePack returns). Each post-commit step runs in a best-effort wrapper (afterCommit in the swap; reportCommitted and the same try/catch-to-warning shape in the installer), so any exception gives exactly one cleanup warning and the success result is still returned. LD14 enumerates and re-checks every post-commit step: backup removal, staleBackup check, N3 storage-root listing, success report, warning reports and staging removal. LD8 makes the listing best-effort. NEW TC24 throws EMFILE from readdirSync of the storage root after promotion. NEW TC25 makes all three swap post-commit steps fail at once and expects three warnings and a returned result. J2.1: one io type per function. createOwnedTempDir takes OwnedDirOps; createOwnedChildDir, identifyRealDir, holdsIdentity and removeOwnedDir take Omit<OwnedDirOps, 'mkdtempSync'>; the LD7 alternative is deleted. J2.2: swap test line 268 is named unchanged, so the remaining cases are 4 changed + 15 call-shape-only + 1 unchanged = 20. N15 (TC22 conditions), N16 (stale gate disposition in the implementation evidence) and N17 (Option B disclosure; fresh-context Judge requested) are folded in. LD1-LD4, the merge blobs e8ad26bb/8fcda747/6bd1efa5 and owner items A1-A3 are unchanged. No source edit, push or GitHub write.
 
 ---
+
+### Entry #981: GATE TRIBUNAL - plan-v610-736-voice-pack-custody-reconciliation (iteration 4) VETO
+
+**Timestamp**: 2026-12-03T17:48:00Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T1654-ce3125`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-736-voice-pack-custody-reconciliation.md` (iteration 4, sha256 4c62c239ae3fbcfe292edef88de27e30d3d147dd9c88cc07460624ee5b701d7a; plan gate plan-iter5.json = plan.json), HEAD 5b8a06f5, PR head d642913d, origin/main ad94b9dd5ee299eb05659f19a678dacb918e5ea9
+**Report**: `.failsafe/governance/evidence/issue-736/AUDIT-PLAN-iter4.md` (copied to `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1654-ce3125/audit.json` (audit-iter4, verdict VETO, ai_provenance human_oversight veto)
+**Branch-local numbering**: chains from #980 on the PR branch; main's tip is #1055. Renumbered and re-chained after main's tip at the Phase 1 merge per the MERGE.md re-chain map (precedent a1922f6b).
+
+**Content Hash**: `b8d9c736889e2be0a280ba8c50e01cc1720113e02935838cb92622311b1d2312`
+**Previous Hash**: `b9e8016e13ac80b147e44a77b89fe5480932d778ba1ff0e26cb0218de636949f`
+**Chain Hash (Merkle seal)**: `e37c1744fd664ceb3b90630a0e7d9d979364e6c2e8646020b8ea4e22cd5120ec`
+
+**Decision**: GATE VETO on a fresh-context full re-audit of iteration 4 (Option B satisfied: the Judge saw no earlier iteration and authored none). J1 closed: LD14 enumerates every post-commit step (S1-S3, I1-I4) and none was found outside it against the d642913d code; TC24 and TC25 go red when any one wrapper is removed and their warning counts are consistent with the LD5 rethrow. TC22 re-proven with the repo TypeScript 5.9.3 (commonjs, esModuleInterop): a require('fs').rmSync patch is seen through the namespace import and restored in finally. J2.1 per-function io types and J2.2 accounting (4 + 15 + 1 = 20, plus :194 removed) verified. LD1-LD4, LD9-LD13 and A1-A3 byte-unchanged; merge blobs e8ad26bb, 8fcda747 and 6bd1efa5 recomputed independently from merge-tree. No regression of G1-G5 or H1-H3. Ground K1 (specification-drift, coverage-gap): iteration 4 makes holdsIdentity and removeOwnedDir rethrow non-ENOENT lstat errors, but the swap failure path (rollback decision, recovery classification, catch-path removeOwnedDir(prepared)) has no rule for such an exception, so the primary error can be replaced and no LD8 recovery state fits, contrary to D1. Required: one failure-path rule (primary error kept as errors[0], no rollback on a throwing check), a defined recovery state for an uncheckable backup, and TCs. Notes N18 (describeError must return a primitive string) and N19 (promoted-flag wording). doc_integrity glossary failure is a Phase 4 deliverable and is advisory before implementation. No plan or source edit, push, GitHub write, download or key.
+
+---

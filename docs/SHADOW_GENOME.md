@@ -3298,3 +3298,21 @@ Iteration 3 of the #736 custody plan. H1-H3 were closed and verified.
 
 ### Remediation Attempted
 None by the Judge. Required: amend the plan for J1-J2 and re-run /qor-audit.
+
+## Failure Entry #340
+
+**Date**: 2026-12-03T17:48:00Z
+**Verdict ID**: GATE plan-v610-736-voice-pack-custody-reconciliation iteration 4 VETO (session 2026-12-03T1654-ce3125; report .failsafe/governance/evidence/issue-736/AUDIT-PLAN-iter4.md; ledger Entry #981, branch-local)
+**Failure Mode**: SPECIFICATION_DRIFT - a helper was made to throw on unexpected errors, but the failure path that calls it was given no rule for that exception
+
+### What Failed
+Iteration 4 of the #736 custody plan. J1 (post-commit isolation) and J2 (typing, accounting) were closed and verified.
+
+### Why It Failed
+- LD5 now rethrows every non-ENOENT lstat error from holdsIdentity and removeOwnedDir. The swap's rollback decision, recovery classification and catch-path prepared cleanup all call these helpers. The plan does not say what such an exception produces there, so it can replace the primary error, and no recovery state describes a backup whose identity could not be checked. This contradicts "every failure reports a verified recovery state".
+
+### Pattern to Avoid
+- When a helper's error contract changes, re-walk every caller on both the success path and the failure path. State one failure-path rule: cleanup and verification errors never replace the primary error, and an unverifiable state has a truthful name.
+
+### Remediation Attempted
+None by the Judge. Required: amend the plan for K1 and re-run /qor-audit.

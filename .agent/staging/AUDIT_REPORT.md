@@ -1,83 +1,107 @@
-# AUDIT REPORT: plan-v610-736-voice-pack-custody-reconciliation (iteration 3)
+# AUDIT REPORT: plan-v610-736-voice-pack-custody-reconciliation (iteration 4)
 
-**Date**: 2026-12-03T17:31:17Z
+**Date**: 2026-12-03T17:48:00Z
 **Phase**: GATE (native /qor-audit, Qor-logic 0.176.1), full re-audit of the whole plan
-**Judge**: independent Judge dispatched by the coordinator; not the author of any plan iteration (also audited iterations 1 and 2)
-**Session**: `2026-12-03T1654-ce3125`; bound to gate `plan-iter4.json` (= `plan.json`, sha256 `7243879c...`, ts 2026-12-03T17:28:13Z, iteration 3, plan_sha256 `49f00945...`)
-**Target**: `.failsafe/governance/plans/plan-v610-736-voice-pack-custody-reconciliation.md`, sha256 `49f009458017463e650f0b4363fc6f9a495d02e261af04cdb724cf87d892c0c4` (verified)
-**HEAD**: `270e0d9468397cbd317e28831ddad75649618705` (on `b99db6a1`). Remote PR head `d642913d`; `origin/main` `ad94b9dd` (`git ls-remote`, unchanged)
+**Judge**: fresh-context Judge. It saw no earlier iteration before this audit and wrote no plan iteration. This satisfies Option B (`audit_risk_score`: `option_b_required: true`, flag high-citation-surface).
+**Session**: `2026-12-03T1654-ce3125`. Bound to gate `plan-iter5.json` (= `plan.json`, byte-identical; ts 2026-12-03T17:38:06Z, iteration 4, plan_sha256 `4c62c239...`, supersedes `49f00945...`)
+**Target**: `.failsafe/governance/plans/plan-v610-736-voice-pack-custody-reconciliation.md`, sha256 (LF) `4c62c239ae3fbcfe292edef88de27e30d3d147dd9c88cc07460624ee5b701d7a` (recomputed)
+**HEAD**: `5b8a06f5` on `fix/732-persist-signed-voice-activation`. PR head `d642913d` is an ancestor, with no `FailSafe/` difference to HEAD. `origin/main` is `ad94b9dd5ee299eb05659f19a678dacb918e5ea9` (checked).
 **Risk Grade**: L3
 
 ## Verdict: VETO
 
-H1-H3 and N10-N14 are answered and verified, and G1-G5 have not regressed. One new binding ground (J1) comes from the iteration-3 N3 design itself: the post-commit listing of leftover backups is a post-commit operation with no isolation rule, the same truthful-reporting class as G5 and H1. One plan-text consistency ground (J2) is also listed. Both are narrow: one sentence and one test for J1, two wording corrections for J2.
-
-## Option B and gate-artifact disclosures
-
-- `audit_risk_score` now reports `option_b_required: true (flags: high-citation-surface)`; it was false in iterations 1 and 2. Option B guards against SG-007 author momentum, an author auditing their own plan. This audit is an independent, non-author reviewer dispatched by the coordinator, so the independence the mandate requires holds by construction. This Judge has no subagent tool (`permitted_subagents: []`) and cannot dispatch a further reviewer. Disclosed for the operator: the same Judge has reviewed iterations 1-3. That is reviewer continuity, not author momentum, but a fresh-context Judge for the next iteration would remove even that.
-- Stale `plan-iter3.json` (sha256 `81260d52...`, ts 17:27:55Z): its content equals `plan-iter4.json` except `ts`, `plan_sha256` (`aa9795b0...`) and `ai_provenance`. `aa9795b0...` matches no committed plan version (committed iterations are `98e7acde`, `625a3b51`, `49f00945`). It was a first write against an intermediate, uncommitted draft. `plan.json` equals `plan-iter4.json`, so `check_prior_artifact` and the unchanged-plan check bind to the committed iteration 3. Gates under `.qor/` are gitignored, so nothing tracked is affected. Handling: keep it (gate history is append-only evidence), do not cite it, and record in the implementation evidence that `plan-iter3.json` is a superseded write of iteration 3 against hash `aa9795b0`. No ground.
+J1 and J2 are closed, and no earlier ground (G1-G5, H1-H3) has regressed. One new binding ground, K1, follows from iteration 4's own LD5 change. `holdsIdentity`, and therefore `removeOwnedDir`, now rethrow every non-ENOENT `lstatSync` error. The swap's failure path relies on exactly these calls, and the plan gives no rule for what happens when one of them throws there: the rollback decision, the recovery classification and the prepared-directory cleanup. D1 promises "every failure reports a verified recovery state", and as written that promise cannot be met.
 
 ## Step 0 results
 
-governance-health OK. Prior artifact found and valid. Iteration lint 0. Unchanged-plan check `should_skip=False`. Escalator: none. Canaries 0. Lints `plan_test`, `plan_enumeration`, `plan_text_consistency`, `delivery_branch`, `signature_widening`, `data_round_trip`, `feature_tdd`, `gate_schema_freeze`, `runtime_contract_walk` and `prose_test_lint --enforce` all exit 0. `plan_grep_lint` 20 WARN: the 19 from iteration 2, rechecked earlier, plus `transactional-swap.ts:15` (`export interface VoiceSwapOps {`, verified; members at 16-23, closing brace at 24).
+- governance-health: all OK.
+- `check_prior_artifact(audit)`: found and valid (`plan-iter5.json`).
+- `plan_iteration_status_lint`: 0.
+- `cycle_count_escalator` (`check` and `check_session_total`): none.
+- Lints `plan_test`, `plan_enumeration`, `delivery_branch`, `plan_text_consistency`, `runtime_contract_walk` (0 findings), `prose_test_lint --enforce` and `gate_schema_freeze_lint` (0) all exit 0.
+- `signature_widening_lint`, `data_round_trip_lint` and `feature_tdd_lint` do not exist as modules in the 0.176.1 install on this host (`No module named ...`). They are recorded as not run. This is not a ground.
+- `plan_grep_lint`: the same 20 WARNs as before. The four "does not reproduce" WARNs (`voice-publisher-release-gate.cjs:46`, `bundle.cjs:122`, `publisher-auth.ts:32`, `install-handler.ts:108`) were re-run by hand at `d642913d`, and each reproduces the quoted text on the cited line. So do `readApprovedPin` :17, `voice-pack-auth.cjs` :18 and :68, the `assertRemovableVoicePack` caller set (15, 166, 12, 125, 85), the nested ternary at helper :46, and `crossSiteGuard.routes.test.ts:43` (under `src/test/roadmap/`).
+- doc_integrity (normal and strict): fails on `transaction-acquired directory` missing from `qor/references/glossary.md`. `canonical publisher pin` is also absent; the check stops at the first missing term. See Documentation Drift.
 
-## Iteration-2 grounds: verified
+## Iteration-3 grounds: verified
 
-- **H1 closed.** LD6 wraps the post-commit `removeOwnedDir(staging)` so that an exception or a `"foreign"` result becomes a warning through `reportCommitted`, and the install stays `ok`.
-  - TC22 is feasible. I proved it on this host with a TS transpile (`module: commonjs`, `esModuleInterop: true`, the repo tsconfig settings) of a module that does `import * as fs from 'fs'` and calls `io.rmSync` with `io = fs` as default. Patching `require('fs').rmSync` to throw `EBUSY` for one path is seen through the `__importStar` getter. When the test body then throws (simulated assertion failure), the `finally` restores the original (`restored: true`), and a later call succeeds.
-  - Conditions (N15): production must call `rmSync` through the `fs` namespace object (default `io = fs`), not a destructured `rmSync`. The test must match the staging path by the per-test temp root plus the `failsafe-voice-pack-staging-` prefix, because `mkdtemp` chooses the name. The restore must be in `finally`, which the plan states.
-  - Case-by-case disposition checked against all 21 tests: `:194` removed (moved to TC22); `:63`, `:208`, `:248`, `:260` changed as described. The other 16 are 15 swap-calling cases with only the call shape changed, plus `:268`, which calls only `reportVoiceCleanupWarning` and needs no change. The plan omits `:268` from its accounting (see J2).
-  - Spot-check that "call shape only" holds under the new order: `:78` (unowned destination) now fails after prepared is created and copied, not before, and still passes because the catch removes prepared through `removeOwnedDir`. `:99` keeps `.old-c` and `.new-c` absent through verified rollback plus prepared removal. `:115` needs the LD8 message to keep the backup path (`message.includes('.old-e')`), which "retained" with `path` permits. `:179` keeps a backup-removal throw as a warning with `staleBackup` set (LD8 compatible).
-- **H2 closed.** `OwnedDirOps` is declared, `VoiceSwapOps` gains `rmdirSync`, and both are in Affected Files. Existing ops spread `...fs` (`transactional-swap.test.ts:54,182,197`), so they stay compatible. See J2 for one wording contradiction.
-- **H3 closed.** TC17 now asserts that the directory is removed after an `ino: 0n` failure, and that the leftover is named when `rmdirSync` also throws. TC23 keeps a `voice-pack.old-earlier` directory with its sentinel and asserts the warning.
-- **N3 regex safety:** `^voice-pack\.old-[A-Za-z0-9_-]{1,64}$` is anchored and is applied only to direct entries of FailSafe's own globalStorage root. Its effect is read-only (`readdirSync` plus a warning). LD8 says "it never removes them", and no removal path takes a listed name: `removeOwnedDir` needs an identity, and the swap removes only its own backup identity. An unrelated directory can at worst trigger a spurious warning if its name matches inside that extension-private root. Case-variant names (`Voice-Pack.OLD-x`) do not match, so they get no warning, which is harmless. It cannot touch anything outside the storage root.
-- **N10-N14:**
-  - N10: exact path match, fires once.
-  - N11: checks kept.
-  - N12: `wc -l` convention stated. My re-measure: `serveConsoleServerUI.ts` 503 on main, 559 at PR head, so E3 503 -> at most 509 is the same +6 budget as before. `bundle.cjs` 296/314 (E1 at most 300). `validate-vsix.cjs` 300, resolved merge blob 304 (E2).
-  - N13: `origin/main` FEATURE_INDEX lines 619/620 verified; the PR does not touch the file (`git diff b03e47b7 d642913d -- docs/FEATURE_INDEX.md` is empty).
-  - N14: disclosed in the boundary text.
+- **J1 closed.** LD8 makes the N3 listing a post-commit, best-effort step with a named warning. LD14 states one rule for both commit points and enumerates S1-S3 and I1-I4. I checked each against the post-commit code at `d642913d`:
+  - In the swap (`cleanupAfterPromotion`, lines 166-180), the post-commit work is backup removal (S1), the `staleBackup` decision (S2, today `existsSync`), and the old staging removal (moved to the installer by LD6).
+  - S3 is the only new step.
+  - In the installer (lines 137-142), the post-commit work is the warning loop (I2) and the return. LD6 adds the success event (I1) and the staging removal (I3/I4).
+  - I found no post-commit statement outside the enumeration. The remaining statements build and return values from locals. The `promoted` assignment is a local boolean write; see N19 for its wording.
+- **TC24/TC25 can go red.**
+  - With S3 unwrapped, TC24's EMFILE propagates out of `atomicSwapVoicePack`, so the "returns without throwing" assertion fails.
+  - With the wrapper removed from any one of S1, S2 or S3, TC25 fails. If S1 is unwrapped, the EACCES from `lstatSync(backup)` escapes. If S2 is unwrapped, the second `lstatSync(backup)` EACCES escapes after S1's was caught. If S3 is unwrapped, the EMFILE escapes.
+  - The expected counts are consistent. TC24 gives one warning: S1 removes the backup with an unhooked `lstatSync`, and S2 then sees ENOENT, which is `"absent"` with no warning. TC25 gives exactly three: S1 and S2 rethrow EACCES under LD5, and S3 gives EMFILE.
+  - Native recursive `fs.rmSync` does not call the injected `io.readdirSync`, so TC24's hook cannot fire inside S1.
+  - Installer-side: TC21 exercises `reportCommitted`'s catch and TC22 exercises I3.
+- **TC22's fs patch works with the codebase's import style.** The repo tsconfig is `module: commonjs`, `esModuleInterop: true`, `strict: true`. I re-ran the probe with the repo's TypeScript 5.9.3: a transpiled module that does `import * as fs from 'fs'` and calls `io.rmSync` with default `io = fs`. It sees a `require('fs').rmSync` patch through the `__importStar` getters (EBUSY for the `failsafe-voice-pack-staging-` basename only). The directory survives, and a `finally` restores the original after a simulated assertion throw. A later call removes the directory. The scratch files were deleted. The test must patch the module object returned by `require('fs')`, as the plan says (the helper uses the same `require` technique for `publisher-auth` at helper lines 29-34). Assigning through a test-side `import * as fs` namespace would hit a getter-only property.
+- **J2.1 closed.** Each function now has one io type. `VoiceSwapOps` plus `rmdirSync` structurally satisfies `Omit<OwnedDirOps, 'mkdtempSync'>` (`lstatSync`, `mkdirSync`, `rmdirSync`, `rmSync`, all `typeof fs.X`). The alternative is deleted.
+- **J2.2 closed.** `transactional-swap.test.ts` has 21 `test(` calls at the lines the plan lists:
+  - changed: 63, 208, 248 and 260
+  - call shape only: 71, 78, 88, 99, 108, 115, 126, 133, 143, 152, 160, 171, 179, 212 and 230
+  - unchanged: 268
+  - removed: 194, which becomes TC22
+  - 4 + 15 + 1 = 20, plus 1 removed.
+- **N15-N17**: present. TC22 states its conditions, Phase 4 records the stale gate, and Option B is disclosed. `plan-iter3.json` is not cited here.
 
 ## No regression
 
-- **G1:** the LD7 order is unchanged: identify, validate, recheck with no I/O before the move. TC20's exact-path hook equals the model I executed in iteration 2 (iteration-1 order red, iteration-2 order green).
-- **G2-G5:** seam and callers, razor script, E1-E3 and caps, #977, `reportCommitted` and TC21 are all intact. TC1-TC23 are all present.
-- **Merge, pin and fencing:** LD1-LD4 are byte-unchanged, so the merge blobs (`e8ad26bb`, `8fcda747`, `6bd1efa5`), the release filter and the four calls, the canonical pin rule with N8, and A1-A3 fencing stand as verified. The signing job is skipped on PR events.
+- The plan diff from `270e0d94` is confined to the iteration header, the iteration-4 history, LD5-LD8 word changes (per-function types, the N15 member-call rule, the ENOENT-only `"absent"` and rethrow, the `reportCommitted` cross-reference, the LD7 typing sentence, S1 as an LD14 step, and the LD8 listing sentence), NEW LD14, the Phase 3 file notes, TC24/TC25, TC22's conditions, the case accounting, the Phase 4 evidence note and D4.
+- LD1, LD2, LD3, LD4, LD9, LD10, LD11, LD12, LD13 and A1-A3 are byte-identical to iteration 3.
+- **Merge blobs, recomputed independently.** I ran `git merge-tree --write-tree d642913d origin/main`, which gives tree `64be3960...` and a single conflict in `validate-vsix.cjs`.
+  - `release.yml` = `e8ad26bbe1b6888ebb7ff2efc561b9d307055842`.
+  - `INTEGRATION_PORTFOLIO.md` = `6bd1efa51f80c86447d4e36e2624f01fe85a836f`.
+  - The validator with both import lines kept in the LD1 order and the markers removed hashes to `8fcda74762f5900966949db1f9522727a69f6e2d`. It has 304 lines, two `requirePublisherPinForRelease` calls (168, 202) and one `validateRuntimeIfPresent` (281).
+- G1: the LD7 identify, validate, recheck order is unchanged, and so is TC20. G2: `razor736.cjs` is tracked. G3: E1-E3 and the caps are unchanged. G4: #977 is unchanged. G5: `reportCommitted` and TC21 are intact. H1-H3 (TC22, `OwnedDirOps`/`rmdirSync`, TC17/TC23) are all present.
 
 ## Grounds
 
-### J1 (specification-drift, coverage-gap): the new post-commit leftover listing is not isolated from the outcome
+### K1 (specification-drift, coverage-gap): the swap failure path has no rule for identity-check exceptions, which iteration 4's LD5 rethrow makes reachable
 
-LD8 (iteration 3): "after a successful promotion the swap lists the storage root with `io.readdirSync` and adds one warning ... for every entry matching `^voice-pack\.old-...$`". This runs after `rename(prepared, final)` has committed, inside the synchronous swap. Nothing says that an exception from `readdirSync` (for example EMFILE, EACCES, or an injected failure) is caught. If it is not, it propagates out of `atomicSwapVoicePack`, and the installer's catch path reports a committed install as failed. That is the defect class G5 (callback) and H1 (staging removal) were vetoed for, introduced again by the N3 answer. The backup-removal step is pinned by the existing test `:179`; the listing has no such test.
+LD5 (iteration 4) says `holdsIdentity` "returns `"absent"` only for an `ENOENT` from `lstatSync` and rethrows every other `lstatSync` error, so `removeOwnedDir` does too". That is the right rule for the call itself. LD7 and LD8 then use these calls in the window after `rename(final, backup)` and before the commit, and in the catch path, without saying what an exception there produces:
 
-**Required fix:** state in LD8 that the leftover listing is best-effort, and that any exception from it becomes one cleanup warning while the result is still returned. Add a TC: inject `readdirSync` to throw for the storage root after promotion; assert that the swap returns, `final` is the new pack, `cleanupWarnings` contains the listing-failure warning, and no error is thrown.
+1. **Rollback decision and recovery classification.** Suppose `rename(prepared, final)` fails, or the post-move check fails. Rollback requires `holdsIdentity(previous, backup) === "match"`, and the recovery state is classified by the same call. If that `lstatSync` throws (EACCES, or EPERM from a pending delete or a scanner on Windows), no LD8 state fits. `retained` needs a verified identity, and `unverified` asserts that `movedTo` "no longer holds" the identity, which is unknown. Unless this is guarded, the new exception escapes the catch logic, replaces the primary rename error, and carries no `recovery` field. Custody itself holds, because nothing is renamed without `"match"`. Truthful recovery does not. D1 ("every failure reports a verified recovery state") and owner custody item 4 ("report truthful recovery") are not met for this case.
+2. **Prepared cleanup in the catch path.** LD7 says "The catch path removes prepared only through `removeOwnedDir(prepared)`". Today that removal is guarded so the original error is kept (`transactional-swap.ts:208-210`, `catch { /* ... keep original error */ }`). The plan neither keeps nor replaces that guard, and `removeOwnedDir` can now throw. A literal implementation therefore lets an `lstatSync` error replace the original error. That contradicts LD8's "A single failure with nothing else to report rethrows the original error instance" and the TC14/TC18 "original error instance rethrown" expectations, and none of the TCs exercises it. The installer's failure path is already covered: `preserveVoiceInstallFailure` returns `AggregateError([primary, ...])`, and test :248 checks that.
 
-### J2 (specification-drift): two plan-text contradictions
+This is the failure-path mirror of the post-commit class closed by LD14 (G5, H1, J1). It is the same shape: a step that can throw at a point where the plan defines the outcome only for non-throwing results.
 
-1. LD5 says "All functions take `io: OwnedDirOps = fs`" (which includes `mkdtempSync`). LD7 says the swap passes its `VoiceSwapOps` (no `mkdtempSync`) to owned-dir calls typed `Omit<OwnedDirOps, 'mkdtempSync'>`, "the implementer picks the first". Both cannot hold: under TypeScript, the first reading fails to compile for the swap's calls. State per function: `createOwnedTempDir` takes `OwnedDirOps`; `createOwnedChildDir`, `identifyRealDir`, `holdsIdentity` and `removeOwnedDir` take `Omit<OwnedDirOps, 'mkdtempSync'>`. Delete the alternative.
-2. The Phase 3 case accounting says 20 remain: 4 changed plus "the other 15", which totals 19. Name `:268` (`disposed warning channel ...`) as unchanged (it does not call the swap).
+**Required fix (one rule plus one or two TCs):**
 
-## Notes (non-blocking)
+- State one failure-path rule for the swap. No exception from an identity check or cleanup in the failure path (the post-move check, the rollback decision, recovery classification, `removeOwnedDir(prepared)`) replaces the primary error. Such an exception is either aggregated with `errors[0]` = primary, or, for prepared cleanup only, swallowed as today. Name which. Rollback is never attempted when the backup check throws.
+- Define the recovery state when the backup identity cannot be checked. For example, widen `unverified` to "`movedTo` could not be verified as holding the previous pack's identity", with a message that claims neither outcome. Alternatively, add a state.
+- Add a TC. `rename(prepared, final)` fails, and once it has failed, `lstatSync` of the backup path throws EACCES. Assert:
+  - the result is a `VoiceSwapError` with `errors[0]` the rename error;
+  - no rename back took place;
+  - the backup still holds the previous manifest;
+  - the recovery state is the one defined.
+- Add a TC (or extend TC14). `lstatSync` of the prepared path throws during catch-path cleanup, and the original error is still `errors[0]` or is rethrown, as the rule states.
 
-- N15: TC22 conditions (namespace-object `rmSync` call in production; staging path matched by temp root plus prefix; restore in `finally`), as above.
-- N16: record the stale `plan-iter3.json` disposition in the implementation evidence, as above.
-- N17: Option B disclosure, as above.
+## Notes (non-blocking; checked again at substantiation)
+
+- **N18.** LD14 says `describeError` is guarded "so the wrapper cannot throw". As written, `return e instanceof Error ? e.message : String(e)` returns `e.message` unconverted. An `Error` whose `message` was reassigned to a Symbol, or to an object with a throwing `toString`, makes `label + ': ' + ...` throw inside `afterCommit`'s catch. This is not reachable with `io = fs`: Node fs errors and the owned-dir errors carry string messages. The plan's stated property still binds the implementation, which must return a primitive string in every case (for example, convert with `String(...)` inside the `try`). The same applies to the installer's I3 warning text.
+- **N19.** LD14's "After the commit no swap statement runs outside `afterCommit` except building and returning `VoiceSwapResult`" omits the `promoted = true` assignment that the same paragraph places on the line after the commit. This is wording only.
 
 ## Documentation Drift
 
-Non-VETO advisory: glossary term 'transaction-acquired directory' is planned for Phase 4 and must land before the seal.
+Advisory, not a ground. doc_integrity (normal and strict) fails because neither declared term (`transaction-acquired directory`, `canonical publisher pin`) has a glossary entry yet. Both are Phase 4 deliverables (`qor/references/glossary.md`, D3 in two deliverables), and both homes are NEW or changed files that the implementation creates. The check is a `/qor-substantiate` Step 4.7 gate. Failing it before implementation is expected, and it was accepted on the same basis at iteration 3. It must pass before the seal.
 
 ## Process Pattern Advisory
 
 <!-- qor:veto-pattern-advisory -->
 No repeated-VETO pattern detected in the last 2 sealed phases.
 
-Disclosure: this is the third consecutive VETO on this plan, with different finding signatures each time (G1-G5 categories, then H1-H3, then J1-J2). `cycle_count_escalator` reports no escalation. J1 repeats the post-commit isolation class of G5 and H1. The Governor should apply one rule to every step after the commit point, not one step per iteration.
+Disclosure: this is the fourth consecutive VETO on this plan (G, H, J, then K signatures). `cycle_count_escalator` reports no escalation. K1 is not a repeat of the post-commit class. It is the matching rule for the pre-commit failure path, and it became concrete when iteration 4 made the identity helpers throw. The Governor should state the failure-path rule once, for every identity check and cleanup call between `rename(final, backup)` and the commit and in the catch path, and should not add per-call fixes.
 
 ## Disposition
 
-VETO. Governor: amend the plan for J1 and J2 (fold in N15-N17) and re-run `/qor-audit`. No implementation may begin.
+VETO. Governor: amend the plan for K1, fold in N18-N19, and re-run `/qor-audit`. No implementation may begin.
 
 ## Constraint compliance
 
-No plan or source edits. No push and no GitHub write. No downloads. No keys. The scratch transpile probe ran in the session scratchpad and was removed. No environment, registry or system change. Other worktrees untouched (typescript read from the main checkout).
+- No plan or source edits.
+- No push and no GitHub write. No downloads and no keys.
+- The TC22 transpile probe ran in the session scratchpad (TypeScript read from the main checkout's `node_modules`) and was removed.
+- The validator merge-tree resolution was hashed from a temporary file that was then deleted.
+- Other worktrees were not modified.
