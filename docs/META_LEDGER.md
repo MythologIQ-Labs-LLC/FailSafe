@@ -36977,3 +36977,24 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Plan-text amendment; LD1-LD12 and the #978 closures stand. V1: new LD13 - only src/test/** may define or read FAILSAFE_PUBLICATION_BASELINE, guardUnderTest or baselineGuard; governedCommit.ts and governedCommitFlow.ts import the guard statically; governedCommitPublication.ts reads no process.env. Enforced by publicationBaselineIsolation.test.cjs under test:node: I1 non-test src, I2 built dist/extension/main.js (missing bundle fails), I3 static wiring, with red proofs I4-I6 on temp copies (name inserted into a production file, into the bundle, dynamic require). Each guard suite asserts which implementation the selector returned. V2: F2 strips only core.fsmonitor=false and filter.<d>.clean=, process=, required=false for drivers named by the same run's config --get-regexp output; any other -c before consent is a violation; F8 proves the matcher rejects core.fsmonitor=<program>, filter clean commands, unnamed drivers, other -c keys and remote show. N1: G16(a) deletes the base with update-ref -d in the bare repository. N2: the baseline run is plain Mocha with a one-process VAR=value prefix, never vscode-test, no environment change. Boundary-regression table added. Next: /qor-audit iteration 3. No source edit, push or GitHub write.
 
 ---
+
+### Entry #982: GATE TRIBUNAL - plan-723-publication-scope (iteration 3) PASS
+
+**Timestamp**: 2026-12-03T17:37:50Z
+**Phase**: AUDIT
+**Author**: Judge
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 3, sha256 7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4; supersedes b16722ae)
+**Target**: draft PR #723 exact head 1ce100c4a361563c0fb66004eaa1434bf3dd02c6; plan records head c1f718bb; origin/main ad94b9dd5ee299eb05659f19a678dacb918e5ea9
+**Report**: `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter3.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/audit.json` (audit-iter3.json, human_oversight pass)
+
+**Content Hash**: `8555210b677456e77926b097f17ba24deb795c3c3aeb4c83839e251fe08badd8`
+**Previous Hash**: `5dff2319d50c096c3a6bb85a9f0b264fb142804dd896a7f475d27e75b94ea2d5`
+**Chain Hash (Merkle seal)**: `b068a265b7b0a953496a7d5d6460de99135cb80a869b8d666ddae14701c066dc`
+
+**Decision**: PASS by a fresh-context independent Judge (Option B), verified against the plan text and the tree, not the author summary. #980 V1 closed: LD13 confines FAILSAFE_PUBLICATION_BASELINE, guardUnderTest and baselineGuard to src/test, requires static imports and no process.env in the guard module; publicationBaselineIsolation.test.cjs I1-I3 scan source and dist/extension/main.js (missing bundle fails, as bundleDeps.test.cjs:27) with red proofs I4-I6 on temp copies; I2 is not vacuous: bundle.cjs builds main.js without minify and a Judge esbuild probe with the repo toolchain kept all three names (collision rename keeps the substring; the env literal survives minification); run-node-tests collects src/test/**/*.test.cjs; selector check makes both runs non-vacuous. #980 V2 closed: the F2 matcher strips only core.fsmonitor=false and filter.<d>.clean=, process=, required=false for drivers named by the same run's config output, every other -c (other key, other value, unnamed driver, --config-env) is a violation, F8 (a)-(e) negative plus the F2 log positive. N1 (update-ref -d in the bare repo) and N2 (plain Mocha, one-process variable, no vscode-test; guard import chain has no vscode; mocha hoisted via @vscode/test-cli) closed. Each boundary row has a failing test. LD1-LD12 and #978 closures unchanged. Notes for implement and seal: F8 red claim misstated (key-only matcher accepts (a), (b), (c), rejects (d)); G15 alone does not isolate the scope comparison, which GRB-12/13/14 and githubPushBinding.security.test.ts:93 catch only if migrated with a scope; substring scans target accidental drift; record the mocha version. Owner items O1-O3 remain merge-admission conditions; this verdict grants none. Lints rc 0 (ci_coverage semgrep WARN); verify-ledger post-anchor clean. Next: /qor-implement per Phase 3 order. No source or plan edit, push or GitHub write.
+
+---
