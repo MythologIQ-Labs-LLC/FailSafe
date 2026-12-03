@@ -36797,3 +36797,23 @@ SHA256(content_hash + "|" + previous_hash)
 **Decision**: GATE TRIBUNAL PASS for plan-680-marketing-kit-manifest-correction.md iteration 3 (exact audited commit a69008be9d133607e221017dd6da1c3a88c49657 on feat/673-v6013-marketing-kit, draft PR #680; research commit 1396310f), by a fresh-context independent auditor; risk grade L2. Iteration-2 grounds resolved and verified by the auditor: W1, /qor-research ran to contract (brief LF hash equals ledger #971 content hash, #971 chains from #970, gate research-iter2.json with brief_path and research provenance; the self-written research-iter1.json kept unchanged and recorded as superseded); W2, Steps 7.4 and 7.6 declared as disclosed seal skips quoting installed ssdf_tagger.py line 78 and the stamp TypeError, with a CHANGELOG-unchanged seal test; skipping is judged more accurate than tagging as hotfix (RV.2.1); W3, plan and brief carry no literal user-profile pattern and the auditor's scan of 136 changed paths plus lane-added ledger, Shadow Genome and index lines gives exactly the six pre-declared hits; W4, negative tests (a)-(d) each reach their named step, overrides test-only with DoD digests as backstop. No regression: LD1 recompute (100/102, 96/98; ca62469c...b55c and 5843fb3b...ae70; lines [4,8] and [5,8,12]), console.mkv all-67-frame review, 37-quote digest audit (27/8/2), LD2 atomicity; merge-tree with origin/main ad94b9dd conflicts in exactly the five declared files. Next: /qor-implement Phase 1. Owner-only items 1-6 remain open; no publication. Provisional number under LD7.
 
 ---
+
+### Entry #973: GATE TRIBUNAL - plan-680-marketing-kit-manifest-correction (iteration 4) PASS
+
+**Timestamp**: 2026-12-03T16:55:49Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md` (sha256 9a1c743c33bf14243807de58c664282a2df8bd6317e2d6868200efd6a31d8b79)
+**Report**: `.failsafe/governance/evidence/issue-673/AUDIT-PR680-PLAN-iter4.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T0325-3a18dd/audit-iter4.json`
+
+**Content Hash**: `150a524e862fb3c15d6f2d8c1c3666b02ea1b401eee858444111c35c0d3c511e`
+**Previous Hash**: `ab5418b168f0ed41e3c087b8f50599221c84756527cd13fc204c037a1d10c8fe`
+**Chain Hash (Merkle seal)**: `eaef5eec92bd6f03ba6dcceb193fd26c55a9eaa9c962a99a633e8d83f6ea05db`
+
+**Decision**: GATE TRIBUNAL PASS for plan-680-marketing-kit-manifest-correction.md iteration 4 (exact audited commit 925f77835351766aef632c24c4f7f3f89f80ad99 on feat/673-v6013-marketing-kit, draft PR #680), by a fresh-context independent auditor; risk grade L2. Auditor correction recorded: audits #970 and #972 reported the kit markdown digest quotes as 27 internal / 8 external / 2 wrong because the auditor compared the alt-signedout/PROVENANCE.md line 29 logo quote by eye; full prefix and suffix comparison gives 27 / 7 / 3 (37 quotes: 14 PROVENANCE.md, 13 alt-signedout/PROVENANCE.md, 10 RETAINED-OUTSIDE-GIT.md), the third wrong quote being 74d5e8c6...f80e53cb0 against actual ...e80f53cb0; this audit supersedes #972. Verified: LD10 errata E1-E4 exact and complete for SHA-256 quotes plus the avatar description; accept path fenced as Owner-only item 4 and presented for owner acceptance, not accepted; the three LD3 negative controls reach what they claim (the suffix control can only be rejected by suffix comparison); author digest audit prints 27/7/3 PASS. No regression: LD1 recompute unchanged (ca62469c...b55c, 5843fb3b...ae70, lines [4,8] and [5,8,12]); console.mkv 67 frames; identifier scan exactly six pre-declared hits; LD2 atomicity and tests; governance-class seal skips with CHANGELOG test against the merged main parent; research phase valid; merge-tree conflicts exactly the five declared files. Next: /qor-implement Phase 1. Owner items 1-5 open; no publication. Provisional number under LD7.
+
+---

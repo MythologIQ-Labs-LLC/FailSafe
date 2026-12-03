@@ -1,0 +1,28 @@
+{
+  "phase": "audit",
+  "session_id": "2026-12-03T0325-3a18dd",
+  "ts": "2026-12-03T16:55:49Z",
+  "target": ".failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md",
+  "verdict": "PASS",
+  "report_path": ".failsafe/governance/evidence/issue-673/AUDIT-PR680-PLAN-iter4.md",
+  "risk_grade": "L2",
+  "findings_categories": [],
+  "violations": [],
+  "target_content_hash": "9a1c743c33bf14243807de58c664282a2df8bd6317e2d6868200efd6a31d8b79",
+  "report_content_hash": "150a524e862fb3c15d6f2d8c1c3666b02ea1b401eee858444111c35c0d3c511e",
+  "iteration": 4,
+  "ledger_entry": 973,
+  "ledger_chain_hash": "eaef5eec92bd6f03ba6dcceb193fd26c55a9eaa9c962a99a633e8d83f6ea05db\r",
+  "audited_candidate": "925f77835351766aef632c24c4f7f3f89f80ad99",
+  "supersedes_audit": "audit-iter3.json (#972; its V3 count 27/8/2 was wrong, corrected to 27/7/3)",
+  "mode": "solo; Option B fresh-context independent auditor",
+  "merge_obligations": "implement per Phase 1-2 with 27/7/3 digest audit and KNOWN-ERRATA pending owner item 4; reconcile per LD7; exact-head CI; governance-class seal; owner items 1-5; no publication",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "pass",
+    "ts": "2026-12-03T16:55:49Z"
+  }
+}
