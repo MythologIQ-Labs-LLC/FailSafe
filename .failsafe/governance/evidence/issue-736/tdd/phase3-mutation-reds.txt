@@ -48,3 +48,9 @@ mutated:   0 pass, 1 fail
 unmutated: 1 pass, 0 fail
 mutated:   0 pass, 1 fail
   RED   TC23 an earlier leftover backup is kept and reported after a successful swap
+
+## Added at implementation close: M9 isolates TC11 (TC11 stays green under M5 because a failed rename(final, backup) moves nothing; it guards the moved-before-rollback order, not identity)
+## M9 rollback state set before the move (d642913d unconditional rollback)
+unmutated: 1 pass, 0 fail
+mutated:   0 pass, 1 fail
+  RED   TC11 uninstall inside the swap boundary fails the swap untouched

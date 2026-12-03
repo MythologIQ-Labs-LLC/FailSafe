@@ -38668,3 +38668,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE PASS on a full re-audit of iteration 5 by an independent non-author Judge (Option B; reviewer continuity from iteration 4 disclosed). K1 closed: LD15 states one failure-path rule (primary never replaced; secondaries only via AggregateError/VoiceSwapError with errors[0] = primary; bare primary only when nothing is attached and recovery is untouched or restored; no rollback after a throwing backup check) and enumerates W1, R1-R4, C1, C2, IF1-IF4 against d642913d, whose line 208 unguarded entryExists and line 144 String(err) were confirmed. AggregateError compiles under target/lib ES2022 and is already used in production; consumers (VoicePackRoute, install command) only display the message; existing swap tests :115, :248, :260 and the installer prefix-message tests keep their assertions under LD15. TC26-TC28 go red as claimed (describeError executed on this host). No catch-path or post-commit statement remains outside LD14 or LD15. The five recovery states are consistent across LD8, D1, the inventory descriptor and LD13. LD1-LD4, LD6, LD9-LD13, E1-E3 and A1-A3 are unchanged. Notes N20 (assert TC26 phrases, not bare words), N21 (instanceof outside the guard) and N22 (retained phrase when the restore is not attempted). The doc_integrity glossary terms remain a Phase 4 deliverable. No plan or source edit, push, GitHub write, download or key.
 
 ---
+
+### Entry #1064: IMPLEMENT - plan-v610-736-voice-pack-custody-reconciliation (iteration 5); not sealed
+
+**Timestamp**: 2026-12-03T18:56:22Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-03T1654-ce3125`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-736-voice-pack-custody-reconciliation.md` (iteration 5, sha256 fe83deec4e523f3cbe76d68fe05a2c140ba28c707d77f639bf22d7c76cdb0bb8)
+**Report**: `.failsafe/governance/evidence/issue-736/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1654-ce3125/implement.json`
+
+**Content Hash**: `f4e344f8401e0e8e68c80176a70fad9328a8b9b859223289316c2e247187a73d`
+**Previous Hash**: `d05b4cb6fe18ee60ea6d421c419eed936759badd7bbdbc9192ecf16b8957e5a4`
+**Chain Hash (Merkle seal)**: `dd8eddaa253aca0629bf3b0480a49ffd4695950b670e67d6d91f9a5c628cb896`
+
+**Decision**: IMPLEMENT record for the #736 Voice Pack custody reconciliation (plan iteration 5, audit PASS #1063 after the re-chain). Commits 036a6f23 (main ad94b9dd merged, the three owner-fixed blobs reproduced, branch-local #976-#983 re-chained after #1055 as #1056-#1063), d228d491 (public-only canonical publisher pin, LD2-LD4), edf06411 (transaction-acquired directory custody, five recovery states, LD14 afterCommit and LD15 duringFailure isolation, Section 4 splits, Windows junction coverage) and the records commit (FX1003 citations rebound, voice-pack.md threat boundary and recovery states, glossary terms transaction-acquired directory and canonical publisher pin, FEATURE_INDEX FX491/FX492 updated and FX1025-FX1026 added). TC1-TC28 red first (compile) and green; mutation reds M1-M9 as recorded, TC11 isolated by M9 rather than the identity revert (deviation 3). N16, N20-N22 addressed. No workflow file changed (owner item A1 not granted). Branch-local; local commits only. Not a seal, merge or release.
+
+---
