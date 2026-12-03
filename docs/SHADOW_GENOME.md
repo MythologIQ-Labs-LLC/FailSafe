@@ -3202,3 +3202,11 @@ Never write a phase gate under that phase's skill identity unless the skill ran 
 ### Remediation
 
 Pending: Governor runs /qor-research to contract or records the override (withdrawing the self-written research gate), declares Step 7.4 and 7.6 handling, and corrects the W3 and W4 test text, then re-runs /qor-audit.
+
+## SG Event 2026-12-03: Kit manifests written before the provenance prose was final (research for PR #680, ledger #971)
+
+**Pattern**: The v6.0.13 Marketing Kit's two checksum manifests were generated in `3ec3b1f6`; two later commits reworded the status lines of both PROVENANCE files, so two committed entries (and the manifest-of-manifest line) no longer matched the bytes. Separately, both PROVENANCE files quote the music bed's digest abbreviated with the tail of a different file's digest (a narration take), which no full-digest grep can find.
+
+**Lesson**: A manifest is only true for the bytes that existed when it was generated; any later edit to a listed file, including prose, silently invalidates it. Abbreviated digests in prose are claims too and need the same byte check.
+
+**Countermeasure applied**: research brief `docs/research-brief-680-marketing-kit-manifest-2026-12-03.md` records the per-entry result (100/102), the owner's five-line correction reproduced from bytes, and a 37-quote markdown digest audit (27 internal, 8 external verified, 2 wrong); plan-680 regenerates nothing, applies only the five lines, and routes the wrong quotes to the owner. For future kits: generate manifests last and check every quoted digest, full or abbreviated, against bytes before commit.

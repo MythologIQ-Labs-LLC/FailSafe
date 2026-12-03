@@ -36751,3 +36751,29 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE TRIBUNAL VETO for plan-680-marketing-kit-manifest-correction.md iteration 2 (exact audited commit a86655d0e25b27bad35f181630f3936531aafd48 on feat/673-v6013-marketing-kit, draft PR #680, parent c2e5b445), by a fresh-context independent auditor; risk grade L2. Iteration-1 grounds V1, V3, V4 and V7 resolved and verified by the auditor (console.mkv passthrough extraction gives 67 frames, fps=1 gives 26; markdown digest audit 27 internal, 8 external re-verified at v6.0.13 and on main, 2 wrong; LD2 all-or-nothing; merge-tree conflicts exactly the four declared, session-current precedent holds); V2 and V5 resolved in substance. Four grounds: W1 specification-drift, research.json was written by the plan author outside /qor-research (no brief, no RESEARCH ledger entry, no brief_path) explicitly to avoid the override event, so the research skip is still unrecorded; W2 infrastructure-mismatch, under governance the installed substantiate Step 7.6 CHANGELOG stamp raises TypeError and the Step 7.4 SSDF tagger rejects the class, which the plan neither states nor declares; W3 specification-drift, the identifier-scan scope includes lane text containing the pattern description, not pre-declared, and the scanner test contradicts the three pre-declared placeholder hits; W4 specification-drift, an LD2 negative test names an unreachable step. Provisional number under LD7. No plan, manifest or media change was made.
 
 ---
+
+### Entry #971: RESEARCH BRIEF - PR #680 v6.0.13 Marketing Kit manifest integrity (#673)
+
+**Timestamp**: 2026-12-03T03:56:47Z
+**Phase**: RESEARCH
+**Author**: Analyst
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+
+**Content Hash**:
+```
+SHA256(docs/research-brief-680-marketing-kit-manifest-2026-12-03.md, LF)
+= 560464d49ae18a5b66f30c262cfd990c5d066f3a6bf5b882f29383de0c8a6e3d
+```
+
+**Previous Hash**: `77239637158403e42723636204bb646c2ccf5dcaa68df0aba35279c55e985753` (Entry #970 Chain Hash)
+
+**Chain Hash**:
+```
+SHA256(content_hash + "|" + previous_hash)
+= ab653642411440fcaf8e529cd3d73cdaef13abb88a1aa9a23edfa0f98734f4aa
+```
+
+**Decision**: RESEARCH BRIEF for draft PR #680 (#673), the v6.0.13 Marketing Kit at head 0b46e41c, under /qor-research. F1: SHA256SUMS.txt 102 entries, 100 match exact blob bytes, lines 5 and 12 (both PROVENANCE files) stale; the full manifest's 98 committed rows show the same two at lines 4 and 8; the owner's five-line correction (comment 7365667842) reproduces ca62469c... and 5843fb3b... exactly. F2: stale because 8818c869 and 0b46e41c reworded both PROVENANCE files after 3ec3b1f6 wrote the manifests. F3: 37 digest quotes in kit markdown, 27 internal matches, 8 external references verified (VSIX record on main, handoff source and both logos at tag v6.0.13), 2 wrong (music bed quoted ...14e3b at PROVENANCE.md:53 and alt-signedout/PROVENANCE.md:36, actual ...d5282). F4: 1 of 10 retained assets present on this workstation (music bed, match); nine absent; size search incomplete. F5: console.mkv is variable frame rate, 67 decoded frames. F6: merge with main conflicts in five files including this GOVERNANCE_INDEX refresh; chain formula SHA256(content|previous). F7: under change_class governance the installed substantiate skips bump and tag, but Step 7.4 ssdf_tagger rejects the class and Step 7.6 changelog stamp raises with no version; main seals #1000 and #1004 disclose the same. DRIFT: kit manifests (F1), PROVENANCE music-bed quotes (F3), retained-asset location (F4), plan-680 iteration-2 seal claim (F7). Supersedes the self-written research-iter1 gate of session 2026-12-03T0325-3a18dd (rejected by audit #970, ground W1; kept, not deleted). Shadow Genome event recorded. Gate: .qor/gates/2026-12-03T0325-3a18dd/research-iter2.json. Provisional number under plan-680 LD7.
+
+---

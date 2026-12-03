@@ -1,59 +1,79 @@
 {
   "phase": "research",
   "session_id": "2026-12-03T0325-3a18dd",
-  "ts": "2026-12-03T03:40:58Z",
+  "ts": "2026-12-03T03:57:16Z",
+  "target": "PR #680 v6.0.13 Marketing Kit (docs/marketing/failsafe-v6.0.13 at 0b46e41c), issue #673",
+  "brief_path": "docs/research-brief-680-marketing-kit-manifest-2026-12-03.md",
+  "brief_content_hash": "560464d49ae18a5b66f30c262cfd990c5d066f3a6bf5b882f29383de0c8a6e3d",
+  "ledger_entry": 971,
+  "risk_grade": "L2",
   "questions": [
-    "Which committed kit entries fail their manifest digest at PR #680 head 0b46e41c, and why?",
-    "Does the owner's five-line correction (comment 7365667842) reproduce exactly from committed bytes?",
+    "Which committed kit entries fail their manifest digest at 0b46e41c, and does the owner's five-line correction reproduce?",
+    "Are all digests quoted in the kit markdown correct?",
     "Which retained-outside-Git assets are present on this workstation, and do they match?",
-    "What media facts (streams, frames, durations, captions) must qualification expect?",
+    "What media facts must qualification expect?",
     "What reconciliation with main and ledger handling does the branch need?",
-    "Are all digests quoted in the kit markdown correct?"
+    "How does the installed seal skill treat change_class governance?"
   ],
   "findings": [
     {
-      "q": 1,
-      "finding": "102 committed entries: 100 match, 2 mismatch (PROVENANCE.md, alt-signedout/PROVENANCE.md); both edited by 8818c869 and 0b46e41c after the manifests were written in 3ec3b1f6; at 3ec3b1f6 they hash to the manifest digests.",
-      "method": "git cat-file blob + sha256, python -I"
+      "id": "F1",
+      "status": "DRIFT",
+      "evidence": "SHA256SUMS.txt:5 and :12, SHA256SUMS-full-deliverable.txt:4 and :8 stale; 100/102 and 96/98 match; correction gives ca62469c... and 5843fb3b..."
     },
     {
-      "q": 2,
-      "finding": "Virtual correction gives full manifest ca62469cd2805a3c0351daed578a5263ad0f963d2fdd8b50936d20c28ddeb55c and committed manifest 5843fb3ba22c4ef34e9d8f753aa9a2406fa5da6733dc1ace45614793a0e7ae70; originals 317651bf...5ba0 and 5bea6564...9411; matches the comment exactly.",
-      "method": "scratchpad pr680_verify.py --corrected"
+      "id": "F2",
+      "status": "VERIFIED",
+      "evidence": "8818c869 (PROVENANCE.md:3,:71) and 0b46e41c (alt-signedout/PROVENANCE.md:3,:65) edited after 3ec3b1f6 wrote the manifests"
     },
     {
-      "q": 3,
-      "finding": "1 of 10 present: MUSIC_bed_takeC.wav in the v6.0.12 local kit copy, 33408044 bytes, sha256 equal to the manifest (sha256sum). The other nine not found by a complete name search of C:/dev, the user profile, C:/LocalAI and D:/; a size search timed out without a match.",
-      "method": "find, sha256sum"
+      "id": "F3",
+      "status": "DRIFT",
+      "evidence": "37 quotes: 27 internal, 8 external verified, 2 wrong at PROVENANCE.md:53 and alt-signedout/PROVENANCE.md:36"
     },
     {
-      "q": 4,
-      "finding": "Main MP4 1920x1080 30/1 1929 frames 64.300 s AAC 48 kHz stereo; alt MP4 1855 frames 61.833 s; console.mkv 1920x1188 VFR 67 decoded frames pts 16.874-42.468 s, no audio, no container duration; redacted Statewright clip 1880x870 600 frames 20.000 s, no audio; SRT 12 and 10 cues.",
-      "method": "ffprobe -count_frames, -show_entries frame=pts_time"
+      "id": "F4",
+      "status": "DRIFT",
+      "evidence": "RETAINED-OUTSIDE-GIT.md:3 location absent; music bed present and matching; nine absent"
     },
     {
-      "q": 5,
-      "finding": "Branch touches only docs/marketing; branch ledger tip #968, main #1055; after the plan and audit commits, merge-tree with origin/main conflicts in .agent/staging/AUDIT_REPORT.md, .qor/session/current, docs/META_LEDGER.md, docs/SHADOW_GENOME.md; re-chain precedent a1922f6b and issue-660/LEDGER-RECHAIN-R2.md.",
-      "method": "git merge-tree --write-tree --name-only"
+      "id": "F5",
+      "status": "VERIFIED",
+      "evidence": "console.mkv VFR 67 frames pts 16.874-42.468; MP4s 1929/1855 frames; redacted clip 600 frames"
     },
     {
-      "q": 6,
-      "finding": "37 digest quotes in kit markdown: 27 match kit bytes or manifests, 8 external references verified (VSIX against the v6.0.13 published SHA256SUMS record on main; statewright-handoff.js and both logos against v6.0.13 tag blobs), 2 wrong (music-bed abbreviation ending 14e3b in both PROVENANCE files; actual ends d5282).",
-      "method": "scratchpad pr680_md_digests.py, git cat-file at v6.0.13"
+      "id": "F6",
+      "status": "VERIFIED",
+      "evidence": "merge-tree conflicts in 4 files plus GOVERNANCE_INDEX; chain SHA256(content|previous)"
+    },
+    {
+      "id": "F7",
+      "status": "DRIFT",
+      "evidence": "ssdf_tagger.py:78 choices exclude governance; Step 7.6 stamp raises with new_version None; main seals #1000, #1004"
     }
   ],
-  "sources": [
-    "PR #680 comment 7365667842 (owner)",
-    "git objects at 0b46e41c10fc5ea6c6912d7e6908d8b799ea65ee, 3ec3b1f6, v6.0.13, origin/main ad94b9dd",
-    ".failsafe/governance/evidence/issue-673/AUDIT-PR680-PLAN-iter1.md",
-    "ffprobe 9.0.1 on committed media"
+  "drifts": [
+    "F1",
+    "F3",
+    "F4",
+    "F7"
   ],
+  "recommendation": "apply only the owner's five digest replacements all-or-nothing; route wrong quotes and the avatar description to the owner; declare seal Steps 7.4 and 7.6 as disclosed skips",
+  "sources": [
+    "PR #680 comment 7365667842",
+    "git objects at 0b46e41c, 3ec3b1f6, 8818c869, v6.0.13, origin/main ad94b9dd",
+    "docs/ARCHITECTURE_PLAN.md (no marketing claim)",
+    "installed qor-substantiate SKILL.md Steps 7.4, 7.5, 7.6, 9.5.5; qor/scripts/ssdf_tagger.py:78",
+    ".failsafe/governance/evidence/issue-673/AUDIT-PR680-PLAN-iter2.md"
+  ],
+  "supersedes": ".qor/gates/2026-12-03T0325-3a18dd/research-iter1.json (written outside /qor-research; rejected by audit #970 W1)",
+  "next_phase": "plan",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-03T03:40:58Z"
+    "ts": "2026-12-03T03:57:16Z"
   }
 }
