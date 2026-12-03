@@ -36900,3 +36900,24 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: RESEARCH BRIEF for the #736 amendment. F1: merge-tree of d642913d with origin/main has one conflict (the validate-vsix.cjs import line); release.yml e8ad26bb and INTEGRATION_PORTFOLIO.md 6bd1efa5 auto-merge, and the owner-order validator resolution gives 8fcda747; all three equal the owner's expected blobs. F2: the PR's publisher-pin gate accepted 6/6 non-canonical pins (private PKCS8, private+public, trailing text, duplicate PEM) with synthetic in-memory keys; the same permissive parse is at bundle.cjs:120, copy-ui-js.cjs:54, publisher-auth.ts:32 and voice-pack-auth.cjs:18. F3: against the transpiled, unmodified PR transactional-swap module on NTFS, probes B1-B2 are safe and B3-B8 unsafe (foreign staging deleted, junction removed, never-owned directory deleted, foreign backup promoted, post-success backup and copy-failure prepared substitution deleted). F4: rename keeps bigint dev/ino, a recreated path gets a new ino, junctions report isSymbolicLink and need no elevation. F5: the PR carries Section 4 debt (installVoicePack 54, verifyPrepared 48, requireKnownEntries 41, probeVoicePackState 48, writeSignedArtifacts 68, two test files over 250). F6: #732 and #710 item 6 closure need a real authenticated release and installed-host proof, outside source work. F7: branch ledger #975 vs main #1055. No source edit, key access, download or GitHub write.
 
 ---
+
+### Entry #978: GATE TRIBUNAL - plan-v610-736-voice-pack-custody-reconciliation (iteration 2) VETO
+
+**Timestamp**: 2026-12-03T17:24:42Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T1654-ce3125`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-736-voice-pack-custody-reconciliation.md` (iteration 2, sha256 625a3b512b589a56d403e2caf61689ff627ed140d5a85bef46d855b3526debda), HEAD 2e2c67f1348a473b14eabd1bdfe378c6c012f84d, PR head d642913d, origin/main ad94b9dd5ee299eb05659f19a678dacb918e5ea9
+**Report**: `.failsafe/governance/evidence/issue-736/AUDIT-PLAN-iter2.md` (copied to `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1654-ce3125/audit.json` (audit-iter2, verdict VETO, ai_provenance human_oversight veto)
+**Branch-local numbering**: chains from #977 on the PR branch; main's tip is #1055. Renumbered and re-chained after main's tip at the Phase 1 merge per the MERGE.md re-chain map (precedent a1922f6b).
+
+**Content Hash**: `a0c426b5f172e50eff20e5987a4ba6ab49c60401e5349dfdc318b5babd0c81a0`
+**Previous Hash**: `933a57bf51ec07b6a924d577db2ad58f918c0d3c40a2034a12809cb1b7b51d37`
+**Chain Hash (Merkle seal)**: `1552786bbb63492c3bee598ae1ae9b31897b017c24b7cd3cb4ec5386360ce4dc`
+
+**Decision**: GATE VETO on full re-audit of iteration 2, by an independent Judge. Iteration-1 grounds G1-G5 are closed. G1 was proven on NTFS scratch with the TC20 hook (the last validation read swaps in a pack-shaped foreign directory): the iteration-1 order deletes the foreign pack (red) and the iteration-2 order refuses with everything intact (green). The TC19 hook moved to the same read; the io seam caller list is complete (install-handler.ts:15,166, transactional-swap.ts:12,125, uninstall-boundary.ts:85). razor736.cjs is verbatim below its attribution line. E1-E3 and the 250-line caps match measurement. #977 recomputes (content 67d66c4a equals the LF-normalized brief, chain 933a57bf). reportCommitted and TC21 close G5, and N1-N9 are dispositioned. New grounds: H1 (specification-drift, coverage-gap): no rule for a recursive staging removal that throws after the commit (for example EBUSY under Defender), which falls into the failure path. The plan also claims all 21 existing swap cases pass, but transactional-swap.test.ts:194 (staging cleanup warning) cannot pass once the swap stops removing staging. Required: the post-commit removal error becomes a warning, an installer-level TC replaces :194, and the claim is corrected. H2 (infrastructure-mismatch): LD5 calls io.rmdirSync, but VoiceSwapOps has no rmdirSync and the owned-dir io type is unnamed. Required: declare the type and the member addition. H3 (coverage-gap): the N2 removal of the just-created directory and the N3 warning for a leftover .old-<token> that is never deleted have no tests. Confirmed with no regression: merge blobs e8ad26bb, 8fcda747 and 6bd1efa5 (one conflict); release.yml !v*-voice and four runtime-release-block calls; the canonical pin rule with N8 hardening; A1-A3 fencing; the signing job is skipped on PR events; TC coverage of all six owner probes. Notes N10-N14 are in the report. No plan or source edit, push, GitHub write, download or key.
+
+---

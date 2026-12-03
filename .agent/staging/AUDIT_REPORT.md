@@ -1,127 +1,95 @@
-# AUDIT REPORT: plan-v610-736-voice-pack-custody-reconciliation (iteration 1)
+# AUDIT REPORT: plan-v610-736-voice-pack-custody-reconciliation (iteration 2)
 
-**Date**: 2026-12-03T17:12:46Z
-**Phase**: GATE (native /qor-audit, Qor-logic 0.176.1)
-**Judge**: independent fresh-context Judge (did not author the plan, research or probes)
-**Mode**: solo (codex-plugin capability shortfall emitted); `audit_risk_score` -> `option_b_required: false`; this audit is itself a fresh-context review
-**Session**: `2026-12-03T1654-ce3125`
-**Target**: `.failsafe/governance/plans/plan-v610-736-voice-pack-custody-reconciliation.md`, sha256 `98e7acded75c1661a17e7e5468b09e4d8bd7e49e566d38259433a85a8351473c` (verified, equal to the expected value)
-**Worktree / HEAD**: `.failsafe/worktrees/pr736`, branch `fix/732-persist-signed-voice-activation`, local HEAD `79f3699ce5019cde9e5da828ae5f7e418c7e30ba`; PR head on remote `d642913d8d10eca95433cbf20b981e17dd1f99fc` (`git ls-remote`); `origin/main` `ad94b9dd5ee299eb05659f19a678dacb918e5ea9` (`git ls-remote`, unchanged)
+**Date**: 2026-12-03T17:23:43Z
+**Phase**: GATE (native /qor-audit, Qor-logic 0.176.1), full re-audit of the whole plan, not only the delta
+**Judge**: independent fresh-context Judge (the iteration-1 auditor; did not author either plan iteration)
+**Mode**: solo (codex-plugin capability shortfall emitted); `audit_risk_score` -> `option_b_required: false`
+**Session**: `2026-12-03T1654-ce3125` (gate `plan-iter2.json`, ts 2026-12-03T17:19:45Z)
+**Target**: `.failsafe/governance/plans/plan-v610-736-voice-pack-custody-reconciliation.md`, sha256 `625a3b512b589a56d403e2caf61689ff627ed140d5a85bef46d855b3526debda` (verified)
+**HEAD**: `2e2c67f1348a473b14eabd1bdfe378c6c012f84d` on `fix/732-persist-signed-voice-activation`, on top of `d8d11aff`. Remote PR head `d642913d`; `origin/main` `ad94b9dd` (`git ls-remote`, unchanged)
 **Risk Grade**: L3
 
 ## Verdict: VETO
 
-Five grounds (G1-G5). G1 is a custody design defect: the plan binds the previous-pack identity after validating it, so a directory that never passed validation can be recursively deleted. The other four are plan-text, infrastructure and process grounds. Everything else checked holds, including the merge reconciliation, the publisher-pin rule and the TC1-TC19 coverage of the owner probes. See "Confirmed" below.
+Iteration 2 closes G1-G5 from iteration 1, and its G1 fix is proven under execution (see below). Two new binding grounds (H1, H2) and one coverage ground (H3) remain. All three are plan-text defects introduced or exposed by the iteration-2 design. None needs a design change.
 
 ## Step 0 results
 
-| Step | Result |
-|---|---|
-| governance-health `--profile skill-entry` | all OK |
-| 0 prior artifact (`plan.json`) | found, valid |
-| 0.3 `plan_iteration_status_lint` | exit 0 (ready) |
-| 0.4 unchanged-plan short circuit | `should_skip=False` (no prior audit) |
-| 0.5 cycle-count / session-total escalator | none |
-| 0.6 lint ladder | `plan_test_lint`, `plan_enumeration_lint`, `plan_text_consistency_lint`, `delivery_branch_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_feature_tdd_lint`, `gate_schema_freeze_lint` clean; `plan_grep_lint` 13 WARN (rechecked by hand below: the four "does not reproduce" grep citations do reproduce at `d642913d`; the remaining warnings are path:line citations without a grep statement, and every one was checked by hand and holds); `ci_coverage_lint` 1 WARN (`oss-sast.yml` semgrep install, not plan-relevant); `workspace_fragility_check` HIGH (pre-anchor ledger residuals, branch count; informational); `publication_boundary_lint` 538 structural (pre-existing); `sg_closure_lint` crashes (missing consumer doctrine file; tool defect, SKIP) |
-| Prompt Injection Pass | `prompt_injection_canaries` exit 0 (4 WARN `<script` inside code spans in META_LEDGER.md, pre-existing) |
-| Runtime Contract Walk | 0 findings |
-| `prose_test_lint --enforce` | exit 0 |
-| Version applicability | `change_class: feature`, no release target; not applicable (no bump, tag or release in scope) |
+governance-health OK. Prior artifact found and valid. `plan_iteration_status_lint` exit 0. Unchanged-plan short circuit: `should_skip=False`. Escalator: none. Canaries exit 0. Lint ladder: `plan_test_lint`, `plan_enumeration_lint`, `plan_text_consistency_lint`, `delivery_branch_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_feature_tdd_lint`, `gate_schema_freeze_lint`, `runtime_contract_walk` and `prose_test_lint --enforce` all exit 0. `plan_grep_lint` 19 WARN, every one rechecked by hand (see "Citations").
+
+## Iteration-1 grounds: disposition verified
+
+- **G1 closed, proven.** New LD7 order: `identifyRealDir(final)`, then `assertRemovableVoicePack(final, io)`, then a recheck of `holdsIdentity(previous, final)`, storage root and prepared, with no other I/O before `rename(final, backup)`. I re-ran the model on real NTFS (`scratchpad/ld7order2.cjs`, scratch removed) with exactly the TC20 hook. On the first `readFileSync` of `<final>/voice-pack.manifest.json`, which is the last validation read, the hook moves `final` aside and creates a pack-shaped foreign directory (sentinel `builtAt`) that passes validation.
+  - iteration-1 order: `{ hookFired: true, refused: false, foreignSurvives: false, sideOriginalSurvives: true }` -> red (foreign pack deleted).
+  - iteration-2 order: `{ hookFired: true, refused: true, foreignSurvives: true, sideOriginalSurvives: true, oldEntry: false, preparedLeft: false }` -> green.
+  - TC20 is therefore red under the iteration-1 order and green under the new one, as D4 claims. TC19's hook moved to the same last read (`readFileSync` of the manifest inside `assertRemovableVoicePack(packDir, io)`). Under LD9's identify, validate, recheck order it refuses, and under a reverted match check the foreign pack-shaped directory is deleted, so it is red-capable.
+- **G2 closed.** The seam is declared: `assertRemovableVoicePack(folder, io: VoiceDirReadOps = fs)` with `VoiceDirReadOps = Pick<typeof fs, 'lstatSync' | 'readdirSync' | 'readFileSync'>`. The caller list is complete (`grep -rn assertRemovableVoicePack` over all `.ts/.cjs/.js` in `FailSafe/`: `install-handler.ts:15,166`, `transactional-swap.ts:12,125`, `uninstall-boundary.ts:85`; no script or test caller). `razor736.cjs` is tracked, and its content below line 1 is byte-identical to `razor703.cjs` (diff empty). The `createPrivateKey` line is 68.
+- **G3 closed.** LD11 scope now includes `src/test/**`. The nested ternary at `voice-pack-install-test-helpers.ts:46` is replaced by `terminalSignedHandler`. E1-E3 are named with causes, and the bounds match my measurements: `bundle.cjs` main 93 on main, PR 111; validator main 131 -> 134 on the owner blob; `serveConsoleServerUI.ts` main 504, function 107, `buildController` 45. Every NEW test or fixture file is capped at 250 lines, with a split rule for the custody file.
+- **G4 closed.** Entry #977 is legitimate. Its Content Hash `67d66c4a...` equals the LF-normalized SHA-256 of the committed brief (unchanged since `79f3699c`). Previous `3c34cc82...` is #976's chain. Its chain `933a57bf51ec07b6a924d577db2ad58f918c0d3c40a2034a12809cb1b7b51d37` recomputes as SHA256(content|prev). It is ASCII and carries the late-registration disclosure. #976 is byte-unchanged since `d8d11aff`. Ledger coordination lists all branch-local entries in the `MERGE.md` re-chain map.
+- **G5 closed.** `reportCommitted(opts, evt)` wraps the post-commit progress event, its output line and each cleanup warning in try/catch. TC21 asserts `ok`, the new valid pack, staging removed, and no `error` event.
+- **Iteration-1 notes:**
+  - N1 the blobs are binding.
+  - N2 `rmdirSync` cleanup is specified, but see H2 and H3.
+  - N3 the boundary text and LD8 now say a leftover `.old-<token>` is never auto-deleted and is reported by a later install; no test, see H3.
+  - N4 `wx` after `rmSync(force)`.
+  - N5 disclosure under A1 (workflow lines 5-7 and 42-46 verified).
+  - N6 reworded.
+  - N7 plain function export.
+  - N8 every `createPublicKey` exception maps to the canonical message, with no input or OpenSSL text.
+  - N9 wording.
 
 ## Grounds
 
-### G1 (security-l3, coverage-gap, specification-drift): LD7 binds the previous-pack identity after validation and never rechecks it before the move, so a directory that was never validated can be recursively deleted
+### H1 (specification-drift, coverage-gap): no rule for a staging-removal error after the commit, and the plan claims all 21 existing swap tests still pass, which cannot be true
 
-LD7 order: "if a previous final exists, `requireRealDestination` plus `assertRemovableVoicePack` as today, then `previous = identifyRealDir(final)`; verify storage root and prepared `"match"` immediately before `rename(final, backup)`; after it, require `holdsIdentity(previous, backup) === "match"` ... Post-success, the backup is removed only through `removeOwnedDir` on the moved identity."
+LD6 moves staging removal out of the swap and into the installer ("The swap no longer removes staging ... Success and failure both end with `removeOwnedDir(staging)`; a `"foreign"` result is a warning on success"). `removeOwnedDir` calls `io.rmSync(path, { recursive: true, force: false })` on `"match"`. That call can throw after the commit, for example EBUSY or EPERM while Windows Defender is still scanning the freshly written model files in staging. The plan says only what happens on a `"foreign"` result. A thrown removal after the swap commits falls into the installer's catch path, so a committed install is reported as failed. That is the same truthful-reporting class as G5, and `reportCommitted` covers reports, not this cleanup.
 
-The identity is captured after the multi-read validation (`assertRemovableVoicePack` performs readdir, lstat and readFile calls, which are synchronous I/O but give a concurrent process a window as wide as the whole validation). Nothing links the validated content to the captured identity. There is also no `holdsIdentity(previous, final)` check before `rename(final, backup)`. If a same-user process swaps `final` during validation, the swapped-in directory is identified as `previous`. It is moved to the backup path, passes the post-move "match", and is then recursively deleted by `removeOwnedDir(previous)` after promotion. The owner's 2026-12-02 requirement ("capture real-directory ownership ... before moving previous final ... never recursively delete a pathname that was not acquired by this transaction") is not met. Neither is the plan's own D1 ("no Voice Pack code recursively deletes ... a directory it did not acquire").
+Today the case is pinned by `transactional-swap.test.ts:194` ("staging cleanup failure is warning after successful promotion"), which injects a throwing `rmSync` on the staging path and asserts one swap-level warning. Once the swap no longer touches staging, that test cannot pass: no warning is produced. Yet the plan says "`transactional-swap.test.ts`: the existing 21 cases pass with the LD7 signature" (21 is the exact count). That is an internal contradiction, and the guard is dropped with no installer-level replacement.
 
-The stated limitation does not cover this. It describes the window between a check and its operation, not validation that is never bound to the identity. The plan already uses the correct order in LD9 (identify, validate, then require "match" before `rmSync`), so LD7 contradicts the plan's own discipline (Self-Application Sub-Pass, originating_remediation set).
+**Required fix (Governor: amend plan text):** state in LD6 that any exception from `removeOwnedDir(staging)` after the commit becomes a cleanup warning reported through `reportCommitted`, and that the install still returns `ok`. Replace or move the `:194` case with a declared installer-level TC: inject `rmSync` on staging to throw after promotion, then assert `ok`, the new valid pack at `final`, a warning naming the staging path, and no `error` event. Correct the "existing 21 cases pass" claim to name which case moves or changes.
 
-Reproduced on NTFS in a scratch directory (real filesystem, model of the LD7 order, `scratchpad/ld7order.cjs`, scratch removed afterwards):
-- plan order (validate, identify, move, delete backup by identity) -> `{ refused: false, foreignSentinelSurvives: false }`: the foreign directory and its sentinel were deleted.
-- capture-first order (identify, validate, recheck "match" before the move) -> `{ refused: true, sentinel: true }`.
+### H2 (infrastructure-mismatch): LD5 calls `io.rmdirSync` on an io type that has no `rmdirSync`
 
-No TC covers a swap during final-pack validation inside the swap. TC19 covers it only for uninstall.
+LD5: when capture fails right after creation, `createOwnedChildDir(dir, io)` "removes it with non-recursive `io.rmdirSync`". In LD7 `createOwnedChildDir` receives the swap's `io`, which is `VoiceSwapOps`. That exported interface (`transactional-swap.ts:15-24`) has `existsSync`, `lstatSync`, `readFileSync`, `readdirSync`, `mkdirSync`, `copyFileSync`, `renameSync` and `rmSync`, but no `rmdirSync`. The plan names neither the io type of the `owned-dir.ts` functions nor the change to `VoiceSwapOps`. The existing test ops spread `...fs` (`transactional-swap.test.ts:54,182,197`), so adding the member is compatible, but it is an undeclared change to a cross-module interface. The skill requires such changes to be declared.
 
-**Required fix (Governor: amend plan text, re-run /qor-audit):** in LD7, capture `previous = identifyRealDir(final)` before `requireRealDestination` and `assertRemovableVoicePack`, then require `holdsIdentity(previous, final) === "match"` after validation and immediately before `rename(final, backup)`. Add a swap-side TC (the analogue of TC19) in which final is substituted during validation. The test must assert the refusal, recovery `untouched`, a surviving foreign sentinel and no `.old-` entry, and it must be red under the iteration-1 order.
+**Required fix:** declare the `owned-dir.ts` io type (for example `Pick<typeof fs, 'lstatSync' | 'mkdirSync' | 'rmdirSync' | 'rmSync'>`) and the addition of `rmdirSync` to `VoiceSwapOps` in LD5/LD7 and Phase 3 Affected Files.
 
-### G2 (infrastructure-mismatch): undeclared test seams and cited infrastructure that is absent from the tree
+### H3 (coverage-gap): two behaviours promised in iteration 2 have no test
 
-1. TC19 needs "an `io` whose final `readdirSync` of validation swaps the pack directory". Validation is `assertRemovableVoicePack`, and `uninstall-boundary.ts` calls `fs.readdirSync`, `fs.lstatSync` and `fs.readFileSync` directly (lines 16, 23, 45, 53, 66, 76), with no `io` parameter. LD9 gives `uninstallVoicePackWith(root, io)` but does not declare the signature change to `assertRemovableVoicePack(folder, io)`. `uninstall-boundary.ts` appears only in Phase 4 as "LD11 splits, behaviour unchanged". As written, TC19 cannot reach the swap point. The same seam is needed for the G1 swap-side test, because `requireRealDestination` in `transactional-swap.ts:125` also calls `assertRemovableVoicePack(final)` without `io`.
-2. LD11 and D2 bind the Razor measurement to `.failsafe/governance/evidence/issue-703/razor703.cjs`. That file exists in neither this worktree nor `origin/main` (`git show origin/main:<path>` gives nothing). It exists only on the unmerged `fix/703` branch (commit `e13cc15a`). The measurement tool the plan relies on is not in the tree it will be run against, and it is not declared NEW.
-3. LD4 says "No private key handling in `voice-pack-auth.cjs` line 70 changes", but `createPrivateKey` is at line 68 (`grep -n createPrivateKey`).
+- N2: after a capture failure following creation, the just-created directory is removed, or the leftover is named in the error. TC17 asserts only the refusal.
+- N3 (LD8): a later install that finds a leftover `voice-pack.old-<token>` reports its path as a warning and does not delete it. No TC covers this, and nothing would catch a regression to auto-deletion or silence.
 
-**Required fix (Governor: amend plan text):** declare `assertRemovableVoicePack(folder, io = fs)` (and the io type it takes) in LD9 and Phase 3 Affected Files, with its callers. Vendor the razor script into `.failsafe/governance/evidence/issue-736/` as a declared NEW file, or cite a tracked path and commit. Correct the line-68 citation.
+**Required fix:** extend TC17 to assert that the created directory is gone after an injected `ino: 0n` capture failure. Add a TC in which a pre-existing `voice-pack.old-<token>` holding a sentinel survives a successful install and is named in `cleanupWarnings`.
 
-### G3 (razor-overage): an unaddressed nested ternary, and "do not grow" contradicted by the plan's own budgets
+## Confirmed (no regression)
 
-1. The PR introduced a nested ternary at `FailSafe/extension/src/test/extension/voice-pack-install-test-helpers.ts:46` (`entry?.body instanceof Uint8Array ? entry : entry?.location ? handlers.find(...) : undefined`). TS-AST count: 1 at the PR head, 0 at `origin/main`. Phase 3 modifies this file (`holdFetch`), but LD11's scope is "`src/voice-pack/**` and `scripts/voice-*.cjs`", and the F5 debt list omits it. A nested ternary is a non-negotiable VETO heuristic.
-2. LD11 says "Grandfathered main-baseline items do not grow", then sets budgets that grow them: `bundle.cjs` `main` 93 -> at most 96; `serveConsoleServerUI.ts` 504 -> at most 510; `validate-vsix.cjs` 301 -> 304 and `main` 131 -> 134 (measured on main and on the resolved merge blob). The validator growth comes from the owner-fixed blob `8fcda747`, so it is defensible, but the plan must declare it as an explicit exception rather than call it non-growth.
-3. NEW test files (`transactional-swap-custody.test.ts` with 14 real-FS cases, `voice-pack-install-custody.test.ts`, the fixtures) carry no 250-line cap, because LD11's file-limit scope excludes `src/test/**`.
+- **Merge (LD1/D2):** unchanged and re-confirmed. One conflict from `d642913d` vs `origin/main` (`ad94b9dd`, unchanged). Blobs `e8ad26bb...`, `8fcda747...` and `6bd1efa5...` are binding. Validator lines 168/202/281 now match my measurement; `release.yml` keeps line 10 `!v*-voice` and four `runtime-release-block` calls (138, 186, 244, 311).
+- **Pin rule (LD2-LD4):** unchanged except the N8 hardening. My 23-variant synthetic matrix from iteration 1 still applies: only canonical LF and CRLF are accepted.
+- **Owner fencing:** A1 (with the N5 disclosure), A2 and A3 unchanged and correct. Signing job is skipped on PR events. One push, draft until the seal.
+- **Test coverage:** TC1-TC6 map to the six owner probes. The extras are TC7-TC16 and TC18. TC17 covers identity refusal, TC19-TC21 the new cases. All four recovery states are covered. Directory cases run unelevated through junctions; file-symlink cases are skipped and disclosed.
+- **Other passes:** Security, OWASP, Ghost UI, Dependency, Macro, Orphan and Feature Test Coverage are unchanged from iteration 1. FX491/FX492 at lines 619/620; NEW rows after FX1024.
 
-**Required fix:** `/qor-refactor`-class plan amendment. Bring PR-touched `src/test/**` files and helpers into LD11 scope, with the nested ternary at `voice-pack-install-test-helpers.ts:46` removed. Either hold grandfathered items at their main baselines or list each growth as a named exception with its cause (owner merge blob, one call site). Cap each NEW test or fixture file at 250 lines.
+## Citations (19 plan_grep_lint WARN)
 
-### G4 (specification-drift): the research phase has no ledger entry
+The four "does not reproduce" lines reproduce by hand at `d642913d`: `gate:46`, `bundle.cjs:122`, `publisher-auth.ts:32`, `install-handler.ts:108`. New citations spot-checked:
+- `install-handler.ts:15,166`, `transactional-swap.ts:12,125`, `uninstall-boundary.ts:85` and lines 16/23/45/53/66/76 match the `assertRemovableVoicePack` grep and its helpers.
+- `crossSiteGuard.routes.test.ts:43` assigns `handler.uninstallVoicePack`.
+- `voice-pack-install-test-helpers.ts:46` is the nested ternary.
+- `voice-pack-candidate.yml` 5-7 is the `pull_request` paths trigger; 42-46 is `concurrency` (no `timeout-minutes`).
 
-The `/qor-research` contract (Step 8, Constraints "ALWAYS update META_LEDGER with research entry", Success Criteria) requires a RESEARCH BRIEF ledger entry. The branch ledger tip is still #975, and commit `79f3699c` states "No ... ledger entry in this step". The stated reason, that an entry would fork the chain, contradicts the plan's own "Ledger coordination" section. That section commits to writing audit and implement entries on the branch after #975 and re-chaining them after main's tip in the Phase 1 merge commit (precedent `a1922f6b`, subject verified). A research entry is no different. Another lane's audit has vetoed a research phase that lacked its contract artifacts. Applying the same rule here is consistent.
+The remaining warnings are iteration-1 citations already verified. `install-handler.ts:30` is the portfolio's stale anchor, which the plan already notes as line 33.
 
-**Required fix (legitimate path):** record the RESEARCH BRIEF entry on this branch as the next entry after this audit's #976 (Content Hash = SHA256 of `RESEARCH-BRIEF-2026-12-03.md`, LF-normalized, ASCII). Disclose it as a late registration with the brief's original timestamp (2026-12-03T16:59:28Z, from `research-iter1.json`). Amend "Ledger coordination" to list every branch-local entry (research, audit #976 and its successors, implement) in the re-chain map that `MERGE.md` will record. Remove the "would fork the chain" rationale.
+## Notes (non-blocking)
 
-### G5 (specification-drift, coverage-gap): a post-commit progress callback can turn a committed install into a reported failure
-
-LD6 adds `emit({ phase: 'install', status: 'success' })` after the swap and before staging removal, inside `installVoicePack`'s try block (TC15 even injects behaviour through that callback). `emit` calls `opts.onProgress` unguarded (`install-handler.ts:173`). If the callback throws after promotion, the catch path runs `preserveVoiceInstallFailure` and rethrows. The operator is told the install failed while `final` holds the new pack. This contradicts LD8 ("truthful recovery") and the existing rule in `transactional-swap.ts` ("Diagnostic channels may be disposed while an upgrade completes. Never misreport success."). The plan specifies no guard and no test.
-
-**Required fix:** state in LD6 that every post-commit report (the progress event and the cleanup warnings) is isolated from the outcome, as `reportVoiceCleanupWarning` already is. Add a TC in which `onProgress` throws on `{ phase: 'install', status: 'success' }`: the install returns `ok`, `final` is the new valid pack, and staging is removed.
-
-## Confirmed (no ground)
-
-### Merge reconciliation (audit item 2), re-executed here
-- `git merge-tree --write-tree --name-only d642913d origin/main`: one content conflict, `FailSafe/extension/scripts/validate-vsix.cjs`; `release.yml` and `INTEGRATION_PORTFOLIO.md` auto-merge. Merge base `b03e47b7`.
-- Blobs: `release.yml` `e8ad26bbe1b6888ebb7ff2efc561b9d307055842`, `INTEGRATION_PORTFOLIO.md` `6bd1efa51f80c86447d4e36e2624f01fe85a836f`. The validator with both imports in the owner's order (native-targets, publisher gate, runtime) gives `8fcda74762f5900966949db1f9522727a69f6e2d` (`git hash-object`). All three equal the owner's expected values.
-- The resolved validator has two `requirePublisherPinForRelease` calls (lines 168, 202) and one `validateRuntimeIfPresent` (line 281). Merged `release.yml` line 10 `tags: ["v*", "!v*-voice"]`; four `runtime-release-block` calls at 138, 186, 244, 311.
-- Note N1: the tree id `fa4349a3` in LD1 depends on the conflict-marker labels and on HEAD. Here the tree is `64be3960` from `d642913d` and `d294556d` from the current HEAD `79f3699c`, and it differs from `fa4349a3` only in the marker label line. The blobs, not the tree id, are the binding check, as D2 states. The brief's validator line numbers (171/205/284) count the three marker lines; the resolved file has 168/202/281.
-- A1 is fenced: the workflow content (`!v*-voice`, the new `voice-pack-candidate.yml`) is an owner admission at merge time. Non-goals forbid any workflow change beyond that content.
-
-### Publisher pin (audit item 3), synthetic in-memory keys only
-The LD2 rule (parse, require Ed25519, bytes equal `export({type:'spki',format:'pem'})` or its LF->CRLF form) was modelled against 23 inputs (`scratchpad/pinprobe.cjs`). Only canonical LF and canonical CRLF were accepted. Rejected: mixed CRLF, no final newline, trailing space, extra trailing newline, BOM, leading text, two public PEMs, private then public, public then private, PKCS8 private, encrypted PKCS8 (`ERR_OSSL_CRYPTO_INTERRUPTED_OR_CANCELLED`, no prompt), RSA, X25519, raw DER, DER base64 under a PRIVATE KEY label, lowercase header, Cyrillic-lookalike header, base64 re-wrapped, non-canonical base64 pad bits, CR-only, and a trailing NUL. `readApprovedPin` keeps its single `fd` read with `lstat`/`fstat` dev/ino/size binding (on Windows, where `O_NOFOLLOW` is absent, a link's lstat ino differs from the target's fstat ino, so the check refuses). LD3 writes the validated buffer and never re-reads the source pathname, which closes the validate-then-copy TOCTOU the owner reproduced. The gate, `bundle.cjs` and `copy-ui-js.cjs` share one module. The signer (`voice-pack-auth.cjs`) uses the gate parser. The runtime (`publisher-auth.ts`) gets the same rule in TS behind the packaging boundary, with its own tests. Every repository pin-creation site exports SPKI PEM, so the stricter contract is compatible with existing provisioning.
-
-### Transaction custody (audit item 4)
-- Re-executed on NTFS (Node 24.19.0, scratch, removed afterwards): bigint dev/ino survives rename; a case-variant path gives the same identity; a junction reports `isSymbolicLink() === true` with an ino distinct from its target. `fs.rmSync(..., {recursive:true})` unlinks junctions inside an owned tree, including a loop junction to an ancestor, and does not follow them; target sentinels survive. Junction creation needs no elevation, so the LD12 directory cases and TC4/TC9 can run unelevated here. File-symlink cases stay skipped and are disclosed.
-- 8.3 short names and case-insensitive aliases cannot defeat dev/ino identity. A cross-volume rename does not arise, because prepared and backup are siblings of final under the storage root and staging is copied, not renamed. A substituted storage root (TC9) and recreated paths fail closed.
-- Owner probe coverage: TC1-TC6 map to probes 1-6. The owner's extras are covered: substituted parent TC9, double rename failure TC10, concurrent install/uninstall TC11/TC12/TC13, post-success warning TC7/TC15, partial preparation TC14. Recovery states are all exercised: untouched (TC8/TC9/TC11/TC14), restored (TC18), retained (TC10), unverified (TC6). Foreign backup refusal is covered by TC6/TC7, and the uninstall re-check by TC19 (subject to G2.1). The 2026-11-24 scenarios are TC7 and TC8.
-- Limitation honesty: the same-principal check-to-operation and inode-reuse disclosure is accurate, but it does not excuse G1. See N3 for file-ID stability.
-
-### Other passes
-- Security / OWASP: no auth stubs, credentials, `shell=True` or unsafe deserialization planned. A04: every custody failure fails closed (subject to G1 and G5).
-- Ghost UI: no new UI. The `install`/`success` event is real progress (G5 concerns isolation, not ghosting).
-- Test Functionality: every TC and pin case invokes the unit and asserts on output or filesystem state. No presence-only tests.
-- Dependency audit: no new dependency.
-- Macro architecture: `owned-dir.ts` keeps ownership separate from publisher authentication, as the owner requires. `voice-storage.ts` and `prepared-pack.ts` have clear boundaries and no cycles.
-- Orphans: every NEW file is imported by an existing entry (install-handler, transactional-swap, the test runners).
-- Feature Test Coverage: FX491/FX492 at merged `docs/FEATURE_INDEX.md` lines 619/620 (verified); NEW rows after FX1024 (verified as the current maximum); descriptors are behavioural.
-- Issue disposition A3: correctly fenced. #732's closure rule (issue body: "Close this issue only when a real customer can install and use a publisher-authenticated matching Voice Pack from an actual approved release") and #710 item 6 (installed-host qualification on three OSes) are not claimed. The PR #736 body contains no closing keyword.
-- Signing job: `if: github.event_name == 'workflow_dispatch' && inputs.sign_candidate == true`, so it is skipped on PR events; D4 asserts the skip.
-- CI budget: one push after local validation, draft until the seal, no `ci:full` or dispatch.
-- Ledger re-chain plan: precedent `a1922f6b` verified. Branch tip #975 chain `b9571093...` recomputes as SHA256(content|prev).
-
-## Notes (non-blocking; carry into the amendment)
-
-- N1 merge-tree tree id: see above.
-- N2 `createOwnedChildDir` leaves an empty, unowned directory behind when identity capture fails after `mkdir`. Disclose it, or name the leftover in the error.
-- N3 file-ID stability: NTFS is verified. ReFS (Dev Drive) exposes 128-bit file IDs that Node reports through a 64-bit index, and FAT/exFAT (portable VS Code on removable media) may not keep file IDs across rename. On such volumes the post-move check fails closed and leaves `voice-pack.old-<token>` with recovery `unverified`, which no later code cleans up. Add this to the boundaries.
-- N4 `mirrorTestPin`'s write flag is unspecified (removing then writing could follow a planted link in `out/`). This is within the declared non-goal "destination symlink custody of build output directories"; stating `wx` would cost nothing.
-- N5 `voice-pack-candidate.yml` has `concurrency` but no `timeout-minutes` and no draft skip on `pull_request`. Disclose this to the owner under A1 (user-level CI budget rule); the plan rightly does not edit the workflow.
-- N6 LD5 says "No exported function in `src/voice-pack/` accepts a bare path for recursive removal", but `uninstallVoicePackWith(root, io)` takes a root path and binds identity internally. Reword the claim.
-- N7 `uninstallVoicePack` must stay a plain function export of `install-handler.ts`, not an `export {} from` getter, because `crossSiteGuard.routes.test.ts:43` assigns it.
-- N8 LD2 must map every `createPublicKey` exception (including encrypted-PEM errors) to the canonical refusal message without echoing input bytes.
-- N9 Even after G1 is fixed, a swap between the pre-move recheck and the rename moves a foreign directory to the backup path. LD8 `unverified` then reports it as "the previous pack was moved"; make the wording say "the directory at final was moved; identity not the previous pack".
+- N10: the TC20 hook must match `path.join(final, 'voice-pack.manifest.json')` exactly and fire once. `verifyPrepared` reads the prepared manifest through the same `io` earlier, at a different path.
+- N11: LD7 no longer mentions the staging/destination disjointness and absolute-path checks of today's `checkSwapPaths`. The adapted `rejects aliasing a destination inside staging` case needs them; state that they are kept.
+- N12: E1-E3 file bounds use `wc -l`-style counts. `razor736.cjs` reports `split` lines, one more for a file ending in a newline (`bundle.cjs` 297 for 296). Name the convention for D2.
+- N13: the FEATURE_INDEX evidence line still cites tree `fa4349a3`, an object present only in this clone. The line numbers are the same in `64be3960`.
+- N14: when capture fails, `rmdirSync` on a junction swapped in after `mkdir` removes that link (not its target) on Windows. Non-recursive and link-only, but it is a removal of a path the transaction did not acquire; disclose it in the boundary text.
 
 ## Documentation Drift
 
-Non-VETO advisory. These issues would hard-block at /qor-substantiate per `qor/references/doctrine-documentation-integrity.md`. The Governor can fix them in a follow-on amendment or accept the block at seal time.
-
-- Glossary: the declared term 'transaction-acquired directory' has no entry in qor/references/glossary.md. Phase 4 plans the entry; it must land before the seal.
+Non-VETO advisory: the glossary term 'transaction-acquired directory' is not yet in `qor/references/glossary.md` (planned in Phase 4; must land before the seal).
 
 ## Process Pattern Advisory
 
@@ -130,8 +98,8 @@ No repeated-VETO pattern detected in the last 2 sealed phases.
 
 ## Disposition
 
-VETO. Governor: amend the plan for G1-G5 (and fold in N2-N9), record the research ledger entry (G4), and re-run `/qor-audit`. G1 is the substantive security ground. No implementation may begin.
+VETO. Governor: amend the plan for H1-H3 (fold in N10-N14) and re-run `/qor-audit`. No implementation may begin.
 
-## Constraint compliance (this audit)
+## Constraint compliance
 
-No plan or source edits. No push and no GitHub write (GET only). No downloads. Synthetic keys only, in memory. Filesystem experiments were confined to the session scratchpad and removed. No environment, registry or system change. Other worktrees untouched (the razor script and typescript were read from the main checkout without modification).
+No plan or source edits. No push and no GitHub write. No downloads. No keys. Filesystem experiments only in the session scratchpad, removed afterwards. No environment, registry or system change. Other worktrees untouched (the vendored razor source was compared read-only against the main checkout).

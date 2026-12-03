@@ -3256,3 +3256,25 @@ The native plan for PR #736 (Voice Pack transaction custody, public-only publish
 
 ### Remediation Attempted
 None by the Judge (no plan or source edits). Required: amend the plan for G1-G5, record the RESEARCH BRIEF ledger entry on the branch as a disclosed late registration, and re-run /qor-audit.
+
+## Failure Entry #338
+
+**Date**: 2026-12-03T17:24:42Z
+**Verdict ID**: GATE plan-v610-736-voice-pack-custody-reconciliation iteration 2 VETO (session 2026-12-03T1654-ce3125; report .failsafe/governance/evidence/issue-736/AUDIT-PLAN-iter2.md; ledger Entry #978, branch-local)
+**Failure Mode**: specification drift from moving a responsibility between modules without moving its failure rule and its test; an undeclared interface member; promised behaviours without tests
+
+### What Failed
+Iteration 2 of the #736 custody plan. It closed every iteration-1 ground, and the G1 fix was proven red/green under execution.
+
+### Why It Failed
+- Staging removal moved from the swap into the installer. The swap had turned a removal exception into a warning (pinned by an existing test); the plan stated only the "foreign" result for the new site, so a throw after the commit falls into the failure path. The plan also claimed every existing swap test still passes, including the one whose subject it removed.
+- A new cleanup step called io.rmdirSync on an exported ops interface that lacks that member.
+- Two new promised behaviours (remove the just-created directory on capture failure; report, never delete, a leftover backup) had no test.
+
+### Pattern to Avoid
+- When a responsibility moves between modules, move its error-handling rule and its test with it, and re-check every "existing tests pass unchanged" claim against the tests whose subject moved.
+- Every io member a plan calls must exist on the declared io type, or the addition must be declared.
+- Every behaviour a plan promises in an amendment needs a named test, even a small one.
+
+### Remediation Attempted
+None by the Judge. Required: amend the plan for H1-H3 and re-run /qor-audit.
