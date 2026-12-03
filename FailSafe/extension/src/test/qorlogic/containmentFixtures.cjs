@@ -17,6 +17,8 @@ const WIN = process.platform === 'win32';
 const MAN = ['skills/qor-plan/SKILL.md', 'skills/qor-audit/SKILL.md'];
 const DEST = MAN.map((m) => `.claude/${m}`);
 const RECEIPT = '.claude/.qorlogic-installed.json';
+/** (k)-(m) unsafe inner names with their T2.21 vector labels (LD12: a lookup, not a nested ternary). */
+const UNSAFE = { 'x:s': 'k', NUL: 'l', 'con.txt': 'l', COM1: 'l', 'trail.': 'm', 'trail ': 'm' };
 const K = 'K', A = 'Å', O = 'Ω';
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const join = (root, rel) => path.join(root, ...rel.split('/'));
@@ -174,6 +176,7 @@ const V = {
   c: (f, p) => { const o = outsideCopy(f, p); swap(p, (x) => junction(o, x)); },
   d: (f, p) => vg(outsideCopy(f, p), p),
   e: (f, p) => { const o = path.join(f.out, `gone${n++}`); fs.mkdirSync(o); swap(p, (x) => junction(o, x)); fs.rmSync(o, { recursive: true }); },
+  ej: (f, p) => { const o = path.join(f.out, `gone${n++}`); fs.mkdirSync(o); fs.rmSync(p, { recursive: true, force: true }); junction(o, p); fs.rmSync(o, { recursive: true }); },
   ef: (f, p) => priv(() => { fs.rmSync(p, { recursive: true }); fs.symlinkSync(path.join(f.out, 'missing.md'), p, 'file'); }),
   f: (f, p) => { const o = outFile(f); fs.rmSync(p); fs.linkSync(o, p); },
   dir: (f, p) => { fs.rmSync(p, { recursive: true, force: true }); fs.mkdirSync(p, { recursive: true }); },
@@ -185,6 +188,6 @@ const V = {
 const sibling = (f, ch) => path.join(path.dirname(path.dirname(f.ws)), `des${ch}`, 'ws');
 
 module.exports = {
-  req, WIN, MAN, DEST, RECEIPT, K, A, O, sha, join, write, fresh, mkRuntime, mkWs, writeReceipt, fakeGate, fakeRun,
+  req, WIN, MAN, DEST, RECEIPT, UNSAFE, K, A, O, sha, join, write, fresh, mkRuntime, mkWs, writeReceipt, fakeGate, fakeRun,
   ingestor, tree, junction, swap, outsideCopy, volGuid, vgJunction, shortName, substOn, substOff, cleanup, caseVariant, V, sibling, outFile,
 };

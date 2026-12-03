@@ -96,6 +96,19 @@ cell('S4 (dir) (6a) RC39', { fx: '0', at6a: true, v: 'dir', where: at(RP), code:
 for (const v of ['d', 'g', 'j']) cell(`S3 (${v}) (6a) RC40`, { fx: '0', at6a: true, v, where: SK, code: `${IN}destination-redirected:${D1}`, win: true });
 for (const v of ['c', 'd']) cell(`S4 (${v}) (6a) at .claude cites S3 (${v === 'c' ? 'RC38' : 'RC40'})`, { fx: '0', at6a: true, v, where: CL, code: `${IN}destination-${v === 'c' ? 'parent-linked' : 'redirected'}:${D1}`, win: v === 'd' });
 cell('S3 (o) (6a) RC42', { fx: '0', at6a: true, v: 'o', where: SK, code: `${IN}case-mismatch:${D1}:.claude/SKILLS`, win: true });
+// File cells at (6a): the gate plants at a destination absent at planning (RC39 (a), (e) file; RC41 (f)).
+for (const v of ['a', 'ef']) cell(`S3 (${v}) (6a) RC39`, { fx: '0', at6a: true, v, where: D1file, code: `${IN}destination-not-a-file:${D1}` });
+cell('S3 (f) (6a) RC41', { fx: '0', at6a: true, v: 'f', where: D1file, code: `${IN}destination-hardlinked:${D1}` });
+// S4 at (6a): chain cells planted at .claude cite the S3 (6a) lines with <d1>; file cells at <receipt> (RC39, RC41).
+const RPfile = (f) => { F.write(F.join(f.ws, RP), 'planted'); return F.join(f.ws, RP); };
+for (const v of ['b', 'e']) cell(`S4 (${v}) (6a) at .claude cites S3 (RC38)`, { fx: '0', at6a: true, v, where: CL, code: `${IN}destination-parent-linked:${D1}` });
+cell('S4 (i) (6a) at .claude cites S3 (RC38)', { fx: '0', at6a: true, v: 'c', where: CL, variantRoot: true, code: `${IN}destination-parent-linked:${D1}`, win: true });
+for (const v of ['g', 'j']) cell(`S4 (${v}) (6a) at .claude cites S3 (RC40)`, { fx: '0', at6a: true, v, where: CL, code: `${IN}destination-redirected:${D1}`, win: true });
+cell('S4 (o) (6a) at .claude cites S3 (RC42)', { fx: '0', at6a: true, v: 'o', where: CL, code: `${IN}case-mismatch:${D1}:.CLAUDE/skills`, win: true });
+for (const v of ['a', 'ef']) cell(`S4 (${v}) (6a) RC39`, { fx: '0', at6a: true, v, where: RPfile, code: `${IN}destination-not-a-file:${RP}` });
+cell('S4 (f) (6a) RC41', { fx: '0', at6a: true, v: 'f', where: RPfile, code: `${IN}destination-hardlinked:${RP}` });
+// A dangling junction at the destination file path (no privilege): lstat sees a link where existsSync sees nothing (RC30).
+cell('S3 (e) dangling junction at the destination RC30', { fx: '0', v: 'ej', where: D1file, code: `${IN}destination-not-a-file:${D1}` });
 
 // onAfterMkdir rows (FX-R, a backup is planned): the post-mkdir re-check refuses a junction planted in a level just created (RC19).
 const plantAt = (f, suffix) => (dir) => { if (dir.endsWith(suffix)) { const o = path.join(f.out, `mk${Math.random().toString(36).slice(2)}`); fs.mkdirSync(o); F.swap(dir, (x) => F.junction(o, x)); } };
@@ -108,8 +121,8 @@ const listed = (paths) => (f) => { fs.writeFileSync(F.join(f.ws, RP), JSON.strin
 for (const ch of [F.K, F.A, F.O]) {
   cell(`S2 source (j spelled ${ch}) RC12`, { fx: 'R', anc: `des${FOLD[ch]}`, v: 'dir', prep: ensure('.unused'), where: listed((f) => { const sib = F.sibling(f, ch); fs.cpSync(f.ws, sib, { recursive: true }); return [F.join(sib, D1)]; }), code: `${BK}outside-host-root`, win: true });
 }
-for (const name of ['x:s', 'NUL', 'con.txt', 'COM1', 'trail.', 'trail ']) {
-  cell(`S2 source (${name === 'x:s' ? 'k' : /trail/.test(name) ? 'm' : 'l'}) "${name}" RC14`, { fx: 'R', v: 'dir', prep: ensure('.unused'), where: listed((f) => [`${path.join(f.ws, '.claude', 'skills', name)}${path.sep}SKILL.md`]), code: /^skill-backup-refused:unsafe-name:/, win: true });
+for (const [name, vec] of Object.entries(F.UNSAFE)) {
+  cell(`S2 source (${vec}) "${name}" RC14`, { fx: 'R', v: 'dir', prep: ensure('.unused'), where: listed((f) => [`${path.join(f.ws, '.claude', 'skills', name)}${path.sep}SKILL.md`]), code: /^skill-backup-refused:unsafe-name:/, win: true });
 }
 cell('S2 source (n) RC12', { fx: 'R', v: 'dir', prep: (f) => { ensure('.unused')(f); F.write(F.join(f.ws, 'src/x'), `old ${D1}`); }, where: listed((f) => [F.join(f.ws, 'src/x')]), code: `${BK}outside-host-root` });
 

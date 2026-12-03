@@ -70,8 +70,8 @@ for (const v of ['a', 'dir', 'ef']) rcell(`S6 (${v}) RC64`, { v, where: stored, 
 rcell('S6 (f) RC65', { v: 'f', where: (f) => { const p = stored(f); fs.writeFileSync(path.join(f.out, 'keep.md'), fs.readFileSync(p)); return p; }, code: `${RS}stored-hardlinked` });
 rcell('S6 (o) RC67', { v: 'o', where: at('.failsafe'), code: /^skill-restore-refused:case-mismatch:\.failsafe\/backups\/qor-skills\/claude\/[^:]+:\.FAILSAFE\/backups\//, win: true });
 // (k)-(m) at S5 and S6: a planted backup.json rel refuses unsafe-name at S6 step (1b) (RC66).
-for (const name of ['x:s', 'NUL', 'con.txt', 'COM1', 'trail.', 'trail ']) {
-  rcell(`S5/S6 (${name === 'x:s' ? 'k' : /trail/.test(name) ? 'm' : 'l'}) "${name}" RC66`, { v: 'dir', win: true, code: `${RS}unsafe-name:skills/${name}/SKILL.md`, where: (f) => {
+for (const [name, vec] of Object.entries(F.UNSAFE)) {
+  rcell(`S5/S6 (${vec}) "${name}" RC66`, { v: 'dir', win: true, code: `${RS}unsafe-name:skills/${name}/SKILL.md`, where: (f) => {
     const m = JSON.parse(fs.readFileSync(path.join(f.dir, 'backup.json'), 'utf8'));
     m.files[0].rel = `skills/${name}/SKILL.md`;
     m.manifestSha256 = F.sha(Buffer.from(JSON.stringify(m.files.map((x) => ({ rel: x.rel, size: x.size, sha256: x.sha256 })))));
