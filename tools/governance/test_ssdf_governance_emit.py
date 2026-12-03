@@ -1,11 +1,12 @@
 """#699: behaviour of the non-release SSDF emitter against frozen qor-logic 0.176.1.
 
-Needs the installed frozen package. Run:
-    python -m unittest discover -s tools/governance -p "test_ssdf_governance_emit.py" -v
+Needs the installed frozen package. Run (LD16, fresh empty cache prefix per run):
+    python -X pycache_prefix="$(mktemp -d)" -m unittest discover -s tools/governance -p "test_ssdf_governance_emit*.py" -v
 """
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import io
 import json
 import os
@@ -26,6 +27,11 @@ import ssdf_governance_emit as E  # noqa: E402
 SEAL_ONLY = "**SSDF Practices**: PS.2.1\n"
 DOCTRINE = {"qor/references/doctrine-x.md": "d\n", "tests/test_x.py": "t\n"}
 REAL = distribution("qor-logic")
+PLAN, SESSION = ".failsafe/governance/plans/plan-fixture.md", "2026-01-01T0000-abcdef"
+
+
+def _xprefix() -> list[str]:
+    return ["-X", f"pycache_prefix={sys.pycache_prefix}"] if sys.pycache_prefix else []
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -34,28 +40,42 @@ def git(cwd: Path, *args: str) -> str:
     return subprocess.run(cmd, cwd=cwd, check=True, capture_output=True, text=True).stdout
 
 
-def make_repo(root: Path, files: dict[str, str]) -> Path:
+def write_files(root: Path, files: dict[str, str]) -> None:
+    for name, text in files.items():
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_text(text, encoding="utf-8")
+
+
+def make_repo(root: Path, files: dict[str, str], base: dict[str, str] | None = None) -> Path:
     root.mkdir(parents=True)
     git(root, "init", "-q", "-b", "main")
-    (root / "base.txt").write_text("base\n", encoding="utf-8")
+    write_files(root, {"base.txt": "base\n", PLAN: "plan\n", **(base or {})})
     git(root, "add", "-A")
     git(root, "commit", "-q", "-m", "base")
     git(root, "update-ref", "refs/remotes/origin/main", "HEAD")
     git(root, "checkout", "-q", "-b", "work")
-    for name, text in files.items():
-        (root / name).parent.mkdir(parents=True, exist_ok=True)
-        (root / name).write_text(text, encoding="utf-8")
+    write_files(root, files)
     if files:
         git(root, "add", "-A")
         git(root, "commit", "-q", "-m", "change")
     return root
 
 
-def cli(repo: Path, cls: str, base: str = "origin/main", pythonpath: Path | None = None):
-    env = dict(os.environ)
-    if pythonpath is not None:
-        env["PYTHONPATH"] = str(pythonpath)
-    cmd = [sys.executable, str(EMITTER), "--change-class", cls, f"--base-ref={base}", "--repo-root", str(repo)]
+def pin_args(repo: Path, **over: str | None) -> list[str]:
+    live = (repo / ".git").is_dir()
+    blob = subprocess.run(["git", "cat-file", "blob", f"HEAD:{PLAN}"], cwd=repo, capture_output=True) if live else None
+    values = {"expect-head": git(repo, "rev-parse", "HEAD").strip() if live else "0" * 40,
+              "expect-base": git(repo, "rev-parse", "origin/main").strip() if live else "0" * 40,
+              "plan": PLAN, "evidence-issue": "1", "session": SESSION,
+              "expect-plan-sha256": hashlib.sha256(blob.stdout).hexdigest() if blob and not blob.returncode else "0" * 64}
+    values.update({name.replace("_", "-"): value for name, value in over.items()})
+    return [f"--{name}={value}" for name, value in values.items() if value is not None]
+
+
+def cli(repo: Path, cls: str, base: str = "origin/main", pythonpath: Path | None = None, **pins: str | None):
+    env = dict(os.environ, **({} if pythonpath is None else {"PYTHONPATH": str(pythonpath)}))
+    cmd = [sys.executable, *_xprefix(), str(EMITTER), "--change-class", cls, f"--base-ref={base}",
+           "--repo-root", str(repo), *pin_args(repo, **pins)]
     return subprocess.run(cmd, capture_output=True, text=True, env=env)
 
 
@@ -131,9 +151,9 @@ class EmitterTests(unittest.TestCase):
         control = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True, cwd=shadow)
         self.assertEqual(control.stdout, "SHADOW PO.1.4\n", "control: the shadow must be importable")
         self.assertEqual(cli(repo, "governance", pythonpath=shadow).stdout, SEAL_ONLY)
-        argv = [str(EMITTER), "--change-class", "governance", "--repo-root", str(repo)]
+        argv = [str(EMITTER), "--change-class", "governance", "--repo-root", str(repo), *pin_args(repo)]
         code = f"import runpy, sys; sys.argv = {argv!r}; runpy.run_path(sys.argv[0], run_name='__main__')"
-        in_cwd = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=shadow)
+        in_cwd = subprocess.run([sys.executable, *_xprefix(), "-c", code], capture_output=True, text=True, cwd=shadow)
         self.assertEqual(in_cwd.stdout, SEAL_ONLY, in_cwd.stderr)
 
     def test_shadow_distribution_is_accepted_only_with_pinned_bytes_and_version(self) -> None:
@@ -155,7 +175,7 @@ class EmitterTests(unittest.TestCase):
         with mock.patch.object(E, "read_pinned", side_effect=E.Refusal("drift")), \
                 mock.patch.object(E, "_git") as runner, \
                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
-            code = E.main(["--change-class", "governance", "--repo-root", str(self.tmp)])
+            code = E.main(["--change-class", "governance", "--repo-root", str(self.tmp), *pin_args(self.tmp)])
         self.assertEqual((code, out.getvalue()), (2, ""))
         runner.assert_not_called()
 

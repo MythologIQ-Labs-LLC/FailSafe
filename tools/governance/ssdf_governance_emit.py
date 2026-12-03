@@ -10,11 +10,20 @@ bytes hash to the pinned digests, and executes exactly those bytes. Release
 classes are refused (use ``qor-logic scripts ssdf_tagger``); unknown classes
 are refused. It writes nothing and bumps, tags and records nothing.
 
-Trusted, not pinned: the Python interpreter and its module search path, and
-the git executable. Retire this tool when a supported native emitter accepts
-the class. See tools/governance/README.md.
+Source binding (ssdf_source_binding.py, executed from its source bytes): the
+line is computed from committed changes only, so it refuses unless HEAD, the
+base and the committed plan equal their pins, no index entry is flagged
+skip-worktree or assume-unchanged, and nothing is pending outside the cycle's
+own evidence directory, its session's gate directory and seven docs files.
 
-Usage: python ssdf_governance_emit.py --change-class governance [--base-ref origin/main] [--repo-root .]
+Trusted, not pinned: the Python interpreter and its standard library, the git
+executable and the repository's git configuration, and the in-tree source of
+this file and of the binding module. Retire this tool when a supported native
+emitter accepts the class. See tools/governance/README.md.
+
+Usage: python -I -X pycache_prefix=<fresh empty dir> ssdf_governance_emit.py --change-class governance
+  --expect-head <commit> --expect-base <commit> --plan <plan> --expect-plan-sha256 <sha256>
+  --evidence-issue <N> --session <session> [--base-ref origin/main] [--repo-root .]
 """
 from __future__ import annotations
 
@@ -41,10 +50,6 @@ _REF = re.compile(r"[A-Za-z0-9][A-Za-z0-9._/-]*")
 _COMMIT = re.compile(r"[0-9a-f]{40}")
 
 
-class Refusal(Exception):
-    """A condition under which no SSDF line may be emitted."""
-
-
 class _PinnedSource(importlib.abc.InspectLoader):
     """Loads a module from source text already in hand; no file or cache lookup."""
 
@@ -56,6 +61,24 @@ class _PinnedSource(importlib.abc.InspectLoader):
 
     def is_package(self, fullname: str) -> bool:
         return False
+
+
+def _exec_source(name: str, source: str) -> ModuleType:
+    """Execute exactly ``source`` as a private module (not in sys.modules)."""
+    loader = _PinnedSource(source)
+    module = importlib.util.module_from_spec(importlib.util.spec_from_loader(name, loader))
+    loader.exec_module(module)
+    return module
+
+
+def _load_binding() -> ModuleType:
+    """The sibling binding module, from its source bytes; never a bytecode cache."""
+    source = Path(__file__).with_name("ssdf_source_binding.py").read_bytes().decode("utf-8")
+    return _exec_source("failsafe_ssdf_source_binding", source)
+
+
+_binding = _load_binding()
+Refusal = _binding.Refusal
 
 
 def read_pinned(relative: str) -> str:
@@ -75,11 +98,7 @@ def read_pinned(relative: str) -> str:
 
 def load_tagger(source: str) -> ModuleType:
     """Execute exactly ``source`` as a private module (not in sys.modules)."""
-    loader = _PinnedSource(source)
-    spec = importlib.util.spec_from_loader("failsafe_pinned_ssdf_tagger", loader)
-    module = importlib.util.module_from_spec(spec)
-    loader.exec_module(module)
-    return module
+    return _exec_source("failsafe_pinned_ssdf_tagger", source)
 
 
 def _literal_frozenset(tree: ast.Module, name: str) -> frozenset[str]:
@@ -105,9 +124,9 @@ def class_sets(source: str) -> tuple[frozenset[str], frozenset[str]]:
     return _literal_frozenset(tree, "RELEASE_CLASSES"), _literal_frozenset(tree, "NON_RELEASE_CLASSES")
 
 
-def _git(repo_root: Path, *args: str) -> subprocess.CompletedProcess:
+def _git(repo_root: Path, *args: str, text: bool = True) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *args], cwd=str(repo_root), capture_output=True,
-                          text=True, shell=False, check=False)
+                          text=text, shell=False, check=False)
 
 
 def resolve_base(repo_root: Path, base_ref: str) -> str:
@@ -153,7 +172,14 @@ def _run(args: argparse.Namespace) -> str:
     repo_root = Path(args.repo_root)
     if not repo_root.is_dir():
         raise Refusal(f"repository root {args.repo_root!r} is not a directory")
+    run = _git  # looked up at call time, so a patched _git reaches every binding check
+    prefixes = _binding.admissible_prefixes(args.evidence_issue, args.session)
+    _binding.check_head(run, repo_root, args.expect_head)
+    pending = _binding.pending_paths(run, repo_root)
+    _binding.check_state(pending, _binding.flagged_paths(run, repo_root), prefixes)
+    _binding.check_plan(run, repo_root, args.plan, args.expect_plan_sha256)
     base_commit = resolve_base(repo_root, args.base_ref)
+    _binding.check_base(base_commit, args.expect_base)
     return emit(args.change_class, files_touched(repo_root, base_commit), tagger, release, non_release)
 
 
@@ -162,6 +188,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--change-class", required=True)
     parser.add_argument("--base-ref", default="origin/main")
     parser.add_argument("--repo-root", default=".")
+    for pin in ("--expect-head", "--expect-base", "--plan", "--expect-plan-sha256", "--evidence-issue", "--session"):
+        parser.add_argument(pin, required=True)
     args = parser.parse_args(argv)
     try:
         line = _run(args)

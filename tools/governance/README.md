@@ -26,14 +26,44 @@ bump and tag for it. Only the command-line argument list disagrees.
 Only at Step 7.4, only when the audited plan's `change_class` is a
 non-release class (today: `governance`).
 
+Run it from Git Bash, from the repository root, at the pre-seal head (the
+commit Step 7.4 runs at, before the seal commit):
+
 ```
-python tools/governance/ssdf_governance_emit.py --change-class governance --base-ref origin/main --repo-root .
+python -I -X pycache_prefix="$(mktemp -d)" tools/governance/ssdf_governance_emit.py \
+  --change-class governance --base-ref origin/main --repo-root . \
+  --expect-head <pre-seal head> --expect-base <commit origin/main resolves to> \
+  --plan .failsafe/governance/plans/plan-<name>.md --expect-plan-sha256 <audited plan sha256> \
+  --evidence-issue <issue number> --session <session id>
 ```
+
+All six pins are required. `-I` keeps the script directory and `PYTHONPATH`
+off the module search path. `-X pycache_prefix` must name a fresh, empty
+directory: an empty value silently leaves the cache unredirected, so check
+that `mktemp` succeeded.
 
 It prints the line and exits 0, or prints `REFUSED: ...` to stderr and
 exits 2. Paste the line into the seal entry and state in that entry that the
 line came from this tool and why. For `hotfix`, `feature` and `breaking`,
 keep using `qor-logic scripts ssdf_tagger`; this tool refuses them.
+
+### Source binding (owner comment on #699, 2026-11-17 17:26)
+
+The line is computed from committed changes only. `ssdf_source_binding.py`
+holds the checks; the emitter executes it from its source bytes, never from a
+bytecode cache. The emitter refuses unless all of these hold:
+
+| Case | Rule |
+|---|---|
+| 1. Source in the worktree but not in HEAD | Nothing is pending (staged, unstaged or untracked) outside the admissible set, and no index entry is flagged skip-worktree or assume-unchanged |
+| 2. Untracked or staged work that belongs to the change | Refused by the same rule |
+| 3. HEAD, plan or base moving after audit | `--expect-head` equals HEAD; the sha256 of the plan's committed blob at HEAD equals `--expect-plan-sha256`; `--expect-base` equals the commit `--base-ref` resolves to |
+| 4. Records written by normal substantiation | Admissible, never added to the file set: `.failsafe/governance/evidence/issue-<N>/`, `.qor/gates/<session>/` and seven docs files (`META_LEDGER`, `SHADOW_GENOME`, `PROCESS_SHADOW_GENOME`, `PROCESS_SHADOW_GENOME_UPSTREAM`, `SYSTEM_STATE`, `GOVERNANCE_INDEX`, `FEATURE_INDEX`) |
+
+Everything else pending refuses, including other issues' evidence, other
+sessions' gates, `.qor/session/current` and the plans directory. Gitignored
+paths are invisible to `git status`; they can contribute to the line only
+once force-added and committed.
 
 ### What it does
 
@@ -56,22 +86,25 @@ keep using `qor-logic scripts ssdf_tagger`; this tool refuses them.
 
 ### What it trusts
 
-The Python interpreter and its module search path (a planted `hashlib.py` or
+The Python interpreter and its standard library (a planted `hashlib.py` or
 `sitecustomize.py` on `PYTHONPATH` would defeat any check written in
-Python), and the `git` executable and the repository's own git configuration.
-The frozen command line that Step 7.4 already runs has the same exposure.
-Run it from a clean shell on your own checkout; `python -I` removes the
-`PYTHONPATH` exposure.
+Python), the `git` executable and the repository's own git configuration (for
+example `core.fsmonitor`), and the in-tree source of the emitter and of
+`ssdf_source_binding.py`. A pending edit to either is refused by the binding
+itself. The frozen command line that Step 7.4 already runs has the same
+interpreter and git exposure. Run it from a clean shell on your own checkout;
+`python -I` removes the `PYTHONPATH` exposure.
 
 ### Tests
 
 ```
-python -m unittest discover -s tools/governance -p "test_ssdf_governance_emit.py" -v
+python -X pycache_prefix="$(mktemp -d)" -m unittest discover -s tools/governance -p "test_ssdf_governance_emit*.py" -v
 ```
 
 The tests need the installed frozen qor-logic 0.176.1 and are not run by
-repository CI. Set `PYTHONDONTWRITEBYTECODE=1`, or remove
-`tools/governance/__pycache__/` afterwards.
+repository CI. Importing a module by name reads `__pycache__`, so always pass
+a fresh, empty `-X pycache_prefix` (the tests hand the same prefix to every
+emitter child they start). `tools/governance/__pycache__/` is gitignored.
 
 ### When to retire it
 
