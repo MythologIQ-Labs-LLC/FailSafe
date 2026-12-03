@@ -1,5 +1,7 @@
 # Plan: #723 governed commit publication scope (exact-base, immutable-SHA, create-only)
 
+**iteration**: 2 (supersedes iteration 1, sha256 5386a2f5100ec21b7cc584963cfbf2199c417cd53f1871d207c1ffb3cd47a472, preserved at `.failsafe/governance/evidence/issue-723/plan-iter1.md`; answers audit #978 VETO V1-V4 and notes N1, N3-N6 in `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter1.md`; LD1-LD12 stand)
+
 **change_class**: feature
 
 **doc_tier**: standard
@@ -16,6 +18,8 @@
   - The single-parent policy refuses legitimate local multi-commit workflows and existing target branches. Those commits stay local; the operator publishes them manually.
   - The base SHA shown before consent comes from the local remote-tracking ref. It is a claim, verified against the remote only after consent. FailSafe does not fetch.
   - Consent is exact-selection consent (files, modes, raw blob ids, base, branch), not review of content.
+  - Anyone with push access to the remote can block governed publication by creating many refs whose names end in `refs/heads/<base>` (for example `refs/heads/x/refs/heads/main`) until `ls-remote` output exceeds the 4 KiB cap. Such decoys never satisfy or replace the exact base (LD5, G16); the effect is refusal, not wider publication.
+  - Transport configuration that runs programs is invisible to `inspectPushBinding`: `remote.<name>.vcs` (a `git-remote-<helper>`), `core.sshCommand`, `remote.<name>.receivepack` and `uploadpack`, credential helpers and hooks. They are same-principal configuration and are not contained (audit N5).
 - non_goals:
   - Automatic fetch or refresh of the remote-tracking ref, before or after consent.
   - Publication of pre-existing local history, multi-parent commits or reuse of an existing local or remote branch.
@@ -35,7 +39,7 @@ None blocking. Owner items for merge admission (not inferred, not approved by th
 - **O2**: the pre-existing #723 holds remain: owner GO for merge, installed Windows VS Code / Dev Container acceptance (#719 handoff contract of 2026-11-19), and the #705 credential separation gate.
 - **O3**: whether #715 closes at merge depends on the owner recording the #715 consent-scope decision (#715 checklist item 1) and on O2. This plan supplies the evidence; it does not decide closure.
 
-Design dialogue record: the governing design is the owner's 2026-11-29 "Native integration design (proposed, no policy approval inferred)" and the 2026-12-03 owner directive (single-parent default, refusal instead of refresh). Approaches weighed: (a) flow-level guard only: rejected, `commitPushOpenPr` is exported and `approvedFiles` is optional (research F3), so a direct caller could bypass it; (b) bind and publish full outgoing history with a wider consent: rejected, it widens authority and needs a different owner decision; (c) guard inside `commitPushOpenPr` with an approved publication scope as a value object: chosen.
+Design dialogue record: the governing design is the owner's 2026-11-29 PR #723 comment "Native integration design (proposed, no policy approval inferred)", which already allows "refuse or offer separately authorized refresh"; this plan takes the refusal branch. The 2026-12-03 owner directive cited in iteration 1 is the owner's chat instruction to this planning session (delivery-first: complete #723 using the evidence and remediation candidates recorded in its comments, preserving security, acceptance, privacy and authority boundaries; plan the single-parent policy as the default and list its acceptance as an owner item). It is not recorded in a PR comment or repository file. It does NOT answer O1 (acceptance of the single-parent policy), O2 or O3; those remain open owner items. Approaches weighed: (a) flow-level guard only: rejected, `commitPushOpenPr` is exported and `approvedFiles` is optional (research F3), so a direct caller could bypass it; (b) bind and publish full outgoing history with a wider consent: rejected, it widens authority and needs a different owner decision; (c) guard inside `commitPushOpenPr` with an approved publication scope as a value object: chosen.
 
 ## Locked Decisions
 
@@ -46,7 +50,7 @@ Design dialogue record: the governing design is the owner's 2026-11-29 "Native i
 - **LD3 exact path set.** `git --no-replace-objects diff-tree --no-commit-id -r --no-renames --no-ext-diff --no-textconv --ignore-submodules=none --name-only -z <baseSha> <sha> --` must equal, as a set, the approved files mapped to repository-relative paths (`rev-parse --show-prefix` prefix + approved path). Output over 256 KiB, more than 64 paths, a missing NUL terminator, an empty or duplicate record, a missing path or an extra path refuses.
 - **LD4 immutable SHA, create-only.** The only push is `git --no-replace-objects push --porcelain --no-follow-tags --recurse-submodules=no --force-with-lease=refs/heads/<branch>: origin <sha>:refs/heads/<branch>`. No `-u`, no branch-name push, no tag or submodule push. Replaces:
   - git show 1ce100c4:FailSafe/extension/src/extension/governedCommit.ts | grep -nE "'push', '-u', 'origin'" -> 287:  const pushed = await git(['push', '-u', 'origin', req.branch], cwd);
-- **LD5 remote proof after consent.** Before push: `git ls-remote --refs origin refs/heads/<base> refs/heads/<branch>` must return exactly one line for the base, equal to the approved base SHA, and no line for the branch. Before the PR: base still equal and branch equal to the pushed SHA. Malformed, duplicate, extra or oversized (> 4 KiB) output refuses.
+- **LD5 remote proof after consent.** Before push: `git ls-remote --refs origin refs/heads/<base> refs/heads/<branch>` must return exactly one line whose ref name is exactly `refs/heads/<base>` (full-string equality, never a suffix match), equal to the approved base SHA, and no line whose ref name is exactly `refs/heads/<branch>`. Before the PR: the exact base line still equal and the exact branch line equal to the pushed SHA. `ls-remote` patterns match by tail, so lines whose ref name is not exactly one of the two requested names (for example `refs/heads/x/refs/heads/main`) are discarded after the full-name comparison and never count as the base or the branch. A malformed line, two lines with the same exact name, or output over 4 KiB refuses.
 - **LD6 destination verified twice.** Before the `ls-remote` read and again before the push (and again before the PR), `remote get-url origin` must equal the approved fetch URL and `inspectPushBinding` must return the approved push URL. Evidence:
   - git show 1ce100c4:FailSafe/extension/src/extension/githubPushBinding.ts | grep -nE 'export async function inspectPushBinding' -> 18:export async function inspectPushBinding(
 - **LD7 no egress before consent.** The scope reader runs only local commands: `remote get-url`, `remote get-url --push --all`, `check-ref-format`, `--no-replace-objects rev-parse --verify --quiet` of `refs/remotes/origin/<base>`, `HEAD` and `refs/heads/<branch>`. No `fetch`, `ls-remote` or `push` before `confirm` resolves.
@@ -61,8 +65,9 @@ Design dialogue record: the governing design is the owner's 2026-11-29 "Native i
 
 ### Affected Files
 
-- `FailSafe/extension/src/test/shared/publicationGitFixture.ts` - NEW. Isolated Git env (`GIT_CONFIG_NOSYSTEM=1`, empty `GIT_CONFIG_GLOBAL` file created in `suiteSetup`, removed in `suiteTeardown`, `GIT_TERMINAL_PROMPT=0`, fixed author/committer); disposable worktree plus local bare remote; `runner` (real Git); `githubShimRunner` that rewrites only the stdout of `remote get-url` and `remote get-url --push --all` from the bare-remote path to `https://github.com/acme/repo.git` (declared seam: `bindGitRemote` refuses file URLs; all object and ref traffic stays real); helpers `commitFile`, `remoteTree`, `remoteRefs`, `remoteTags`.
-- `FailSafe/extension/src/test/extension/governedCommitPublication.guard.realGit.test.ts` - NEW. Cases L0, G1-G15 below.
+- `FailSafe/extension/src/test/shared/publicationGitFixture.ts` - NEW. Isolated Git env (`GIT_CONFIG_NOSYSTEM=1`, empty `GIT_CONFIG_GLOBAL` file created in `suiteSetup`, removed in `suiteTeardown`, `GIT_TERMINAL_PROMPT=0`, fixed author/committer); disposable worktree plus local bare remote; `runner` (real Git); `githubShimRunner` that rewrites only the stdout of `remote get-url` and `remote get-url --push --all` from the bare-remote path to `https://github.com/acme/repo.git` (declared seam: `bindGitRemote` refuses file URLs; all object and ref traffic stays real); helpers `commitFile`, `remoteTree`, `remoteRefs`, `remoteTags`, `baselineGuard` (the red baseline defined below). At most 150 lines.
+- `FailSafe/extension/src/test/extension/governedCommitPublication.guard.realGit.test.ts` - NEW. Cases L0, G1-G8. At most 250 lines.
+- `FailSafe/extension/src/test/extension/governedCommitPublication.remote.realGit.test.ts` - NEW. Cases G9-G16. At most 250 lines.
 - `FailSafe/extension/src/extension/governedCommitPublication.ts` - NEW (at most 250 lines, every function at most 40 lines, nesting at most 3).
 - `FailSafe/extension/src/extension/governedCommit.ts` - `redactUrlCredentials` and `compareUrl` move out; `export { redactUrlCredentials } from './governedCommitPublication';` replaces the definition (no behavior change in Phase 1).
 
@@ -93,17 +98,17 @@ export async function pushCreateOnly(git: GitRunner, cwd: string, scope: Publica
 
 ### Unit Tests
 
-`governedCommitPublication.guard.realGit.test.ts` (real Git, local bare remote, no network). Each case asserts the guard's return value and the bare remote's resulting refs and trees:
+`governedCommitPublication.guard.realGit.test.ts` (L0, G1-G8) and `governedCommitPublication.remote.realGit.test.ts` (G9-G16): real Git, local bare remote, no network. Each case asserts the guard's return value and the bare remote's resulting refs and trees:
 
 - L0 leak reproduction: a fresh branch from a HEAD carrying an unpublished commit; the OLD sequence `push -u origin <branch>` publishes `outside-approval.txt` (remote tree contains it). Then the same fixture through `verifyPublishableCommit` returns `ok: false` naming the parent.
 - G1 unpublished ancestor: refuses; no remote branch created.
 - G2 extra path: a single-parent commit on the base that adds an unapproved file refuses with `unapproved path`.
 - G3 branch tip movement: after the check, local `refs/heads/<branch>` is moved to another commit; `pushCreateOnly` publishes the approved SHA and the remote branch equals it, not the moved tip.
 - G4 existing remote branch: `verifyRemoteRefs(..., null)` refuses; remote branch unchanged.
-- G5 concurrent branch creation: the branch is created on the remote between `verifyRemoteRefs` and `pushCreateOnly`; push refuses (stale info); the remote branch keeps the other value.
+- G5 concurrent branch creation: the branch is created on the remote, pointing at the base SHA (an ancestor of the approved commit), between `verifyRemoteRefs` and `pushCreateOnly`; push refuses (stale info); the remote branch keeps the base SHA.
 - G6 remote base drift: remote base advanced after scope creation; `verifyRemoteRefs` refuses.
 - G7 post-push drift: base advanced or branch moved after push; `verifyRemoteRefs(..., sha)` refuses.
-- G8 followTags: `push.followTags=true` and an annotated tag on the commit; after `pushCreateOnly` the remote has 0 tags.
+- G8 followTags: `push.followTags=true` and an annotated tag on the commit; `pushCreateOnly` returns `ok: true`, the remote branch equals the approved SHA, and the remote has 0 tags.
 - G9 nested workspace: workspace `docs/`; approved `a.md` maps to `docs/a.md`; accepted; remote base-relative diff is exactly `docs/a.md`.
 - G10 invalid or duplicate approvals: duplicate path, empty path and a path absent from the commit each refuse.
 - G11 replacement refs: `refs/replace/<sha>` replacement whose parent equals the base; refuses (the real parent is read).
@@ -111,23 +116,66 @@ export async function pushCreateOnly(git: GitRunner, cwd: string, scope: Publica
 - G13 concurrent same-SHA creation: the remote branch already equals the approved SHA when pushing; no overwrite; the result does not claim exclusive creation (the remote branch equals the SHA; `verifyRemoteRefs(..., null)` refused it beforehand).
 - G14 clean-base positive control: accepted; remote branch equals the SHA; base-relative diff equals the approved set.
 - G15 destination changed: `remote.origin.pushurl` changed after scope creation; `verifyDestination` refuses before any `ls-remote` or push (via the shim runner's call log).
+- G16 full ref names (audit N3): the remote holds a decoy `refs/heads/x/refs/heads/main` at another SHA. (a) With the exact `refs/heads/main` deleted from the remote, `verifyRemoteRefs(..., null)` refuses (the decoy is not the base). (b) With both present, it accepts and compares only the exact `refs/heads/main` line. (c) A decoy `refs/heads/x/refs/heads/<branch>` does not count as an existing branch: `verifyRemoteRefs(..., null)` accepts.
 
-Red-first: L0 and G1-G13, G15 are written before the module and fail on a stub returning `ok: true`; G14 passes on the stub and remains as the positive control.
+**Red baseline (D4).** The test files are written and run before the module exists, against `baselineGuard` in `publicationGitFixture.ts`, which implements the five exports as follows:
+
+- `validScopeShape`, `verifyPublishableCommit`, `verifyRemoteRefs`, `verifyDestination`: return `{ ok: true }` and run no Git command (no check exists at 1ce100c4).
+- `pushCreateOnly`: the 1ce100c4 push, `git push -u origin <scope.branch>` (the branch name, not the SHA), returning `{ ok: true }` on exit 0, else `{ ok: false }`.
+
+Both guard suites obtain the five functions from `guardUnderTest()` in the fixture, which returns `baselineGuard` when the process-local variable `FAILSAFE_PUBLICATION_BASELINE=1` is set for that test run and the real module otherwise (CI and the normal gate never set it). The same test bodies therefore run against the baseline and against the module, unchanged. Expected results, measured or derived from the probes in the research brief F2 and this iteration's scratch probe (Git 2.55.0.windows.3):
+
+| Case | Baseline | Module | Why the baseline result |
+|---|---|---|---|
+| L0 | red | green | old sequence leaks (characterization part passes on both); `verifyPublishableCommit` baseline returns ok, test demands refusal |
+| G1 | red | green | baseline accepts an unpublished ancestor |
+| G2 | red | green | baseline accepts the extra path |
+| G3 | red | green | baseline pushes the branch name, so the remote gets the moved tip, not the approved SHA |
+| G4 | red | green | baseline `verifyRemoteRefs` accepts an existing remote branch |
+| G5 | red | green | baseline branch push fast-forwards the competing base-SHA branch (probe: remote branch overwritten to the approved SHA) |
+| G6 | red | green | baseline accepts a moved base |
+| G7 | red | green | baseline accepts post-push drift |
+| G8 | red | green | baseline push with `push.followTags=true` publishes the annotated tag (probe: tag present); branch-equals-SHA part passes on both |
+| G9 | green | green | positive control (nested workspace accepted, exact path) |
+| G10 | red | green | baseline accepts duplicate, empty and absent paths |
+| G11 | red | green | baseline accepts the replacement parent |
+| G12 | green | green | characterization: Git itself refuses `--mirror` with any refspec (probe rc 128), so the old push also fails closed; kept to pin that the new push stays fail-closed |
+| G13 | red | green | baseline `verifyRemoteRefs(..., null)` accepts the pre-existing same-SHA branch; remote-equals-SHA part passes on both |
+| G14 | green | green | positive control |
+| G15 | red | green | baseline `verifyDestination` accepts a changed push URL |
+| G16 | red | green | (a) baseline accepts with no exact base; (b) and (c) pass on both |
+
+The implement report records the observed baseline and module result per case; any case whose observed baseline differs from this table is reported as a deviation, not re-labelled.
 
 ## Phase 2: Integration into commitPushOpenPr and the consent flow
 
 ### Affected Files
 
-- `FailSafe/extension/src/test/extension/governedCommitPublication.flow.realGit.test.ts` - NEW. F1-F7 below.
-- `FailSafe/extension/src/test/shared/governedCommitApprovalFixture.ts` - answers the new Git commands from fixture state: `check-ref-format`, `rev-parse` of `refs/remotes/origin/main`, `HEAD`, `refs/heads/<branch>`, `cat-file -t|commit`, `diff-tree`, `ls-remote`, the LD4 push.
-- `FailSafe/extension/src/test/extension/governedCommit.test.ts` - push assertions move to the LD4 argv; the `push failed` and redaction cases keep their intent.
-- `FailSafe/extension/src/test/extension/governedCommitLink.test.ts` - fakes supply a scope; link offer still receives the bound SHA.
-- `FailSafe/extension/src/test/extension/governedCommitPreEgress.security.test.ts` - adds: no publication without scope (direct caller).
-- `FailSafe/extension/src/test/extension/githubPushBinding.security.test.ts` - the `requireExactRemoteApproval` / `approvedRemoteUrl` / `approvedPushUrl` cases (lines 103-104, 129-130) move to `approvedPublication`.
-- `FailSafe/extension/src/test/extension/governedCommitFlow.test.ts` - prompt text assertions for LD8; B311 cases keep their caps.
-- `FailSafe/extension/src/test/integrations/github-checks/github-token-egress.test.ts` - PR egress cases supply a scope and the LD5 fakes.
-- `FailSafe/extension/src/test/integrations/credentials/credentialConsumers.test.ts` - flow fakes answer the new local commands.
-- `FailSafe/extension/src/test/extension-arch/delivery-assessment.extensionHost.test.ts` - no change expected (no origin, commit stays local); listed because it runs `runGovernedCommitFlow` with the production runner.
+Test files (sizes measured at 1ce100c4 with `wc -l`; "no growth" means the file is not longer than that count after Phase 2):
+
+- `FailSafe/extension/src/test/extension/governedCommitPublication.flow.realGit.test.ts` - NEW. F1-F7 below. At most 250 lines.
+- `FailSafe/extension/src/test/shared/governedCommitApprovalFixture.ts` (60) - answers the new Git commands from fixture state: `check-ref-format`, `rev-parse` of `refs/remotes/origin/main`, `HEAD`, `refs/heads/<branch>`, `cat-file -t|commit`, `diff-tree`, `ls-remote`, the LD4 push; builds a default `approvedPublication` scope so the mock suites below do not grow. At most 150 lines.
+- `FailSafe/extension/src/test/extension/governedCommit.test.ts` (285, over 250) - push assertions move to the LD4 argv; the `push failed` and redaction cases keep their intent. No growth (at most 285).
+- `FailSafe/extension/src/test/extension/governedCommitLink.test.ts` (455, over 250) - fakes take the fixture scope; the link offer still receives the bound SHA. No growth (at most 455).
+- `FailSafe/extension/src/test/integrations/github-checks/github-token-egress.test.ts` (425, over 250) - PR egress cases take the fixture scope and the LD5 fakes. No growth (at most 425).
+- `FailSafe/extension/src/test/integrations/credentials/credentialConsumers.test.ts` (351, over 250) - flow fakes answer the new local commands through the fixture. No growth (at most 351).
+- `FailSafe/extension/src/test/extension/governedCommitSelection.test.ts` (428, over 250) - its direct `commitPushOpenPr` and `runGovernedCommitFlow` calls (lines 33-424) commit locally with no origin; under LD1 they keep their results (`committed` or `noop`); prompt assertions are unanchored substrings that LD8 keeps; any call that expects `pushed` or `pr` takes the fixture scope. Intent unchanged. No growth (at most 428).
+- `FailSafe/extension/src/test/extension/governedCommitDiscovery.test.ts` (174) - D5 at line 170 asserts an end-anchored regex `Exact changed files to commit \(2\):\n • a\.md\n • b\.md$`. LD8 renders each file as `path (XY, mode, blob <12 hex>)` and appends the scope label, so the assertion changes to: the prompt contains `Exact changed files to commit (2):`, then exactly two file lines in order, ` • a.md (??, 100644, blob <first 12 hex of git hash-object --no-filters a.md>)` and the same for `b.md`, and no third file line. The test keeps its intent (a file-only selection names exactly its files before consent) and its commit assertion. At most 250 lines.
+- `FailSafe/extension/src/test/extension/governedCommitPreEgress.security.test.ts` (247) - updated to the fixture scope only; the direct-caller case lives in F6, not here. At most 250 lines.
+- `FailSafe/extension/src/test/extension/githubPushBinding.security.test.ts` (193) - the `requireExactRemoteApproval` / `approvedRemoteUrl` / `approvedPushUrl` cases (lines 103-104, 129-130) move to `approvedPublication`. At most 250 lines.
+- `FailSafe/extension/src/test/extension/governedCommitFlow.test.ts` (247) - prompt text assertions for LD8; B311 cases keep their caps. At most 250 lines.
+- `FailSafe/extension/src/test/extension-arch/delivery-assessment.extensionHost.test.ts` - no change expected (no origin, commit stays local); listed because it runs `runGovernedCommitFlow` with the production runner (339 lines; unchanged).
+- Exception policy: if keeping a listed over-250 file at its count is impossible without dropping an assertion, the growth is named per file, with line counts, in the implement report as an exception for audit; no silent growth.
+- Every added or changed test body is at most 40 lines; `suite()` registration callbacks are measured and disclosed, as in #703.
+
+Contract files whose FX1003 anchors Phase 2 moves (updated in the same commit as the move so FX1003 never sees a dangling anchor):
+
+- `docs/architecture/integrations/github-checks.md` - line 12 cites `FailSafe/extension/src/extension/governedCommit.ts:309` (`const pr = await createPullRequest(`); it moves to the `createPullRequest` call in `governedCommitPublication.ts` with the new `path:line`; the sentence keeps its meaning (used only by the governed commit flow).
+- `docs/architecture/INTEGRATION_PORTFOLIO.md` - line 197 cites `governedCommit.ts:293` (`!deps.token.trim()`); it moves to the no-token check in `governedCommitPublication.ts`; meaning unchanged (no token means push only, no PR).
+- `docs/architecture/integrations/governed-commit-pr.md` - line 35 and every other anchor into the moved lines of `governedCommit.ts` (Phase 3 rewrites the prose; Phase 2 keeps the anchors resolving).
+
+Source files:
+
 - `FailSafe/extension/src/extension/governedCommitPublication.ts` - adds `readPublicationScope` and `publishApprovedCommit`.
 - `FailSafe/extension/src/extension/governedCommit.ts` - request and deps changes; tail replaced; fallback removed.
 - `FailSafe/extension/src/extension/governedCommitFlow.ts` - scope before consent; prompt text; `githubDestinationNote` removed.
@@ -160,6 +208,7 @@ export async function publishApprovedCommit(input: {
 - Compute `branch` once before consent from a single `deps.now()` stamp; `readPublicationScope` replaces `githubDestinationNote`; the prompt appends `scope.label`.
 - `exactFileDisplay` takes `ApprovedFile[]` and renders `path (XY, mode, blob <12 hex>|deleted)`; the 8192-character cap stays.
 - `commitPushOpenPr` receives `approvedPublication: read.scope`.
+- `runGovernedCommitFlow` (47-92, 46 lines at 1ce100c4) goes to at most 40 lines: the post-consent manifest recheck moves to `recheckSelection(deps, selection, changedPaths)` and the link offer to `offerLink(deps, result, action, changedPaths)`, each at most 15 lines; the added scope read is one statement and the branch hoist replaces the existing `branch` line.
 - File at most 215 lines.
 
 ### Unit Tests
@@ -167,7 +216,10 @@ export async function publishApprovedCommit(input: {
 `governedCommitPublication.flow.realGit.test.ts` (real Git through `runGovernedCommitFlow` and `commitPushOpenPr`, shim runner, fake `post`, no network):
 
 - F1 end-to-end positive: prompt names `github.com/acme/repo`, `main`, the full base SHA, the branch, each file with blob prefix; Yes yields step `pr`; the fake `post` body has `head` = branch and `base` = `main`; remote branch equals `commitSha`.
-- F2 no egress before consent: the call log up to `confirm` contains no `fetch`, `ls-remote` or `push`; on No, the call log contains none at all and the remote is unchanged.
+- F2 no egress before consent, allowlist: every Git argv recorded before `confirm` resolves is matched against an explicit allowlist, and any argv not on it fails the test. The matcher strips only these leading global options: `--no-optional-locks`, `--no-replace-objects`, and `-c <key>=<value>` where the key is `core.fsmonitor` or `filter.<driver>.(clean|process|required)`; it then requires the remaining argv to start with one of these exact prefixes:
+  - discovery and snapshot (existing, `governedCommitSelection.ts`): `config -z --name-only --get-regexp ^filter\.`; `rev-parse --is-inside-work-tree`; `rev-parse --show-prefix`; `status --porcelain=v1 -z --untracked-files=all --`; `ls-files -z -- :(literal)`; `ls-files --stage -z -- :(literal)`; `hash-object --no-filters --`;
+  - LD7 scope reader: `remote get-url origin`; `remote get-url --push --all origin`; `check-ref-format refs/heads/`; `rev-parse --verify --quiet refs/remotes/origin/`; `rev-parse --verify --quiet HEAD`; `rev-parse --verify --quiet refs/heads/`.
+  The test also asserts each allowlisted prefix that the run should use was seen (so an empty log cannot pass). On No, the full call log additionally contains no `fetch`, `ls-remote`, `push`, `remote show`, `remote update` or `remote set-head` (denylist kept), and the bare remote's refs are unchanged.
 - F3 local history not on base: HEAD carries an unpublished commit; prompt says `Publication refused` and `commits locally only`; Yes yields `committed` with the bound SHA; remote has no new branch.
 - F4 missing tracking ref: no `refs/remotes/origin/main`; prompt refuses publication; no `fetch` is attempted; commit stays local.
 - F5 existing local branch: `refs/heads/<branch>` exists; prompt refuses publication; after Yes, `commitPushOpenPr` refuses at checkout with `noop`, index and HEAD unchanged.
@@ -180,7 +232,8 @@ Mock-suite updates keep each test's original assertion intent; no security check
 
 ### Affected Files
 
-- `docs/architecture/integrations/governed-commit-pr.md` - line 35 and the push/egress paragraphs describe LD4-LD8 with `path:line` source anchors into `governedCommitPublication.ts`; residuals (limitations above) stated.
+- `docs/architecture/integrations/governed-commit-pr.md` - line 35 and the push/egress paragraphs describe LD4-LD8 with `path:line` source anchors into `governedCommitPublication.ts`; residuals (limitations above, including the ref-decoy refusal and the program-running transport configuration) stated.
+- `.agent/staging/AUDIT_REPORT.md`, `.qor/session/current` - merge resolution only (rules below).
 - `docs/FEATURE_INDEX.md` - FX885 row: publication scope, new tests and residuals.
 - `docs/GOVERNANCE_INDEX.md` - Last Reviewed line at seal.
 - `docs/META_LEDGER.md`, `docs/SHADOW_GENOME.md` - re-chained branch-local entries after the merge.
@@ -188,24 +241,53 @@ Mock-suite updates keep each test's original assertion intent; no security check
 
 ### Changes
 
-1. After audit PASS, in the implement phase, before source edits: `git merge origin/main` into the branch (two-parent merge, no rebase or squash; conflict-free per research F4). Re-append this cycle's branch-local META_LEDGER entries (#976 onward) after main's last entry and Shadow Genome Failure Entry #337 after main's last Failure Entry, changing only number, Previous Hash and Chain Hash (Shadow Genome: number and cited ledger numbers), as in `a1922f6b` and `.failsafe/governance/evidence/issue-660/LEDGER-RECHAIN-R2.md`. If `origin/main` moves again before the push, repeat as round 2 in the same file.
+1. After audit PASS, in the implement phase, before source edits: `git merge origin/main` into the branch (two-parent merge, no rebase or squash). Research F4 measured a clean merge at 1ce100c4 only; this cycle's own records conflict. Measured at the iteration-2 base (head d0e1501e against origin/main ad94b9dd, `git merge-tree --write-tree --name-only`): CONFLICT in `.agent/staging/AUDIT_REPORT.md`, `.qor/session/current`, `docs/GOVERNANCE_INDEX.md`, `docs/META_LEDGER.md`, `docs/SHADOW_GENOME.md`; no source, test or contract file conflicts. Resolution rule per file (the implementer re-measures at the actual merge and applies the same rules to any later record conflict; a conflict in any source, test or contract file stops the merge for a plan amendment):
+   - `docs/META_LEDGER.md`: take origin/main's file, then re-append this cycle's branch-local entries (#976 onward: research, plan, audits) after main's last entry, changing only number, Previous Hash and Chain Hash, as in `a1922f6b` and `.failsafe/governance/evidence/issue-660/LEDGER-RECHAIN-R2.md`.
+   - `docs/SHADOW_GENOME.md`: take origin/main's file, then re-append Failure Entries #337 onward after main's last Failure Entry, changing only the number and cited ledger numbers.
+   - `docs/GOVERNANCE_INDEX.md`: union, nothing dropped. Keep every `**Last Reviewed**` line from both sides, newest date first (this cycle's 2026-12-03 lines above main's 2026-12-02 lines); keep main's body changes and this branch's Tier 3 `research-brief` row; update ledger numbers cited in this cycle's lines to their re-chained numbers.
+   - `.qor/session/current`: take the branch value (`2026-12-03T1651-b6fe26`, the active unsealed session); main's value names the sealed #682 session, whose gates stay in `.qor/gates/`.
+   - `.agent/staging/AUDIT_REPORT.md` (a rolling copy of the latest audit): take the branch version (this cycle's latest audit); main's #682 copy is preserved in main's history and in `.failsafe/governance/evidence/issue-682/AUDIT-PLAN-iter2.md`.
+   If `origin/main` moves again before the push, repeat as round 2 in the same `LEDGER-RECHAIN.md`.
 2. Implement Phases 1-2 test-first; update the contract and FX885.
 3. Local validation gate (CI Commands below) on this host, all green, before any push. Record exact counts.
 4. Confirm `origin/fix/719-preconsent-discovery` is still `1ce100c4a361563c0fb66004eaa1434bf3dd02c6` (or re-merge), then one push: `git push origin HEAD:fix/719-preconsent-discovery` from the local branch `pr723/fix-719-publication-scope` (fast-forward; no force).
 5. Exact-head CI on the pushed SHA, inspected per job; re-run a failed workflow at most once, then reproduce locally. PR stays draft.
 6. Request `@codex review` on the PR; answer every thread with evidence or a fix (a fix means a new local gate run and one push).
 7. `/qor-substantiate` seal by an independent Judge.
-8. Closure, evidence-backed, only after merge: #715 closes only if O1-O3 are met, citing the merged SHA, the L0/G1-G15/F1-F7 test names and the CI job; otherwise a status comment and #715 stays open. #476 stays open with a comment that the publication-scope and repository identity slices merged and the verified SHIELD publisher remains unwired. #719 is a closed, superseded pull request; it gets a pointer comment only.
+8. Closure, evidence-backed, only after merge: #715 closes only if O1-O3 are met, citing the merged SHA, the L0/G1-G16/F1-F7 test names and the CI job; otherwise a status comment and #715 stays open. #476 stays open with a comment that the publication-scope and repository identity slices merged and the verified SHIELD publisher remains unwired. #719 is a closed, superseded pull request; it gets a pointer comment only.
 
 ### Unit Tests
 
 - `FailSafe/extension/src/test/docs/integration-contracts.test.cjs` - FX1003 verifies every new `path:line` anchor in `governed-commit-pr.md` resolves to the cited source text.
 
+## Section 4 Razor declarations
+
+| Unit | At 1ce100c4 | Target | Kind |
+|---|---|---|---|
+| `governedCommitPublication.ts` | new | file at most 250, functions at most 40, nesting at most 3 | new |
+| `governedCommit.ts` | 407 | at most 365 | pre-existing, disclosed reduction |
+| `commitPushOpenPr` | 227 | at most 185, no new logic | pre-existing, disclosed reduction |
+| `runGovernedCommitFlow` | 46 | at most 40 | brought within limit |
+| `governedCommitFlow.ts` | 208 | at most 215 | within limit |
+| new test files and `publicationGitFixture.ts` | new | at most 250 (fixture at most 150) | new |
+| `governedCommitLink.test.ts`, `github-token-egress.test.ts`, `governedCommitSelection.test.ts`, `credentialConsumers.test.ts`, `governedCommit.test.ts` | 455, 425, 428, 351, 285 | no growth | pre-existing, disclosed |
+
+## Audit note dispositions (iteration 1)
+
+- **N1**: answered in the design dialogue record: the 2026-12-03 directive is the owner's chat instruction to this session and does not answer O1, O2 or O3.
+- **N2**: no change; closure stays conditional (Phase 3 step 8).
+- **N3**: adopted. LD5 compares full ref names; decoys are discarded; G16 tests it; the decoy-refusal residual is in the limitations and the contract.
+- **N4** (case-insensitive loose refs on NTFS): accepted as fail-closed. The pre-consent `refs/heads/<branch>` probe matching a case variant only refuses publication; packed variants are not matched, but the branch name is FailSafe-generated (`<prefix>/<action>-<14 digits>`) and the push is by SHA to a create-only remote ref, so no publication widening. No change.
+- **N5**: adopted as disclosure. The program-running transport settings are named in the limitations and in the contract text (Phase 3); no code change, they are same-principal configuration.
+- **N6** (grafts change `bindCommit`'s `git log --format=%P`): accepted. Publication relies on LD2's raw `--no-replace-objects cat-file commit` parent, which a graft does not change (audit P3); `bindCommit` remains a local provenance check. No change.
+- **N7-N9**: no action required.
+
 ## Feature Inventory Touches
 
 | entry_id | operation | test_path | test_descriptor |
 |---|---|---|---|
-| FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitPublication.guard.realGit.test.ts | an unpublished ancestor, extra path, existing or concurrently created remote branch, moved remote base, replacement parent or mirror config refuses publication; a clean single-parent commit on the remote base is pushed by SHA to a new branch with no tags |
+| FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitPublication.guard.realGit.test.ts | an unpublished ancestor, extra path, existing or concurrently created remote branch or moved remote base refuses publication; the push sends the approved SHA (not a moved tip) and no tags |
+| FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitPublication.remote.realGit.test.ts | a replacement parent, invalid approvals, changed destination or missing exact base (decoy refs ignored) refuses; a clean single-parent commit on the remote base, including from a nested workspace, is accepted with exactly the approved paths |
 | FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitPublication.flow.realGit.test.ts | the prompt names repository, base ref and SHA, branch and per-file blob; nothing is fetched or pushed before Yes; local history off the base or a direct call without a scope commits locally and pushes nothing |
 | FX1008 | n/a-justified | FailSafe/extension/src/test/extension/governedCommitLink.test.ts | the bound commit (parent, tree, message, tip) is still offered for linking after committed, pushed and pr |
 
@@ -216,14 +298,14 @@ Mock-suite updates keep each test's original assertion intent; no security check
 - **D1**: a governed commit publishes only one new commit whose sole parent is the approved remote base and whose base-relative paths equal the approved files, by SHA, to a branch that did not exist.
 - **D2**: `governedCommitPublication.ts` exports as specified; at most 250 lines, functions at most 40 lines, nesting at most 3; `commitPushOpenPr` cannot push without `approvedPublication` and `approvedFiles`.
 - **D3**: `governed-commit-pr.md` anchors pass FX1003; FX885 updated; audit, implement and seal ledger entries chained after the re-chained cycle entries.
-- **D4**: L0 and G1-G15 pass on head and L0-G13, G15 fail against a stub returning `ok: true` (recorded in the implement report).
+- **D4**: L0 and G1-G16 pass against the module; against `baselineGuard` the observed results match the red baseline table (red: L0, G1-G8, G10, G11, G13, G15, G16; green: G9, G12, G14), recorded per case in the implement report.
 
 ### Deliverable: consent and no-bypass integration
 
 - **D1**: the operator sees repository, base ref and SHA, branch and per-file content identity before Yes; nothing leaves the machine before Yes.
-- **D2**: `GovernedCommitRequest.approvedPublication`; deps without the three remote-approval fields; `checkout -b` without fallback; Razor targets met.
+- **D2**: `GovernedCommitRequest.approvedPublication`; deps without the three remote-approval fields; `checkout -b` without fallback; Razor targets met (`governedCommit.ts` at most 365 lines, `commitPushOpenPr` at most 185, `runGovernedCommitFlow` at most 40, `governedCommitFlow.ts` at most 215).
 - **D3**: no new `no-bare-git` or `no-bare-exec` allowlist entries.
-- **D4**: F1-F7 pass; updated mock suites pass with their original intent.
+- **D4**: F1-F7 pass (F2 by allowlist); updated mock suites pass with their original intent; the test-file size commitments hold (new files at most 250 lines, listed over-250 files no longer than at 1ce100c4, or a named exception).
 
 ### Deliverable: reconciliation and qualification
 
