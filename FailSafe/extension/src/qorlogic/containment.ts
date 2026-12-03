@@ -55,7 +55,7 @@ export const isWithinOrEqual = (canonRoot: string, canonPath: string): boolean =
 /** Folded containment (path.win32.relative on win32); used only by the scanner's inverse check (S7). */
 export function isWithinFolded(canonRoot: string, canonPath: string): boolean {
   const rel = path.relative(canonRoot, canonPath);
-  return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
+  return rel === '' || (rel !== '..' && !rel.startsWith('..' + path.sep) && !path.isAbsolute(rel));
 }
 
 const DEVICE = /^(CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|COM[1-9\u00B9\u00B2\u00B3]|LPT[1-9\u00B9\u00B2\u00B3])$/i;
