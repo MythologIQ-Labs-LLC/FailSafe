@@ -153,7 +153,7 @@ export function restoreBackup(workspaceRoot: string, host: QorLogicHost, dir: st
   if (!sameDestinationSet(opts.authorized, checked.dests.map((d) => d.path))) return { ok: false, error: 'skill-restore-refused:unauthorized-destination' };
   const suffix = opts.tempSuffix ?? randomSuffix;
   for (const [i, f] of checked.m.files.entries()) {
-    const target = { ws: workspaceRoot, base: checked.base, dest: checked.dests[i].path, stored: checked.stored[i] };
+    const target = { ws: workspaceRoot, base: checked.base, baseRel: HOST_INSTALL_LAYOUTS[host].base, dest: checked.dests[i].path, stored: checked.stored[i] };
     const bad = writeRestored(target, f, suffix(), opts.onAfterMkdir);
     if (bad && typeof bad !== 'string') return { ok: false, error: `skill-restore-refused:${bad.refused}` };
     if (bad) return { ok: false, error: `skill-restore-failed:${bad}:${f.rel} (${i} of ${checked.m.files.length} restored)` };
@@ -161,7 +161,7 @@ export function restoreBackup(workspaceRoot: string, host: QorLogicHost, dir: st
   return { ok: true, restored: checked.m.files.length };
 }
 
-interface RestoreTarget { ws: string; base: string; dest: string; stored: string }
+interface RestoreTarget { ws: string; base: string; baseRel: string; dest: string; stored: string }
 
 /** S5 per level (N84): the level (`dir`) and the destination (`file`, scope the raw host base); a refusal code or undefined. */
 function levelRefusal(t: RestoreTarget, rel: string, dir: string): string | undefined {
@@ -171,13 +171,13 @@ function levelRefusal(t: RestoreTarget, rel: string, dir: string): string | unde
   return c.ok ? undefined : siteCode(S5, c.reason, rel, c.onDisk);
 }
 
-/** LD5: parents one level at a time (each re-checked), exclusive temp file, rename, refuse a linked result, re-hash. */
+/** LD5: the host base and its parents one level at a time from the workspace root (each re-checked), exclusive temp file, rename, refuse a linked result, re-hash. */
 function writeRestored(t: RestoreTarget, f: BackupEntry, suffix: string, onAfterMkdir?: (dir: string) => void): string | { refused: string } | undefined {
   const tmp = `${t.dest}.failsafe-restore-${suffix}`;
   let refused: string | undefined;
   const onLevel = (dir: string): boolean => { onAfterMkdir?.(dir); refused = levelRefusal(t, f.rel, dir); return refused === undefined; };
   try {
-    if (!makeDirs(t.base, path.posix.dirname(f.rel), undefined, onLevel)) return { refused: refused ?? 'destination-parent-linked' };
+    if (!makeDirs(t.ws, `${t.baseRel}/${path.posix.dirname(f.rel)}`, undefined, onLevel)) return { refused: refused ?? 'destination-parent-linked' };
     refused = levelRefusal(t, f.rel, path.dirname(t.dest)); // before the temporary file is created
     if (refused) return { refused };
   } catch { return 'write-failed'; }
