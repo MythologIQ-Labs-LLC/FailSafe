@@ -1,151 +1,178 @@
 # AUDIT REPORT
 
 **Date**: 2026-12-03
-**Phase**: GATE (/qor-audit, Qor-logic 0.176.1), binding re-audit
-**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 3, sha256 7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4, verified. It supersedes b16722ae.... Iteration 2 is preserved byte-identical (CR-stripped) at `.failsafe/governance/evidence/issue-723/plan-iter2.md`.)
-**Branch / head**: local `pr723/fix-719-publication-scope` at c1f718bb (on 415ecd32); PR head 1ce100c4a361563c0fb66004eaa1434bf3dd02c6; origin/main ad94b9dd5ee299eb05659f19a678dacb918e5ea9
-**Session**: `2026-12-03T1651-b6fe26` (plan #981, chained from audit #980)
+**Phase**: GATE (/qor-audit, Qor-logic 0.176.1), post-seal amendment audit
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 4, sha256 4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff, verified; supersedes iteration 3 7f5c938d...)
+**Branch / head**: local `pr723/fix-719-publication-scope` at f123676a8c176e703dec086f1b2ef6ea232fd7c8 (plan commit); parent 215f8dd9fde0225d8a7d2fbf5e6b4a44629d6362 (pushed sealed head, #1065); origin/main ad94b9dd5ee299eb05659f19a678dacb918e5ea9
+**Session**: `2026-12-03T1651-b6fe26` (plan #1066, chained from seal #1065)
 **Risk Grade**: L3
-**Mode**: solo, by a fresh-context Judge that did not write the plan. `audit_risk_score` sets `option_b_required: true`, and this independent audit is the Option B review.
+**Mode**: solo, by a fresh-context Judge that did not write the plan. Every claim below was re-run on the Judge's own fixtures, not taken from the plan's evidence logs.
 
 ## Verdict: PASS
 
 ### Summary
 
-Iteration 3 closes both grounds of audit #980. The Judge checked each closure against the plan text and the real tree, not against the author's summary.
-
-**V1 (LD13 and `publicationBaselineIsolation.test.cjs`) is closed.**
-- LD13 restricts the switch names to `src/test/**`. It requires static imports and forbids `process.env` in the guard module.
-- I1-I3 enforce this on the source and on the shipped bundle. I4-I6 prove each scan red on temporary copies.
-- I2 is not vacuous. `scripts/bundle.cjs` builds `dist/extension/main.js` (the `package.json` `main`, shipped in the VSIX) with no `minify`. A Judge esbuild probe, using the repository's installed esbuild and the same options, kept `FAILSAFE_PUBLICATION_BASELINE`, `baselineGuard` and `guardUnderTest` in the output. On a name collision esbuild renamed one binding to `guardUnderTest2`, which still contains the scanned substring. The environment-variable string literal survives even minification.
-- A missing bundle fails I2, matching the existing `bundleDeps.test.cjs:27`. `run-node-tests.cjs` collects every `*.test.cjs` under `src/test`, so the new suite in `src/test/shared/` is connected.
-- The selector check makes both the normal run and the baseline run non-vacuous.
-
-**V2 (`preConsentAllowlist.ts` and F8) is closed.**
-- The matcher strips only `core.fsmonitor=false`, `filter.<d>.clean=`, `filter.<d>.process=` and `filter.<d>.required=false`. The driver names `<d>` come from the same run's `config -z --name-only --get-regexp ^filter\.` output.
-- Every other `-c` before consent is a violation: another key, another value, or a driver not in D.
-- A `--config-env=` form is neither stripped nor an allowlisted prefix, so it is also a violation.
-- F8 asserts violations for a program-valued fsmonitor, a program-valued filter, an unnamed driver, another key (`core.hooksPath`) and `remote show`. It also asserts that the recorded F2 log produces no violation.
-- These five values match the real pre-consent emitters (`governedCommitSelection.ts:58`, `:99`).
-
-**Notes N1 and N2 are closed.** G16(a) deletes the base with `update-ref -d` in the bare repository. The baseline run uses plain Mocha with a one-process `VAR=value` prefix and never runs under `vscode-test`.
-
-**Boundary regression table: every row has a test that fails under its regression.** For the destination row, the failing tests are the listed mock suite's GRB-12/13/14 and the HTTPS-to-SSH case, not G15 alone (N2 below).
-
-LD1-LD12 are unchanged from iteration 2. The audit #978 closures stand. The only text defect found is a misstated red claim in F8 (N1). It does not affect any Definition of Done item or any assertion.
+Codex P1 4791182643 is real, and LD14 closes it. On git 2.55.0.windows.3, the 215f8dd9 pre-consent `status` starts `git status --porcelain=2` inside every initialized submodule that a selector reaches. It then runs that submodule's own clean filter, recursing into nested submodules. `--ignore-submodules=all` stops the superproject from starting any child process, for every selector shape tested. The plan's sweep of pre-consent Git invocations is complete. No other pre-consent path enters a submodule or runs a repository-configured program. Excluding a gitlink keeps the consent contract intact and fails closed: nothing outside the listed files can be committed or published. The planned tests D6, D7, F2 and F8 (f) are functionality tests. They are red on 215f8dd9 and green after LD14, and the fixture works on Windows. The records verify.
 
 ## Step 0 and preflight
 
 | Check | Result |
 |---|---|
+| Plan hash (LF) | 4f852d38... = claimed = `plan.json` / `plan-iter4.json` `plan_sha256` = #1066 Content Hash. `plan.json` is byte-identical to `plan-iter4.json`. `supersedes_plan_sha256` is 7f5c938d.... |
+| #1066 chain | SHA256(4f852d38... \| #1065 d0f7e52c83c2...) = 8a672c800943edb0bff31629ae960dd87b58fcea76393cc3b2ea8d78b8de8684, recomputed. #1060-#1066 previous-hash links intact. |
+| Gate | `validate_gate_artifact plan plan-iter4.json` OK. `gate_provenance.verify_sidecar` on plan-iter4.json, plan.json and audit.json: payload_ok, hmac_ok. `verify_session_artifacts` []. |
 | `governance-health --profile skill-entry` | all OK |
-| Plan hash (LF) | 7f5c938d... = expected = `plan.json` `plan_sha256` = #981 Content Hash; `plan.json` byte-identical to `plan-iter3.json`; `supersedes_plan_sha256` b16722ae... |
-| #981 chain | SHA256(content \| #980 a89df4be...) = 5dff2319d50c096c3a6bb85a9f0b264fb142804dd896a7f475d27e75b94ea2d5, recomputed |
-| Step 0 / 0.3 / 0.4 / 0.5 | prior artifact valid, errors []; status lint rc 0; should_skip false; `cce.check` and `check_session_total` None |
-| Step 0.6 lints | plan_test, enumeration, grep (5 truth-checked), text_consistency, delivery_branch, signature_widening, data_round_trip, feature_tdd, gate_schema_freeze, runtime_contract_walk: rc 0. ci_coverage: semgrep WARN (unchanged). The repo-wide lints are unchanged and out of scope. |
-| Prompt injection canaries | rc 0 |
-| `verify-ledger --post-anchor --boundary 382` | post-anchor clean |
+| `verify-ledger --post-anchor --boundary 382` | post-anchor clean, rc 0. Full-history `verify` reports only the disclosed pre-anchor residuals (#113-#236 duplicates, #340, #382). |
+| `npm run test:citation-parity` | rc 0 (56 tracked plans) |
+| Ledger text | lines added at #1066 are ASCII |
 
-## Closure of audit #980 grounds and notes
+## Finding reproduction (Judge fixture, independent of the plan's script)
 
-| Item | Iteration 3 text | Judge verification | Status |
-|---|---|---|---|
-| V1 switch containment | LD13 (plan:63); I1-I6 (plan:160-170); selector check (plan:136); Affected File plan:73; D3 (plan:353) | bundle path and entry confirmed (`bundle.cjs:99-100`, `package.json` main); no minify in `bundle.cjs`; esbuild probe keeps all three names (collision rename keeps the substring); missing-bundle-fails precedent `bundleDeps.test.cjs:27`; `run-node-tests.cjs` collects `src/test/**/*.test.cjs`; no current production `process.env.FAILSAFE*` read | closed |
-| V2 exact-value matcher | F2 (plan:241) and F8 (plan:249); helper `preConsentAllowlist.ts` (plan:178) | the exact list equals what `preConsentGitOptions` and the tracked-file probe emit; drivers come from the same run; every other `-c` value or key is rejected by construction; F8 (a)-(e) are negative and the F2 log is the positive control | closed (see N1) |
-| N1 G16(a) | `git -C <bare> update-ref -d refs/heads/main` | matches the Judge's exp3 observation (`receive.denyDeleteCurrent`) | closed |
-| N2 baseline run | plain Mocha commands named; `vscode-test` excluded; process-local only | the guard module's runtime import chain (`githubPushBinding`, `github-checks-map`, `github-host-affinity`, `github-checks-client`, `addressPolicy`) imports no `vscode`; `mocha` resolves at the top level of `node_modules` (`package-lock.json` `node_modules/mocha`) through `@vscode/test-cli` | closed (see N4) |
-| #978 V1-V4 | unchanged | re-read; no regression | closed |
+Fixture: a superproject `super` with `d/keep.txt`, a new `d/new.txt`, and four submodule shapes:
+- `d/sub`: absorbed gitdir, initialized.
+- `d/sub/inner`: a nested submodule.
+- `d/olds`: old-style `.git` directory submodule.
+- `d/uninit`: registered but deinitialized.
+
+Each initialized submodule's own config defines `filter.ev.clean` (marker plus `cat`) and a program-valued `core.fsmonitor`. Each also gets an executable `post-index-change` hook. The superproject config names no filter, so the guard is only `--no-optional-locks -c core.fsmonitor=false`. Before each probe, `a.txt` is touched in all three initialized submodules. Child processes were counted from `GIT_TRACE` `run_command`/`start_command` lines.
+
+| Selector | 215f8dd9 argv: children / marker | with `--ignore-submodules=all` |
+|---|---|---|
+| `d`, `d/`, `./`, `.` | 20 / olds, sub and sub/inner filters ran | 0 / none; output `?? d/new.txt` only |
+| `d/sub`, `d/sub/` | 14 / sub and nested inner filters ran | 0 / none |
+| `d/olds/` (.git dir) | 6 / olds filter ran | 0 / none |
+| `d/sub/a.txt`, `d/sub/inner/`, `d/sub/inner/a.txt` | 0 / none | 0 / none |
+| `d/uninit/` | 0 / none | 0 / none |
+| moved gitlinks (`d/sub`, `d/olds` HEAD advanced): `d/`, `./`, `d/sub/` | 8-12 / filters ran; ` M d/olds`, ` M d/sub` reported | 0 / none; gitlinks not reported |
+| `./` with `-c submodule.recurse=true -c status.submoduleSummary=true -c submodule.d/sub.ignore=none` | - | 0 / none |
+| `./` with `.gitmodules` `ignore=none` and `update=!cmd` | - | 0 / none |
+
+The submodule-local fsmonitor and hook never fired in either column. Command-line `-c core.fsmonitor=false` reaches the child through `GIT_CONFIG_PARAMETERS`, and `--no-optional-locks` prevents the index write. That matches the plan's analysis: only filter driver names defined solely in the submodule escaped.
+
+Unit level, on the compiled tree (`out/`, source unchanged since 9afcac2f), with a scratch copy patched only at the status argv:
+
+| Call | 215f8dd9 | patched (LD14) |
+|---|---|---|
+| `snapshotExactSelection(['d'])`, `(['d/'])` | marker; refuse `selected path is a symlink or not a regular file` | no marker; ok, exactly `d/new.txt` (`??`) |
+| `(['d/sub'])`, `(['d/sub/'])`, `(['d/olds'])` | marker; refuse `status includes a file outside the selection` | no marker; ok, `files: []` |
+| `(['d/sub/a.txt'])` | no marker; ok `[]` | same |
+| `runGovernedCommitFlow(['d/sub'])` | marker; noop `outside the selection` | no marker; noop `directory selection has no verifiable changed files`; confirm never called |
+| `runGovernedCommitFlow(['d'])`, No | marker; noop (refused) | no marker; prompt lists only ` • d/new.txt (??, 100644, blob 3e757656cf36)` |
+| `runGovernedCommitFlow(['d/sub/a.txt'])` | noop `incomplete or duplicated` | same |
+
+This confirms the plan's red/green table for D6 and D7, the stated refusal texts, and the `incomplete or duplicated` outcome for a file inside a submodule.
+
+## Pre-consent invocation sweep (independent enumeration)
+
+Pre-consent code paths:
+- `offerGovernedCommit` (`bootstrapServers.ts:52-89`): `statusPaths`, then `runGovernedCommitFlow` up to `deps.confirm`.
+- `runGovernedCommitFlow` calls `architectureNote`, `prepareDirectorySelection` / `prepareExactFileSelection` and `readPublicationScope`.
+  - `describeAffectedArchitecture` accepts `git` and never calls it (`affectedArchitecture.ts:8`, `:172-173`).
+  - `organizeWorkspace.ts` spawns nothing.
+
+The Judge's list matches the plan's 12 rows exactly:
+- `config --get-regexp ^filter\.`
+- `ls-files -z` (missing path only)
+- `rev-parse --is-inside-work-tree` and `--show-prefix`
+- the snapshot `status`
+- `hash-object --no-filters` (only after `lstat` proves a regular file)
+- `ls-files --stage` (win32)
+- `statusPaths` `rev-parse --show-prefix` and `status --ignore-submodules=all`
+- `remote get-url origin`, and `remote get-url --push --all origin` (`githubPushBinding.ts:28`)
+- `check-ref-format` x2
+- `rev-parse --verify --quiet` x3
+
+A recorded Yes-run on the patched tree logged exactly this pre-consent sequence. Traced separately, `ls-files` (gitlink, missing path inside a submodule, `submodule.recurse=true`), `ls-files --stage`, `hash-object --no-filters` and `rev-parse` each started 0 children. Only row 5 entered submodules. No missed path.
+
+## Behaviour change: silent exclusion of gitlinks (question 3)
+
+- **The owner sees exactly what is published.** The consent prompt lists exact files with state, mode and blob. An excluded gitlink is not listed, and the Judge confirmed it is never committed.
+  - Judge Yes-run, `['d']`, moved `d/sub` and `d/olds`: the commit contains only `d/new.txt`. `ls-tree HEAD d/` shows both gitlinks at their prior HEAD values.
+- **A staged gitlink inside the selected directory fails closed after consent.** Judge run: `git add d/sub`, then the same Yes flow. Result: noop `pre-existing staged changes require manual review` (`governedCommit.ts:113`, `--ignore-submodules=none`), and HEAD is unchanged.
+- **A gitlink cannot reach the commit through later steps:**
+  - staging uses only the exact manifest paths (`add -A -- :(literal)<file>`);
+  - `outsideSelection` runs with `--ignore-submodules=none` (`governedCommit.ts:155-157`);
+  - the staged-row regex accepts only 100644/100755 (`governedCommit.ts:173`);
+  - LD3 compares the commit's base-relative paths against the approved files.
+- **The pre-215f8dd9 refusal of a moved gitlink was never a safe control.** It fired only after the submodule's program had already run (Judge rows above). `--ignore-submodules=dirty` would keep the moved-gitlink report without a child process, but it would still drop dirty submodule content. The plan's choice of `all` matches `statusPaths`, which already keeps submodules out of the offer. Fail-closed is preserved: the outcome is refusal or a narrower file set, never wider publication.
+- **The limitation is disclosed.** It appears in the plan's Boundaries and is committed to the contract (`governed-commit-pr.md:98` residual clause and the `:136` rewrite).
 
 ## Security Pass (L3)
 
-- [x] No placeholder auth logic, no hardcoded credentials, no mock auth in production.
-- [x] No bypassed security checks. The only guard-replacement seam is confined to test code by LD13 and enforced, with red proofs, on the source and on the packaged bundle (I1-I6).
-- [x] No egress before consent: LD7, with the exact allowlist (F2) and the matcher red proofs (F8).
-- [x] Direct callers cannot publish without a scope and a manifest (LD1; F6, F7). Refusals keep work local (LD10).
+- [x] No placeholder auth logic, no hardcoded credentials, no security stubs.
+- [x] No program runs before consent. LD14 is pinned by D6 and D7 (marker), F2 (every recorded status carries the flag) and F8 (f) (a status without the flag is a violation).
+  - The allowlist prefix ends in `--`, so any later override token can only be a pathspec.
+- [x] No existing guard is weakened.
+  - No `-c` is added, and the F2/F8 exact-value set is unchanged.
+  - F8 (a)-(c) still fail on the `-c` value.
+  - Post-consent `--ignore-submodules=none` checks are untouched.
+- [x] `protocol.file.allow=always` is command-scoped to the fixture's `submodule add`. Judge Node probe on this host: without it, `submodule add` from a forward-slash absolute path is refused. With it, the add succeeds and the repository config holds no `protocol` key afterwards. It is never part of a pre-consent argv.
 
 ## OWASP Top 10 Pass
 
-A03: argv-only Git and `check-ref-format` names. A04: fail-closed throughout, and the test seam is contained (LD13). A05: credentials are redacted from push stderr. A08: no deserialization. No violation.
+A03: argv-only Git, literal pathspecs. A04: fail-closed (refuse, or a narrower list). A05/A08: no change. No violation.
 
 ## Ghost UI Pass
 
-The consent prompt is the only UI, and every element it shows is enforced after consent. No violation.
+The prompt's file list is the enforced manifest. No new UI. No violation.
 
 ## Section 4 Razor Pass
 
-| Check | Limit | Blueprint proposes | Status |
+| Check | Limit | Plan | Status |
 |---|---|---|---|
-| `governedCommitPublication.ts` | 250 / 40 / 3 | declared | OK |
-| `governedCommit.ts` / `commitPushOpenPr` | 250 / 40 | 407 -> at most 365 / 227 -> at most 185, disclosed reduction, no new logic | OK (accepted at #978) |
-| `runGovernedCommitFlow` | 40 | 46 -> at most 40 | OK |
-| `governedCommitFlow.ts` | 250 | at most 215 | OK |
-| new files | 250 | test suites at most 250; fixture at most 150; `preConsentAllowlist.ts` and isolation check at most 120 | OK |
-| over-limit test files | 250 | no growth, or an exception named per file | OK (disclosed) |
-| changed test bodies | 40 | at most 40; `suite()` callbacks disclosed | OK |
-| nested ternaries | 0 | none | OK |
+| `governedCommitSelection.ts` | 250 | 238 -> at most 240 | OK |
+| `snapshotExactSelection` | 40 | pre-existing 118 lines (114-231, Judge-measured), growth at most 1; disclosed | OK (pre-existing; same treatment as `commitPushOpenPr` at #978) |
+| `governedCommitDiscovery.test.ts` | 250 | 175 -> at most 250; helper at most 20; test bodies at most 40 | OK (tight; see N3) |
+| flow realGit test / `preConsentAllowlist.ts` | 250 / 120 | 161 / 83, caps stated | OK |
+| nested ternaries / nesting | 0 / 3 | none added | OK |
 
 ## Test Functionality Pass
 
-| Test | Invokes unit? | Asserts output? | Verdict |
+| Test | Invokes unit? | Fails on 215f8dd9? | Non-vacuous? |
 |---|---|---|---|
-| L0, G1-G16 (plus selector check) | yes | yes | PASS |
-| F1-F7 | yes | yes | PASS |
-| F8 | yes (`preConsentViolations`) | yes (violation per bad log, none for the F2 log) | PASS |
-| I1-I3 | yes (`scanBaselineNames` on the real tree and bundle) | yes (zero hits / static-import facts) | PASS |
-| I4-I6 | yes (on temp copies) | yes (the scan reports the inserted name or wiring) | PASS |
-| FX1003 | yes | yes | PASS |
+| D6 | `snapshotExactSelection` | yes (marker; refusal instead of the one-file manifest, Judge-reproduced) | precondition runs the 215f8dd9 argv directly and requires the marker and ` M vendor/sub`, so a host where Git never enters the submodule fails instead of passing |
+| D7 | `runGovernedCommitFlow` | yes (marker; `outside the selection`, Judge-reproduced) | asserts confirm never called, the marker absent, and the prompt's exact single file line |
+| F2 | flow, `preConsentViolations` | yes (old argv lacks the flag at token 5) | the new prefix must be seen |
+| F8 (f) | `preConsentViolations` | red against the old prefix (shown in a scratch copy, per plan) | positive control is the recorded F2 log |
 
-Acceptance question for the new tests:
-- If production read the switch, I1 or I2 fails.
-- If the matcher accepted a program value, F8 fails.
-- If the fixture always returned the baseline, the selector check fails.
+Windows and Git Bash: the marker program is node through `process.execPath` (already used by D1). Paths are forward-slash. Touching `a.txt` makes the submodule entry stat-dirty, so the filter runs (Judge fixture, this host).
 
-## Dependency Audit
+## Dependency / Workflow / Macro architecture
 
-No new declared package. Plain Mocha is used only for the evidence-only baseline run. It is a transitive, top-level-hoisted dependency of `@vscode/test-cli` (N4). PASS.
-
-## Macro-Level Architecture Pass
-
-The test seam stays in `src/test/shared`. Production imports the guard statically, one way. The allowlist helper is test-only. PASS.
+- No new package and no `.github/workflows/**` change.
+- No new `no-bare-git` or `no-bare-exec` entry.
+- The test-only allowlist stays in `src/test/shared`. PASS.
 
 ## Feature Test Coverage Pass
 
-Four FX885 rows and one FX1008 n/a-justified row all carry behavioural descriptors. The new isolation row names its red proof. PASS.
+The FX885 row added for `governedCommitDiscovery.test.ts` carries a behavioural descriptor. PASS.
 
 ## Infrastructure Alignment Pass
 
-Locked Decisions LD1-LD13 were re-walked:
-- LD1, LD4, LD6 and LD9 citations match at 1ce100c4.
-- LD13's named files and the bundle path exist or are declared new.
-- The `bundleDeps.test.cjs` precedent and the `run-node-tests.cjs` collection rule were verified.
-- The `governedCommitSelection.ts` emitters behind the allowlist were verified at `:46`, `:58`, `:99`, `:119`, `:121`, `:131`, `:200` and `:215`.
-- The conflict list re-measured at #980 is unaffected by this records-only iteration (same five record files).
+LD14's evidence greps were re-run against 215f8dd9 and match:
+- selection `:132` status argv;
+- governedCommit `:318` `--ignore-submodules=all`;
+- allowlist `:29`;
+- contract residual count 1 (`governed-commit-pr.md:136`).
 
-No mismatch.
+The only anchor into `governedCommitSelection.ts` is `:43-58`, which stays above the edit. PASS.
 
-## Filter-Stage Ordering Coherence
+## Publication boundary
 
-`publishApprovedCommit` is unchanged. The destination is verified before the first egress, LD5 runs before the push, and LD5(sha) runs before the PR. No inversion.
+`qor.scripts.publication_boundary_lint.collect_findings` (no_git) on `git archive` trees:
+- Totals: 215f8dd9 729, f123676a 729.
+- Added files (four evidence files, `plan-iter4.json` and its provenance): 0 findings.
+- Every modified file keeps its count. The only per-finding differences are two line shifts inside the plan (`acme/repo` 240 -> 246, `acme/repo.git` 69 -> 75).
 
-## Orphan Detection
+A scan of the f123676a added lines and commit message for drive-rooted or home paths, AppData, and owner name or e-mail terms: 0 hits. PASS.
 
-| Proposed file | Connection | Status |
-|---|---|---|
-| `publicationBaselineIsolation.test.cjs` | `test:node` (`run-node-tests.cjs` collects `src/test/**/*.test.cjs`) | Connected |
-| `preConsentAllowlist.ts` | imported by the flow suite (F2, F8) | Connected |
-| guard, remote and flow suites; fixture | `npm test` glob; plain-Mocha evidence run | Connected |
+## Notes (non-blocking; for the implement and seal Judges)
 
-## Documentation Drift
-
-None.
-
-## Notes (non-blocking; the implement and seal Judges verify them)
-
-- **N1 (F8 red claim misstated).** Plan:249 says the iteration-2 key-only matcher "accepts (a), (b) and (d)". It actually accepts (a), (b) and (c): `filter.other.clean` matches the key pattern. It rejects (d), because `core.hooksPath` was never a stripped key, so the argv begins with `-c` and matches no prefix. No iteration-2 matcher was ever implemented. The implement report must either show this red result by running a scratch key-only matcher, stating which cases are red, or omit the claim. It must not repeat the plan's wording.
-- **N2 (destination row).** G15 changes only `remote.origin.pushurl`. With the shim (one bare path mapped to `github.com/acme/repo`), that change is refused by `inspectPushBinding`'s fetch/push identity check whether or not `verifyDestination` compares against the scope. The regression "the scope comparison is dropped" is caught instead by `github-token-egress.test.ts` GRB-12 (origin switched to another repository after consent: no push, no token call), GRB-13 and GRB-14, and by `githubPushBinding.security.test.ts:93` (the HTTPS-to-SSH rewrite is refused). Both files are listed under "keep original intent". The seal Judge must confirm these cases were migrated with a scope, so they fail under that regression rather than passing vacuously through LD1's no-scope refusal.
-- **N3 (I1/I2 threat model).** The scans are substring scans for accidental drift. A deliberately obfuscated read, such as a concatenated environment-variable name, is outside their reach. That falls under the plan's same-principal limitation.
-- **N4 (Mocha binary).** The baseline run depends on the hoisted transitive `mocha`. The implement report should record the resolved version.
-- **N5.** Issue closure stays fenced: #715 is conditional on O1-O3, #476 stays open, #719 is a closed pull request, and the PR body has no closing keywords.
+- **N1 (D7 fixture independence).** `setup()` runs per test. D7's second half needs its own `vendor/new.txt`, and the implementation must create it there, not rely on D6.
+- **N2 (exclusion visibility).** The prompt does not name excluded gitlinks. This is acceptable under the exact-file consent contract, which was verified above. The implement Judge must confirm that the `governed-commit-pr.md:98` residual clause and the `:136` rewrite land as stated, with FX1003-resolving anchors.
+- **N3 (Razor margin).** `governedCommitDiscovery.test.ts` has about 75 lines of headroom for the helper plus D6 and D7. Any overage is a declared deviation in the implement report, not a silent cap change.
+- **N4 (F8 (f) red proof).** Record the scratch-copy command and output in the implement report. Do not restore the old prefix in the tree.
+- **N5 (`statusPaths` argv).** It is not in `PRE_CONSENT_PREFIXES` because F2 records only the flow. This was true at the #1065 seal and is unchanged; `statusPaths` is already submodule-inert (sweep row 8).
 
 ## Process Pattern Advisory
 
@@ -154,4 +181,4 @@ No repeated-VETO pattern detected in the last 2 sealed phases.
 
 ## Disposition
 
-PASS. The next phase is `/qor-implement` under the plan's Phase 3 order: merge origin/main with the record re-chain first, then Phases 1-2 test-first, then the local gate before the single push. The owner items O1-O3 remain merge-admission conditions. This verdict does not grant them.
+PASS. The next phase is `/qor-implement` Phase 4 only: tests and the allowlist first, red run on the 215f8dd9 source, then the single-token source edit, contract and FX885, then the full CI Commands. Owner items O1-O3 remain merge-admission conditions, and this verdict does not grant them. Not pushed.
