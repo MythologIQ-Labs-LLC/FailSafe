@@ -1,0 +1,59 @@
+{
+  "phase": "research",
+  "session_id": "2026-12-03T0325-3a18dd",
+  "ts": "2026-12-03T03:40:58Z",
+  "questions": [
+    "Which committed kit entries fail their manifest digest at PR #680 head 0b46e41c, and why?",
+    "Does the owner's five-line correction (comment 7365667842) reproduce exactly from committed bytes?",
+    "Which retained-outside-Git assets are present on this workstation, and do they match?",
+    "What media facts (streams, frames, durations, captions) must qualification expect?",
+    "What reconciliation with main and ledger handling does the branch need?",
+    "Are all digests quoted in the kit markdown correct?"
+  ],
+  "findings": [
+    {
+      "q": 1,
+      "finding": "102 committed entries: 100 match, 2 mismatch (PROVENANCE.md, alt-signedout/PROVENANCE.md); both edited by 8818c869 and 0b46e41c after the manifests were written in 3ec3b1f6; at 3ec3b1f6 they hash to the manifest digests.",
+      "method": "git cat-file blob + sha256, python -I"
+    },
+    {
+      "q": 2,
+      "finding": "Virtual correction gives full manifest ca62469cd2805a3c0351daed578a5263ad0f963d2fdd8b50936d20c28ddeb55c and committed manifest 5843fb3ba22c4ef34e9d8f753aa9a2406fa5da6733dc1ace45614793a0e7ae70; originals 317651bf...5ba0 and 5bea6564...9411; matches the comment exactly.",
+      "method": "scratchpad pr680_verify.py --corrected"
+    },
+    {
+      "q": 3,
+      "finding": "1 of 10 present: MUSIC_bed_takeC.wav in the v6.0.12 local kit copy, 33408044 bytes, sha256 equal to the manifest (sha256sum). The other nine not found by a complete name search of C:/dev, the user profile, C:/LocalAI and D:/; a size search timed out without a match.",
+      "method": "find, sha256sum"
+    },
+    {
+      "q": 4,
+      "finding": "Main MP4 1920x1080 30/1 1929 frames 64.300 s AAC 48 kHz stereo; alt MP4 1855 frames 61.833 s; console.mkv 1920x1188 VFR 67 decoded frames pts 16.874-42.468 s, no audio, no container duration; redacted Statewright clip 1880x870 600 frames 20.000 s, no audio; SRT 12 and 10 cues.",
+      "method": "ffprobe -count_frames, -show_entries frame=pts_time"
+    },
+    {
+      "q": 5,
+      "finding": "Branch touches only docs/marketing; branch ledger tip #968, main #1055; after the plan and audit commits, merge-tree with origin/main conflicts in .agent/staging/AUDIT_REPORT.md, .qor/session/current, docs/META_LEDGER.md, docs/SHADOW_GENOME.md; re-chain precedent a1922f6b and issue-660/LEDGER-RECHAIN-R2.md.",
+      "method": "git merge-tree --write-tree --name-only"
+    },
+    {
+      "q": 6,
+      "finding": "37 digest quotes in kit markdown: 27 match kit bytes or manifests, 8 external references verified (VSIX against the v6.0.13 published SHA256SUMS record on main; statewright-handoff.js and both logos against v6.0.13 tag blobs), 2 wrong (music-bed abbreviation ending 14e3b in both PROVENANCE files; actual ends d5282).",
+      "method": "scratchpad pr680_md_digests.py, git cat-file at v6.0.13"
+    }
+  ],
+  "sources": [
+    "PR #680 comment 7365667842 (owner)",
+    "git objects at 0b46e41c10fc5ea6c6912d7e6908d8b799ea65ee, 3ec3b1f6, v6.0.13, origin/main ad94b9dd",
+    ".failsafe/governance/evidence/issue-673/AUDIT-PR680-PLAN-iter1.md",
+    "ffprobe 9.0.1 on committed media"
+  ],
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-03T03:40:58Z"
+  }
+}

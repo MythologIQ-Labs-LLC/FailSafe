@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-03T0325-3a18dd",
-  "ts": "2026-12-03T03:26:02Z",
+  "ts": "2026-12-03T03:44:28Z",
   "plan_path": ".failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md",
   "phases": [
     "manifest correction and full inventory verification",
@@ -11,12 +11,13 @@
   "open_questions": [],
   "doc_tier": "minimal",
   "doc_tier_rationale": "docs and media package only; no product code, no new terms, no contracted behaviour",
-  "change_class": "hotfix",
+  "change_class": "governance",
   "pr_target": "MythologIQ-Labs-LLC/FailSafe#680",
   "originating_remediation": "Owner PR #680 comment 7365667842: two stale provenance digests in the v6.0.13 kit manifests (100/102 committed entries matched)",
   "feature_inventory_touches": [],
   "ci_commands": [
     "`python -I pr680_verify.py <worktree> HEAD` (scratchpad verifier; 102/102 and 98/98 committed matches)",
+    "`python -I pr680_md_digests.py <worktree> HEAD` (scratchpad markdown digest audit; 27/8/2)",
     "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md`",
     "`qor-logic governance-health --profile skill-entry`",
     "`qor-logic verify-ledger --post-anchor --boundary 382`",
@@ -30,19 +31,20 @@
     "implement",
     "substantiate"
   ],
-  "iteration": 1,
-  "source_revision": "0b46e41c10fc5ea6c6912d7e6908d8b799ea65ee",
-  "plan_sha256": "830a119783e59b5b22edf225f43258cc995a6674c928040e81a231e3608ca828",
+  "iteration": 2,
+  "source_revision": "c2e5b4454a768170093d79958f5c49588397eb7d",
+  "plan_sha256": "631ad2627482f5dfec24061dedd32ad0b28b17180c7ce179d1943b80c8273c5a",
   "prior_research_artifact": {
-    "found": false,
-    "valid": false
+    "found": true,
+    "valid": true
   },
+  "supersedes_plan_sha256": "830a119783e59b5b22edf225f43258cc995a6674c928040e81a231e3608ca828",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-03T03:26:02Z"
+    "ts": "2026-12-03T03:44:28Z"
   }
 }
