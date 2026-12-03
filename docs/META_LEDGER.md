@@ -36817,3 +36817,23 @@ SHA256(content_hash + "|" + previous_hash)
 **Decision**: GATE TRIBUNAL PASS for plan-680-marketing-kit-manifest-correction.md iteration 4 (exact audited commit 925f77835351766aef632c24c4f7f3f89f80ad99 on feat/673-v6013-marketing-kit, draft PR #680), by a fresh-context independent auditor; risk grade L2. Auditor correction recorded: audits #970 and #972 reported the kit markdown digest quotes as 27 internal / 8 external / 2 wrong because the auditor compared the alt-signedout/PROVENANCE.md line 29 logo quote by eye; full prefix and suffix comparison gives 27 / 7 / 3 (37 quotes: 14 PROVENANCE.md, 13 alt-signedout/PROVENANCE.md, 10 RETAINED-OUTSIDE-GIT.md), the third wrong quote being 74d5e8c6...f80e53cb0 against actual ...e80f53cb0; this audit supersedes #972. Verified: LD10 errata E1-E4 exact and complete for SHA-256 quotes plus the avatar description; accept path fenced as Owner-only item 4 and presented for owner acceptance, not accepted; the three LD3 negative controls reach what they claim (the suffix control can only be rejected by suffix comparison); author digest audit prints 27/7/3 PASS. No regression: LD1 recompute unchanged (ca62469c...b55c, 5843fb3b...ae70, lines [4,8] and [5,8,12]); console.mkv 67 frames; identifier scan exactly six pre-declared hits; LD2 atomicity and tests; governance-class seal skips with CHANGELOG test against the merged main parent; research phase valid; merge-tree conflicts exactly the five declared files. Next: /qor-implement Phase 1. Owner items 1-5 open; no publication. Provisional number under LD7.
 
 ---
+
+### Entry #974: IMPLEMENTATION - plan-680-marketing-kit-manifest-correction (iteration 4, Phases 1-2)
+
+**Timestamp**: 2026-12-03T17:20:31Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+**Verdict**: N/A
+**Target**: `f3cc2efe` (manifest correction) and `ee618139` (qualification evidence) on feat/673-v6013-marketing-kit, draft PR #680
+**Report**: `.failsafe/governance/evidence/issue-673/IMPLEMENT-PR680.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T0325-3a18dd/implement.json`
+
+**Content Hash**: `7cf8ba7a92e7816bbbcf6759570afc4dd85ccb691dfc518fd6935ede80215ddd`
+**Previous Hash**: `eaef5eec92bd6f03ba6dcceb193fd26c55a9eaa9c962a99a633e8d83f6ea05db`
+**Chain Hash (Merkle seal)**: `23c1cfb5fe64585c5890916136d410b417e2047554b112ad626d0aa38b1b1a6c`
+
+**Decision**: IMPLEMENTATION of plan-680-marketing-kit-manifest-correction.md iteration 4 (PASS #973; plan sha256 9a1c743c...8b79; intent lock at 9d85c6b9). Phase 1 f3cc2efe: only the five LD1 manifest lines changed (full manifest lines 4 and 8, committed manifest lines 5, 8 and 12), by the LD2 script with production constants and no override; files now ca62469c...b55c (11637 bytes) and 5843fb3b...ae70 (10462 bytes); verifier red 100/102 and 96/98 before, green 102/102 and 98/98 after; markdown digest audit 27/7/3 before and after with E1-E3 at their lines; all LD2, verifier and digest-audit negative controls fail as specified (corrected-erratum control fails by count 27/8/2, disclosed deviation from the plan's message text). KNOWN-ERRATA.md records E1-E4, pending owner acceptance. Phase 2 ee618139: AV all PASS (streams, integrity, loudness -16.1/-1.1 and -16.0/-1.1, captions 12 and 10 cues with end deltas at the 300 ms limit, take-envelope sync 12/12 with controls 0/12, transcription with one documented difference, SSIM 1.000, metadata FLAGS 0); privacy: 67/67 console frames, 129 and 124 film frames, 99 boundary frames and 22 clip frames viewed, covered-box max std 0.466 clip and 0.931 film (control 4.432 detected), identifier scan exactly the six pre-declared hits after a passing control, 14 working-path files; retained: music bed match, nine absent. Re-run at ee618139: 102/102, 98/98, 27/7/3; kit diff from 0b46e41c is 5 lines in 2 files. No src, version, CHANGELOG, tag or publication. Owner items 1-5 open. Provisional number under LD7.
+
+---
