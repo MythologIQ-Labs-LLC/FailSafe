@@ -39654,3 +39654,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: PLAN iteration 26 for #463 PR-2, answering the iteration-25 VETO (Entry #1110, Shadow Genome #410), V1 only (records). C7 step (iii) now remaps, in one pass, every cited branch-local ledger number (+14, #1056 through the last branch-local entry, #1110 and later) and every cited branch-local Shadow Genome number (+4, SG #N and in-body Failure Entry #N, #383 through the last branch-local Failure Entry, #410 and later) inside the re-appended Shadow Genome entries, as rechain463-r2.py and the issue-660 round (a1922f6b) did; SG #381 and main's numbers stay unchanged; META_LEDGER Target and Decision text stays unchanged; LEDGER-RECHAIN-R3.md states both rules and lists every remapped citation; the wrong "(precedent R2)" attribution is removed. Ranges include #1110, #1111 and Failure Entry #410. No change to C5, C6, their tests or mutations, LDs, RC lines, owner dispositions (P2-1 to P2-4 and A5 RECOMMENDED, PENDING EXPLICIT OWNER CONFIRMATION), decision 9 or decision 20. Lints rc 0 (plan_grep 18 WARNs identical to iteration 25); citation-parity rc 0. Next: independent /qor-audit of iteration 26. Not claimed: audit, implementation, merge of main, CI, thread resolution, alert disposition, merge.
 
 ---
+
+### Entry #1112: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 26) PASS
+
+**Timestamp**: 2026-12-03T23:04:33Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 26, sha256 f56826391c8a78e62dedaa790ff89f558ef0b63b9024dd18ef06feeb198881bc; PLAN #1111; answers VETO #1110)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter26.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter26.json` (singleton `audit.json`)
+
+**Content Hash**: `514312496bb609f032abea6fc74e9d354d906e28ef4e0e039d4c24428230f792`
+**Previous Hash**: `e23b97a164b66971ad283adb33360442f59fc79b2b43371a87166f52fd871b68`
+**Chain Hash (Merkle seal)**: `59095963059f9e89b55c545d858d099bc22e4e5fbf46a09e2e99ec979ae79be0`
+
+**Decision**: GATE PASS for #463 PR-2 plan iteration 26 by an independent Judge. The diff from iteration 25 is exactly the iteration number, the rewritten C7 step (iii) and one iteration-history paragraph (the remainder of the plan is byte-identical; no FailSafe/, workflow or Shadow Genome change). Step (iii) now matches rechain463-r2.py and a1922f6b: re-appended Shadow Genome entries change header number, branch-local ledger citations (+14) and branch-local SG citations (SG #N and in-body Failure Entry #N, +4) in one pass from old numbers; SG #381 and main's numbers untouched; ledger Target and Decision text unchanged. Ranges are open to the last branch-local entries (#1110-#1112 named, SG #410 named). Read-only dry run of the rule on Failure Entries #383-#410: 30 ledger citations (12 in #1056-#1069) and 2 SG cross-references remapped, no double shift (ranges disjoint). C5, C6, LDs, RC lines, mutations, owner dispositions (RECOMMENDED, PENDING EXPLICIT OWNER CONFIRMATION; alert #31 not a false positive), decision 9 and decision 20 unchanged; iteration-25 findings on C5/C6 stand. Checks at d7670500: plan lints rc 0 (plan_grep 18 WARNs), citation-parity rc 0, gate sidecars verify, #1111 chain recomputes, verify-ledger post-anchor boundary 382 clean, ledger-fork rc 0, publication boundary 724 with 0 findings in added files. Next: /qor-implement of iteration 26. Not claimed: implementation, merge of main, CI, thread resolution, alert disposition, merge.
+
+---
