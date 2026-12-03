@@ -4750,3 +4750,25 @@ The Refusal-Code Reachability table was built by reasoning, not by walking the f
 None by the Judge, who may not edit plans. Required in iteration 22: re-time or re-target the RC26 mutation and state its walked outcome; correct the RC41 M4 and RC24 skip-mutation outcomes; record a reachability delta; re-run /qor-audit with a whole-table pass.
 
 ---
+
+## Failure Entry #408
+
+**Date**: 2026-12-03T19:26:20Z
+**Verdict ID**: SUBSTANTIATE plan-v610-463-pr2-embedded-consumption iteration 22 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/SEAL-PR2-fix6.md; ledger Entry #1098)
+**Failure Mode**: GHOST_PATH (a committed governance record carries an owner identifier, and delivered tests fall short of the hash-bound plan in places no lint covers)
+
+### What Failed
+An earlier audit report in this cycle quotes a `path.win32.relative` probe whose arguments are the operator's real profile path, account name included; the publication-boundary lint reports it and the next push would publish it. Separately, two new `.cjs` test files contain nested ternaries that LD12 forbids, and the T2.21 matrix omits most S4 cells at step (6a), including never-skip junction cells and a row a named mutation relies on.
+
+### Why It Failed
+Probe output was pasted into a record without replacing the local path. `npm run lint` covers `src --ext ts` only, so Razor rules on `.cjs` tests were never measured, and the implement record's coverage disclosure was written from memory, not from the executed cell list.
+
+### Pattern to Avoid
+- Replace every local path and account name with a placeholder before a probe result enters a committed record; run `publication_boundary_lint` and compare per file with main before every governance commit.
+- Measure touched `.cjs` tests with `no-nested-ternary`, `max-depth` and `max-lines-per-function`, not only `npm run lint`.
+- Derive coverage disclosures from the executed cell names (spec reporter output), checked against the plan's cell list.
+
+### Remediation Attempted
+None by the Judge, which does not edit hash-bound records or tests. Required: owner decision on redacting the iteration-14 audit report; an implement addendum fixing the two ternaries and adding the S4 (6a) cells; re-run /qor-substantiate.
+
+---

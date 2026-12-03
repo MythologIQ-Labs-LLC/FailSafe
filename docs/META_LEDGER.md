@@ -39370,3 +39370,26 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for #463 PR-2 plan iteration 22 (audit PASS #1096), answering the Codex P1 backup-authorization bypass on draft PR #742. Step 5.5 first: intent_lock LOCKED and VERIFIED for session 2026-12-02T0315-a147ec, plan 6835d5f7 (iteration 22), audit 4929bd41, head 0694026c; verdict_reconcile 0 findings. Commit d2b6f5ef: LD18 containment primitive at S1-S7, LD14 authorizeWrites for skill-backup, skill-install and skill-restore, LD16 backup plan and write evaluated before any byte, LD15 install order with predicted destinations, (6a) re-plan and (8b)-(8c) post-install containment and membership, LD17 scanner temp outside the workspace and qor CLI list/info allowlist. Red-first recorded on every new suite (Codex P1 probe: backup.json outside the workspace, 0 evaluations, 1 spawn); green after; M1-M14 and per-test mutations red as named except M9 S2 (n) (plan defect, M9+dotdot red) and existsSync-for-lstat (EPERM-skipped row). test:node 1526 (1495 pass, 2 fail pre-existing T13 (g) and LD20, identical on baseline); vscode-test 6256 passing 34 pending 7 failing (593/593; 5 load timeouts pass alone, 2 bicameral install-handler fail identically on baseline 0694026c), architecture 19; lint 0 errors. Not a seal, merge or release.
 
 ---
+
+### Entry #1098: SUBSTANTIATE - plan-v610-463-pr2-embedded-consumption (iteration 22) VETO; not sealed
+
+**Timestamp**: 2026-12-03T19:26:20Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Entry ID**: `9dc34e2af7d9`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD 1caa412cc22aabeac8db215be4286e777cdfaac9, against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 22, sha256 6835d5f754a44e9a5ee89af6bd2d2a8febf2a13a97e936195409271f5f72147e; audit PASS L3 #1096; implement #1097)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2-fix6.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict FAIL, sealed false)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1
+**Shadow Genome**: Failure Entry #408
+
+**Content Hash**: `771cf72852959249d26aab968c859c3a99191f5d39f221cd5b88605d55db89d9`
+**Previous Hash**: `edd63540e608b33768da6980ac26a5f446b6acd7ce6deb0c32e4f23c5dc18feb`
+**Chain Hash (Merkle seal)**: `8fcd697f454dc3f23ef4012116780fd11d881bd928acc62aa2a1b9eac1f98e45`
+
+**Decision**: SUBSTANTIATE VETO for #463 PR-2 plan iteration 22 (Codex P1 backup-authorization remediation, d2b6f5ef and record 1caa412c) by a fresh-context independent Judge; the session is NOT sealed and nothing is pushed. S1 (publication boundary): AUDIT-PR2-PLAN-iter14.md line 78 (7c9e5733, ledger #1087, unpushed) quotes the operator's real Windows profile path including the account name; repo-wide 715 findings vs 698 at main; the other 15 added findings are synthetic vectors justified individually; files added by d2b6f5ef/1caa412c have 0. Owner decision on redacting the hash-bound report required. S2 (LD12): nested ternaries at containmentMatrix.read.test.cjs:74 and containmentMatrix.write.test.cjs:112. S3 (reality vs plan): T2.21 S4 cells at (6a) for (e), (i) (never-skip junction), (g), (j), (o), (a), (b) absent; M3's named S4 (i) (6a) row missing; disclosure 7 understated. Behaviour verified: independent Codex P1 probe (10 install and 6 restore scenarios incl. junctions planted during evaluation) refused before any spawn or outside write at HEAD; base 0694026c evaluated nothing and spawned without a gate. Seam-timed race left one empty outside directory level, inside the plan's declared TOCTOU boundary. New suites green at HEAD, red on base source. M9: plan defect (LD16 dotdot check pre-empts RC12 (n)); M9+dotdot red. existsSync-for-lstat: observable unprivileged via a dangling junction at the destination (survives all suites); no code fix, row recommended. D4: test:node 1526/1495/2 fail (T13 (g), LD20) and bicameral pip pair fail identically on main ad94b9dd; five vscode timeouts pass alone; unmet but pre-existing, disclosed. Disclosures 1-4, 8, 9 accepted; 5 accepted as plan defect; 6 accepted with corrected reasoning; 7 rejected as stated. intent_lock VERIFIED; Razor 0 new on source; verify-ledger post-anchor clean; ledger-fork no fork (1115); governance-health 8/8; doc_integrity strict PASS; FX1026-FX1029 present. No push, dispatch, comment, merge or release by the Judge.
+
+---

@@ -1,29 +1,32 @@
 {
   "phase": "substantiate",
   "session_id": "2026-12-02T0315-a147ec",
-  "ts": "2026-12-02T20:53:05Z",
-  "verdict": "PASS",
-  "merkle_seal": "8496b11d6aeb24aa942036887254c9f28b97370d750c7396c74c1d3fe3ff562d",
-  "content_hash": "9aa0c2488c0e18fb0c61094f9c61f9419daa50d457aa05449a23f4dc9d49aca4",
-  "ledger_entry": 1084,
+  "ts": "2026-12-03T19:26:20Z",
+  "verdict": "FAIL",
+  "merkle_seal": "8fcd697f454dc3f23ef4012116780fd11d881bd928acc62aa2a1b9eac1f98e45",
+  "content_hash": "771cf72852959249d26aab968c859c3a99191f5d39f221cd5b88605d55db89d9",
+  "ledger_entry": 1098,
   "reality_check": {
-    "missing": [],
+    "missing": [
+      "T2.21 S4 (6a) cells (a), (b), (e), (g), (i), (j), (o)"
+    ],
     "unplanned": [],
-    "matches": 4
+    "matches": 5
   },
   "intent_lock_state": "verified",
   "boundary_scope": "structural",
-  "report_path": ".failsafe/governance/evidence/issue-463/SEAL-PR2-fix5.md",
-  "source_revision": "00338d3a35b67bbb521045705cbe8067eae62f0b",
-  "plan_sha256": "bee0c1790d85a1ed778951dce33e5abd85e86e285b4a641ad09424fc99b99ce8",
-  "entry_id": "c061ff42b797",
-  "sealed": true,
+  "report_path": ".failsafe/governance/evidence/issue-463/SEAL-PR2-fix6.md",
+  "source_revision": "1caa412cc22aabeac8db215be4286e777cdfaac9",
+  "plan_sha256": "6835d5f754a44e9a5ee89af6bd2d2a8febf2a13a97e936195409271f5f72147e",
+  "entry_id": "9dc34e2af7d9",
+  "abort_step": "4.6.14 publication_boundary_lint (owner identifier in AUDIT-PR2-PLAN-iter14.md line 78); Step 5 Razor LD12 (two nested ternaries in new tests); Step 3 reality audit (T2.21 S4 (6a) cells missing)",
+  "sealed": false,
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
-    "human_oversight": "pass",
-    "ts": "2026-12-02T20:53:05Z"
+    "human_oversight": "veto",
+    "ts": "2026-12-03T19:26:20Z"
   }
 }
