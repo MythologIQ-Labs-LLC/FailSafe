@@ -38736,3 +38736,30 @@ SHA256(content_hash + "|" + previous_hash)
 **Decision**: VETO of plan-680 iteration 6 (sha256 7446fc89...a0c6, audited at e9cf015f), fresh-context independent Judge. V1-V4 of #1064 closed. Reproduced from 8494bb1c: all 26 changed texts, manifests 3e5acd3b...d632 (23 rows) and b5df114b...6ece (26 rows); identity rule PASS with 35 added rows and simulated count 733, non-vacuous (new or duplicate finding in a modified file fails; pure line shift passes); claim search 4 negations only; outside-name search clean; new rewording claims evidence-backed. Ground V5: path note N in both PROVENANCE files states nothing else changed in the source/ and alt-signedout/ files, false at the planned head (failsafe_narration.py docstring, alt-signedout PROVENANCE and DESCRIPTION edits). Nit: plan line 410 says five negations, LD6 and measurement give four. Report: .failsafe/governance/evidence/issue-673/AUDIT-PLAN-iter6.md. Shadow Genome event recorded.
 
 ---
+
+### Entry #1066: GATE TRIBUNAL - plan-680-marketing-kit-manifest-correction (iteration 7) - PASS
+
+**Timestamp**: 2026-12-03T20:06:25Z
+**Phase**: AUDIT
+**Author**: Judge
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+**Verdict**: PASS
+
+**Content Hash**:
+```
+SHA256(.failsafe/governance/evidence/issue-673/AUDIT-PLAN-iter7.md, LF, CR stripped)
+= 11a951ee91c1af758b21bbd3bb97ceba3c0b1279dcb8d1f84bb3d0623d34c289
+```
+
+**Previous Hash**: `33442533979ea4ca3fc1fafe842ccfddfff1b4ca5ff9a93419b814917bb105e4` (Entry #1065 Chain Hash)
+
+**Chain Hash**:
+```
+SHA256(content_hash + "|" + previous_hash)
+= 83be75b300e3cc28e518ed505082f1a8ba05717b365c7a857f050ca00eef2b57
+```
+
+**Decision**: PASS of plan-680 iteration 7 (sha256 f4c463e3...157f, audited at 593e63e3), fresh-context independent Judge. V5 of #1065 closed: note N names exactly the 18 placeholder-only files (LD1 rows 5-22) and the three rig residual lines, and points to KIT-REMEDIATION-ITER7.md, committed in Phase 1 with an existence check. Reproduced from 8494bb1c: rows 3, 4, 24, 26 (af0ce0bb, 4cf147b0, 616e7621, 4115abec) and manifests 7b15e8a5...286c (23 rows) and ee2ff75f...9755 (26 rows). Own sentence-level truth pass over every inserted or rewritten published sentence: all true. Planned-tree searches: four negations, no outside names, three residual paths. Identity rule at simulated Phase 1 head: 733, on-main rule PASS, 35 added rows, control fails as required. Report: .failsafe/governance/evidence/issue-673/AUDIT-PLAN-iter7.md.
+
+---
