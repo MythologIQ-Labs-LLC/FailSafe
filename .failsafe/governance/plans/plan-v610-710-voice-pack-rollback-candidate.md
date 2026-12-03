@@ -1,5 +1,6 @@
 # Prospective FailSafe v6.1.0 Voice Pack trust-boundary plan (#710)
 
+**Superseded (2026-12-03):** registered natively by `plan-v610-736-voice-pack-custody-reconciliation.md` (iteration 1), which carries this write set and amends it.
 **Status:** PROPOSED SOURCE-SCOPE RECONCILIATION ONLY. This is not a native `/qor-plan` registration, native `/qor-audit` PASS, authorized implementation, substantiation, seal, merge or release approval.
 **Owner intent:** Harden the existing optional Voice Pack without retiring the shipped frozen Qor baseline, touching Claude's in-flight #695/#705/#339 work or changing published v6.0.13.
 **Change class:** Security/robustness candidate for a governed future v6.1.0 release. Native version applicability and Step 7.5/9.5.5 outcome remain unresolved under #705/#709.
