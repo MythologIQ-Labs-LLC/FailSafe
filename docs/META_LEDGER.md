@@ -39555,3 +39555,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE PASS for #463 PR-2 plan iteration 24 (post-seal Codex containment amendment, thread PRRT_kwDOQ-y_cs6_Xg5I) by a fresh-context independent Judge. C3 reproduced at a5de8d88 on the compiled tree with an independent script: TEMP at <ws>/..temp, ..temp/x, ..foo, ... and '.. ' each scan (ok true, 1 invoker call, 1 mkdtemp, findings.json under the workspace child during the run) while inner and .hidden refuse; the workspace tree is unchanged after every run because run() removes the folder in finally, so the plan's invoker, mkdtemp and refusal-code detectors are the right ones. The planned predicate was evaluated on all 25 win32 and 13 posix plan rows plus 35 extra rows (alternate separator, trailing dot/space and ADS names, 8.3, device and UNC paths, ASCII and non-ASCII case folding, root and empty-root edges): 0 misclassifications, no win32 result contains a forward slash. isWithinFolded has one caller (S7); the backup path does not use it. Fix and MC3a-MC3d simulated on the real run(): fix refuses (e1), (e2) with 0 invoker and 0 mkdtemp and scans (e3); MC3a scans (e1), (e2); MC3c refuses (e3) and the default case; MC3b and MC3d are caught only by the unit rows, as the plan states. Test placement under test:node is correct. Sweep: exactly 3 PR-2-added startsWith('..') lines; O-C3-1 and O-C3-2 are non-governed and fail-closed; 8 pre-existing main sites report-only (intentDecision.ts and Axiom2Enforcer.ts flagged for owner priority). Scope: one line, containment.ts stays 170; decision 9 and the quota failover unchanged. Owner dispositions P2-1 to P2-4 recorded as RECOMMENDED, PENDING EXPLICIT OWNER CONFIRMATION; alert #31 never called a false positive; #244 does not mention rate limiting (owner question). C4 evidence check is mechanically checkable. Checks at bea3ddab: plan lints rc 0 (plan_grep 18 WARNs identical to iteration 23), citation-parity rc 0, gate sidecars verify, verify-ledger post-anchor boundary 382 clean, ledger-fork rc 0, #1105 chain recomputes, publication boundary 724 with 0 findings in added files. Report-only: O-J1 (Node path.win32.relative Unicode fold behaviour verified on Node 24 only), O-J2 (folder-mounted volume spelling, pre-existing). Next: /qor-implement of iteration 24. Not claimed: implementation, CI, thread resolution, alert disposition, merge.
 
 ---
+
+### Entry #1107: IMPLEMENT - plan-v610-463-pr2-embedded-consumption (iteration 24, C3); not sealed
+
+**Timestamp**: 2026-12-03T21:57:01Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 24, sha256 69f4b88832a9d7d3bbfd419d891fb1462259b93aba567e2fb9ff5b198e36ae7f)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-iter24-C3.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/implement.json`
+
+**Content Hash**: `04400cbfc5dc1bc6c9bea97051790e8219ad65fda00015aea30594780da996f6`
+**Previous Hash**: `857c194843b7a78df156e638b0db5b3b5fc8fd3ddc6a2172ce2d4410b19044d7`
+**Chain Hash (Merkle seal)**: `3e08c7dce22b24ed2cb44862b6cd97630404b4389c05aaab167e6b895900f746`
+
+**Decision**: IMPLEMENT record for #463 PR-2 plan iteration 24 (audit PASS #1106), C3 only (Codex P1, component-aware isWithinFolded). Step 5.5: verdict_reconcile 0 findings; intent_lock LOCKED and VERIFIED (plan 69f4b888, audit 2ffca2e5, head b9f0b2ae). Commit 8029c39c (tests first): T2.18 (d) isWithinFolded matrix W1-W25 / P1-P13 built from the fixture root, (e1) (e2) TEMP at <ws>/..temp and <ws>/..temp/x refuse temp-inside-workspace with 0 invoker and 0 mkdtempSync calls (RC97), (e3) sibling scans; red on unchanged source: W7 W8 W9 W14 W16 W18 W20 W23, (e1), (e2). Commit 00df75f9: one line of containment.ts (170 lines, cap 170); green. Mutations MC3a-MC3d each fail their named rows (MC3c also fails the T2.18 parse-error case, disclosed); file restored byte-identical. Scratch reproduction at the head: ..temp, ..temp/x, ..foo, ..., '.. ' all refuse. test:node 1546 (1511 pass, 0 fail, 35 skipped); lint 0 errors; boundary 724, 0 added. Not a seal, merge or release.
+
+---
