@@ -1,0 +1,9 @@
+{
+  "session": "2026-12-03T1705-beec03",
+  "plan_path": ".failsafe/governance/plans/plan-699-ssdf-governance-emit.md",
+  "plan_hash": "2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31",
+  "audit_path": ".agent/staging/AUDIT_REPORT.md",
+  "audit_hash": "4eddea530ac618cb782b58fa71614d142944bec0ab0fe5875919c350241825f8",
+  "head_commit": "3ebd06cb9d5d069b77fe17fb0c2710cc72179170",
+  "captured_ts": "2026-12-03T18:02:34.045003Z"
+}
