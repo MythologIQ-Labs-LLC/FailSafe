@@ -3154,3 +3154,29 @@ For security verifiers, accept a check only when a mutation that deletes it make
 ### Remediation
 
 Iteration 2 (PASS #931) adds isolated attacks for every surviving check. The auditor's own 32 mutations are now all caught. The only survivor is the token `granted` check, which `openssl ts -verify` already makes impossible to exercise; it is documented as defense in depth.
+
+## SG Event 2026-12-03: Media-kit qualification plan that sampled a variable-frame-rate capture at a fixed rate and checked only part of the provenance text (plan-680 iter 1, ledger #969)
+
+**Date**: 2026-12-03
+**Verdict ID**: Entry #969 - GATE TRIBUNAL - VETO (session `2026-12-03T0325-3a18dd`)
+**Failure Mode**: COVERAGE_GAP
+
+### What Failed
+
+The plan's manifest arithmetic was exact, but its privacy and provenance checks did not cover the whole shipped package:
+- the console capture is variable frame rate (67 frames in bursts), and a fixed 1 fps review skips most of its frames;
+- the identifier scan covered 102 of 104 added files and left out an identifier class already quoted in committed text;
+- the provenance cross-check read only one digest table, missing a wrong abbreviated digest in two PROVENANCE files.
+The plan also left the seal-time version behaviour of its change class undeclared, bypassed an advisory gate without recording the override, and claimed a conflict-free reconciliation that its own commit had broken.
+
+### Why It Failed
+
+Sampling densities were chosen from nominal frame rates rather than the decoded frame list. Scan scope was taken from the manifest rather than the branch diff. The cross-check followed the stale-digest grep, which only finds full-length digests already known to be wrong.
+
+### Pattern to Avoid
+
+For a media privacy review, enumerate decoded frames first (`ffprobe` packet list) and review every distinct frame of any variable-frame-rate source. Scope byte scans to the branch diff, not to a manifest. Check every full and abbreviated digest cited in prose against the bytes. Declare the change class's version behaviour, and record every gate override.
+
+### Remediation
+
+Pending: Governor amends the plan per AUDIT-PR680-PLAN-iter1.md grounds V1 to V7 and re-runs /qor-audit.
