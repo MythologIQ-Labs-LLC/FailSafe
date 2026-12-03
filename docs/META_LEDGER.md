@@ -39412,3 +39412,27 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENTATION ADDENDUM for #463 PR-2 plan iteration 22, answering SUBSTANTIATE VETO #1098 grounds S2 and S3 (S1 is answered by the iteration-14 redaction and the #1087-#1098 re-chain, REDACTION-PR2-iter14.md). Step 5.5: the intent lock was re-captured after the S1 history rewrite (head 0694026c became 0a57d07f; plan 6835d5f7 and audit 4929bd41 unchanged; new head e202986f; VERIFIED); verdict_reconcile 0 findings. Commit 6f47cc68 (test-only): S2 replaces the two nested ternaries in the T2.21 matrix files with a shared UNSAFE lookup; S3 adds the missing S4 (6a) cells (a), (b), (e) file and junction, (f), (g), (i), (j), (o) and the S3 (6a) file cells (a), (e), (f), plus an unprivileged dangling-junction-at-destination row (RC30). Mutations: M3 turns S4 (i) (6a) RC38 into RC40 as named, existsSync-for-lstat turns the dangling-junction row red (10 rows), M1/M2/M13 redden the new (g), (j), (o) cells. Disclosure 7 corrected. test:node 1539 (1503 pass, 2 fail pre-existing T13 (g) and LD20, 34 skipped); lint 0 errors. Not a seal, merge or release.
 
 ---
+
+### Entry #1100: SESSION SEAL - plan-v610-463-pr2-embedded-consumption (iteration 22), authorized and contained write paths
+
+**Timestamp**: 2026-12-03T20:06:21Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Entry ID**: `90292c2a970e`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD be39468793f1437725173f5d5a88d00c8eeca98c, against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 22, sha256 6835d5f754a44e9a5ee89af6bd2d2a8febf2a13a97e936195409271f5f72147e; audit PASS L3 #1096; implement #1097 and addendum #1099; prior seal VETO #1098)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2-fix7.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict PASS, sealed true)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1, RV.1.2
+**Feature Inventory**: Total: 821 / verified: 781 / unverified: 0 / n/a: 40
+**Newly unverified**: none
+
+**Content Hash**: `9e8eddc20bde1c1794ca36677c3b4471c7ee32d9e14e348b8f9ae2df6fc4f9ca`
+**Previous Hash**: `b979eee053d06b530d1c0c52c032188f6f5c86b3a99332abcc6c953361202d2f`
+**Chain Hash (Merkle seal)**: `c6871c1cb0f20f65a26133b80db82d1bccd010baebaac64e5a42772d38142165`
+
+**Decision**: SESSION SEAL for #463 PR-2 plan iteration 22 (Codex P1 backup-authorization remediation) by the fresh-context independent Judge of VETO #1098. S1 closed: no commit, tree diff or message in 58a11e2d..HEAD adds the operator's profile path; the account-name file set equals main; the 27 rewritten commits differ from their originals only in line 78 of AUDIT-PR2-PLAN-iter14.md (and two AUDIT_REPORT copies), now placeholders; #1087-#1099 recompute from #1086 with report hashes matching; old-hash citations in hash-bound and HMAC-bound records left unchanged with the note's mapping (accepted, LEDGER-RECHAIN-R2 precedent). S2 closed: nested ternaries replaced by a lookup; touched .cjs tests have no new Razor finding. S3 closed: S4 (6a) (e), (i) junction cells execute unprivileged; (g), (j), (o), (f) and S3 (6a) (f) added; M3's named S4 (i) (6a) row exists and turns red; M1, M2, M13, M4 and existsSync-for-lstat each turn their new rows red. Intent lock VERIFIED, re-captured at e202986f on the unchanged plan 6835d5f7 and audit 4929bd41 (disclosed). Publication boundary 724 vs 698: 26 deltas, all synthetic examples, placeholders or the VETO report's quotation of them, justified individually; 0 in files the implementation and addendum added. Gate at be394687: compile 0; lint 0 errors 137 warnings; test:node 1539 tests 1503 pass 2 fail 34 skipped (T13 (g), LD20 fail identically on main; D4 unmet, pre-existing, disclosed); PR-2 suites 0 fail; vscode-test not re-run (test-only node changes since #1098); runner-coverage PASS 791; integration-contracts 91/91; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health 8/8; doc_integrity strict PASS; skill_admission ADMITTED; gate_skill_matrix 0 broken; substantiate_gates 10 ordered; secret_scanner, procedural_fidelity, merge_velocity rc 0; data_api_acl SKIP; install_drift OK; skill_size_budget WARN; feature_index_verify rc 0. Owner items: N59 and merge GO (MERGE-ADMISSION.md). SKIP: version bump, CHANGELOG stamp, tag, dist_compile, session rotation (branch seal). Not claimed: exact-head CI, Codex thread disposition, merge, release, signing.
+
+---
