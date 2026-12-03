@@ -16,6 +16,16 @@ const piperOf = (dir: string): string =>
   fs.readFileSync(path.join(dir, 'piper', 'piper.min.js'), 'utf8');
 const MANIFEST = 'voice-pack.manifest.json';
 
+/** P2/N23: while the original lives at `side`, the replacement cannot share its identity. */
+function assertDistinct(replacement: string, side: string, recorded?: { dev: bigint; ino: bigint }): void {
+  const now = fs.lstatSync(replacement, { bigint: true });
+  if (recorded) {
+    assert.ok(now.dev !== recorded.dev || now.ino !== recorded.ino, 'replacement shares the recorded staging identity');
+  }
+  const kept = fs.lstatSync(side, { bigint: true });
+  assert.ok(now.dev !== kept.dev || now.ino !== kept.ino, 'replacement shares the side identity');
+}
+
 /** Fire `substitute` once, at the exact manifest read, then read whatever is there. */
 function onManifestRead(manifest: string, substitute: () => string | undefined): VoiceSwapOps {
   let fired = false;
@@ -29,8 +39,10 @@ function onManifestRead(manifest: string, substitute: () => string | undefined):
 suite('voice-pack transaction custody #736 (substitution)', () => {
   test('TC3 a directory substituted at the staging path survives failure cleanup', () => fixture(root => {
     const staging = createOwnedChildDir(path.join(root, 'stage'));
-    fs.rmdirSync(staging.path);
+    const side = path.join(root, 'stage-original-side');
+    fs.renameSync(staging.path, side);
     const file = sentinel(staging.path);
+    assertDistinct(staging.path, side, staging);
     const original = new Error('sha256 mismatch: injected');
     const result = preserveVoiceInstallFailure(staging, original);
     assert.ok(result instanceof AggregateError);
@@ -40,9 +52,11 @@ suite('voice-pack transaction custody #736 (substitution)', () => {
 
   test('TC4 a link substituted at the staging path and its target both survive', () => fixture(root => {
     const staging = createOwnedChildDir(path.join(root, 'stage'));
-    fs.rmdirSync(staging.path);
+    const side = path.join(root, 'stage-original-side');
+    fs.renameSync(staging.path, side);
     const file = sentinel(path.join(root, 'target'));
     linkDirectory(path.join(root, 'target'), staging.path);
+    assertDistinct(staging.path, side, staging);
     assert.ok(preserveVoiceInstallFailure(staging, new Error('x')) instanceof AggregateError);
     assert.equal(fs.lstatSync(staging.path).isSymbolicLink(), true);
     assert.equal(fs.readFileSync(file, 'utf8'), 'FOREIGN');

@@ -25,6 +25,12 @@ function stubPack(checksum?: string): void {
 }
 const stagings = (): string[] => fs.readdirSync(temp.root).filter(name => name.startsWith(PREFIX));
 const stagingPath = (): string => path.join(temp.root, stagings()[0]);
+/** P2: while the original lives at `side`, the replacement cannot share its identity. */
+function assertDistinct(replacement: string, side: string): void {
+  const now = fs.lstatSync(replacement, { bigint: true });
+  const kept = fs.lstatSync(side, { bigint: true });
+  assert.ok(now.dev !== kept.dev || now.ino !== kept.ino, 'replacement shares the side identity');
+}
 const install = (extra: object = {}) =>
   installVoicePack({ globalStoragePath: fixture.globalStoragePath, version: '5.2.0', ...extra });
 async function assertValidPack(): Promise<void> {
@@ -84,10 +90,12 @@ suite('voice-pack installer custody #736', () => {
     const onProgress = (evt: InstallProgressEvent) => {
       if (evt.phase !== 'install' || evt.status !== 'success') return;
       foreign = stagingPath();
-      fs.rmSync(foreign, { recursive: true, force: true });
+      fs.renameSync(foreign, path.join(temp.root, 'side-original-staging'));
       sentinel(foreign);
     };
     assert.equal((await install({ output: rec.output, onProgress })).ok, true);
+    // Checked here, not in onProgress: the installer swallows callback errors after the commit.
+    assertDistinct(foreign, path.join(temp.root, 'side-original-staging'));
     assert.ok(rec.lines.some(line => line.includes(foreign)), rec.lines.join('\n'));
     assert.equal(fs.readFileSync(path.join(foreign, 'sentinel.txt'), 'utf8'), 'FOREIGN');
   });
@@ -98,8 +106,9 @@ suite('voice-pack installer custody #736', () => {
     const pending = install();
     await hold.reached;
     const foreign = stagingPath();
-    fs.rmSync(foreign, { recursive: true, force: true });
+    fs.renameSync(foreign, path.join(temp.root, 'side-original-staging'));
     sentinel(foreign);
+    assertDistinct(foreign, path.join(temp.root, 'side-original-staging'));
     hold.release();
     await assert.rejects(pending, (error: unknown) => {
       assert.ok(error instanceof AggregateError);

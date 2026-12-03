@@ -38751,3 +38751,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: GATE PASS on the iteration-6 post-seal amendment by an independent non-author Judge (Option B; reviewer continuity from iterations 4-5 disclosed). P1: the plan diff from c091166c removes only the iteration number and the Phase 2 cross-reference line, now "Implements LD2-LD4."; no semantic change; LD1-LD15 remain bullets under the Locked decisions heading and plan_grep_lint truth-checks 20 citations. The iteration-5 parity failure (declared 1, orphan line 154) was reproduced and citation-parity now exits 0; declared 0 for this plan is acceptable because its LDs are visible to plan_grep_lint, and the parity regex not counting bullet LDs is a pre-existing tool gap (N25). P2: the remove-then-recreate defect in TC3, TC4, TC15 and TC16 is confirmed; a sweep of every rm, rmdir, rename, unlink, mkdir, symlink and sentinel site in the voice-pack tests found no other identity-based case; the side paths (side-original-staging, stage-original-side) do not match the failsafe-voice-pack-staging- filter and sit in per-test roots; the tests keep their claims with the original alive. No production diff. Notes N23 (also compare against the recorded staging identity), N24 (Windows rename of fresh files in TC15), N25. doc_integrity strict passes. No plan, source or test edit, push, GitHub write, download or key.
 
 ---
+
+
+### Entry #1068: IMPLEMENT - plan-v610-736-voice-pack-custody-reconciliation (iteration 6, Phase 5 post-seal, test-only); not sealed
+
+**Timestamp**: 2026-12-03T19:51:34Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-03T1654-ce3125`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-736-voice-pack-custody-reconciliation.md` (iteration 6, sha256 b2b2a0f7af600505aac7e9f96e5463bb6a5d7a28624713fb280c1ae591a69c00)
+**Report**: `.failsafe/governance/evidence/issue-736/IMPLEMENTATION-iter6.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1654-ce3125/implement.json`
+
+**Content Hash**: `986073c1400f5f98c9e623eeeb461c980511bacee71426e8197f58606df5503b`
+**Previous Hash**: `d855557354223e031c05a3f1ec61757705a4bf2270f8851fed4be50b0f3ec538`
+**Chain Hash (Merkle seal)**: `74eab52048b558d588753507624fad28f5a977cf18e0d9333413352f849aca58`
+
+**Decision**: IMPLEMENT addendum for plan iteration 6 Phase 5 (audit PASS #1067). Test-only P2 fix: TC3 and TC4 (transactional-swap-substitution) and TC15 and TC16 (voice-pack-install-custody) rename the original staging directory aside instead of removing it, and assert that the replacement's bigint dev/ino differs from the side directory's; TC3 and TC4 also differ from the recorded staging identity (N23). TC15's assertion runs after install resolves because post-commit callback errors are swallowed by design. Red: the new assertions with the old fixtures fail 4/4; green 4/4; M10 (side rename dropped) 4/4 red; M11 (replacement with the recorded identity) TC3 red. No inode reuse on this NTFS host (0/2000). D2: git diff c091166c -- FailSafe/extension/src/voice-pack is empty. D3 focused Windows mocha 5 runs, each 125 passing 1 pending; TC3/TC4/TC15/TC16 30 repeats, 0 failures (N24, no retry needed); test:citation-parity rc 0. No workflow file changed. Local commit only. Not a seal, merge or release.
+
+---

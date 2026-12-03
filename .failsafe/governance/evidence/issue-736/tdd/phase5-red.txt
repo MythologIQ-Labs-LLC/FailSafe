@@ -1,0 +1,52 @@
+# Phase 5 red: new identity assertions with the pre-Phase-5 remove-then-recreate fixtures (before the side rename)
+
+
+  voice-pack transaction custody #736 (substitution)
+    1) TC3 a directory substituted at the staging path survives failure cleanup
+    2) TC4 a link substituted at the staging path and its target both survive
+
+  voice-pack installer custody #736
+    3) TC15 a foreign staging directory after the swap is a warning, not a deletion
+    4) TC16 staging replaced during the held download survives the checksum failure
+
+
+  0 passing (136ms)
+  4 failing
+
+  1) voice-pack transaction custody #736 (substitution)
+       TC3 a directory substituted at the staging path survives failure cleanup:
+     Error: ENOENT: no such file or directory, lstat '<home>\AppData\Local\Temp\failsafe-710-swap-hgWjyb\stage-original-side'
+      at Object.lstatSync (node:fs:1771:25)
+      at assertDistinct (out\test\voice-pack\transactional-swap-substitution.test.js:50:21)
+      at <worktree>\FailSafe\extension\out\test\voice-pack\transactional-swap-substitution.test.js:73:9
+      at fixture (out\test\voice-pack\transactional-swap-fixture.js:54:9)
+      at Context.<anonymous> (out\test\voice-pack\transactional-swap-substitution.test.js:69:133)
+      at process.processImmediate (node:internal/timers:534:21)
+
+  2) voice-pack transaction custody #736 (substitution)
+       TC4 a link substituted at the staging path and its target both survive:
+     Error: ENOENT: no such file or directory, lstat '<home>\AppData\Local\Temp\failsafe-710-swap-uUXFMk\stage-original-side'
+      at Object.lstatSync (node:fs:1771:25)
+      at assertDistinct (out\test\voice-pack\transactional-swap-substitution.test.js:50:21)
+      at <worktree>\FailSafe\extension\out\test\voice-pack\transactional-swap-substitution.test.js:85:9
+      at fixture (out\test\voice-pack\transactional-swap-fixture.js:54:9)
+      at Context.<anonymous> (out\test\voice-pack\transactional-swap-substitution.test.js:80:131)
+      at process.processImmediate (node:internal/timers:534:21)
+
+  3) voice-pack installer custody #736
+       TC15 a foreign staging directory after the swap is a warning, not a deletion:
+     Error: ENOENT: no such file or directory, lstat '<home>\AppData\Local\Temp\failsafe-voice-tmp-s3eNOn\side-original-staging'
+      at Object.lstatSync (node:fs:1771:25)
+      at assertDistinct (out\test\extension\voice-pack-install-custody.test.js:60:21)
+      at Context.<anonymous> (out\test\extension\voice-pack-install-custody.test.js:124:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+  4) voice-pack installer custody #736
+       TC16 staging replaced during the held download survives the checksum failure:
+     Error: ENOENT: no such file or directory, lstat '<home>\AppData\Local\Temp\failsafe-voice-tmp-vSDNMa\side-original-staging'
+      at Object.lstatSync (node:fs:1771:25)
+      at assertDistinct (out\test\extension\voice-pack-install-custody.test.js:60:21)
+      at Context.<anonymous> (out\test\extension\voice-pack-install-custody.test.js:136:9)
+
+
+
