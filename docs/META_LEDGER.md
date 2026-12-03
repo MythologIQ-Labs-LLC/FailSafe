@@ -38731,3 +38731,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: PLAN iteration 6, a minimal post-seal amendment for two merge blockers. It adds Phase 5 and changes no LD, production file, merge blob or owner item. P1 (CI): `npm run test:citation-parity` failed because the Phase 2 Changes cross-reference began `LD2-LD4.` outside the Locked Decisions region, and the structure check reads a line-start `LD<n>-` as an LD. It now reads `Implements LD2-LD4.` with no semantic change. LD1-LD15 are all bullets in the one `## Locked decisions and evidence` region that plan_grep_lint scans (16 file:line citations; the same 20 WARN set as iteration 5). The structure check passes locally. P2 (Codex review on c091166c, transactional-swap-substitution.test.ts TC3): removing the empty staging directory and recreating it lets a filesystem that recycles inodes reuse the dev/ino, so the replacement looks held and is deleted (reviewer: 30/30). The fix is test-only. Every remove-then-recreate substitution fixture (TC3 and TC4 in the substitution test, TC15 and TC16 in the installer custody test) renames the original aside, keeps it alive, and asserts that the replacement's bigint identity differs. TC2, TC5, TC6, TC8, TC9, TC19 and TC20 were swept and are not affected. The iteration-6 changes need audit, implementation and a new seal before merge. No source edit, push or GitHub write.
 
 ---
+
+### Entry #1067: GATE TRIBUNAL - plan-v610-736-voice-pack-custody-reconciliation (iteration 6, post-seal amendment) PASS
+
+**Timestamp**: 2026-12-03T19:45:00Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T1654-ce3125`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-736-voice-pack-custody-reconciliation.md` (iteration 6, sha256 b2b2a0f7af600505aac7e9f96e5463bb6a5d7a28624713fb280c1ae591a69c00; plan gate plan-iter7.json = plan.json), HEAD c00ad38e on sealed c091166c (seal #1065)
+**Report**: `.failsafe/governance/evidence/issue-736/AUDIT-PLAN-iter6.md` (copied to `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1654-ce3125/audit.json` (audit-iter6, verdict PASS, ai_provenance human_oversight pass)
+
+**Content Hash**: `2e8153c5ffc8a31a9133854283772f96a05b041be0201a93b30f6428b4991c41`
+**Previous Hash**: `12b30e547836583a4bd4c051fed0329899f7d732c4b871b93bcac13ab64efc6a`
+**Chain Hash (Merkle seal)**: `d855557354223e031c05a3f1ec61757705a4bf2270f8851fed4be50b0f3ec538`
+
+**Decision**: GATE PASS on the iteration-6 post-seal amendment by an independent non-author Judge (Option B; reviewer continuity from iterations 4-5 disclosed). P1: the plan diff from c091166c removes only the iteration number and the Phase 2 cross-reference line, now "Implements LD2-LD4."; no semantic change; LD1-LD15 remain bullets under the Locked decisions heading and plan_grep_lint truth-checks 20 citations. The iteration-5 parity failure (declared 1, orphan line 154) was reproduced and citation-parity now exits 0; declared 0 for this plan is acceptable because its LDs are visible to plan_grep_lint, and the parity regex not counting bullet LDs is a pre-existing tool gap (N25). P2: the remove-then-recreate defect in TC3, TC4, TC15 and TC16 is confirmed; a sweep of every rm, rmdir, rename, unlink, mkdir, symlink and sentinel site in the voice-pack tests found no other identity-based case; the side paths (side-original-staging, stage-original-side) do not match the failsafe-voice-pack-staging- filter and sit in per-test roots; the tests keep their claims with the original alive. No production diff. Notes N23 (also compare against the recorded staging identity), N24 (Windows rename of fresh files in TC15), N25. doc_integrity strict passes. No plan, source or test edit, push, GitHub write, download or key.
+
+---
