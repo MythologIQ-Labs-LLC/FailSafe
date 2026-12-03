@@ -1,22 +1,22 @@
 {
   "phase": "substantiate",
   "session_id": "2026-12-02T0315-a147ec",
-  "ts": "2026-12-03T21:04:34Z",
+  "ts": "2026-12-03T22:10:14Z",
   "verdict": "PASS",
-  "merkle_seal": "7f7c14a762645eddb394d6c4c6ad8eba62d88acecd5dc2acdaf84f089a7b98da",
-  "content_hash": "465ca1f3a7b830e6c987c32fff33d09ae721ff142a34b9a277b481a32a40f1a8",
-  "ledger_entry": 1104,
+  "merkle_seal": "f0c4fda9eac6d9de926e1208d095cec216454df816971cc5590aeabba7c8dae7",
+  "content_hash": "bc7c2b0f5ad7f8a8e7ef66cd4ecd0a93423e0c083ef28c041e4e96f9f0143f5c",
+  "ledger_entry": 1108,
   "reality_check": {
     "missing": [],
     "unplanned": [],
-    "matches": 6
+    "matches": 2
   },
   "intent_lock_state": "verified",
   "boundary_scope": "structural",
-  "report_path": ".failsafe/governance/evidence/issue-463/SEAL-PR2-iter23.md",
-  "source_revision": "845b5944a7e10f0a4e77e1e2045ce07d8d276cd9",
-  "plan_sha256": "9893a4ec0b4abc82c492a35a1eaeb2dd5a1f15e3e1dfe38934b7c4ab468a313c",
-  "entry_id": "3a9ee328cf99",
+  "report_path": ".failsafe/governance/evidence/issue-463/SEAL-PR2-iter24.md",
+  "source_revision": "ddfd6d188624dca6e46935630629b86b9a3c6ca5",
+  "plan_sha256": "69f4b88832a9d7d3bbfd419d891fb1462259b93aba567e2fb9ff5b198e36ae7f",
+  "entry_id": "le_6907df5145a5794c",
   "sealed": true,
   "ai_provenance": {
     "system": "Qor-logic",
@@ -24,6 +24,6 @@
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "pass",
-    "ts": "2026-12-03T21:04:34Z"
+    "ts": "2026-12-03T22:11:16Z"
   }
 }

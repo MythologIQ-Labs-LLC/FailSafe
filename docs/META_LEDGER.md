@@ -39574,3 +39574,27 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for #463 PR-2 plan iteration 24 (audit PASS #1106), C3 only (Codex P1, component-aware isWithinFolded). Step 5.5: verdict_reconcile 0 findings; intent_lock LOCKED and VERIFIED (plan 69f4b888, audit 2ffca2e5, head b9f0b2ae). Commit 8029c39c (tests first): T2.18 (d) isWithinFolded matrix W1-W25 / P1-P13 built from the fixture root, (e1) (e2) TEMP at <ws>/..temp and <ws>/..temp/x refuse temp-inside-workspace with 0 invoker and 0 mkdtempSync calls (RC97), (e3) sibling scans; red on unchanged source: W7 W8 W9 W14 W16 W18 W20 W23, (e1), (e2). Commit 00df75f9: one line of containment.ts (170 lines, cap 170); green. Mutations MC3a-MC3d each fail their named rows (MC3c also fails the T2.18 parse-error case, disclosed); file restored byte-identical. Scratch reproduction at the head: ..temp, ..temp/x, ..foo, ..., '.. ' all refuse. test:node 1546 (1511 pass, 0 fail, 35 skipped); lint 0 errors; boundary 724, 0 added. Not a seal, merge or release.
 
 ---
+
+### Entry #1108: SESSION SEAL - plan-v610-463-pr2-embedded-consumption (iteration 24), post-seal Codex containment amendment
+
+**Timestamp**: 2026-12-03T22:10:14Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Entry ID**: `le_6907df5145a5794c`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD ddfd6d188624dca6e46935630629b86b9a3c6ca5, against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 24, sha256 69f4b88832a9d7d3bbfd419d891fb1462259b93aba567e2fb9ff5b198e36ae7f; PLAN #1105; audit PASS L3 #1106; implement #1107; prior seal #1104 at a5de8d88)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2-iter24.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict PASS, sealed true; copy substantiate-iter10.json)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1, RV.1.2
+**Feature Inventory**: Total: 821 / verified: 781 / unverified: 0 / n/a: 40
+**Newly unverified**: none
+
+**Content Hash**: `bc7c2b0f5ad7f8a8e7ef66cd4ecd0a93423e0c083ef28c041e4e96f9f0143f5c`
+**Previous Hash**: `3e08c7dce22b24ed2cb44862b6cd97630404b4389c05aaab167e6b895900f746`
+**Chain Hash (Merkle seal)**: `f0c4fda9eac6d9de926e1208d095cec216454df816971cc5590aeabba7c8dae7`
+
+**Decision**: SESSION SEAL for #463 PR-2 plan iteration 24 by a fresh-context independent Judge. git diff a5de8d88..ddfd6d18 changes exactly two files under FailSafe/: one line of containment.ts isWithinFolded (component-aware: rel is '', or not '..', not starting with '..' plus path.sep and not absolute; 170 lines) and the T2.18 (d), (e1)-(e3) additions in secretScannerOutput.test.cjs; no other source, no workflow, no scripts; publication block (decision 9) and quota failover (decision 20) unchanged. Red reproduced on the unchanged source: (d) W7 W8 W9 W14 W16 W18 W20 W23, (e1), (e2); green at 00df75f9. Judge mutations: MC3a 5 failures as red; MC3c (d) W3 W4 W5 W6 W15 W17 W22 W25, (e3), T2.18 first and parse-error cases; file restored byte-identical. Bypass reproduction at the head (TEMP at <ws>/..temp, ..temp/x, ..foo, ..., '.. '): all refuse temp-inside-workspace, 0 invoker calls, 0 mkdtemp. C4 evidence check for thread PRRT_kwDOQ-y_cs6-1TrF: PASS (T2.16 25/25, T2.17 30 + 1 EPERM skip, T2.21 write 72 + 16 and read 41 + 6 EPERM-only skips; backup written only by writePlannedBackup after planBackup and authorizeWrites skill-backup; backup path uses checkContained, never isWithinFolded). test:node 1546 (1511 pass, 0 fail, 35 skipped); compile 0; lint 0 errors; citation-parity rc 0; intent lock VERIFIED; verdict_reconcile 0 findings; #1104-#1107 recompute; governance-health 8/8; verify-ledger post-anchor boundary 382 clean; ledger-fork rc 0; boundary 724, 0 findings in added files; no owner identifier or local path in unpushed content or messages; origin/main ad94b9dd. Owner dispositions P2-1 to P2-4 RECOMMENDED, PENDING EXPLICIT OWNER CONFIRMATION; alert #31 not a false positive, not dismissed; #244 tracking question carried to MERGE-ADMISSION; owner notes O-J1, O-J2, intentDecision.ts:103, Axiom2Enforcer.ts:58/68. Not claimed: CI, thread resolution, alert disposition, merge, release.
+
+---
