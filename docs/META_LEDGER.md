@@ -36958,3 +36958,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: VETO by a fresh-context independent Judge (Option B). Iteration 2 closes #978 V1-V4 and the closures reproduce: real-Git re-probe of the 1ce100c4 push versus the LD4 push gives baseline red for G3 (moved tip published), G5 (competing base-SHA branch fast-forwarded) and G8 (annotated tag published), G12 fail-closed on both, module green on all four, matching the plan table; merge-tree at eb7325e6 conflicts in exactly the five record files the plan lists (main AUDIT_REPORT.md equals issue-682/AUDIT-PLAN-iter2.md); test sizes and runGovernedCommitFlow 46 re-measure; LD5 full-name compare matches observed ls-remote tail matching (G16); LD1-LD12 otherwise unchanged; O1-O3 fenced and the chat directive does not answer them. Grounds: V1 coverage-gap, the new FAILSAFE_PUBLICATION_BASELINE / guardUnderTest / baselineGuard switch, which replaces the guard with the old branch-name push, has no stated restriction to src/test and no test that production source or dist/extension/main.js never references it (structurally unreachable today: VSIX ships the esbuild bundle and excludes src and out); V2 coverage-gap, the F2 allowlist strips -c core.fsmonitor and filter.<driver>.(clean|process|required) with any value, so a pre-consent program-running value would pass; only the blanking values (fsmonitor=false, clean= and process= empty, required=false) for run-named drivers may be stripped; the blanking options themselves are acceptable before consent. Notes: G16(a) needs update-ref -d in the bare remote (receive.denyDeleteCurrent); name the process-local baseline command. Lints rc 0 (ci_coverage semgrep WARN); verify-ledger post-anchor clean. Shadow Genome Failure Entry #339 (branch-local). Next: Governor amends the plan and re-runs /qor-audit. No source or plan edit, push or GitHub write.
 
 ---
+
+### Entry #981: PLAN - plan-723-publication-scope (iteration 3)
+
+**Timestamp**: 2026-12-03T17:31:34Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 3, sha256 7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4; supersedes iteration 2 b16722aea2d10a0e9e26cfa7079bbae2ca285023ea5e5007913dcba72ec910b5, preserved at `.failsafe/governance/evidence/issue-723/plan-iter2.md`)
+**Answers**: Entry #980 GATE TRIBUNAL VETO (`.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter2.md`)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/plan.json` (plan-iter3.json)
+
+**Content Hash**: `7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4`
+**Previous Hash**: `a89df4be013f725588827b91716ebe56ffc8555659842f164dbb572c8c127a7e`
+**Chain Hash (Merkle seal)**: `5dff2319d50c096c3a6bb85a9f0b264fb142804dd896a7f475d27e75b94ea2d5`
+
+**Decision**: Plan-text amendment; LD1-LD12 and the #978 closures stand. V1: new LD13 - only src/test/** may define or read FAILSAFE_PUBLICATION_BASELINE, guardUnderTest or baselineGuard; governedCommit.ts and governedCommitFlow.ts import the guard statically; governedCommitPublication.ts reads no process.env. Enforced by publicationBaselineIsolation.test.cjs under test:node: I1 non-test src, I2 built dist/extension/main.js (missing bundle fails), I3 static wiring, with red proofs I4-I6 on temp copies (name inserted into a production file, into the bundle, dynamic require). Each guard suite asserts which implementation the selector returned. V2: F2 strips only core.fsmonitor=false and filter.<d>.clean=, process=, required=false for drivers named by the same run's config --get-regexp output; any other -c before consent is a violation; F8 proves the matcher rejects core.fsmonitor=<program>, filter clean commands, unnamed drivers, other -c keys and remote show. N1: G16(a) deletes the base with update-ref -d in the bare repository. N2: the baseline run is plain Mocha with a one-process VAR=value prefix, never vscode-test, no environment change. Boundary-regression table added. Next: /qor-audit iteration 3. No source edit, push or GitHub write.
+
+---

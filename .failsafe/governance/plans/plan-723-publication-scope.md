@@ -1,6 +1,6 @@
 # Plan: #723 governed commit publication scope (exact-base, immutable-SHA, create-only)
 
-**iteration**: 2 (supersedes iteration 1, sha256 5386a2f5100ec21b7cc584963cfbf2199c417cd53f1871d207c1ffb3cd47a472, preserved at `.failsafe/governance/evidence/issue-723/plan-iter1.md`; answers audit #978 VETO V1-V4 and notes N1, N3-N6 in `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter1.md`; LD1-LD12 stand)
+**iteration**: 3 (supersedes iteration 2, sha256 b16722aea2d10a0e9e26cfa7079bbae2ca285023ea5e5007913dcba72ec910b5, preserved at `.failsafe/governance/evidence/issue-723/plan-iter2.md`; iteration 1 at `.failsafe/governance/evidence/issue-723/plan-iter1.md`. Answers audit #980 VETO V1-V2 and notes N1-N2 in `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter2.md`; audit #978 grounds stay closed; LD1-LD12 stand, LD13 added)
 
 **change_class**: feature
 
@@ -60,6 +60,7 @@ Design dialogue record: the governing design is the owner's 2026-11-29 PR #723 c
 - **LD10 refusal preserves work.** After the commit, any refusal returns `committed` (before push) or `pushed` (after push) with a warning and the bound `commitSha`. No reset, unstage, branch deletion or remote deletion.
 - **LD11 scope is a value.** `PublicationScope` is an immutable record created before consent and passed unchanged to `commitPushOpenPr`; `commitPushOpenPr` re-validates every field (full 40/64-hex names, `check-ref-format`, `base !== branch`, `scope.branch === req.branch`, `scope.baseRef === req.base`) because a direct caller can construct one.
 - **LD12 no spec delta.** This repository holds contracted integration behavior in `docs/architecture/integrations/governed-commit-pr.md` (checked by FX1003); no `qor/specs` corpus exists (`ls qor` -> `references`). Matches the #682 and #703 seals (`spec_fold: no deltas declared`).
+- **LD13 the red baseline cannot reach production.** Only files under `FailSafe/extension/src/test/**` may define or read `FAILSAFE_PUBLICATION_BASELINE`, `guardUnderTest` or `baselineGuard`. `governedCommit.ts` imports `publishApprovedCommit` and `governedCommitFlow.ts` imports `readPublicationScope` with static `import { ... } from './governedCommitPublication'` statements; no production module selects a guard implementation, uses a dynamic `import()` or `require` for it, or reads `process.env` in `governedCommitPublication.ts`. Enforced by `publicationBaselineIsolation.test.cjs` (Phase 1).
 
 ## Phase 1: Publication guard module and real-Git guard tests
 
@@ -69,6 +70,7 @@ Design dialogue record: the governing design is the owner's 2026-11-29 PR #723 c
 - `FailSafe/extension/src/test/extension/governedCommitPublication.guard.realGit.test.ts` - NEW. Cases L0, G1-G8. At most 250 lines.
 - `FailSafe/extension/src/test/extension/governedCommitPublication.remote.realGit.test.ts` - NEW. Cases G9-G16. At most 250 lines.
 - `FailSafe/extension/src/extension/governedCommitPublication.ts` - NEW (at most 250 lines, every function at most 40 lines, nesting at most 3).
+- `FailSafe/extension/src/test/shared/publicationBaselineIsolation.test.cjs` - NEW (`test:node`, at most 120 lines). LD13 check, described under Unit Tests.
 - `FailSafe/extension/src/extension/governedCommit.ts` - `redactUrlCredentials` and `compareUrl` move out; `export { redactUrlCredentials } from './governedCommitPublication';` replaces the definition (no behavior change in Phase 1).
 
 ### Changes
@@ -116,14 +118,22 @@ export async function pushCreateOnly(git: GitRunner, cwd: string, scope: Publica
 - G13 concurrent same-SHA creation: the remote branch already equals the approved SHA when pushing; no overwrite; the result does not claim exclusive creation (the remote branch equals the SHA; `verifyRemoteRefs(..., null)` refused it beforehand).
 - G14 clean-base positive control: accepted; remote branch equals the SHA; base-relative diff equals the approved set.
 - G15 destination changed: `remote.origin.pushurl` changed after scope creation; `verifyDestination` refuses before any `ls-remote` or push (via the shim runner's call log).
-- G16 full ref names (audit N3): the remote holds a decoy `refs/heads/x/refs/heads/main` at another SHA. (a) With the exact `refs/heads/main` deleted from the remote, `verifyRemoteRefs(..., null)` refuses (the decoy is not the base). (b) With both present, it accepts and compares only the exact `refs/heads/main` line. (c) A decoy `refs/heads/x/refs/heads/<branch>` does not count as an existing branch: `verifyRemoteRefs(..., null)` accepts.
+- G16 full ref names (audit N3): the remote holds a decoy `refs/heads/x/refs/heads/main` at another SHA. (a) With the exact `refs/heads/main` deleted in the bare repository itself (`git -C <bare> update-ref -d refs/heads/main`; a push deletion is refused by `receive.denyDeleteCurrent`, audit #980 N1), `verifyRemoteRefs(..., null)` refuses (the decoy is not the base). (b) With both present, it accepts and compares only the exact `refs/heads/main` line. (c) A decoy `refs/heads/x/refs/heads/<branch>` does not count as an existing branch: `verifyRemoteRefs(..., null)` accepts.
 
 **Red baseline (D4).** The test files are written and run before the module exists, against `baselineGuard` in `publicationGitFixture.ts`, which implements the five exports as follows:
 
 - `validScopeShape`, `verifyPublishableCommit`, `verifyRemoteRefs`, `verifyDestination`: return `{ ok: true }` and run no Git command (no check exists at 1ce100c4).
 - `pushCreateOnly`: the 1ce100c4 push, `git push -u origin <scope.branch>` (the branch name, not the SHA), returning `{ ok: true }` on exit 0, else `{ ok: false }`.
 
-Both guard suites obtain the five functions from `guardUnderTest()` in the fixture, which returns `baselineGuard` when the process-local variable `FAILSAFE_PUBLICATION_BASELINE=1` is set for that test run and the real module otherwise (CI and the normal gate never set it). The same test bodies therefore run against the baseline and against the module, unchanged. Expected results, measured or derived from the probes in the research brief F2 and this iteration's scratch probe (Git 2.55.0.windows.3):
+Both guard suites obtain the five functions from `guardUnderTest()` in the fixture, which returns `baselineGuard` when `process.env.FAILSAFE_PUBLICATION_BASELINE === '1'` and the real module otherwise. The same test bodies therefore run against the baseline and against the module, unchanged. The guard suites, the fixture and the module import nothing from `vscode`, so they run under plain Mocha.
+
+The baseline run is restricted to plain Mocha in one process, where a process-local variable demonstrably applies; it is never run through `vscode-test`, and no user, system or registry environment is changed. From `FailSafe/extension`, after `npm run compile`, in Git Bash (the `VAR=value command` prefix sets the variable for that one process only):
+
+- baseline: `FAILSAFE_PUBLICATION_BASELINE=1 npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitPublication.guard.realGit.test.js out/test/extension/governedCommitPublication.remote.realGit.test.js` (expected: exit non-zero, failures exactly the red rows below);
+- module, same runner: `npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitPublication.guard.realGit.test.js out/test/extension/governedCommitPublication.remote.realGit.test.js` (expected: exit 0);
+- `npm test` runs the same suites in the extension host against the module only.
+
+Each guard suite starts with a selector check: without the variable, `guardUnderTest().pushCreateOnly` is the module's exported `pushCreateOnly` (`assert.strictEqual`), so a fixture that silently returned the baseline would fail the normal run; with the variable, the check asserts the baseline was selected, so the baseline run cannot be vacuous. Expected results, measured or derived from the probes in the research brief F2 and this iteration's scratch probe (Git 2.55.0.windows.3):
 
 | Case | Baseline | Module | Why the baseline result |
 |---|---|---|---|
@@ -147,13 +157,25 @@ Both guard suites obtain the five functions from `guardUnderTest()` in the fixtu
 
 The implement report records the observed baseline and module result per case; any case whose observed baseline differs from this table is reported as a deviation, not re-labelled.
 
+`publicationBaselineIsolation.test.cjs` (`node:test`, run by `npm run test:node`) exports `scanBaselineNames(srcRoot, bundlePath)` and asserts:
+
+- I1 source: no file under `FailSafe/extension/src` outside `src/test/` contains `FAILSAFE_PUBLICATION_BASELINE`, `guardUnderTest` or `baselineGuard` (zero hits listed by path:line).
+- I2 bundle: `dist/extension/main.js` exists (a missing bundle fails, it does not skip, as `src/test/scripts/bundleDeps.test.cjs` does) and contains none of the three names.
+- I3 static wiring: `governedCommit.ts` and `governedCommitFlow.ts` each contain a static `from './governedCommitPublication'` import naming `publishApprovedCommit` and `readPublicationScope` respectively; neither contains `import(` or `require(` naming `governedCommitPublication`; `governedCommitPublication.ts` contains no `process.env`.
+- I4 red proof, source: copies `src/extension/governedCommit.ts` into a temp tree `<tmp>/src/extension/` (with an empty `<tmp>/src/test/`), appends `// guardUnderTest`, and asserts `scanBaselineNames` reports exactly that file; the same copy placed under `<tmp>/src/test/` reports nothing.
+- I5 red proof, bundle: copies `dist/extension/main.js` to a temp file, appends `FAILSAFE_PUBLICATION_BASELINE`, and asserts the scan reports it.
+- I6 red proof, wiring: a temp copy of `governedCommitFlow.ts` with the static import replaced by `require('./governedCommitPublication')` fails I3.
+
+Temp trees are created with `fs.mkdtempSync` and removed in `after`. The real tree is never modified.
+
 ## Phase 2: Integration into commitPushOpenPr and the consent flow
 
 ### Affected Files
 
 Test files (sizes measured at 1ce100c4 with `wc -l`; "no growth" means the file is not longer than that count after Phase 2):
 
-- `FailSafe/extension/src/test/extension/governedCommitPublication.flow.realGit.test.ts` - NEW. F1-F7 below. At most 250 lines.
+- `FailSafe/extension/src/test/extension/governedCommitPublication.flow.realGit.test.ts` - NEW. F1-F8 below. At most 250 lines.
+- `FailSafe/extension/src/test/shared/preConsentAllowlist.ts` - NEW. `preConsentViolations(log)` and the recording runner used by F2 and F8. At most 120 lines.
 - `FailSafe/extension/src/test/shared/governedCommitApprovalFixture.ts` (60) - answers the new Git commands from fixture state: `check-ref-format`, `rev-parse` of `refs/remotes/origin/main`, `HEAD`, `refs/heads/<branch>`, `cat-file -t|commit`, `diff-tree`, `ls-remote`, the LD4 push; builds a default `approvedPublication` scope so the mock suites below do not grow. At most 150 lines.
 - `FailSafe/extension/src/test/extension/governedCommit.test.ts` (285, over 250) - push assertions move to the LD4 argv; the `push failed` and redaction cases keep their intent. No growth (at most 285).
 - `FailSafe/extension/src/test/extension/governedCommitLink.test.ts` (455, over 250) - fakes take the fixture scope; the link offer still receives the bound SHA. No growth (at most 455).
@@ -216,7 +238,7 @@ export async function publishApprovedCommit(input: {
 `governedCommitPublication.flow.realGit.test.ts` (real Git through `runGovernedCommitFlow` and `commitPushOpenPr`, shim runner, fake `post`, no network):
 
 - F1 end-to-end positive: prompt names `github.com/acme/repo`, `main`, the full base SHA, the branch, each file with blob prefix; Yes yields step `pr`; the fake `post` body has `head` = branch and `base` = `main`; remote branch equals `commitSha`.
-- F2 no egress before consent, allowlist: every Git argv recorded before `confirm` resolves is matched against an explicit allowlist, and any argv not on it fails the test. The matcher strips only these leading global options: `--no-optional-locks`, `--no-replace-objects`, and `-c <key>=<value>` where the key is `core.fsmonitor` or `filter.<driver>.(clean|process|required)`; it then requires the remaining argv to start with one of these exact prefixes:
+- F2 no egress before consent, allowlist: every Git argv recorded before `confirm` resolves is checked by `preConsentViolations(log)` (`src/test/shared/preConsentAllowlist.ts`), and any violation fails the test. The recording runner keeps argv and stdout. The matcher derives the driver set D from the stdout of the same run's `config -z --name-only --get-regexp ^filter\.` (NUL-separated `filter.<driver>.<key>` names). It strips only these leading global options: `--no-optional-locks`, `--no-replace-objects`, and `-c` pairs whose value is exactly one of `core.fsmonitor=false`, `filter.<d>.clean=`, `filter.<d>.process=`, `filter.<d>.required=false` with `<d>` in D. Any other `-c` before consent (another key, another value such as `core.fsmonitor=<program>` or `filter.<d>.clean=<command>`, or a driver not in D) is a violation. After stripping, the remaining argv must start with one of these exact prefixes:
   - discovery and snapshot (existing, `governedCommitSelection.ts`): `config -z --name-only --get-regexp ^filter\.`; `rev-parse --is-inside-work-tree`; `rev-parse --show-prefix`; `status --porcelain=v1 -z --untracked-files=all --`; `ls-files -z -- :(literal)`; `ls-files --stage -z -- :(literal)`; `hash-object --no-filters --`;
   - LD7 scope reader: `remote get-url origin`; `remote get-url --push --all origin`; `check-ref-format refs/heads/`; `rev-parse --verify --quiet refs/remotes/origin/`; `rev-parse --verify --quiet HEAD`; `rev-parse --verify --quiet refs/heads/`.
   The test also asserts each allowlisted prefix that the run should use was seen (so an empty log cannot pass). On No, the full call log additionally contains no `fetch`, `ls-remote`, `push`, `remote show`, `remote update` or `remote set-head` (denylist kept), and the bare remote's refs are unchanged.
@@ -224,6 +246,7 @@ export async function publishApprovedCommit(input: {
 - F4 missing tracking ref: no `refs/remotes/origin/main`; prompt refuses publication; no `fetch` is attempted; commit stays local.
 - F5 existing local branch: `refs/heads/<branch>` exists; prompt refuses publication; after Yes, `commitPushOpenPr` refuses at checkout with `noop`, index and HEAD unchanged.
 - F6 direct-caller bypass: `commitPushOpenPr` with `approvedFiles` but no `approvedPublication`, and with a forged scope whose `baseSha` differs from the commit parent; both yield `committed`, no push in the call log.
+- F8 allowlist matcher catches program-running options (V2 regression proof): `preConsentViolations` returns a violation for each synthetic pre-consent log: (a) `-c core.fsmonitor=/tmp/x status --porcelain=v1 -z --untracked-files=all --`; (b) `-c filter.evil.clean=/tmp/x status ...` where the run's config output names driver `evil`; (c) `-c filter.other.clean= status ...` where `other` is not in the run's config output; (d) `-c core.hooksPath=/tmp ls-files -z -- :(literal)a.md`; (e) `remote show origin`. It returns none for the recorded F2 log. F8 is red against the iteration-2 matcher (key-only stripping accepts (a), (b) and (d)).
 - F7 original leak through the product: the L0 fixture driven through `commitPushOpenPr` with a scope naming the remote base; result `committed` naming the parent; the remote has no branch and no `outside-approval.txt`.
 
 Mock-suite updates keep each test's original assertion intent; no security check is relaxed to obtain green.
@@ -254,11 +277,25 @@ Mock-suite updates keep each test's original assertion intent; no security check
 5. Exact-head CI on the pushed SHA, inspected per job; re-run a failed workflow at most once, then reproduce locally. PR stays draft.
 6. Request `@codex review` on the PR; answer every thread with evidence or a fix (a fix means a new local gate run and one push).
 7. `/qor-substantiate` seal by an independent Judge.
-8. Closure, evidence-backed, only after merge: #715 closes only if O1-O3 are met, citing the merged SHA, the L0/G1-G16/F1-F7 test names and the CI job; otherwise a status comment and #715 stays open. #476 stays open with a comment that the publication-scope and repository identity slices merged and the verified SHIELD publisher remains unwired. #719 is a closed, superseded pull request; it gets a pointer comment only.
+8. Closure, evidence-backed, only after merge: #715 closes only if O1-O3 are met, citing the merged SHA, the L0/G1-G16/F1-F8/I1-I6 test names and the CI job; otherwise a status comment and #715 stays open. #476 stays open with a comment that the publication-scope and repository identity slices merged and the verified SHIELD publisher remains unwired. #719 is a closed, superseded pull request; it gets a pointer comment only.
 
 ### Unit Tests
 
 - `FailSafe/extension/src/test/docs/integration-contracts.test.cjs` - FX1003 verifies every new `path:line` anchor in `governed-commit-pr.md` resolves to the cited source text.
+
+## Boundary regressions each test must catch (audit #980 advisory)
+
+| L3 boundary | Regression | Test that fails under it |
+|---|---|---|
+| no egress before consent | a pre-consent `fetch`, `ls-remote`, `push`, `remote show`, `remote set-head`, or any command off the allowlist | F2 (allowlist), F8 (e) |
+| no program before consent | a `-c core.fsmonitor=<program>`, `-c filter.<d>.clean=<command>`, unnamed driver or other `-c` key before consent | F8 (a)-(d), F2 |
+| guard always active in production | production selects `baselineGuard`, reads the baseline variable, or loads the guard dynamically | I1-I3 (proved red by I4-I6); the selector check in each guard suite |
+| guard always active for direct callers | `commitPushOpenPr` pushes without `approvedPublication`, or with a forged scope | F6, F7 |
+| create-only | push overwrites or fast-forwards an existing remote branch | G4, G5, G13 |
+| immutable SHA | push sends a branch name (moved tip) or tags | G3, G8 |
+| exact base | unpublished ancestor, replacement parent, moved base, decoy ref accepted as base | G1, G6, G11, G16 |
+| exact paths | extra, missing or duplicate path accepted | G2, G10 |
+| destination | changed push URL reaches `ls-remote` or push | G15 |
 
 ## Section 4 Razor declarations
 
@@ -269,7 +306,7 @@ Mock-suite updates keep each test's original assertion intent; no security check
 | `commitPushOpenPr` | 227 | at most 185, no new logic | pre-existing, disclosed reduction |
 | `runGovernedCommitFlow` | 46 | at most 40 | brought within limit |
 | `governedCommitFlow.ts` | 208 | at most 215 | within limit |
-| new test files and `publicationGitFixture.ts` | new | at most 250 (fixture at most 150) | new |
+| new test files, `publicationGitFixture.ts`, `preConsentAllowlist.ts`, `publicationBaselineIsolation.test.cjs` | new | at most 250 (fixture at most 150; allowlist helper and isolation check at most 120) | new |
 | `governedCommitLink.test.ts`, `github-token-egress.test.ts`, `governedCommitSelection.test.ts`, `credentialConsumers.test.ts`, `governedCommit.test.ts` | 455, 425, 428, 351, 285 | no growth | pre-existing, disclosed |
 
 ## Audit note dispositions (iteration 1)
@@ -282,13 +319,22 @@ Mock-suite updates keep each test's original assertion intent; no security check
 - **N6** (grafts change `bindCommit`'s `git log --format=%P`): accepted. Publication relies on LD2's raw `--no-replace-objects cat-file commit` parent, which a graft does not change (audit P3); `bindCommit` remains a local provenance check. No change.
 - **N7-N9**: no action required.
 
+## Audit note dispositions (iteration 2)
+
+- **V1**: LD13 and `publicationBaselineIsolation.test.cjs` (I1-I6) added; each guard suite starts with a selector check.
+- **V2**: F2 strips only the four exact blanking values for drivers named by the same run's config output; F8 proves the matcher rejects program-running `-c` values.
+- **N1**: G16(a) deletes the base with `git -C <bare> update-ref -d refs/heads/main`.
+- **N2**: the baseline run is plain Mocha with a one-process `VAR=value` prefix (commands named in Phase 1); never `vscode-test`; no environment change outside that process.
+- **N3-N5**: no action required.
+
 ## Feature Inventory Touches
 
 | entry_id | operation | test_path | test_descriptor |
 |---|---|---|---|
 | FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitPublication.guard.realGit.test.ts | an unpublished ancestor, extra path, existing or concurrently created remote branch or moved remote base refuses publication; the push sends the approved SHA (not a moved tip) and no tags |
 | FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitPublication.remote.realGit.test.ts | a replacement parent, invalid approvals, changed destination or missing exact base (decoy refs ignored) refuses; a clean single-parent commit on the remote base, including from a nested workspace, is accepted with exactly the approved paths |
-| FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitPublication.flow.realGit.test.ts | the prompt names repository, base ref and SHA, branch and per-file blob; nothing is fetched or pushed before Yes; local history off the base or a direct call without a scope commits locally and pushes nothing |
+| FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitPublication.flow.realGit.test.ts | the prompt names repository, base ref and SHA, branch and per-file blob; every Git command before Yes is on the pre-consent allowlist, with only the exact blanking -c values for drivers the run named; local history off the base or a direct call without a scope commits locally and pushes nothing |
+| FX885 | MODIFIED | FailSafe/extension/src/test/shared/publicationBaselineIsolation.test.cjs | no production source file or the built bundle names the red-baseline switch, and the production modules import the guard statically; inserting the name into a temp copy of a production file or the bundle makes the scan report it |
 | FX1008 | n/a-justified | FailSafe/extension/src/test/extension/governedCommitLink.test.ts | the bound commit (parent, tree, message, tip) is still offered for linking after committed, pushed and pr |
 
 ## Definition of Done
@@ -304,8 +350,8 @@ Mock-suite updates keep each test's original assertion intent; no security check
 
 - **D1**: the operator sees repository, base ref and SHA, branch and per-file content identity before Yes; nothing leaves the machine before Yes.
 - **D2**: `GovernedCommitRequest.approvedPublication`; deps without the three remote-approval fields; `checkout -b` without fallback; Razor targets met (`governedCommit.ts` at most 365 lines, `commitPushOpenPr` at most 185, `runGovernedCommitFlow` at most 40, `governedCommitFlow.ts` at most 215).
-- **D3**: no new `no-bare-git` or `no-bare-exec` allowlist entries.
-- **D4**: F1-F7 pass (F2 by allowlist); updated mock suites pass with their original intent; the test-file size commitments hold (new files at most 250 lines, listed over-250 files no longer than at 1ce100c4, or a named exception).
+- **D3**: no new `no-bare-git` or `no-bare-exec` allowlist entries; `publicationBaselineIsolation.test.cjs` I1-I3 pass on the built bundle and I4-I6 show red on the temp copies.
+- **D4**: F1-F8 pass (F2 by allowlist with exact blanking values, F8 rejecting program-running options); updated mock suites pass with their original intent; the test-file size commitments hold (new files at most 250 lines, listed over-250 files no longer than at 1ce100c4, or a named exception).
 
 ### Deliverable: reconciliation and qualification
 
@@ -320,6 +366,7 @@ Run from `FailSafe/extension` unless noted:
 
 - `npm ci` - clean dependency install
 - `npm run compile` - TypeScript build
+- `npm run build:package` - bundle `dist/extension/main.js` (read by `test:node` bundle checks, including I2)
 - `npm run lint` - ESLint, 0 errors
 - `npm run test:node` - node suites, including `no-bare-git` and `no-bare-exec`
 - `node --test src/test/docs/integration-contracts.test.cjs` - FX1003 contract anchors

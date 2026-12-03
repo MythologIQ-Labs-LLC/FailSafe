@@ -1,0 +1,116 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-03T1651-b6fe26",
+  "ts": "2026-12-03T17:31:34Z",
+  "plan_path": ".failsafe/governance/plans/plan-723-publication-scope.md",
+  "phases": [
+    "Publication guard module and real-Git guard tests",
+    "Integration into commitPushOpenPr and the consent flow",
+    "Contract, inventory, reconciliation and qualification"
+  ],
+  "open_questions": [],
+  "owner_items": [
+    "O1 owner acceptance of the single-parent publication policy (merge admission)",
+    "O2 pre-existing holds: owner GO, installed Windows VS Code/Dev Container acceptance, #705 credential separation",
+    "O3 #715 closure depends on the owner's consent-scope decision and O2"
+  ],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "feature",
+  "risk_grade": "L3",
+  "required_gate_artifacts": [
+    "plan",
+    "audit",
+    "implement",
+    "substantiate"
+  ],
+  "originating_remediation": "FailSafe PR #723 owner comments 2026-11-25 (publication-scope falsifiers; remediation feasibility) and 2026-11-29 (exact-base, immutable-SHA, create-only candidate); issues #715, #476",
+  "boundaries": {
+    "limitations": [
+      "approved base can move between post-consent ls-remote and push; no Git/API atomicity",
+      "malicious pre-push hook, credential helper or same-principal process not contained",
+      "concurrent same-SHA branch creation reports up to date; no exclusive-creation claim",
+      "single-parent policy refuses local multi-commit workflows and existing branches; commits stay local",
+      "pre-consent base SHA is the local tracking ref, verified against the remote only after consent; no fetch",
+      "exact-selection consent, not content review",
+      "decoy refs ending in refs/heads/<base> can force refusal by exceeding the 4 KiB ls-remote cap; never wider publication",
+      "program-running transport config (remote.<name>.vcs, core.sshCommand, receivepack/uploadpack, credential helpers, hooks) is not contained"
+    ],
+    "non_goals": [
+      "automatic fetch or refresh of the tracking ref",
+      "publication of pre-existing local history, multi-parent commits or existing branches",
+      "deleting or rewriting remote branches or resetting local work after refusal",
+      "wiring the verified SHIELD publisher (#476)",
+      "version bump, CHANGELOG stamp, tag or release"
+    ],
+    "exclusions": [
+      ".github/workflows/**",
+      "owner archive failsafe-shield-publication.zip unavailable; guard re-derived from comment text",
+      "pre-existing Razor findings reduced not removed: governedCommit.ts 407->365 max, commitPushOpenPr 227->185 max; runGovernedCommitFlow 46->40 max",
+      "over-250 test files do not grow past their 1ce100c4 counts: governedCommitLink 455, governedCommitSelection 428, github-token-egress 425, credentialConsumers 351, governedCommit 285"
+    ]
+  },
+  "feature_inventory_touches": [
+    {
+      "entry_id": "FX885",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/extension/governedCommitPublication.guard.realGit.test.ts",
+      "test_descriptor": "an unpublished ancestor, extra path, existing or concurrently created remote branch or moved remote base refuses publication; the push sends the approved SHA (not a moved tip) and no tags"
+    },
+    {
+      "entry_id": "FX885",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/extension/governedCommitPublication.remote.realGit.test.ts",
+      "test_descriptor": "a replacement parent, invalid approvals, changed destination or missing exact base (decoy refs ignored) refuses; a clean single-parent commit on the remote base, including from a nested workspace, is accepted with exactly the approved paths"
+    },
+    {
+      "entry_id": "FX885",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/extension/governedCommitPublication.flow.realGit.test.ts",
+      "test_descriptor": "the prompt names repository, base ref and SHA, branch and per-file blob; every Git command before Yes is on the pre-consent allowlist, with only the exact blanking -c values for drivers the run named; local history off the base or a direct call without a scope commits locally and pushes nothing"
+    },
+    {
+      "entry_id": "FX885",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/shared/publicationBaselineIsolation.test.cjs",
+      "test_descriptor": "no production source file or the built bundle names the red-baseline switch, and the production modules import the guard statically; inserting the name into a temp copy of a production file or the bundle makes the scan report it"
+    },
+    {
+      "entry_id": "FX1008",
+      "operation": "n/a-justified",
+      "test_path": "FailSafe/extension/src/test/extension/governedCommitLink.test.ts",
+      "test_descriptor": "the bound commit (parent, tree, message, tip) is still offered for linking after committed, pushed and pr"
+    }
+  ],
+  "ci_commands": [
+    "npm ci",
+    "npm run compile",
+    "npm run build:package",
+    "npm run lint",
+    "npm run test:node",
+    "node --test src/test/docs/integration-contracts.test.cjs",
+    "npm run test:citation-parity",
+    "npm test",
+    "npm run test:ui",
+    "npm run governance:ledger-fork",
+    "qor-logic verify-ledger --post-anchor --boundary 382",
+    "qor-logic governance-health --profile skill-entry",
+    "powershell -NoProfile -ExecutionPolicy Bypass -File tools/reliability/prepush-validate.ps1"
+  ],
+  "iteration": 3,
+  "source_revision": "1ce100c4a361563c0fb66004eaa1434bf3dd02c6",
+  "main_revision": "ad94b9dd5ee299eb05659f19a678dacb918e5ea9",
+  "plan_sha256": "7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4",
+  "research_brief": "docs/research-brief-723-publication-scope-2026-12-03.md",
+  "supersedes_plan_sha256": "b16722aea2d10a0e9e26cfa7079bbae2ca285023ea5e5007913dcba72ec910b5",
+  "answers_audit": "#980 VETO V1-V2 (.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter2.md); notes N1-N2 dispositioned",
+  "branch_head": "415ecd32",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-03T17:31:34Z"
+  }
+}
