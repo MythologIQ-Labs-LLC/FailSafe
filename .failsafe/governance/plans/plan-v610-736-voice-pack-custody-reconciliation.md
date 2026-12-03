@@ -2,7 +2,7 @@
 
 **change_class**: feature
 **doc_tier**: standard
-**iteration**: 5
+**iteration**: 6
 **Risk Grade**: L3 (the installer recursively deletes and renames directories in the user's VS Code storage; the release gate decides which publisher trust root ships in a VSIX)
 **Baseline**: PR #736 head `d642913d8d10eca95433cbf20b981e17dd1f99fc` on `fix/732-persist-signed-voice-activation`; protected `main@ad94b9dd5ee299eb05659f19a678dacb918e5ea9`; merge base `b03e47b75a1e0c5f486e3b0a3051005e8719dd55`
 **Worktree**: `.failsafe/worktrees/pr736`
@@ -52,6 +52,11 @@ Iteration 5 answers the iteration-4 VETO (Entry #981 on this branch, report `AUD
 - **K1** (the failure path has no rule for identity-check exceptions that the iteration-4 LD5 rethrow makes reachable) -> NEW LD15 is the failure-path counterpart of LD14: one rule for every step that runs after the first failure, enumerated against the real failure path at `d642913d` and against the new design. The primary error is never replaced. Secondary errors from cleanup, rollback or identity checks are attached in exactly one way: an `AggregateError` (in the swap, its subclass `VoiceSwapError`) whose `errors[0]` is the primary instance, followed by the secondaries in occurrence order. When nothing is attached and recovery is `untouched` or `restored`, the primary instance itself is rethrown, which keeps LD8's existing behaviour and the effect of the old prepared-cleanup guard. Rollback is never attempted when the backup identity check throws. LD8 gains the new state `indeterminate` (backup presence or identity cannot be checked) with fixed message phrases; D1 and the FEATURE_INDEX descriptor name it; the consumers (`VoicePackRoute.ts` and the `failsafe.installVoicePack` command) display the error message verbatim and map no states, so the phrase carries the state. NEW TC26 (backup `lstatSync` throws after `rename(prepared, final)` fails) and TC27 (prepared `lstatSync` throws during catch-path cleanup).
 - **Sweep**: LD15 ends with the re-sweep of both paths (LD14 post-commit, LD15 failure). One real-code finding: at `d642913d` the catch path's `entryExists(prepared, io)` check (line 208 of `transactional-swap.ts`) sits outside the guard on lines 209-210, so a non-ENOENT `lstatSync` error there already replaces the primary error today. LD15 step C1 covers it. LD5's capture-failure cleanup is aligned to the same attachment shape.
 - **Notes**: N18 -> LD14 `describeError` returns a primitive string in every case (a Symbol message, a throwing `toString` or a throwing `message` getter included), and the installer uses it for every error-to-text conversion; NEW TC28. N19 -> LD14 names the `promoted = true` assignment among the statements allowed outside `afterCommit`.
+
+Iteration 6 is a minimal post-seal amendment. The plan was sealed at iteration 5 (SESSION SEAL ledger #1065, pushed head `c091166c`; iteration 5 preserved as `.failsafe/governance/evidence/issue-736/plan-iter5.md`, sha256 `fe83deec4e523f3cbe76d68fe05a2c140ba28c707d77f639bf22d7c76cdb0bb8`). Two findings block merge, and Phase 5 answers both. No LD, production file, merge blob or owner item changes.
+
+- **P1 (CI, `npm run test:citation-parity` inside `test:all`)**: `check-plan-citation-parity.cjs --structure-only` treats any line beginning `LD<n>-` as a Locked Decision. The Phase 2 Changes line began `LD2-LD4.` and sat outside the `## Locked decisions and evidence` region, so the check failed (line 154 of iteration 5). That line was a cross-reference, not a decision. It now reads `Implements LD2-LD4.`, with no change in meaning. Every LD (LD1-LD15) is a bullet under `## Locked decisions and evidence`, which matches the Qor `_LD_HEADING_RE` (`locked decision`), so `plan_grep_lint` scans that whole region.
+- **P2 (Codex review on `c091166c`, `transactional-swap-substitution.test.ts` line 33)**: TC3 removes the empty staging directory and recreates a directory at the same path. On a filesystem that recycles directory inodes immediately, the replacement can receive the same dev/ino. Cleanup then treats it as held and deletes it, and the `AggregateError` assertion fails (reproduced 30/30 by the reviewer). Production is correct here: identity is the only signal it has, and the plan's boundaries already disclose inode reuse. The test was not exercising a different identity. Phase 5 makes the fix test-only. Every substitution fixture that removes and then recreates at the same path first renames the original aside, so it stays alive and the replacement must have a different identity.
 
 ## Open Questions
 
@@ -151,7 +156,7 @@ Run LD1. Verify the three blobs before any other edit. Run `npm ci` (lockfile un
 
 ### Changes
 
-LD2-LD4. Every test key is generated in memory per test; no key bytes are committed or written outside a per-test temporary directory.
+Implements LD2-LD4. Every test key is generated in memory per test; no key bytes are committed or written outside a per-test temporary directory.
 
 ### Unit Tests
 
@@ -240,6 +245,30 @@ Behaviour-preserving splits under the existing suites, then LD12, LD13, glossary
 - Existing `voice-pack-detector.test.ts` (13 cases), `voice-pack-restart-auth.test.ts`, `verifyVoiceReleaseCandidate.test.cjs` and `voicePackAuth.test.cjs` signer cases pass unchanged in assertion after the splits (signer case #25-#27 foreign record, collision and ENOSPC behaviour kept)
 - The LD12 junction cases refuse a junction on Windows exactly as a symlink on POSIX: linked Piper directory and linked pack directory are `corrupt`, linked staging directory and linked storage ancestors are refused, a dangling backup junction is a collision
 
+## Phase 5: post-seal remediation (iteration 6)
+
+### Affected Files
+
+- `.failsafe/governance/plans/plan-v610-736-voice-pack-custody-reconciliation.md` - P1: the Phase 2 Changes cross-reference no longer begins with `LD<n>-` (no semantic change)
+- `FailSafe/extension/src/test/voice-pack/transactional-swap-substitution.test.ts` - P2: TC3 and TC4 rename the original staging directory aside before creating the replacement
+- `FailSafe/extension/src/test/extension/voice-pack-install-custody.test.ts` - P2: TC15 and TC16 rename the original staging directory aside instead of removing it before creating the replacement
+
+### Changes
+
+Test-only; no file under `FailSafe/extension/src/voice-pack/` or any other production path changes. Every remove-then-recreate substitution in the PR's voice-pack tests was swept (`rmSync`, `rmdirSync` and `renameSync` call sites under `src/test/voice-pack/` and `src/test/extension/voice-pack-install-*.ts`). Four fixtures recreate at a path they have just removed:
+
+- TC3 (`transactional-swap-substitution.test.ts`, `fs.rmdirSync(staging.path)` then `sentinel(staging.path)`): replace the `rmdirSync` with `fs.renameSync(staging.path, path.join(root, 'stage-original-side'))`, then call `sentinel(staging.path)`.
+- TC4 (same file, `rmdirSync` then `linkDirectory`): rename aside the same way before creating the link. A junction is already foreign by type, and the change keeps every substitution fixture to one pattern.
+- TC15 and TC16 (`voice-pack-install-custody.test.ts`, `fs.rmSync(foreign, { recursive: true, force: true })` then `sentinel(foreign)`): replace the `rmSync` with `fs.renameSync(foreign, path.join(temp.root, 'side-original-staging'))`. The side path is in the same per-test temp root, so the rename stays on one volume, and its name does not start with the `failsafe-voice-pack-staging-` prefix that `stagings()` filters on.
+
+Not affected: TC5 moves in a directory that was created before the identity and still exists. TC6, TC8, TC9, TC19 and TC20 already rename the original aside. TC2 removes without recreating. Each changed fixture keeps its existing assertions and adds one: the replacement's bigint `ino` (or `dev`) differs from the side path's. With the original alive at the side path, the filesystem cannot give the two the same identity.
+
+### Unit Tests
+
+- `transactional-swap-substitution.test.ts`: TC3 still asserts `AggregateError` with `errors[0]` the original and the sentinel intact, and TC4 still asserts that the link and its target survive. Each now also asserts that the replacement's bigint identity differs from the side directory's.
+- `voice-pack-install-custody.test.ts`: TC15 still asserts `ok`, the warning naming the path and the sentinel intact. TC16 still asserts that the checksum error is `errors[0]` and the sentinel is intact. Each now also asserts that the bigint identity differs from the side directory's.
+- `npm run test:citation-parity` (`check-plan-citation-parity.cjs --structure-only`) exits 0 with no plan reporting Locked Decisions outside an LD heading.
+
 ## Definition of Done
 
 ### Deliverable: reconciliation
@@ -270,6 +299,12 @@ Behaviour-preserving splits under the existing suites, then LD12, LD13, glossary
 - **D3**: the RESEARCH BRIEF entry #977 and every later branch-local entry re-chained at the merge per `MERGE.md`; implement and seal ledger entries; GOVERNANCE_INDEX "Last Reviewed" refreshed with the plan and evidence registered.
 - **D4**: one push after local validation; exact-head CI green with the signing job "Sign candidate with OWNER PIN (never publish)" skipped; `@codex review` requested and every finding answered; per-issue evidence comments on #710 and #732 that state what is and is not proven (Owner admission A3). PR stays draft until the seal.
 
+### Deliverable: post-seal remediation (iteration 6)
+
+- **D1**: `npm run test:citation-parity` passes, and every LD in this plan sits under `## Locked decisions and evidence`.
+- **D2**: TC3, TC4, TC15 and TC16 rename the original aside before substituting and assert distinct identity. No production file changes (`git diff c091166c -- FailSafe/extension/src/voice-pack` is empty).
+- **D3**: the focused Windows mocha run, `npm run test:node` and `npm run test:all`'s citation-parity step pass locally before the one push.
+
 **Not claimed**: race-free containment; a published or signed Voice Pack; installed-host speech; owner key custody; #732 delivery.
 
 ## Feature Inventory Touches
@@ -291,6 +326,7 @@ FX491 and FX492 are at `docs/FEATURE_INDEX.md` lines 619 and 620 on main and the
 - `npm run test:node`
 - `npx mocha --ui tdd --timeout 60000 out/test/voice-pack/*.test.js out/test/extension/voice-pack-install*.test.js out/test/extension/voice-pack-auth-install.test.js` (Windows, this host)
 - `npm run test:runner-coverage`
+- `npm run test:citation-parity`
 - `npm run governance:ledger-fork`
 - `qor-logic verify-ledger --post-anchor --boundary 382`
 - `qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-736-voice-pack-custody-reconciliation.md`
