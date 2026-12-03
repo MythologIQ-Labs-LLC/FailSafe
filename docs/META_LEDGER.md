@@ -39493,3 +39493,27 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for #463 PR-2 plan iteration 23 (audit PASS #1102), C1 only (CodeQL js/incomplete-sanitization, alert #55). Step 5.5: intent_lock LOCKED and VERIFIED (plan 9893a4ec, audit 5cf0f9de, head 468b57f8); verdict_reconcile reported one report-format finding (Target line followed by a comma, not matched by the dialect), disclosed. Commit 81de773a (test-only): T2.2 rejectsCorrupt compares the message by string equality through an assert.rejects validation function; call sites unchanged; 246 lines. Red step in-repo: expected path __pycache__/x.py[c] passed under the old helper and failed ERR_ASSERTION under the new one. Alert #31 untouched (owner decision P2-1). test:node 1539 (1505 pass, 0 fail, 34 skipped); lint 0 errors; citation-parity rc 0. Not a seal, merge or release.
 
 ---
+
+### Entry #1104: SESSION SEAL - plan-v610-463-pr2-embedded-consumption (iteration 23), post-seal CodeQL amendment
+
+**Timestamp**: 2026-12-03T21:04:34Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Entry ID**: `3a9ee328cf99`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD 845b5944a7e10f0a4e77e1e2045ce07d8d276cd9, against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 23, sha256 9893a4ec0b4abc82c492a35a1eaeb2dd5a1f15e3e1dfe38934b7c4ab468a313c; PLAN #1101; audit PASS L3 #1102; implement #1103; prior seal #1100 at 4092da0e)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2-iter23.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict PASS, sealed true)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1, RV.1.2
+**Feature Inventory**: Total: 821 / verified: 781 / unverified: 0 / n/a: 40
+**Newly unverified**: none
+
+**Content Hash**: `465ca1f3a7b830e6c987c32fff33d09ae721ff142a34b9a277b481a32a40f1a8`
+**Previous Hash**: `3d95352e0a9496a20bb625eeb741f5c6ed8280eb67f6cf46d68779d76c05aed7`
+**Chain Hash (Merkle seal)**: `7f7c14a762645eddb394d6c4c6ad8eba62d88acecd5dc2acdaf84f089a7b98da`
+
+**Decision**: SESSION SEAL for #463 PR-2 plan iteration 23 by the fresh-context independent Judge of #1098 and #1100. git diff 4092da0e..845b5944 changes one line under FailSafe/ (embeddedRuntime.test.cjs T2.2 rejectsCorrupt: exact string predicate instead of a partially escaped RegExp, CodeQL alert #55) plus governance records; iteration 22 preserved byte-identical. Red step reproduced (old matcher accepts the message for __pycache__/x.pyc when x.py[c] is expected and rejects the exact one; new predicate the reverse); non-vacuity mutation turns T2.2 red. C2 alert #31 unchanged and undismissed (owner decision P2-1). intent_lock VERIFIED (plan 9893a4ec, audit 5cf0f9de, head 468b57f8). verdict_reconcile: report-format mismatch only (TARGET_RE rejects a comma after the backtick; a comma-stripped scratch copy reconciles with 0 findings); not blocking. Ledger #1100-#1103 recompute. Gate at 845b5944: compile 0; lint 0 errors 137 warnings; test:node 1539 tests 1505 pass 0 fail 34 skipped; PR-2 suites 0 fail; vscode-test not re-run (one node-test line); citation-parity rc 0; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health 8/8; doc_integrity strict PASS; skill_admission ADMITTED; substantiate_gates 10 ordered; secret_scanner rc 0; feature_index_verify rc 0; publication boundary 724 with the finding set identical to #1100; no owner identifier or local path added. Owner items: N59, P2-1, merge GO (MERGE-ADMISSION.md). SKIP: version bump, CHANGELOG stamp, tag, dist_compile, session rotation. Not claimed: exact-head CI, alert dismissal, Codex thread disposition, merge, release, signing.
+
+---
