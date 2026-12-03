@@ -36,7 +36,7 @@ test('T2.1 a valid tree resolves and embeddedArgv writes -I -B -X utf8', async (
 async function rejectsCorrupt(mutate, expectPath) {
   const r = mk();
   mutate(r);
-  await assert.rejects(resolveEmbeddedRuntime(prod(r.ext)), new RegExp(`^Error: embedded-runtime-corrupt:${expectPath.replace(/[.]/g, '\\.')}$`));
+  await assert.rejects(resolveEmbeddedRuntime(prod(r.ext)), (e) => e instanceof Error && e.message === `embedded-runtime-corrupt:${expectPath}`);
 }
 
 test('T2.2 a changed byte, an extra file, a deleted file and a symlink each reject naming the path', async () => {
