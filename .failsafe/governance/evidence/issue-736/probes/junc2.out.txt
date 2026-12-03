@@ -1,0 +1,3 @@
+dangling junction created; lstat link true existsSync false
+rename missing ENOENT
+rename dir onto dangling junction refused EPERM

@@ -2,6 +2,7 @@ const esbuild = require("esbuild");
 const fs = require("fs");
 const path = require("path");
 const { assertCommittedVoiceAssets } = require('./vendor-voice.cjs');
+const { writeBundledPin } = require('./voice-publisher-release-gate.cjs');
 
 const root = path.resolve(__dirname, "..");
 const distDir = path.join(root, "dist");
@@ -106,10 +107,13 @@ async function main() {
     external: ["vscode", "better-sqlite3"],
     logLevel: "info",
   });
+  // #732/#736: only validated canonical pin bytes ship; absent pin fails closed at install.
+  writeBundledPin(root, path.join(distDir, 'extension', 'publisher-public-key.pem'));
 
   // Post-bundle sanitization for socket.dev compliance
   sanitizeBundleNewFunction();
 
+  // Verify committed voice vendor provenance and file ownership before packaging.
   assertCommittedVoiceAssets(path.join(root, 'src', 'roadmap', 'ui', 'vendor'), fs, root);
   sanitizeBetterSqlite3Metadata();
 

@@ -1,0 +1,8 @@
+{
+  'canonical public LF': 'ACCEPTED',
+  'canonical public CRLF': 'ACCEPTED',
+  'PKCS8 private PEM': 'ACCEPTED',
+  'private+public': 'ACCEPTED',
+  'public+trailing junk': 'ACCEPTED',
+  'public twice': 'ACCEPTED'
+}

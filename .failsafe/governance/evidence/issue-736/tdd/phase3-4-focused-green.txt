@@ -1,0 +1,164 @@
+
+
+  publisher-auth — signer/client cryptographic contract #732
+    ✔ signing producer authenticates consumer with exactly matching version and digests
+    ✔ a valid signature for a different archive digest or manifest is refused
+    ✔ wrong publisher root and tampered signature are refused
+    ✔ malformed or extended signed payload and signature are refused
+    ✔ high-bit-altered signature bytes cannot alias canonical Base64
+    ✔ a signed record cannot substitute a different extension version
+    ✔ the runtime pin accepts only an exact canonical public PEM (#736 LD4)
+
+  voice pack strict archive reader #710
+    ✔ admits exact six assets and verified manifest from real GNU/BSD tar producer (203ms)
+    ✔ manual USTAR positive and exact hash checks
+    ✔ rejects traversal and absolute archive member paths before filesystem writes
+    ✔ rejects symlinks, hardlinks and unsupported tar types
+    ✔ rejects duplicate/colliding entries and unexpected executables
+    ✔ rejects incomplete archive and truncated compressed bytes
+    ✔ rejects empty inference asset even when the manifest hash matches
+    ✔ rejects declared asset inflation before allocation or writing
+    ✔ rejects wrong version, bad hash and extra manifest keys
+    ✔ preexisting staging links cannot be overwritten
+
+  voice-pack transaction custody #736 (failure cleanup)
+    ✔ TC1 owned staging is removed and the original error instance is returned
+    ✔ TC2 absent staging returns the original error instance without throwing
+    ✔ TC10 double rename failure keeps both errors and reports the retained backup
+(node:49712) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+    ✔ TC11 uninstall inside the swap boundary fails the swap untouched
+    ✔ TC14 partial preparation removes prepared and rethrows the original error
+    ✔ TC17 identity capture refuses ino 0, a link or a file
+    ✔ TC18 restored rollback rethrows the original error with the previous pack at final
+    ✔ TC23 an earlier leftover backup is kept and reported after a successful swap
+
+  voice-pack failure and post-commit isolation #736
+    ✔ TC24 a storage listing failure after promotion is one warning
+    ✔ TC25 every post-commit step failing still returns the committed swap (39ms)
+    ✔ TC26 a throwing backup check after a failed promotion is indeterminate
+    ✔ TC27 a throwing prepared check during failure cleanup is a secondary error
+    ✔ TC28 describeError always returns a primitive string
+
+  voice-pack transaction custody #736 (substitution)
+    ✔ TC3 a directory substituted at the staging path survives failure cleanup
+    ✔ TC4 a link substituted at the staging path and its target both survive
+    ✔ TC5 a pre-existing directory moved onto an identity path is foreign
+    ✔ TC6 a foreign backup after a failed promotion is never restored
+    ✔ TC7 a backup substituted after promotion is left untouched and not stale (38ms)
+    ✔ TC8 a prepared directory substituted during a failing copy survives
+    ✔ TC9 a storage root replaced by a link before the move is refused (51ms)
+    ✔ TC20 a final directory substituted during validation is never moved or deleted (50ms)
+
+  voice-pack transactional replacement #710
+    ✔ first installation promotes prepared pack and omits downloaded tarball
+    ✔ upgrade replaces active pack and removes successful backup (46ms)
+    ✔ unowned destination cannot be replaced and preserves foreign content
+    ✔ valid prior pack containing an unrelated file cannot be replaced
+    ✔ failure of new promotion restores previous active installation (46ms)
+    ✔ failed initial install leaves destination absent
+    ✔ double rename failure retains recovery backup and both errors
+    ✔ pre-existing backup path collision refuses replacement
+    - staged symlink does not overwrite active pack
+    ✔ a new unlisted staging file cannot be promoted into the installed voice pack
+    ✔ staging-file tampering after archive verification fails before replacing old pack
+    ✔ staged manifest version substitution cannot promote a different voice pack
+    ✔ missing staged voice asset fails before promotion, prior install survives
+    ✔ backup cleanup failure is warning, not a false failed installation
+    ✔ rejects aliasing a destination inside staging
+    ✔ dangling backup symlink is a collision and cannot displace the previous pack
+    ✔ existing symlink destination is refused without changing its external target
+    ✔ failed staging cleanup retains the original failure and both error causes
+    ✔ successful staging cleanup preserves original error instance
+    ✔ disposed warning channel cannot misreport a completed installation as failure
+
+  voice-pack-detector — probeVoicePackState
+    ✔ returns absent when voice-pack/ directory is missing
+    ✔ returns installed with version + manifestPath when manifest + files valid
+    ✔ returns stale when manifest version < required minimum
+    ✔ signed versions beyond Number.MAX_SAFE_INTEGER remain ordered exactly
+    ✔ returns corrupt when manifest exists but a referenced file fails sha256
+    ✔ rejects path traversal in globalStoragePath argument
+    ✔ rejects an empty or partial manifest instead of falsely reporting installed
+    ✔ rejects a manifest traversal entry without reading the referenced outside file
+    ✔ linked assets and manifest are refused even when their target hashes match
+    ✔ linked Piper directory is refused even when every target asset matches
+    ✔ linked pack directory is corrupt rather than following its content
+    ✔ rejects oversized manifest or payload before unbounded reads
+    ✔ unexpected extra pack content cannot masquerade as a valid install
+
+  voice-pack signed restart evidence #732
+    ✔ a signed authentic pack survives activation and a second probe
+    ✔ matching local hashes without publisher-signed receipt are corrupt
+    ✔ tampered detached signature is refused on restart
+    ✔ high-bit signature encoding is refused after restart
+    ✔ a forged local manifest and matching forged executable are still corrupt
+    ✔ symlinked receipt cannot activate a pack even when signature is valid
+    ✔ oversized signed receipt is refused before allocation or activation
+    ✔ another publisher key cannot confer installed status
+
+  voice-pack installer custody #736
+    ✔ TC12 an uninstall during the held download leaves one new valid pack (88ms)
+    ✔ TC13 two held installs released in either order both commit one valid pack (145ms)
+    ✔ TC15 a foreign staging directory after the swap is a warning, not a deletion (38ms)
+    ✔ TC16 staging replaced during the held download survives the checksum failure
+    ✔ TC19 uninstall refuses a pack directory substituted during validation
+    ✔ TC21 a throwing success callback cannot fail a committed installation
+    ✔ TC22 a staging removal failure after the commit is a warning
+
+  voice-pack install guards
+    ✔ a 200 whose response.url names evil.example.com is refused; no voice-pack dir
+    ✔ declared over-budget archive fails before extraction
+    ✔ oversized checksum response is bounded and leaves prior pack untouched
+    ✔ checksum must name exactly this archive, with no additional records
+    ✔ version-derived URL rejects command-shaped input
+    ✔ unstubFetch restores the platform fetch instead of deleting it (#538)
+    ✔ uninstall refuses an unowned directory while preserving unrelated files
+
+  voice-pack controlled redirects (#538)
+    ✔ V1 the download URL names the current repository
+    ✔ V2 the observed GitHub chain is accepted, hop by hop, with provenance and no signed query (47ms)
+    ✔ V3 an off-allowlist intermediate hop is refused before it is requested
+    ✔ V4 a non-https hop is refused with zero requests to it
+    ✔ V5 at most five redirects are followed (six requests)
+    ✔ V6 a redirect with no Location, or a malformed one, is refused under the failure prefix
+    ✔ V7 a hop with an explicit port or userinfo is refused with zero requests to it
+    ✔ V8 a checksum mismatch after an accepted chain still aborts before extract
+    ✔ V9 a fetch that follows redirects itself despite manual mode is refused
+    ✔ V10 an opaque redirect (status 0) is refused
+    ✔ V11 a signed asset URL never reaches an error, a progress event or the log
+    ✔ V12 a response with an empty URL is refused
+    ✔ V13 the error phase follows the failure prefix, never hostname text
+    ✔ V14 a network error carries its code, never a URL
+
+  voice-pack install-handler — installVoicePack
+    ✔ SHA256 mismatch aborts before extract
+    ✔ extract failure preserves the prior pack
+
+  voice-pack install-handler — installVoicePack
+    ✔ adversarial tar member is refused before replacing prior installed pack
+    ✔ success recoverably installs the verified staging pack
+
+  voice-pack install-handler — storage boundary (#710)
+    ✔ a symlinked storage root refuses installation before any network request
+    ✔ linked storage ancestor refuses install and uninstall without touching outside data
+    ✔ filesystem volume root refuses install and uninstall before any network or delete
+    ✔ uninstall refuses a linked voice-pack destination and preserves its target
+    ✔ uninstall removes a manifest-owned pack even when an asset is corrupted
+    ✔ uninstall refuses foreign content inside an otherwise owned pack
+    ✔ storage file or nonabsolute path is refused before network download
+    ✔ promotion failure reports install rather than a false download failure (78ms)
+
+  voice-pack publisher authentication #732
+    ✔ missing approved root refuses before network transfer or storage mutation
+    ✔ real signed producer fixture installs only after publisher verification (146ms)
+    ✔ a newer signed pack cannot be rolled back, even when an older version is requested (51ms)
+    ✔ invalid publisher signature preserves prior installed data
+    ✔ signed manifest content mismatch refuses before replacing prior pack
+    ✔ missing attestation produces a real refusal instead of checksum-only success
+    ✔ release attestation redirect to non-GitHub host is never requested
+
+
+  125 passing (2s)
+  1 pending
+

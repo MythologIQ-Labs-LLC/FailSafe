@@ -4211,8 +4211,96 @@ None by the Judge, who may not edit plans. Required: amend LD5-LD9, Phase 1 Affe
 
 ## Failure Entry #383
 
+**Date**: 2026-12-03T17:14:31Z
+**Verdict ID**: GATE plan-v610-736-voice-pack-custody-reconciliation iteration 1 VETO (session 2026-12-03T1654-ce3125; report .failsafe/governance/evidence/issue-736/AUDIT-PLAN-iter1.md; ledger Entry #1056, branch-local)
+**Failure Mode**: SECURITY (identity bound after validation), plus HALLUCINATION-class infrastructure citations, COMPLEXITY_VIOLATION (nested ternary outside Razor scope) and a research phase without its ledger artifact
+
+### What Failed
+The native plan for PR #736 (Voice Pack transaction custody, public-only publisher pin, reconciliation with main). The merge reconciliation, the canonical-pin rule and the owner-probe test map all held under re-execution.
+
+### Why It Failed
+- LD7 validates the previous pack and only then captures its directory identity, and never rechecks that identity before moving it. A directory swapped in during validation inherits the "previous" identity, passes every later match, and is recursively deleted after promotion. LD9 in the same plan uses the correct order (identify, validate, recheck).
+- A test (TC19) assumed an injection seam that the validator does not have (fs-bound assertRemovableVoicePack). The Razor tool the plan cited existed only on another unmerged branch.
+- LD11 scoped the Razor to production globs, so a PR-introduced nested ternary in a test helper the plan edits went unaddressed. "Do not grow" sat beside explicit growth budgets.
+- The research phase skipped its ledger entry on a "would fork the chain" rationale that the plan's own branch-local re-chain section refutes.
+- A new post-commit progress callback was placed inside the failure path, so a throwing callback can report a committed install as failed.
+
+### Pattern to Avoid
+- Bind identity first, validate, then recheck identity immediately before acting. Never capture an identity after the checks it is meant to authorize.
+- Apply one custody order across all sites (swap, uninstall, staging) and test each site's swap-during-validation case.
+- Every test seam a TC depends on must exist or be declared as a signature change in Affected Files.
+- Measurement tools cited by a plan must be tracked in the tree the plan runs against.
+- Razor scope must include every file the plan edits, test helpers included.
+- Phase contract artifacts (the research ledger entry) are not optional on a branch that already plans branch-local entries.
+- Post-commit reporting must be isolated from the outcome.
+
+### Remediation Attempted
+None by the Judge (no plan or source edits). Required: amend the plan for G1-G5, record the RESEARCH BRIEF ledger entry on the branch as a disclosed late registration, and re-run /qor-audit.
+
+## Failure Entry #384
+
+**Date**: 2026-12-03T17:24:42Z
+**Verdict ID**: GATE plan-v610-736-voice-pack-custody-reconciliation iteration 2 VETO (session 2026-12-03T1654-ce3125; report .failsafe/governance/evidence/issue-736/AUDIT-PLAN-iter2.md; ledger Entry #1058, branch-local)
+**Failure Mode**: specification drift from moving a responsibility between modules without moving its failure rule and its test; an undeclared interface member; promised behaviours without tests
+
+### What Failed
+Iteration 2 of the #736 custody plan. It closed every iteration-1 ground, and the G1 fix was proven red/green under execution.
+
+### Why It Failed
+- Staging removal moved from the swap into the installer. The swap had turned a removal exception into a warning (pinned by an existing test); the plan stated only the "foreign" result for the new site, so a throw after the commit falls into the failure path. The plan also claimed every existing swap test still passes, including the one whose subject it removed.
+- A new cleanup step called io.rmdirSync on an exported ops interface that lacks that member.
+- Two new promised behaviours (remove the just-created directory on capture failure; report, never delete, a leftover backup) had no test.
+
+### Pattern to Avoid
+- When a responsibility moves between modules, move its error-handling rule and its test with it, and re-check every "existing tests pass unchanged" claim against the tests whose subject moved.
+- Every io member a plan calls must exist on the declared io type, or the addition must be declared.
+- Every behaviour a plan promises in an amendment needs a named test, even a small one.
+
+### Remediation Attempted
+None by the Judge. Required: amend the plan for H1-H3 and re-run /qor-audit.
+
+## Failure Entry #385
+
+**Date**: 2026-12-03T17:32:12Z
+**Verdict ID**: GATE plan-v610-736-voice-pack-custody-reconciliation iteration 3 VETO (session 2026-12-03T1654-ce3125; report .failsafe/governance/evidence/issue-736/AUDIT-PLAN-iter3.md; ledger Entry #1059, branch-local)
+**Failure Mode**: a remediation added a new post-commit step without the post-commit isolation rule the two previous grounds established; plan-text type contradiction
+
+### What Failed
+Iteration 3 of the #736 custody plan. H1-H3 were closed and verified.
+
+### Why It Failed
+- The N3 answer added a directory listing after the commit point inside the swap. Nothing says its exceptions become warnings, so a committed install can again be reported as failed. This is the third instance of the class after G5 (progress callback) and H1 (staging removal).
+- One locked decision typed every helper with an io type the caller cannot satisfy, while another offered two alternatives and "picks the first".
+
+### Pattern to Avoid
+- Define one rule for the commit point: every step after it (reports, removals, listings, warnings) is best-effort and can only add warnings. Apply that rule to each new step as it is added, rather than fixing one step per audit round.
+- Do not leave alternatives in locked decisions; state one type per function.
+
+### Remediation Attempted
+None by the Judge. Required: amend the plan for J1-J2 and re-run /qor-audit.
+
+## Failure Entry #386
+
+**Date**: 2026-12-03T17:48:00Z
+**Verdict ID**: GATE plan-v610-736-voice-pack-custody-reconciliation iteration 4 VETO (session 2026-12-03T1654-ce3125; report .failsafe/governance/evidence/issue-736/AUDIT-PLAN-iter4.md; ledger Entry #1061, branch-local)
+**Failure Mode**: SPECIFICATION_DRIFT - a helper was made to throw on unexpected errors, but the failure path that calls it was given no rule for that exception
+
+### What Failed
+Iteration 4 of the #736 custody plan. J1 (post-commit isolation) and J2 (typing, accounting) were closed and verified.
+
+### Why It Failed
+- LD5 now rethrows every non-ENOENT lstat error from holdsIdentity and removeOwnedDir. The swap's rollback decision, recovery classification and catch-path prepared cleanup all call these helpers. The plan does not say what such an exception produces there, so it can replace the primary error, and no recovery state describes a backup whose identity could not be checked. This contradicts "every failure reports a verified recovery state".
+
+### Pattern to Avoid
+- When a helper's error contract changes, re-walk every caller on both the success path and the failure path. State one failure-path rule: cleanup and verification errors never replace the primary error, and an unverifiable state has a truthful name.
+
+### Remediation Attempted
+None by the Judge. Required: amend the plan for K1 and re-run /qor-audit.
+
+## Failure Entry #387
+
 **Date**: 2026-12-02T03:13:15Z
-**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 14 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter14.md; ledger Entry #1056)
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 14 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter14.md; ledger Entry #1070)
 **Failure Mode**: specification-drift (owner-directed exception scoped without re-walking the route table it excepts; superseded evidence host still named), test-failure (positive case on an unreachable route), infrastructure-mismatch (recorder API cannot carry the specified event), ghost-ui (visibility promised with no declared surface)
 
 ### What Failed
@@ -4232,10 +4320,10 @@ None by the Judge, who may not edit plans. Required: amend V83-V87 and re-run /q
 
 ---
 
-## Failure Entry #384
+## Failure Entry #388
 
 **Date**: 2026-12-02T03:24:48Z
-**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 1 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter1.md; ledger Entry #1057)
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 1 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter1.md; ledger Entry #1071)
 **Failure Mode**: ghost-ui (panel action and panel states with no declared backend or producer), specification-drift (backup invariant enforced at one of two install callers), infrastructure-mismatch (filesystem layout assumption contrary to pip; undeclared phase-union consumers)
 
 ### What Failed
@@ -4256,10 +4344,10 @@ None by the Judge, who may not edit plans. Required: amend V1-V5 and re-run /qor
 
 ---
 
-## Failure Entry #385
+## Failure Entry #389
 
 **Date**: 2026-12-02T03:29:00Z
-**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 15 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter15.md; ledger Entry #1058)
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 15 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter15.md; ledger Entry #1072)
 **Failure Mode**: infrastructure-mismatch (schema bump without its pinning suite; recorder wiring undeclared), test-failure (an existing assertion on the old schema version), owasp-violation A04 (a disabled ledger's stub return would be reported as a recorded write)
 
 ### What Failed
@@ -4278,10 +4366,10 @@ None by the Judge, who may not edit plans. Required: amend V88-V89 and re-run /q
 
 ---
 
-## Failure Entry #386
+## Failure Entry #390
 
 **Date**: 2026-12-02T03:38:35Z
-**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 2 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter2.md; ledger Entry #1059)
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 2 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter2.md; ledger Entry #1073)
 **Failure Mode**: ghost-ui (a payload field and a rendered hint with no producer), specification-drift (a readiness choke point not threaded to the spawn sites that LD6 says it covers), owasp-violation A01/A04 (file copy and restore paths taken from workspace-planted JSON without containment)
 
 ### What Failed
@@ -4301,10 +4389,10 @@ None by the Judge, who may not edit plans. Required: amend V6-V8 and re-run /qor
 
 ---
 
-## Failure Entry #387
+## Failure Entry #391
 
 **Date**: 2026-12-02T03:43:08Z
-**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 16 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter16.md; ledger Entry #1060)
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 16 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter16.md; ledger Entry #1074)
 **Failure Mode**: infrastructure-mismatch (a bootstrap-constructed instance returned for consumers whose declared signatures and data sources cannot receive it), coverage-gap (a declared recording behaviour on every window clear with no asserting test)
 
 ### What Failed
@@ -4323,10 +4411,10 @@ None by the Judge, who may not edit plans. Required: amend V90-V91 and re-run /q
 
 ---
 
-## Failure Entry #388
+## Failure Entry #392
 
 **Date**: 2026-12-02T03:49:36Z
-**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 3 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter3.md; ledger Entry #1061)
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 3 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter3.md; ledger Entry #1075)
 **Failure Mode**: infrastructure-mismatch (an existing suite of a changed signature left undeclared), specification-drift (stale producer and parameter wording left beside the corrected text; a helper deleted with its module while the plan still needs it), coverage-gap (declared size bounds with no test and an unbounded restore read)
 
 ### What Failed
@@ -4346,10 +4434,10 @@ None by the Judge, who may not edit plans. Required: amend V9-V12 and re-run /qo
 
 ---
 
-## Failure Entry #389
+## Failure Entry #393
 
 **Date**: 2026-12-02T03:56:47Z
-**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 17 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter17.md; ledger Entry #1062)
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 17 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter17.md; ledger Entry #1076)
 **Failure Mode**: ghost-ui (a payload source swapped to an accessor whose shape is never declared, so the tile's fields have no producer), infrastructure-mismatch (a composition root that elides its inputs and declares no production caller for the objects it returns)
 
 ### What Failed
@@ -4368,10 +4456,10 @@ None by the Judge, who may not edit plans. Required: amend V92-V93 and re-run /q
 
 ---
 
-## Failure Entry #390
+## Failure Entry #394
 
 **Date**: 2026-12-02T04:03:19Z
-**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 4 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter4.md; ledger Entry #1063)
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 4 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter4.md; ledger Entry #1077)
 **Failure Mode**: specification-drift (a threading rule restated in prose but not in the per-site signatures; a shared result type asserted as the return value of sites whose return types differ)
 
 ### What Failed
@@ -4389,10 +4477,10 @@ None by the Judge, who may not edit plans. Required: amend V13-V14 and re-run /q
 
 ---
 
-## Failure Entry #391
+## Failure Entry #395
 
 **Date**: 2026-12-02T04:07:37Z
-**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 18 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter18.md; ledger Entry #1064)
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 18 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter18.md; ledger Entry #1078)
 **Failure Mode**: specification-drift (delegation obligations written against normative text that the same iteration left unchanged and that contradicts them)
 
 ### What Failed
@@ -4410,10 +4498,10 @@ None by the Judge, who may not edit plans. Required: amend V94-V95 and re-run /q
 
 ---
 
-## Failure Entry #392
+## Failure Entry #396
 
 **Date**: 2026-12-02T04:15:03Z
-**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 5 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter5.md; ledger Entry #1065)
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 5 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter5.md; ledger Entry #1079)
 **Failure Mode**: infrastructure-mismatch and feature-test-undeclared (a retained parameter typed by a deleted module; a per-line assertion extended to a module that does not use the changed path)
 
 ### What Failed
@@ -4431,10 +4519,10 @@ None by the Judge, who may not edit plans. Required: amend V15-V16 and re-run /q
 
 ---
 
-## Failure Entry #393
+## Failure Entry #397
 
 **Date**: 2026-12-02T04:21:45Z
-**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 6 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter6.md; ledger Entry #1067)
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 6 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter6.md; ledger Entry #1081)
 **Failure Mode**: infrastructure-mismatch and specification-drift (a signature change applied in one place but not in the test and decision text that restate it; a note's answer that adds an export the locked decision forbids)
 
 ### What Failed
@@ -4452,17 +4540,17 @@ None by the Judge, who may not edit plans. Required: amend V17-V18 and re-run /q
 
 ---
 
-## Failure Entry #394
+## Failure Entry #398
 
 **Date**: 2026-12-02T04:26:31Z
-**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 7 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter7.md; ledger Entry #1068)
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 7 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter7.md; ledger Entry #1082)
 **Failure Mode**: specification-drift (an options type changed in the locked decision but not in a caller-disposition entry that restates it)
 
 ### What Failed
 The V18 answer changed `loadShadowGenome`'s options to a discriminated union in LD2 (4) and the `ConsoleRouteRegistrar.ts` entry, but the Affected Files entry for the four spawn-site modules still gives the iteration-6 shape `loadShadowGenome({ spawner, genomePath?, enabled? })`. That shape requires a spawner, so the disabled call `loadShadowGenome({ enabled: false })` would not compile.
 
 ### Why It Failed
-This repeats SG #393. The V17 answer grepped the plan for the function names it had been told to search for, but the V18 answer did not run the same whole-plan search for `loadShadowGenome(` and `genomePath?`.
+This repeats SG #397. The V17 answer grepped the plan for the function names it had been told to search for, but the V18 answer did not run the same whole-plan search for `loadShadowGenome(` and `genomePath?`.
 
 ### Pattern to Avoid
 - Whenever a remediation changes any signature or options type, grep the whole plan for every restatement of it (function name and distinctive field names). Do this for every finding, not only the one whose remediation text asked for it.
@@ -4472,10 +4560,10 @@ None by the Judge, who may not edit plans. Required: amend V19 and re-run /qor-a
 
 ---
 
-## Failure Entry #395
+## Failure Entry #399
 
 **Date**: 2026-12-02T05:59:27Z
-**Verdict ID**: SUBSTANTIATE plan-v610-463-pr2-embedded-consumption iteration 8 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/SEAL-PR2.md; ledger Entry #1071)
+**Verdict ID**: SUBSTANTIATE plan-v610-463-pr2-embedded-consumption iteration 8 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/SEAL-PR2.md; ledger Entry #1085)
 **Failure Mode**: COMPLEXITY_VIOLATION (new code at nesting depth 4; a plan-bounded over-250 test file exceeded its delta; the implement record omitted the function metrics the plan required)
 
 ### What Failed
@@ -4493,10 +4581,10 @@ None by the Judge, who may not edit source, tests or plans. Required: extract th
 
 ---
 
-## Failure Entry #396
+## Failure Entry #400
 
 **Date**: 2026-12-02T09:11:57Z
-**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 9 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter9.md; ledger Entry #1078)
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 9 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter9.md; ledger Entry #1092)
 **Failure Mode**: specification-drift (a new fail-closed rule and a new test ID were added without updating the existing test descriptor and CI line they invalidate; a cited model was followed in shape but not in behaviour)
 
 ### What Failed
@@ -4515,10 +4603,10 @@ None by the Judge, who may not edit plans. Required: amend V20-V22 and re-run /q
 
 ---
 
-## Failure Entry #397
+## Failure Entry #401
 
 **Date**: 2026-12-02T20:13:18Z
-**Verdict ID**: SUBSTANTIATE plan-v610-463-pr2-embedded-consumption iteration 10 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/SEAL-PR2-fix4.md; ledger Entry #1081)
+**Verdict ID**: SUBSTANTIATE plan-v610-463-pr2-embedded-consumption iteration 10 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/SEAL-PR2-fix4.md; ledger Entry #1095)
 **Failure Mode**: GHOST_PATH (a governance binding the cycle relies on was never refreshed: the intent lock still binds plan iteration 8 while the implementation follows iteration 10)
 
 ### What Failed
@@ -4536,10 +4624,10 @@ None by the Judge, which must not capture the lock itself (that would pass the g
 
 ---
 
-## Failure Entry #398
+## Failure Entry #402
 
 **Date**: 2026-12-02T22:10:25Z
-**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 12 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter12.md; ledger Entry #1085)
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 12 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter12.md; ledger Entry #1099)
 **Failure Mode**: SECURITY_STUB (an authorization control that checks a precondition the writer does not rely on: a link check that misses dangling links and is not repeated before a link-following child writes)
 
 ### What Failed
@@ -4558,10 +4646,10 @@ None by the Judge, who may not edit plans. Required: amend V23-V25 as iteration 
 
 ---
 
-## Failure Entry #399
+## Failure Entry #403
 
 **Date**: 2026-12-02T22:24:57Z
-**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 13 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter13.md; ledger Entry #1086)
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 13 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter13.md; ledger Entry #1100)
 **Failure Mode**: SECURITY_STUB (a link check that models only symbolic links and junctions, while the link-following writer is also redirected by hard links)
 
 ### What Failed
@@ -4580,10 +4668,10 @@ None by the Judge, who may not edit plans. Required: amend V26-V28 as iteration 
 
 ---
 
-## Failure Entry #400
+## Failure Entry #404
 
 **Date**: 2026-12-02T22:35:39Z
-**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 14 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter14.md; ledger Entry #1087)
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 14 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter14.md; ledger Entry #1101)
 **Failure Mode**: SECURITY_STUB (a containment check whose path canonicalization does not resolve every alias the platform supports, so the check fails open)
 
 ### What Failed
@@ -4602,10 +4690,10 @@ None by the Judge, who may not edit plans. Required: amend V29-V30 as iteration 
 
 ---
 
-## Failure Entry #401
+## Failure Entry #405
 
 **Date**: 2026-12-02T22:49:08Z
-**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 15 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter15.md; ledger Entry #1088)
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 15 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter15.md; ledger Entry #1102)
 **Failure Mode**: GHOST_PATH (a canonicalization rule declared "everywhere" but applied only to the paths that already had a realpath call, leaving an lstat-only write path uncovered)
 
 ### What Failed
@@ -4624,10 +4712,10 @@ None by the Judge, who may not edit plans. Required: amend V31-V32 as iteration 
 
 ---
 
-## Failure Entry #402
+## Failure Entry #406
 
 **Date**: 2026-12-02T23:04:49Z
-**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 16 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter16.md; ledger Entry #1089)
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 16 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter16.md; ledger Entry #1103)
 **Failure Mode**: HALLUCINATION (a containment primitive that assumes JavaScript case folding equals filesystem name equality)
 
 ### What Failed
@@ -4646,10 +4734,10 @@ None by the Judge, who may not edit plans. Required: amend V33-V35 as iteration 
 
 ---
 
-## Failure Entry #403
+## Failure Entry #407
 
 **Date**: 2026-12-02T23:26:34Z
-**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 17 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter17.md; ledger Entry #1090)
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 17 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter17.md; ledger Entry #1104)
 **Failure Mode**: HALLUCINATION (assuming NTFS names are always ASCII case-insensitive, and that every site already builds its target from the raw root)
 
 ### What Failed
@@ -4667,10 +4755,10 @@ None by the Judge, who may not edit plans. Required: amend V36-V37 as iteration 
 
 ---
 
-## Failure Entry #404
+## Failure Entry #408
 
 **Date**: 2026-12-02T23:41:09Z
-**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 18 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter18.md; ledger Entry #1091)
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 18 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter18.md; ledger Entry #1105)
 **Failure Mode**: COMPLEXITY_VIOLATION (a mutation declared against rows another mechanism already satisfies)
 
 ### What Failed
@@ -4688,10 +4776,10 @@ None by the Judge, who may not edit plans. Required: re-target or remove M10 (an
 
 ---
 
-## Failure Entry #405
+## Failure Entry #409
 
 **Date**: 2026-12-02T23:48:56Z
-**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 19 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter19.md; ledger Entry #1092)
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 19 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter19.md; ledger Entry #1106)
 **Failure Mode**: GHOST_PATH (refusal codes and test rows for a check that an earlier check on the same paths always pre-empts)
 
 ### What Failed
@@ -4709,17 +4797,17 @@ None by the Judge, who may not edit plans. Required: reorder or consolidate the 
 
 ---
 
-## Failure Entry #406
+## Failure Entry #410
 
 **Date**: 2026-12-02T23:58:59Z
-**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 20 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter20.md; ledger Entry #1093)
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 20 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter20.md; ledger Entry #1107)
 **Failure Mode**: GHOST_PATH (a planning-time refusal code for the receipt path that an earlier planning step always pre-empts)
 
 ### What Failed
 T2.17 (i) and the T2.21 S4 cells at planning expect skill-install-refused:destination-hardlinked (or destination-not-a-file) when the receipt path itself is hard-linked or a symlink. The backup planning step runs first and loads that receipt through the same containment primitive, so the host always fails with skill-backup-refused:receipt-unreadable, and the nlink mutation leaves the row green.
 
 ### Why It Failed
-Rows written per site were not re-walked against the operation's step order after shared helpers (loadReceipt) gained the primitive; the same pattern as Failure Entry #405, at planning time instead of post-install.
+Rows written per site were not re-walked against the operation's step order after shared helpers (loadReceipt) gained the primitive; the same pattern as Failure Entry #409, at planning time instead of post-install.
 
 ### Pattern to Avoid
 - After consolidating checks into one primitive, list every caller order in which the same path is examined twice and confirm which step's code a test can observe.
@@ -4730,10 +4818,10 @@ None by the Judge, who may not edit plans. Required: restate the receipt-target 
 
 ---
 
-## Failure Entry #407
+## Failure Entry #411
 
 **Date**: 2026-12-03T17:02:30Z
-**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 21 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter21.md; ledger Entry #1095)
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 21 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter21.md; ledger Entry #1109)
 **Failure Mode**: GHOST_PATH (a mutation entry whose walked outcome equals the row's expected code, so the row it claims to turn red stays green)
 
 ### What Failed
@@ -4751,10 +4839,10 @@ None by the Judge, who may not edit plans. Required in iteration 22: re-time or 
 
 ---
 
-## Failure Entry #408
+## Failure Entry #412
 
 **Date**: 2026-12-03T19:26:20Z
-**Verdict ID**: SUBSTANTIATE plan-v610-463-pr2-embedded-consumption iteration 22 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/SEAL-PR2-fix6.md; ledger Entry #1098)
+**Verdict ID**: SUBSTANTIATE plan-v610-463-pr2-embedded-consumption iteration 22 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/SEAL-PR2-fix6.md; ledger Entry #1112)
 **Failure Mode**: GHOST_PATH (a committed governance record carries an owner identifier, and delivered tests fall short of the hash-bound plan in places no lint covers)
 
 ### What Failed
@@ -4773,10 +4861,10 @@ None by the Judge, which does not edit hash-bound records or tests. Required: ow
 
 ---
 
-## Failure Entry #409
+## Failure Entry #413
 
 **Date**: 2026-12-03T23:00:00Z
-**Verdict ID**: PLAN plan-v610-463-pr2-embedded-consumption iteration 25 (session 2026-12-02T0315-a147ec; post-seal Codex review comment 4792307700 on embeddedRuntime.ts:46; iteration 24 PLAN Entry #1105, audit PASS #1106, seal #1108)
+**Verdict ID**: PLAN plan-v610-463-pr2-embedded-consumption iteration 25 (session 2026-12-02T0315-a147ec; post-seal Codex review comment 4792307700 on embeddedRuntime.ts:46; iteration 24 PLAN Entry #1119, audit PASS #1120, seal #1122)
 **Failure Mode**: MISCLASSIFIED_SWEEP_SITE (a sweep site with the same defect as the fixed one was recorded report-only as not security-relevant, on reasons that did not hold)
 
 ### What Failed
@@ -4795,10 +4883,10 @@ Iteration 25 C5: the component-aware predicate at embeddedRuntime.ts:46, red-fir
 
 ---
 
-## Failure Entry #410
+## Failure Entry #414
 
 **Date**: 2026-12-03T22:58:48Z
-**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 25 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter25.md; ledger Entry #1110)
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 25 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter25.md; ledger Entry #1124)
 **Failure Mode**: SPECIFICATION_DRIFT (a re-chain step cites a precedent for a rule the precedent does not follow)
 
 ### What Failed

@@ -409,3 +409,27 @@ introduced_in_plan: plan-v610-682-mcp-admission
 referenced_by:
   - FailSafe/extension/src/integrations/mcp/README.md
 ```
+
+```yaml
+term: transaction-acquired directory
+definition: |
+  A directory a Voice Pack install transaction created exclusively (mkdtemp or non-recursive mkdir) and whose
+  bigint dev/ino identity it captured at creation. Only such a directory, while it still holds that identity,
+  is ever recursively removed; the storage root and an existing installed pack are identified, never owned.
+home: FailSafe/extension/src/voice-pack/owned-dir.ts
+introduced_in_plan: plan-v610-736-voice-pack-custody-reconciliation
+referenced_by:
+  - docs/architecture/integrations/voice-pack.md
+```
+
+```yaml
+term: canonical publisher pin
+definition: |
+  The source-controlled Voice Pack publisher trust root: exactly one Ed25519 SPKI public-key PEM block that is
+  byte-identical to its canonical re-export, with LF or CRLF line endings and nothing else. Release validation
+  and the runtime loader refuse any other bytes; packaging copies it with an exclusive create.
+home: FailSafe/extension/scripts/voice-publisher-release-gate.cjs
+introduced_in_plan: plan-v610-736-voice-pack-custody-reconciliation
+referenced_by:
+  - docs/architecture/integrations/voice-pack.md
+```
