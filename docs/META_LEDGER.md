@@ -36777,3 +36777,23 @@ SHA256(content_hash + "|" + previous_hash)
 **Decision**: RESEARCH BRIEF for draft PR #680 (#673), the v6.0.13 Marketing Kit at head 0b46e41c, under /qor-research. F1: SHA256SUMS.txt 102 entries, 100 match exact blob bytes, lines 5 and 12 (both PROVENANCE files) stale; the full manifest's 98 committed rows show the same two at lines 4 and 8; the owner's five-line correction (comment 7365667842) reproduces ca62469c... and 5843fb3b... exactly. F2: stale because 8818c869 and 0b46e41c reworded both PROVENANCE files after 3ec3b1f6 wrote the manifests. F3: 37 digest quotes in kit markdown, 27 internal matches, 8 external references verified (VSIX record on main, handoff source and both logos at tag v6.0.13), 2 wrong (music bed quoted ...14e3b at PROVENANCE.md:53 and alt-signedout/PROVENANCE.md:36, actual ...d5282). F4: 1 of 10 retained assets present on this workstation (music bed, match); nine absent; size search incomplete. F5: console.mkv is variable frame rate, 67 decoded frames. F6: merge with main conflicts in five files including this GOVERNANCE_INDEX refresh; chain formula SHA256(content|previous). F7: under change_class governance the installed substantiate skips bump and tag, but Step 7.4 ssdf_tagger rejects the class and Step 7.6 changelog stamp raises with no version; main seals #1000 and #1004 disclose the same. DRIFT: kit manifests (F1), PROVENANCE music-bed quotes (F3), retained-asset location (F4), plan-680 iteration-2 seal claim (F7). Supersedes the self-written research-iter1 gate of session 2026-12-03T0325-3a18dd (rejected by audit #970, ground W1; kept, not deleted). Shadow Genome event recorded. Gate: .qor/gates/2026-12-03T0325-3a18dd/research-iter2.json. Provisional number under plan-680 LD7.
 
 ---
+
+### Entry #972: GATE TRIBUNAL - plan-680-marketing-kit-manifest-correction (iteration 3) PASS
+
+**Timestamp**: 2026-12-03T04:04:08Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T0325-3a18dd`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md` (sha256 68005db1858f046b2c3145ebe706c0a44e694e6565d9e203016b18aca69f47f6)
+**Report**: `.failsafe/governance/evidence/issue-673/AUDIT-PR680-PLAN-iter3.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T0325-3a18dd/audit-iter3.json`
+
+**Content Hash**: `d81aa9f7e64938cdd58ae16b83f584cfcbc81848108c7d93ca646859c2981a7e`
+**Previous Hash**: `ab653642411440fcaf8e529cd3d73cdaef13abb88a1aa9a23edfa0f98734f4aa`
+**Chain Hash (Merkle seal)**: `ab5418b168f0ed41e3c087b8f50599221c84756527cd13fc204c037a1d10c8fe`
+
+**Decision**: GATE TRIBUNAL PASS for plan-680-marketing-kit-manifest-correction.md iteration 3 (exact audited commit a69008be9d133607e221017dd6da1c3a88c49657 on feat/673-v6013-marketing-kit, draft PR #680; research commit 1396310f), by a fresh-context independent auditor; risk grade L2. Iteration-2 grounds resolved and verified by the auditor: W1, /qor-research ran to contract (brief LF hash equals ledger #971 content hash, #971 chains from #970, gate research-iter2.json with brief_path and research provenance; the self-written research-iter1.json kept unchanged and recorded as superseded); W2, Steps 7.4 and 7.6 declared as disclosed seal skips quoting installed ssdf_tagger.py line 78 and the stamp TypeError, with a CHANGELOG-unchanged seal test; skipping is judged more accurate than tagging as hotfix (RV.2.1); W3, plan and brief carry no literal user-profile pattern and the auditor's scan of 136 changed paths plus lane-added ledger, Shadow Genome and index lines gives exactly the six pre-declared hits; W4, negative tests (a)-(d) each reach their named step, overrides test-only with DoD digests as backstop. No regression: LD1 recompute (100/102, 96/98; ca62469c...b55c and 5843fb3b...ae70; lines [4,8] and [5,8,12]), console.mkv all-67-frame review, 37-quote digest audit (27/8/2), LD2 atomicity; merge-tree with origin/main ad94b9dd conflicts in exactly the five declared files. Next: /qor-implement Phase 1. Owner-only items 1-6 remain open; no publication. Provisional number under LD7.
+
+---

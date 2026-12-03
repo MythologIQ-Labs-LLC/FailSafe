@@ -1,83 +1,76 @@
 # AUDIT REPORT
 
 **Tribunal Date**: 2026-12-03 (UTC)
-**Target**: `.failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md` iteration 2 (sha256 `631ad2627482f5dfec24061dedd32ad0b28b17180c7ce179d1943b80c8273c5a`, LF, 204 lines)
-**Audited commit**: `a86655d0e25b27bad35f181630f3936531aafd48` (branch `feat/673-v6013-marketing-kit`, draft PR #680; parent `c2e5b445`, the iteration-1 VETO)
-**Session**: `2026-12-03T0325-3a18dd` (plan gate `plan-iter2.json` found and valid; research gate `research.json` sha256 `efc41c9e604670dac2eb29498630a87b691928b3ffc201d4f51212c4f070387b`)
+**Target**: `.failsafe/governance/plans/plan-680-marketing-kit-manifest-correction.md` iteration 3 (sha256 `68005db1858f046b2c3145ebe706c0a44e694e6565d9e203016b18aca69f47f6`, LF, 235 lines) and the research phase it consumes
+**Audited commit**: `a69008be` (plan iteration 3; branch `feat/673-v6013-marketing-kit`, draft PR #680), research commit `1396310f`, parent of both `dca385e5` (iteration-2 VETO)
+**Session**: `2026-12-03T0325-3a18dd` (plan gate `plan-iter3.json` found and valid, `prior_research_artifact` found and valid; research gate `research-iter2.json` = `research.json`)
 **Risk Grade**: L2
 **Auditor**: The Qor-logic Judge, fresh-context independent subagent (Option B; not the plan author)
 **Mode**: solo (codex-plugin absent)
 
 ---
 
-## VERDICT: VETO
+## VERDICT: PASS
 
 ---
 
 ### Executive Summary
 
-Iteration 2 fully resolves iteration-1 grounds V1, V3, V4 and V7, and resolves V2 and V5 in substance. I re-audited the whole plan. The LD1 arithmetic still holds (recomputation unchanged from iteration 1). The plan is vetoed on four grounds:
-- **W1**: the answer to V6 is a research gate the plan author wrote outside `/qor-research`, with the stated purpose of avoiding the override event.
-- **W2**: the version disposition asserts installed-skill behaviour that the installed skill does not have. Step 7.4 and Step 7.6 fail under `governance`.
-- **W3**: the identifier-scan rules contradict themselves on hits that are known in advance.
-- **W4**: one LD2 negative test names a step it cannot reach.
+I audited the whole plan and the research phase, not only the changes. All four iteration-2 grounds are resolved:
+- **W1**: `/qor-research` now runs to its contract.
+- **W2**: seal Steps 7.4 and 7.6 are declared as disclosed skips, quoting the installed behaviour exactly.
+- **W3**: the identifier-scan expectations are consistent, and my own scan reproduces exactly the six pre-declared hits.
+- **W4**: each edit-script negative test reaches the step it names.
 
-W3 and W4 are text corrections. W1 and W2 are process and infrastructure defects that would surface at seal.
+No iteration-1 or iteration-2 resolution has regressed. Nothing is vetoable. Implementation may proceed to `/qor-implement` under the plan's Phase 1. The owner-only items remain owner decisions.
 
-### Re-verification of iteration-1 grounds
+### Ground-by-ground verification
 
-| Ground | Iteration-2 answer | Auditor check | Status |
-|---|---|---|---|
-| V1 | LD4 states the `console.mkv` stream facts; LD5 reviews all 67 frames with `-fps_mode passthrough` | `ffprobe -count_frames`: `nb_read_frames=67`, time base 1/1000. Passthrough extraction wrote 67 PNGs, and `framemd5` gives 67 frames (61 distinct pixel hashes; holds repeat). A `fps=1` extraction gives 26. | Resolved |
-| V2 | 104 files plus lane governance text plus retained copy; initials searched; owner item 4; pre-declared hits | The auditor ran its own scan (patterns in the scratchpad only) over the 126 paths the branch changes against the merge-base, with a positive control in ASCII and UTF-16LE. Kit hits: the `PROVENANCE.md` line-27 initials, and three user-profile paths in `music-generation-log-redacted.json` at lines 54, 80 and 106, each followed by a 6-character angle-bracket placeholder that is not the Windows user name. No other kit hit. The lane's added lines in `META_LEDGER.md` and `SHADOW_GENOME.md`: 0 hits. Whole-file hits in those two files come from main's history (identical counts on `origin/main`). | Resolved in substance; see W3 |
-| V3 | LD3 audits 37 markdown digest quotes (27/8/2); owner item 5 | Auditor's own audit at `0b46e41c`: 27 internal matches, 2 wrong (music bed `...14e3b`, both PROVENANCE files), 6 external full or abbreviated quotes plus 2 prefix-only quotes at `PROVENANCE.md` line 46 = 37. External quotes checked by the auditor: VSIX `84d64b91...` equals the `mythologiq-failsafe-6.0.13-win32-x64.vsix` row in `origin/main:.failsafe/governance/evidence/v6013-release/published/SHA256SUMS.txt` (record match); `70313f48...` equals blob `FailSafe/extension/src/roadmap/ui/modules/statewright-handoff.js` at `v6.0.13`; `74d5e8c6...f80e53cb0` and `c0141a60...9694b2` equal the two `release-branding` blobs at `v6.0.13`. | Resolved |
-| V4 | LD2 all-or-nothing, six steps | Whole-file pre-digests, in-memory build and verification of both outputs, then write by temp file and `os.replace`, then re-hash. No write path before step 6. | Resolved; see W4 (test text) |
-| V5 | `change_class: governance` | Installed `/qor-substantiate` Step 7.5 skips the bump when `not va.is_release_class(change_class)`; the "Non-release (GH #282)" paragraph skips the Step 9.5.5 tag. | Resolved for bump and tag; see W2 |
-| V6 | research gate written for the session | See W1 | **Not resolved** |
-| V7 | LD7 lists four conflicts and resolutions | `git merge-tree --write-tree --name-only a86655d0 origin/main` (`ad94b9dd`): conflicts in exactly `.agent/staging/AUDIT_REPORT.md`, `.qor/session/current`, `docs/META_LEDGER.md`, `docs/SHADOW_GENOME.md`. Precedent holds: in `a1922f6b`, `.qor/session/current` equals the first parent's blob (`6ebc662b`). | Resolved |
+| Ground | Auditor check | Status |
+|---|---|---|
+| W1 research phase | Brief `docs/research-brief-680-marketing-kit-manifest-2026-12-03.md` (tracked, LF, sha256 `560464d4...6e3d`) follows the skill template: Executive Summary, Findings F1-F7 with file:line citations, a Blueprint Alignment table with MATCH/DRIFT, Recommendations, Updated Knowledge. Ledger `#971` RESEARCH BRIEF: its content hash equals the LF brief hash, its previous hash is `#970`'s chain `77239637...5753`, chain `ab653642...f4aa`; `verify-ledger` is post-anchor clean. A Shadow Genome event and a GOVERNANCE_INDEX "Last Reviewed" line were written. Gate `research-iter2.json` (byte-identical to `research.json`) carries `questions`, `findings` (7), `sources`, `brief_path`, `brief_content_hash`, `ledger_entry` 971, `supersedes` and research-phase `ai_provenance` (`human_oversight` absent, as the skill specifies), with an HMAC provenance file. Research ts 03:57:16Z precedes plan-iter3 ts 04:00:03Z. | Resolved |
+| W1 superseded gate | `research-iter1.json` is unchanged (blob identical at `a86655d0` and `a69008be`) and kept, not rewritten. Its supersession is recorded in the iter2 gate's `supersedes` field, the brief, ledger `#971`, GOVERNANCE_INDEX and the plan header. The current-artifact resolver picks the highest iteration. That is adequate disclosure without a history rewrite. | Resolved |
+| W2 seal skips | Installed `qor/scripts/ssdf_tagger.py` line 78 is `choices=["feature", "breaking", "hotfix"]` (verified). The Step 7.6 `TypeError` with `new_version=None` was reproduced at iteration 2. Main's `#1000` and `#1004` each contain the quoted "SKIP or inapplicable: version bump, CHANGELOG stamp and tag (governance class)" (verified on `origin/main`). The branch does not touch either CHANGELOG (`git diff 26c1161a a69008be` empty for both). | Resolved |
+| W2 skip versus tag-as-hotfix | Under the skill, Step 7.4 supports only the three release classes. `_CLASS_RULES["hotfix"]` is `["RV.2.1"]` (vulnerability response), so tagging a governance cycle as `hotfix` adds a practice claim the cycle does not make. A disclosed skip misstates nothing. Main's tag-as-hotfix seals were also disclosed, so neither is concealed, but the skip is the more accurate record. This lane's choice is correct, and it names main's differing precedent instead of hiding it. | Resolved |
+| W3 scan | The plan and the research brief contain 0 occurrences of the literal user-profile path pattern. My scan (patterns in the scratchpad only) covered:<br>- the 136 paths changed against the merge-base, with whole files scanned except the three history-bearing files;<br>- for `META_LEDGER.md`, `SHADOW_GENOME.md` and `GOVERNANCE_INDEX.md`, the lane-added lines only, from `git diff -U0 0b46e41c` (66, 56 and 1 lines).<br>Result: exactly 6 hits. `PROVENANCE.md:27` (initials); `music-generation-log-redacted.json:54`, `:80`, `:106` (placeholder user segment); `plan-iter1.md:58`; `plan-iter2.md:82`. These equal the pre-declared set and the Phase 2 scanner-test expectation. | Resolved |
+| W4 negative tests | (a) An appended byte changes the full-manifest digest, so step 1 refuses. (b) A CR in the committed manifest, with that copy's own digest as its starting digest, passes step 1 and is refused at step 2 (CR check). (c) An altered target digest, with an override, passes steps 1-2 (no CR, 108 lines, one final LF) and is refused at step 3. The plan also states that production refuses the same input at step 1. (d) A one-character expected-output override is refused at step 4 (full) or step 5 (committed). All four are reachable as described. The overrides are restricted to the tests ("the production run uses the LD2 constants"). Misuse would still be caught independently by Definition of Done D2 (fixed digests and sizes) and D4 (102/102, 98/98). | Resolved |
+
+### No-regression checks (re-run by the auditor)
+
+- **LD1**: recomputed from exact blobs at `0b46e41c`, unchanged:
+  - `SHA256SUMS.txt` 100/102, sha256 `5bea6564...9411`; the full manifest 96/98 committed, sha256 `317651bf...5ba0`;
+  - the five replacements change lines [4, 8] and [5, 8, 12] only and give `ca62469c...b55c` (11637 bytes) and `5843fb3b...ae70` (10462 bytes), then 102/102 and 98/98;
+  - the retained table is consistent;
+  - no kit byte changes between `0b46e41c` and `a69008be`.
+- **V1**: the LD4/LD5 text still requires all 67 `console.mkv` frames with `-fps_mode passthrough`. The auditor confirmed at iteration 2 that this extraction writes 67 frames, against 26 at 1 fps.
+- **V3**: the auditor's digest audit gives 27 internal, 2 wrong, and 6 external full or abbreviated quotes plus the 2 prefix-only quotes at `PROVENANCE.md:46`, for 37 in total. External quotes were re-verified at iteration 2; the plan now states "equals tag source" for the handoff script.
+- **V4**: the LD2 text is unchanged (all-or-nothing, no write before step 6).
+- **LD7**: `git merge-tree --write-tree --name-only a69008be origin/main` (`ad94b9dd`) conflicts in exactly five files: `.agent/staging/AUDIT_REPORT.md`, `.qor/session/current`, `docs/GOVERNANCE_INDEX.md`, `docs/META_LEDGER.md`, `docs/SHADOW_GENOME.md`. Each has a declared resolution rule. `docs/PROCESS_SHADOW_GENOME.md` does not conflict and is covered conditionally.
+- **Preserved copies**: `plan-iter2.md` sha256 equals iteration 2 (`631ad262...c5a`); `plan-iter1.md` equals iteration 1 (`830a1197...a828`).
 
 ### Audit Results
 
-- **Prompt Injection**: PASS (canaries exit 0 on the plan, ARCHITECTURE_PLAN and CONCEPT).
-- **Version-Applicability**: `governance` is version-not-applicable. The bump and tag are correctly suppressed. Seal-step consequences are covered in W2.
-- **Security / OWASP / Ghost UI / Razor / Dependency / Orphan / Macro-architecture**: PASS. Same basis as iteration 1: no code, no UI, scratchpad tools only, installed ffmpeg 9.0.1, evidence registered at seal.
-- **Test Functionality**: every described check invokes its unit and asserts on output, and each has a negative or positive control. W3 and W4 are contradictions in the descriptions.
-- **Infrastructure Alignment**: FAIL on W2.
-- **Self-application**: the digest discipline now applies to all kit markdown and is satisfied (27/8/2 reproduced).
-
-### Violations Found
-
-| ID | Category | Location | Description |
-|---|---|---|---|
-| W1 | specification-drift | header "Research gate", `research.json`, iteration history V6 | `research.json` was written by the plan author with the research phase's skill identity, but `/qor-research` did not run. The skill requires a research brief (`docs/research-brief-<slug>-<date>.md`), a `RESEARCH BRIEF` META_LEDGER entry, the blueprint cross-reference and `brief_path` in the gate payload. None exists. The plan states the gate "closes audit ground V6 without a gate override, and no gate_override event was emitted". The effect is that the Process Shadow Genome never records that the research phase was skipped, while the gate chain shows a research artifact. That is the unrecorded bypass V6 named, in a different form. This repository's precedent for an absent research phase is a recorded override (the plan-478 seal discloses "research phase overridden (a9ebbc4c)"). The findings themselves are accurate; the defect is the phase attestation. |
-| W2 | infrastructure-mismatch | header "Version disposition", Phase 3 unit tests | The plan says the installed `/qor-substantiate` "skips ... the CHANGELOG stamp that depends on it". The installed paragraph names only Step 7.5 and Step 9.5.5. Step 7.6 calls `changelog_backends.stamp(Path("CHANGELOG.md"), new_version, ...)` unconditionally; with `new_version=None` on the root CHANGELOG (keepachangelog, `## [Unreleased]`) it raises `TypeError` (auditor dry run on a scratch copy). Step 7.4 runs `ssdf_tagger --change-class governance`, which argparse rejects (`invalid choice: 'governance'`, run read-only). The plan declares neither step, and its only seal test is "no tag". |
-| W3 | specification-drift | LD5 scan scope and expected hits; Phase 2 identifier-scanner test | LD5 brings "every governance file this lane commits (plan, evidence, gates)" into scope and says "Any other hit stops the lifecycle". The plan itself (line 82, twice) and `evidence/issue-673/plan-iter1.md` (line 58) contain the literal user-profile path prefix (drive letter, `Users`, backslashes) as pattern-description text, which is not pre-declared. Separately, the Phase 2 test says the scanner "reports the pre-declared `PROVENANCE.md` line-27 hit and no other", which contradicts LD5's own three pre-declared music-log hits. As written, the scan either stops the lifecycle on the plan's own text or the test fails. |
-| W4 | specification-drift | Phase 1 unit tests (LD2) | "run against a temporary copy with one target digest altered, it exits non-zero at step 3". Altering a target digest changes the whole-file digest, so step 1 refuses first, and step 3 cannot be reached by this input. The test cannot pass as described. |
-
-### Per-ground directives
-
-**Plan-text (W2, W3, W4).** Required next action: Governor amends the plan text and re-runs `/qor-audit`.
-- **W2**: declare the seal handling of Step 7.4 (SSDF tagging not applicable to `governance`; no SSDF line, as in the governance seal `#968`) and Step 7.6 (CHANGELOG not stamped; recorded as a skip) as disclosed seal deviations. Quote the actual installed behaviour, and add a seal test that `CHANGELOG.md` and `FailSafe/extension/CHANGELOG.md` are unchanged.
-- **W3**: pre-declare the pattern-description occurrences in lane governance text, or exclude pattern-description lines by a stated rule. Reconcile the Phase 2 test with LD5: four kit hits are expected (line 27 plus the three placeholder paths).
-- **W4**: state that the altered-digest copy is refused at step 1. If step 3 needs its own test, the input must keep the whole-file digest (not possible for a changed digest), so describe step 3 as defence in depth.
-
-**Process-level (W1).** Required next action: Governor takes one of two routes.
-- **Route 1**: run `/qor-research` to its contract: brief, `RESEARCH BRIEF` ledger entry, gate with `brief_path`.
-- **Route 2**: record the bypass with `gate_chain.emit_gate_override(current_phase="plan", prior_phase_name="research", reason=..., session_id="2026-12-03T0325-3a18dd")`, with the owner's comment 7365667842 as justification. The self-written `research.json` must then be withdrawn or relabelled so that the chain does not attest a research phase.
-
-Under either route, update the plan header disclosure and re-emit the plan gate. Note: iteration 1's directive offered "or produce a research artifact". That meant a `/qor-research` product, not a gate-only file written outside the skill.
+- **Prompt Injection**: PASS (canaries exit 0 on ARCHITECTURE_PLAN, CONCEPT, the plan and the research brief).
+- **Version-Applicability**: `governance` is version-not-applicable. The bump and tag are suppressed by the skill, and Steps 7.4 and 7.6 are disclosed skips with a CHANGELOG-unchanged seal test.
+- **Security / OWASP**: PASS. No code, credentials or deserialization surface; the scratchpad tools run locally with no shell interpolation.
+- **Ghost UI**: PASS (not applicable).
+- **Section 4 Razor**: PASS (no product code).
+- **Self-application**: PASS. The digest discipline is applied to all kit markdown, and the identifier discipline to the plan's own text (0 self-hits).
+- **Test Functionality**: PASS. Every described check invokes its unit and asserts on output, with negative or positive controls: verifier byte-flip, edit script (a)-(d), digest audit with an altered quote, caption shift, envelope offset, uniformity patch, planted identifier token, 67-frame count.
+- **Dependency**: PASS (installed ffmpeg 9.0.1, Python, Node; nothing downloaded).
+- **Macro-architecture / Orphan**: PASS (evidence under `.failsafe/governance/evidence/issue-673/`; the research brief is covered by the GOVERNANCE_INDEX `docs/research-brief-*.md` glob).
+- **Feature Test Coverage**: exempt (docs and media only).
+- **Infrastructure Alignment**: PASS. Every cited path, line and commit was checked: `ssdf_tagger.py:78`, `#1000`/`#1004` quotes, `a1922f6b`, `03f9343d`, the issue-660 re-chain format, merge-tree conflicts.
 
 ### Notes (non-binding)
 
-1. **Envelope correlation (LD4)**: no false-pass path for synchronisation was found. A music-only window cannot meet both the 0.60 peak and the 0.05 s lag. The 0.5 s offset control must fail, either because its true peak is outside the +/-0.30 s search or because the lag fails. Two wording points:
-   - The claim that it "cannot pass without the selected narration take" is overstated: alternative takes of the same line have similar envelopes and may correlate. Take identity rests on the committed digests and mix logs, not on this check.
-   - The lag reference should be stated as film time relative to `start`, because the MP4 window begins at `start - 0.5`.
-2. **External quotes**: the `statewright-handoff.js` match is against the tag source blob, while PROVENANCE describes the installed `dist/` file. The evidence should say "equals tag source". The VSIX match is a record match, as the plan states.
-3. **Working paths**: the 14-file `C:\dev`/`C:/dev` list is plausible. The auditor confirmed occurrences in `picks.json`, `picks-signedout.json`, both `cues.json`, both EDLs, the music log and the rig and tool scripts.
-4. **Owner-only items 1-6** are correctly fenced, and the re-plan consequence of items 4 and 5 (LD1 values change) is stated. The retained-asset dispositions are sound.
-5. **Lane ledger and Shadow Genome additions**: not named in the scan scope. They currently carry 0 identifier hits. Scanning the lane-added lines, not whole files, would close this.
-6. **Lints**: `plan_iteration_status_lint` 0; `plan_test_lint` 0; `plan_enumeration_lint` 0; `plan_grep_lint` 0; `plan_text_consistency_lint` 0; `delivery_branch_lint` 0; `ci_coverage_lint` WARN (semgrep install step); `plan_signature_widening_caller_lint` 0; `plan_data_round_trip_lint` 0; `plan_feature_tdd_lint` 0; `gate_schema_freeze_lint` 0; `runtime_contract_walk` 0; `audit_risk_score` Option B mandatory (satisfied). The unchanged-plan short-circuit did not fire (new hash). The cycle-count escalator did not fire.
-7. **Governance**: `governance-health --profile skill-entry` all OK. `plan-iter1.md` evidence equals the iteration-1 sha256 `830a1197...a828`.
+1. **Phase 3 CHANGELOG test**: `git diff --quiet origin/main -- CHANGELOG.md FailSafe/extension/CHANGELOG.md` assumes `origin/main` has not moved since the merge. If main moves and changes a CHANGELOG, compare against the merged main parent (`HEAD^2` of the merge) so the test measures this branch rather than main's movement.
+2. **Production edit-script record**: `MANIFEST-VERIFICATION.md` should record the exact production command line, showing that no test-only override flag was passed.
+3. **runtime_contract_walk**: it WARNs that `qor/scripts/ssdf_tagger.py` is not a repository path. The plan cites the installed Qor-logic module explicitly, so this is not a mismatch.
+4. **SSDF alternative**: calling `ssdf_tagger.compute_tags("governance", files)` in Python would yield file-based practice tags without a class claim. The plan's disclosed skip is acceptable; this is not required.
+5. **Lints**: `plan_iteration_status_lint`, `plan_test_lint`, `plan_enumeration_lint`, `plan_grep_lint`, `plan_text_consistency_lint`, `delivery_branch_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_feature_tdd_lint` and `gate_schema_freeze_lint` are clean. `ci_coverage_lint` WARN (semgrep install step, carried). `audit_risk_score` makes Option B mandatory; this audit satisfies it. The unchanged-plan short-circuit and the cycle-count escalators did not fire.
+6. **Governance**: governance-health all OK; `verify-ledger --post-anchor --boundary 382` clean including `#971`.
+7. **Owner-only items 1-6** remain fenced: rights and disclosure; retained-asset disposition; playback; avatar description; music-bed erratum (items 4 and 5 force a re-plan if edits are authorised); merge GO. Publication remains unauthorised.
 
 ## Process Pattern Advisory
 
