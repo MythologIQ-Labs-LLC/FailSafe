@@ -30,7 +30,7 @@ Access via: File → Preferences → Settings → Search "failsafe"
 | `failsafe.qorlogic.ledgerPath` | `string` | `".failsafe/ledger/soa_ledger.db"` | Path to SOA Ledger database |
 | `failsafe.qorlogic.strictMode` | `boolean` | `false` | Block on all warnings |
 | `failsafe.qorlogic.l3SLA` | `number` | `120` | L3 first response SLA in seconds |
-| `failsafe.qorlogic.pythonPath` | `string` | `""` | Override Python interpreter for qor-logic |
+| `failsafe.qorlogic.pythonPath` | `string` | `""` | Deprecated: ignored for governance; read only to detect an existing external Qor-logic install |
 
 ### External Runtime (deprecated)
 

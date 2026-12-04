@@ -104,7 +104,7 @@ Settings tab → **Install QorLogic Skills** button:
 ### Via Bootstrap
 
 ```
-FailSafe: Bootstrap Workspace (install qor-logic + scaffold)
+FailSafe: Bootstrap Workspace (verify governance runtime + scaffold)
 ```
 
 Runs skill installation as part of workspace initialization.
@@ -159,17 +159,9 @@ Skills defined once propagate across all supported agents:
 | Cursor | `.cursor/rules/` | ModelAdapter transpilation |
 | Windsurf | `.windsurf/rules/` | ModelAdapter transpilation |
 
-## Python Configuration
+## Python runtime
 
-Override the Python interpreter used for installation:
-
-```json
-{
-  "failsafe.qorlogic.pythonPath": "/usr/bin/python3.12"
-}
-```
-
-Leave empty to auto-detect.
+FailSafe runs Qor-logic only with the verified Python runtime bundled with the extension; it never uses a Python or pip installed on your machine. `failsafe.qorlogic.pythonPath` is deprecated: a set value is read only to detect an existing external Qor-logic install and is never run. Existing skill files are backed up under `.failsafe/backups/qor-skills/` before each install; restore them with **FailSafe: Restore Qor-logic Skills from Backup**.
 
 ## Related Pages
 

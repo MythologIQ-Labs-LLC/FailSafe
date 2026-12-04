@@ -1,0 +1,24 @@
+{
+  "phase": "audit",
+  "session_id": "2026-11-26T0731-e7a823",
+  "ts": "2026-12-02T03:14:00Z",
+  "target": ".failsafe/governance/plans/plan-v610-463-embedded-governance.md",
+  "verdict": "VETO",
+  "report_path": ".failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter14.md",
+  "risk_grade": "L3",
+  "target_content_hash": "cab58c8d3c1a4ea9e43143dd9e35edcf6519f2903ecf0a1539ecefdf17fb4077",
+  "findings_categories": [
+    "specification-drift",
+    "test-failure",
+    "infrastructure-mismatch",
+    "ghost-ui"
+  ],
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "veto",
+    "ts": "2026-12-02T03:14:00Z"
+  }
+}

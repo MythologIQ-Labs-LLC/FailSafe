@@ -150,7 +150,7 @@ const SCAFFOLD: RouteCase = {
     hosts: ['claude'], scope: 'repo', skillFilter: { claude: ['qor-plan'] },
     pythonCommand: 'evil-py', packageSpec: 'evil-pkg', confirmed: true,
   },
-  serverValues: ['claude', 'qor-plan', 'qor-logic'],
+  serverValues: ['claude', 'qor-plan', 'qor-logic', 'verified qor-logic 0.176.1 runtime bundled with the extension', '.failsafe/backups/qor-skills'],
   injectedValues: ['evil-py', 'evil-pkg'],
   invalid: [
     { body: { hosts: ['evil-host'] }, status: 400 },

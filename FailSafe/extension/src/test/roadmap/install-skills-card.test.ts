@@ -67,17 +67,17 @@ suite('install-skills-card (FX234 + FX237 + FX238 + FX240)', () => {
   test('renderInstallSkillsCard — non-empty invocations adds Show Output button', () => {
     const html = renderInstallSkillsCard({
       running: false,
-      invocations: [{ phase: 'python-probe', status: 'success', interpreter: '/usr/bin/python3' }],
+      invocations: [{ phase: 'refresh', status: 'success' }],
       lastReport: null,
     });
     assert.match(html, /data-action="show-output"/);
-    assert.match(html, /Resolved Python.*\/usr\/bin\/python3/);
+    assert.match(html, /Refreshing hub/);
   });
   test('renderInstallSkillsCard — invocations: success/error/running icons differ', () => {
     const html = renderInstallSkillsCard({
       running: false,
       invocations: [
-        { phase: 'pip-install', status: 'success', command: 'python -m pip install qor-logic' },
+        { phase: 'provenance', status: 'success' },
         { phase: 'qorlogic-install', status: 'error', host: 'claude', error: 'permission denied' },
         { phase: 'refresh', status: 'running' },
       ],

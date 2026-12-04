@@ -1,0 +1,32 @@
+{
+  "phase": "substantiate",
+  "session_id": "2026-12-02T0315-a147ec",
+  "ts": "2026-12-03T19:26:20Z",
+  "verdict": "FAIL",
+  "merkle_seal": "8fcd697f454dc3f23ef4012116780fd11d881bd928acc62aa2a1b9eac1f98e45",
+  "content_hash": "771cf72852959249d26aab968c859c3a99191f5d39f221cd5b88605d55db89d9",
+  "ledger_entry": 1098,
+  "reality_check": {
+    "missing": [
+      "T2.21 S4 (6a) cells (a), (b), (e), (g), (i), (j), (o)"
+    ],
+    "unplanned": [],
+    "matches": 5
+  },
+  "intent_lock_state": "verified",
+  "boundary_scope": "structural",
+  "report_path": ".failsafe/governance/evidence/issue-463/SEAL-PR2-fix6.md",
+  "source_revision": "1caa412cc22aabeac8db215be4286e777cdfaac9",
+  "plan_sha256": "6835d5f754a44e9a5ee89af6bd2d2a8febf2a13a97e936195409271f5f72147e",
+  "entry_id": "9dc34e2af7d9",
+  "abort_step": "4.6.14 publication_boundary_lint (owner identifier in AUDIT-PR2-PLAN-iter14.md line 78); Step 5 Razor LD12 (two nested ternaries in new tests); Step 3 reality audit (T2.21 S4 (6a) cells missing)",
+  "sealed": false,
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "veto",
+    "ts": "2026-12-03T19:26:20Z"
+  }
+}

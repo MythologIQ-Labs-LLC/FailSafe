@@ -38,7 +38,7 @@ A local Semgrep runner or GitHub SARIF upload would need process or repository w
 
 | Capability | State | Symbol | Reached from | Test (depth) | Notes |
 |---|---|---|---|---|---|
-| risk-ingest | verified-shipped | `importSarifText` `FailSafe/extension/src/integrations/sarif/sarif-to-risk.ts:46` (`export function importSarifText(`) | `FailSafe/extension/src/extension/main.ts:239` (`registerSarifImportCommand(context, core.workspaceRoot)`) | `FailSafe/extension/src/test/integrations/sarif/sarif-parser.test.ts` (unit) | Command `FailSafe/extension/package.json:149` (`"command": "failsafe.sarif.import"`) |
+| risk-ingest | verified-shipped | `importSarifText` `FailSafe/extension/src/integrations/sarif/sarif-to-risk.ts:46` (`export function importSarifText(`) | `FailSafe/extension/src/extension/main.ts:236` (`registerSarifImportCommand(context, core.workspaceRoot)`) | `FailSafe/extension/src/test/integrations/sarif/sarif-parser.test.ts` (unit) | Command `FailSafe/extension/package.json:149` (`"command": "failsafe.sarif.import"`) |
 | local-semgrep-run | proposed | none | none | none | Not implemented; the parser takes text only `FailSafe/extension/src/integrations/sarif/sarif-parser.ts:6-7` (`callers pass the file text`) |
 | github-sarif-upload | proposed | none | none | none | Not implemented (unverified beyond the absence of any network call in the owned files) |
 

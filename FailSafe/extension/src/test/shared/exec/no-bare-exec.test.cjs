@@ -4,7 +4,8 @@
  * R1: no production file starts gh, PowerShell, a scanner, a package manager,
  * taskkill, Python or pip by bare name; the only remaining deferred B215
  * site is the POSIX ps sampler. The Voice Pack no longer spawns tar.
- * R2: every python argv literal `-m` or `-c` has `-P` immediately before it;
+ * R2: every python argv literal `-m` or `-c` sits inside an `embeddedArgv(`
+ * call (#463 PR-2, LD2), whose body is the only writer of `-I -B -X utf8`;
  * the allowed exceptions are git `-c`/`commit -m` and AdapterService's `-c`,
  * which runs from a fresh empty folder instead (LD13). R2 sees separate
  * literals only: a combined or built flag string ('-m pip', '-' + 'm') is not
@@ -35,11 +36,22 @@ function strip(text) {
 function r1Hits(text) {
   return [...text.matchAll(R1)].map((m) => ({ index: m.index, text: m[0].trim() }));
 }
+/** True when `index` is inside the argument list of an `embeddedArgv(` call. */
+function insideEmbeddedArgv(text, index) {
+  const start = text.lastIndexOf('embeddedArgv(', index);
+  if (start < 0 || index - start > 200) return false;
+  let depth = 0;
+  for (let i = start + 'embeddedArgv'.length; i < index; i++) {
+    if (text[i] === '(') depth++;
+    else if (text[i] === ')') depth--;
+    if (depth === 0) return false;
+  }
+  return depth > 0;
+}
 function r2Hits(text) {
   const out = [];
   for (const m of text.matchAll(R2)) {
-    const before = text.slice(Math.max(0, m.index - 40), m.index).replace(/[\s,]+$/, '');
-    out.push({ index: m.index, flag: m[2], guarded: /(['"`])-P\1$/.test(before) });
+    out.push({ index: m.index, flag: m[2], guarded: insideEmbeddedArgv(text, m.index) });
   }
   return out;
 }
@@ -81,7 +93,7 @@ test('T12 self-test: every replaced b66a32d8 bare start matches R1', () => {
   }
 });
 
-test('T12 R2 self-test: every b66a32d8 python -m / -c line is unguarded, a -P line is guarded', () => {
+test('T12 R2 self-test: every b66a32d8 python -m / -c line is unguarded, an embeddedArgv line is guarded', () => {
   const old = [
     "      '-m', 'qor.cli', 'install',",
     "    const args = [...py.args, '-m', 'pip', 'install', '--upgrade', spec];",
@@ -95,8 +107,15 @@ test('T12 R2 self-test: every b66a32d8 python -m / -c line is unguarded, a -P li
     assert.equal(h.length, 1, line);
     assert.equal(h[0].guarded, false, `unguarded: ${line}`);
   }
-  assert.equal(r2Hits("[...py.args,\n      '-P',\n      '-m', 'qor.cli']")[0].guarded, true);
-  assert.equal(r2Hits('["-P", "-c", "x"]')[0].guarded, true);
+  assert.equal(r2Hits("embeddedArgv(rt, ['-m', 'qor.cli', 'install'])")[0].guarded, true);
+  assert.equal(r2Hits("embeddedArgv(opts.spawner.runtime, ['-c', SNIPPET, p])")[0].guarded, true);
+  assert.equal(r2Hits("[...py.args,\n      '-P',\n      '-m', 'qor.cli']")[0].guarded, false, '-P alone no longer guards');
+  assert.equal(r2Hits("embeddedArgv(rt, []); run(py, ['-m', 'x'])")[0].guarded, false, 'after the call closes');
+});
+
+test('T12 R2 helper self-test: embeddedArgv is the one writer of -I -B -X utf8', () => {
+  const body = fs.readFileSync(path.join(SRC, 'qorlogic', 'embeddedRuntime.ts'), 'utf8').replace(/\r\n/g, '\n');
+  assert.ok(body.includes("export function embeddedArgv(runtime: EmbeddedRuntime, tail: ReadonlyArray<string>): string[] {\n  return [runtime.command, '-I', '-B', '-X', 'utf8', ...tail];\n}"));
 });
 
 test('T12: no production bare start outside the remaining ps sampler, and every python -m/-c is guarded', () => {
@@ -125,12 +144,10 @@ test('T12: no production bare start outside the remaining ps sampler, and every 
   assert.match(r1a[0], /^integrations[/\\]agent-cli[/\\]process-tree\.ts:\d+ execFile\('ps',/);
   assert.deepEqual(r2v, [], 'unguarded python -m/-c');
   assert.deepEqual(r2a, R2_ALLOW, 'the non-python -m/-c sites, by file and count');
-  // #463 (PR #633): the frozen-wheel install (pip show, pip --isolated install), the dependency
-  // preflight (pip --isolated install --dry-run, pip --isolated check) and the shared qor.cli runner
-  // add guarded sites; the old unbounded `pip install --upgrade` site is gone. A new site must still
-  // carry -P (asserted above), so this count is an inventory, not a relaxation.
-  // The two identical qor.cli install argv sites in the ingestor were unified (audit V5): 10 -> 9.
-  assert.equal(r2g, 9, 'exactly 9 python sites carry -P');
+  // #463 PR-2 (LD2, N4): the Qor-logic spawn sites build argv only through embeddedArgv:
+  // QorScriptInvoker, QorLogicSkillIngestor, qorCliRun and shadow-genome-client. The other five
+  // former -P sites lived in the deleted pip/wheel modules. An inventory, not a relaxation.
+  assert.equal(r2g, 4, 'exactly 4 python sites are built by embeddedArgv');
 });
 
 // ---------------------------------------------------------------- R3 (review delta LD17)

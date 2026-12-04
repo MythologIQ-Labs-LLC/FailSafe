@@ -33,15 +33,15 @@ The module reads the public packument time map at `https://registry.npmjs.org/<n
 Credential: none; the request carries only a User-Agent and an Accept header `FailSafe/extension/src/qorlogic/substrate/DependencyAdmissionLintModule.ts:77` (`'User-Agent': 'failsafe/dependency-admission-lint'`).
 Scope: anonymous read of the public npm registry; there is no write `FailSafe/extension/src/qorlogic/substrate/DependencyAdmissionLintModule.ts:75` (`const req = https.get(`).
 Local: git `merge-base` and `show` through the trusted git path, read-only `FailSafe/extension/src/qorlogic/substrate/DependencyAdmissionLintModule.ts:47` (`['merge-base', 'origin/main', 'HEAD']`).
-No setting enables or disables the registry query (unverified: no configuration read in the module or in its construction) `FailSafe/extension/src/extension/substrate-command.ts:65` (`new DependencyAdmissionLintModule(ws),`).
+No setting enables or disables the registry query (unverified: no configuration read in the module or in its construction) `FailSafe/extension/src/extension/substrate-command.ts:58` (`new DependencyAdmissionLintModule(ws),`).
 
 ## Feature state
 
 | Capability | State | Symbol | Reached from | Test (depth) | Notes |
 |---|---|---|---|---|---|
-| cooling-window-lint | verified-shipped | `DependencyAdmissionLintModule` `FailSafe/extension/src/qorlogic/substrate/DependencyAdmissionLintModule.ts:115` (`export class DependencyAdmissionLintModule {`) | `FailSafe/extension/src/extension/substrate-command.ts:65` (`new DependencyAdmissionLintModule(ws),`) | `FailSafe/extension/src/test/qorlogic/substrate/DependencyAdmissionLintModule.test.ts` (unit) | Command `FailSafe/extension/package.json:145-146` (`"title": "FailSafe: Run Governance Substrate Checks"`); injected I/O, no live registry |
+| cooling-window-lint | verified-shipped | `DependencyAdmissionLintModule` `FailSafe/extension/src/qorlogic/substrate/DependencyAdmissionLintModule.ts:115` (`export class DependencyAdmissionLintModule {`) | `FailSafe/extension/src/extension/substrate-command.ts:58` (`new DependencyAdmissionLintModule(ws),`) | `FailSafe/extension/src/test/qorlogic/substrate/DependencyAdmissionLintModule.test.ts` (unit) | Command `FailSafe/extension/package.json:145-146` (`"title": "FailSafe: Run Governance Substrate Checks"`); injected I/O, no live registry |
 | ledger-override | verified-shipped | `evaluateBumps` `FailSafe/extension/src/qorlogic/substrate/dependency-admission-core.ts:138` (`export function evaluateBumps(`) | `FailSafe/extension/src/qorlogic/substrate/DependencyAdmissionLintModule.ts:193` (`const result = evaluateBumps(`) | `FailSafe/extension/src/test/qorlogic/substrate/dependency-admission-core.test.ts` (unit) | Override line format `FailSafe/extension/src/qorlogic/substrate/dependency-admission-core.ts:17-18` (`**Dependency admission override**: <pkg>@<version>`) |
-| seal-auto-run | verified-shipped | `registerSubstrateCommand` `FailSafe/extension/src/extension/substrate-command.ts:83` (`export function registerSubstrateCommand(`) | `FailSafe/extension/src/extension/main.ts:231-236` (`core.mutationBus, // B-SUBSTRATE-3: enables the seal auto-hook`) | `FailSafe/extension/src/test/extension/substrate-command.test.cjs` (unit) | Runs on each new SESSION SEAL in the ledger `FailSafe/extension/src/extension/substrate-command.ts:141-143` (`new SESSION SEAL detected`) |
+| seal-auto-run | verified-shipped | `registerSubstrateCommand` `FailSafe/extension/src/extension/substrate-command.ts:76` (`export function registerSubstrateCommand(`) | `FailSafe/extension/src/extension/main.ts:231-236` (`core.mutationBus, // B-SUBSTRATE-3: enables the seal auto-hook`) | `FailSafe/extension/src/test/extension/substrate-command.test.cjs` (unit) | Runs on each new SESSION SEAL in the ledger `FailSafe/extension/src/extension/substrate-command.ts:134-136` (`new SESSION SEAL detected`) |
 | lockfile-transitive-coverage | proposed | none | none | none | Deferred in the core's boundary note `FailSafe/extension/src/qorlogic/substrate/dependency-admission-core.ts:20-24` (`Lockfile-resolved transitive coverage is deferred`) |
 
 ## Inbound fields
@@ -58,7 +58,7 @@ Metadata: yes, the name of every new or changed direct dependency, including sco
 Metadata: when there is no `origin/main` merge base, the base is empty, so every direct dependency counts as new and its name is sent `FailSafe/extension/src/qorlogic/substrate/DependencyAdmissionLintModule.ts:171-178` (`base = baseText ? parseDirectDeps(baseText) : [];`).
 Graph relationships: no `FailSafe/extension/src/qorlogic/substrate/DependencyAdmissionLintModule.ts:201-215` (`location: { file: this.manifestRelPath },`).
 Governance evidence: no; findings stay local `FailSafe/extension/src/qorlogic/substrate/DependencyAdmissionLintModule.ts:143` (`ok: true, // WARN-only: this module never blocks`).
-Consent: none beyond running the substrate command; in a workspace with `docs/META_LEDGER.md` the seal hook also runs it without asking `FailSafe/extension/src/extension/substrate-command.ts:116-117` (`auto-run on each new /qor-substantiate seal.`); see Open defects.
+Consent: none beyond running the substrate command; in a workspace with `docs/META_LEDGER.md` the seal hook also runs it without asking `FailSafe/extension/src/extension/substrate-command.ts:108-109` (`auto-run on each new /qor-substantiate seal.`); see Open defects.
 
 ## Transformations
 
@@ -69,7 +69,7 @@ A version the registry has no time for is a registry error, reported as info, no
 
 ## Persisted artifacts
 
-None written by the module; the report goes to the "FailSafe Substrate" output channel `FailSafe/extension/src/extension/substrate-command.ts:90` (`vscode.window.createOutputChannel('FailSafe Substrate')`).
+None written by the module; the report goes to the "FailSafe Substrate" output channel `FailSafe/extension/src/extension/substrate-command.ts:82` (`vscode.window.createOutputChannel('FailSafe Substrate')`).
 One `substrate.run.complete` event per run on the in-process event bus `FailSafe/extension/src/qorlogic/substrate/SubstrateRunner.ts:50` (`this.eventBus.emit('substrate.run.complete', {`).
 
 ## Graph links
@@ -80,7 +80,7 @@ Proposed (not built): dependency-change-to-seal edges, specified in `docs/archit
 ## Customer UI and actions
 
 Command palette: "FailSafe: Run Governance Substrate Checks" `FailSafe/extension/package.json:143-144` (`"command": "failsafe.substrate.run"`).
-A manual run ends with an information message giving the finding count `FailSafe/extension/src/extension/substrate-command.ts:102-105` (`finding(s). See "FailSafe Substrate" output channel.`).
+A manual run ends with an information message giving the finding count `FailSafe/extension/src/extension/substrate-command.ts:96-99` (`finding(s). See "FailSafe Substrate" output channel.`).
 The seal-time run shows no popup `FailSafe/extension/src/extension/substrate-command.ts:20-23` (`runs the substrate (WARN-only, no popup)`).
 
 ## Governance policy and enforceability limits
@@ -100,7 +100,7 @@ No base ref: every direct dependency is treated as new (unverified as to intent;
 
 Scenario: add a dependency whose version was published three days ago, seal a cycle, and read one `within-cooling-window` WARN in the "FailSafe Substrate" channel; add an override line to the ledger and the next run has none `FailSafe/extension/src/qorlogic/substrate/DependencyAdmissionLintModule.ts:207-212` (`entry to docs/META_LEDGER.md to admit it.`).
 Metric: one finding per in-window bump without override, zero with override (threshold: exact counts) `FailSafe/extension/src/test/qorlogic/substrate/DependencyAdmissionLintModule.test.ts:61-75` (`freshly-added dep within window`).
-Existing tests: `FailSafe/extension/src/test/qorlogic/substrate/DependencyAdmissionLintModule.test.ts:11-12` (`No git, no network`) (unit); `FailSafe/extension/src/test/extension/substrate-command.test.cjs:209` (`a new SESSION SEAL entry`) (unit).
+Existing tests: `FailSafe/extension/src/test/qorlogic/substrate/DependencyAdmissionLintModule.test.ts:11-12` (`No git, no network`) (unit); `FailSafe/extension/src/test/extension/substrate-command.test.cjs:205` (`a new SESSION SEAL entry`) (unit).
 Installed-extension test: none exercises a live registry lookup (unverified).
 
 ## Recommended disposition

@@ -5,8 +5,6 @@
 //                destinations?: string[], err?: {...} }
 
 function deriveDetail(inv) {
-  if (inv.phase === 'python-probe' && inv.interpreter) return inv.interpreter;
-  if (inv.phase === 'pip-install' && inv.version) return inv.version;
   if (inv.phase === 'qorlogic-install' && inv.installedCount && inv.destination) {
     return `${inv.installedCount} skills → ${inv.destination}`;
   }
@@ -14,7 +12,6 @@ function deriveDetail(inv) {
     const s = inv.summary;
     return `${s.hostsVerified} host${s.hostsVerified === 1 ? '' : 's'}, ${s.totalFiles} file${s.totalFiles === 1 ? '' : 's'}`;
   }
-  if (inv.phase === 'pip-install' && inv.command) return inv.command;
   return undefined;
 }
 

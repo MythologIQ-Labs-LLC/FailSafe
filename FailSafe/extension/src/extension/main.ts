@@ -56,7 +56,7 @@ import { bootstrapCredentials } from "./credentials-command";
 import { notifierConfig, notifyFailureText } from "../integrations/credentials/credentialGates";
 import { SlackNotifier } from "../integrations/slack/SlackNotifier";
 import { TeamsNotifier } from "../integrations/teams/TeamsNotifier";
-import { defaultRun } from "../qorlogic/PythonInterpreterResolver";
+import { activateEmbeddedRuntime, deactivateEmbeddedRuntime, setEmbeddedWriteGate } from "./embeddedRuntimeActivation";
 import { disposeResources } from "./disposeResources";
 import { buildTeardownResources } from "./teardownResources";
 
@@ -141,6 +141,7 @@ export async function activate(
 
     // 1. Core
     const core = await bootstrapCore(context, logger, logSink);
+    const spawner = await activateEmbeddedRuntime(context); // #463 PR-2: the embedded Qor-logic runtime
     // #388 F2: publish the handle immediately so an activation failure below
     // still releases the plans/roadmap watchers via teardownActivatedResources().
     planManager = core.planManager;
@@ -161,6 +162,7 @@ export async function activate(
 
     // 2. Governance
     const gov = await bootstrapGovernance(context, core, logger);
+    setEmbeddedWriteGate({ evaluateAction: (a) => gov.enforcementEngine.evaluateAction(a), getActiveIntentId: async () => (await gov.intentService.getActiveIntent())?.id ?? null });
     governanceStatusBar = gov.governanceStatusBar;
 
     // 3. QorLogic
@@ -220,17 +222,12 @@ export async function activate(
       logger,
     );
 
-    // 3.12 Substrate runner command (qor.scripts WARN-only governance checks).
-    // Per plan-qor-substrate-modules-v1 §Phase 2 + drift note: pass
-    // vscode.workspace.getConfiguration('failsafe') (ConfigLike), not
-    // core.configManager — the FailSafe ConfigManager class does not
-    // implement ConfigLike.get(key:string):string|undefined. This matches the
-    // pattern used at bootstrapServers.ts:162.
+    // 3.12 Substrate runner command (qor.scripts WARN-only governance checks),
+    // spawning only through the activation's embedded-runtime spawner (#463 PR-2).
     registerSubstrateCommand(
       context,
       core.eventBus,
-      vscode.workspace.getConfiguration('failsafe'),
-      defaultRun,
+      spawner,
       core.mutationBus, // B-SUBSTRATE-3: enables the seal auto-hook
     );
 
@@ -359,7 +356,7 @@ export async function activate(
         eventBus,
         workspaceRoot: core.workspaceRoot,
         systemRegistry: qor.systemRegistry,
-        configManager: core.configManager,
+        configManager: core.configManager, spawner,
         mutationBus: core.mutationBus,
         modeTransitionHistory: core.modeTransitionHistory,
         getGovernanceMode: () => gov.enforcementEngine.getGovernanceModeState(),
@@ -503,6 +500,7 @@ export async function activate(
 
 export async function deactivate(): Promise<void> {
   logger?.info("Deactivating FailSafe...");
+  deactivateEmbeddedRuntime();
   await teardownActivatedResources();
   __failsafeActivated = false;
 }

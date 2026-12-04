@@ -38797,3 +38797,1216 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Independent re-seal of #736 after the post-seal amendment (CI test:citation-parity on c091166c; Codex P2 inode recycling in TC3). Diff c091166c..378c6d7e touches only the plan, governance records and the two test files; nothing under src/voice-pack or .github (D2 holds). P1: the plan line now reads "Implements LD2-LD4."; test:citation-parity rc 0. P2: TC3, TC4, TC15 and TC16 rename the original aside and assert distinct identity; TC3/TC4 compare first against the recorded staging identity (N23). Judge mutations: M10 reds all four, M11 reds TC3 (shared recorded identity), M5 reds TC3, TC4 and TC16, and a custody revert reds TC15, so the tests are non-vacuous. Departure accepted: TC15's identity assertion runs after install() resolves because reportCommitted swallows post-commit callback errors, so an assertion inside onProgress would be vacuous; the side original stays alive throughout. Focused Windows mocha 3 runs, each 125 passing 1 pending; test:node 1340/1322/5/13 with the baseline failing set (one transient T7 gh-probe failure on a first run, unchanged file, 9/9 alone three times, clean on repeat); lint 0 errors 150 warnings unchanged; razor clean; doc_integrity strict PASS; intent lock VERIFIED; chain #1050-#1068 and the #1066-#1068 content hashes recomputed; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health 8/8; boundary 698 equal to main. Owner admission A1, A2 and A3 remain open. Version bump, CHANGELOG and tag SKIP. Branch-local; not merged or released.
 
 ---
+
+### Entry #1070: GATE TRIBUNAL - plan-v610-463-embedded-governance (iteration 14) VETO
+
+**Timestamp**: 2026-12-02T03:13:15Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0731-e7a823`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` (iteration 14, sha256 cab58c8d3c1a4ea9e43143dd9e35edcf6519f2903ecf0a1539ecefdf17fb4077, equal to plan-iter14.json plan_sha256; branch HEAD afc68248)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter14.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-26T0731-e7a823/audit-iter14.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `a74b0ad3767a2874b18f3c5a045dad691b61788dd587158cef1f74e5d32fa75e`
+**Previous Hash**: `4cc9e101d8efc2ef207276274babdf2678165c59c6ab6ec4079ec72db175ef67`
+**Chain Hash (Merkle seal)**: `527d65d0960d1322721d94ea0cc3402e4a79ce069879b994dda52389f8fe973a`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 14 of the v6.1.0 embedded governance program plan (#463), by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). Step 0.5 session-total fired (4); owner override 2c8a58bf covers it. Decisions 1-20 not reopened; diff against plan-iter13.md confined to the declared amendment. V83 specification-drift: decision 16's applied-here sentence and the Phase 4 real-runtime evidence bullet still name failsafe-qual; LD23 lists a GitHub-hosted runner while saying no hosted CI runs them; Phase 2 D4 cites superseded PR-1 LD21. V84 specification-drift/test-failure: per LD12 hosted supports only gate-validate and no Qortara surface routes ledger-verify, so LD34's scope is false and T4.26's hosted ledger-verify positive is unreachable; the only reachable path (native governance-health) and native negatives are untested. V85 specification-drift: the failover window is not bound to generation/identity nor ordered after the router's availability checks, so an inactive or unqualified surface keeps embedded results. V86 infrastructure-mismatch: LedgerRecorder.record (d851947c) takes DecisionRequest/PolicyResult and writes only GOVERNANCE_RESUMED/PAUSED, swallows failures; LedgerEventType has no failover member; neither file in Affected Files. V87 ghost-ui: ProviderResult lacks failover fields, no state owner, tile/readiness/T4.24 unamended, re-check command undeclared. LD34 signal verification otherwise tight. Notes N153-N156. Next: Governor amends, /qor-audit iteration 15.
+
+---
+
+### Entry #1071: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 1) VETO
+
+**Timestamp**: 2026-12-02T03:24:48Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 1, sha256 b16cd34b5226db04545ced245d7ae79191b41ad864dc4599b112fcfd09d1b498, equal to plan-iter1.json plan_sha256; branch HEAD 13b219c6, baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter1.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter1.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `e82431a948dacd69cc21d351a5cf0973a5bb31c79efca9f396ec27335b985a69`
+**Previous Hash**: `527d65d0960d1322721d94ea0cc3402e4a79ce069879b994dda52389f8fe973a`
+**Chain Hash (Merkle seal)**: `872db4e7660c73c4f3905d296e2bec8f0d1ea1353cb96f89448c35ada3384d9c`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 1 of the #463 PR-2 plan (program Phases 2-3), by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). All LD1-LD11 citations, the 19 FEATURE_INDEX rows, glossary homes and the deleted-module importer set reproduce at d851947c; spawn-path security (-I -B via embeddedArgv, PYTHON* stripped, trusted path per spawn, verify once per activation, TOCTOU stated, no fallback, SAC as readiness only) and PATH scope are sound; scope is exactly Phases 2-3. V1 ghost-ui: the readiness panel's restore action has no InstallOperation, route or handler (restore exists only as a VS Code command). V2 ghost-ui: LD6 policy states have no declared producer feeding spawn results into the hub payload; T2.10 tests the mapper only. V3 specification-drift: bootstrapWorkspace.ts:169 ingest overwrites receipt-listed files in the legacy/unverifiable cases without the LD5 backup. V4 infrastructure-mismatch: external detection requires a dist-info sibling of the entry point, which pip layouts never produce; drifts from program LD15's ../Lib/site-packages rule. V5 infrastructure-mismatch: installSkillsReport.ts phase union, install-skills-modal.js, install-skills-progress.js and four suites asserting python-probe/pip-install are undeclared; FX1006's 542-line routes test is absent from Affected Files and LD12. Notes N1-N10. Next: Governor amends, /qor-audit iteration 2.
+
+---
+
+### Entry #1072: GATE TRIBUNAL - plan-v610-463-embedded-governance (iteration 15) VETO
+
+**Timestamp**: 2026-12-02T03:29:00Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0731-e7a823`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` (iteration 15, sha256 a0747fedfc60118bf0692ed6cca26bf1b3aecced98620b14c373e90922b37566, equal to plan-iter15.json plan_sha256; branch HEAD b5d3a8e5, baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter15.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-26T0731-e7a823/audit-iter15.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `998c447a1f18a90e7a2828af3d91c75cf74ced333587fdf7916c3d82f5f8b03c`
+**Previous Hash**: `872db4e7660c73c4f3905d296e2bec8f0d1ea1353cb96f89448c35ada3384d9c`
+**Chain Hash (Merkle seal)**: `8ee44cc9d7da294caf5b5fafcc0f34e8d30b01f2dd56a7f8c36e50b0b05b08dd`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 15 of the #463 program plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). Diff against plan-iter14.md is confined to the V83-V87 dispositions; decisions 1-20 are not reopened. V83, V84, V85 and V87 are closed: failsafe-qual is optional only, eligible failover pairs are computed from LD12 (exactly qortara-native governance-health), the window is keyed to LD30 generation and identity and consulted after availability, and ProviderResult fields, failoverState ownership, tile, readiness and T4.24 are declared. V86 citations reproduce (ledger.ts:13, ledger_entry.json:4, README version table) but two defects remain. V88 infrastructure-mismatch/test-failure: the 1.3 bump breaks fixtures.match.test.ts:87 (asserts 1.2) and :65, a suite not in Affected Files, and no PROVIDER_FAILOVER schema fixture is declared. V89 owasp-violation A04: LedgerManager.appendEntry returns a STUB_DISABLED entry without throwing when disabled, so recordProviderFailover would report recorded: true for no write; no agentDid is named and no caller or recorder wiring (the instance is private to GovernanceAdapter) is declared. Notes N157-N160. Next: Governor amends V88-V89, /qor-audit iteration 16.
+
+---
+
+### Entry #1073: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 2) VETO
+
+**Timestamp**: 2026-12-02T03:38:35Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 2, sha256 598042a3e99df8736d7c425ea1d7a434b1b00d42145f6daf61b0f8b9df27a65d, equal to plan-iter2.json plan_sha256; branch HEAD 14098dd7, baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter2.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter2.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `3399a6de61f2f7b8a4a4d68b7ff9ce088c2638a5c5decd3161082ac34e38824a`
+**Previous Hash**: `8ee44cc9d7da294caf5b5fafcc0f34e8d30b01f2dd56a7f8c36e50b0b05b08dd`
+**Chain Hash (Merkle seal)**: `2b0c1d687751e7187bd60e8e80630d45e825383c4b291eec3ba62e5859189213`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 2 of the #463 PR-2 plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). All LD1-LD12 citations and the 19 FEATURE_INDEX rows reproduce at d851947c. V1, V3, V4 and V5 are closed; V2 is closed for the runtime field (getQorLogicInstallStatus copies it, HubSnapshotService, WorkspaceArtifactBuilder and assembleHubPayload pass it unchanged). N3 verified (-X utf8 honoured under -I, PYTHONUTF8 ignored); the N8 development-mode override is safe (extensionMode is Production for any installed VSIX). V6 ghost-ui: the legacy field and per-host backup presence that LD7 renders have no declared producer; getQorLogicVerifier returns embeddedRuntimeStatus(runtime, readiness) only. V7 specification-drift: embeddedRunCommand wraps the unbound embeddedRun and QorScriptInvoker self-defaults its run (QorScriptInvoker.ts:40), so substrate spawns bypass observeSpawn; LD2 and LD12 disagree on the main.ts import; createEmbeddedRun has no home; ConsoleRouteRegistrar.ts undeclared. V8 owasp-violation A01/A04: backup copies receipt-listed absolute paths and restore writes backup.json paths, both workspace-planted, with no containment (verifyHostInstallReceipt's within() rule not applied). Notes N11-N15. Next: Governor amends V6-V8, /qor-audit iteration 3.
+
+---
+
+### Entry #1074: GATE TRIBUNAL - plan-v610-463-embedded-governance (iteration 16) VETO
+
+**Timestamp**: 2026-12-02T03:43:08Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0731-e7a823`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` (iteration 16, sha256 8fd8f1c7c48fd7cdd7be31cc7236d09cc31f765ebf804b9185883a4f409bb4e6, equal to plan-iter16.json plan_sha256; branch HEAD 22aa1100, baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter16.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-26T0731-e7a823/audit-iter16.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `cf85d5da989f45ad23c38e194218aeda67d054b90cac8454fd4588d40e7d9a99`
+**Previous Hash**: `2b0c1d687751e7187bd60e8e80630d45e825383c4b291eec3ba62e5859189213`
+**Chain Hash (Merkle seal)**: `3848e0936316c7a5ba6f50821c918ad59656e395d9133a5aab44f13a6e37755a`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 16 of the #463 program plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). Diff against plan-iter15.md is confined to the V88-V89 dispositions; decisions 1-20 not reopened; the generated plan gate carries the qualified LD34 non-goal. V88 closed (fixtures.match.test.ts:65/:87 declared MODIFIED, T4.28). V89 closed for the recorder (STUB_DISABLED at LedgerManager.ts:236/243/245 treated as ledger-disabled; did:myth:failsafe:provider-failover is not in RESERVED_DIDS, LedgerWriter.ts:19; GovernanceAdapter delegation). V90 infrastructure-mismatch: the bootstrap-built FailoverState has no declared path to its consumers - route(routes, providers, req) takes no failover state, HubPayloadSource has no member and is built at ConsoleServer.ts:309 via main.ts, and the revoke/generation clear paths hold no reference. V91 coverage-gap: N157 end rows on window clears (five clear causes) are asserted by no test; T4.27 defers to T4.26, which has none. Notes N161-N164. Next: Governor amends V90-V91, /qor-audit iteration 17.
+
+---
+
+### Entry #1075: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 3) VETO
+
+**Timestamp**: 2026-12-02T03:49:36Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 3, sha256 79374ea49597441212297f4aefc2b32662ab8626646d81609ee4457c97a00241, equal to plan-iter3.json plan_sha256; branch HEAD 9f866918, baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter3.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter3.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `99f8b85bd410b936a269061ffc650ce68752f75c2732a07d0ffb49bfb72234d0`
+**Previous Hash**: `3848e0936316c7a5ba6f50821c918ad59656e395d9133a5aab44f13a6e37755a`
+**Chain Hash (Merkle seal)**: `cc4768a3f460d96f0f938b8663863593badd0dc6b41d3ff88bcbe583d66a1b99`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 3 of the #463 PR-2 plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). 51 of 52 grep citations reproduce at d851947c (InstallOperation is :34, not :33). V6 closed in LD4 (getQorLogicVerifier per rebuild returns collectLegacy with per-host backup presence; T2.14). V7 closed for the spawn sites (all four live Qor-logic Python sites threaded; QorScriptInvoker.ts:40 fallback removed; ConsoleRouteRegistrar.ts declared). V8 closed for containment (within() reuse, relative digest manifest, verify-before-write, temp+rename). V9 infrastructure-mismatch: substrate-command.test.cjs (FX715) calls registerSubstrateCommand with a RunCommand seven times and is undeclared. V10 specification-drift: LD6 keeps the two-argument embeddedRuntimeStatus without legacy; LD12 and the caller list say EmbeddedRuntime where LD2 threads the spawner; EmbeddedSpawner has no home. V11 specification-drift: meetsFloor written as installed >= MIN (lexically false for 0.176.1 vs 0.31.1); compareVersions lives only in the deleted QorLogicPackageInstaller.ts:180; consumer-adapter.ts:60 would report unsupported. V12 coverage-gap: no oversized case in T2.8; restore has no stored-file count or byte bound. Notes N16-N20. Next: Governor amends V9-V12, /qor-audit iteration 4.
+
+---
+
+### Entry #1076: GATE TRIBUNAL - plan-v610-463-embedded-governance (iteration 17) VETO
+
+**Timestamp**: 2026-12-02T03:56:47Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0731-e7a823`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` (iteration 17, sha256 3d546da9dbe5645c44df5c8b9e24b73327f1f50f0367e08a455dc79a798c7973, equal to plan-iter17.json plan_sha256; baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter17.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-26T0731-e7a823/audit-iter17.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `b7590c5894007af5c13964b1c0483a3f87a4d8f767e0cf75bcfcabc8f32adaa8`
+**Previous Hash**: `cc4768a3f460d96f0f938b8663863593badd0dc6b41d3ff88bcbe583d66a1b99`
+**Chain Hash (Merkle seal)**: `d34da45336c619d61a771a48b1f360516ae44ac93a2eb4afef325931da4392f6`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 17 of the #463 program plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). Diff against plan-iter16.md is confined to the V90-V91 dispositions; decisions 1-20 not reopened. V90 closed for the router (createRouter injects the instance; T4.29 strict identity), the clear calls and the field pass-through (main.ts:353, ServerDeps :98, verifier closure :170, ConsoleServer :71/:321, HubSnapshotService :193-197, WorkspaceArtifactBuilder :104, qorLogicInstallRecord :41/:112-118, assembler :106 all verified; PR-2 LD4 keeps the path). V91 closed (T4.26 one end per cause with endReason, no duplicate). N162 closed (FX303 at FEATURE_INDEX.md:410). V92 ghost-ui: router.view() has no declared shape; the tile's provider id, surface, origin and decision have no producer and T4.29 asserts only the window. V93 infrastructure-mismatch: createGovernanceProvider's provider inputs (PR-2 spawner, credentials from main.ts:158, McpClientHost) do not reach bootstrapQorLogic (:33-45), and no file binds the activate/revoke commands or the enabled-setting listener to the returned instance. Notes N165-N168. Next: Governor amends V92-V93, /qor-audit iteration 18.
+
+---
+
+### Entry #1077: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 4) VETO
+
+**Timestamp**: 2026-12-02T04:03:19Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 4, sha256 c68fec539c3de09debb674f01e98ed615b8faf7c4eae960b20c576d7784dffae; baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter4.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter4.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `c090e2b1ad3eab88a6db70916a3f913bc622ca79017a2bbea8a36ced48f65987`
+**Previous Hash**: `d34da45336c619d61a771a48b1f360516ae44ac93a2eb4afef325931da4392f6`
+**Chain Hash (Merkle seal)**: `1a5c44f587dc22e46bd98f3ed360eeed37c79c9faac37c924052d8b97edd5b42`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 4 of the #463 PR-2 plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). All 60 grep citations reproduce at d851947c (plan_grep_lint's 8 WARNs are false positives). V9 closed (substrate-command.test.cjs declared, seven call sites, FX715 at FEATURE_INDEX.md:920). V11 closed (compareVersions/normalizeVersion numeric, sole importer the deleted installer; T2.9 true/false/false). V12 closed (MAX_* exported, lstat before read, five oversized cases). N19 boundary verified: host roots are workspace dot-dirs (hostLayouts.ts:50-59), repo scope only (ingestor :76/:158), loadReceipt realpath-within-workspace (:49-51), so no user-profile write. V13 specification-drift: LD2 (1) QorScriptInvoker(runtime, run) and (2) ingestor taking spawner.runtime/spawner.run contradict "never a bare EmbeddedRuntime" and lack the readiness the unavailable reason needs. V14 specification-drift: no spawn site returns InstallerRunResult (InvokeResult, ShadowGenomeResult, HostInstallResult, {stdout,stderr,code}), so T2.4/FX710 "returns unavailableResult (timedOut: false)" is unimplementable and per-site unavailable mapping is unstated. Notes N21-N26. Next: Governor amends V13-V14, /qor-audit iteration 5.
+
+---
+
+### Entry #1078: GATE TRIBUNAL - plan-v610-463-embedded-governance (iteration 18) VETO
+
+**Timestamp**: 2026-12-02T04:07:37Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0731-e7a823`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` (iteration 18, sha256 1c3c012d7f4b7e41bf5a61f1e55c9eb81110bc05f3a5d40a7e3e78eb7e53de87, equal to plan-iter18.json plan_sha256; baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter18.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-26T0731-e7a823/audit-iter18.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `c27a97e7a26b8975210774ac6bf9786d8e28aa947f9df62cb887442a1d2a1045`
+**Previous Hash**: `1a5c44f587dc22e46bd98f3ed360eeed37c79c9faac37c924052d8b97edd5b42`
+**Chain Hash (Merkle seal)**: `4ea52d4cd54440f0d018d3f6d3c169d81d0bcc33b75679858881da7b9eee4896`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 18 of the #463 program plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). Diff against plan-iter17.md is confined to the history paragraph, the tile line, T4.24 (N166) and the new PR-3 plan obligations O1-O5; decisions 1-20 not reopened. The split is legitimate under owner decision 10 and Phase 4; O2 (bootstrapQorLogic.ts:33, main.ts:158/:170, PR-2 EmbeddedSpawner), O3, O5 (main.ts 508 at 938ed119 and d851947c, PR-2 +2, PR-3 +1) and N166 hold. V94 specification-drift: LD34 and the assembler row still mandate `governanceProvider: artifacts.qorLogicInstall.governanceProvider`, which at d851947c (assembler :102/:106, qorLogicInstallRecord :112-118) is necessarily a second copy, while O4 requires exactly one. V95 specification-drift: O1 types provider as 'embedded' against ProviderId/LD13/LD34 `embedded-qor`, and a singular failover window against LD34's per-pair windows. Notes N169-N171. Next: Governor amends V94-V95, /qor-audit iteration 19.
+
+---
+
+### Entry #1079: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 5) VETO
+
+**Timestamp**: 2026-12-02T04:15:03Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 5, sha256 59bce3c083ab1ab984f3ca9ff2599565f143674334196bd90605b6ea13d9b2f6; baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter5.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter5.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `0a22a5ec8b2360bc1fedf8919ea74e7da30b72644d7ba71255587bb5a156a166`
+**Previous Hash**: `4ea52d4cd54440f0d018d3f6d3c169d81d0bcc33b75679858881da7b9eee4896`
+**Chain Hash (Merkle seal)**: `79d0e92f0885ccf46622cc00c971fdd4d0bc20d974634c1f3c60b134f89115ab`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 5 of the #463 PR-2 plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). 71 of 72 grep citations reproduce at d851947c (the 72nd is a parser artifact; plan_grep_lint's 8 WARNs are false positives). V13 closed (QorScriptInvoker(spawner) replaces :42 and the :40 fallback; ingestor (workspaceRoot, spawner, rescan, output) replaces :65-:70; resolver calls :77/:92/:163 and checkFrozenQorPackage :159/:193 removed). V14 closed (per-site unavailable values in InvokeResult :18-25, failAll :196, HostInstallError :50-57, runQorlogicCli :16, ShadowGenomeResult :135-141 after :155; backup only inside runQorInstall after both checks). N21-N25 closed. V15 infrastructure-mismatch: ConfigLike, exported only by the deleted PythonInterpreterResolver.ts, types the config parameter that createSubstrateRunner (:55) and registerSubstrateCommand (:86) keep (T2.13, the seven FX715 call sites), with no disposition; the parameter is also dead after the resolver goes. V16 feature-test-undeclared: FX715 asserts all three module lines carry embedded-runtime-unavailable, but feature_index_verify is a TS-local adapter with no invoker; only secret_scanner and model_pinning_lint can. Notes N27-N30. Next: Governor amends V15-V16, /qor-audit iteration 6.
+
+---
+
+### Entry #1080: GATE TRIBUNAL - plan-v610-463-embedded-governance (iteration 19) PASS
+
+**Timestamp**: 2026-12-02T04:18:26Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-11-26T0731-e7a823`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-463-embedded-governance.md` (iteration 19, sha256 c5cfc68d64dda953f0da5aeaf45d2696bd3cdd9dbda28b073c743392fb4302f6, equal to plan-iter19.json; baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter19.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-11-26T0731-e7a823/audit-iter19.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `3991c4d9e97feee915d5f2652a76347638969e1e342b54905936d9b789351967`
+**Previous Hash**: `79d0e92f0885ccf46622cc00c971fdd4d0bc20d974634c1f3c60b134f89115ab`
+**Chain Hash (Merkle seal)**: `467e2b747bbc54b98ce4003595f21933655a08e0b4d94d32e91bd7af24b9aa63`
+
+**Decision**: GATE TRIBUNAL PASS for iteration 19 of the #463 program plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). Diff against plan-iter18.md is confined to the history paragraph, the LD34 payload sentence, the tile and assembler rows, O1, O4, new O6, T4.29 and T4.24; decisions 1-20 not reopened. V94 closed: hub-payload-assembler.ts:106 emits qorLogicInstall whole at d851947c, the assembler is unchanged, one copy at bootstrapState.qorLogicInstall.governanceProvider. V95 closed: O1 provider is ProviderId (embedded-qor) and failover is a per-(surface, capability) array; tile and T4.24 render every entry. N169 -> O6, N170 -> T4.29 deep-equal. Notes N172-N174 (O1 singular residue, readiness panel singular line, Codex shortfall and override 2c8a58bf). Next: /qor-implement; the PR-3 plan must satisfy O1-O6.
+
+---
+
+### Entry #1081: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 6) VETO
+
+**Timestamp**: 2026-12-02T04:21:45Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 6, sha256 1858809d94b8080ee33bf0675ac90c299af7d095d7ef5bf5180eae40b74710bc, equal to plan-iter6.json; baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter6.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter6.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `47889edc612587247acfed7e579fb1903bf1aafbb2ada6aaf23afa40231a9ee8`
+**Previous Hash**: `467e2b747bbc54b98ce4003595f21933655a08e0b4d94d32e91bd7af24b9aa63`
+**Chain Hash (Merkle seal)**: `b4f417c47445c1c6ae574116b1722b32977859dca2f1a668448adf4b345441a9`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 6 of the #463 PR-2 plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). All 13 new citations reproduce at d851947c. V16 closed (feature_index_verify built without an invoker at :63; adapter :6 TS-local). N27 and N28 closed. V15 only partly closed: V17 infrastructure-mismatch, T2.13 still calls createSubstrateRunner(ws, bus, config, spawner), LD12 says the seven suite call sites keep their argument position, and LD2 still cites the config-bearing signature and replaces only run. V18 specification-drift (N29 answer): UNAVAILABLE_SPAWNER is an exported module-level spawner absent from LD2's export list, which says none is exported; its readiness 'unavailable' is not an LD1/LD6 state; it must carry a RuntimeReadiness object although the plan says none is built; the ConsoleRouteRegistrar.ts delta is 0, not -1 (a new embeddedRun import). Notes N31-N33. Next: Governor amends V17-V18 (plan text only), /qor-audit iteration 7.
+
+---
+
+### Entry #1082: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 7) VETO
+
+**Timestamp**: 2026-12-02T04:26:31Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 7, sha256 e30dcbf2d8e05bab3b269eaa0f98b38d97ba507882bec9977d02ced30312d844, equal to plan-iter7.json; baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter7.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter7.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `4c4e1a326d88da5e1a3e519a9898507bfe64a65ce7061de92afde5ef7466d2c2`
+**Previous Hash**: `b4f417c47445c1c6ae574116b1722b32977859dca2f1a668448adf4b345441a9`
+**Chain Hash (Merkle seal)**: `f8514faacaa1ba088e71ac29b01a3a780821d164f534cf360f5890e4ab7f11c6`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 7 of the #463 PR-2 plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). V17 closed: one signature, createSubstrateRunner(ws, eventBus, spawner) / registerSubstrateCommand(context, eventBus, spawner, mutationBus?), in LD2, LD12, the caller entry and T2.13; main.ts:232 argument removed; remaining config mentions describe d851947c. N31 closed. V18 partly closed: UNAVAILABLE_SPAWNER dropped; the LD2 union type-checks against ShadowGenomeOptions (:124-133, strict) for the disabled call and, via the :155 narrowing, the enabled path; ConsoleRouteRegistrar.ts needs no new import (net -2). V19 specification-drift: the Affected Files entry at plan line 127 still states loadShadowGenome({ spawner, genomePath?, enabled? }), which requires spawner and contradicts LD2's union and the disabled call. Notes N34-N36. Next: Governor amends V19 (one line, plan text only), /qor-audit iteration 8.
+
+---
+
+### Entry #1083: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 8) PASS
+
+**Timestamp**: 2026-12-02T04:31:09Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 8, sha256 2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af; baseline main@d851947c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter8.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter8.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `9cc5e76a4eb2842e550c3cb5a1b42b820c22d2f44e28a7166ff53e5b4e74e60b`
+**Previous Hash**: `f8514faacaa1ba088e71ac29b01a3a780821d164f534cf360f5890e4ab7f11c6`
+**Chain Hash (Merkle seal)**: `e0bcdd31f9a36ac21eb1328661526b912c366216d172bff4da66bdf6f82076c6`
+
+**Decision**: GATE TRIBUNAL PASS for iteration 8 of the #463 PR-2 plan, by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). The diff against iteration 7 covers only the header, the history paragraph, the two caller entries and T2.4. V19 closed: a whole-plan search for loadShadowGenome( and genomePath? finds only the LD2 union, the disabled call, T2.4's enabled call with an explicit spawner, a citation of today's :291 call and the history quote. N34 closed (grep prints 25, 27, 43, 55, 86). N35 closed. In the end-to-end consistency read, signatures, readiness rules, Razor bounds, D4 and the CI Commands agree across sections. Notes N37-N39 (main.ts comment block spans 224-228). Next: /qor-implement.
+
+---
+
+### Entry #1084: IMPLEMENT - plan-v610-463-pr2-embedded-consumption (iteration 8); not sealed
+
+**Timestamp**: 2026-12-02T05:51:18Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 8, sha256 2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/implement.json`
+
+**Content Hash**: `4bfcd36eafa415dbb655e4e706f1fffc65c168d53e28aee356023f66811d5e7d`
+**Previous Hash**: `e0bcdd31f9a36ac21eb1328661526b912c366216d172bff4da66bdf6f82076c6`
+**Chain Hash (Merkle seal)**: `6bec3284134b38057d99907549a90f5589ed66b67e5654bd29cc5a92ad0fd0ad`
+
+**Decision**: IMPLEMENT record for #463 PR-2 (plan iteration 8, audit PASS #1063). Commits adc96932, 4cc8af4d, 99444444, 7b74766e, 0e5fe90b, d0b9030a: embedded runtime resolution and verification, one readiness-bound EmbeddedSpawner at every Qor-logic spawn site with spawnerUnavailable first, the two Smart App Control readiness states, legacy install classification, contained and bounded skill backup and restore, PATH launcher contribution; six resolver/installer modules deleted. test:node 0 failures; vscode-test 6228 passing 0 failing; strict Step 4.7 PASS; LD10 dev-host runtime verified 0.176.1, spawn exit 0. Disclosed: several T2.x tests written after their units; substrate-command.test.cjs +13 against a +3 bound; doc re-anchoring and wiki sync outside the plan list. FEATURE_INDEX FX1017-FX1022. Not a seal, merge or release.
+
+---
+
+### Entry #1085: SUBSTANTIATE - plan-v610-463-pr2-embedded-consumption (iteration 8) VETO; not sealed
+
+**Timestamp**: 2026-12-02T06:08:04Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Entry ID**: `0c6c3a9c5403`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD 99a45870d8e5b59bfe03606a06138e1044ef7268 (base main d851947c), against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 8, sha256 2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af; audit PASS L3 #1063; implement #1064)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict FAIL, sealed false)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1
+**Feature Inventory**: Total: 814 / verified: 774 / unverified: 0 / n/a: 40
+
+**Content Hash**: `a2bf7efa5e883598218d0d3d58bac71c6f777f4c51084c133ebbdc59906b039a`
+**Previous Hash**: `6bec3284134b38057d99907549a90f5589ed66b67e5654bd29cc5a92ad0fd0ad`
+**Chain Hash (Merkle seal)**: `f8f8b07c2cd1ffafd0e499629d99536aa6e98ad390d210a3fd74fb9f28d74550`
+
+**Decision**: SUBSTANTIATE VETO for #463 PR-2 plan iteration 8, by a fresh-context independent Judge; the session is NOT sealed. Reality matches Promise for the spawn path: every planned NEW module and suite exists (sizes as recorded), the six deleted modules have no importer, exactly four embeddedArgv sites each check spawnerUnavailable first, createEmbeddedRun is built only at activation, argv -I -B -X utf8, isolatedPythonEnv drops every PYTHON* key case-insensitively and applies the PR-1 ISOLATION set, trusted-path re-check before every spawn, no fallback interpreter, sticky win32-only Code Integrity and launch-refused readiness states, PATH limited to runtime/launchers, backup/restore contained with lstat bounds before reads, digests and exact-set check; nothing under .github/, FailSafe/extension/scripts/ or .vscodeignore changed (release block untouched). Local at HEAD: compile 0; lint 0 errors 136 warnings; test:node 1300 tests 1289 pass 0 fail 11 skipped (T2.1-T2.6, T2.8-T2.14, T3.1-T3.2 pass); vscode-test 6228 passing 34 pending 0 failing, architecture 19; runner-coverage PASS 781; strict Step 4.7 doc_integrity PASS at standard; verify-ledger post-anchor clean; ledger-fork rc 0; intent lock VERIFIED; feature_index_verify 814/774/0/40 rc 0 (FX1017-FX1022 verified, FX362 removed); LD10 re-run: offline-rebuilt win32-x64 runtime (manifest dda0dcc4 equal to the lock) resolved verified 0.176.1 in production mode, QorScriptInvoker exit 0 with a planted qor package in cwd and PYTHONPATH/PYTHONSTARTUP set in the parent never imported, tree verified after, Smart App Control enforcing (state 1) and allowing it. Blocking: S1 Section 4 Razor, NEW legacyInstalls.ts detectExternalInstall nests for>for>for>if, ESLint max-depth 4 at line 67 against LD12 nesting 3; S2 substrate-command.test.cjs 254->267 (+13) against the LD12 +3 bound (disclosed, but a locked-decision deviation the Judge cannot grant); S3 the implement record omits the LD12 function metrics. Departures 1-8 judged acceptable necessary consequences (FX165 Test cell drift noted); 9 is S2. UNPLANNED: fakeEmbeddedSpawner.ts (disclosed), embeddedRuntimeFixtures.cjs (undisclosed). Note: restore verifies stored digests before writing but does not re-hash written files (LD5 wording). Shadow Genome #394. SKIP: version bump, stamp and tag (seal refused). No commit, push, dispatch, merge or release.
+
+---
+
+### Entry #1086: IMPLEMENT - plan-v610-463-pr2-embedded-consumption (iteration 8); not sealed
+
+**Timestamp**: 2026-12-02T06:32:56Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 8, sha256 2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-fix1.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/implement.json`
+
+**Content Hash**: `7d0fea268e89f6736c143270c7409d3287acb45edfb8656aeb1fd95aea365a0e`
+**Previous Hash**: `f8f8b07c2cd1ffafd0e499629d99536aa6e98ad390d210a3fd74fb9f28d74550`
+**Chain Hash (Merkle seal)**: `0d9feb10e3d982d693ade037a7037bb4429fbed6c3a2fd28d523be1aa1141624`
+
+**Decision**: IMPLEMENT record for the #463 PR-2 substantiation VETO fixes (Entry #1065), plan iteration 8 unchanged. Commit ad30c375: S1 detectExternalInstall nesting 4 -> 2 via installFor helper; S2 substrate-command.test.cjs 267 -> 250 lines (net -4 from d851947c) via the shared fakeEmbeddedSpawner; S3 function-metrics table recorded; restore re-hashes each written file against the manifest digest (seal warning, LD5) with a new T2.8 case. test:node 1301 (1290 pass, 0 fail); vscode-test 6228 passing 0 failing; lint 0 errors; max-depth 3 on changed sources 0 errors. Not a seal, merge or release.
+
+---
+
+### Entry #1087: SESSION SEAL - plan-v610-463-pr2-embedded-consumption (iteration 8)
+
+**Timestamp**: 2026-12-02T06:49:19Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Entry ID**: `93f421e0c645`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD b64c7e01328437bfb596e6d038dfda2162d8a55b (base main d851947c), against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 8, sha256 2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af; audit PASS L3 #1063; implement #1064, #1066; prior substantiate VETO #1065)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2-iter2.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict PASS, sealed true; copy substantiate-iter2.json)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1
+**Feature Inventory**: Total: 814 / verified: 774 / unverified: 0 / n/a: 40
+**Newly unverified**: none
+
+**Content Hash**: `03a862859d8f4d4306d4dd2d32f0e050fd0b71fc3be0cf04cb394f1d3339e71f`
+**Previous Hash**: `0d9feb10e3d982d693ade037a7037bb4429fbed6c3a2fd28d523be1aa1141624`
+**Chain Hash (Merkle seal)**: `9242a481643b3dafb270a732b35f178a249b75b72029fa513b535960cd6a7c21`
+
+**Decision**: SESSION SEAL for #463 PR-2 plan iteration 8 by a fresh-context independent Judge that authored neither the plan, the audits, the implementation nor the fixes, after the #1065 VETO and implement record #1066 (fix commit ad30c375). Prior grounds closed by measurement: S1 ESLint 8.57.1 --no-eslintrc --no-inline-config max-depth 3 and no-nested-ternary over all 63 added/modified src files (six UI .js modules included): 0 errors in 61; the 23 errors in integration-contracts.test.cjs and installAuthorization.routes.test.ts are identical at d851947c (one data line changed in each); detectExternalInstall depth 2, installFor 7/2. S2 substrate-command.test.cjs numstat +13/-17, 254 -> 250. S3 fix1 metrics table matched by the Judge's TS-AST count (532 functions in 33 changed sources): no new or changed function over 40 lines or depth 3; the eight over-40 functions are pre-existing and none grew (bootstrapServers 306->277, activate 235, registerSubstrateCommand 59->58, invoke 54->51, buildApiRouteDeps 69->67, operationLines 65, parseGenomeGraph 42, setupConsoleRoutes 42). Restore re-hash: writeRestored re-hashes the destination; new T2.8 case passes and fails when the compiled comparison is mutated to return true. LD12 file bounds all met. Security properties unchanged: four embeddedArgv sites, -I -B -X utf8, PYTHON* stripped case-insensitively plus PR-1 ISOLATION, shell false, createEmbeddedRun only at activation, no -P; the fix touches no spawn/readiness/verify/PATH module. Gate at b64c7e01: compile 0; lint 0 errors 136 warnings; test:node 1301 tests 1290 pass 0 fail 11 skipped; vscode-test (PowerShell, System32 tar) 6228 passing 34 pending 0 failing census 591/591, architecture 19 (5/5); runner-coverage PASS 781; strict Step 4.7 doc_integrity PASS at standard; verify-ledger post-anchor clean; ledger-fork rc 0 (1084 entries); intent lock VERIFIED; governance-health 8/8; skill_admission ADMITTED; gate_skill_matrix 0 broken; substantiate_gates 10 ordered; secret_scanner staged and files, procedural_fidelity, dod_check, merge_velocity, session_id_lint, ledger_commitment, plan_text_consistency_lint rc 0; skill_size_budget WARN only; data_api_acl SKIP; install_drift OK; doc currency WARN README/CHANGELOG (no release in scope); feature_index surface lint WARN FX922. UNPLANNED (WARNING): fakeEmbeddedSpawner.ts (disclosed); src/test/qorlogic/embeddedRuntimeFixtures.cjs, a 43-line test helper added by PR-2 commit adc96932 (not the PR-1 file src/test/scripts/embeddedRuntimeFixtures.cjs), still undisclosed by #1064/#1066 and recorded here. Notes: one presence assertion removed from the hostile-restore T2.8 case (refusal reason and tree hash still asserted); FX165 Test cell drift remains. SKIP: version bump, CHANGELOG stamp and tag (no root manifest; owner decisions 9 and 12), seal_artifacts (no .claude/agents root), dist_compile, session rotation. Not claimed: exact-head CI, Codex review, merge, release, signing, Smart App Control or WDAC host behavior beyond the #1065 LD10 re-run. No commit, push, dispatch, comment, merge or release by the Judge.
+
+---
+
+### Entry #1088: IMPLEMENT - plan-v610-463-pr2-embedded-consumption (iteration 8); not sealed
+
+**Timestamp**: 2026-12-02T07:31:01Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 8, sha256 2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-fix2.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/implement.json`
+
+**Content Hash**: `2b7babc69961b3db40a83f154941cd3bdbc7042b820677bfcc43f0b7974b31b0`
+**Previous Hash**: `9242a481643b3dafb270a732b35f178a249b75b72029fa513b535960cd6a7c21`
+**Chain Hash (Merkle seal)**: `0689401d54267730585a4bc0c45eaedf4fa146ef9f4d96b8ca2284e37965917b`
+
+**Decision**: IMPLEMENT record for #463 PR-2 post-seal fixes of GitHub Codex findings on #742 (plan iteration 8 unchanged). Commit 9799422f: restore writes through an exclusively created, randomly named temp file and refuses a link at the destination (P1, LD5 containment); the host receipt is backed up and restored last so a reinstall-and-restore round trip verifies (P2, LD5). New skillBackupRestore.test.cjs red then green. test:node 1305 (1294 pass, 0 fail); vscode-test 6228 passing 0 failing; lint 0 errors. Not a seal, merge or release.
+
+---
+
+### Entry #1089: SESSION SEAL - plan-v610-463-pr2-embedded-consumption (iteration 8), after GitHub Codex fixes
+
+**Timestamp**: 2026-12-02T07:46:23Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Entry ID**: `b991de0e1242`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD 25b312e71be0ee0e7cb50728ad438f22f4b5710a (base main d851947c), against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 8, sha256 2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af; audit PASS L3 #1063; implement #1064, #1066, #1068; prior seal #1067 at 33198beb)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2-iter3.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict PASS, sealed true; copy substantiate-iter3.json)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1, RV.1.2
+**Feature Inventory**: Total: 814 / verified: 774 / unverified: 0 / n/a: 40
+**Newly unverified**: none
+
+**Content Hash**: `8c3c7d53e4c01a2c33183191f26daff45455fe79ae84eebdbd09a26899921009`
+**Previous Hash**: `0689401d54267730585a4bc0c45eaedf4fa146ef9f4d96b8ca2284e37965917b`
+**Chain Hash (Merkle seal)**: `48a6b5448ef3efc8751491d46bcd5f5b7f07ed525309f533b2ed157963434587`
+
+**Decision**: SESSION SEAL for #463 PR-2 plan iteration 8 after post-seal fixes of two GitHub Codex findings on #742 (fix commit 9799422f, implement record #1068), by a fresh-context independent Judge that authored neither the plan, the audits, the implementation nor the fixes. P1 RESOLVED: restore writes each file through fs.openSync(tmp,'wx') with a randomBytes(12) suffix, renames, refuses a linked destination before the digest, keeps a planted temp path untouched (temp-exists) and removes its own temp file on failure; mutation 'wx'->'w' and disabling the temp-exists early return each fail the planted-temp case; Judge probes: junction plant, dangling-junction parent and junction at the receipt destination write nothing outside the host root. P2 RESOLVED: the receipt is backed up last through checkSource (containment, regular file, bounds; count bound +1) and restored last under the same verifyRestore and exclusive write; dropping it fails the round-trip case. Notes: file-symlink plant skips on this host (EPERM), covered by the regular-file and junction plants; temp-name unpredictability and failure cleanup are not mutation-covered by the suite (verified by inspection and probe); TOCTOU parent swap by a same-user concurrent writer recorded as residual; contract citation skillBackups.ts:102 now at 105 (within checker tolerance). Diff 33198beb..HEAD: skillBackups.ts, two test files, the contract doc (two re-anchored citations, receipt sentence), governance records only. Gate at 25b312e7: compile 0; lint 0 errors 136 warnings; max-depth 3 on skillBackups.ts 0; test:node 1305 tests 1294 pass 0 fail 11 skipped; vscode-test (PowerShell, System32 first) 6228 passing 34 pending 0 failing census 591/591, architecture 19 (5/5); runner-coverage PASS 782; strict Step 4.7 PASS at standard; verify-ledger post-anchor clean; ledger-fork rc 0 (1086 entries); intent lock VERIFIED; skill_admission ADMITTED; gate_skill_matrix 0 broken; substantiate_gates 10 ordered; secret_scanner staged and files, procedural_fidelity, dod_check, merge_velocity, ledger_commitment, plan_text_consistency_lint rc 0; skill_size_budget WARN; data_api_acl SKIP; install_drift OK; doc currency WARN README/CHANGELOG; feature_index_verify rc 0. UNPLANNED (WARNING, disclosed): skillBackupRestore.test.cjs. SKIP: version bump, CHANGELOG stamp, tag, dist_compile, session rotation. Not claimed: push, Codex thread replies, exact-head CI, merge, release, signing. No commit, push, dispatch, comment, merge or release by the Judge.
+
+---
+
+### Entry #1090: IMPLEMENT - plan-v610-463-pr2-embedded-consumption (iteration 8); not sealed
+
+**Timestamp**: 2026-12-02T08:29:57Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 8, sha256 2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-fix3.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/implement.json`
+
+**Content Hash**: `c48c4f79a53b18d577b22dd544b063ce3597dcc635888748870a405a1cad7098`
+**Previous Hash**: `48a6b5448ef3efc8751491d46bcd5f5b7f07ed525309f533b2ed157963434587`
+**Chain Hash (Merkle seal)**: `2400e5489d96cfc1ba1017a04b9c629ac955a47936a099bf67745e0eceabe742`
+
+**Decision**: IMPLEMENT record for #463 PR-2 fixes of the second GitHub Codex review of #742 at 7fd141ed (plan iteration 8 unchanged). Commit fe1b601e: backup creates a fresh timestamp directory and each subdirectory exclusively and writes every file with exclusive create, refusing linked components (P1, LD5 containment); a development/test runtime root whose real path or launcher directory resolves inside a workspace folder, or which is itself a link, is refused and contributes nothing to PATH (P2). T2.3 and T2.8 cases red then green. UNPLANNED disclosed: skillBackupFs.ts (extracted helpers). test:node 1307 (1296 pass, 0 fail); vscode-test 6228 passing 0 failing; lint 0 errors. Not a seal, merge or release.
+
+---
+
+### Entry #1091: SESSION SEAL - plan-v610-463-pr2-embedded-consumption (iteration 8), after second GitHub Codex fixes
+
+**Timestamp**: 2026-12-02T08:47:39Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Entry ID**: `11ad59033d68`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD 11ad3cef01ddf74f8d4e342521152fe3bb1defdf (base main d851947c), against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 8, sha256 2ec39ffc7f5e066090490ea7cae17f40b5505a42c76900bbea5e1551d14ad1af; audit PASS L3 #1063; implement #1064, #1066, #1068, #1070; prior seal #1069 at 7fd141ed)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2-iter4.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict PASS, sealed true; copy substantiate-iter4.json)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1, RV.1.2
+**Feature Inventory**: Total: 814 / verified: 774 / unverified: 0 / n/a: 40
+**Newly unverified**: none
+
+**Content Hash**: `ef455e5b5aae170fd460f459d90f2b2868945c412d057a99ae624e023e61f24b`
+**Previous Hash**: `2400e5489d96cfc1ba1017a04b9c629ac955a47936a099bf67745e0eceabe742`
+**Chain Hash (Merkle seal)**: `cf1b6ed0ea661b0b10186e1bf090f46daf78d5432e9073177818afd1ec29d400`
+
+**Decision**: SESSION SEAL for #463 PR-2 plan iteration 8 after fixes of the second GitHub Codex review of #742 at 7fd141ed (fix commit fe1b601e, implement record #1070), by a fresh-context independent Judge that authored neither the plan, the audits, the implementation nor the fixes. P1 RESOLVED: backup creates the host backup root one level at a time refusing links, creates the timestamp directory non-recursively and refuses any existing entry (skill-backup-refused:exists), creates subdirectories fresh and writes every file and backup.json with wx; restore creates missing parents link-safely (destination-parent-linked). Mutations 'wx'->'w' and recursive mkdir each fail a case; Judge probes (timestamp dir as junction, dangling junction or file; junction at .failsafe/backups; dangling junction at the host dir; same-millisecond second backup; restore through a nested or dangling junction) write nothing outside. P2 RESOLVED: a development/test runtime root whose real path or real launcher dir lies in a real workspace folder is refused, a linked root is refused, and a refused root leaves PATH uncontributed; mutation realpath->path.resolve fails T2.3; Judge probes (junction to a workspace parent, path through it, launchers junction, linked workspace folder, case-differing folder, 8.3 short name, long-path prefix, linked extension fallback) all refused. Notes: UNC loopback alias (\\localhost\C$) of the workspace runtime resolves because comparison is by path string (operator-set dev/test variable only; follow-up: compare dev/ino); the makeDirs fresh check and the override-linked refusal are not mutation-covered by the suite (verified by probe); fail-closed side effects for a receipt rel named backup.json or case-colliding paths; TOCTOU same-user residual carries forward. Gate at 11ad3cef: compile 0; lint 0 errors 136 warnings; max-depth 3 on the three changed sources 0; test:node 1307 tests 1296 pass 0 fail 11 skipped; vscode-test (PowerShell, System32 first) 6228 passing 34 pending 0 failing census 591/591, architecture 19 (5/5); runner-coverage PASS 782; integration-contracts 91/91; strict Step 4.7 PASS at standard; verify-ledger post-anchor clean; ledger-fork rc 0 (1088 entries); intent lock VERIFIED; skill_admission ADMITTED; gate_skill_matrix 0 broken; substantiate_gates 10 ordered; secret_scanner staged and files, procedural_fidelity, dod_check, merge_velocity, ledger_commitment, plan_text_consistency_lint rc 0; skill_size_budget WARN; data_api_acl SKIP; install_drift OK; doc currency WARN README/CHANGELOG; feature_index_verify rc 0. UNPLANNED (WARNING, disclosed): skillBackupFs.ts. SKIP: version bump, CHANGELOG stamp, tag, dist_compile, session rotation. Not claimed: push, Codex thread replies, exact-head CI, merge, release, signing. No push, dispatch, comment, merge or release by the Judge.
+
+---
+
+### Entry #1092: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 9) VETO
+
+**Timestamp**: 2026-12-02T09:11:57Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 9, sha256 b055d5eda04ab207b68861c08fe860053d8485af95886d8956d95c1c6ed25bdf, equal to plan-iter9.json; baseline main@d851947c; HEAD aff90d14, source identical to sealed 10006693)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter9.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter9.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `3df3db7ddb3a026c1d3baf23d5260e63982bdbb744cee6034b4024626b7f559c`
+**Previous Hash**: `cf1b6ed0ea661b0b10186e1bf090f46daf78d5432e9073177818afd1ec29d400`
+**Chain Hash (Merkle seal)**: `07ded2cfed3e7e3ced18e00878ee11f18b9a608719ed8afa79074dfac43748fc`
+
+**Decision**: GATE TRIBUNAL VETO for iteration 9 of the #463 PR-2 plan (E1, restore consults EnforcementEngine after GitHub Codex P1 on 10006693), by a fresh-context independent Judge (Option B; solo, Codex not installed on this host, codex-plugin shortfall emitted). Citations reproduce at HEAD: bootstrapGovernance.ts:32-33, GovernanceRouter.ts:139-145, ProposedAction and Verdict shapes, main.ts ordering (activateEmbeddedRuntime :144 before bootstrapGovernance :164; LD12 -3 measured). The design closes the finding (fail closed without a gate, all-ALLOW before the first write, re-verified authorized set built the same way as the written paths; enforce with no intent BLOCKs on Axiom 1). V20 specification-drift: CI Commands still name T2.8-T2.14 while D4 names T2.8-T2.15. V21 specification-drift: T2.8 and legacyInstallClassify.test.cjs:170-183 run restoreSkillsCommand with no gate, which LD5 now refuses (enforcement-unavailable, T2.15 a). V22 specification-drift: LD5 reads the active intent once for all destinations, unlike GovernanceRouter (per operation); in assist mode the first evaluation auto-creates an intent and every later destination drifts on Axiom 1. Notes N40-N46 (temp and parent writes unevaluated, no verdict timeout, observe notifications, linked or multi-root roots fail closed, clear gate on deactivate, bare citations, install non-claim honest; track a follow-up). Next: Governor amends V20-V22 (plan text only), /qor-audit iteration 10.
+
+---
+
+### Entry #1093: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 10) PASS
+
+**Timestamp**: 2026-12-02T09:20:38Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 10, sha256 c1ed83b1ad08ea7d3ff0dac5f29973bb08e44b9e3810e3fe4f037b4241c7918a, equal to plan-iter10.json; baseline main@d851947c; HEAD ae35664f, source identical to sealed 10006693)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter10.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter10.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `ce71ff1ed24c24e2cb16ccabb62ecfd4aece21fecb96ef8e8261948dee395599`
+**Previous Hash**: `07ded2cfed3e7e3ced18e00878ee11f18b9a608719ed8afa79074dfac43748fc`
+**Chain Hash (Merkle seal)**: `c6166149ac44e904e1e6ac4e04ce27d8d540c09575f24c6d35752d72a9f9a4d2`
+
+**Decision**: GATE TRIBUNAL PASS for iteration 10 of the #463 PR-2 plan (restore consults EnforcementEngine), by a fresh-context independent Judge (Option B; solo, Codex not installed, codex-plugin shortfall emitted). V20 closed (CI Commands name T2.8-T2.15, matching D4). V21 closed (T2.8 installs and clears a recording all-ALLOW RestoreGate via setEmbeddedRestoreGate, declined half records zero evaluations; legacyInstallClassify.test.cjs 244 lines, bound <= 250; whole-plan restore grep consistent). V22 closed (active intent read before each evaluateAction as GovernanceRouter.ts:138; T2.15 (e) id-change fake). Citations reproduce at HEAD: GovernanceRouter.ts:68, :138, :144; bootstrapGovernance.ts:32-33; main.ts 505 lines, gov binding at :164, LD12 within +3. Timeout maps to evaluation-timeout fail closed (T2.15 g). Lints: same 8 known plan_grep_lint false positives, others clean; verify-ledger post-anchor clean; ledger-fork 1090 entries, no fork. Step 0.5 session-total escalator fired (specification-drift signature, count 3); surfaced to the operator, no override recorded by the Judge. Notes N47-N52 (intent read unbounded and unmapped, iteration labels, install-gap tracking not found on #463, router adapter preflight not part of restore, cumulative timeout, Razor tight on restoreSkillsCommand and the T2.8 suite). Next: operator decision on the session-total recommendation, then /qor-implement.
+
+---
+
+### Entry #1094: IMPLEMENT - plan-v610-463-pr2-embedded-consumption (iteration 10); not sealed
+
+**Timestamp**: 2026-12-02T19:59:39Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 10, sha256 c1ed83b1ad08ea7d3ff0dac5f29973bb08e44b9e3810e3fe4f037b4241c7918a)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-fix4.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/implement.json`
+
+**Content Hash**: `22845463ecf215f6a4802dc5f9c30136334758e646b9c8e3cdedd0cca3ff0d12`
+**Previous Hash**: `c6166149ac44e904e1e6ac4e04ce27d8d540c09575f24c6d35752d72a9f9a4d2`
+**Chain Hash (Merkle seal)**: `ba71036eaa257902427c71a28d03e3a9eadcd0f02a32eed245801b27aa9e0b8f`
+
+**Decision**: IMPLEMENT record for #463 PR-2 restore authorization (GitHub Codex P1 on 10006693; plan iteration 10, audit PASS #1079, recorded as #1073 before re-chain). Commit 06417080: failsafe.qorlogic.restoreSkills plans the restore without writing, evaluates every final destination through EnforcementEngine.evaluateAction (fresh intent read, 10 s bound per evaluation) and writes only when every verdict is ALLOW and the re-verified set equals the authorized set; no gate, BLOCK, ESCALATE, rejection or timeout refuses with nothing written. T2.15 (a)-(g) and T2.8 green. Declared deviation: optional rel on RestoreDestination labels refusals only; decisions use path and exists. Merged main ad94b9dd (#682) and re-chained branch entries #1050-#1073 to #1056-#1079 (LEDGER-RECHAIN-R2.md). vscode-test 6263 passing 0 failing; test:node 1316 (1305 pass, 0 fail); lint 0 errors. Not a seal, merge or release.
+
+---
+
+### Entry #1095: SUBSTANTIATE - plan-v610-463-pr2-embedded-consumption (iteration 10) VETO; not sealed
+
+**Timestamp**: 2026-12-02T20:13:18Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Entry ID**: `42ef2efffbe1`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD 893f707267bb1aef0d5f6c396016b109071448e8 (merged main ad94b9dd), against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 10, sha256 c1ed83b1ad08ea7d3ff0dac5f29973bb08e44b9e3810e3fe4f037b4241c7918a; audit PASS L3 #1079; implement #1080; prior seal #1077 at 11ad3cef)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2-fix4.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict FAIL, sealed false)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1
+**Feature Inventory**: Total: 836 / verified: 777 / unverified: 0 / n/a: 40
+
+**Content Hash**: `2c3c890b08ac1d51c8adfb730fab56e2efd60d364c4d4d1632a8b3d2b8b90d7c`
+**Previous Hash**: `ba71036eaa257902427c71a28d03e3a9eadcd0f02a32eed245801b27aa9e0b8f`
+**Chain Hash (Merkle seal)**: `2d60994f6a393363a4ce77d716acc6e4ddb06d98db573cda6615135e93feec20`
+
+**Decision**: SUBSTANTIATE VETO for #463 PR-2 plan iteration 10 (restore authorization 06417080) and the merge of main ad94b9dd (#682), by a fresh-context independent Judge; the session is NOT sealed. Ground S1 (Step 4.6, policy ABORT): intent_lock verify exits 1 with DRIFT plan; the session lock binds plan iteration 8 (2ec39ffc) and AUDIT-PR2-PLAN-iter8.md, and iteration 10 was implemented without the qor-implement Step 5.5 re-capture. No actual intent drift: the plan is unchanged since ae35664f and equals the audit and implement gate hashes. All other checks passed. Item 1: rel never reaches the EnforcementEngine action or any decision (label only); the evaluated path is the real written path (real host root, link-refusing parents at check and write); no gate, throw, rejection, timeout, BLOCK, ESCALATE and malformed verdicts refuse; authorized set must equal the re-verified set; five compiled-module mutations each red. Observation: a BLOCK or ESCALATE without its text field would authorize, unreachable through the production engine (typed required strings, every constructor sets one). Item 2: #1056-#1079 recomputed from main #1055 (404c6f50), Content Hash and body unchanged versus 06417080, R2 table matches, SG #383-#396 shifted exactly once, report hashes #1056-#1080 resolve. Item 3: every #682 source path identical to ad94b9dd; release.yml identical with four runtime-release-block steps. Item 4: N49 install gap adequately recorded in-repo (plan line 208, fix4 record, this report); GitHub tracking note remains an owner/Governor action. Gate: compile 0; lint 0 errors 137 warnings; test:node 1316 tests 1305 pass 0 fail 11 skipped; runner-coverage PASS 785; integration-contracts 91/91; Razor 0; doc_integrity strict PASS; feature_index_verify rc 0; verify-ledger post-anchor clean; ledger-fork rc 0. Required: Governor captures the intent lock for iteration 10 (AUDIT-PR2-PLAN-iter10.md), records the late capture in an implement addendum, re-runs /qor-substantiate. Shadow Genome #397. No push, dispatch, comment, merge or release by the Judge.
+
+---
+
+### Entry #1096: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 11) PASS
+
+**Timestamp**: 2026-12-02T20:23:34Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 11, sha256 bee0c1790d85a1ed778951dce33e5abd85e86e285b4a641ad09424fc99b99ce8)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter11.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit.json`
+
+**Content Hash**: `3ffd114d3cb894bc836d63c6d74bf5f4e5efa50b1a171649d08fae2accb34b22`
+**Previous Hash**: `2d60994f6a393363a4ce77d716acc6e4ddb06d98db573cda6615135e93feec20`
+**Chain Hash (Merkle seal)**: `e12091b9c9a687207408c19b134d10e62284fca560b81668fb2c09af57ca21a1`
+
+**Decision**: Independent fresh-context L3 audit of #463 PR-2 plan iteration 11 at HEAD 8557166c: PASS, no grounds. Scope is exactly the seal #1081 response: S1 intent lock capture at implement start (D3, Step 5.5 against this report, VERIFIED, iteration-10 miss disclosed in IMPLEMENTATION-PR2-fix5.md); O1 fail-closed restore verdicts in restoreAuthorization.ts (only status exactly ALLOW authorizes; BLOCK/ESCALATE with missing or blank text refuse as verdict-malformed; other status refuses as evaluation-failed); T2.15 (h)-(j) with red-first and mutation evidence; O2 install-gap wording (not tracked on GitHub). Cited lines 50-51 reproduce at 35ecaf8f; rel stays label-only, not in the ProposedAction, any decision or the authorized set; no new fail-open path. All other plan text identical to iteration 10. Lints clean except the 8 known plan_grep_lint false positives; verify-ledger post-anchor clean; ledger-fork rc 0. Step 0.5 session-total check did not fire: signature 31501b86 count 3 suppressed by owner override e0024901. Notes N53-N57. No push, comment, implementation or plan edit by the Judge.
+
+---
+
+### Entry #1097: IMPLEMENT - plan-v610-463-pr2-embedded-consumption (iteration 11); not sealed
+
+**Timestamp**: 2026-12-02T20:43:31Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 11, sha256 bee0c1790d85a1ed778951dce33e5abd85e86e285b4a641ad09424fc99b99ce8)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-fix5.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/implement.json`
+
+**Content Hash**: `51781b12982a04aa0af9cefe3936dc3fefa2c4ffa70e2ad180edc0e6355dfe9b`
+**Previous Hash**: `e12091b9c9a687207408c19b134d10e62284fca560b81668fb2c09af57ca21a1`
+**Chain Hash (Merkle seal)**: `6df815f8dc4f654e86fe853e064e8a34af16ad9e5dd14d2e70de6b58b4e8702c`
+
+**Decision**: IMPLEMENT record for #463 PR-2 plan iteration 11 (audit PASS #1082), answering SUBSTANTIATE VETO #1081. S1: qor-implement Step 5.5 run first, before any source or test edit: intent_lock capture LOCKED and verify VERIFIED for session 2026-12-02T0315-a147ec, binding plan bee0c179 (iteration 11), audit 3ffd114d (AUDIT-PR2-PLAN-iter11.md, equal to .agent/staging/AUDIT_REPORT.md) and head 7e638bbf; iteration 10 (06417080) skipped the capture (seal #1081 S1) and no hash-bound record was edited. O1, commit 52dfa17b: restoreAuthorization.ts refusalText makes a BLOCK or ESCALATE with missing, non-string, empty or whitespace-only text refuse with verdict-malformed; only status exactly ALLOW authorizes. T2.15 (h)-(j) per-variant red recorded (missing-text variants wrote; empty, whitespace and non-string refused with the wrong label), (j) mutation red, refusalText mutation red, all green after the fix. test:node 1331 (1320 pass, 0 fail); vscode-test 6263 passing 0 failing; lint 0 errors. Not a seal, merge or release.
+
+---
+
+### Entry #1098: SESSION SEAL - plan-v610-463-pr2-embedded-consumption (iteration 11), fail-closed restore verdicts and intent lock
+
+**Timestamp**: 2026-12-02T20:53:05Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Entry ID**: `c061ff42b797`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD 00338d3a35b67bbb521045705cbe8067eae62f0b, against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 11, sha256 bee0c1790d85a1ed778951dce33e5abd85e86e285b4a641ad09424fc99b99ce8; audit PASS L3 #1082; implement #1083; prior seal VETO #1081 at 893f7072)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2-fix5.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict PASS, sealed true)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1, RV.1.2
+**Feature Inventory**: Total: 817 / verified: 777 / unverified: 0 / n/a: 40
+**Newly unverified**: none
+
+**Content Hash**: `9aa0c2488c0e18fb0c61094f9c61f9419daa50d457aa05449a23f4dc9d49aca4`
+**Previous Hash**: `6df815f8dc4f654e86fe853e064e8a34af16ad9e5dd14d2e70de6b58b4e8702c`
+**Chain Hash (Merkle seal)**: `db765f6e7fc186cd80b0719b7879d43ce422cc898a61fc8381dcbb43423225a3`
+
+**Decision**: SESSION SEAL for #463 PR-2 plan iteration 11 by a fresh-context independent Judge that authored neither the plan, the audits nor the implementation. S1 of #1081 RESOLVED: intent_lock verify VERIFIED; the lock binds plan bee0c179 (iteration 11), audit 3ffd114d (AUDIT-PR2-PLAN-iter11.md, equal to .agent/staging/AUDIT_REPORT.md) and head 7e638bbf, captured before fix commit 52dfa17b. O1 RESOLVED: restoreAuthorization.ts authorizes only on status exactly ALLOW; BLOCK or ESCALATE with missing, blank or non-string text refuses with verdict-malformed; null, missing, unknown or lowercase status refuses with evaluation-failed; rel stays in the refusal label only, not in the ProposedAction, any decision or the authorized set; no new fail-open path. Six Judge mutations on the compiled module each red (refusalText passthrough, final return undefined, no trim, no typeof, case-insensitive ALLOW, raw violation). Implement red-first and mutation records consistent with the tests; iteration-10 lock miss disclosed; no hash-bound record edited since 893f7072 (overwritten gate pointers archived unchanged); git diff 893f7072..00338d3a touches only iteration-11 files and governance records. Gate at 00338d3a: compile 0; lint 0 errors 137 warnings; Razor 0 on restoreAuthorization.ts; test:node 1331 tests 1320 pass 0 fail 11 skipped; runner-coverage PASS 785; integration-contracts 91/91; vscode-test not re-run (no source change since 52dfa17b, 6263 passing 0 failing recorded); verify-ledger post-anchor clean; ledger-fork rc 0; skill_admission ADMITTED; gate_skill_matrix 0 broken; substantiate_gates 10 ordered; secret_scanner, procedural_fidelity, dod_check, merge_velocity rc 0; skill_size_budget WARN; data_api_acl SKIP; install_drift OK; doc_integrity strict PASS; doc currency WARN README/CHANGELOG; feature_index_verify rc 0. Observation: pre-existing max-depth 4 at skillBackupRestore.test.cjs:59 (9799422f, sealed #1075). SKIP: version bump, CHANGELOG stamp, tag, dist_compile, session rotation. Not claimed: push, exact-head CI, install-gap note on #463, merge, release, signing.
+
+---
+
+### Entry #1099: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 12) VETO
+
+**Timestamp**: 2026-12-02T22:10:25Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 12, sha256 0810fbbf10f93d020fd720fc3d4d421788ecfaafc7b36d50df0f0a28dda880fd)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter12.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter12.json` (singleton `audit.json`; findings security-l3, specification-drift)
+**Shadow Genome**: Failure Entry #398
+
+**Content Hash**: `12ec671560b679390663558ef0074c0a5c34afaa838b40d1041bdea428239ece`
+**Previous Hash**: `db765f6e7fc186cd80b0719b7879d43ce422cc898a61fc8381dcbb43423225a3`
+**Chain Hash (Merkle seal)**: `c3263da7e13a98635b7d9df105edb008795f28c9191bda2011af3592502b8b79`
+
+**Decision**: Independent fresh-context L3 audit of #463 PR-2 plan iteration 12 (Codex P1 4775950431, backup writes without EnforcementEngine) at HEAD f4807ecc: VETO, three grounds. Inventory M1-M13 complete: independent enumeration of the PR-2 diff plus frozen 0.176.1 child sources (wheel sha256 = runtime-lock.json:55) found no missed site; a dynamic run of the installed 0.176.1 wrote exactly the 79 predicted claude destinations, list/info wrote nothing, secret_scanner wrote only --out; the not-claimed writes are unchanged and not newly reached; R1-R3 sources reproduce. V23 (security-l3): the LD15 install destination check decides existence like realDirChain (fs.existsSync, which is false for a dangling link), so a dangling symlink destination is planned absent, ALLOWed by Axiom 2 (realpath ENOENT fallback) and followed by the Python child outside the workspace; and the link checks run once before up to ~158 sequential evaluations and the backup write, with no re-check before the spawn, while the receipt strings still match; the boundary covers only runtime and variant TOCTOU. V24 (security-l3): restoreBackup keeps authorized optional (skillBackups.ts:189, :217, :221), a latent ungated writer of the class LD16 and LD17 close. V25 (specification-drift): LD17 breaks SecretScannerModule.test.ts cases at :44-:52 and :67-:71 (FX711, FEATURE_INDEX.md:911) and falsifies docs/SUBSTRATE_MODULES.md :26, :85, :101; none declared. Notes N58-N63 (C1 re-derived wording, default-enforce onboarding impact, temp-in-workspace check, darwin case, info read, concurrency). Lints clean except the 8 known plan_grep_lint false positives and repo-wide WARNs; verify-ledger post-anchor clean; ledger-fork rc 0. Step 0.5 cycle-count and session-total checks returned None; override e0024901 not needed and no new override recorded. No push, comment, implementation, plan or source edit by the Judge.
+
+---
+
+### Entry #1100: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 13) VETO
+
+**Timestamp**: 2026-12-02T22:24:57Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 13, sha256 d01a359d1b840f89b8639d33f15503ecc4f84fb649026068f21ee2b6ddc06fdf)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter13.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter13.json` (singleton `audit.json`; findings security-l3, coverage-gap, specification-drift)
+**Shadow Genome**: Failure Entry #399
+
+**Content Hash**: `10aa05969a2dc6441db445fd7e9bf8361262f30044d14acd4e156a678ae89680`
+**Previous Hash**: `c3263da7e13a98635b7d9df105edb008795f28c9191bda2011af3592502b8b79`
+**Chain Hash (Merkle seal)**: `b8ad71363e30b3b4cf7cc7085a0ef8f3b28fae543a8c69946ca75260c80aaa7e`
+
+**Decision**: Independent fresh-context L3 audit of #463 PR-2 plan iteration 13 at HEAD 90032eb5 (source equal to 58a11e2d): VETO, three grounds. V23-V25 closed in the plan text: lstatOrAbsent existence (ENOENT only) in realDirChain and the backup/restore planning checks, step (6a) re-plan with sameDestinationSet before the spawn, symlink/junction window disclosed, restoreBackup authorized required with runtime refusal (T2.20 red at 58a11e2d), SecretScannerModule.test.ts :44-:65/:67-:80, FX711 and SUBSTRATE_MODULES.md :26/:85/:101 declared; N58 re-derivation and N59 owner-visible enforce-mode install behavior stated. V26 (security-l3): a destination hard-linked to a file outside the workspace is an lstat regular file with an in-workspace realpath, so planning, (6a), Axiom 2, unauthorizedWrite and verifyHostInstallReceipt all pass it while qor/install.py:38 write_bytes and :39 copystat rewrite the shared inode; reproduced unprivileged on this Windows host (nlink 2, outside file overwritten); no nlink check exists in src. V27 (coverage-gap): T2.17 (h) on the receipt fixture fails at writePlannedBackup (reads through the swapped junction) before (6a), so the (6a) mutation stays green. V28 (specification-drift): the N60 temp-inside-workspace check runs after mkdtempSync has created the directory inside the workspace, contrary to R1/R2. Gate anomaly plan-iter13.json (CRLF sha 32201162) superseded by plan-iter14.json (payload iteration 13, d01a359d, plan.json equal) accepted as disclosed: the gate writer is immutable and numbers by write count. Notes N64-N69. Lints clean except the 8 known plan_grep_lint false positives; verify-ledger post-anchor clean; ledger-fork 1103 entries, no fork. Step 0.5 cycle-count and session-total checks returned None; override e0024901 not needed and no new override recorded. No push, comment, implementation, plan or source edit by the Judge.
+
+---
+
+### Entry #1101: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 14) VETO
+
+**Timestamp**: 2026-12-02T22:35:39Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 14, sha256 70fdc60f1e790eaac72af51351c51274e186dcc1910b2e1e69c8bb56ce451cf7)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter14.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter14.json` (singleton `audit.json`; findings specification-drift, coverage-gap)
+**Shadow Genome**: Failure Entry #400
+
+**Content Hash**: `3e3eef85cf3d642bf483a6f1b7a73bb5743e0e34ad28916bdae81e5aac525e60`
+**Previous Hash**: `b8ad71363e30b3b4cf7cc7085a0ef8f3b28fae543a8c69946ca75260c80aaa7e`
+**Chain Hash (Merkle seal)**: `1cd75ba404122abb1b052c54ec49f1b23c4025bf3ceedf8c5f738a329e8b3867`
+
+**Decision**: Independent fresh-context L3 audit of #463 PR-2 plan iteration 14 at HEAD cf59af8c (source unchanged since 58a11e2d): VETO, two grounds. V26 closed: hard-link attack reproduced unprivileged on this Windows host (lstat isFile, nlink 2, realpath in workspace, python -I write_bytes rewrote the outside file) and the planned nlink > 1 refusal at planning and (6a), receipt included, catches it; backup-source and restore-destination checks, LD14 codes, residual disclosure and T2.17 (i) present. V27 closed: (h) on a no-receipt host with empty .claude/skills reaches (6a) only and the remove-(6a) mutation goes red. V28 ordering closed (check before mkdtempSync, path.win32.relative case-insensitive verified). V29 (specification-drift, R1): the check canonicalizes with JS fs.realpathSync, which does not resolve 8.3 short names or subst drives; reproduced: TEMP=<ws>\LONGDI~1\inner and Q:\inner (subst) pass the check while fs.realpathSync.native shows them inside, and mkdtempSync created a directory inside the workspace; the documented N67 home-directory case with a short-form TEMP fails open. V30 (coverage-gap): new skill-restore-refused:destination-hardlinked has no test or mutation. N64 implementable: O_NOFOLLOW undefined on win32 (Node 24.19.0), fallback is the fstat identity check already used in qorHostReceiptVerify.ts:83-86; notes N70-N77 (compare with planning-time identity since lstat through a swapped parent junction equals fstat; bigint ino, measured ino above MAX_SAFE_INTEGER; post-install nlink detection; ADS in restore rel; reparse defense in depth; Razor; D3 rebind). N59 documented, owner confirmation pending, not blocking. Lints clean except the 8 known plan_grep_lint false positives; verify-ledger post-anchor clean; ledger-fork 1104 entries, no fork. Step 0.5 cycle-count and session-total checks returned None; override e0024901 not needed and no new override recorded. No push, comment, implementation, plan or source edit by the Judge.
+
+---
+
+### Entry #1102: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 15) VETO
+
+**Timestamp**: 2026-12-02T22:49:08Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 15, sha256 1a8c8dc740eb50937c132ccdafa500c934e375dc504775d04ef8911d7d99ee47)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter15.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter15.json` (singleton `audit.json`; findings specification-drift, coverage-gap)
+**Shadow Genome**: Failure Entry #401
+
+**Content Hash**: `6ed1d251762ceb95e137cdfb270a92fe55d31ac9b699e3959ab053c11895130a`
+**Previous Hash**: `1cd75ba404122abb1b052c54ec49f1b23c4025bf3ceedf8c5f738a329e8b3867`
+**Chain Hash (Merkle seal)**: `3d8dd854d198a78f1f6b41aaf0280516806a5a2cc1a0a65e82a4f39002b72fdf`
+
+**Decision**: Independent fresh-context L3 audit of #463 PR-2 plan iteration 15 at HEAD f4763fec (source unchanged since 58a11e2d): VETO, two grounds. V29 closed for LD17: reproduced unelevated on this host, TEMP as an 8.3 alias (LONGDI~1\inner) and as W:\inner after a temporary subst W: (verified unused, removed in finally) both pass the iteration-14 fs.realpathSync check and both refuse temp-inside-workspace under the iteration-15 .native design; a missing TEMP refuses; tree unchanged. V30 closed: T2.15 (k) specified and feasible. N70 (bigint identity equal for lstat/fstat, O_NOFOLLOW undefined on win32), N72 (post-install nlink, T2.17 (j)), N73 and N77 verified. V31 (specification-drift, R1): a junction to a \?\Volume{GUID}\ path, created without privilege by fs.symlinkSync(..., 'junction'), is reported by libuv lstat as a plain directory and is not resolved by JS realpath; the plan applies the .native nearest-ancestor rule (N75) to install destinations only, so writePlannedBackup's lstat-only makeDirs/realDirChain follow such a junction at .failsafe; reproduced with the compiled HEAD skillBackupFs.js: backup.json written outside the workspace after makeDirs, realDirChain, mkdirOne and writeExclusive all succeeded; the N75 rule flags it. V32 (coverage-gap): no test or mutation exercises the N75 install check or the .native swaps outside LD17. Notes N78-N82. N59 documented, owner confirmation pending, not blocking. Lints clean except the 8 known plan_grep_lint false positives; verify-ledger post-anchor clean; ledger-fork 1105 entries, no fork. Step 0.5 cycle-count and session-total checks returned None; override e0024901 not needed and no new override recorded. Machine state: one temporary subst W: created and removed; owner's Q: untouched; scratch junctions removed. No push, comment, implementation, plan or source edit by the Judge.
+
+---
+
+### Entry #1103: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 16) VETO
+
+**Timestamp**: 2026-12-02T23:04:49Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 16, sha256 07c55a8e6e34b7bb80762d06565654273929b5d224916e6715ff1c4fa60c7c2b)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter16.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter16.json` (singleton `audit.json`; findings security-l3, specification-drift, coverage-gap)
+**Shadow Genome**: Failure Entry #402
+
+**Content Hash**: `733a810b0061732a6f11337b7c85328bf3a5adf87902c205811fcff1d4a8e730`
+**Previous Hash**: `3d8dd854d198a78f1f6b41aaf0280516806a5a2cc1a0a65e82a4f39002b72fdf`
+**Chain Hash (Merkle seal)**: `4a18576f2410a5f22965fc8f3357124e532831db0ac5d378a836e5d004800c7f`
+
+**Decision**: Independent fresh-context L3 audit of #463 PR-2 plan iteration 16 at HEAD b6f9923e (source unchanged since 58a11e2d): VETO, three grounds. A literal scratchpad prototype of the LD18 checkContained primitive refuses ordinary and case-variant junctions (link-in-chain), volume-GUID junctions including one to an 8.3 alias (outside-root), dangling junctions and hard links (hardlinked), so V31 is closed for every named vector; M1-M13 map to S1-S7, post-mkdir, (6a) and S7 inverse placement verified. V33 (security-l3): step (4) and isWithinOrEqual compare with JavaScript toLowerCase (path.win32.relative), not NTFS upcase equality; reproduced unelevated: a volume-GUID junction ws\.failsafe into a sibling De<U+212A>top\ws\.failsafe (KELVIN SIGN, a distinct NTFS directory that folds to k) passes all five steps and the post-write re-check, and the file lands outside the workspace; an ordinal root-prefix comparison refuses it; components are also built from the root spelling while sites act on the raw target. V34 (specification-drift): LD18 forbids separate checks but its site list and code table omit the LD15 step (8) post-install nlink check (skill-install-hardlinked-write, T2.17 (j)), the backup-source host-root rule (root fixed to the workspace) and the loadReceipt/verifyEntry realpath checks. V35 (coverage-gap): T2.21 vector (b) directory symlink is declared never-skip on win32 but fs.symlinkSync dir returns EPERM unelevated, making D4 unreachable. Notes N83-N87 (mutation rows refused at step 2, makeDirs per-level re-check, ADS/device/trailing-dot names, S3 kind wording, POSIX dot-dot). N59 documented, owner confirmation pending, not blocking. Lints clean except the 8 known plan_grep_lint false positives; verify-ledger post-anchor clean; ledger-fork 1106 entries, no fork. Step 0.5 cycle-count and session-total checks returned None; override e0024901 not needed and no new override recorded. Machine state: no subst or net use mapping created; owner's Q: (scratchpad vmstage) untouched; probe junctions and hard links under scratchpad audit16 removed. No push, comment, implementation, plan or source edit by the Judge.
+
+---
+
+### Entry #1104: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 17) VETO
+
+**Timestamp**: 2026-12-02T23:26:34Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 17, sha256 c6468a83d90cc5c0c374f1b2944fae78375d34ff665957ce9dcf680882aca4f8)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter17.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter17.json` (singleton `audit.json`; findings specification-drift, security-l3)
+**Shadow Genome**: Failure Entry #403
+
+**Content Hash**: `34894cc8568044388c58943a89e2cccda29837f8f1aca1aadec2eb1dce872ad0`
+**Previous Hash**: `4a18576f2410a5f22965fc8f3357124e532831db0ac5d378a836e5d004800c7f`
+**Chain Hash (Merkle seal)**: `711d819c6177798cd92af6d3b315b4309ef12e7b49c580680eda946ff000739f`
+
+**Decision**: Independent fresh-context L3 audit of #463 PR-2 plan iteration 17 at HEAD 4427f8aa (source unchanged): VETO, two grounds. A literal prototype of the iteration-17 checkContained (ordinal canonical prefix with ASCII-insensitive drive letter, ASCII-only fold below the root, ordinal raw prefix in step (1), returned examined path, step (1b) name rule, scope) refuses every prior vector and the KELVIN/ANGSTROM/OHM sibling at steps (1) and (4); dotless/dotted i, long s, fullwidth, NFC/NFD, combining, sharp s and ligature siblings refuse; ADS, reserved device names and trailing dot/space refuse unsafe-name; scope edge cases refuse; mutants (iteration-16 folding, realpathSync, no name rule, no scope) pass the matching rows, so V33-V35 are closed. V36 (specification-drift): restore destinations remain path.join(canonical hostRoot, rel) (LD5 line 164, LD15 line 211, makeDirs(hostRoot) in LD18) while S5 checks them against the raw root under the ordinal prefix and requires acting on the returned path; measured, every restore refuses outside-root when the workspace is opened through an ASCII case variant, junction, 8.3 alias or subst letter, in every mode, beyond N78; receipts written under another root spelling also refuse backup and verification. V37 (security-l3): the claim that the ASCII fold is a strict subset of NTFS name equality is false under per-directory case sensitivity, settable unelevated; reproduced: in a case-sensitive ws, a volume-GUID junction .claude into its twin .CLAUDE passes all steps and the write lands on an unevaluated in-workspace path. Notes N88-N92. N59 documented, owner confirmation pending, not blocking. Lints clean except the 8 known plan_grep_lint false positives; verify-ledger post-anchor clean; ledger-fork 1107 entries, no fork. Step 0.5 cycle-count and session-total checks returned None; override e0024901 not needed and no new override recorded. Machine state: one subst W: created after free-letter checks and removed in finally; owner's Q: untouched; probe trees and case-sensitive directories under scratchpad audit17 removed. No push, comment, implementation, plan or source edit by the Judge.
+
+---
+
+### Entry #1105: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 18) VETO
+
+**Timestamp**: 2026-12-02T23:41:09Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 18, sha256 a1adee16cc5c4b4427e4d81737a3de2735ddb380efaf439c8806f9c1707e96ad)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter18.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter18.json` (singleton `audit.json`; findings coverage-gap)
+**Shadow Genome**: Failure Entry #404
+
+**Content Hash**: `0cbdfa8e323b11c80ef936e9de173446d2a0b4bc454fb993751e216dc1e7626b`
+**Previous Hash**: `711d819c6177798cd92af6d3b315b4309ef12e7b49c580680eda946ff000739f`
+**Chain Hash (Merkle seal)**: `ad2a6bced990f8551639fd6c97d30f1adc1707ca954b3db51dd84d07f1f4162c`
+
+**Decision**: Independent L3 audit of #463 PR-2 plan iteration 18 at HEAD 7d3db883 (source unchanged): VETO, one ground. V36 and V37 are closed: restore destinations, makeDirs base, temp sibling and rename derive from the raw host base and every site acts on the returned path (hostRootFor removed); the win32 ASCII-insensitive raw prefix cannot be exploited (separator required, non-ASCII ordinal, a case-sensitive-parent twin is never read because the site acts on the root-spelled examined path, step (4) stays ordinal); rebase (ii) fails closed on any canonicalization failure with the existing codes ((q3) measured after removing a test subst); the ordinal remainder refuses the case-twin attack (row (o)) and a user-made .Claude (row (r)) with case-mismatch, the standard layout passes, onDisk cannot leak an outside path. V38 (coverage-gap): mutation M10 names the (p1) rows and the (q1) rows, but with the raw prefix compared ordinally the (p1) targets keep the root's own spelling and the (q1) receipts are accepted by rebase (ii), so every named row stays green and N90's rule (a named row that stays green fails the mutation check) cannot be satisfied; only an absent-file case-variant receipt row turns red. Notes N93-N96. N59 owner-pending, not blocking. Lints clean except the 8 known plan_grep_lint false positives; verify-ledger post-anchor clean; ledger-fork 1108 entries, no fork. Step 0.5 checks returned None; override e0024901 not needed and no new override recorded. Machine state: one subst W: created after free-letter checks and removed in finally; owner's Q: untouched; probe trees and case-sensitive directories under scratchpad audit18 removed. No push, comment, implementation, plan or source edit by the Judge.
+
+---
+
+### Entry #1106: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 19) VETO
+
+**Timestamp**: 2026-12-02T23:48:56Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 19, sha256 511031f01dcabf082acdbbaaea4f7cb062ade1234b90ecae04f5f38b53d6c525)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter19.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter19.json` (singleton `audit.json`; findings coverage-gap, specification-drift)
+**Shadow Genome**: Failure Entry #405
+
+**Content Hash**: `e7f7008b8768928f77a9b3aa2117ec91e6aa11d225dc35357b5317d615e1629a`
+**Previous Hash**: `ad2a6bced990f8551639fd6c97d30f1adc1707ca954b3db51dd84d07f1f4162c`
+**Chain Hash (Merkle seal)**: `93ef4f61cc5c7f15755b4ea7a69db58818aec904f51bd541b363b04bf084ee64`
+
+**Decision**: Independent L3 audit of #463 PR-2 plan iteration 19 at HEAD fd6b554f (source unchanged): VETO, one ground. V38 re-targeting holds at S2 source: (q1a) absent case-variant receipt entry is skipped under the spec and refuses outside-host-root under M10. N93 holds: the rebase (ii) old-remainder check refuses an old spelling crossing an in-root junction through junction, subst, nested subst/junction chains, in-root loop junctions, \?\ and \?\Volume spellings, and M14 lets row (t) through. V39 (coverage-gap/specification-drift): S3/S4-post runs after verifyHostInstallReceipt succeeds, but since iteration 17 verifyEntry and loadReceipt run the same primitive with the same kind and scope on the same paths and map every refusal (and an absent entry) to install-receipt-integrity-failed, which installHost and runHosts return first; every skill-install-*-write containment code is therefore unreachable through installHost and ingest, so T2.17 (j), the (c), (j), (t) and (q1b) S3/S4-post rows expect codes the flow cannot produce, and (q1b) stays green under M10 (V38 recurs). Missed by audits #1090 and #1091. Fix: run S3/S4-post before verifyHostInstallReceipt, or declare verifyHostInstallReceipt the post-install check and restate the rows and M10. Notes N97 (no root-equal ancestor case unspecified; read as pass it reopens N93), N98, N99. containment.ts 170 disclosed and plausible. N59 owner-pending, not blocking. Lints clean except the 8 known plan_grep_lint false positives; verify-ledger post-anchor clean; ledger-fork 1109 entries, no fork. Step 0.5 checks returned None; override e0024901 not needed and no new override recorded. Machine state: subst W: created after free-letter checks, remapped once, removed in finally; owner's Q: untouched; probe trees under scratchpad audit19 removed. No push, comment, implementation, plan or source edit by the Judge.
+
+---
+
+### Entry #1107: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 20) VETO
+
+**Timestamp**: 2026-12-02T23:58:59Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 20, sha256 c9d6551c852bebb6d25f46b5eaf986a2dc5e5b383dccec782cc8df195d95dc77)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter20.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter20.json` (singleton `audit.json`; findings coverage-gap)
+**Shadow Genome**: Failure Entry #406
+
+**Content Hash**: `1738f136877b939656bb7a166941849249c9e2e1b182fb9cd99254c40a6b8bfc`
+**Previous Hash**: `93ef4f61cc5c7f15755b4ea7a69db58818aec904f51bd541b363b04bf084ee64`
+**Chain Hash (Merkle seal)**: `e22c61f0c44837864afe5f131ff25d1b1e0f0093690b6bb27f11f9e16ede335e`
+
+**Decision**: Independent L3 audit of #463 PR-2 plan iteration 20 at HEAD 664aa90a (source unchanged): VETO, one ground. V39 closed: a model of the post-install order (8a)-(8e) on the iteration-20 primitive produces every stated skill-install-*-write code (T2.17 (j), (c), (j), (t), (t2), (t3), (q1b)) through the flow, each named mutation turns its row red, the (8d) re-check catches a swap between (8c) and (8d), malformed and absent receipts fail closed; N97 (no root-equal ancestor refuses outside-root, throwing ancestors passed over) and N99 (case-only old remainder refuses case-mismatch) hold; V33-V38 rows unchanged. V40 (coverage-gap): a reachability pass over LD14 found T2.17 (i)'s receipt-path run and the T2.21 S4 target cells at planning ((a), (e), (f)) pre-empted: step (2) planBackup loads the present receipt through loadReceipt, which since iteration 17 calls the primitive and refuses, so the host fails skill-backup-refused:receipt-unreadable before step (3) can give destination-hardlinked or destination-not-a-file; measured, and M4 stays green with non-JSON outside bytes. Fix: restate those cells (or a specific LD16 code) and M4's row, or reorder steps (2) and (3). Notes N100-N103. Step 0.5: check None; check_session_total fired (session-total, signature 3de72aeb48f32473, count 3); override e0024901 (signature 31501b86b1c1c0a3, marker 15:45:22Z) does not cover it; no new override recorded; owner decision required. Lints clean except the 8 known plan_grep_lint false positives; verify-ledger post-anchor clean; ledger-fork 1110 entries, no fork. Machine state: subst W: created after free-letter checks, removed in finally; owner's Q: untouched; probe trees under scratchpad audit20 removed. No push, comment, implementation, plan or source edit by the Judge.
+
+---
+
+### Entry #1108: REMEDIATE - #463 PR-2 plan audit loop (session-total escalation 3de72aeb48f32473)
+
+**Timestamp**: 2026-12-03T00:07:43Z
+**Phase**: REMEDIATE
+**Author**: Governor
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 20, sha256 c9d6551c852bebb6d25f46b5eaf986a2dc5e5b383dccec782cc8df195d95dc77; not edited)
+**Report**: `.failsafe/governance/evidence/issue-463/REMEDIATE-463-PR2.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/remediate-iter1.json` (singleton `remediate.json`; closure_enforcer `/qor-audit Step 3`)
+**Process Shadow**: `4012c07321d647cead88520828b48ec8a28e9b9c1af6bce88ff4fe943bbfe26f` (repeated_veto_pattern, severity 3, addressed_pending)
+
+**Content Hash**: `b1a52848ce2f182ab85864c31abe49a91c0795cf5c7706e873077cf2bc8dc74e`
+**Previous Hash**: `e22c61f0c44837864afe5f131ff25d1b1e0f0093690b6bb27f11f9e16ede335e`
+**Chain Hash (Merkle seal)**: `dc0f69634f17239df5f943e7d0299029ec47d40cd3bb5e1b661bbc38c87da640`
+
+**Decision**: Native /qor-remediate (Qor-logic 0.176.1) in response to the check_session_total escalation at Entry #1093 (session-total, signature 3de72aeb48f32473, count 3: 22:35:39Z, 22:49:08Z, 23:48:56Z); no override or decline recorded. Pattern (classifier repeated-veto-pattern; instances V27, V35, V38, V39, V40 across VETO Entries #1085-#1093, Shadow Genome #398-#406; prior recurrence ce7c36d8 for plan-233): test and mutation rows expect refusal codes that the ordered flow cannot produce, because an earlier step calls the same check on the same path and refuses first, or because catch-all codes absorb the specific reason. Root cause: no plan artifact joins each expected code to its first emitting step, reaching fixture and pre-empting earlier calls; per-site containment fixes (V34: primitive added to loadReceipt and verifyEntry) changed downstream reachability non-locally; audits #1090-#1092 checked mapping, not reachability, and were diff-scoped. Countermeasure (binding on plan iteration 21 and its audit): a single authoritative Refusal-Code Reachability table (RCR-1..RCR-8: one RC line per code per emitting step with first emitting step, call point, fixture, earlier same-path calls, citing rows and walked mutation outcome; every T2.17/T2.21 row and mutation row cites an RC-id; reachability delta per iteration; never-skip rows reachable unelevated) and a whole-table reachability pass by the auditor (RCR-A1..A3; a missing table, an uncited row, an invalid RC line or a missing delta is a coverage-gap VETO ground). V40 disposition recommended: specific codes via an S2-receipt primitive call in planBackup before loadReceipt (skill-backup-refused:receipt-hardlinked / receipt-not-a-file and parent/redirect classes), destination-hardlinked for the receipt expected only at (6a), M4 naming the planning receipt row with non-JSON bytes; reordering step (3) before step (2) not recommended (S3 would pre-empt S2 rows for receipt-listed sources that are predicted destinations). Notes N100-N103 forwarded. mark_addressed_pending returned MarkResult(changed=1, missing=[], skipped=[]); Step 6 flip only on a PASS audit of iteration 21 with reviews-remediate:.qor/gates/2026-12-02T0315-a147ec/remediate.json. Escalation: check_session_total still returns signature 3de72aeb48f32473 (remediation does not change its inputs); clearing it requires an owner orchestration_override record with marker at or after 22:35:39Z citing this remediation; that marker would also mask 1b1b06caabd5e2b1, 5a5cd8dfb990a8cc and d3d29c40b9855932 if they reach 3. No plan, source or Qor package edit; no push, PR or GitHub write; no machine-state change (owner's Q: untouched).
+
+---
+
+### Entry #1109: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 21) VETO
+
+**Timestamp**: 2026-12-03T17:02:30Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 21, sha256 0bb041d1b7013d926e80b21c60a8ab5d230a1471780c88a0bddefddb8f939849)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter21.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter21.json` (singleton `audit.json`; findings coverage-gap; reviews_remediate_gate null)
+**Shadow Genome**: Failure Entry #407
+
+**Content Hash**: `4a95ad7cc4264bf31bb98edd27c1ee70b7233181af5fc459f3ed950678c40eb3`
+**Previous Hash**: `dc0f69634f17239df5f943e7d0299029ec47d40cd3bb5e1b661bbc38c87da640`
+**Chain Hash (Merkle seal)**: `02f881c9e1a10196096ac4b39614ab699ba65fe50f3c72f624e0f252c7ab0c12`
+
+**Decision**: Fresh-context independent L3 audit (Option B) of #463 PR-2 plan iteration 21 at HEAD 80dfa1d7 (source unchanged), binding remediation #1094 applied (RCR-A1..A3). VETO, one ground. Reachability pass: 94 active RC lines (99 ids, 5 retired, 11 module-only) and 37 mutation entries (M1-M14 plus 23 in T2.15-T2.20) walked over the whole flow (I1-I8e, R1-R5, C1, L1) with an independent model (scratchpad audit21: prim21/flow21/run21*.cjs on real junctions, volume-GUID junctions, hard links, case-sensitive and junction-root spellings); 3 pre-emptions found; no RC line's own fixture is refused by an earlier call (RCR-4 holds). V41 (coverage-gap, RCR-5): the RC26 / T2.16 (f) mutation "removing the pre-read re-check" leaves its row green, because the fixture changes the source during I4 and the I6 pre-pass re-check and the N70 planned-identity comparison still refuse skill-backup-refused:source-changed (measured for the hard-link, junction-parent and size runs). Required corrections under RCR-2: RC41 under M4 walks to RC43 destination-set-changed (N86 at I6a), not "host succeeds" (three places); skipping the backup authorizeWrites walks to RC25 unauthorized-destination before the spawn, not "host spawns". Closed: V40 (S2-receipt before loadReceipt; RC3/RC4 at I2b with zero evaluations; M4 RC3 -> RC2 measured; receipt destination codes only at I6a), N100 (j-A host succeeds, j-B RC46 under M4), N101 (all-entry containment then membership; RC57 and T2.17 (v) name every unauthorized write), N102, N103, step-(6) source-changed mapping, T2.18 (c) RC98; containment.ts <=170, skillBackupPlan.ts <=150; D3 binds iteration 21; no regression against V33-V40. Notes N104-N107; N59 owner-pending. Step 0.5: check None; check_session_total fired as expected (session-total, signature 3de72aeb48f32473, count 3); no override or decline recorded by the Judge; /qor-remediate #1094 was the response. Process shadow 4012c073 stays addressed_pending (VETO, no reviews-remediate flip). capability_shortfall codex-plugin emitted. Lints rc 0 except the 8 known plan_grep_lint false positives and repository-wide WARN-only signals. Machine state: no subst or net use created; owner's Q: untouched; probe trees only under scratchpad audit21. No push, GitHub write, plan or source edit by the Judge.
+
+---
+
+### Entry #1110: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 22) PASS
+
+**Timestamp**: 2026-12-03T17:28:26Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 22, sha256 6835d5f754a44e9a5ee89af6bd2d2a8febf2a13a97e936195409271f5f72147e)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter22.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter22.json` (singleton `audit.json`; reviews_remediate_gate `.qor/gates/2026-12-02T0315-a147ec/remediate.json`)
+**Process Shadow**: `4012c07321d647cead88520828b48ec8a28e9b9c1af6bce88ff4fe943bbfe26f` flipped addressed (remediated, closure_enforcer `/qor-audit Step 3`)
+
+**Content Hash**: `4929bd4143c0fe7b221594c84ab9cfd71e7b5df17d679c172f4dbe5b46d51535`
+**Previous Hash**: `02f881c9e1a10196096ac4b39614ab699ba65fe50f3c72f624e0f252c7ab0c12`
+**Chain Hash (Merkle seal)**: `2341ad3b7105ca413f4efef91cb63f6f4dcbbc2d2255afb741b5d70d0376e167`
+
+**Decision**: Independent L3 audit (Option B; same Judge as #1095, not the author) of #463 PR-2 plan iteration 22 at HEAD ce64d039 (source unchanged), remediation #1094 RCR-A1..A3 applied. PASS. Reachability pass: 94 active RC lines (99 ids, 5 retired, 11 module-only) and 38 mutation entries (M1-M14 plus 24 in T2.15-T2.20) walked over the whole flow (I1-I8e, R1-R5, C1, L1, V) with the Judge's own independently extended model (scratchpad audit21: flow22a, restore22, run22/run22b/runR22/runj22; the author's m22 harness not used); 0 pre-emptions found. V41 closed: seam onBeforeSourceRead declared in LD16 as an optional writePlannedBackup test option (precedent onAfterMkdir; skillBackupPlan.ts <=150, LD12 40-line/nesting-3 limits restated); measured: seam hard-link run copies then I6a RC41, junction run I6a RC38, size run host succeeds, either check alone changes no seam run; I4-timed run layered (all three removed -> RC41). RCR-2 corrections closed (RC41/M4 -> RC43; RC24 skip -> RC25). N104-N107 closed; RC2 (N105 -> RC45), RC8, RC92 fixtures and the RC60 refusalText outcome (blank-text refusal for '' and whitespace) verified. Author's claims on the Judge's iteration-21 model adjudicated: S2-receipt case-mismatch mapping and skill-install- prefix valid (disclosed artifacts); shared receipt bound inaccurate as stated (the model had no upper bound; omission valid, no outcome affected); missing verdict shapes valid and it hid the RC60 mis-walk the iteration-21 audit missed. D3 binds iteration 22; no regression V33-V41. Note N108 (writePlannedBackup function length); N59 owner-pending. Step 0.5: check None; check_session_total still fires (session-total, signature 3de72aeb48f32473, count 3); no override or decline recorded by the Judge. Step 4.2 flip: MarkResult(changed=1, missing=[], skipped=[]). capability_shortfall codex-plugin emitted. Lints rc 0 except the 8 known plan_grep_lint false positives. Machine state: no subst or net use created; owner's Q: untouched; probe trees only under scratchpad audit21. No push, GitHub write, plan or source edit by the Judge. Next: /qor-implement iteration 22 (D3 intent-lock capture first).
+
+---
+
+### Entry #1111: IMPLEMENT - plan-v610-463-pr2-embedded-consumption (iteration 22); not sealed
+
+**Timestamp**: 2026-12-03T19:00:08Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 22, sha256 6835d5f754a44e9a5ee89af6bd2d2a8febf2a13a97e936195409271f5f72147e)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-fix6.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/implement.json`
+
+**Content Hash**: `767a80d56b8efb0cdc29fbe51bb87df3f82053ba2dfb120e482e93f34efeb712`
+**Previous Hash**: `2341ad3b7105ca413f4efef91cb63f6f4dcbbc2d2255afb741b5d70d0376e167`
+**Chain Hash (Merkle seal)**: `cca86675e9594d972419b3fb6cc88c11df480401d90e4309fd3dfc0dd8471e8a`
+
+**Decision**: IMPLEMENT record for #463 PR-2 plan iteration 22 (audit PASS #1096), answering the Codex P1 backup-authorization bypass on draft PR #742. Step 5.5 first: intent_lock LOCKED and VERIFIED for session 2026-12-02T0315-a147ec, plan 6835d5f7 (iteration 22), audit 4929bd41, head 0694026c; verdict_reconcile 0 findings. Commit d2b6f5ef: LD18 containment primitive at S1-S7, LD14 authorizeWrites for skill-backup, skill-install and skill-restore, LD16 backup plan and write evaluated before any byte, LD15 install order with predicted destinations, (6a) re-plan and (8b)-(8c) post-install containment and membership, LD17 scanner temp outside the workspace and qor CLI list/info allowlist. Red-first recorded on every new suite (Codex P1 probe: backup.json outside the workspace, 0 evaluations, 1 spawn); green after; M1-M14 and per-test mutations red as named except M9 S2 (n) (plan defect, M9+dotdot red) and existsSync-for-lstat (EPERM-skipped row). test:node 1526 (1495 pass, 2 fail pre-existing T13 (g) and LD20, identical on baseline); vscode-test 6256 passing 34 pending 7 failing (593/593; 5 load timeouts pass alone, 2 bicameral install-handler fail identically on baseline 0694026c), architecture 19; lint 0 errors. Not a seal, merge or release.
+
+---
+
+### Entry #1112: SUBSTANTIATE - plan-v610-463-pr2-embedded-consumption (iteration 22) VETO; not sealed
+
+**Timestamp**: 2026-12-03T19:26:20Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Entry ID**: `9dc34e2af7d9`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD 1caa412cc22aabeac8db215be4286e777cdfaac9, against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 22, sha256 6835d5f754a44e9a5ee89af6bd2d2a8febf2a13a97e936195409271f5f72147e; audit PASS L3 #1096; implement #1097)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2-fix6.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict FAIL, sealed false)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1
+**Shadow Genome**: Failure Entry #408
+
+**Content Hash**: `771cf72852959249d26aab968c859c3a99191f5d39f221cd5b88605d55db89d9`
+**Previous Hash**: `cca86675e9594d972419b3fb6cc88c11df480401d90e4309fd3dfc0dd8471e8a`
+**Chain Hash (Merkle seal)**: `920e3337846172f911dff410776cc9bffe12df5b21fc9733f8907785a007a64d`
+
+**Decision**: SUBSTANTIATE VETO for #463 PR-2 plan iteration 22 (Codex P1 backup-authorization remediation, d2b6f5ef and record 1caa412c) by a fresh-context independent Judge; the session is NOT sealed and nothing is pushed. S1 (publication boundary): AUDIT-PR2-PLAN-iter14.md line 78 (7c9e5733, ledger #1087, unpushed) quotes the operator's real Windows profile path including the account name; repo-wide 715 findings vs 698 at main; the other 15 added findings are synthetic vectors justified individually; files added by d2b6f5ef/1caa412c have 0. Owner decision on redacting the hash-bound report required. S2 (LD12): nested ternaries at containmentMatrix.read.test.cjs:74 and containmentMatrix.write.test.cjs:112. S3 (reality vs plan): T2.21 S4 cells at (6a) for (e), (i) (never-skip junction), (g), (j), (o), (a), (b) absent; M3's named S4 (i) (6a) row missing; disclosure 7 understated. Behaviour verified: independent Codex P1 probe (10 install and 6 restore scenarios incl. junctions planted during evaluation) refused before any spawn or outside write at HEAD; base 0694026c evaluated nothing and spawned without a gate. Seam-timed race left one empty outside directory level, inside the plan's declared TOCTOU boundary. New suites green at HEAD, red on base source. M9: plan defect (LD16 dotdot check pre-empts RC12 (n)); M9+dotdot red. existsSync-for-lstat: observable unprivileged via a dangling junction at the destination (survives all suites); no code fix, row recommended. D4: test:node 1526/1495/2 fail (T13 (g), LD20) and bicameral pip pair fail identically on main ad94b9dd; five vscode timeouts pass alone; unmet but pre-existing, disclosed. Disclosures 1-4, 8, 9 accepted; 5 accepted as plan defect; 6 accepted with corrected reasoning; 7 rejected as stated. intent_lock VERIFIED; Razor 0 new on source; verify-ledger post-anchor clean; ledger-fork no fork (1115); governance-health 8/8; doc_integrity strict PASS; FX1026-FX1029 present. No push, dispatch, comment, merge or release by the Judge.
+
+---
+
+### Entry #1113: IMPLEMENTATION ADDENDUM - plan-v610-463-pr2-embedded-consumption (iteration 22); not sealed
+
+**Timestamp**: 2026-12-03T19:50:53Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 22, sha256 6835d5f754a44e9a5ee89af6bd2d2a8febf2a13a97e936195409271f5f72147e)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-fix6-addendum.md` (Content Hash = SHA256, LF-normalized; amends `IMPLEMENTATION-PR2-fix6.md`, #1097)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/implement.json`
+
+**Content Hash**: `ed659d971a48150ec383a7321d0c029d2ef928f59efb93960105e8ebee7738a1`
+**Previous Hash**: `920e3337846172f911dff410776cc9bffe12df5b21fc9733f8907785a007a64d`
+**Chain Hash (Merkle seal)**: `60681bfc9ad3b3e20df620d6d58f404b339b3cc58721c9aa984a68861511ae0f`
+
+**Decision**: IMPLEMENTATION ADDENDUM for #463 PR-2 plan iteration 22, answering SUBSTANTIATE VETO #1098 grounds S2 and S3 (S1 is answered by the iteration-14 redaction and the #1087-#1098 re-chain, REDACTION-PR2-iter14.md). Step 5.5: the intent lock was re-captured after the S1 history rewrite (head 0694026c became 0a57d07f; plan 6835d5f7 and audit 4929bd41 unchanged; new head e202986f; VERIFIED); verdict_reconcile 0 findings. Commit 6f47cc68 (test-only): S2 replaces the two nested ternaries in the T2.21 matrix files with a shared UNSAFE lookup; S3 adds the missing S4 (6a) cells (a), (b), (e) file and junction, (f), (g), (i), (j), (o) and the S3 (6a) file cells (a), (e), (f), plus an unprivileged dangling-junction-at-destination row (RC30). Mutations: M3 turns S4 (i) (6a) RC38 into RC40 as named, existsSync-for-lstat turns the dangling-junction row red (10 rows), M1/M2/M13 redden the new (g), (j), (o) cells. Disclosure 7 corrected. test:node 1539 (1503 pass, 2 fail pre-existing T13 (g) and LD20, 34 skipped); lint 0 errors. Not a seal, merge or release.
+
+---
+
+### Entry #1114: SESSION SEAL - plan-v610-463-pr2-embedded-consumption (iteration 22), authorized and contained write paths
+
+**Timestamp**: 2026-12-03T20:06:21Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Entry ID**: `90292c2a970e`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD be39468793f1437725173f5d5a88d00c8eeca98c, against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 22, sha256 6835d5f754a44e9a5ee89af6bd2d2a8febf2a13a97e936195409271f5f72147e; audit PASS L3 #1096; implement #1097 and addendum #1099; prior seal VETO #1098)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2-fix7.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict PASS, sealed true)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1, RV.1.2
+**Feature Inventory**: Total: 821 / verified: 781 / unverified: 0 / n/a: 40
+**Newly unverified**: none
+
+**Content Hash**: `9e8eddc20bde1c1794ca36677c3b4471c7ee32d9e14e348b8f9ae2df6fc4f9ca`
+**Previous Hash**: `60681bfc9ad3b3e20df620d6d58f404b339b3cc58721c9aa984a68861511ae0f`
+**Chain Hash (Merkle seal)**: `92abe0adb85c946b68380ee2267098f9161465cfd188eaefc55309db05ba942b`
+
+**Decision**: SESSION SEAL for #463 PR-2 plan iteration 22 (Codex P1 backup-authorization remediation) by the fresh-context independent Judge of VETO #1098. S1 closed: no commit, tree diff or message in 58a11e2d..HEAD adds the operator's profile path; the account-name file set equals main; the 27 rewritten commits differ from their originals only in line 78 of AUDIT-PR2-PLAN-iter14.md (and two AUDIT_REPORT copies), now placeholders; #1087-#1099 recompute from #1086 with report hashes matching; old-hash citations in hash-bound and HMAC-bound records left unchanged with the note's mapping (accepted, LEDGER-RECHAIN-R2 precedent). S2 closed: nested ternaries replaced by a lookup; touched .cjs tests have no new Razor finding. S3 closed: S4 (6a) (e), (i) junction cells execute unprivileged; (g), (j), (o), (f) and S3 (6a) (f) added; M3's named S4 (i) (6a) row exists and turns red; M1, M2, M13, M4 and existsSync-for-lstat each turn their new rows red. Intent lock VERIFIED, re-captured at e202986f on the unchanged plan 6835d5f7 and audit 4929bd41 (disclosed). Publication boundary 724 vs 698: 26 deltas, all synthetic examples, placeholders or the VETO report's quotation of them, justified individually; 0 in files the implementation and addendum added. Gate at be394687: compile 0; lint 0 errors 137 warnings; test:node 1539 tests 1503 pass 2 fail 34 skipped (T13 (g), LD20 fail identically on main; D4 unmet, pre-existing, disclosed); PR-2 suites 0 fail; vscode-test not re-run (test-only node changes since #1098); runner-coverage PASS 791; integration-contracts 91/91; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health 8/8; doc_integrity strict PASS; skill_admission ADMITTED; gate_skill_matrix 0 broken; substantiate_gates 10 ordered; secret_scanner, procedural_fidelity, merge_velocity rc 0; data_api_acl SKIP; install_drift OK; skill_size_budget WARN; feature_index_verify rc 0. Owner items: N59 and merge GO (MERGE-ADMISSION.md). SKIP: version bump, CHANGELOG stamp, tag, dist_compile, session rotation (branch seal). Not claimed: exact-head CI, Codex thread disposition, merge, release, signing.
+
+---
+
+### Entry #1115: PLAN - plan-v610-463-pr2-embedded-consumption (iteration 23), post-seal CodeQL amendment; not audited
+
+**Timestamp**: 2026-12-03T20:45:20Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 23, sha256 9893a4ec0b4abc82c492a35a1eaeb2dd5a1f15e3e1dfe38934b7c4ab468a313c; supersedes iteration 22, 6835d5f754a44e9a5ee89af6bd2d2a8febf2a13a97e936195409271f5f72147e, preserved byte-identically at `.failsafe/governance/evidence/issue-463/pr2-plan-iter22.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/plan.json` (copy `plan-iter24.json`, payload `iteration: 23`)
+
+**Content Hash**: `9893a4ec0b4abc82c492a35a1eaeb2dd5a1f15e3e1dfe38934b7c4ab468a313c`
+**Previous Hash**: `92abe0adb85c946b68380ee2267098f9161465cfd188eaefc55309db05ba942b`
+**Chain Hash (Merkle seal)**: `90be0fa62a2f0a21948adb18da3b025b51738e8f577af78b2ccfa273bb6b8fd9`
+
+**Decision**: PLAN iteration 23 for #463 PR-2 after the seal (#1100, head 4092da0e), answering the required CodeQL check on draft PR #742 (2 alerts attributed to the PR). C1 (js/incomplete-sanitization, alert #55, embeddedRuntime.test.cjs:39): test-only; the T2.2 helper rejectsCorrupt compares the rejection message by strict string equality instead of building a RegExp that escapes only dots; red-first shown on a scratch harness (old matcher accepts a mismatched message for 3 of 3 metacharacter paths and the true one for 0 of 3; the new check is exact) and required again in-repository at implement. Sweep of the 43 PR-2 test files: the helper is the only RegExp built from a variable that PR-2 adds. C2 (js/missing-rate-limiting, ConsoleRouteRegistrar.ts:485): pre-existing alert #31 (open on main at line 487 since 2026-06-25; same alert number on the PR head, fingerprint matched across the 2-line shift); PR-2's only hunk in the file (286-294) is about 190 lines away; exactly the 2 open alerts in PR-modified files were reported and the 6 in unmodified files were not, so the attribution is file-level on a large diff. Restoring line positions or leaving the file untouched is not legitimate (the latter reverses V18/LD2). Recorded as owner decision P2-1, reserved to the owner: recommended (a) dismissal of #31 as won't fix with the rationale already recorded on sibling #30 (/console/tracker), alternatives (b) rate limiter on main under a separate owned issue, (c) accept the failing check. No production change, no LD or RC change, reachability delta none. Lints: plan_test, plan_enumeration, plan_text_consistency --check, delivery_branch, plan_signature_widening_caller, plan_data_round_trip, plan_feature_tdd, plan_iteration_status, gate_schema_freeze rc 0; plan_grep rc 0 with 18 WARNs, identical to iteration 22 at this head; citation-parity rc 0. Next: independent /qor-audit of iteration 23, then implement and substantiate. Not claimed: audit, implementation, CI, alert disposition, merge.
+
+---
+
+### Entry #1116: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 23) PASS
+
+**Timestamp**: 2026-12-03T20:51:31Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 23, sha256 9893a4ec0b4abc82c492a35a1eaeb2dd5a1f15e3e1dfe38934b7c4ab468a313c)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter23.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter23.json` (singleton `audit.json`)
+
+**Content Hash**: `5cf0f9de8eb35beaeec24e818c8730579878b3a9a03450f82048d2a65410efe1`
+**Previous Hash**: `90be0fa62a2f0a21948adb18da3b025b51738e8f577af78b2ccfa273bb6b8fd9`
+**Chain Hash (Merkle seal)**: `4f56a087ca56f19afdb1a1f0a795fb83d72b2c4be5d048ae80a1eb0963b968f1`
+
+**Decision**: GATE PASS for #463 PR-2 plan iteration 23 (post-seal CodeQL amendment) by a fresh-context independent Judge. C1: the T2.2 helper defect is confirmed at embeddedRuntime.test.cjs:39; the planned strict-equality validator is exact; an independent probe against the compiled resolver showed the old helper accepts metacharacter aliases for all 3 T2.2 mutations (vacuous) while the new one rejects them and accepts only the true message. Sweep: across the whole PR-2 diff the helper is the only added `new RegExp(`; the 8 pre-existing dynamic RegExp constructions in PR-2 test files escape fully, use constants or literal keys, or (integration-contracts.test.cjs:841) interpolate a parsed id without partial escaping, all outside PR-2 hunks. C2 verified via read-only code-scanning API: alert #31 created 2026-06-25, open on main (ad94b9dd:487) and PR-1 (b2199ecd:487), same number on refs/pull/742/head at 485; PR-2's only hunk in the file is 286-294; of 8 open PR alerts only the 2 in PR-modified files were reported; check summary cites a too-large change (383 files). Owner decision P2-1 is the correct disposition; sibling #27-#30 won't-fix precedent confirmed (#30 adjacent /console/tracker; TrackerRoute.ts reads only). No production change (9cb2188a touches nothing under FailSafe/). Lints rc 0 (plan_grep 18 WARNs identical to iteration 22); citation-parity rc 0; plan gate sidecars verify; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health OK. Next: /qor-implement of iteration 23. Not claimed: implementation, CI, alert disposition, merge.
+
+---
+
+### Entry #1117: IMPLEMENT - plan-v610-463-pr2-embedded-consumption (iteration 23, C1); not sealed
+
+**Timestamp**: 2026-12-03T20:57:52Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 23, sha256 9893a4ec0b4abc82c492a35a1eaeb2dd5a1f15e3e1dfe38934b7c4ab468a313c)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-iter23-C1.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/implement.json`
+
+**Content Hash**: `57b815c28601e77871d0175ab307bc8be2672c0ab19c0b038244d0804325b80e`
+**Previous Hash**: `4f56a087ca56f19afdb1a1f0a795fb83d72b2c4be5d048ae80a1eb0963b968f1`
+**Chain Hash (Merkle seal)**: `f931d11a7b9249c81fd0bd356a502569324350d5aa29ef0e57a679bd61a5a030`
+
+**Decision**: IMPLEMENT record for #463 PR-2 plan iteration 23 (audit PASS #1102), C1 only (CodeQL js/incomplete-sanitization, alert #55). Step 5.5: intent_lock LOCKED and VERIFIED (plan 9893a4ec, audit 5cf0f9de, head 468b57f8); verdict_reconcile reported one report-format finding (Target line followed by a comma, not matched by the dialect), disclosed. Commit 81de773a (test-only): T2.2 rejectsCorrupt compares the message by string equality through an assert.rejects validation function; call sites unchanged; 246 lines. Red step in-repo: expected path __pycache__/x.py[c] passed under the old helper and failed ERR_ASSERTION under the new one. Alert #31 untouched (owner decision P2-1). test:node 1539 (1505 pass, 0 fail, 34 skipped); lint 0 errors; citation-parity rc 0. Not a seal, merge or release.
+
+---
+
+### Entry #1118: SESSION SEAL - plan-v610-463-pr2-embedded-consumption (iteration 23), post-seal CodeQL amendment
+
+**Timestamp**: 2026-12-03T21:04:34Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Entry ID**: `3a9ee328cf99`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD 845b5944a7e10f0a4e77e1e2045ce07d8d276cd9, against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 23, sha256 9893a4ec0b4abc82c492a35a1eaeb2dd5a1f15e3e1dfe38934b7c4ab468a313c; PLAN #1101; audit PASS L3 #1102; implement #1103; prior seal #1100 at 4092da0e)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2-iter23.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict PASS, sealed true)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1, RV.1.2
+**Feature Inventory**: Total: 821 / verified: 781 / unverified: 0 / n/a: 40
+**Newly unverified**: none
+
+**Content Hash**: `465ca1f3a7b830e6c987c32fff33d09ae721ff142a34b9a277b481a32a40f1a8`
+**Previous Hash**: `f931d11a7b9249c81fd0bd356a502569324350d5aa29ef0e57a679bd61a5a030`
+**Chain Hash (Merkle seal)**: `fd61a44cd823f467d7519a8dc3fc4a572aa16e8c2906a65897d0e9d96dfed570`
+
+**Decision**: SESSION SEAL for #463 PR-2 plan iteration 23 by the fresh-context independent Judge of #1098 and #1100. git diff 4092da0e..845b5944 changes one line under FailSafe/ (embeddedRuntime.test.cjs T2.2 rejectsCorrupt: exact string predicate instead of a partially escaped RegExp, CodeQL alert #55) plus governance records; iteration 22 preserved byte-identical. Red step reproduced (old matcher accepts the message for __pycache__/x.pyc when x.py[c] is expected and rejects the exact one; new predicate the reverse); non-vacuity mutation turns T2.2 red. C2 alert #31 unchanged and undismissed (owner decision P2-1). intent_lock VERIFIED (plan 9893a4ec, audit 5cf0f9de, head 468b57f8). verdict_reconcile: report-format mismatch only (TARGET_RE rejects a comma after the backtick; a comma-stripped scratch copy reconciles with 0 findings); not blocking. Ledger #1100-#1103 recompute. Gate at 845b5944: compile 0; lint 0 errors 137 warnings; test:node 1539 tests 1505 pass 0 fail 34 skipped; PR-2 suites 0 fail; vscode-test not re-run (one node-test line); citation-parity rc 0; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health 8/8; doc_integrity strict PASS; skill_admission ADMITTED; substantiate_gates 10 ordered; secret_scanner rc 0; feature_index_verify rc 0; publication boundary 724 with the finding set identical to #1100; no owner identifier or local path added. Owner items: N59, P2-1, merge GO (MERGE-ADMISSION.md). SKIP: version bump, CHANGELOG stamp, tag, dist_compile, session rotation. Not claimed: exact-head CI, alert dismissal, Codex thread disposition, merge, release, signing.
+
+---
+
+### Entry #1119: PLAN - plan-v610-463-pr2-embedded-consumption (iteration 24), post-seal Codex containment amendment; not audited
+
+**Timestamp**: 2026-12-03T21:28:45Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 24, sha256 69f4b88832a9d7d3bbfd419d891fb1462259b93aba567e2fb9ff5b198e36ae7f; supersedes iteration 23, 9893a4ec0b4abc82c492a35a1eaeb2dd5a1f15e3e1dfe38934b7c4ab468a313c, preserved byte-identically at `.failsafe/governance/evidence/issue-463/pr2-plan-iter23.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/plan.json` (copy `plan-iter25.json`, payload `iteration: 24`)
+
+**Content Hash**: `69f4b88832a9d7d3bbfd419d891fb1462259b93aba567e2fb9ff5b198e36ae7f`
+**Previous Hash**: `fd61a44cd823f467d7519a8dc3fc4a572aa16e8c2906a65897d0e9d96dfed570`
+**Chain Hash (Merkle seal)**: `23ce88194b2e715d6eead2dc846bd300a232afb68fd751cf57d507303cd92338`
+
+**Decision**: PLAN iteration 24 for #463 PR-2 after the seal (#1104, seal commit a5de8d88), answering the Codex P1 on containment.ts:58 (thread PRRT_kwDOQ-y_cs6_Xg5I). C3: isWithinFolded read any relative path beginning with two dots as a parent traversal, so a temporary folder at <ws>/..temp was classified outside and S7 let the secret scan run; reproduced at a5de8d88 on the compiled tree (..temp, ..temp/x and ..foo: ok true, 1 invoker call, 1 mkdtemp, findings.json written under the workspace child during the run; inner and .hidden refused as controls). Fix, one line in containment.ts (170 lines, net 0): rel === '' or (rel is not '..', does not start with '..' plus path.sep, and is not absolute). Case matrix W1-W25 (win32) and P1-P13 (posix): 0 mismatches under the new predicate, 14 rows misclassified by the old one, no win32 relative result contains a forward slash. Red-first T2.18 (d) unit matrix and (e) real SecretScannerModule.run() rows ((e1) ..temp, (e2) ..temp/x refuse temp-inside-workspace with 0 invoker calls and 0 mkdtemp; (e3) sibling control scans); mutations MC3a-MC3d. Sweep: 3 PR-2-added startsWith('..') sites; embeddedRuntime.ts insideAny (development mode only, operator-supplied input) and legacyInstalls.ts matchesVariant (read-only, fail-closed) are report-only O-C3-1 and O-C3-2; 8 pre-existing sites on main report-only. C4: evidence check planned for the outdated backup-authorization thread PRRT_kwDOQ-y_cs6-1TrF (T2.16, T2.17, T2.21). Owner dispositions P2-1 (revised: accept bounded availability risk, residual under #244, owner may dismiss with rationale, never a false positive), P2-2 (N59), P2-3 (baseline-equivalent host test failures), P2-4 (TOCTOU residual) recorded as RECOMMENDED, PENDING EXPLICIT OWNER CONFIRMATION. Publication block and quota failover unchanged; reachability delta RC97 only. Lints rc 0 (plan_grep 18 WARNs identical to iteration 23); citation-parity rc 0; publication boundary 724. Next: independent /qor-audit of iteration 24. Not claimed: audit, implementation, CI, thread resolution, alert disposition, merge.
+
+---
+
+### Entry #1120: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 24) PASS
+
+**Timestamp**: 2026-12-03T21:40:40Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 24, sha256 69f4b88832a9d7d3bbfd419d891fb1462259b93aba567e2fb9ff5b198e36ae7f)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter24.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter24.json` (singleton `audit.json`)
+
+**Content Hash**: `2ffca2e58a737eca6c70344eee7fe286769de2bbdabd6b36b41adf581fd3af3a`
+**Previous Hash**: `23ce88194b2e715d6eead2dc846bd300a232afb68fd751cf57d507303cd92338`
+**Chain Hash (Merkle seal)**: `3fbc6ab7e7d1ea3ff7e0fb59ac864b0014facb8cc2ac82513f0f34420af5c70c`
+
+**Decision**: GATE PASS for #463 PR-2 plan iteration 24 (post-seal Codex containment amendment, thread PRRT_kwDOQ-y_cs6_Xg5I) by a fresh-context independent Judge. C3 reproduced at a5de8d88 on the compiled tree with an independent script: TEMP at <ws>/..temp, ..temp/x, ..foo, ... and '.. ' each scan (ok true, 1 invoker call, 1 mkdtemp, findings.json under the workspace child during the run) while inner and .hidden refuse; the workspace tree is unchanged after every run because run() removes the folder in finally, so the plan's invoker, mkdtemp and refusal-code detectors are the right ones. The planned predicate was evaluated on all 25 win32 and 13 posix plan rows plus 35 extra rows (alternate separator, trailing dot/space and ADS names, 8.3, device and UNC paths, ASCII and non-ASCII case folding, root and empty-root edges): 0 misclassifications, no win32 result contains a forward slash. isWithinFolded has one caller (S7); the backup path does not use it. Fix and MC3a-MC3d simulated on the real run(): fix refuses (e1), (e2) with 0 invoker and 0 mkdtemp and scans (e3); MC3a scans (e1), (e2); MC3c refuses (e3) and the default case; MC3b and MC3d are caught only by the unit rows, as the plan states. Test placement under test:node is correct. Sweep: exactly 3 PR-2-added startsWith('..') lines; O-C3-1 and O-C3-2 are non-governed and fail-closed; 8 pre-existing main sites report-only (intentDecision.ts and Axiom2Enforcer.ts flagged for owner priority). Scope: one line, containment.ts stays 170; decision 9 and the quota failover unchanged. Owner dispositions P2-1 to P2-4 recorded as RECOMMENDED, PENDING EXPLICIT OWNER CONFIRMATION; alert #31 never called a false positive; #244 does not mention rate limiting (owner question). C4 evidence check is mechanically checkable. Checks at bea3ddab: plan lints rc 0 (plan_grep 18 WARNs identical to iteration 23), citation-parity rc 0, gate sidecars verify, verify-ledger post-anchor boundary 382 clean, ledger-fork rc 0, #1105 chain recomputes, publication boundary 724 with 0 findings in added files. Report-only: O-J1 (Node path.win32.relative Unicode fold behaviour verified on Node 24 only), O-J2 (folder-mounted volume spelling, pre-existing). Next: /qor-implement of iteration 24. Not claimed: implementation, CI, thread resolution, alert disposition, merge.
+
+---
+
+### Entry #1121: IMPLEMENT - plan-v610-463-pr2-embedded-consumption (iteration 24, C3); not sealed
+
+**Timestamp**: 2026-12-03T21:57:01Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 24, sha256 69f4b88832a9d7d3bbfd419d891fb1462259b93aba567e2fb9ff5b198e36ae7f)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-iter24-C3.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/implement.json`
+
+**Content Hash**: `04400cbfc5dc1bc6c9bea97051790e8219ad65fda00015aea30594780da996f6`
+**Previous Hash**: `3fbc6ab7e7d1ea3ff7e0fb59ac864b0014facb8cc2ac82513f0f34420af5c70c`
+**Chain Hash (Merkle seal)**: `d84cb72cc8ee4f63e7bae0611a1c8a30b340ca87695df79c6b70b97ccdaaf493`
+
+**Decision**: IMPLEMENT record for #463 PR-2 plan iteration 24 (audit PASS #1106), C3 only (Codex P1, component-aware isWithinFolded). Step 5.5: verdict_reconcile 0 findings; intent_lock LOCKED and VERIFIED (plan 69f4b888, audit 2ffca2e5, head b9f0b2ae). Commit 8029c39c (tests first): T2.18 (d) isWithinFolded matrix W1-W25 / P1-P13 built from the fixture root, (e1) (e2) TEMP at <ws>/..temp and <ws>/..temp/x refuse temp-inside-workspace with 0 invoker and 0 mkdtempSync calls (RC97), (e3) sibling scans; red on unchanged source: W7 W8 W9 W14 W16 W18 W20 W23, (e1), (e2). Commit 00df75f9: one line of containment.ts (170 lines, cap 170); green. Mutations MC3a-MC3d each fail their named rows (MC3c also fails the T2.18 parse-error case, disclosed); file restored byte-identical. Scratch reproduction at the head: ..temp, ..temp/x, ..foo, ..., '.. ' all refuse. test:node 1546 (1511 pass, 0 fail, 35 skipped); lint 0 errors; boundary 724, 0 added. Not a seal, merge or release.
+
+---
+
+### Entry #1122: SESSION SEAL - plan-v610-463-pr2-embedded-consumption (iteration 24), post-seal Codex containment amendment
+
+**Timestamp**: 2026-12-03T22:10:14Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Entry ID**: `le_6907df5145a5794c`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD ddfd6d188624dca6e46935630629b86b9a3c6ca5, against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 24, sha256 69f4b88832a9d7d3bbfd419d891fb1462259b93aba567e2fb9ff5b198e36ae7f; PLAN #1105; audit PASS L3 #1106; implement #1107; prior seal #1104 at a5de8d88)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2-iter24.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict PASS, sealed true; copy substantiate-iter10.json)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1, RV.1.2
+**Feature Inventory**: Total: 821 / verified: 781 / unverified: 0 / n/a: 40
+**Newly unverified**: none
+
+**Content Hash**: `bc7c2b0f5ad7f8a8e7ef66cd4ecd0a93423e0c083ef28c041e4e96f9f0143f5c`
+**Previous Hash**: `d84cb72cc8ee4f63e7bae0611a1c8a30b340ca87695df79c6b70b97ccdaaf493`
+**Chain Hash (Merkle seal)**: `5169f506b844e1548531f747ad12c6477b9bc148a9eae62dab1a18229c0141a8`
+
+**Decision**: SESSION SEAL for #463 PR-2 plan iteration 24 by a fresh-context independent Judge. git diff a5de8d88..ddfd6d18 changes exactly two files under FailSafe/: one line of containment.ts isWithinFolded (component-aware: rel is '', or not '..', not starting with '..' plus path.sep and not absolute; 170 lines) and the T2.18 (d), (e1)-(e3) additions in secretScannerOutput.test.cjs; no other source, no workflow, no scripts; publication block (decision 9) and quota failover (decision 20) unchanged. Red reproduced on the unchanged source: (d) W7 W8 W9 W14 W16 W18 W20 W23, (e1), (e2); green at 00df75f9. Judge mutations: MC3a 5 failures as red; MC3c (d) W3 W4 W5 W6 W15 W17 W22 W25, (e3), T2.18 first and parse-error cases; file restored byte-identical. Bypass reproduction at the head (TEMP at <ws>/..temp, ..temp/x, ..foo, ..., '.. '): all refuse temp-inside-workspace, 0 invoker calls, 0 mkdtemp. C4 evidence check for thread PRRT_kwDOQ-y_cs6-1TrF: PASS (T2.16 25/25, T2.17 30 + 1 EPERM skip, T2.21 write 72 + 16 and read 41 + 6 EPERM-only skips; backup written only by writePlannedBackup after planBackup and authorizeWrites skill-backup; backup path uses checkContained, never isWithinFolded). test:node 1546 (1511 pass, 0 fail, 35 skipped); compile 0; lint 0 errors; citation-parity rc 0; intent lock VERIFIED; verdict_reconcile 0 findings; #1104-#1107 recompute; governance-health 8/8; verify-ledger post-anchor boundary 382 clean; ledger-fork rc 0; boundary 724, 0 findings in added files; no owner identifier or local path in unpushed content or messages; origin/main ad94b9dd. Owner dispositions P2-1 to P2-4 RECOMMENDED, PENDING EXPLICIT OWNER CONFIRMATION; alert #31 not a false positive, not dismissed; #244 tracking question carried to MERGE-ADMISSION; owner notes O-J1, O-J2, intentDecision.ts:103, Axiom2Enforcer.ts:58/68. Not claimed: CI, thread resolution, alert disposition, merge, release.
+
+---
+
+### Entry #1123: PLAN - plan-v610-463-pr2-embedded-consumption (iteration 25), post-seal Codex re-review amendment and main integration step; not audited
+
+**Timestamp**: 2026-12-03T22:45:36Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 25, sha256 a08fd5f02627c195369be8cefdf4fa1510216be89eb35476d8a97385947d001b; supersedes iteration 24, 69f4b88832a9d7d3bbfd419d891fb1462259b93aba567e2fb9ff5b198e36ae7f, preserved byte-identically at `.failsafe/governance/evidence/issue-463/pr2-plan-iter24.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/plan.json` (copy `plan-iter26.json`, payload `iteration: 25`)
+
+**Content Hash**: `a08fd5f02627c195369be8cefdf4fa1510216be89eb35476d8a97385947d001b`
+**Previous Hash**: `5169f506b844e1548531f747ad12c6477b9bc148a9eae62dab1a18229c0141a8`
+**Chain Hash (Merkle seal)**: `4fd3e90fba4f171d6fbd258f4540546dd0094be0ce9c32e4ab09da5d42b64c74`
+
+**Decision**: PLAN iteration 25 for #463 PR-2 after the seal (#1108, seal commit f6936e44), answering two Codex P2 findings. C5 (comment 4792307700): insideAny in embeddedRuntime.ts read a workspace child whose name begins with two dots as outside; reproduced at f6936e44 (development mode: overrides under <ws>/..runtime, <ws>/..rt/x, <ws>/... and through a parent junction into <ws>/..rt accepted; inner, .hidden refused; sibling <ws>..rt accepted as control). O-C3-1 (iteration 24, report-only) is reclassified as a P2 security defect in the development/test-mode rail: the co-located manifest is no mitigation and the launchers reach the terminal PATH; Shadow Genome Failure Entry #409 and a capability_shortfall process event record the misclassification. Fix: one line, the containment.ts predicate (not '..', not '..' plus path.sep, not absolute); red-first T2.3 (t1)-(t5), mutations MA1, MA3 bitten, MA2, MA4 declared unbitten (fail-safe direction). O-C3-2 (legacyInstalls.ts:88) re-checked: read-only, fail-closed, report-only. C6 (comment 4792307708): with the host base deleted, restore planned and authorized but failed write-failed with 0 of 2 restored; reproduced at f6936e44. Fix: writeRestored creates the host base from the workspace root through makeDirs with the existing per-level levelRefusal (checkContained dir from the workspace root, then the file check scoped to the base), as the backup half already does (skillBackupPlan.ts:119); RestoreTarget gains baseRel; net 0 lines; the host base is not added to the authorized set (N40, LD16 precedent, rule R3; adding a directory would change WriteDestination semantics). Red-first T2.21 (hb1)-(hb5) in containmentMatrix.read.test.cjs; mutations MB1-MB3; fix and mutations simulated on a scratch copy of the compiled modules. C7: origin/main moved to 33d3d2f6 (#736, ledger through #1069); 9 conflicting files, one source overlap (no-bare-exec.test.cjs: #736 R1, PR-2 R2), no production overlap; ordering integrate first (merge, never rebase; f6936e44 stays an ancestor), re-chain branch-local META_LEDGER #1056 onward by +14 and SHADOW_GENOME #383-#409 by +4 after main, recorded in LEDGER-RECHAIN-R3.md, then the C5/C6 red-first work. RC68 rows and mutations extended; RC74, RC75 spelling corrected. Publication block (decision 9) and quota failover (decision 20) unchanged. Owner dispositions P2-1 to P2-4 and A5 RECOMMENDED, PENDING EXPLICIT OWNER CONFIRMATION. Lints rc 0 (plan_grep 18 WARNs identical to iteration 24); citation-parity rc 0. Next: independent /qor-audit of iteration 25. Not claimed: audit, implementation, merge of main, CI, thread resolution, alert disposition, merge.
+
+---
+
+### Entry #1124: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 25) VETO
+
+**Timestamp**: 2026-12-03T22:58:48Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 25, sha256 a08fd5f02627c195369be8cefdf4fa1510216be89eb35476d8a97385947d001b; PLAN #1109)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter25.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter25.json` (singleton `audit.json`; findings_categories specification-drift)
+
+**Content Hash**: `2e33006cf8c38572c8fab216bdcfcc461acdea2abff1dbcbd8c2df493c2b3e5d`
+**Previous Hash**: `4fd3e90fba4f171d6fbd258f4540546dd0094be0ce9c32e4ab09da5d42b64c74`
+**Chain Hash (Merkle seal)**: `9dc18f25745fd85bac3a6002646977052aa67de657c53bac188d99980576e3f4`
+
+**Decision**: GATE VETO for #463 PR-2 plan iteration 25 by a fresh-context independent Judge; one finding, records only. C5 reproduced at f6936e44 on the compiled tree (development mode: overrides under <ws>/..runtime, ..rt/x, ... and an upper-case spelling accepted; a junction into <ws>/..rt2 accepted on the realOutside rail; inner, .hidden refused; sibling accepted). The planned predicate is correct on win32 and posix shapes, strictly narrows the outside set (only refusals added), fixes both rails through the one function; production unaffected; no other PR-2 decision uses the old form (legacyInstalls.ts:88 read-only, fail-closed). Fix, MA2, MA3, MA4 simulated: MA1/MA3 bitten as stated; MA2/MA4 unbitten only add refusals and are acceptable as declared. C6 reproduced (write-failed, 0 of 3 restored on FX-B shape). Simulated fix: hb1 ok restored 3 with 3 evaluations; junction or file swapped in at the created base, junction planted after authorization, base file before planning, .CLAUDE case alias and junction to an inside folder all refuse with nothing written outside; MB2 proceeds, MB3 writes skills through the junction, as the plan states. Creating the host base is not a new unauthorized mutation class: it occurs inside R5 after every final destination is evaluated ALLOW, it is a derived intermediate under N40, R3 and LD13 M3, the backup half already creates top-level .failsafe this way (LD16), and the TOCTOU window equals the declared P2-4 residual. Tests red at f6936e44 and non-vacuous; caps feasible. C7: merge-tree confirms 9 conflicts and one source overlap (no-bare-exec.test.cjs), resolution keeps #736 R1 and PR-2 R2, merge-not-rebase and integrate-first ordering sound. VETO: step (iii) keeps re-appended Shadow Genome text unchanged and attributes that to precedent R2, but a1922f6b (issue-660 LEDGER-RECHAIN-R2.md) and this lane's rechain463-r2.py both remap cited ledger and Shadow Genome numbers in Shadow Genome entries; as written, 29 ledger citations and 2 SG cross-references would go stale, 12 of them naming main's #736 entries. Required: amend step (iii) only (one-pass remap of branch ledger numbers +14 and branch SG numbers +4, including in-body Failure Entry references; ledger text unchanged); no change to C5, C6, tests, dispositions, decision 9 or decision 20. Owner dispositions RECOMMENDED, PENDING EXPLICIT OWNER CONFIRMATION; alert #31 not a false positive. Checks at 2897c291: plan lints rc 0 (plan_grep 18 WARNs as iteration 24), citation-parity rc 0, gate sidecars verify, #1109 chain recomputes, verify-ledger post-anchor boundary 382 clean, ledger-fork rc 0, publication boundary 724 with 0 findings in added files. Shadow Genome Failure Entry #410. Not claimed: implementation, merge of main, CI, thread resolution, alert disposition, merge.
+
+---
+
+### Entry #1125: PLAN - plan-v610-463-pr2-embedded-consumption (iteration 26), C7 Shadow Genome re-chain rule corrected; not audited
+
+**Timestamp**: 2026-12-03T23:01:43Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 26, sha256 f56826391c8a78e62dedaa790ff89f558ef0b63b9024dd18ef06feeb198881bc; supersedes iteration 25, a08fd5f02627c195369be8cefdf4fa1510216be89eb35476d8a97385947d001b, preserved byte-identically at `.failsafe/governance/evidence/issue-463/pr2-plan-iter25.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/plan.json` (copy `plan-iter27.json`, payload `iteration: 26`)
+
+**Content Hash**: `f56826391c8a78e62dedaa790ff89f558ef0b63b9024dd18ef06feeb198881bc`
+**Previous Hash**: `9dc18f25745fd85bac3a6002646977052aa67de657c53bac188d99980576e3f4`
+**Chain Hash (Merkle seal)**: `e6af31eb8c3ecfbdffc8096f70b4d66ac16f1014138bcd328ff2fb7bad604881`
+
+**Decision**: PLAN iteration 26 for #463 PR-2, answering the iteration-25 VETO (Entry #1110, Shadow Genome #410), V1 only (records). C7 step (iii) now remaps, in one pass, every cited branch-local ledger number (+14, #1056 through the last branch-local entry, #1110 and later) and every cited branch-local Shadow Genome number (+4, SG #N and in-body Failure Entry #N, #383 through the last branch-local Failure Entry, #410 and later) inside the re-appended Shadow Genome entries, as rechain463-r2.py and the issue-660 round (a1922f6b) did; SG #381 and main's numbers stay unchanged; META_LEDGER Target and Decision text stays unchanged; LEDGER-RECHAIN-R3.md states both rules and lists every remapped citation; the wrong "(precedent R2)" attribution is removed. Ranges include #1110, #1111 and Failure Entry #410. No change to C5, C6, their tests or mutations, LDs, RC lines, owner dispositions (P2-1 to P2-4 and A5 RECOMMENDED, PENDING EXPLICIT OWNER CONFIRMATION), decision 9 or decision 20. Lints rc 0 (plan_grep 18 WARNs identical to iteration 25); citation-parity rc 0. Next: independent /qor-audit of iteration 26. Not claimed: audit, implementation, merge of main, CI, thread resolution, alert disposition, merge.
+
+---
+
+### Entry #1126: GATE TRIBUNAL - plan-v610-463-pr2-embedded-consumption (iteration 26) PASS
+
+**Timestamp**: 2026-12-03T23:04:33Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 26, sha256 f56826391c8a78e62dedaa790ff89f558ef0b63b9024dd18ef06feeb198881bc; PLAN #1111; answers VETO #1110)
+**Report**: `.failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter26.md` (Content Hash = SHA256, LF-normalized; copied to `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/audit-iter26.json` (singleton `audit.json`)
+
+**Content Hash**: `514312496bb609f032abea6fc74e9d354d906e28ef4e0e039d4c24428230f792`
+**Previous Hash**: `e6af31eb8c3ecfbdffc8096f70b4d66ac16f1014138bcd328ff2fb7bad604881`
+**Chain Hash (Merkle seal)**: `086af80dd59b3f02756cc76124dd207835cdcef36b818f0fef75a7006b9cc2f0`
+
+**Decision**: GATE PASS for #463 PR-2 plan iteration 26 by an independent Judge. The diff from iteration 25 is exactly the iteration number, the rewritten C7 step (iii) and one iteration-history paragraph (the remainder of the plan is byte-identical; no FailSafe/, workflow or Shadow Genome change). Step (iii) now matches rechain463-r2.py and a1922f6b: re-appended Shadow Genome entries change header number, branch-local ledger citations (+14) and branch-local SG citations (SG #N and in-body Failure Entry #N, +4) in one pass from old numbers; SG #381 and main's numbers untouched; ledger Target and Decision text unchanged. Ranges are open to the last branch-local entries (#1110-#1112 named, SG #410 named). Read-only dry run of the rule on Failure Entries #383-#410: 30 ledger citations (12 in #1056-#1069) and 2 SG cross-references remapped, no double shift (ranges disjoint). C5, C6, LDs, RC lines, mutations, owner dispositions (RECOMMENDED, PENDING EXPLICIT OWNER CONFIRMATION; alert #31 not a false positive), decision 9 and decision 20 unchanged; iteration-25 findings on C5/C6 stand. Checks at d7670500: plan lints rc 0 (plan_grep 18 WARNs), citation-parity rc 0, gate sidecars verify, #1111 chain recomputes, verify-ledger post-anchor boundary 382 clean, ledger-fork rc 0, publication boundary 724 with 0 findings in added files. Next: /qor-implement of iteration 26. Not claimed: implementation, merge of main, CI, thread resolution, alert disposition, merge.
+
+---
+
+### Entry #1127: IMPLEMENT - plan-v610-463-pr2-embedded-consumption (iteration 26, C5, C6, C7); not sealed
+
+**Timestamp**: 2026-12-03T23:39:31Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 26, sha256 f56826391c8a78e62dedaa790ff89f558ef0b63b9024dd18ef06feeb198881bc)
+**Report**: `.failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-iter26.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/implement.json`
+
+**Content Hash**: `d036110d844ffba5cc0ebc752a74f88dde9bf711558e353f50db0272841cbcdb`
+**Previous Hash**: `086af80dd59b3f02756cc76124dd207835cdcef36b818f0fef75a7006b9cc2f0`
+**Chain Hash (Merkle seal)**: `e0f0d72af5ca04a98df39618f180c3c4e406b40cfd32c64c3b8cae5d33b54962`
+
+**Decision**: IMPLEMENT record for #463 PR-2 plan iteration 26 (audit PASS, recorded as #1112, re-chained to #1126). Step 5.5: governance-health 8/8; verdict_reconcile 0 findings; intent_lock LOCKED and VERIFIED (plan f5682639, audit 51431249, head bb318f9b; VERIFIED again after the merge and at the records head). C7: origin/main confirmed at 33d3d2f6; merge 67646eea (no rebase; f6936e44 and bb318f9b are ancestors); the 9 planned conflicts were resolved per step (ii). no-bare-exec keeps #736 R1 (ps only) and PR-2 R2 (embeddedArgv). voice-pack.md and acp-devin.md take main's text with the bootstrapServers.ts and main.ts citations recomputed. Re-chain per step (iii): ledger #1056-#1112 -> #1070-#1126 from main's #1069 seal 4cc9e101 (only headers, Previous and Chain change; #1126 chain 086af80d); Shadow Genome #383-#410 -> #387-#414 with 32 citations remapped in one pass (30 ledger, 12 citing #1056-#1069; SG #393 -> #397; Failure Entry #405 -> #409), matching the auditor's dry run; LEDGER-RECHAIN-R3.md and rechain463-r3.py. Validated at the merge: verify-ledger post-anchor clean, ledger-fork rc 0 (1144 entries), compile, lint 0 errors, test:node 1603/0 fail, citation-parity, FX1003 91/91, strict doc_integrity, boundary 724 unchanged; decision 9 block and decision 20 untouched. Disclosed merge consequences: main's FX1025-FX1026 renumbered FX1030-FX1031 (FX940; PR-2's claims older); INTEGRATION_PORTFOLIO scan-2-files 5; status-document citations remapped as in round 2. C5: 50e8b775 T2.3 (t1)-(t5) red ((t1)-(t3) and (t5) resolve, (t4) passes); ce992d53 embeddedRuntime.ts:46 component-aware predicate, green 9/9; MA1 fails (t1)-(t3) and (t5); MA3 fails (t4) plus the existing runtime-link row; MA2 and MA4 unbitten (declared). C6: 0c0da05f T2.21 (hb1)-(hb5) red ((hb1)-(hb3) write-failed; hb4 and hb5 pass); fa62a941 skillBackups.ts baseRel with makeDirs from the workspace root, net zero, :149/:153 unmoved, green 47 pass 7 skip; MB1 fails hb1-hb3, MB2 fails hb2 and hb3, MB3 fails hb2 and hb3. Sources were restored byte-identically after each mutation. Full test:node 1610 (1572 pass, 0 fail, 38 skipped); lint 0 errors; boundary 724, 0 added. Owner dispositions are unchanged. Not pushed, sealed, merged or released.
+
+---
+
+### Entry #1128: SESSION SEAL - plan-v610-463-pr2-embedded-consumption (iteration 26), main 33d3d2f6 merge and re-chain round 3, C5 insideAny, C6 restore host base
+
+**Timestamp**: 2026-12-04T00:08:44Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Entry ID**: `1aa511b9ed81`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD 871edf5b369d086cfc4ca003d580bf97e9238ede, against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 26, sha256 f56826391c8a78e62dedaa790ff89f558ef0b63b9024dd18ef06feeb198881bc; audit PASS L3 #1126 (recorded #1112); implement #1127; prior seal #1122 (recorded #1108) at f6936e44)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2-iter26.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict PASS, sealed true; copy substantiate-iter11.json)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1, RV.1.2
+**Feature Inventory**: Total: 823 / verified: 783 / unverified: 0 / n/a: 40
+**Newly unverified**: none
+
+**Content Hash**: `7e0b8bbd2998ef809b4b30441d73abd2c7baa2d900a6795a38e15dbdba160872`
+**Previous Hash**: `e0f0d72af5ca04a98df39618f180c3c4e406b40cfd32c64c3b8cae5d33b54962`
+**Chain Hash (Merkle seal)**: `cb8e27dbef674430f69635e1fcb69b5878eeaa1113b4d72096c9a0f0a0af3362`
+
+**Decision**: SESSION SEAL for #463 PR-2 plan iteration 26 by a fresh-context independent Judge. C7: 67646eea is a true merge of main 33d3d2f6; f6936e44 is an ancestor; merge-tree reproduces exactly the 9 planned conflicts; no-bare-exec keeps #736 R1 and PR-2 R2; FX1003 91/91, citation-parity rc 0, strict doc_integrity PASS; decision 9 block and decision 20 unchanged. Re-chain round 3 recomputed by the Judge: main's ledger and Shadow Genome are byte prefixes; 57 entries #1056-#1112 -> #1070-#1126 recompute from main's #1069 seal to 086af80d; 28 Failure Entries #383-#410 -> #387-#414 with 32 remapped citations (30 ledger, 12 citing #1056-#1069, 2 Shadow Genome); masked diffs identical; R3 table complete. Deviations: D1 upheld (FX941/Entry #605 precedent: the older unmerged claim keeps the id, main's newer #736 rows renumbered FX1030-FX1031, sealed history untouched); D2-D5 accepted. C5 and C6 red/green reproduced; MA1, MA3 and MB3 re-run by the Judge; sources restored byte-identically. At HEAD: compile 0; lint 0 errors 148 warnings; test:node 1610 tests 1572 pass 0 fail 38 skipped; vscode-test 6363 passing 0 failing 35 pending; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health 8/8; intent lock VERIFIED; verdict_reconcile 0. Publication boundary: main 698, HEAD 724, per file equal to f6936e44; no owner identifier or local path in any unpushed commit. Owner items P2-1 to P2-4 and A5 remain RECOMMENDED, PENDING EXPLICIT OWNER CONFIRMATION; alert #31 is not a false positive. Not claimed: exact-head CI, thread resolution, alert dismissal, merge, release, signing.
+
+---

@@ -16,10 +16,11 @@
  * adjacent to the tracker-as-governance-projection (FX862).
  *
  * Pure functions are deterministic + unit-tested; the live loader's Python call is
- * an injected `RunCommand` (no real subprocess in tests) and OFF by default.
+ * the activation's `EmbeddedSpawner` (#463 PR-2; tests pass a fake) and OFF by default.
  */
 
-import type { RunCommand } from './PythonInterpreterResolver';
+import { embeddedArgv } from './embeddedRuntime';
+import { spawnerUnavailable, type EmbeddedSpawner } from './embeddedRun';
 
 /** #213: a failure node's learning-maturity annotation (derive_maturity_stage). */
 export interface GenomeMaturity { stage: string; [k: string]: unknown }
@@ -121,16 +122,13 @@ export function governanceSubgraph(g: GenomeGraph): GenomeGraph {
   return { nodes, edges };
 }
 
-export interface ShadowGenomeOptions {
-  /** Injected Python runner (tests pass a stub — no real subprocess). */
-  run: RunCommand;
-  /** Resolved Python interpreter command (via PythonInterpreterResolver). */
-  python: string;
-  /** Genome event store; defaults to the qor-logic convention. */
-  genomePath?: string;
-  /** OFF by default — only `true` runs the subprocess. */
-  enabled?: boolean;
-}
+/**
+ * #463 PR-2 (LD2, V18): only an enabled call carries a spawner; a disabled call
+ * never spawns, so it needs none. OFF by default.
+ */
+export type ShadowGenomeOptions =
+  | { enabled: true; spawner: EmbeddedSpawner; genomePath?: string }
+  | { enabled?: false; genomePath?: string };
 
 export interface ShadowGenomeResult {
   ok: boolean;
@@ -153,12 +151,15 @@ const EXPORT_SNIPPET =
  */
 export async function loadShadowGenome(opts: ShadowGenomeOptions): Promise<ShadowGenomeResult> {
   if (opts.enabled !== true) return { ok: true, localOnly: true };
+  const unavailable = spawnerUnavailable(opts.spawner);
+  if (unavailable || !opts.spawner.runtime) {
+    return { ok: false, error: `embedded-runtime-unavailable:${unavailable ?? 'embedded-runtime-unresolved'}` };
+  }
   const genomePath = opts.genomePath || '.qor/genome.jsonl';
   try {
-    // -P (LD11): never import qor from the cwd. -P needs Python 3.11, and opts.python does not come from
-    // the resolver that enforces it; harmless while the route passes enabled: false. Enabling it must
-    // take the interpreter from the resolver.
-    const res = await opts.run(opts.python, ['-P', '-c', EXPORT_SNIPPET, genomePath]);
+    // -I -B (LD2): the embedded interpreter never imports qor from the cwd.
+    const [command, ...args] = embeddedArgv(opts.spawner.runtime, ['-c', EXPORT_SNIPPET, genomePath]);
+    const res = await opts.spawner.run(command, args, { timeoutMs: 60_000 });
     if (res.code !== 0) {
       return { ok: false, error: 'shadow_genome_graph unavailable (non-zero exit — is qor-logic installed and a genome present?).' };
     }

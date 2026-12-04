@@ -271,13 +271,13 @@ suite('Command state mutations (setGovernanceMode, createIntent)', () => {
   });
 
   test('FX003 failsafe.bootstrap — handler resolves cleanly', async function () {
-    // bootstrap probes qor-logic and scaffolds the workspace, which can take 30s+
-    // on a clean test workspace. Increase timeout.
+    // bootstrap verifies the embedded runtime and scaffolds the workspace, which can
+    // take 30s+ on a clean test workspace. Increase timeout.
     this.timeout(120000);
-    // #463: with the frozen package absent, interactive bootstrap asks the operator
-    // for the verified local wheel (a native file picker) and modally confirms skill
-    // installs. An unattended host cannot answer either, so model the operator
-    // declining both: the command must still resolve and must install nothing.
+    // #463 PR-2: bootstrap reports the embedded-runtime step and never opens a file
+    // picker; skill installs still need a modal confirmation, which an unattended
+    // host cannot answer, so model the operator declining: the command must still
+    // resolve and must install nothing.
     const win = vscode.window as unknown as Record<string, unknown>;
     const originals = { showOpenDialog: win.showOpenDialog, showWarningMessage: win.showWarningMessage };
     let pickerOpened = 0;
@@ -289,7 +289,7 @@ suite('Command state mutations (setGovernanceMode, createIntent)', () => {
       win.showOpenDialog = originals.showOpenDialog;
       win.showWarningMessage = originals.showWarningMessage;
     }
-    assert.ok(pickerOpened <= 1, 'at most one wheel picker per bootstrap');
+    assert.equal(pickerOpened, 0, 'bootstrap never opens a file picker');
     const root = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
     if (root) {
       for (const host of ['.claude', '.codex']) {

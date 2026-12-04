@@ -5,7 +5,7 @@
  * the receipt and its on-disk file count.
  */
 import type { QorLogicHost } from './hostLayouts';
-import type { InstallerRunResult, OutputChannelLike } from './QorLogicPackageInstaller';
+import type { InstallerRunResult, OutputChannelLike } from './qorRunTypes';
 
 const INSTALLED = /^Installed ([1-9][0-9]{0,5}) files to (claude|codex|kilo-code|gemini)$/;
 const MAX_RECEIPT_FILES = 2048;

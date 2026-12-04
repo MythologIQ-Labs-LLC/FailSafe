@@ -82,16 +82,10 @@ function fakeBus() {
   };
 }
 
-function fakeConfig() {
-  return { get: () => undefined };
-}
-
-// Fake RunCommand that pretends Python is missing — resolver returns ok=false
-// and every QorScriptInvoker.invoke yields a spawn-error result. The runner
-// still completes; modules return ok=false with empty findings.
-async function fakeRun(_cmd, _args) {
-  return { stdout: '', stderr: 'not found', code: 127 };
-}
+// #463 PR-2: a fake EmbeddedSpawner with no verified runtime; spawnerUnavailable refuses every invoke.
+const { fakeSpawner: makeSpawner } = require(path.resolve(__dirname, '..', '..', '..', 'out', 'test', 'qorlogic', 'fakeEmbeddedSpawner.js'));
+const spawnCalls = [];
+function fakeSpawner() { const f = makeSpawner(undefined, { unavailable: true }); spawnCalls.push(f.calls); return f.spawner; }
 
 describe('failsafe.substrate.run command (FX715)', () => {
   beforeEach(() => {
@@ -105,7 +99,7 @@ describe('failsafe.substrate.run command (FX715)', () => {
   });
 
   it('registers the failsafe.substrate.run command and pushes disposables onto context.subscriptions', () => {
-    registerSubstrateCommand(mkContext(), fakeBus(), fakeConfig(), fakeRun);
+    registerSubstrateCommand(mkContext(), fakeBus(), fakeSpawner());
     assert.equal(registeredCommand, 'failsafe.substrate.run');
     assert.ok(typeof registeredHandler === 'function');
     // Output channel + command disposable both pushed.
@@ -115,7 +109,7 @@ describe('failsafe.substrate.run command (FX715)', () => {
   it('handler with no workspace open → shows warning, does not run modules', async () => {
     workspaceFolders = [];
     const bus = fakeBus();
-    registerSubstrateCommand(mkContext(), bus, fakeConfig(), fakeRun);
+    registerSubstrateCommand(mkContext(), bus, fakeSpawner());
     await registeredHandler();
     assert.equal(warnMessages.length, 1);
     assert.match(warnMessages[0], /no workspace folder/i);
@@ -127,7 +121,7 @@ describe('failsafe.substrate.run command (FX715)', () => {
     workspaceFolders = [{ uri: { fsPath: tmp } }];
     const bus = fakeBus();
     try {
-      registerSubstrateCommand(mkContext(), bus, fakeConfig(), fakeRun);
+      registerSubstrateCommand(mkContext(), bus, fakeSpawner());
       await registeredHandler();
       // Output channel got the start + complete lines + per-module summary.
       assert.ok(outputChannelLines.some((l) => /starting manual run/.test(l)), 'starting line missing');
@@ -135,6 +129,8 @@ describe('failsafe.substrate.run command (FX715)', () => {
       assert.ok(outputChannelLines.some((l) => /secret_scanner/.test(l)), 'secret_scanner line missing');
       assert.ok(outputChannelLines.some((l) => /feature_index_verify/.test(l)), 'feature_index_verify line missing');
       assert.ok(outputChannelLines.some((l) => /model_pinning_lint/.test(l)), 'model_pinning_lint line missing');
+      for (const mod of ['secret_scanner', 'model_pinning_lint']) assert.ok(outputChannelLines.some((l) => l.includes(mod) && l.includes('embedded-runtime-unavailable:embedded-runtime-missing')), `${mod} marker`);
+      assert.equal(spawnCalls.flat().length, 0, 'nothing spawned');
       // Exactly one transparency event emitted.
       assert.equal(bus.calls.length, 1);
       assert.equal(bus.calls[0][0], 'substrate.run.complete');
@@ -147,7 +143,7 @@ describe('failsafe.substrate.run command (FX715)', () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'failsafe-substrate-cmd-info-'));
     workspaceFolders = [{ uri: { fsPath: tmp } }];
     try {
-      registerSubstrateCommand(mkContext(), fakeBus(), fakeConfig(), fakeRun);
+      registerSubstrateCommand(mkContext(), fakeBus(), fakeSpawner());
       await registeredHandler();
       assert.equal(infoMessages.length, 1);
       assert.match(infoMessages[0], /FailSafe Substrate:.*finding/i);
@@ -199,7 +195,7 @@ describe('failsafe.substrate.run seal auto-hook (B-SUBSTRATE-3, #233 adapter mig
     workspaceFolders = [{ uri: { fsPath: tmp } }];
     const bus = fakeMutationBus();
     try {
-      registerSubstrateCommand(mkContext(), fakeBus(), fakeConfig(), fakeRun, bus);
+      registerSubstrateCommand(mkContext(), fakeBus(), fakeSpawner(), bus);
       assert.equal(bus.watchers.length, 0, 'unavailable ledger wires no watcher');
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
@@ -212,7 +208,7 @@ describe('failsafe.substrate.run seal auto-hook (B-SUBSTRATE-3, #233 adapter mig
     workspaceFolders = [{ uri: { fsPath: tmp } }];
     const bus = fakeMutationBus();
     try {
-      registerSubstrateCommand(mkContext(), fakeBus(), fakeConfig(), fakeRun, bus);
+      registerSubstrateCommand(mkContext(), fakeBus(), fakeSpawner(), bus);
       assert.equal(bus.watchers.length, 1, 'watcher registered for an available ledger');
 
       // Re-firing on the SAME (seeded) content must not fire — it's the
@@ -235,7 +231,7 @@ describe('failsafe.substrate.run seal auto-hook (B-SUBSTRATE-3, #233 adapter mig
     workspaceFolders = [{ uri: { fsPath: tmp } }];
     const bus = fakeMutationBus();
     try {
-      registerSubstrateCommand(mkContext(), fakeBus(), fakeConfig(), fakeRun, bus);
+      registerSubstrateCommand(mkContext(), fakeBus(), fakeSpawner(), bus);
       assert.equal(bus.watchers.length, 1);
 
       // Corrupt the ledger to something with no `### Entry #N:` headers at all

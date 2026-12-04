@@ -62,7 +62,7 @@ Test depth lists the depth labels of the contract's proving tests; `none` means 
 | [agent-config-injection](integrations/agent-config-injection.md) | Write one removable FailSafe governance block into each agent's instruction file | verified-shipped, shipped-inert | no | unit | COMPLETE | 2 |
 | [shield-receipts](integrations/shield-receipts.md) | Bind a SHIELD PASS check to the verified Seal commit of a Qor session | shipped-inert, proposed | no | unit | COMPLETE | 2 |
 | [agent-audit](integrations/agent-audit.md) | Flag risky MCP auto-approve, remote and shell posture in agent configs | verified-shipped, proposed | no | unit | COMPLETE | 2 |
-| [qor-logic-consumer](integrations/qor-logic-consumer.md) | Install the frozen qor-logic 0.176.1 offline from an operator-approved, hash-verified wheel and read its artifacts with explicit states | verified-shipped, main-unreleased | no | unit | MAINTAIN | 2 |
+| [qor-logic-consumer](integrations/qor-logic-consumer.md) | Run the frozen qor-logic 0.176.1 only through the verified runtime bundled with FailSafe, back up skills before installing, and read its artifacts with explicit states | verified-shipped, main-unreleased | no | unit | MAINTAIN | 2 |
 | [dependency-admission-lint](integrations/dependency-admission-lint.md) | Warn on freshly published npm dependency versions | verified-shipped, proposed | yes | unit | COMPLETE | 2 |
 | [voice-pack](integrations/voice-pack.md) | Install a verified local speech pack on request, outside the base VSIX | verified-shipped, shipped-unverified | yes | unit | MAINTAIN | 2 |
 | [continue](integrations/continue.md) | Run Continue headless and review its change before it lands; on main fail-closed (#475): no process starts without OS-enforced containment | shipped-inert, main-unreleased, proposed | no | none | MAINTAIN | 2 |
@@ -98,7 +98,7 @@ Priority 1 is where a customer is exposed today (data leaves the machine without
 13. **agent-config-injection**: the injected text overstates enforcement (B256); the remove and bulk paths have no caller.
 14. **shield-receipts**: a credibility asset whose every path is unreachable (B216; the damaged ledger, #467, blocks it).
 15. **agent-audit**: reads five workspace-relative files only, so a clean result says little.
-16. **qor-logic-consumer**: hardened and tested; on main (#463) it installs only the hash-pinned 0.176.1 wheel offline after operator approval, and conformance with 0.176.1 is not attested (the tested-against version is still 0.169.0).
+16. **qor-logic-consumer**: hardened and tested; on main (#463 PR-2) it runs only the verified embedded 0.176.1 runtime, with no user Python or pip, and conformance with 0.176.1 is not attested (the tested-against version is still 0.169.0).
 17. **dependency-admission-lint**: dependency names go to a third party on every seal, with no switch.
 18. **voice-pack**: works with stubbed downloads; the old organization slug was fixed in #538 (F07, B261), and no voice-pack release is published yet (B287).
 19. **continue** and **aider**: built and unit-tested in v6.0.8; on main both commands are fail-closed (#475) and start no process, because no OS-enforced containment exists and a git worktree is not a process sandbox; no test runs the real CLIs, and Aider has no tool allowlist.
@@ -144,7 +144,7 @@ Computed by the check on every run; it fails when a number here differs from the
 |---|---|
 | `scan-1-files` | 54 |
 | `scan-1-call-sites` | 104 |
-| `scan-2-files` | 6 |
+| `scan-2-files` | 5 |
 | `browser-files` | 39 |
 | `browser-targets` | 87 |
 | `loopback-targets` | 1 |
@@ -200,7 +200,7 @@ The plan's known facts (LD3), each checked against main rather than assumed. `Ki
 | F13 | The Open Design client gate blocks only destructive tools | behaviour | not-reproduced | The gate refuses every tool that is not allowlisted, and refuses create_artifact on every path `FailSafe/extension/src/integrations/open-design/OpenDesignMcpClient.ts:77-78` (`TOOL_NOT_ALLOWLISTED`) `FailSafe/extension/src/integrations/open-design/OpenDesignMcpClient.ts:119-121` (`if (OpenDesignMcpAllowlist.isL3GatedWrite(name)) {`) | - |
 | F14 | The FailSafe MCP server is reachable by no MCP client (in-process stdio only) | defect | confirmed | `FailSafe/extension/src/mcp/FailSafeServer.ts:171-173` (`this.transport = new StdioServerTransport();`) `docs/BACKLOG.md:554` (`FailSafeServer is in-process-only today`) | [B209] |
 | F15 | The mcp-install route had no server-side confirmation (fixed on main by #538: it now writes only after a modal VS Code confirmation of the server-side entry) | defect | confirmed | `FailSafe/extension/src/roadmap/routes/McpRoute.ts:46-47` (`if (!approved) return;`) `FailSafe/extension/src/roadmap/routes/McpRoute.ts:61` (`fs.writeFileSync(cfgPath, merged.text);`) | [B267] |
-| F16 | The agt-install route had no server-side confirmation; it opens a terminal and pre-fills the command and does not run it (fixed on main by #538: the terminal opens only after a modal VS Code confirmation) | defect | confirmed | `FailSafe/extension/src/roadmap/routes/AgtRoute.ts:75-81` (`deps.runInTerminal(`) `FailSafe/extension/src/extension/bootstrapServers.ts:197-199` (`terminal.sendText(command, false);`) | [B268] |
+| F16 | The agt-install route had no server-side confirmation; it opens a terminal and pre-fills the command and does not run it (fixed on main by #538: the terminal opens only after a modal VS Code confirmation) | defect | confirmed | `FailSafe/extension/src/roadmap/routes/AgtRoute.ts:75-81` (`deps.runInTerminal(`) `FailSafe/extension/src/extension/bootstrapServers.ts:191-193` (`terminal.sendText(command, false);`) | [B268] |
 | F17 | The bicameral-install route had no server-side confirmation (fixed on main by #538: pip and setup run only after a modal VS Code confirmation, and the route is rate limited) | defect | confirmed | `FailSafe/extension/src/roadmap/routes/bicameralLifecycleRoutes.ts:59-65` (`app.post("/api/actions/bicameral-install"`) `FailSafe/extension/src/integrations/bicameral/install-handler.ts:107-111` (`args: ['install', BICAMERAL_PIP_SPEC],`) | [B269] |
 | F18 | The governed commit uses the GitHub token without checking `integrations.github.enabled` | defect | confirmed | `FailSafe/extension/src/integrations/credentials/credentialGates.ts:90-91` (`export function governedCommitConnection(`) `FailSafe/extension/src/extension/bootstrapServers.ts:81` (`governedCommitPrStep(governedCommitConnection(credentials.creds, credentials.endpoints, credentials.ui)`) `FailSafe/extension/src/extension/governedCommit.ts:128-132` (`!deps.token.trim()`) | [B270] |
 | F19 | The adapter base URL is not validated | defect | confirmed | `FailSafe/extension/src/roadmap/routes/AdapterRoute.ts:209-216` (`await deps.adapterService.saveConfig(config);`) `FailSafe/extension/src/roadmap/routes/SreApiRoute.ts:22` (`const baseUrl = adapterBaseUrl`) `FailSafe/extension/src/roadmap/routes/templates/SreTemplate.ts:8` (`/sre/snapshot`) | [B271] |
