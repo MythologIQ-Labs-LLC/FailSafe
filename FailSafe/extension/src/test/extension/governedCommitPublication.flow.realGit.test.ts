@@ -8,7 +8,7 @@ import { runGovernedCommitFlow, type GovernedFlowDeps } from '../../extension/go
 import { snapshotExactSelection } from '../../extension/governedCommitSelection';
 import type { GitHubPostFn } from '../../integrations/github-checks/github-checks-client';
 import {
-  commitFile, createFixture, githubShimRunner, mustGit, remoteRefs, removeFixture, runner, scopeFor,
+  commitFile, createFixture, githubShimRunner, mustGit, remoteRefs, removeFixture, runGit, runner, scopeFor,
   setupGitEnv, teardownGitEnv, type PublicationFixture,
 } from '../shared/publicationGitFixture';
 import {
@@ -64,8 +64,11 @@ suite('#723 governed commit publication through the flow (real Git)', () => {
     const run = await runFlow(false);
     assert.equal(run.result.step, 'declined');
     assert.deepEqual(preConsentViolations(run.preConsent), []);
+    // LD16: the filemode read always runs here (status lists a.md); the cached-mode lookup runs
+    // only when this fixture's Git reports core.filemode false (audit #1087 N3: not the platform).
+    const filemodeOff = runGit(fx.work, ['config', '--type=bool', '--get', 'core.filemode']).stdout.trim() === 'false';
     const expected = PRE_CONSENT_PREFIXES.filter(prefix => prefix[0] !== 'ls-files' ||
-      (process.platform === 'win32' && prefix[1] === '--stage'));
+      (filemodeOff && prefix[1] === '--stage'));
     const drivers = namedDrivers(run.preConsent);
     for (const prefix of expected) {
       const used = run.preConsent.some(call => matchesPrefix(prefix, stripHarmless(call.args, drivers) ?? []));
@@ -154,8 +157,14 @@ suite('#723 governed commit publication through the flow (real Git)', () => {
       ['e', [config(''), { args: ['remote', 'show', 'origin'], stdout: '' }]],
       // (f) LD14: a status that can enter a submodule (no --ignore-submodules=all) is off the allowlist.
       ['f', [config(''), { args: ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--', ':(literal)a/'], stdout: '' }]],
+      // (g), (h) LD15: an index reader without the exact core.fsmonitor=false pair is a violation.
+      ['g', [config(''), { args: ['ls-files', '--stage', '-z', '--', ':(literal)a.md'], stdout: '' }]],
+      ['h', [config('filter.evil.clean\0'), { args: ['-c', 'filter.evil.clean=', ...status], stdout: '' }]],
     ];
     for (const [label, log] of cases) assert.equal(preConsentViolations(log).length, 1, label);
+    const guard = ['--no-optional-locks', '-c', 'core.fsmonitor=false'];
+    const filemodeRead = { args: [...guard, 'config', '--type=bool', '--get', 'core.filemode'], stdout: 'true\n' };
+    assert.deepEqual(preConsentViolations([config(''), filemodeRead]), [], 'i');
     const run = await runFlow(false);
     assert.ok(run.preConsent.length > 0);
     assert.deepEqual(preConsentViolations(run.preConsent), []);

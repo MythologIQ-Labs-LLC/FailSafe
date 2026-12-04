@@ -7,6 +7,8 @@
  * `config -z --name-only --get-regexp ^filter\.` named). Test-only.
  * The status prefix requires `--ignore-submodules=all` (LD14), so a pre-consent
  * status that could enter a submodule and run its own filters is a violation.
+ * Every index reader (`status`, `ls-files` in either form) must also carry the
+ * exact `-c core.fsmonitor=false` pair among its leading options (LD15).
  */
 import type { GitRunner } from '../../extension/governedCommit';
 
@@ -38,7 +40,11 @@ export const PRE_CONSENT_PREFIXES: ReadonlyArray<ReadonlyArray<string>> = [
   ['rev-parse', '--verify', '--quiet', 'refs/remotes/origin/*'],
   ['rev-parse', '--verify', '--quiet', 'HEAD'],
   ['rev-parse', '--verify', '--quiet', 'refs/heads/*'],
+  ['config', '--type=bool', '--get', 'core.filemode'],
 ];
+
+/** Commands that read the index and can therefore start a configured fsmonitor hook. */
+const INDEX_READERS = new Set(['status', 'ls-files']);
 
 function tokenMatches(pattern: string, actual: string | undefined): boolean {
   if (actual === undefined) return false;
@@ -75,11 +81,19 @@ export function stripHarmless(args: string[], drivers: Set<string>): string[] | 
   return args.slice(index);
 }
 
+/** True when an index reader's stripped leading options lack the exact fsmonitor pair (LD15). */
+function lacksFsmonitorGuard(args: string[], stripped: string[]): boolean {
+  if (!INDEX_READERS.has(stripped[0])) return false;
+  const leading = args.slice(0, args.length - stripped.length);
+  return !leading.some((token, index) => token === '-c' && leading[index + 1] === 'core.fsmonitor=false');
+}
+
 /** Every recorded pre-consent argv that is not on the allowlist (empty means none). */
 export function preConsentViolations(log: RecordedCall[]): string[] {
   const drivers = namedDrivers(log);
   return log.filter(entry => {
     const stripped = stripHarmless(entry.args, drivers);
-    return stripped === null || !PRE_CONSENT_PREFIXES.some(prefix => matchesPrefix(prefix, stripped));
+    return stripped === null || lacksFsmonitorGuard(entry.args, stripped) ||
+      !PRE_CONSENT_PREFIXES.some(prefix => matchesPrefix(prefix, stripped));
   }).map(entry => entry.args.join(' '));
 }
