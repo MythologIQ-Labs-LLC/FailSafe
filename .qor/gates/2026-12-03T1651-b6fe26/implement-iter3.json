@@ -1,0 +1,41 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-03T1651-b6fe26",
+  "ts": "2026-12-04T01:06:02Z",
+  "files_touched": [
+    "FailSafe/extension/src/extension/governedCommitSelection.ts",
+    "FailSafe/extension/src/extension/governedCommitSelectionFiles.ts",
+    "FailSafe/extension/src/test/extension/governedCommitManifestMode.realGit.test.ts",
+    "FailSafe/extension/src/test/extension/governedCommitPublication.flow.realGit.test.ts",
+    "FailSafe/extension/src/test/shared/preConsentAllowlist.ts",
+    "docs/architecture/integrations/governed-commit-pr.md",
+    "docs/FEATURE_INDEX.md"
+  ],
+  "commits": [
+    "3744a3ac",
+    "6c6243f1",
+    "7ae8fcf9",
+    "0bd36f2e"
+  ],
+  "test_summary": {
+    "command": "governance-health; verdict_reconcile; intent_lock capture; npm run compile; plain mocha red runs (native and one-process platform override) of governedCommitManifestMode.realGit + governedCommitPublication.flow.realGit; F8 (g)/(h) scratch-copy run; LD17 equivalence (preservation suites plain mocha + vscode-test, red re-runs); green runs; npm run lint; npm run build:package; npm run test:node; npm test (vscode-test, Windows tar first); npm run test:ui; node --test integration-contracts; npm run test:citation-parity; verify-ledger; ledger-fork; collect_findings",
+    "passed": 6504,
+    "failed": 0,
+    "skipped": 35,
+    "full_gate": "step 1 red exit 5 (7 pass; M1, M3, M4, F2, F8 positive control fail; M2 green); step 2 override exit 3 (M1, M2, M3 fail; M4 green); F8 (g)/(h) red against the d7877bbc matcher in a scratch copy; step 3 LD17 only: preservation 133 plain + 47 vscode-test unchanged, red runs identical; step 4 green 12/12 native, 4/4 override, preservation 133 + 47; test:node 1346 tests, 1333 pass, 0 fail, 13 skipped; npm test 6504 passing, 35 pending, 0 failing, census 612/612, architecture-index 19; test:ui 264 passed, 4 skipped, 0 failed; FX1003 91/91; citation-parity rc 0; lint 0 errors; boundary 728 on every commit; verify-ledger post-anchor clean; ledger-fork rc 0"
+  },
+  "source_revision": "0bd36f2e21be965fc9c62291f7d2a6e791c088d6",
+  "audited_source_revision": "c99eb90a",
+  "plan_sha256": "0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37",
+  "report_path": ".failsafe/governance/evidence/issue-723/IMPLEMENTATION-iter6.md",
+  "report_content_hash": "df5460a855e94ec68369e7eaa1fac31a4d995c43421df7b191548e1d5ae6ce4b",
+  "delivery_status": "implemented on draft PR #723 branch; committed locally, not pushed, sealed, merged or released",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-04T01:06:02Z"
+  }
+}

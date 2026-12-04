@@ -39174,3 +39174,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: PASS by the fresh-context Judge that issued VETO #1085 (did not write the plan). Diff ab309624..c0431fa6 is exactly the claimed V1/N1-N3 changes; LD15, LD17, the Phase 5 helper list and the Simplification Test are unchanged; no source, test, contract or workflow file touched. V1 answered: the iteration-6 rule (core.filemode false -> cached mode via the LD15 argv; true/unset -> observed bit; else refuse) emulated with real git 2.55.0.windows.3 and Node matches git add's staged mode for 11 boolean spellings plus unset across tracked 100755, tracked 100644 and new files, 0 mismatches in 33; default Windows init writes core.filemode=false; invalid values still fail upstream; includeIf onbranch flip disclosed and fail-closed; the read starts no child on the #1085 hostile fixture. M4 red natively on d7877bbc (compiled flow with filemode true and unset: noop after branch creation, staged 100644 vs approved 100755), M3 red natively (no read at d7877bbc), both non-vacuous; mock suites fall through to the observed bit (100644). Records: plan 0172950f verified, #1086 chain recomputed (b3c62458), gate provenance OK, verify-ledger post-anchor clean, ledger-fork rc 0, citation-parity rc 0, boundary 728 = 728 with added files 0, ASCII, no identifiers. Notes N1-N4 for implement (M4 POSIX rationale depends on disk mode; readFileModePolicy eager before first lstat; F2 keys on actual filemode; Razor measurement). Next: /qor-implement Phase 5. Branch-local; not pushed.
 
 ---
+
+### Entry #1088: IMPLEMENT - plan-723-publication-scope (iteration 6, Phase 5); not sealed
+
+**Timestamp**: 2026-12-04T01:06:02Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 6, sha256 0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37)
+**Report**: `.failsafe/governance/evidence/issue-723/IMPLEMENTATION-iter6.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/implement.json`
+
+**Content Hash**: `df5460a855e94ec68369e7eaa1fac31a4d995c43421df7b191548e1d5ae6ce4b`
+**Previous Hash**: `5ca25fcc0f5ee86ec2ae21607d4c2a8a2e50ba0ad593e1fe7e51e8f0e35c1245`
+**Chain Hash (Merkle seal)**: `b8e0504280d49711e7e2bff77330bcb026a748d7a3d2b6c43bfc44500879dd03`
+
+**Decision**: IMPLEMENT record for #723 Phase 5 (plan iteration 6, LD15-LD17; audit PASS #1087). Commits 3744a3ac (tests red first), 6c6243f1 (LD17 behavior-preserving split: snapshotExactSelection 119 -> 22 lines over named helpers, new governedCommitSelectionFiles.ts; lines 1-107 keep their positions, line 28 replaced in place, disclosed), 7ae8fcf9 (LD15: [guard] ls-files --stage cached-mode lookup; LD16: [guard] config --type=bool --get core.filemode read once before the first lstat on every platform, false -> cached mode, true/unset -> observed bit, else refuse) and 0bd36f2e (governed-commit-pr.md anchors :155, Files:146, Files:63 and the post-consent refusal residual; FX885). Red first: native win32 M1, M3, M4, F2 red (F8 via its F2 positive control, disclosed), M2 green; override M1, M2, M3 red, M4 green; F8 (g)/(h) red against the d7877bbc matcher in a scratch copy. Refactor-only step: preservation suites 133 + 47 unchanged and red output identical. Green 12/12 native, 4/4 override; no mock edit. test:node 1333/0 fail; npm test 6504 passing 0 failing; test:ui 264/0; FX1003 91/91; boundary 728 unchanged. governedCommitSelection.ts 198/200, governedCommitSelectionFiles.ts 155/160, every function at most 28 lines. Committed locally; not pushed. Owner items O1-O3 open. Not a seal, merge or release.
+
+---

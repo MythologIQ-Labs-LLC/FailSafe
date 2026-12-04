@@ -1,30 +1,34 @@
 {
   "phase": "implement",
   "session_id": "2026-12-03T1651-b6fe26",
-  "ts": "2026-12-03T22:19:44Z",
+  "ts": "2026-12-04T01:06:02Z",
   "files_touched": [
     "FailSafe/extension/src/extension/governedCommitSelection.ts",
-    "FailSafe/extension/src/test/extension/governedCommitDiscovery.test.ts",
+    "FailSafe/extension/src/extension/governedCommitSelectionFiles.ts",
+    "FailSafe/extension/src/test/extension/governedCommitManifestMode.realGit.test.ts",
     "FailSafe/extension/src/test/extension/governedCommitPublication.flow.realGit.test.ts",
     "FailSafe/extension/src/test/shared/preConsentAllowlist.ts",
     "docs/architecture/integrations/governed-commit-pr.md",
     "docs/FEATURE_INDEX.md"
   ],
   "commits": [
-    "650e7c91"
+    "3744a3ac",
+    "6c6243f1",
+    "7ae8fcf9",
+    "0bd36f2e"
   ],
   "test_summary": {
-    "command": "npm run compile; npm run lint; npm run build:package; npm run test:node; plain mocha 11.8.0 red and green runs of governedCommitDiscovery + governedCommitPublication.flow.realGit; F8 (f) scratch-copy run; npm test (vscode-test) x2 plus isolated re-run; npm run test:ui plus isolated re-run; node --test integration-contracts; npm run test:citation-parity; verify-ledger; ledger-fork; governance-health",
-    "passed": 6391,
-    "failed": 9,
-    "skipped": 34,
-    "full_gate": "red exit 4 (12 pass, 4 fail: D6, D7, F2, F8 positive control) on the unchanged source; green exit 0 (16/16) after LD14; F8 (f) red at label f against the 215f8dd9 allowlist prefix in a scratch copy; test:node 1289 tests, 1278 pass, 0 fail, 11 skipped; vscode-test first run stopped without a summary (re-run), second run 6391 passing, 34 pending, 9 failing (2 #707 tar under Git Bash PATH, 7 B320 delivery-review 15 s timeouts under load), isolated re-run with Windows tar 83 passing 0 failing; test:ui 263 passed 1 failed 4 skipped (FX589 bicameral spec passes alone); FX1003 91/91; citation-parity rc 0; lint 0 errors; boundary 728 = 728; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health OK"
+    "command": "governance-health; verdict_reconcile; intent_lock capture; npm run compile; plain mocha red runs (native and one-process platform override) of governedCommitManifestMode.realGit + governedCommitPublication.flow.realGit; F8 (g)/(h) scratch-copy run; LD17 equivalence (preservation suites plain mocha + vscode-test, red re-runs); green runs; npm run lint; npm run build:package; npm run test:node; npm test (vscode-test, Windows tar first); npm run test:ui; node --test integration-contracts; npm run test:citation-parity; verify-ledger; ledger-fork; collect_findings",
+    "passed": 6504,
+    "failed": 0,
+    "skipped": 35,
+    "full_gate": "step 1 red exit 5 (7 pass; M1, M3, M4, F2, F8 positive control fail; M2 green); step 2 override exit 3 (M1, M2, M3 fail; M4 green); F8 (g)/(h) red against the d7877bbc matcher in a scratch copy; step 3 LD17 only: preservation 133 plain + 47 vscode-test unchanged, red runs identical; step 4 green 12/12 native, 4/4 override, preservation 133 + 47; test:node 1346 tests, 1333 pass, 0 fail, 13 skipped; npm test 6504 passing, 35 pending, 0 failing, census 612/612, architecture-index 19; test:ui 264 passed, 4 skipped, 0 failed; FX1003 91/91; citation-parity rc 0; lint 0 errors; boundary 728 on every commit; verify-ledger post-anchor clean; ledger-fork rc 0"
   },
-  "source_revision": "650e7c9178ccd9d4475b92451e73f35a725bf95f",
-  "audited_source_revision": "5d16ac4a",
-  "plan_sha256": "4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff",
-  "report_path": ".failsafe/governance/evidence/issue-723/IMPLEMENTATION-iter4.md",
-  "report_content_hash": "f7dfeb08975b2dfe4232b24d75f61deb9a5ae768e5b28edd46127fe20ff3dcc7",
+  "source_revision": "0bd36f2e21be965fc9c62291f7d2a6e791c088d6",
+  "audited_source_revision": "c99eb90a",
+  "plan_sha256": "0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37",
+  "report_path": ".failsafe/governance/evidence/issue-723/IMPLEMENTATION-iter6.md",
+  "report_content_hash": "df5460a855e94ec68369e7eaa1fac31a4d995c43421df7b191548e1d5ae6ce4b",
   "delivery_status": "implemented on draft PR #723 branch; committed locally, not pushed, sealed, merged or released",
   "ai_provenance": {
     "system": "Qor-logic",
@@ -32,6 +36,6 @@
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-03T22:19:44Z"
+    "ts": "2026-12-04T01:06:02Z"
   }
 }
