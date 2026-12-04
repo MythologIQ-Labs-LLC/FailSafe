@@ -25,7 +25,7 @@ export type SelectionResult =
   | { ok: true; selection: ExactSelection }
   | { ok: false; warning: string };
 
-const FULL_BLOB = /^[a-f0-9]{40}([a-f0-9]{24})?$/;
+import { captureApprovedFiles } from './governedCommitSelectionFiles'; // #723 LD17: per-file blob and mode capture
 const MAX_FILES = 64;
 const MAX_NAME = 1024;
 const MAX_STATUS_BYTES = 256 * 1024;
@@ -106,6 +106,9 @@ export async function requiresExactSelection(
   }
 }
 
+type Checked<T> = { ok: true; value: T } | { ok: false; reason: string };
+const fail = (reason: string): { ok: false; reason: string } => ({ ok: false, reason });
+
 /**
  * Capture an exact changed-file list and the content blob as Git would stage it.
  * A hash can still race a competing process; the caller must recheck before use.
@@ -116,12 +119,8 @@ export async function snapshotExactSelection(
 ): Promise<SelectionResult> {
   if (!Array.isArray(requested) || requested.length === 0 ||
     requested.some(p => !safePath(p))) return refuse('invalid requested file or directory');
-  const inside = await git(['rev-parse', '--is-inside-work-tree'], cwd);
-  if (inside.code !== 0 || inside.stdout.trim() !== 'true') return refuse('not a verified Git worktree');
-  const scope = await git(['rev-parse', '--show-prefix'], cwd);
-  const prefix = scope.stdout.replace(/\r?\n$/, '');
-  if (scope.code !== 0 || (prefix.length > 0 && !safePath(prefix))) return refuse('invalid repository-relative scope');
-
+  const prefix = await readWorkspacePrefix(git, cwd);
+  if (!prefix.ok) return refuse(prefix.reason);
   const selectors = await Promise.all(requested.map(async p =>
     await requiresExactSelection(git, cwd, p) && !p.endsWith('/') ? p + '/' : p));
   // Git status can execute core.fsmonitor or filters, or write the index, before
@@ -129,106 +128,66 @@ export async function snapshotExactSelection(
   // --ignore-submodules=all keeps status out of submodules and their own filters.
   const guard = await preConsentGitOptions(git, cwd);
   if (!guard) return refuse('Git filter configuration could not be verified');
+  const records = await readSelectionStatus(git, cwd, guard, selectors);
+  if (!records.ok) return refuse(records.reason);
+  const states = parseSelectionStates(records.value, prefix.value, selectors);
+  if (!states.ok) return refuse(states.reason);
+  if (states.value.size === 0) return { ok: true, selection: { files: [] } };
+  const captured = await captureApprovedFiles(git, cwd, states.value);
+  return captured.ok ? { ok: true, selection: { files: captured.files } } : refuse(captured.reason);
+}
+
+/** The workspace's repository-relative prefix, after proving cwd is inside a worktree. */
+async function readWorkspacePrefix(git: GitRunner, cwd: string): Promise<Checked<string>> {
+  const inside = await git(['rev-parse', '--is-inside-work-tree'], cwd);
+  if (inside.code !== 0 || inside.stdout.trim() !== 'true') return fail('not a verified Git worktree');
+  const scope = await git(['rev-parse', '--show-prefix'], cwd);
+  const prefix = scope.stdout.replace(/\r?\n$/, '');
+  if (scope.code !== 0 || (prefix.length > 0 && !safePath(prefix))) return fail('invalid repository-relative scope');
+  return { ok: true, value: prefix };
+}
+
+/** The guarded LD14 status of the selectors, as NUL-separated porcelain records. */
+async function readSelectionStatus(
+  git: GitRunner, cwd: string, guard: string[], selectors: string[],
+): Promise<Checked<string[]>> {
   const status = await git([
     ...guard, 'status', '--porcelain=v1', '-z', '--untracked-files=all', '--ignore-submodules=all', '--',
     ...selectors.map(p => ':(literal)' + p),
   ], cwd);
   if (status.code !== 0 || status.stdout.length > MAX_STATUS_BYTES ||
-    (status.stdout.length > 0 && !status.stdout.endsWith('\0'))) return refuse('incomplete or oversized Git status');
-  const records = status.stdout ? status.stdout.slice(0, -1).split('\0') : [];
+    (status.stdout.length > 0 && !status.stdout.endsWith('\0'))) return fail('incomplete or oversized Git status');
+  return { ok: true, value: status.stdout ? status.stdout.slice(0, -1).split('\0') : [] };
+}
+
+/** Porcelain records to cwd-relative paths and states: rename pairing, containment, the 64-file cap. */
+function parseSelectionStates(records: string[], prefix: string, selectors: string[]): Checked<Map<string, string>> {
   const states = new Map<string, string>();
   for (let i = 0; i < records.length; i++) {
     const record = records[i];
-    if (record.length < 4 || record[2] !== ' ') return refuse('invalid Git porcelain record');
+    if (record.length < 4 || record[2] !== ' ') return fail('invalid Git porcelain record');
     const state = record.slice(0, 2);
     if (state.includes('U') || state === 'AA' || state === 'DD') {
-      return refuse('unmerged or conflicted Git status requires manual review');
+      return fail('unmerged or conflicted Git status requires manual review');
     }
     const names = [record.slice(3)];
     // In -z porcelain v1, renamed/copied entries are followed by the old path.
     if (state.includes('R') || state.includes('C')) {
-      if (++i >= records.length) return refuse('missing rename source path');
+      if (++i >= records.length) return fail('missing rename source path');
       names.push(records[i]);
     }
     for (const rootPath of names) {
-      if (!rootPath.startsWith(prefix)) return refuse('path escaped the approved workspace');
+      if (!rootPath.startsWith(prefix)) return fail('path escaped the approved workspace');
       const localPath = rootPath.slice(prefix.length);
       if (!safePath(localPath) || !selectors.some(p =>
         p.endsWith('/') ? localPath.startsWith(p) : localPath === p)) {
-        return refuse('status includes a file outside the selection');
+        return fail('status includes a file outside the selection');
       }
       states.set(localPath, state);
-      if (states.size > MAX_FILES) return refuse('more than 64 changed files require manual review');
+      if (states.size > MAX_FILES) return fail('more than 64 changed files require manual review');
     }
   }
-  if (states.size === 0) return { ok: true, selection: { files: [] } };
-  const files: ApprovedFile[] = [];
-  let realWorkspace: string;
-  try {
-    realWorkspace = fs.realpathSync.native(cwd);
-  } catch {
-    return refuse('workspace location could not be verified');
-  }
-  for (const [path, state] of [...states.entries()].sort(([a], [b]) => a.localeCompare(b, 'en'))) {
-    // Git hash-object follows symlinks, so inspect filesystem type and canonical
-    // scope before reading any selected file. Devices/FIFOs must not be hashed.
-    const diskPath = nodePath.resolve(cwd, path);
-    let info: fs.Stats;
-    try {
-      info = fs.lstatSync(diskPath);
-    } catch (e) {
-      const missing = (e as NodeJS.ErrnoException).code === 'ENOENT';
-      if (missing && state.includes('D')) {
-        files.push({ path, state, blob: null, mode: null });
-        continue;
-      }
-      return refuse('selected filesystem entry cannot be inspected');
-    }
-    if (info.isSymbolicLink() || !info.isFile()) {
-      return refuse('selected path is a symlink or not a regular file');
-    }
-    let realFile: string;
-    try {
-      realFile = fs.realpathSync.native(diskPath);
-    } catch {
-      return refuse('selected filesystem identity cannot be resolved');
-    }
-    const relative = nodePath.relative(realWorkspace, realFile);
-    if (relative === '' || relative === '..' || relative.startsWith('..' + nodePath.sep) ||
-      nodePath.isAbsolute(relative)) return refuse('selected file is outside workspace');
-    // --path would run a configured clean filter BEFORE the operator consents.
-    // Capture the raw content without executing any configured filter programs.
-    const blob = await git(['hash-object', '--no-filters', '--', path], cwd);
-    if (blob.code !== 0) {
-      // A missing tracked file is meaningful only for a Git-declared deletion.
-      if (!state.includes('D')) return refuse('could not hash selected file');
-      files.push({ path, state, blob: null, mode: null });
-      continue;
-    }
-    const objectId = blob.stdout.trim();
-    if (!FULL_BLOB.test(objectId)) return refuse('unverifiable Git file content hash');
-    // Content SHA alone does not bind the executable bit (100644 vs 100755).
-    // On POSIX, Git uses the observed executable permission when filemode is
-    // honored. Windows cannot reliably expose that bit through fs.stat: bind
-    // the cached Git mode for an existing regular file, or 100644 for a new file.
-    let mode: '100644' | '100755' = info.mode & 0o111 ? '100755' : '100644';
-    if (process.platform === 'win32') {
-      const cached = await git(['ls-files', '--stage', '-z', '--', ':(literal)' + path], cwd);
-      if (cached.code !== 0 || cached.stdout.length > 4096 ||
-        (cached.stdout !== '' && !cached.stdout.endsWith('\0'))) return refuse('Git file mode could not be verified');
-      if (cached.stdout) {
-        const rows = cached.stdout.slice(0, -1).split('\0');
-        if (rows.length !== 1) return refuse('Git file mode is ambiguous');
-        const matched = /^(100644|100755) [a-f0-9]{40}(?:[a-f0-9]{24})? 0\t(.+)$/.exec(rows[0]);
-        if (!matched || matched[2] !== path) return refuse('Git file mode is untrusted');
-        mode = matched[1] as '100644' | '100755';
-      } else {
-        mode = '100644';
-      }
-    }
-    files.push({ path, state, blob: objectId, mode });
-  }
-  return { ok: true, selection: { files } };
+  return { ok: true, value: states };
 }
 
 /** Compare both exact filenames/status and actual working-tree blob identity. */
