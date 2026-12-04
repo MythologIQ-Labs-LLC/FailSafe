@@ -1,39 +1,41 @@
 {
   "phase": "substantiate",
   "session_id": "2026-12-03T1651-b6fe26",
-  "ts": "2026-12-03T23:17:12Z",
+  "ts": "2026-12-04T02:20:58Z",
   "verdict": "PASS",
   "sealed": true,
-  "merkle_seal": "1b8a3bac4b7ab3f4bcb8dfa92442526059c2608aa24b544a9e8bd330e419cc66",
-  "content_hash": "f290b9394bb3bd47ce4955cbfd6d669ee07fe08ca3dfbc2101665ee9d1b5f736",
-  "previous_hash": "5705e3a9e28f6c4f819ef0178b32b5cbf0c5e5f06a4cdef8c675b20a70cb9a41",
-  "ledger_entry": 1083,
+  "merkle_seal": "b9eed1c19922ec3d8204ea34b9173aa66d6b5011042c1233eb13e68c650e7eb3",
+  "content_hash": "ebb4a4611969c2aa52e4b47ff68c2f0aecfac7fe2cb9b38940b8fb5493eea98a",
+  "previous_hash": "78125a5021e1a8348dd8c96b854efbb154df3713d6507128e746165241bef8c6",
+  "ledger_entry": 1148,
   "reality_check": {
     "missing": [],
     "unplanned": [],
-    "matches": 6
+    "matches": 5
   },
   "intent_lock_state": "verified",
   "boundary_scope": "structural",
-  "report_path": ".failsafe/governance/evidence/issue-723/SEAL-iter4.md",
-  "source_revision": "442609c996d0634e8f896f61eafc7dd7c7ffdbe8",
-  "pushed_head": "215f8dd9fde0225d8a7d2fbf5e6b4a44629d6362",
-  "plan_sha256": "4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff",
+  "report_path": ".failsafe/governance/evidence/issue-723/SEAL-iter6.md",
+  "source_revision": "f0afb80ca36c580efd366a9bc01b5889aa83f4ad",
+  "substantive_revision": "0086e94d0de7ac42d7da5f591262d8da91cfe608",
+  "pushed_head": "d7877bbce0e00876aa88238377711167f052e7eb",
+  "plan_sha256": "0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37",
   "dev_host_test_node": {
-    "tests": 1346,
-    "pass": 1333,
+    "tests": 1616,
+    "pass": 1578,
     "fail": 0,
-    "skipped": 13,
-    "head": "442609c9"
+    "skipped": 38,
+    "head": "f0afb80c"
   },
   "pending": [
     "O1",
     "O2",
     "O3",
-    "#701/#723 re-chain order",
+    "#701/#723 and #699/#723 re-chain order",
     "ARCHITECTURE_PLAN drift (report only)",
     "exact-head CI",
-    "owner note: gitlinks in a selected directory excluded without mention in the consent prompt"
+    "owner note: gitlinks in a selected directory excluded without mention in the consent prompt",
+    "two pre-existing fake test credentials"
   ],
   "ai_provenance": {
     "system": "Qor-logic",
@@ -41,6 +43,6 @@
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "pass",
-    "ts": "2026-12-03T23:17:12Z"
+    "ts": "2026-12-04T02:20:58Z"
   }
 }

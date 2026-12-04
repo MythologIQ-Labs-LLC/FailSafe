@@ -40406,3 +40406,29 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for #723 Phase 5 (plan iteration 6, LD15-LD17; audit PASS #1087). Commits 3744a3ac (tests red first), 6c6243f1 (LD17 behavior-preserving split: snapshotExactSelection 119 -> 22 lines over named helpers, new governedCommitSelectionFiles.ts; lines 1-107 keep their positions, line 28 replaced in place, disclosed), 7ae8fcf9 (LD15: [guard] ls-files --stage cached-mode lookup; LD16: [guard] config --type=bool --get core.filemode read once before the first lstat on every platform, false -> cached mode, true/unset -> observed bit, else refuse) and 0bd36f2e (governed-commit-pr.md anchors :155, Files:146, Files:63 and the post-consent refusal residual; FX885). Red first: native win32 M1, M3, M4, F2 red (F8 via its F2 positive control, disclosed), M2 green; override M1, M2, M3 red, M4 green; F8 (g)/(h) red against the d7877bbc matcher in a scratch copy. Refactor-only step: preservation suites 133 + 47 unchanged and red output identical. Green 12/12 native, 4/4 override; no mock edit. test:node 1333/0 fail; npm test 6504 passing 0 failing; test:ui 264/0; FX1003 91/91; boundary 728 unchanged. governedCommitSelection.ts 198/200, governedCommitSelectionFiles.ts 155/160, every function at most 28 lines. Committed locally; not pushed. Owner items O1-O3 open. Not a seal, merge or release.
 
 ---
+
+### Entry #1148: SESSION SEAL - plan-723-publication-scope (iteration 6, Phase 5 LD15-LD17), re-seal on merge f0afb80c
+
+**Timestamp**: 2026-12-04T02:20:58Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Entry ID**: `419e2bb53ebc`
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 6, sha256 0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37; plan #1145; audit PASS L3 #1146; implement #1147, round-3 numbers)
+**Target**: local `pr723/fix-719-publication-scope` at merge f0afb80c (parents 0086e94d and origin/main 7312c2a93910d472d11bf2719186cb75670e36c8); draft PR #723 head d7877bbce0e00876aa88238377711167f052e7eb
+**Report**: `.failsafe/governance/evidence/issue-723/SEAL-iter6.md` (Content Hash = SHA256, LF-normalized); merge admission `.failsafe/governance/evidence/issue-723/MERGE-ADMISSION.md`
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/substantiate.json` (verdict PASS)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, PW.7.2
+**Feature Inventory**: Total: 823 / verified: 783 / unverified: 0 / n/a: 40
+**Newly unverified**: none (feature_index_verify --snapshot 2026-12-02T0439-1cb474 rc 0)
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `ebb4a4611969c2aa52e4b47ff68c2f0aecfac7fe2cb9b38940b8fb5493eea98a`
+**Previous Hash**: `78125a5021e1a8348dd8c96b854efbb154df3713d6507128e746165241bef8c6`
+**Chain Hash (Merkle seal)**: `b9eed1c19922ec3d8204ea34b9173aa66d6b5011042c1233eb13e68c650e7eb3`
+
+**Decision**: SESSION SEAL for #723 Phase 5 (plan iteration 6, LD15-LD17; Codex 4793033550, 4793033562, 4793033569) by an independent fresh-context Judge, on round-3 merge f0afb80c (parents 0086e94d, origin/main 7312c2a9 #742; d7877bbc ancestor). Phase 5 verified at 0086e94d and source unchanged by the merge: diff matches the plan's Affected Files; LD17 behavior-preserving (Judge harness, 14 real-Git fixtures with per-call fault injection: d7877bbc vs 6c6243f1 byte-identical, 243 native and 210 POSIX-override records; preservation suites 133 at every commit); LD15: hostile fixture (fsmonitor via include/includeIf, required filters, 17 hooks, pager, diff, credential, ssh) with the production runner and GIT_TRACE starts 0 children and no marker in 16 pre-consent runs (d7877bbc 4-16 children); LD16: 30 filemode cases through the flow, 25 committed with approved = committed, maybe refuses, two onbranch flips fail closed after staging (disclosed limitation). Red at 3744a3ac (native M1, M3, M4, F2, F8; Judge POSIX override M1-M3), identical at 6c6243f1, green at 7ae8fcf9. Six deviations accepted. Merge verified: tree equals the automatic merge outside conflicted records and contracts; main's META_LEDGER and SHADOW_GENOME byte prefixes; 19 rows re-chained #1129-#1147 to 78125a50 recomputed; SG #415-#420 with 7 in-entry remaps recounted; PROCESS_SHADOW_GENOME, GOVERNANCE_INDEX, SYSTEM_STATE drop nothing from main; contract anchors resolve. Tests at f0afb80c: compile and build rc 0; test:node 1578/1616, 0 fail, 38 skipped; preservation 133; M and flow 12/12; FX1003 91/91; citation-parity rc 0; strict doc_integrity PASS; vscode-test 6500 passing, 35 pending, 0 failing plus architecture 19; test:ui 264 passed, 4 skipped; no failure to adjudicate. verify-ledger post-anchor clean, ledger-fork rc 0, governance-health 8/8, intent lock VERIFIED, verdict_reconcile 0, feature_index_verify rc 0. Boundary main 724, merge 754 (30 accepted fixture slugs, main's files at main's counts); unpushed lane commits carry no owner identifier or local path. Record notes: github-checks.md keeps main.ts:266 (anchor 263, within window); round-3 text counts 9 index prefixes where 8 exist. Not merge-admissible: O1-O3, #701/#699/#723 re-chain order, ARCHITECTURE_PLAN drift, exact-head CI, two pre-existing fake credentials, gitlink note (MERGE-ADMISSION.md). Codex threads not resolved. Branch-local ledger.
+
+---
