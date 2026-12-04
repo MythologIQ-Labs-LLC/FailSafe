@@ -5,6 +5,9 @@ import * as path from 'path';
 import { createHash } from 'crypto';
 import { hasVerifiedBootstrapHosts, summarizeBootstrapIngestion } from '../../extension/bootstrapSkillOutcome';
 import type { QorLogicIngestResult } from '../../qorlogic/QorLogicSkillIngestor';
+import * as vscode from 'vscode';
+import { stepEmbeddedRuntime } from '../../extension/bootstrapWorkspace';
+import { fakeSpawner } from '../qorlogic/fakeEmbeddedSpawner';
 
 suite('#463: bootstrap host receipt and partial outcome', () => {
   let root: string;
@@ -71,5 +74,22 @@ suite('#463: bootstrap host receipt and partial outcome', () => {
     const out = summarizeBootstrapIngestion(report(true, ['claude', 'codex']));
     assert.equal(out.status, 'performed');
     assert.match(out.detail ?? '', /hosts: claude, codex/);
+  });
+
+  test('#463 PR-2: bootstrap reports the embedded runtime step and never opens a wheel dialog', () => {
+    const original = vscode.window.showOpenDialog;
+    let dialogs = 0;
+    (vscode.window as { showOpenDialog: unknown }).showOpenDialog = async () => { dialogs++; return undefined; };
+    try {
+      const ok = stepEmbeddedRuntime({ spawner: fakeSpawner().spawner });
+      assert.equal(ok.name, 'embedded-runtime');
+      assert.equal(ok.status, 'ok');
+      const missing = stepEmbeddedRuntime({ spawner: fakeSpawner(undefined, { unavailable: true }).spawner });
+      assert.equal(missing.status, 'failed');
+      assert.match(missing.detail ?? '', /missing: embedded-runtime-missing/);
+      assert.equal(dialogs, 0);
+    } finally {
+      (vscode.window as { showOpenDialog: unknown }).showOpenDialog = original;
+    }
   });
 });

@@ -1,12 +1,12 @@
 {
   "phase": "audit",
   "session_id": "2026-11-26T0731-e7a823",
-  "ts": "2026-12-02T01:28:08Z",
+  "ts": "2026-12-02T04:18:26Z",
   "target": ".failsafe/governance/plans/plan-v610-463-embedded-governance.md",
   "verdict": "PASS",
-  "report_path": ".failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter13.md",
+  "report_path": ".failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter19.md",
   "risk_grade": "L3",
-  "target_content_hash": "b1f80dbf5039a3929c1c731daa52bc400da690179718546b57f749cb252290b4",
+  "target_content_hash": "c5cfc68d64dda953f0da5aeaf45d2696bd3cdd9dbda28b073c743392fb4302f6",
   "findings_categories": [],
   "ai_provenance": {
     "system": "Qor-logic",
@@ -14,6 +14,6 @@
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "pass",
-    "ts": "2026-12-02T01:28:49Z"
+    "ts": "2026-12-02T04:18:26Z"
   }
 }

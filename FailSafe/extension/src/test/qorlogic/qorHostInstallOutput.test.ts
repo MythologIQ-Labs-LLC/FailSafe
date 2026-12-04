@@ -1,6 +1,6 @@
 import { strict as assert } from 'assert';
 import { parseQorHostInstallCount, qualifyQorHostExit } from '../../qorlogic/qorHostInstallOutput';
-import type { InstallerRunResult } from '../../qorlogic/QorLogicPackageInstaller';
+import type { InstallerRunResult } from '../../qorlogic/qorRunTypes';
 
 const output = { appendLine: (_line: string) => undefined };
 const completed = (stdout: string): InstallerRunResult => ({

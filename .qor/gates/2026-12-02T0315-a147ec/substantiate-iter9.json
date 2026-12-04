@@ -1,0 +1,29 @@
+{
+  "phase": "substantiate",
+  "session_id": "2026-12-02T0315-a147ec",
+  "ts": "2026-12-03T21:04:34Z",
+  "verdict": "PASS",
+  "merkle_seal": "7f7c14a762645eddb394d6c4c6ad8eba62d88acecd5dc2acdaf84f089a7b98da",
+  "content_hash": "465ca1f3a7b830e6c987c32fff33d09ae721ff142a34b9a277b481a32a40f1a8",
+  "ledger_entry": 1104,
+  "reality_check": {
+    "missing": [],
+    "unplanned": [],
+    "matches": 6
+  },
+  "intent_lock_state": "verified",
+  "boundary_scope": "structural",
+  "report_path": ".failsafe/governance/evidence/issue-463/SEAL-PR2-iter23.md",
+  "source_revision": "845b5944a7e10f0a4e77e1e2045ce07d8d276cd9",
+  "plan_sha256": "9893a4ec0b4abc82c492a35a1eaeb2dd5a1f15e3e1dfe38934b7c4ab468a313c",
+  "entry_id": "3a9ee328cf99",
+  "sealed": true,
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "pass",
+    "ts": "2026-12-03T21:04:34Z"
+  }
+}

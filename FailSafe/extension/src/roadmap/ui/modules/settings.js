@@ -231,11 +231,12 @@ function renderQorVersionWarning(hub) {
   const frozen = hub?.bootstrapState?.qorLogicInstall?.frozenTarget;
   if (!status || !frozen || status.installed === frozen) return '';
   const installed = status.installed ? escapeHtml(String(status.installed)) : 'missing or unverified';
+  const runtime = status.runtime ? ` &mdash; embedded runtime: <strong>${escapeHtml(String(status.runtime.state))}</strong>` : '';
   const target = escapeHtml(String(frozen));
   return `<div class="cc-card" id="cc-qor-version-warning" data-state="frozen-mismatch" style="margin-top:16px;border-left:3px solid var(--accent-gold,#f5a524)">
       <div style="${LBL};color:var(--accent-gold,#f5a524);margin-bottom:6px">Qor-logic Frozen Version Warning</div>
-      <div style="font-size:0.9rem;margin-bottom:6px">Expected the frozen Qor-logic package, not simply a version above the old floor.</div>
-      <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:8px">Installed: <strong>${installed}</strong> &mdash; frozen target: <strong>${target}</strong></div>
-      <div style="font-size:0.8rem;color:var(--text-muted)">No automatic upgrade, downgrade or network install. Select an approved local wheel, confirm installation and verify conformance.</div>
+      <div style="font-size:0.9rem;margin-bottom:6px">Expected the frozen Qor-logic package in the verified embedded runtime, not simply a version above the old floor.</div>
+      <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:8px">Installed: <strong>${installed}</strong> &mdash; frozen target: <strong>${target}</strong>${runtime}</div>
+      <div style="font-size:0.8rem;color:var(--text-muted)">No automatic upgrade, downgrade or network install. Reinstall FailSafe to restore a verified runtime.</div>
     </div>`;
 }

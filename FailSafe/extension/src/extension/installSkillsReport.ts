@@ -1,8 +1,6 @@
 import type { QorLogicHost, QorLogicScope } from '../qorlogic/QorLogicSkillIngestor';
 
 export type InstallPhase =
-  | 'python-probe'
-  | 'pip-install'
   | 'qorlogic-install'
   | 'provenance'
   | 'refresh';

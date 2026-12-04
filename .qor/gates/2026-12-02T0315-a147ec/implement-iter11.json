@@ -1,0 +1,59 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-02T0315-a147ec",
+  "ts": "2026-12-03T23:39:31Z",
+  "files_touched": [
+    "docs/META_LEDGER.md",
+    "docs/SHADOW_GENOME.md",
+    "docs/FEATURE_INDEX.md",
+    "docs/SYSTEM_STATE.md",
+    "docs/GOVERNANCE_INDEX.md",
+    "docs/architecture/integrations/acp-devin.md",
+    "docs/architecture/integrations/voice-pack.md",
+    "docs/architecture/INTEGRATION_PORTFOLIO.md",
+    "FailSafe/extension/src/test/shared/exec/no-bare-exec.test.cjs",
+    ".failsafe/governance/evidence/issue-463/LEDGER-RECHAIN-R3.md",
+    ".failsafe/governance/evidence/issue-463/rechain463-r3.py",
+    "FailSafe/extension/src/test/qorlogic/embeddedRuntime.test.cjs",
+    "FailSafe/extension/src/qorlogic/embeddedRuntime.ts",
+    "FailSafe/extension/src/test/qorlogic/containmentMatrix.read.test.cjs",
+    "FailSafe/extension/src/qorlogic/skillBackups.ts"
+  ],
+  "commits": [
+    "67646eea",
+    "50e8b775",
+    "ce992d53",
+    "0c0da05f",
+    "fa62a941",
+    "fa62a94174cdc263a8c3d6f0fb1ab4708c35e8c1"
+  ],
+  "test_summary": {
+    "command": "npm run compile; npm run lint; npm run test:citation-parity; npm run test:node; FX1003; PR-2 suites T2.3/T2.8/T2.15-T2.21",
+    "passed": 1572,
+    "failed": 0,
+    "skipped": 38,
+    "full_gate": "merge tree 67646eea: verify-ledger post-anchor clean (boundary 382), ledger-fork rc 0 (1144), compile 0, lint 0 errors, test:node 1603 (1566 pass, 0 fail, 37 skipped), citation-parity OK, FX1003 91/91, strict doc_integrity PASS, governance-health 8/8, boundary 724 unchanged; tree fa62a941: compile 0; lint 0 errors 148 warnings; test:node 1610 (1572 pass, 0 fail, 38 skipped); T2.3 9/9; T2.8 7/7 and 28/28; T2.16 25/25; T2.17 30+1 skip; T2.18 16+1 skip; T2.19/T2.20 7/7; T2.21 read 47+7 skip, write 72+16 skip; red C5 at 50e8b775: (t1)-(t3) resolve, (t5) resolves, (t4) passes; red C6 at 0c0da05f: (hb1)-(hb3) write-failed, (hb4) (hb5 c/e) pass, (hb5 b) EPERM skip; MA1 (t1)-(t3),(t5); MA3 (t4) plus the runtime-link row; MA2 MA4 unbitten; MB1 (hb1)-(hb3); MB2 (hb2),(hb3); MB3 (hb2),(hb3); sources restored byte-identical; vscode-test not re-run"
+  },
+  "source_revision": "fa62a94174cdc263a8c3d6f0fb1ab4708c35e8c1",
+  "audited_source_revision": "bb318f9b",
+  "plan_sha256": "f56826391c8a78e62dedaa790ff89f558ef0b63b9024dd18ef06feeb198881bc",
+  "intent_lock": {
+    "plan_hash": "f56826391c8a78e62dedaa790ff89f558ef0b63b9024dd18ef06feeb198881bc",
+    "audit_hash": "514312496bb609f032abea6fc74e9d354d906e28ef4e0e039d4c24428230f792",
+    "head_commit": "bb318f9be3dc949c535c5b6ecae7f6ad9a9fa1c8",
+    "captured_ts": "2026-12-03T23:06:37.198498Z",
+    "verify": "VERIFIED: 2026-12-02T0315-a147ec"
+  },
+  "scope": "plan iteration 26: C7 merge of origin/main 33d3d2f6 with the ledger re-chain (#1056-#1112 -> #1070-#1126, SG #383-#410 -> #387-#414), C5 insideAny, C6 restore host base; publication block and quota failover untouched",
+  "report_path": ".failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-iter26.md",
+  "report_content_hash": "d036110d844ffba5cc0ebc752a74f88dde9bf711558e353f50db0272841cbcdb",
+  "delivery_status": "implemented (iteration 26 C5, C6, C7); not sealed, pushed, merged or released",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-03T23:39:31Z"
+  }
+}

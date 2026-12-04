@@ -24,52 +24,6 @@ function emit(
   return invocation;
 }
 
-export async function runProbeStep(
-  ingestor: QorLogicSkillIngestor,
-  onProgress?: (i: QorLogicInstallInvocation) => void,
-): Promise<QorLogicInstallInvocation> {
-  emit({ phase: 'python-probe', status: 'running', startedAt: new Date().toISOString() }, onProgress);
-  const inv = await runInstallStep({ phase: 'python-probe' }, async () => {
-    const result = await ingestor.probePython();
-    if (!result.ok) throw new Error(result.error);
-    return { interpreter: result.interpreter, command: result.command };
-  });
-  return emit(inv, onProgress);
-}
-
-export async function runPipStep(
-  ingestor: QorLogicSkillIngestor,
-  onProgress?: (i: QorLogicInstallInvocation) => void,
-): Promise<QorLogicInstallInvocation> {
-  emit({ phase: 'pip-install', status: 'running', startedAt: new Date().toISOString() }, onProgress);
-  const inv = await runInstallStep({ phase: 'pip-install' }, async () => {
-    let result = await ingestor.ensurePackageInstalled();
-    if (!result.ok && result.error === 'verified-wheel-required') {
-      // #463: require local wheel choice AND explicit operator confirmation.
-      // Never silently download or upgrade from a configured pip index.
-      const selected = await vscode.window.showOpenDialog({
-        canSelectFiles: true, canSelectFolders: false, canSelectMany: false,
-        filters: { "Python wheel": ["whl"] },
-        openLabel: "Select Qor-logic 0.176.1 verified wheel",
-      });
-      if (!selected?.length) throw new Error('verified-wheel-required: selection cancelled');
-      const consent = await vscode.window.showWarningMessage(
-        'Install frozen Qor-logic 0.176.1 from this wheel? SHA-256 checked before an offline no-dependencies install.',
-        { modal: true }, 'Install verified wheel',
-      );
-      if (consent !== 'Install verified wheel') throw new Error('verified-wheel-required: operator declined');
-      result = await ingestor.ensurePackageInstalled(selected[0].fsPath);
-    }
-    if (!result.ok) {
-      const err = new Error(result.error) as Error & { stderrTail?: string };
-      err.stderrTail = result.stderrTail;
-      throw err;
-    }
-    return { command: result.command };
-  });
-  return emit(inv, onProgress);
-}
-
 export async function runHostInstallStep(
   ingestor: QorLogicSkillIngestor,
   host: QorLogicHost,
@@ -141,14 +95,14 @@ function finalize(
 
 type RefusalFields = Omit<QorLogicInstallInvocation, 'phase' | 'status' | 'startedAt' | 'completedAt'> & { error: string };
 
-/** Report a refused install as one `qorlogic-install` error, before any Python or pip side effect. */
+/** Report a refused install as one `qorlogic-install` error, before any spawn or backup side effect. */
 function refuse(fields: RefusalFields, callbacks: InstallCallbacks): QorLogicInstallReport {
   const at = new Date().toISOString();
   const inv = emit({ phase: 'qorlogic-install', status: 'error', startedAt: at, completedAt: at, ...fields }, callbacks.onProgress);
   return finalize([inv], callbacks);
 }
 
-/** probe -> pip -> per-host install -> provenance -> refresh; stops after a failed probe or pip step. */
+/** per-host install (backup first, embedded runtime, #463 PR-2) -> provenance -> refresh. */
 async function runInstallPipeline(
   ingestor: QorLogicSkillIngestor,
   hosts: QorLogicHost[],
@@ -157,12 +111,6 @@ async function runInstallPipeline(
   filterFor: (host: QorLogicHost) => ReadonlyArray<string> | undefined = () => undefined,
 ): Promise<QorLogicInstallReport> {
   const invs: QorLogicInstallInvocation[] = [];
-  const probe = await runProbeStep(ingestor, cb.onProgress);
-  invs.push(probe);
-  if (probe.status === 'error') return finalize(invs, cb);
-  const pip = await runPipStep(ingestor, cb.onProgress);
-  invs.push(pip);
-  if (pip.status === 'error') return finalize(invs, cb);
   for (const host of hosts) {
     invs.push(await runHostInstallStep(ingestor, host, scope, cb.onProgress, filterFor(host)));
   }

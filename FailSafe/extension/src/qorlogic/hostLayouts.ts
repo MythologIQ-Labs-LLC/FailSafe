@@ -74,8 +74,8 @@ export function frozenHostSelectionError(hosts: unknown): string | null {
 /**
  * Minimum qor-logic version this extension is compatible with. Must match the
  * version cited in the header comment above (i.e. the version whose
- * `HostTarget.install_map` `HOST_INSTALL_LAYOUTS` mirrors). Pinned on install
- * and asserted via `QorLogicPackageInstaller.verifyInstalledVersion()`.
+ * `HostTarget.install_map` `HOST_INSTALL_LAYOUTS` mirrors). Compared with the
+ * embedded runtime's verified manifest by `embeddedRuntimeStatus()` (#463 PR-2).
  */
 export const MIN_QOR_LOGIC_VERSION = "0.31.1";
 

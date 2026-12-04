@@ -46,6 +46,10 @@ export interface QorLogicVersionStatus {
   testedAgainst: string;
   /** #233 Scope A: advisory only - never flips compatibility. */
   matchesTested: boolean;
+  /** #463 PR-2 (LD6): embedded runtime readiness. */
+  runtime?: { state: string; reason: string; version: string | null };
+  /** #463 PR-2 (LD5): existing installs and backup presence. */
+  legacy?: { external: { path: string; version: string } | null; hosts: Record<string, unknown> };
 }
 
 export interface QorLogicInstallStatus {
@@ -59,6 +63,8 @@ export interface QorLogicInstallStatus {
   meetsFloor?: boolean;
   frozenTarget?: string;
   matchesFrozen?: boolean;
+  runtime?: QorLogicVersionStatus["runtime"];
+  legacy?: QorLogicVersionStatus["legacy"];
 }
 
 function resolveLayout(workspaceRoot: string, host: string): HostInstallLayout | null {
@@ -115,6 +121,8 @@ export function getQorLogicInstallStatus(
     status.meetsFloor = versionStatus.meetsFloor;
     status.frozenTarget = FROZEN_QOR_LOGIC_VERSION;
     status.matchesFrozen = versionStatus.installed === FROZEN_QOR_LOGIC_VERSION;
+    if (versionStatus.runtime) status.runtime = versionStatus.runtime;
+    if (versionStatus.legacy) status.legacy = versionStatus.legacy;
   }
   return status;
 }

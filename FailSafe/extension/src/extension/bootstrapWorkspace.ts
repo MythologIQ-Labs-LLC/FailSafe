@@ -2,7 +2,7 @@ import * as vscode from "vscode";
 import * as fs from "fs";
 import * as path from "path";
 import { WorkspaceMigration } from "../qorelogic/WorkspaceMigration";
-import type { IQorLogicPackageInstaller } from "../qorlogic/QorLogicPackageInstaller";
+import type { EmbeddedSpawner } from "../qorlogic/embeddedRun";
 import type { QorLogicSkillIngestor } from "../qorlogic/QorLogicSkillIngestor";
 import { hasVerifiedBootstrapHosts, summarizeBootstrapIngestion } from "./bootstrapSkillOutcome";
 import { FROZEN_QOR_LOGIC_VERSION } from "../qorlogic/hostLayouts";
@@ -12,7 +12,7 @@ export { assembleReport, type BootstrapStep, type BootstrapReport };
 export interface BootstrapDeps {
   context: vscode.ExtensionContext;
   workspaceRoot: string;
-  installer: IQorLogicPackageInstaller;
+  spawner: EmbeddedSpawner;
   ingestor: QorLogicSkillIngestor;
   output: vscode.OutputChannel;
 }
@@ -26,14 +26,14 @@ export type BootstrapMode = "auto" | "interactive" | "silent";
  *   1. WorkspaceMigration.checkAndRepair — `.failsafe/` dirs, `.gitignore`,
  *      intent schema, etc. (existing).
  *   2. Ensure governance directory shape (`.failsafe/governance/`).
- *   3. Read-only frozen Qor-logic version + dependency checks; an absent
- *      package needs an explicit local verified wheel and operator consent.
+ *   3. #463 PR-2: report the embedded runtime's verification and readiness
+ *      (LD1, LD6); nothing is downloaded or installed, no user Python runs.
  *   4. Qor-logic skill ingestion requires interactive approval; installation
  *      success requires on-disk receipt and actual file SHA-256 verification.
  *
- * Silent/auto never download or upgrade the package or install its skills.
- * The workspace migration and governance directory steps may still write
- * in non-silent modes. Interactive mode asks before package/skill installation.
+ * Silent/auto never install skills. The workspace migration and governance
+ * directory steps may still write in non-silent modes. Interactive mode asks
+ * before skill installation.
  */
 export async function runWorkspaceBootstrap(
   deps: BootstrapDeps,
@@ -42,12 +42,12 @@ export async function runWorkspaceBootstrap(
   const steps: BootstrapStep[] = [];
   steps.push(await stepWorkspaceMigration(deps, mode));
   steps.push(stepGovernanceDirs(deps, mode));
-  const pkgStep = await stepQorLogicPackage(deps, mode);
-  steps.push(pkgStep);
-  if (pkgStep.status === "ok" || pkgStep.status === "performed") {
+  const runtimeStep = stepEmbeddedRuntime(deps);
+  steps.push(runtimeStep);
+  if (runtimeStep.status === "ok") {
     steps.push(await stepSkillIngestion(deps, mode));
   } else {
-    steps.push({ name: "skill-ingestion", status: "deferred", detail: "qor-logic not installed" });
+    steps.push({ name: "skill-ingestion", status: "deferred", detail: "embedded governance runtime unavailable" });
   }
   return assembleReport(steps);
 }
@@ -92,62 +92,15 @@ function stepGovernanceDirs(deps: BootstrapDeps, mode: BootstrapMode): Bootstrap
   };
 }
 
-async function stepQorLogicPackage(
-  deps: BootstrapDeps,
-  mode: BootstrapMode,
-): Promise<BootstrapStep> {
-  const status = await deps.installer.verifyInstalledVersion();
-  if (status.installed === FROZEN_QOR_LOGIC_VERSION) return frozenPackagePresent(deps);
-  if (status.installed !== null) {
-    return { name: "qor-logic-package", status: "deferred",
-      detail: `Installed ${status.installed}; expected frozen ${FROZEN_QOR_LOGIC_VERSION}. No automatic upgrade/downgrade.` };
+/** #463 PR-2: the embedded runtime's state (LD1/LD6); never installs or falls back. */
+export function stepEmbeddedRuntime(deps: Pick<BootstrapDeps, "spawner">): BootstrapStep {
+  const snap = deps.spawner.readiness.snapshot();
+  if (snap.state === "verified" && deps.spawner.runtime) {
+    return { name: "embedded-runtime", status: "ok",
+      detail: `embedded Qor-logic ${FROZEN_QOR_LOGIC_VERSION} runtime verified; conformance separate` };
   }
-  if (mode !== "interactive") {
-    return { name: "qor-logic-package", status: "deferred",
-      detail: "Missing or unverified qor-logic; select the verified 0.176.1 wheel interactively. No automatic network installation." };
-  }
-  return installVerifiedWheel(deps);
-}
-
-async function frozenPackagePresent(deps: BootstrapDeps): Promise<BootstrapStep> {
-  const health = await deps.installer.verifyInstalledDependencies();
-  if (!health.ok) {
-    return { name: "qor-logic-package", status: "deferred",
-      detail: `Frozen wheel present but dependencies unhealthy: ${health.error}; skill installation withheld` };
-  }
-  return { name: "qor-logic-package", status: "ok",
-    detail: `frozen version ${FROZEN_QOR_LOGIC_VERSION} and dependencies present; conformance separate` };
-}
-
-/** Interactive only: local wheel picker, then modal consent, then install and re-verify. */
-async function installVerifiedWheel(deps: BootstrapDeps): Promise<BootstrapStep> {
-  const selected = await vscode.window.showOpenDialog({
-    canSelectFiles: true, canSelectFolders: false, canSelectMany: false,
-    filters: { "Python wheel": ["whl"] },
-    openLabel: "Select frozen Qor-logic wheel",
-  });
-  if (!selected?.length) return { name: "qor-logic-package", status: "deferred", detail: "operator declined wheel selection" };
-  const choice = await vscode.window.showWarningMessage(
-    `Install Qor-logic ${FROZEN_QOR_LOGIC_VERSION} from selected local wheel? FailSafe checks its pinned SHA-256, uses no network or dependency downloads, and will not replace an installed version.`,
-    { modal: true }, "Install verified wheel",
-  );
-  if (choice !== "Install verified wheel") return { name: "qor-logic-package", status: "deferred", detail: "operator declined install" };
-  const result = await deps.installer.install(selected[0].fsPath);
-  if (!result.ok) return { name: "qor-logic-package", status: "failed", detail: result.error ?? "install failed" };
-  return verifyAfterInstall(deps);
-}
-
-async function verifyAfterInstall(deps: BootstrapDeps): Promise<BootstrapStep> {
-  const recheck = await deps.installer.verifyInstalledVersion();
-  if (recheck.installed !== FROZEN_QOR_LOGIC_VERSION) {
-    return { name: "qor-logic-package", status: "failed", detail: "post-install version mismatch" };
-  }
-  const health = await deps.installer.verifyInstalledDependencies();
-  if (!health.ok) {
-    return { name: "qor-logic-package", status: "failed",
-      detail: `post-install dependencies unhealthy: ${health.error}` };
-  }
-  return { name: "qor-logic-package", status: "performed", detail: "exact verified wheel installed; conformance pending" };
+  return { name: "embedded-runtime", status: "failed",
+    detail: `${snap.state}: ${snap.reason || "unresolved"}; reinstall the FailSafe extension` };
 }
 
 async function stepSkillIngestion(

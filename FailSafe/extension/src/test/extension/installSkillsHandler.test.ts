@@ -21,22 +21,8 @@ class FakeIngestor {
   private readonly root = fs.mkdtempSync(path.join(os.tmpdir(), 'failsafe-install-handler-'));
   constructor() { fakeRoots.add(this.root); }
 
-  public probeError: string | null = null;
-  public pipError: string | null = null;
   public hostFailures = new Map<QorLogicHost, string>();
   public installCalls: Array<{ host: QorLogicHost; scope: QorLogicScope }> = [];
-
-  async probePython() {
-    return this.probeError
-      ? { ok: false as const, error: this.probeError }
-      : { ok: true as const, interpreter: '/usr/bin/python3', command: '/usr/bin/python3 -V' };
-  }
-
-  async ensurePackageInstalled() {
-    return this.pipError
-      ? { ok: false as const, error: this.pipError, stderrTail: 'mock-stderr' }
-      : { ok: true as const, command: 'qor-logic 0.176.1 verified and dependency-ready' };
-  }
 
   async installHost(host: QorLogicHost, scope: QorLogicScope): Promise<HostInstallResult> {
     this.installCalls.push({ host, scope });
@@ -84,13 +70,9 @@ suite('createInstallSkillsHandler', () => {
     for (const root of fakeRoots) fs.rmSync(root, { recursive: true, force: true });
     fakeRoots.clear();
   });
-  test('#463: Console selected-skill requests (including []) fail before Python and pip', async () => {
+  test('#463: Console selected-skill requests (including []) fail before any backup or spawn', async () => {
     for (const filter of [{ claude: ['qor-audit'] }, { claude: [] }]) {
       const fake = new FakeIngestor();
-      let pythonCalls = 0;
-      let pipCalls = 0;
-      fake.probePython = async () => { pythonCalls++; throw Error('unexpected Python probe'); };
-      fake.ensurePackageInstalled = async () => { pipCalls++; throw Error('unexpected pip install'); };
       const events: QorLogicInstallInvocation[] = [];
       const handler = createScaffoldWithWebOptions(
         asIngestor(fake), { onProgress: (event) => events.push(event) },
@@ -102,42 +84,30 @@ suite('createInstallSkillsHandler', () => {
       assert.equal(report.invocations[0].host, 'claude');
       assert.match(report.invocations[0].error ?? '', /Selected-skill installation is unavailable/);
       assert.equal(report.invocations[0].operationId, 'test-op-463');
-      assert.equal(pythonCalls, 0);
-      assert.equal(pipCalls, 0);
       assert.equal(fake.installCalls.length, 0);
       assert.equal(events.length, 1);
     }
   });
 
-  test('#463: empty, duplicate and unknown runtime host requests never execute Python', async () => {
+  test('#463: empty, duplicate and unknown runtime host requests never spawn', async () => {
     for (const hosts of [
       [],
       ['claude', 'claude'],
       ['__proto__'],
     ]) {
       const fake = new FakeIngestor();
-      let pythonCalls = 0;
-      let pipCalls = 0;
-      fake.probePython = async () => { pythonCalls++; throw Error('unexpected Python process'); };
-      fake.ensurePackageInstalled = async () => { pipCalls++; throw Error('unexpected pip install'); };
       const handler = createScaffoldWithWebOptions(asIngestor(fake));
       const result = await handler(hosts as QorLogicHost[], 'repo', undefined, { operationId: 'host-guard' });
       assert.equal(result.ok, false);
       assert.deepEqual(result.invocations.map((i) => i.phase), ['qorlogic-install']);
       assert.match(result.invocations[0].error ?? '', /host-selection-(?:empty|duplicate|unsupported)/);
       assert.equal(result.invocations[0].operationId, 'host-guard');
-      assert.equal(pythonCalls, 0);
-      assert.equal(pipCalls, 0);
       assert.equal(fake.installCalls.length, 0);
     }
   });
 
-  test('#463: global Console operation fails before Python, pip or host writes', async () => {
+  test('#463: global Console operation fails before any spawn, backup or host writes', async () => {
     const fake = new FakeIngestor();
-    let pythonCalls = 0;
-    let pipCalls = 0;
-    fake.probePython = async () => { pythonCalls++; throw Error('unexpected global Python probe'); };
-    fake.ensurePackageInstalled = async () => { pipCalls++; throw Error('unexpected global pip install'); };
     const events: QorLogicInstallInvocation[] = [];
     const run = createScaffoldWithWebOptions(asIngestor(fake), { onProgress: (e) => events.push(e) });
     const report = await run(['claude'], 'global', undefined, { operationId: 'scope-test' });
@@ -147,13 +117,11 @@ suite('createInstallSkillsHandler', () => {
     assert.equal(report.invocations[0].scope, 'global');
     assert.match(report.invocations[0].error ?? '', /Global-scope installation is unavailable/);
     assert.equal(report.invocations[0].operationId, 'scope-test');
-    assert.equal(pythonCalls, 0);
-    assert.equal(pipCalls, 0);
     assert.equal(fake.installCalls.length, 0);
     assert.equal(events.length, 1);
   });
 
-  test('full success: 5+N invocations in declared order with correct phases', async () => {
+  test('full success: 2+N invocations in declared order with correct phases', async () => {
     const fake = new FakeIngestor();
     const handler = createInstallSkillsHandler(fakeContext(), asIngestor(fake), {}, 'defaults');
 
@@ -162,8 +130,6 @@ suite('createInstallSkillsHandler', () => {
     assert.notEqual(report, null);
     const phases = report.invocations.map((i) => `${i.phase}${i.host ? ':' + i.host : ''}`);
     assert.deepEqual(phases, [
-      'python-probe',
-      'pip-install',
       'qorlogic-install:claude',
       'qorlogic-install:codex',
       'provenance',
@@ -177,32 +143,26 @@ suite('createInstallSkillsHandler', () => {
     ]);
   });
 
-  test('python-probe failure short-circuits all subsequent phases', async () => {
+  test('#463 PR-2: an unavailable embedded runtime fails each host with its marker and never opens a file dialog', async () => {
     const fake = new FakeIngestor();
-    fake.probeError = 'no-python-found';
-    const handler = createInstallSkillsHandler(fakeContext(), asIngestor(fake), {}, 'defaults');
-
-    const report = await handler() as QorLogicInstallReport;
-
-    const phases = report.invocations.map((i) => i.phase);
-    assert.deepEqual(phases, ['python-probe']);
-    assert.equal(report.invocations[0].status, 'error');
-    assert.equal(report.ok, false);
-    assert.equal(fake.installCalls.length, 0);
-  });
-
-  test('pip-install failure short-circuits qorlogic-install + provenance + refresh', async () => {
-    const fake = new FakeIngestor();
-    fake.pipError = 'pip-failed';
-    const handler = createInstallSkillsHandler(fakeContext(), asIngestor(fake), {}, 'defaults');
-
-    const report = await handler() as QorLogicInstallReport;
-
-    const phases = report.invocations.map((i) => i.phase);
-    assert.deepEqual(phases, ['python-probe', 'pip-install']);
-    assert.equal(report.invocations[1].status, 'error');
-    assert.equal(report.ok, false);
-    assert.equal(fake.installCalls.length, 0);
+    fake.hostFailures.set('claude', 'embedded-runtime-unavailable:embedded-runtime-missing');
+    fake.hostFailures.set('codex', 'embedded-runtime-unavailable:embedded-runtime-missing');
+    const original = vscode.window.showOpenDialog;
+    let dialogs = 0;
+    (vscode.window as { showOpenDialog: unknown }).showOpenDialog = async () => { dialogs++; return undefined; };
+    try {
+      const handler = createInstallSkillsHandler(fakeContext(), asIngestor(fake), {}, 'defaults');
+      const report = await handler() as QorLogicInstallReport;
+      assert.deepEqual(report.invocations.map((i) => i.phase), ['qorlogic-install', 'qorlogic-install', 'provenance', 'refresh']);
+      assert.deepEqual(report.failures.map((f) => f.error), [
+        'embedded-runtime-unavailable:embedded-runtime-missing',
+        'embedded-runtime-unavailable:embedded-runtime-missing',
+      ]);
+      assert.equal(report.ok, false);
+      assert.equal(dialogs, 0, 'no wheel picker exists');
+    } finally {
+      (vscode.window as { showOpenDialog: unknown }).showOpenDialog = original;
+    }
   });
 
   test('one-host failure: siblings continue; provenance + refresh still emit; ok=false', async () => {
@@ -214,8 +174,6 @@ suite('createInstallSkillsHandler', () => {
 
     const phases = report.invocations.map((i) => `${i.phase}${i.host ? ':' + i.host : ''}`);
     assert.deepEqual(phases, [
-      'python-probe',
-      'pip-install',
       'qorlogic-install:claude',
       'qorlogic-install:codex',
       'provenance',
@@ -240,11 +198,11 @@ suite('createInstallSkillsHandler', () => {
 
     await handler();
 
-    // Each phase emits 2 events (running + final). 6 phases * 2 = 12.
-    assert.equal(events.length, 12);
-    assert.equal(events[0].phase, 'python-probe');
+    // Each phase emits 2 events (running + final). 4 phases * 2 = 8.
+    assert.equal(events.length, 8);
+    assert.equal(events[0].phase, 'qorlogic-install');
     assert.equal(events[0].status, 'running');
-    assert.equal(events[1].phase, 'python-probe');
+    assert.equal(events[1].phase, 'qorlogic-install');
     assert.equal(events[1].status, 'success');
   });
 

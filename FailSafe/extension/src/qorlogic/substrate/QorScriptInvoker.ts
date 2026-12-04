@@ -1,11 +1,5 @@
-import {
-  defaultInstallerRun,
-  type InstallerRun,
-} from '../QorLogicPackageInstaller';
-import {
-  PythonInterpreterResolver,
-  type InterpreterResult,
-} from '../PythonInterpreterResolver';
+import { embeddedArgv } from '../embeddedRuntime';
+import { spawnerUnavailable, type EmbeddedSpawner } from '../embeddedRun';
 import type { ModuleResult } from './types';
 
 export interface InvokeOptions {
@@ -28,41 +22,31 @@ export interface InvokeResult {
  * QorScriptInvoker — invoke `python -m qor.scripts.<module>` and shape the
  * subprocess outcome into a discriminable result.
  *
- * Composes against the REAL FailSafe primitives:
- *   - PythonInterpreterResolver (3-arg ctor `(config, vscode, run)`) is injected.
- *   - defaultInstallerRun (from QorLogicPackageInstaller) is the default
- *     spawn driver; tests swap via the `run` instance field.
- *   - InstallerRunResult exposes `{stdout, stderr, code, timedOut, spawnError?}`
- *     — NO `ok` field; we derive ok = (code === 0 && !timedOut && !spawnError).
+ * #463 PR-2 (LD2): the activation's one `EmbeddedSpawner` is its only spawn
+ * path (no default spawner): argv from `embeddedArgv` (`-I -B -X utf8`), spawn
+ * through `spawner.run`, readiness checked first by `spawnerUnavailable`.
+ * InstallerRunResult has no `ok`; ok = (code === 0 && !timedOut && !spawnError).
  */
 export class QorScriptInvoker {
-  // Tests inject a custom run by reassigning this field after construction.
-  private run: InstallerRun = defaultInstallerRun;
-
-  constructor(private readonly resolver: PythonInterpreterResolver) {}
+  constructor(private readonly spawner: EmbeddedSpawner) {}
 
   async invoke(opts: InvokeOptions): Promise<InvokeResult> {
     const startedAt = Date.now();
-    const py: InterpreterResult = await this.resolver.resolve();
-
-    if (!py.ok) {
+    const unavailable = spawnerUnavailable(this.spawner);
+    if (unavailable || !this.spawner.runtime) {
       return {
         ok: false,
         code: null,
         stdout: '',
         stderr: '',
         durationMs: Date.now() - startedAt,
-        error: {
-          kind: 'spawn-error',
-          message: `python unresolved: ${py.reason}${py.detail ? ' — ' + py.detail : ''}`,
-        },
+        error: { kind: 'spawn-error', message: `embedded-runtime-unavailable:${unavailable ?? 'embedded-runtime-unresolved'}` },
       };
     }
 
     const timeoutMs = opts.timeoutMs ?? 60_000;
-    // -P: never import qor.scripts from the caller's cwd, the workspace (LD11).
-    const args = [...py.args, '-P', '-m', `qor.scripts.${opts.module}`, ...opts.args];
-    const result = await this.run(py.command, args, {
+    const [command, ...args] = embeddedArgv(this.spawner.runtime, ['-m', `qor.scripts.${opts.module}`, ...opts.args]);
+    const result = await this.spawner.run(command, args, {
       timeoutMs,
       cwd: opts.cwd,
     });

@@ -212,7 +212,11 @@
       },
       {
         "command": "failsafe.bootstrap",
-        "title": "FailSafe: Bootstrap Workspace (install qor-logic + scaffold)"
+        "title": "FailSafe: Bootstrap Workspace (verify governance runtime + scaffold)"
+      },
+      {
+        "command": "failsafe.qorlogic.restoreSkills",
+        "title": "FailSafe: Restore Qor-logic Skills from Backup"
       },
       {
         "command": "failsafe.installQorLogicSkillsDefaults",
@@ -407,7 +411,8 @@
           "type": "string",
           "default": "",
           "scope": "machine",
-          "description": "Override the Python interpreter used to install qor-logic. Leave empty to auto-detect (VS Code Python extension, then python3/python/py -3 probe). Read only from user settings, and an interpreter inside a workspace folder is never used: set an interpreter outside the workspace here."
+          "description": "Deprecated and ignored for governance: FailSafe runs Qor-logic only with its verified embedded runtime. A set value is read only as a hint to detect an existing external Qor-logic install, and is never executed.",
+          "markdownDeprecationMessage": "Ignored for governance. FailSafe now runs Qor-logic with the verified runtime bundled with the extension; this value is only a detection hint for an existing external install."
         },
         "failsafe.integrations.openDesign.enabled": {
           "type": "boolean",

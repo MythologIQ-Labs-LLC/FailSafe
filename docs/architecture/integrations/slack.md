@@ -30,7 +30,7 @@ The message is built as Block Kit header, section and context blocks `FailSafe/e
 ## Privileges and scopes
 
 Credential: one Slack incoming-webhook URL held in VS Code Secret Storage; the plain-text setting is deprecated and not read `FailSafe/extension/package.json:424-426` (`Plain-text settings are no longer read`).
-The webhook URL grants posting to its one channel and nothing else `FailSafe/extension/package.json:426` (`it grants posting to the target channel`).
+The webhook URL grants posting to its one channel and nothing else `FailSafe/extension/package.json:431` (`it grants posting to the target channel`).
 A disabled channel never consults the credential store `FailSafe/extension/src/integrations/credentials/credentialGates.ts:205-209` (`if (!enabled) return { enabled: false };`).
 The URL is redacted from any failure diagnostic `FailSafe/extension/src/integrations/notify-event.ts:39-41` (`return text.split(webhookUrl).join('[webhook]');`).
 Interactive approval from Slack would need a full Slack app with signed callbacks and is marked requires separate approval `FailSafe/extension/src/integrations/slack/slack-notify.ts:5-8` (`Approval decisions are NOT actioned in Slack`).
@@ -39,7 +39,7 @@ Interactive approval from Slack would need a full Slack app with signed callback
 
 | Capability | State | Symbol | Reached from | Test (depth) | Notes |
 |---|---|---|---|---|---|
-| notify | verified-shipped | `SlackNotifier` `FailSafe/extension/src/integrations/slack/SlackNotifier.ts:58` (`export class SlackNotifier {`) | `FailSafe/extension/src/extension/main.ts:308-313` (`new SlackNotifier(`) | `FailSafe/extension/src/test/integrations/notifier-wiring.test.ts` (unit) | The catalog declares capability `notify` for it in the descriptor table, which moved from integration-catalog.ts to integration-catalog-data.ts after v6.0.8 |
+| notify | verified-shipped | `SlackNotifier` `FailSafe/extension/src/integrations/slack/SlackNotifier.ts:58` (`export class SlackNotifier {`) | `FailSafe/extension/src/extension/main.ts:304-309` (`new SlackNotifier(`) | `FailSafe/extension/src/test/integrations/notifier-wiring.test.ts` (unit) | The catalog declares capability `notify` for it in the descriptor table, which moved from integration-catalog.ts to integration-catalog-data.ts after v6.0.8 |
 | veto-notice | verified-shipped | `mapGovernanceEvent` `FailSafe/extension/src/integrations/slack/slack-notify-map.ts:58-61` (`case 'sentinel.verdict': {`) | `FailSafe/extension/src/sentinel/VerdictRouter.ts:35` (`this.eventBus.emit('sentinel.verdict', verdict);`) | `FailSafe/extension/src/test/integrations/slack/slack-notify.test.ts` (unit) | Only BLOCK of the emitted decisions matches; QUARANTINE does not `FailSafe/extension/src/shared/types/sentinel.ts:15-20` (`"QUARANTINE";`) |
 | l3-queued-notice | verified-shipped | `mapGovernanceEvent` `FailSafe/extension/src/integrations/slack/slack-notify-map.ts:69-75` (`case 'qorelogic.l3Queued':`) | `FailSafe/extension/src/qorelogic/L3ApprovalService.ts:125` (`this.eventBus.emit('qorelogic.l3Queued', fullRequest);`) | `FailSafe/extension/src/test/integrations/slack/slack-notify.test.ts` (unit) | The queued request carries `filePath` `FailSafe/extension/src/shared/types/l3-approval.ts:21` (`filePath: string;`); on main (unreleased) it is shown as a path label (see Transformations) |
 | l3-decided-notice | verified-shipped | `mapGovernanceEvent` `FailSafe/extension/src/integrations/slack/slack-notify-map.ts:76-81` (`case 'qorelogic.l3Decided':`) | `FailSafe/extension/src/qorelogic/L3ApprovalService.ts:156` (`this.eventBus.emit('qorelogic.l3Decided', { request, decision });`) | `FailSafe/extension/src/test/integrations/notifier-wiring.test.ts` (unit) | The decision reaches the title. In v6.0.8 the path detail is missing because the path is under `request` (F09) `FailSafe/extension/src/qorelogic/L3ApprovalService.ts:156` (`{ request, decision }`); fixed on main, unreleased ([B263], see Transformations) |
@@ -117,4 +117,4 @@ Owner decision 2026-10-18 (#538), accepting the recommendation: **COMPLETE**. Bl
 
 [B264] Drift notices cannot fire on main and would carry no detail (F10) `FailSafe/extension/src/governance/CheckpointReconciler.ts:112` (`governance.driftDetected`).
 [B262] The release-seal notice kind is never produced (F08) `FailSafe/extension/src/integrations/slack/slack-notify-map.ts:14-19` (`'governance.driftDetected',`).
-The enable setting's description promises critical drift notices `FailSafe/extension/package.json:420` (`VETO, L3 queued/decided, critical drift`).
+The enable setting's description promises critical drift notices `FailSafe/extension/package.json:425` (`VETO, L3 queued/decided, critical drift`).
