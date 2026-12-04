@@ -133,7 +133,7 @@ export async function snapshotExactSelection(
   const states = parseSelectionStates(records.value, prefix.value, selectors);
   if (!states.ok) return refuse(states.reason);
   if (states.value.size === 0) return { ok: true, selection: { files: [] } };
-  const captured = await captureApprovedFiles(git, cwd, states.value);
+  const captured = await captureApprovedFiles(git, cwd, guard, states.value);
   return captured.ok ? { ok: true, selection: { files: captured.files } } : refuse(captured.reason);
 }
 
