@@ -40247,3 +40247,26 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for the merge of main 7312c2a9 (#736, then #742) into the #699 branch, per plan Phase 3 step 5 (iii). Merge 345e337a keeps 66396ba5 as first parent; conflicts were governance records only, no source, test or workflow file; the tools/governance/README.md collision with #701 did not arise because #701 is not on main. Ledger re-chained per step 4: main's META_LEDGER and SHADOW_GENOME are byte prefixes, branch entries #1056-#1066 are now #1129-#1139 from main's #1128 seal and Failure Entries #383-#386 are now #415-#418 (LEDGER-RECHAIN.md, rechain699.py). AUDIT_REPORT.md and the session pointer hold this cycle's values. #699 source, tests, plan and mutation script are byte-identical to 66396ba5. Intent lock re-captured at 345e337a (plan and audit hashes unchanged), committed in 10143b79, VERIFIED. Re-runs under LD16 on the merged tree: both test modules 27/27, none skipped (prefix tmp.3Ckgy1aHvY); mutants M1-M18 all killed by their named killers (prefix tmp.dOdHy9Y1uF). At 345e337a: verify-ledger post-anchor clean, ledger-fork rc 0, governance-health 8/8, citation-parity rc 0, verdict_reconcile 0, compile 0, test:node 1610 tests 0 fail 38 skipped; emitter with the six pins and provisional Q1 over 7312c2a9...345e337a (82 files) both PS.2.1; boundary 724 = main, added files 0. No deviation. The seal #1139 does not carry over. Not a seal, push or merge.
 
 ---
+
+### Entry #1141: SESSION SEAL - plan-699-ssdf-governance-emit (iteration 5), merge of main 7312c2a9; sealed head 97fa2d4b
+
+**Timestamp**: 2026-12-04T02:08:05Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise)
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31; GATE TRIBUNAL PASS #1136; IMPLEMENT #1137; IMPLEMENTATION ADDENDUM #1138; IMPLEMENT (merge) #1140; plan Phase 3 step 5 (iii))
+**Sealed head**: 97fa2d4bf2955def413cb1dcdfc255933c0f7c25 (pre-seal head; pinned base 7312c2a93910d472d11bf2719186cb75670e36c8)
+**Report**: `.failsafe/governance/evidence/issue-699/SUBSTANTIATE-merge.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/substantiate-iter2.json` (singleton substantiate.json is identical; ai_provenance substantiate / claude)
+**SSDF Practices**: PS.2.1
+**Spec Corpus Hash**: none (no spec deltas declared)
+
+**Content Hash**: `302730921d8f2e80785ac704efd6e61cc693104b4d08137090723d5f14e27f55`
+**Previous Hash**: `09c573fa49b868ba216e3ac9762da84b49a987158c82227b5ac218584c510da1`
+**Chain Hash (Merkle seal)**: `2afb93658b6825ca50b0859ae3b7f324b0c56d37897560858c3ab4e2983faca7`
+
+**Decision**: SESSION SEAL of the #699 SSDF emitter after the merge of main 7312c2a9 (#736, then #742), by a fresh-context independent Judge that authored none of the research, plan, audits, code, tests, merge, re-chain or implementation records. Merge 345e337a is a true merge (first parent 66396ba5, second 7312c2a9); replaying it with merge-tree conflicts only in six governance records, and the committed tree differs from the automatic merge only there plus LEDGER-RECHAIN.md and rechain699.py. Main's META_LEDGER and SHADOW_GENOME are exact byte prefixes. The Judge recomputed #1129-#1140 with chain_hash from main's #1128 seal: all links and chains match, the 11 re-chain rows equal LEDGER-RECHAIN.md, content hashes are unchanged and masked texts identical; Failure Entries #415-#418 carry 4 remapped Entry citations (+73), bare cross-lane numbers correctly untouched; status documents carry 26 remapped lane citations (23 GOVERNANCE_INDEX, 3 SYSTEM_STATE) and nothing from main was dropped (each dropped lane clause is verbatim in main's line). #699 source, tests, plan and mutation script are byte-identical to 66396ba5. Under LD16 at 97fa2d4b: 27/27 tests, none skipped (prefix tmp.FBZSu2KqlE); M1-M18 all killed by their named killers (prefix tmp.DpSeB51PlT). compile 0, citation-parity 0, test:node 1610 tests 0 fail 38 skipped. Step 7.4 used the emitter, because the frozen ssdf_tagger CLI rejects the governance class (negative control exit 2): python -I -X pycache_prefix with --expect-head 97fa2d4b --expect-base 7312c2a9 and the audited plan sha256 printed PS.2.1, equal to the independent Q1 recomputation with frozen compute_tags over the 86 files of 7312c2a9...97fa2d4b. Seal #973 does not apply; seal #1139 does not carry over. Boundary rule: added files 79 with 0 findings, every modified file at main's count (META_LEDGER 28, SHADOW_GENOME 5, SYSTEM_STATE 4), repository-wide 724 = main, rc 1 pre-existing. Identifier and path scan of the branch content and all 20 branch commit messages: 0. Intent lock VERIFIED; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health 8/8; verdict_reconcile 0. origin/main still 7312c2a9. Not merged, released or tagged.
+
+---
