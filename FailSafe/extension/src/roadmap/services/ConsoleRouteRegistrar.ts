@@ -286,11 +286,9 @@ export class ConsoleRouteRegistrar {
       getGenomeAllPatterns: () => sg().analyzeAllPatterns(),
       getGenomeUnresolved: (l) => sg().getUnresolvedEntries(l),
       // #196 Phase 1: OFF (enabled:false) ⇒ degrade-safe localOnly path; the
-      // injected runner is never invoked. Live enablement (config flag + real
-      // RunCommand/python) is the deferred Open Question in the plan.
+      // disabled call carries no spawner (#463 PR-2). Live enablement is the
+      // deferred Open Question in the plan.
       loadShadowGenome: () => loadShadowGenome({
-        run: async () => ({ stdout: "", stderr: "", code: 1 }),
-        python: "",
         enabled: false,
       }),
       // #454 -> #233 (FX892): the reconstructed-genome appendix now arrives as

@@ -64,7 +64,7 @@ const LD1_OTHER_IDS = [
 /** plan-532a LD7 criterion (2): files the plan names as scan hits. */
 const NAMED_HITS = {
   'scan-2': [
-    `${SRC}/qorlogic/QorLogicPackageInstaller.ts`, `${SRC}/shared/gitBootstrap.ts`,
+    `${SRC}/shared/gitBootstrap.ts`,
     `${SRC}/roadmap/services/MarketplaceInstaller.ts`, `${SRC}/roadmap/services/AdapterService.ts`,
     `${SRC}/extension/governedCommit.ts`,
   ],

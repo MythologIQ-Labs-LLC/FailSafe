@@ -32,30 +32,31 @@ const emptyState = (): ProgressState => ({ lines: [], terminal: 'idle' });
 suite('install-skills-progress reducer (Phase 1 contract)', () => {
   test('applyProgressUpdate appends a new line for a fresh phase + flips terminal to running', () => {
     const next: ProgressState = applyProgressUpdate(emptyState(), {
-      phase: 'python-probe',
+      phase: 'qorlogic-install',
       status: 'running',
     });
     assert.equal(next.lines.length, 1, 'one line appended');
-    assert.equal(next.lines[0].phase, 'python-probe');
+    assert.equal(next.lines[0].phase, 'qorlogic-install');
     assert.equal(next.lines[0].status, 'running');
     assert.equal(next.terminal, 'running');
   });
 
   test('applyProgressUpdate mutates existing phase line instead of appending duplicate', () => {
     const first: ProgressState = applyProgressUpdate(emptyState(), {
-      phase: 'python-probe',
+      phase: 'qorlogic-install',
       status: 'running',
     });
     const second: ProgressState = applyProgressUpdate(first, {
-      phase: 'python-probe',
+      phase: 'qorlogic-install',
       status: 'success',
-      interpreter: 'python3',
+      installedCount: 17,
+      destination: '.claude/skills/',
     });
     assert.equal(second.lines.length, 1, 'still one line — phase entry mutated, not appended');
     assert.equal(second.lines[0].status, 'success');
     assert.ok(
-      (second.lines[0].detail ?? '').includes('python3'),
-      `expected detail to mention python3, got: ${second.lines[0].detail}`,
+      (second.lines[0].detail ?? '').includes('.claude/skills/'),
+      `expected detail to mention the destination, got: ${second.lines[0].detail}`,
     );
   });
 
@@ -75,20 +76,20 @@ suite('install-skills-progress reducer (Phase 1 contract)', () => {
 
   test('applyError flips terminal to error, captures the error, and preserves lines', () => {
     const seed: ProgressState = {
-      lines: [{ phase: 'pip-install', status: 'running' }],
+      lines: [{ phase: 'qorlogic-install', status: 'running' }],
       terminal: 'running',
     };
     const failed: ProgressState = applyError(seed, {
-      error: 'pip failed',
-      stderrTail: 'ERROR: Could not find a version',
+      error: 'install failed',
+      stderrTail: 'ERROR: install-receipt-missing',
     });
     assert.equal(failed.terminal, 'error');
     assert.equal(failed.lines.length, 1, 'lines preserved so operator sees how far we got');
-    assert.equal(failed.lines[0].phase, 'pip-install');
-    assert.equal(failed.err?.error, 'pip failed');
+    assert.equal(failed.lines[0].phase, 'qorlogic-install');
+    assert.equal(failed.err?.error, 'install failed');
   });
 
-  test('full 5-phase happy-path sequence yields 5 success lines + terminal stays running until applyCompletion', () => {
+  test('full 3-phase happy-path sequence yields 3 success lines + terminal stays running until applyCompletion', () => {
     const sequence: Array<{
       phase: string;
       status: 'running' | 'success';
@@ -101,10 +102,6 @@ suite('install-skills-progress reducer (Phase 1 contract)', () => {
       destination?: string;
       summary?: { hostsVerified: number; totalFiles: number };
     }> = [
-      { phase: 'python-probe', status: 'running' },
-      { phase: 'python-probe', status: 'success', interpreter: '/usr/bin/python3' },
-      { phase: 'pip-install', status: 'running', command: 'pip install qor-logic' },
-      { phase: 'pip-install', status: 'success', version: '0.31.1' },
       { phase: 'qorlogic-install', status: 'running', host: 'claude', scope: 'repo' },
       {
         phase: 'qorlogic-install', status: 'success', host: 'claude', scope: 'repo',
@@ -119,9 +116,9 @@ suite('install-skills-progress reducer (Phase 1 contract)', () => {
     for (const ev of sequence) {
       state = applyProgressUpdate(state, ev);
     }
-    assert.equal(state.lines.length, 5, 'one line per distinct phase');
+    assert.equal(state.lines.length, 3, 'one line per distinct phase');
     const phases = state.lines.map(l => l.phase);
-    assert.deepEqual(phases, ['python-probe', 'pip-install', 'qorlogic-install', 'provenance', 'refresh']);
+    assert.deepEqual(phases, ['qorlogic-install', 'provenance', 'refresh']);
     assert.ok(state.lines.every(l => l.status === 'success'), 'all phases succeeded');
     assert.equal(state.terminal, 'running', 'terminal stays running until applyCompletion fires');
   });

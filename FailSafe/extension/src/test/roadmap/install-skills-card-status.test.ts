@@ -50,7 +50,7 @@ suite("install-skills-card status and output", () => {
       const root = dom.window.document.getElementById("root")!;
       root.innerHTML = renderInstallSkillsCard({
         running: false,
-        invocations: [{ phase: "python-probe", status: "success" }],
+        invocations: [{ phase: "refresh", status: "success" }],
         lastReport: null,
       });
       bindInstallSkillsCard(root, {});

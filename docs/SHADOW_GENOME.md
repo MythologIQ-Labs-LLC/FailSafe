@@ -4211,8 +4211,704 @@ None by the Judge, who may not edit plans. Required: amend LD5-LD9, Phase 1 Affe
 
 ## Failure Entry #383
 
+**Date**: 2026-12-03T17:14:31Z
+**Verdict ID**: GATE plan-v610-736-voice-pack-custody-reconciliation iteration 1 VETO (session 2026-12-03T1654-ce3125; report .failsafe/governance/evidence/issue-736/AUDIT-PLAN-iter1.md; ledger Entry #1056, branch-local)
+**Failure Mode**: SECURITY (identity bound after validation), plus HALLUCINATION-class infrastructure citations, COMPLEXITY_VIOLATION (nested ternary outside Razor scope) and a research phase without its ledger artifact
+
+### What Failed
+The native plan for PR #736 (Voice Pack transaction custody, public-only publisher pin, reconciliation with main). The merge reconciliation, the canonical-pin rule and the owner-probe test map all held under re-execution.
+
+### Why It Failed
+- LD7 validates the previous pack and only then captures its directory identity, and never rechecks that identity before moving it. A directory swapped in during validation inherits the "previous" identity, passes every later match, and is recursively deleted after promotion. LD9 in the same plan uses the correct order (identify, validate, recheck).
+- A test (TC19) assumed an injection seam that the validator does not have (fs-bound assertRemovableVoicePack). The Razor tool the plan cited existed only on another unmerged branch.
+- LD11 scoped the Razor to production globs, so a PR-introduced nested ternary in a test helper the plan edits went unaddressed. "Do not grow" sat beside explicit growth budgets.
+- The research phase skipped its ledger entry on a "would fork the chain" rationale that the plan's own branch-local re-chain section refutes.
+- A new post-commit progress callback was placed inside the failure path, so a throwing callback can report a committed install as failed.
+
+### Pattern to Avoid
+- Bind identity first, validate, then recheck identity immediately before acting. Never capture an identity after the checks it is meant to authorize.
+- Apply one custody order across all sites (swap, uninstall, staging) and test each site's swap-during-validation case.
+- Every test seam a TC depends on must exist or be declared as a signature change in Affected Files.
+- Measurement tools cited by a plan must be tracked in the tree the plan runs against.
+- Razor scope must include every file the plan edits, test helpers included.
+- Phase contract artifacts (the research ledger entry) are not optional on a branch that already plans branch-local entries.
+- Post-commit reporting must be isolated from the outcome.
+
+### Remediation Attempted
+None by the Judge (no plan or source edits). Required: amend the plan for G1-G5, record the RESEARCH BRIEF ledger entry on the branch as a disclosed late registration, and re-run /qor-audit.
+
+## Failure Entry #384
+
+**Date**: 2026-12-03T17:24:42Z
+**Verdict ID**: GATE plan-v610-736-voice-pack-custody-reconciliation iteration 2 VETO (session 2026-12-03T1654-ce3125; report .failsafe/governance/evidence/issue-736/AUDIT-PLAN-iter2.md; ledger Entry #1058, branch-local)
+**Failure Mode**: specification drift from moving a responsibility between modules without moving its failure rule and its test; an undeclared interface member; promised behaviours without tests
+
+### What Failed
+Iteration 2 of the #736 custody plan. It closed every iteration-1 ground, and the G1 fix was proven red/green under execution.
+
+### Why It Failed
+- Staging removal moved from the swap into the installer. The swap had turned a removal exception into a warning (pinned by an existing test); the plan stated only the "foreign" result for the new site, so a throw after the commit falls into the failure path. The plan also claimed every existing swap test still passes, including the one whose subject it removed.
+- A new cleanup step called io.rmdirSync on an exported ops interface that lacks that member.
+- Two new promised behaviours (remove the just-created directory on capture failure; report, never delete, a leftover backup) had no test.
+
+### Pattern to Avoid
+- When a responsibility moves between modules, move its error-handling rule and its test with it, and re-check every "existing tests pass unchanged" claim against the tests whose subject moved.
+- Every io member a plan calls must exist on the declared io type, or the addition must be declared.
+- Every behaviour a plan promises in an amendment needs a named test, even a small one.
+
+### Remediation Attempted
+None by the Judge. Required: amend the plan for H1-H3 and re-run /qor-audit.
+
+## Failure Entry #385
+
+**Date**: 2026-12-03T17:32:12Z
+**Verdict ID**: GATE plan-v610-736-voice-pack-custody-reconciliation iteration 3 VETO (session 2026-12-03T1654-ce3125; report .failsafe/governance/evidence/issue-736/AUDIT-PLAN-iter3.md; ledger Entry #1059, branch-local)
+**Failure Mode**: a remediation added a new post-commit step without the post-commit isolation rule the two previous grounds established; plan-text type contradiction
+
+### What Failed
+Iteration 3 of the #736 custody plan. H1-H3 were closed and verified.
+
+### Why It Failed
+- The N3 answer added a directory listing after the commit point inside the swap. Nothing says its exceptions become warnings, so a committed install can again be reported as failed. This is the third instance of the class after G5 (progress callback) and H1 (staging removal).
+- One locked decision typed every helper with an io type the caller cannot satisfy, while another offered two alternatives and "picks the first".
+
+### Pattern to Avoid
+- Define one rule for the commit point: every step after it (reports, removals, listings, warnings) is best-effort and can only add warnings. Apply that rule to each new step as it is added, rather than fixing one step per audit round.
+- Do not leave alternatives in locked decisions; state one type per function.
+
+### Remediation Attempted
+None by the Judge. Required: amend the plan for J1-J2 and re-run /qor-audit.
+
+## Failure Entry #386
+
+**Date**: 2026-12-03T17:48:00Z
+**Verdict ID**: GATE plan-v610-736-voice-pack-custody-reconciliation iteration 4 VETO (session 2026-12-03T1654-ce3125; report .failsafe/governance/evidence/issue-736/AUDIT-PLAN-iter4.md; ledger Entry #1061, branch-local)
+**Failure Mode**: SPECIFICATION_DRIFT - a helper was made to throw on unexpected errors, but the failure path that calls it was given no rule for that exception
+
+### What Failed
+Iteration 4 of the #736 custody plan. J1 (post-commit isolation) and J2 (typing, accounting) were closed and verified.
+
+### Why It Failed
+- LD5 now rethrows every non-ENOENT lstat error from holdsIdentity and removeOwnedDir. The swap's rollback decision, recovery classification and catch-path prepared cleanup all call these helpers. The plan does not say what such an exception produces there, so it can replace the primary error, and no recovery state describes a backup whose identity could not be checked. This contradicts "every failure reports a verified recovery state".
+
+### Pattern to Avoid
+- When a helper's error contract changes, re-walk every caller on both the success path and the failure path. State one failure-path rule: cleanup and verification errors never replace the primary error, and an unverifiable state has a truthful name.
+
+### Remediation Attempted
+None by the Judge. Required: amend the plan for K1 and re-run /qor-audit.
+
+## Failure Entry #387
+
+**Date**: 2026-12-02T03:13:15Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 14 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter14.md; ledger Entry #1070)
+**Failure Mode**: specification-drift (owner-directed exception scoped without re-walking the route table it excepts; superseded evidence host still named), test-failure (positive case on an unreachable route), infrastructure-mismatch (recorder API cannot carry the specified event), ghost-ui (visibility promised with no declared surface)
+
+### What Failed
+LD34 added a usage-exhausted failover from Qortara to embedded for governance-health and ledger-verify, and T4.26 proved it with a hosted 429 on ledger-verify. LD12's own route table makes hosted ledger-verify (and every Qortara ledger-verify) unsupported, so that path is UNAVAILABLE before dispatch; the only reachable path (native governance-health) was untested. The sticky failover window was not bound to the session generation or ordered after the router's availability checks. The ledger event was assigned to LedgerRecorder, whose only method records GOVERNANCE_RESUMED/PAUSED for a policy decision and swallows failures, with no LedgerEventType member and neither file in Affected Files. UI visibility had no result fields, state owner, tile/readiness change or re-check command. The decision-19 evidence amendment left decision 16 and the Phase 4 real-runtime bullet naming failsafe-qual.
+
+### Why It Failed
+The amendment was written from the owner's wording outward instead of from the existing locked decisions inward: the exception was not cross-walked against the capability-by-surface table, LD30's generation model, or the cited file's actual API.
+
+### Pattern to Avoid
+- When adding an exception to a routing rule, enumerate the exception per (surface, capability) from the existing route table and test only reachable cells.
+- Any cross-request state introduced on a governed surface must be keyed to its generation/identity and evaluated after availability checks.
+- Before naming an existing class as a recorder, read its method signature and event enum; declare the extension as Affected Files.
+- When a decision is superseded, grep the whole plan for its label (repeat of SG #381).
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V83-V87 and re-run /qor-audit as iteration 15.
+
+---
+
+## Failure Entry #388
+
+**Date**: 2026-12-02T03:24:48Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 1 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter1.md; ledger Entry #1071)
+**Failure Mode**: ghost-ui (panel action and panel states with no declared backend or producer), specification-drift (backup invariant enforced at one of two install callers), infrastructure-mismatch (filesystem layout assumption contrary to pip; undeclared phase-union consumers)
+
+### What Failed
+The per-PR plan restated program Phases 2-3 but narrowed several program rules while doing so. The readiness panel offers restore, yet restore exists only as a VS Code command and the Console's InstallOperation allowlist gains nothing. The blocked-by-policy and launch-refused panel lines depend on a "first spawn result" that no declared component records into the hub payload. The skill backup was placed in installSkillsHandler only, while bootstrapWorkspace calls ingestor.ingest directly in exactly the legacy cases the backup protects. External detection was restated as a dist-info "sibling" of the entry point, losing the program's site-packages lookup. Removing the python-probe and pip-install phases leaves the phase union, two UI label maps (which the program listed) and four suites undeclared.
+
+### Why It Failed
+The restatement was written from the program text and the deleted-module importer grep, not from the consumers of each changed contract (UI action routes, install callers, phase enum consumers, payload producers).
+
+### Pattern to Avoid
+- Every UI action in a plan needs a named route or handler; a VS Code command is not reachable from the Console webview.
+- A state rendered in the UI needs a named producer and a test from producer to payload, not only a mapper unit test.
+- A safety invariant ("before any overwrite") must sit at a choke point; grep every caller of the overwriting operation.
+- When restating an audited rule for a per-PR plan, diff it against the source; narrowing it is drift.
+- When removing an enum member, grep the enum's consumers, not only the importers of deleted files.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V1-V5 and re-run /qor-audit as iteration 2.
+
+---
+
+## Failure Entry #389
+
+**Date**: 2026-12-02T03:29:00Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 15 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter15.md; ledger Entry #1072)
+**Failure Mode**: infrastructure-mismatch (schema bump without its pinning suite; recorder wiring undeclared), test-failure (an existing assertion on the old schema version), owasp-violation A04 (a disabled ledger's stub return would be reported as a recorded write)
+
+### What Failed
+The V86 remediation declared a new LedgerRecorder method, a LedgerEventType member and a ledger_entry.json bump from 1.2 to 1.3, but did not read the consumers of those contracts. fixtures.match.test.ts pins $schema-version to 1.2 and is not in Affected Files. LedgerManager.appendEntry returns a STUB_DISABLED entry instead of throwing when the manager is disabled, so the declared failure semantics ("disabled or thrown") miss the commonest no-write path and would claim recorded: true. The append's required agentDid and the caller that reaches the GovernanceAdapter-private recorder are not named.
+
+### Why It Failed
+The remediation was written from the ground's wording (declare the method and enum member) rather than from the callee's actual behaviour and the tests that pin the changed contract.
+
+### Pattern to Avoid
+- When bumping a versioned schema, grep for assertions on the old version string and declare those suites.
+- When defining "recorded" vs "not recorded", read the callee's disabled path; a stub return is not a write.
+- A new method on a privately held instance needs a named caller and wiring.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V88-V89 and re-run /qor-audit as iteration 16.
+
+---
+
+## Failure Entry #390
+
+**Date**: 2026-12-02T03:38:35Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 2 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter2.md; ledger Entry #1073)
+**Failure Mode**: ghost-ui (a payload field and a rendered hint with no producer), specification-drift (a readiness choke point not threaded to the spawn sites that LD6 says it covers), owasp-violation A01/A04 (file copy and restore paths taken from workspace-planted JSON without containment)
+
+### What Failed
+The V2 remediation wired the `runtime` field from producer to payload but added a sibling `legacy` field and a backup-presence hint without naming who fills them. The readiness owner was introduced as `createEmbeddedRun(readiness)`, but the N9 fix routed the substrate path through a module-level `embeddedRunCommand` over the unbound run, and `QorScriptInvoker` still self-defaults its spawn function. The V3 backup was placed at the right choke point, but neither backup nor restore states a path-containment rule, although receipts and `backup.json` are workspace files.
+
+### Why It Failed
+Each ground was answered at the point it named (the runtime field, the bootstrap caller, the typing of `main.ts:233`) without re-tracing the neighbouring fields and the actual default spawn function, and the new file-copy feature was specified for function, not for hostile input.
+
+### Pattern to Avoid
+- When fixing a producer gap for one field, list every field the UI reads from the same object and name the producer of each.
+- A choke point ("every spawn passes X") must be checked against each spawn site's real default, including instance-field defaults.
+- A type-compatibility fix must not route around the behavioural owner it was meant to feed.
+- Any file operation whose paths come from workspace JSON needs a stated containment rule and a hostile-path test.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V6-V8 and re-run /qor-audit as iteration 3.
+
+---
+
+## Failure Entry #391
+
+**Date**: 2026-12-02T03:43:08Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 16 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter16.md; ledger Entry #1074)
+**Failure Mode**: infrastructure-mismatch (a bootstrap-constructed instance returned for consumers whose declared signatures and data sources cannot receive it), coverage-gap (a declared recording behaviour on every window clear with no asserting test)
+
+### What Failed
+The V89 remediation named the recorder, the DID, the stub check and the GovernanceAdapter delegation, and had bootstrapQorLogic construct FailoverState and return it on QorLogicSubstrate "for the router and hub-payload-assembler". But route(routes, providers, req) takes no failover state, the assembler reads only HubPayloadSource (built by ConsoleServer through main.ts), and the revoke and generation-change paths that end windows hold no reference. The N157 answer declared end rows for six causes, but only the reset-elapsed end is tested; T4.27 points at T4.26 for the rest, and T4.26 has no such assertion.
+
+### Why It Failed
+The fix traced the call chain backward from the ledger to the composition root and stopped there, without tracing forward from the composition root to each consumer's declared signature. A cross-reference between tests was written without checking that the target test holds the assertion.
+
+### Pattern to Avoid
+- An instance built at the composition root must be traced to every consumer's declared parameter or data source; "returned for X" is not wiring.
+- Pure functions cannot consult a stateful instance unless the signature carries it.
+- When one test defers an assertion to another, read the other test's text and confirm it is there.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V90-V91 and re-run /qor-audit as iteration 17.
+
+---
+
+## Failure Entry #392
+
+**Date**: 2026-12-02T03:49:36Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 3 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter3.md; ledger Entry #1075)
+**Failure Mode**: infrastructure-mismatch (an existing suite of a changed signature left undeclared), specification-drift (stale producer and parameter wording left beside the corrected text; a helper deleted with its module while the plan still needs it), coverage-gap (declared size bounds with no test and an unbounded restore read)
+
+### What Failed
+The V7 fix changed `registerSubstrateCommand`'s fourth parameter from `RunCommand` to a spawner but did not declare `substrate-command.test.cjs` (FX715), which passes a `RunCommand` seven times. The V6 fix rewrote LD4's producer, but LD6 still states the old two-argument call, and LD12 and the caller list still say the callers take `EmbeddedRuntime` rather than the spawner, whose type has no home. The N12 fix added `meetsFloor` as a bare `>=` over version strings, while the only `compareVersions` is deleted with `QorLogicPackageInstaller.ts`. The V8 hostile list has no oversized case, and restore has no stored-file bound.
+
+### Why It Failed
+Each remediation edited the locked decision it named without searching the plan for other statements of the same contract, and without searching tests for callers of the signature it changed. A required-field fix was written as notation rather than traced to the deleted helper that computed it.
+
+### Pattern to Avoid
+- When a signature changes, grep `src/test` for every caller of it, not only the production callers.
+- After correcting a contract in one LD, grep the plan for every other statement of that call or type and align them.
+- Before deleting a module, list each exported helper that the replacement still needs and declare its new home.
+- Every declared bound needs a test that exceeds it, and every read of workspace-controlled input needs a bound.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V9-V12 and re-run /qor-audit as iteration 4.
+
+---
+
+## Failure Entry #393
+
+**Date**: 2026-12-02T03:56:47Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 17 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter17.md; ledger Entry #1076)
+**Failure Mode**: ghost-ui (a payload source swapped to an accessor whose shape is never declared, so the tile's fields have no producer), infrastructure-mismatch (a composition root that elides its inputs and declares no production caller for the objects it returns)
+
+### What Failed
+The V90 fix moved the payload from `route(...)` to `router.view()` without declaring what `view()` returns, while the tile still renders provider id, surface, origin and decision; T4.29 asserts only the failover window. `createGovernanceProvider({ recordFailover, ... })` elides the provider dependencies (PR-2 spawner, credentials, McpClientHost) that `bootstrapQorLogic` does not receive, and the returned `activation` and `qualification` have no declared command or settings-listener caller, so the revoke and deactivate clears are proven only by direct method calls.
+
+### Why It Failed
+The remediation traced the instance along the field path it was asked about, but not into the contents of the field or into the inputs and callers on either side of the new composition root.
+
+### Pattern to Avoid
+- When a payload source changes, declare the new source's return shape and test it against what the renderer reads.
+- A composition root must name the origin of every input; an ellipsis in a constructor call is an undeclared dependency.
+- Every object a factory returns needs a declared production caller (command registration, listener), and a test that drives that caller.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V92-V93 and re-run /qor-audit as iteration 18.
+
+---
+
+## Failure Entry #394
+
+**Date**: 2026-12-02T04:03:19Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 4 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter4.md; ledger Entry #1077)
+**Failure Mode**: specification-drift (a threading rule restated in prose but not in the per-site signatures; a shared result type asserted as the return value of sites whose return types differ)
+
+### What Failed
+The V10 fix added "never a bare `EmbeddedRuntime`" to the caller list, LD12 and FX710, but LD2's per-site items still give `QorScriptInvoker` a `(runtime, run)` constructor and the ingestor `spawner.runtime` and `spawner.run`. Neither site then holds the readiness that the mandated `unavailableResult(spawner.readiness.snapshot().reason)` reads. T2.4 and FX710 assert that each of four sites "returns `unavailableResult` (`timedOut: false`)", but those sites return `InvokeResult`, `ShadowGenomeResult`, `HostInstallResult` and `{ stdout, stderr, code }`, and none of them has `timedOut`.
+
+### Why It Failed
+The remediation edited the summary statements that the prior audit quoted, and did not re-derive the concrete signatures and return types at each site from the source.
+
+### Pattern to Avoid
+- When a rule is stated for all sites ("never X"), check every per-site signature in the same plan against it.
+- A helper's result type is not a site's return type. For each site, state what the site itself returns in the degraded case, and assert that value.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V13-V14 and re-run /qor-audit as iteration 5.
+
+---
+
+## Failure Entry #395
+
+**Date**: 2026-12-02T04:07:37Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-embedded-governance iteration 18 VETO (session 2026-11-26T0731-e7a823; report .failsafe/governance/evidence/issue-463/AUDIT-PLAN-iter18.md; ledger Entry #1078)
+**Failure Mode**: specification-drift (delegation obligations written against normative text that the same iteration left unchanged and that contradicts them)
+
+### What Failed
+O4 requires the payload to carry exactly one `governanceProvider` copy, but LD34 and the Phase 4 assembler row still mandate an assembler line that, at d851947c, can only add a second copy beside the one `qorLogicInstall` already carries. O1's "normative minimum shape" names the embedded provider `'embedded'` while `ProviderId`, LD13 and LD34 use `embedded-qor`, and types a single `failover` window while LD34 defines per-(surface, capability) windows.
+
+### Why It Failed
+The obligations were drafted as new text answering the prior grounds, without re-reading the existing normative statements (LD34, the types.ts row, LD13) they constrain.
+
+### Pattern to Avoid
+- When adding an obligation that restricts an existing mandate, amend or remove the mandate in the same iteration.
+- A shape declared "normative" must reuse the plan's existing closed-set identifiers and cardinalities, not restate them.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V94-V95 and re-run /qor-audit as iteration 19.
+
+---
+
+## Failure Entry #396
+
+**Date**: 2026-12-02T04:15:03Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 5 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter5.md; ledger Entry #1079)
+**Failure Mode**: infrastructure-mismatch and feature-test-undeclared (a retained parameter typed by a deleted module; a per-line assertion extended to a module that does not use the changed path)
+
+### What Failed
+The plan deletes `PythonInterpreterResolver.ts`, the sole exporter of `ConfigLike`, while keeping the `config: ConfigLike` parameter of `createSubstrateRunner` and `registerSubstrateCommand` (T2.13 and the seven FX715 call sites); LD2's type-move inventory omits it, and the parameter only ever fed the deleted resolver. FX715 asserts that all three asserted module lines carry `embedded-runtime-unavailable`, but `feature_index_verify` is a TS-local adapter with no invoker, so a correct implementation fails that assertion.
+
+### Why It Failed
+The type inventory was built from the run types the plan was already changing, not from every export of each deleted module checked against its surviving importers; the FX715 assertion was written from the suite's line list without checking which of those modules call the invoker.
+
+### Pattern to Avoid
+- Before deleting a module, list every export it has and give each surviving importer of each export a disposition (moved, removed with its parameter, or replaced).
+- When a test asserts a property of every item in a list, confirm each item actually exercises the code path that produces the property.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V15-V16 and re-run /qor-audit as iteration 6.
+
+---
+
+## Failure Entry #397
+
+**Date**: 2026-12-02T04:21:45Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 6 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter6.md; ledger Entry #1081)
+**Failure Mode**: infrastructure-mismatch and specification-drift (a signature change applied in one place but not in the test and decision text that restate it; a note's answer that adds an export the locked decision forbids)
+
+### What Failed
+The `config` parameter was dropped in the caller entry and the suite disposition, but T2.13 still calls `createSubstrateRunner(ws, bus, config, spawner)`, LD12 still says the suite's call sites keep their argument position, and LD2 still cites the four-parameter signature. The N29 answer introduced `UNAVAILABLE_SPAWNER`, a module-level spawner export that LD2 says does not exist, with a readiness state (`unavailable`) that LD1/LD6 do not define, and claimed a -1 line delta that ignores the import it needs.
+
+### Why It Failed
+Each answer was edited at the one location the finding cited, without grepping the plan for every other restatement of the changed signature or the invariant the new constant touches.
+
+### Pattern to Avoid
+- After changing a signature, grep the whole plan for the function name and update every call, test and locked-decision restatement in the same iteration.
+- A new export or state value must be added to the locked decision that enumerates exports or states, and must be checked against that decision's stated invariants.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V17-V18 and re-run /qor-audit as iteration 7.
+
+---
+
+## Failure Entry #398
+
+**Date**: 2026-12-02T04:26:31Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 7 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter7.md; ledger Entry #1082)
+**Failure Mode**: specification-drift (an options type changed in the locked decision but not in a caller-disposition entry that restates it)
+
+### What Failed
+The V18 answer changed `loadShadowGenome`'s options to a discriminated union in LD2 (4) and the `ConsoleRouteRegistrar.ts` entry, but the Affected Files entry for the four spawn-site modules still gives the iteration-6 shape `loadShadowGenome({ spawner, genomePath?, enabled? })`. That shape requires a spawner, so the disabled call `loadShadowGenome({ enabled: false })` would not compile.
+
+### Why It Failed
+This repeats SG #397. The V17 answer grepped the plan for the function names it had been told to search for, but the V18 answer did not run the same whole-plan search for `loadShadowGenome(` and `genomePath?`.
+
+### Pattern to Avoid
+- Whenever a remediation changes any signature or options type, grep the whole plan for every restatement of it (function name and distinctive field names). Do this for every finding, not only the one whose remediation text asked for it.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V19 and re-run /qor-audit as iteration 8.
+
+---
+
+## Failure Entry #399
+
+**Date**: 2026-12-02T05:59:27Z
+**Verdict ID**: SUBSTANTIATE plan-v610-463-pr2-embedded-consumption iteration 8 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/SEAL-PR2.md; ledger Entry #1085)
+**Failure Mode**: COMPLEXITY_VIOLATION (new code at nesting depth 4; a plan-bounded over-250 test file exceeded its delta; the implement record omitted the function metrics the plan required)
+
+### What Failed
+NEW `legacyInstalls.ts` `detectExternalInstall` nests for > for > for > if (ESLint max-depth reports 4 at line 67) against LD12's nesting limit of 3. `substrate-command.test.cjs` grew +13 lines against LD12's +3 bound. The implement record listed file sizes but no function-length or nesting metrics, although LD12 requires both.
+
+### Why It Failed
+The Razor self-check measured line counts only. Without a measured nesting column, the depth-4 loop went unseen, and the bound breach was disclosed instead of fixed.
+
+### Pattern to Avoid
+- Before recording an implementation, run a nesting and function-length measurement (for example ESLint `max-depth: 3` and `max-lines-per-function: 40`) on every new and changed source file and paste the table into the record.
+- A plan-declared delta bound is a locked decision. Fix the code to meet it, or amend the plan and re-audit. Disclosure alone does not satisfy it.
+
+### Remediation Attempted
+None by the Judge, who may not edit source, tests or plans. Required: extract the inner site-packages loop into a helper, bring the suite within +3 (or amend LD12 and re-audit), add the metrics table to the implement record, then re-run /qor-substantiate.
+
+---
+
+## Failure Entry #400
+
+**Date**: 2026-12-02T09:11:57Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 9 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter9.md; ledger Entry #1092)
+**Failure Mode**: specification-drift (a new fail-closed rule and a new test ID were added without updating the existing test descriptor and CI line they invalidate; a cited model was followed in shape but not in behaviour)
+
+### What Failed
+Iteration 9 made `restoreSkillsCommand` refuse when no restore gate is set and added T2.15, but T2.8 (and its suite case `legacyInstallClassify.test.cjs:170-183`) still restores through the command with no gate, and the CI Commands line still names T2.8-T2.14. LD5 also reads the active intent once for every destination while claiming the GovernanceRouter's shape, which reads it per operation; in assist mode that yields an Axiom 1 drift for every destination after the first.
+
+### Why It Failed
+The remediation was scoped to the finding's code path (restore) and did not search the plan for existing tests that exercise that path or for every list of test IDs. The cited model (GovernanceRouter) was copied for the action fields only.
+
+### Pattern to Avoid
+- When a change adds a precondition (fail closed, a new required dependency), grep the plan and the suites for every existing test that exercises the path and state how each satisfies the precondition.
+- When adding a test ID, grep for every range that enumerates test IDs (D4, CI Commands, inventory rows).
+- When citing existing code as the model, match its read-per-operation behaviour, not just its data shape.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V20-V22 and re-run /qor-audit as iteration 10.
+
+---
+
+## Failure Entry #401
+
+**Date**: 2026-12-02T20:13:18Z
+**Verdict ID**: SUBSTANTIATE plan-v610-463-pr2-embedded-consumption iteration 10 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/SEAL-PR2-fix4.md; ledger Entry #1095)
+**Failure Mode**: GHOST_PATH (a governance binding the cycle relies on was never refreshed: the intent lock still binds plan iteration 8 while the implementation follows iteration 10)
+
+### What Failed
+`intent_lock verify --session 2026-12-02T0315-a147ec` reports `DRIFT: plan`. The lock was captured for plan iteration 8. Iterations 9 (VETO) and 10 (PASS) followed, and the iteration-10 implementation (`06417080`) was written without re-running qor-implement Step 5.5, so the Step 4.6 ABORT row fails at seal.
+
+### Why It Failed
+Fix cycles 1-3 ran against an unchanged plan, so the lock kept verifying and the capture step stopped being exercised. When the plan iteration changed inside the same session, nothing prompted a new capture, and the implement record did not list it.
+
+### Pattern to Avoid
+- Whenever a plan iteration receives a new audit PASS, re-run `intent_lock capture` against that plan and audit report before the first implementation commit, and cite the `LOCKED:` output in the implement record.
+- Before handing to substantiate, run `intent_lock verify`; a DRIFT there is a seal ABORT.
+
+### Remediation Attempted
+None by the Judge, which must not capture the lock itself (that would pass the gate by construction). Required: the Governor captures the lock for iteration 10 against `AUDIT-PR2-PLAN-iter10.md`, records the late capture in an implement addendum, and re-runs /qor-substantiate.
+
+---
+
+## Failure Entry #402
+
+**Date**: 2026-12-02T22:10:25Z
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 12 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter12.md; ledger Entry #1099)
+**Failure Mode**: SECURITY_STUB (an authorization control that checks a precondition the writer does not rely on: a link check that misses dangling links and is not repeated before a link-following child writes)
+
+### What Failed
+LD15 authorizes the predicted install destinations and link-checks them, but existence follows fs.existsSync semantics (false for a dangling symlink), so a dangling link destination is evaluated as a new in-workspace file and ALLOWed, and the Python installer then creates the link target outside the workspace. The checks also run once, before many sequential awaited evaluations and the backup write, with no re-check before the spawn. Separately, restoreBackup keeps its authorized set optional, and LD17's relocation of the secret-scanner output breaks two declared-elsewhere test cases and three documentation lines that the plan does not list.
+
+### Why It Failed
+The control was modelled on the backup and restore writers, which never follow links (O_EXCL creates, rename), and reused their helper. The installer child is the one writer that follows links, so the check has to cover what that child does at the moment it writes. The latent-bypass standard applied to runQorlogicCli was not applied to the restore writer. The LD17 search covered source writes but not the tests and specs that asserted the old output path.
+
+### Pattern to Avoid
+- When an authorization depends on a path property (no link, contained), check it with lstat (ENOENT is the only "absent"), check it again immediately before a writer that follows links, and disclose the window that remains.
+- Apply a latent-bypass rule to every exported writer: an optional authorization parameter is an ungated path.
+- When a change moves an output path, grep the tests and documentation for the old path and declare each disposition.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V23-V25 as iteration 13 and re-run /qor-audit.
+
+---
+
+## Failure Entry #403
+
+**Date**: 2026-12-02T22:24:57Z
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 13 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter13.md; ledger Entry #1100)
+**Failure Mode**: SECURITY_STUB (a link check that models only symbolic links and junctions, while the link-following writer is also redirected by hard links)
+
+### What Failed
+Iteration 13 decides destination existence with lstat and re-checks before the spawn, but a destination that is a hard link to a file outside the workspace is an lstat regular file whose realpath stays in the workspace. Every check passes and the Python installer's write_bytes and copystat rewrite the outside inode; nothing detects it afterwards. T2.17 (h) was specified on a fixture where the backup write fails first, so it cannot prove the (6a) re-check. The N60 temporary-directory check runs after the directory has been created.
+
+### Why It Failed
+"Link" was read as "symbolic link or junction", the forms lstat exposes through isSymbolicLink. Hard links share an inode instead of redirecting a name, and only st.nlink reveals them. The test was designed against the install step alone, without tracing the earlier backup step that runs on the same fixture. The N60 refusal was added as a check on the created object rather than on its parent location.
+
+### Pattern to Avoid
+- For any writer that opens an existing path in place (truncate, write, chmod), refuse nlink > 1 as well as symlinks and junctions, and disclose hard links in the residual window.
+- When a test claims to prove one step of a multi-step sequence, trace every earlier step on the same fixture and pick a fixture where only the target step can refuse.
+- Decide whether a location is allowed before creating anything in it.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V26-V28 as iteration 14 and re-run /qor-audit.
+
+---
+
+## Failure Entry #404
+
+**Date**: 2026-12-02T22:35:39Z
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 14 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter14.md; ledger Entry #1101)
+**Failure Mode**: SECURITY_STUB (a containment check whose path canonicalization does not resolve every alias the platform supports, so the check fails open)
+
+### What Failed
+Iteration 14 moved the temp-inside-workspace check before mkdtempSync but canonicalized both paths with the JavaScript fs.realpathSync. On Windows that implementation resolves symbolic links and junctions only; 8.3 short names (C:\Users\JOHNSM~1\...) and subst or mapped drive letters stay unresolved, so a TEMP that aliases a workspace directory compares as outside and the scanner creates its directory inside the workspace without evaluation. Reproduced with an 8.3 alias and a subst drive. A new restore refusal (destination-hardlinked) was also added without a test.
+
+### Why It Failed
+"realpath" was assumed to mean "canonical path". On win32 only fs.realpathSync.native (GetFinalPathNameByHandle) returns the final path; the JS realpath walks lstat per component and keeps any alias spelling. Case-insensitivity was considered, but other alias classes were not. The restore check was added "uniformly" as hygiene and so escaped the per-refusal test discipline the plan applies elsewhere.
+
+### Pattern to Avoid
+- For any containment decision on Windows, canonicalize both sides with fs.realpathSync.native and test with an 8.3 alias and a subst drive, not only a case variant.
+- Use the one canonicalized value both for the check and for the operation that follows it.
+- Every new refusal code gets a named test case and a recorded mutation, including ones added only for uniformity.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V29-V30 as iteration 15 and re-run /qor-audit.
+
+---
+
+## Failure Entry #405
+
+**Date**: 2026-12-02T22:49:08Z
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 15 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter15.md; ledger Entry #1102)
+**Failure Mode**: GHOST_PATH (a canonicalization rule declared "everywhere" but applied only to the paths that already had a realpath call, leaving an lstat-only write path uncovered)
+
+### What Failed
+Iteration 15 replaced fs.realpathSync with fs.realpathSync.native at every existing realpath call and added a .native nearest-ancestor check for install destinations, because libuv does not report some reparse points as links. The backup write path never had a realpath call: writePlannedBackup decides "real directory" with lstat only (makeDirs, realDirChain). A junction to a \?\Volume{GUID}\ path, creatable without privilege (even by Node's fs.symlinkSync with type 'junction'), lstats as a plain directory, so an authorized backup was written outside the workspace (reproduced with the compiled helpers). The new checks outside LD17 also shipped without a test that distinguishes .native from the JS realpath.
+
+### Why It Failed
+The remedy was scoped by searching for "realpathSync" call sites instead of enumerating every write destination and asking what proves it is inside the workspace. N75's own rationale (libuv blind spots for name-surrogate reparse points) applied equally to the backup root but was attached only to install.
+
+### Pattern to Avoid
+- When a containment primitive changes, enumerate write destinations (from the mutation inventory), not call sites of the old primitive.
+- On Windows, lstat-based "not a link" checks are not containment: pair them with a .native realpath of the nearest existing ancestor for every write root.
+- Test each canonicalization site with a fixture the old and new primitives resolve differently (volume-GUID junction, 8.3, subst), with a recorded mutation.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V31-V32 as iteration 16 and re-run /qor-audit.
+
+---
+
+## Failure Entry #406
+
+**Date**: 2026-12-02T23:04:49Z
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 16 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter16.md; ledger Entry #1103)
+**Failure Mode**: HALLUCINATION (a containment primitive that assumes JavaScript case folding equals filesystem name equality)
+
+### What Failed
+Iteration 16 replaced per-site containment checks with one primitive, checkContained, whose canonical step compares the .native realpath of the nearest component with the canonical root using path.win32.relative and a case-folded equality. JavaScript toLowerCase is not NTFS case-insensitivity: U+212A KELVIN SIGN folds to ASCII k in JavaScript but is a distinct NTFS name. A volume-GUID junction (lstat: plain directory) into a sibling directory whose ancestor name differs only by that character passed every step and the post-write re-check, and the write landed outside the workspace (reproduced unelevated). The plan also forbade separate checks while leaving three existing checks (post-install nlink, backup-source host-root rule, receipt-verifier realpath) without a call site, and declared a privileged test row never-skip.
+
+### Why It Failed
+Case-insensitive comparison was added to avoid false refusals and was applied to the security decision itself (the root prefix) rather than only to the part below an already-proven canonical root. Consolidation removed per-site text without re-mapping every removed check to a site and code.
+
+### Pattern to Avoid
+- Compare canonical paths ordinally for the containment prefix; fold case only below the proven canonical root, and only where a folding error stays inside it.
+- Make the primitive return the path it examined and have the site act on exactly that path.
+- When consolidating checks, list every removed check with its new call site and refusal code, and confirm every never-skip test row runs unprivileged on the target host.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V33-V35 as iteration 17 and re-run /qor-audit.
+
+---
+
+## Failure Entry #407
+
+**Date**: 2026-12-02T23:26:34Z
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 17 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter17.md; ledger Entry #1104)
+**Failure Mode**: HALLUCINATION (assuming NTFS names are always ASCII case-insensitive, and that every site already builds its target from the raw root)
+
+### What Failed
+Iteration 17 made the containment prefix ordinal and folded only ASCII below the root. Two problems remained. The restore site still builds destinations from the canonical host root while the primitive compares them ordinally against the raw workspace root, so every restore refuses in a workspace opened under any non-canonical spelling (case variant, junction, 8.3, subst). The plan also asserted that the ASCII fold never equates names NTFS keeps distinct, but per-directory case sensitivity (settable unelevated) makes .claude and .CLAUDE distinct, and a volume-GUID junction into the twin passed every step.
+
+### Why It Failed
+The rule change was verified against the attack it targeted, but not against the sites' actual inputs (canonical versus raw bases) or against filesystem modes that change name equality.
+
+### Pattern to Avoid
+- When tightening a comparison, enumerate how each call site builds both operands and add positive control rows for non-canonical roots.
+- Do not state filesystem equivalence invariants without checking per-directory case sensitivity; prefer an ordinal comparison when a fold is not needed.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend V36-V37 as iteration 18 and re-run /qor-audit.
+
+---
+
+## Failure Entry #408
+
+**Date**: 2026-12-02T23:41:09Z
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 18 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter18.md; ledger Entry #1105)
+**Failure Mode**: COMPLEXITY_VIOLATION (a mutation declared against rows another mechanism already satisfies)
+
+### What Failed
+Iteration 18 added two independent acceptance paths for receipts written under another spelling of the workspace: an ASCII-insensitive raw prefix and a canonical fallback (rebase (ii)). Its mutation M10 (raw prefix made ordinal) named the positive-control rows (p1) and (q1) as rows that must turn red. They cannot: (p1) builds every target from the root's own spelling, and (q1) receipts of existing files are accepted by the canonical fallback. With the plan's own rule that a named row that stays green fails the mutation check, the test plan is unsatisfiable.
+
+### Why It Failed
+The mutation list was written from the intent of each rule, not from which rows depend on that rule alone once overlapping mechanisms exist.
+
+### Pattern to Avoid
+- For each mutation, name only rows whose outcome depends on that mechanism alone; when two mechanisms overlap, either remove one or name the row where only the mutated one applies (here an absent file).
+- Prototype the mutation against the named rows before declaring them.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: re-target or remove M10 (and the redundant raw fold) as iteration 19 and re-run /qor-audit.
+
+---
+
+## Failure Entry #409
+
+**Date**: 2026-12-02T23:48:56Z
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 19 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter19.md; ledger Entry #1106)
+**Failure Mode**: GHOST_PATH (refusal codes and test rows for a check that an earlier check on the same paths always pre-empts)
+
+### What Failed
+The post-install containment call point (S3/S4-post) was placed after verifyHostInstallReceipt succeeds, while verifyHostInstallReceipt itself was changed to run the same containment primitive, with the same kind and scope, on the same receipt-listed paths and to map every refusal to install-receipt-integrity-failed. Every skill-install-*-write code became unreachable, the rows expecting them (including the post-install hard link row) cannot pass, and a mutation row named for the absent-file case stays green.
+
+### Why It Failed
+Each change was verified locally (the code was mapped, the primitive was called) without walking the end-to-end call order to confirm that the new code can be emitted before an earlier check returns.
+
+### Pattern to Avoid
+- For every new refusal code, trace the caller's sequence and confirm no earlier step refuses the same condition first.
+- When two call points apply the same primitive to the same inputs, keep one, or order them so the specific one runs first.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: reorder or consolidate the post-install check as iteration 20 and re-run /qor-audit.
+
+---
+
+## Failure Entry #410
+
+**Date**: 2026-12-02T23:58:59Z
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 20 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter20.md; ledger Entry #1107)
+**Failure Mode**: GHOST_PATH (a planning-time refusal code for the receipt path that an earlier planning step always pre-empts)
+
+### What Failed
+T2.17 (i) and the T2.21 S4 cells at planning expect skill-install-refused:destination-hardlinked (or destination-not-a-file) when the receipt path itself is hard-linked or a symlink. The backup planning step runs first and loads that receipt through the same containment primitive, so the host always fails with skill-backup-refused:receipt-unreadable, and the nlink mutation leaves the row green.
+
+### Why It Failed
+Rows written per site were not re-walked against the operation's step order after shared helpers (loadReceipt) gained the primitive; the same pattern as Failure Entry #409, at planning time instead of post-install.
+
+### Pattern to Avoid
+- After consolidating checks into one primitive, list every caller order in which the same path is examined twice and confirm which step's code a test can observe.
+- Prototype each test row end to end through the real step order before declaring its expected code.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: restate the receipt-target planning cells or reorder planning as iteration 21, resolve the session-total escalation with the owner, and re-run /qor-audit.
+
+---
+
+## Failure Entry #411
+
+**Date**: 2026-12-03T17:02:30Z
+**Verdict ID**: GATE plan-v610-463-pr2-embedded-consumption iteration 21 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter21.md; ledger Entry #1109)
+**Failure Mode**: GHOST_PATH (a mutation entry whose walked outcome equals the row's expected code, so the row it claims to turn red stays green)
+
+### What Failed
+RC26 / T2.16 (f) names the mutation "removing the pre-read re-check" with the outcome "the changed bytes are copied and the host proceeds". The fixture changes the source during the backup evaluation (I4). Step I6 then re-checks the source in its pre-pass and compares the planned identity at read time, and either check still refuses skill-backup-refused:source-changed, which is the expected code. So the mutation cannot turn the row red. The same whole-table pass found two other mutation outcomes stated without a walk: RC41 under M4 ends in destination-set-changed (N86 at I6a), not "the host succeeds"; and skipping the backup authorizeWrites ends in unauthorized-destination at I6, not "the host spawns".
+
+### Why It Failed
+The Refusal-Code Reachability table was built by reasoning, not by walking the flow. Mutation outcomes carried over from earlier iterations (iteration 14 N64) were re-stated without a walk through every check between the fixture's change and the step the mutation removes (redundant re-checks at the same step, and N86's exists comparison).
+
+### Pattern to Avoid
+- For each mutation, list every check between the fixture's change point and the removed check. A redundant check that refuses with the same code makes the mutation inert.
+- Walk mutation outcomes through comparisons that are not containment checks (set and exists equality, authorized-set checks), not only through the primitive.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required in iteration 22: re-time or re-target the RC26 mutation and state its walked outcome; correct the RC41 M4 and RC24 skip-mutation outcomes; record a reachability delta; re-run /qor-audit with a whole-table pass.
+
+---
+
+## Failure Entry #412
+
+**Date**: 2026-12-03T19:26:20Z
+**Verdict ID**: SUBSTANTIATE plan-v610-463-pr2-embedded-consumption iteration 22 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/SEAL-PR2-fix6.md; ledger Entry #1112)
+**Failure Mode**: GHOST_PATH (a committed governance record carries an owner identifier, and delivered tests fall short of the hash-bound plan in places no lint covers)
+
+### What Failed
+An earlier audit report in this cycle quotes a `path.win32.relative` probe whose arguments are the operator's real profile path, account name included; the publication-boundary lint reports it and the next push would publish it. Separately, two new `.cjs` test files contain nested ternaries that LD12 forbids, and the T2.21 matrix omits most S4 cells at step (6a), including never-skip junction cells and a row a named mutation relies on.
+
+### Why It Failed
+Probe output was pasted into a record without replacing the local path. `npm run lint` covers `src --ext ts` only, so Razor rules on `.cjs` tests were never measured, and the implement record's coverage disclosure was written from memory, not from the executed cell list.
+
+### Pattern to Avoid
+- Replace every local path and account name with a placeholder before a probe result enters a committed record; run `publication_boundary_lint` and compare per file with main before every governance commit.
+- Measure touched `.cjs` tests with `no-nested-ternary`, `max-depth` and `max-lines-per-function`, not only `npm run lint`.
+- Derive coverage disclosures from the executed cell names (spec reporter output), checked against the plan's cell list.
+
+### Remediation Attempted
+None by the Judge, which does not edit hash-bound records or tests. Required: owner decision on redacting the iteration-14 audit report; an implement addendum fixing the two ternaries and adding the S4 (6a) cells; re-run /qor-substantiate.
+
+---
+
+## Failure Entry #413
+
+**Date**: 2026-12-03T23:00:00Z
+**Verdict ID**: PLAN plan-v610-463-pr2-embedded-consumption iteration 25 (session 2026-12-02T0315-a147ec; post-seal Codex review comment 4792307700 on embeddedRuntime.ts:46; iteration 24 PLAN Entry #1119, audit PASS #1120, seal #1122)
+**Failure Mode**: MISCLASSIFIED_SWEEP_SITE (a sweep site with the same defect as the fixed one was recorded report-only as not security-relevant, on reasons that did not hold)
+
+### What Failed
+Iteration 24's C3 sweep found the same lexical two-dot defect in `insideAny` (embeddedRuntime.ts:46) and classified it report-only (O-C3-1): production mode returns before the check, the inputs are operator-supplied, and the runtime is still manifest-verified. The audit and the seal accepted that classification. Codex then reproduced, and iteration 25 re-reproduced at f6936e44, a development-mode override under a workspace child named `..runtime` (and through a parent junction into one) being accepted: the workspace-controlled runtime is recorded verified and its launchers are prepended to the terminal PATH.
+
+### Why It Failed
+The classification argued reachability from who supplies the path string instead of checking what the rail protects (workspace-controlled content at that path). It also cited manifest verification as a mitigation although the manifest sits in the same folder, which the plan's own boundaries declare out of scope. No reproduction was run for the sweep site, while one was run for the fixed site.
+
+### Pattern to Avoid
+- When a sweep finds the same defect at another site, reproduce it there before classifying it; a report-only classification needs the same evidence standard as a fix.
+- Classify a check by the asset it guards, not by the origin of its input string.
+- Do not cite an integrity check as a mitigation when the attacker controls the reference it checks against.
+
+### Remediation Attempted
+Iteration 25 C5: the component-aware predicate at embeddedRuntime.ts:46, red-first T2.3 rows (t1)-(t5) and mutations MA1-MA4; O-C3-2 (legacyInstalls.ts:88) re-checked with a stated reason (read-only, fail-closed, no trust decision follows).
+
+---
+
+## Failure Entry #414
+
+**Date**: 2026-12-03T22:58:48Z
+**Verdict ID**: GATE TRIBUNAL plan-v610-463-pr2-embedded-consumption iteration 25 VETO (session 2026-12-02T0315-a147ec; report .failsafe/governance/evidence/issue-463/AUDIT-PR2-PLAN-iter25.md; ledger Entry #1124)
+**Failure Mode**: SPECIFICATION_DRIFT (a re-chain step cites a precedent for a rule the precedent does not follow)
+
+### What Failed
+Iteration 25's integration step (C7 iii) planned to re-append this lane's Shadow Genome entries after main's with their text unchanged and said cross-references are not rewritten "per precedent R2". Both precedents (the issue-660 round-2 re-chain and this lane's own round 2) remap cited ledger and Shadow Genome numbers inside re-appended Shadow Genome entries. Implemented as written, 29 ledger citations and 2 Shadow Genome cross-references would point at the wrong records, 12 of them at main's entries for another issue.
+
+### Why It Failed
+The precedent's ledger rule (Decision and Target text unchanged) was generalized to the Shadow Genome without re-reading the precedent script, which treats the two files differently.
+
+### Pattern to Avoid
+- Before citing a precedent for a records operation, read its script and record and quote the rule per file.
+- When renumbered ranges overlap another lane's numbers, assume every bare `#N` citation becomes ambiguous and remap it in one pass.
+- Cover in-body forms (`Failure Entry #N`), not only prefixed ones (`SG #N`).
+
+### Remediation Attempted
+None by the Judge. Required: amend C7 step (iii) to the precedent's Shadow Genome rule and re-audit; C5 and C6 need no change.
+
+---
+
+## Failure Entry #415
+
 **Date**: 2026-12-03T17:23:53Z
-**Verdict ID**: GATE TRIBUNAL plan-699-ssdf-governance-emit iteration 1 VETO (session 2026-12-03T1705-beec03; report .failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter1.md; ledger Entry #1057, branch-local)
+**Verdict ID**: GATE TRIBUNAL plan-699-ssdf-governance-emit iteration 1 VETO (session 2026-12-03T1705-beec03; report .failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter1.md; ledger Entry #1130, branch-local)
 **Failure Mode**: specification-drift (unsatisfiable boundary-lint Definition of Done; admissible-state rule wider than its evidence and admitting the plan; two definitions of the seal head), coverage-gap (index flags hide modified tracked source from git status), infrastructure-mismatch (stale ledger-lane facts)
 
 ### What Failed
@@ -4240,10 +4936,10 @@ None by the Judge, who may not edit plans. Required: amend Phase 2, Phase 3, D1,
 
 ---
 
-## Failure Entry #384
+## Failure Entry #416
 
 **Date**: 2026-12-03T17:36:18Z
-**Verdict ID**: GATE TRIBUNAL plan-699-ssdf-governance-emit iteration 2 VETO (session 2026-12-03T1705-beec03; report .failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter2.md; ledger Entry #1058, branch-local)
+**Verdict ID**: GATE TRIBUNAL plan-699-ssdf-governance-emit iteration 2 VETO (session 2026-12-03T1705-beec03; report .failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter2.md; ledger Entry #1131, branch-local)
 **Failure Mode**: specification-drift (the re-chain is described as ledger-only, but merging main breaks the pushed-head path rule and collides with another lane's source file), owasp-violation A08 (the guard module is loaded through a bytecode cache that the plan's own ignore rule hides)
 
 ### What Failed
@@ -4267,10 +4963,10 @@ None by the Judge, who may not edit plans. Required: amend Phase 3 steps 1, 4 an
 
 ---
 
-## Failure Entry #385
+## Failure Entry #417
 
 **Date**: 2026-12-03T17:48:58Z
-**Verdict ID**: GATE TRIBUNAL plan-699-ssdf-governance-emit iteration 3 VETO (session 2026-12-03T1705-beec03; report .failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter3.md; ledger Entry #1060, branch-local)
+**Verdict ID**: GATE TRIBUNAL plan-699-ssdf-governance-emit iteration 3 VETO (session 2026-12-03T1705-beec03; report .failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter3.md; ledger Entry #1133, branch-local)
 **Failure Mode**: infrastructure-mismatch (an absolute "bytecode is never executed" claim that holds for the script path but not for the test harness's imports, used as the safety basis for ignoring __pycache__)
 
 ### What Failed
@@ -4290,10 +4986,10 @@ None by the Judge, who may not edit plans. Required: scope the LD15, boundaries 
 
 ---
 
-## Failure Entry #386
+## Failure Entry #418
 
 **Date**: 2026-12-03T19:41:25Z
-**Verdict ID**: SUBSTANTIATE plan-699-ssdf-governance-emit iteration 5 VETO at pre-seal head 4b382a24 (session 2026-12-03T1705-beec03; independent Judge, nothing written by the Judge; recorded by the Specialist with the IMPLEMENTATION ADDENDUM, ledger Entry #1065, branch-local)
+**Verdict ID**: SUBSTANTIATE plan-699-ssdf-governance-emit iteration 5 VETO at pre-seal head 4b382a24 (session 2026-12-03T1705-beec03; independent Judge, nothing written by the Judge; recorded by the Specialist with the IMPLEMENTATION ADDENDUM, ledger Entry #1138, branch-local)
 **Failure Mode**: plan-reality drift, undisclosed (an audit-closed code form was not carried into the implementation, and the implementation record did not disclose the difference)
 
 ### What Failed

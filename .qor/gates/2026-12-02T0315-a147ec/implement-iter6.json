@@ -1,0 +1,42 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-02T0315-a147ec",
+  "ts": "2026-12-02T20:43:31Z",
+  "files_touched": [
+    "FailSafe/extension/src/qorlogic/restoreAuthorization.ts",
+    "FailSafe/extension/src/test/qorlogic/skillBackupRestore.test.cjs",
+    "docs/architecture/integrations/qor-logic-consumer.md",
+    "docs/FEATURE_INDEX.md"
+  ],
+  "commits": [
+    "52dfa17b",
+    "d7c1b7fa2d8e2a050b5f3da45bdc08ee49b960b4"
+  ],
+  "test_summary": {
+    "command": "npm run test:node; npm test (vscode-test); test:runner-coverage; integration-contracts; governance:ledger-fork; verify-ledger --post-anchor",
+    "passed": 6263,
+    "failed": 0,
+    "skipped": 34,
+    "full_gate": "tree 52dfa17b: compile 0; lint 0 errors; test:node 1331 (1320 pass, 0 fail, 11 skipped); vscode-test 6263 passing 34 pending 0 failing (593/593), architecture 19; runner-coverage PASS 785; integration-contracts 91/91; T2.15 h-j red-first and mutation evidence in report"
+  },
+  "source_revision": "d7c1b7fa2d8e2a050b5f3da45bdc08ee49b960b4",
+  "audited_source_revision": "8557166c",
+  "plan_sha256": "bee0c1790d85a1ed778951dce33e5abd85e86e285b4a641ad09424fc99b99ce8",
+  "intent_lock": {
+    "plan_hash": "bee0c1790d85a1ed778951dce33e5abd85e86e285b4a641ad09424fc99b99ce8",
+    "audit_hash": "3ffd114d3cb894bc836d63c6d74bf5f4e5efa50b1a171649d08fae2accb34b22",
+    "head_commit": "7e638bbff30eea5d84cc3d7404a152aa7484826c",
+    "verify": "VERIFIED: 2026-12-02T0315-a147ec"
+  },
+  "report_path": ".failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-fix5.md",
+  "report_content_hash": "51781b12982a04aa0af9cefe3936dc3fefa2c4ffa70e2ad180edc0e6355dfe9b",
+  "delivery_status": "implemented; not sealed, merged or released",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-02T20:43:31Z"
+  }
+}

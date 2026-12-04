@@ -4,8 +4,8 @@
  * runs the same substrate modules whenever /qor-substantiate seals a session.
  *
  * Composes:
- *   PythonInterpreterResolver(config, vscode, run)  // 3-arg ctor; v2-D4
- *     → QorScriptInvoker(resolver)
+ *   the activation's EmbeddedSpawner (#463 PR-2, LD2)
+ *     → QorScriptInvoker(spawner)
  *       → [SecretScannerModule, FeatureIndexVerifyAdapter, ModelPinningLintModule,
  *          DependencyAdmissionLintModule]
  *         → SubstrateRunner(modules, eventBus)
@@ -22,9 +22,8 @@
  * `SESSION SEAL` entry — i.e. when /qor-substantiate seals — so all modules
  * surface at seal time instead of only via Command Palette.
  *
- * NOTE: third arg is a ConfigLike (the `vscode.workspace.getConfiguration('failsafe')`
- * surface), NOT the FailSafe ConfigManager class — ConfigManager does not
- * implement ConfigLike.get(key:string):string|undefined.
+ * NOTE: the third argument is the activation's `EmbeddedSpawner`; the substrate
+ * modules spawn only the verified embedded interpreter through it.
  */
 
 import * as vscode from 'vscode';
@@ -38,11 +37,7 @@ import { TrackerEvidenceLintModule } from '../qorlogic/substrate/TrackerEvidence
 import { QorScriptInvoker } from '../qorlogic/substrate/QorScriptInvoker';
 import { SealWatchState } from '../qorlogic/substrate/seal-detection';
 import { readMetaLedgerArtifact } from '../qorlogic/consumer/consumer-adapter';
-import {
-  PythonInterpreterResolver,
-  type ConfigLike,
-  type RunCommand,
-} from '../qorlogic/PythonInterpreterResolver';
+import type { EmbeddedSpawner } from '../qorlogic/embeddedRun';
 import type { EventBus } from '../shared/EventBus';
 import type { WorkspaceMutationBus } from '../shared/WorkspaceMutationBus';
 import type { RunReport } from '../qorlogic/substrate/types';
@@ -52,11 +47,9 @@ import type { RunReport } from '../qorlogic/substrate/types';
 export function createSubstrateRunner(
   ws: string,
   eventBus: EventBus,
-  config: ConfigLike,
-  run: RunCommand,
+  spawner: EmbeddedSpawner,
 ): SubstrateRunner {
-  const resolver = new PythonInterpreterResolver(config, { extensions: vscode.extensions }, run);
-  const invoker = new QorScriptInvoker(resolver);
+  const invoker = new QorScriptInvoker(spawner);
   return new SubstrateRunner(
     [
       new SecretScannerModule(invoker, ws),
@@ -83,8 +76,7 @@ function appendReport(channel: vscode.OutputChannel, report: RunReport): void {
 export function registerSubstrateCommand(
   context: vscode.ExtensionContext,
   eventBus: EventBus,
-  config: ConfigLike,
-  run: RunCommand,
+  spawner: EmbeddedSpawner,
   mutationBus?: WorkspaceMutationBus,
 ): void {
   const channel = vscode.window.createOutputChannel('FailSafe Substrate');
@@ -97,7 +89,7 @@ export function registerSubstrateCommand(
       return;
     }
     channel.appendLine(`[FailSafe Substrate] starting ${label} at ${new Date().toISOString()}`);
-    const report = await createSubstrateRunner(ws, eventBus, config, run).runAll();
+    const report = await createSubstrateRunner(ws, eventBus, spawner).runAll();
     appendReport(channel, report);
     if (label === 'manual run') {
       vscode.window.showInformationMessage(

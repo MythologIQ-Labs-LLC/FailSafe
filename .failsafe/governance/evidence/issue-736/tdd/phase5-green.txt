@@ -1,0 +1,14 @@
+# Phase 5 green: rename aside plus identity assertions
+
+
+  voice-pack transaction custody #736 (substitution)
+    ✔ TC3 a directory substituted at the staging path survives failure cleanup
+    ✔ TC4 a link substituted at the staging path and its target both survive
+
+  voice-pack installer custody #736
+    ✔ TC15 a foreign staging directory after the swap is a warning, not a deletion (45ms)
+    ✔ TC16 staging replaced during the held download survives the checksum failure
+
+
+  4 passing (79ms)
+

@@ -1,0 +1,389 @@
+{
+  "phase": "plan",
+  "session_id": "2026-11-26T0731-e7a823",
+  "ts": "2026-12-02T04:00:45Z",
+  "plan_path": ".failsafe/governance/plans/plan-v610-463-embedded-governance.md",
+  "phases": [
+    "reproducible trimmed runtime, launchers, packaging, validation, license, SBOM, target probe (PR-1)",
+    "embedded discovery and verification replaces external provisioning (PR-2)",
+    "bundled skills through native host mechanisms (PR-2)",
+    "governance-provider interface, native and hosted Qortara surfaces (PR-3)",
+    "installed qualification, conformance, documentation (PR-4)"
+  ],
+  "open_questions": [],
+  "doc_tier": "standard",
+  "terms": [
+    {
+      "term": "embedded governance runtime",
+      "home": "docs/architecture/integrations/qor-logic-consumer.md"
+    },
+    {
+      "term": "runtime lock",
+      "home": "docs/architecture/integrations/qor-logic-consumer.md"
+    },
+    {
+      "term": "runtime integrity manifest",
+      "home": "docs/architecture/integrations/qor-logic-consumer.md"
+    },
+    {
+      "term": "governance provider",
+      "home": "docs/architecture/integrations/governance-provider.md"
+    },
+    {
+      "term": "capability route",
+      "home": "docs/architecture/integrations/governance-provider.md"
+    },
+    {
+      "term": "provider surface",
+      "home": "docs/architecture/integrations/governance-provider.md"
+    },
+    {
+      "term": "egress contract",
+      "home": "docs/architecture/integrations/governance-provider.md"
+    }
+  ],
+  "change_class": "feature",
+  "originating_remediation": "FailSafe #463 / #668 / #679",
+  "boundaries": {
+    "limitations": [
+      "runtime integrity is verified against `runtime/MANIFEST.json` inside the same VSIX, so a same-user process able to rewrite both the runtime and its manifest (or the extension bundle) is out of scope (Marketplace VSIX signing is the outer control)",
+      "verification happens once per activation before first use, so a same-user write between verification and a spawn (TOCTOU) is not detected",
+      "the trimmed standard library is a reviewed allowlist verified on every target's own runner (LD3, LD18), and a code path no probe exercises that imports an omitted module still fails with `ModuleNotFoundError`",
+      "`git` stays a prerequisite (Qor-logic scripts invoke `git`; `gh` and `node` only for optional scripts)",
+      "the PATH launcher reaches only shells that VS Code's `EnvironmentVariableCollection` governs, not agent hosts that spawn their own processes",
+      "Qor-logic skill bodies still say `python -c \"from qor...\"` in places, and that literal works only where a system Python with qor-logic exists, the `qor-logic` and `qor-python` launchers are the supported entry points",
+      "the Windows launcher stub accepts at most 64 KiB of data after its embedded zip (measured, LD11), which the release-integration plan must respect when it signs",
+      "no VSIX containing the runtime is released by this program (owner decision 9, LD22), and main cannot release until that plan lands",
+      "cold start compiles `.py` sources in memory every run (no bytecode, LD7), measured, not optimized",
+      "the hosted Qortara route trusts the platform TLS certificate store and the pinned origin (LD27), not a pinned server key",
+      "hosted Qortara has no MCP revocation signal (upstream #99), so a server-side revocation is observed only as a 401 or 403 on the next call (LD30)",
+      "the hosted route is available only while the hosted service answers, and an outage is `UNAVAILABLE`, never an embedded result (LD12)",
+      "the egress contract limits which fields leave the machine, not what the hosted service does with them after receipt (LD29)",
+      "on a Windows host with Smart App Control or another Code Integrity policy enforcing, the unsigned runtime cannot start (measured 2026-11-30 on this program's development host: Code Integrity event 3077 blocked the extracted runtime's `python311.dll` and `launchers\\qor-logic.exe`, exit `0xC0E90002`), so the embedded provider is usable there only after the release-integration plan signs every runtime PE file (`python.exe`, `python311.dll`, `python3.dll`, the `.pyd` extensions and both launchers, keeping each launcher's appended zip readable)",
+      "until then a blocked spawn must surface as `UNAVAILABLE`, never as a fallback, and PR-2's readiness panel must name the policy block",
+      "a workspace that declares a `ledger_anchor` boundary at or above a ledger break discloses that break by qor-logic's design, so `ledger-verify` returns `ALLOW` for it (measured: three entries, break at 2, declaration 2; N115)"
+    ],
+    "non_goals": [
+      "modifying Qor-logic upstream sources, releases, tags or checksums",
+      "editing the frozen wheel's code or skill/agent bodies (the one owner-approved omission, LD9, removes a file, it edits none)",
+      "bundling Qortara Logic code",
+      "any Qortara lifecycle mutation (`qortara_record_gate`, `qortara_progress_reconcile` or any other write or execution tool), which stays unroutable until the canonical engine qualifies an atomic expected-tip, request and actor binding with independent readback (LD31)",
+      "a FailSafe-side Qortara decision engine, policy evaluator or second ledger writer (LD31)",
+      "any automatic fallback from one provider to another other than the LD34 usage-exhausted failover (LD12, owner decision 20)",
+      "retiring, hiding or renaming any `qor-*` skill (#668 replacement-before-retirement rule)",
+      "the Agent Failsafe adapter and Bicameral Python paths (`AdapterService.ts`, `integrations/bicameral/install-handler.ts`), which are not Qor-logic",
+      "raising the 30 MiB VSIX ceiling",
+      "the native `qortara_status` pilot itself (PR #682 owns it and registers through the Phase 4 interface under its own audit)",
+      "initiating a release, tag or publication",
+      "creating signing identities, secrets or federated credentials"
+    ],
+    "exclusions": []
+  },
+  "feature_inventory_touches": [
+    {
+      "entry_id": "FX003",
+      "operation": "MODIFIED",
+      "test_path": "src/test/extension/installSkillsHandler.test.ts",
+      "test_descriptor": "`failsafe.bootstrap` installs skills through the embedded runtime and never opens a wheel dialog"
+    },
+    {
+      "entry_id": "FX033",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/embeddedRuntime.test.cjs",
+      "test_descriptor": "a set `failsafe.qorlogic.pythonPath` is deprecated: the spawned interpreter stays embedded and the setting's interpreter is never spawned (T2.5)"
+    },
+    {
+      "entry_id": "FX360",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/QorLogicSkillIngestor.test.ts",
+      "test_descriptor": "SOURCE.yml ingestion reads skills installed by the embedded runtime (argv `-I -B`, T2.4)"
+    },
+    {
+      "entry_id": "FX361",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/QorLogicSkillIngestor.test.ts",
+      "test_descriptor": "provenance is synthesized after the embedded install phase"
+    },
+    {
+      "entry_id": "FX362",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/legacyInstallClassify.test.cjs",
+      "test_descriptor": "PyPI ingestion retired; the FEATURE_INDEX row is marked retired, not deleted (owner decision 3); existing PyPI installs are detected and classified below/equal/above/unknown without execution (T2.6), replaced by the NEW embedded install row"
+    },
+    {
+      "entry_id": "FX363",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/embeddedRuntime.test.cjs",
+      "test_descriptor": "interpreter auto-detection retired (row marked retired, not deleted) with the resolver; replaced by embedded runtime verification (T2.1-T2.3)"
+    },
+    {
+      "entry_id": "FX369",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/QorLogicSkillIngestor.test.ts",
+      "test_descriptor": "claude scaffold installed through the embedded runtime writes a receipt that verifies"
+    },
+    {
+      "entry_id": "FX370",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/QorLogicSkillIngestor.test.ts",
+      "test_descriptor": "codex scaffold installed through the embedded runtime writes a receipt that verifies"
+    },
+    {
+      "entry_id": "FX944",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/embeddedRuntime.test.cjs",
+      "test_descriptor": "the version boundary moves from the deleted installer to `embeddedRuntime.ts` status: `frozen 0.176.1`, `minReadable 0.31.1`, `testedAgainst` from `TESTED_AGAINST_QOR_LOGIC_VERSION`, `matchesTested` false until Phase 5 advances it (T2.9); the probe report and `consumer/diagnostics.ts` keep their FX944 cases in `qorConformanceProbe.test.cjs` and `consumer-diagnostics.test.ts`"
+    },
+    {
+      "entry_id": "FX993",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/pythonSafePath.test.cjs",
+      "test_descriptor": "Python never runs from or imports from the workspace: every Qor-logic spawn is the verified embedded interpreter with `-I -B` and the LD7 isolation environment, and a planted child module cannot load (rewritten suite plus T2.4, T2.7); `pythonPath` retired; AdapterService children unchanged"
+    },
+    {
+      "entry_id": "FX1000",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/pythonResolution.adversarial.test.cjs",
+      "test_descriptor": "the POSIX attacker-writable folder rule now guards the embedded runtime root: a group- or other-writable runtime directory is refused (rewritten T13)"
+    },
+    {
+      "entry_id": "FX165",
+      "operation": "MODIFIED",
+      "test_path": "src/test/roadmap/governanceReadiness.test.cjs",
+      "test_descriptor": "the bootstrap banner becomes the governance readiness panel driven by payload state; `roadmap/tickers-xss.test.ts` still escapes every rendered value"
+    },
+    {
+      "entry_id": "FX710",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/substrate/QorScriptInvoker.test.ts",
+      "test_descriptor": "the invoker takes an `EmbeddedRuntime`: argv `-I -B -m qor.scripts.<module>`, isolation env, and an unverified runtime yields `spawn-error` without spawning"
+    },
+    {
+      "entry_id": "FX863",
+      "operation": "MODIFIED",
+      "test_path": "src/test/qorlogic/shadow-genome-client.test.ts",
+      "test_descriptor": "the client's run command comes from the embedded runtime; graph parsing cases unchanged"
+    },
+    {
+      "entry_id": "FX004",
+      "operation": "MODIFIED",
+      "test_path": "src/test/extension/installSkillsHandler.test.ts",
+      "test_descriptor": "default-host install runs through the embedded runtime with no wheel dialog"
+    },
+    {
+      "entry_id": "FX234",
+      "operation": "MODIFIED",
+      "test_path": "src/test/extension/installSkillsHandler.test.ts",
+      "test_descriptor": "the Skills card shows runtime state verified, corrupt or missing and the per-host classification"
+    },
+    {
+      "entry_id": "FX374",
+      "operation": "MODIFIED",
+      "test_path": "src/test/extension/installSkillsHandler.test.ts",
+      "test_descriptor": "one host's failed embedded install does not stop the other hosts"
+    },
+    {
+      "entry_id": "FX1006",
+      "operation": "MODIFIED",
+      "test_path": "src/test/roadmap/installAuthorization.routes.test.ts",
+      "test_descriptor": "the scaffold-skills consent names the embedded runtime and the backup; the bound-operation behavior is unchanged"
+    },
+    {
+      "entry_id": "FX974",
+      "operation": "MODIFIED",
+      "test_path": "src/test/scripts/releaseWorkflow.test.cjs",
+      "test_descriptor": "no release set containing the embedded runtime is uploaded, published or attached: `runtime-release-block` runs in the build job and in each consumer job before it acts; `verifySet` unchanged (`releaseArtifacts.test.cjs` keeps its cases, including the built-ins walk)"
+    },
+    {
+      "entry_id": "FX950",
+      "operation": "MODIFIED",
+      "test_path": "src/test/scripts/packageAllTargets.test.ts",
+      "test_descriptor": "platform packaging adds the target runtime and records its manifest digest and sizes in `targets.json`; the native SQLite rules in `validateVsixSize.test.ts` unchanged"
+    },
+    {
+      "entry_id": "FX911",
+      "operation": "MODIFIED",
+      "test_path": "src/test/scripts/validateVsixRuntime.test.cjs",
+      "test_descriptor": "the packaged-hygiene gate also requires the runtime set to equal its manifest, the six guardrail patterns to match nothing, and the 24 MiB budget (T1.7-T1.9); `npm run validate:vsix` still runs the existing hygiene checks"
+    },
+    {
+      "entry_id": "NEW (embedded runtime build)",
+      "operation": "NEW",
+      "test_path": "src/test/scripts/embeddedRuntimeBuild.test.cjs",
+      "test_descriptor": "digest, allowlist, reproducibility, six-pattern guardrail, license and SBOM rules on fixtures (T1.1-T1.5, T1.11)"
+    },
+    {
+      "entry_id": "NEW (VSIX runtime validation)",
+      "operation": "NEW",
+      "test_path": "src/test/scripts/validateVsixRuntime.test.cjs",
+      "test_descriptor": "manifest, architecture, mode and budget rules (T1.7-T1.9)"
+    },
+    {
+      "entry_id": "NEW (embedded install and readiness)",
+      "operation": "NEW",
+      "test_path": "src/test/roadmap/governanceReadiness.test.cjs",
+      "test_descriptor": "readiness panel shows runtime, skills and workspace states from the payload"
+    },
+    {
+      "entry_id": "NEW (skill backup and restore)",
+      "operation": "NEW",
+      "test_path": "src/test/qorlogic/legacyInstallClassify.test.cjs",
+      "test_descriptor": "consented reinstall writes a restorable backup (T2.8)"
+    },
+    {
+      "entry_id": "NEW (runtime PATH launcher)",
+      "operation": "NEW",
+      "test_path": "src/test/qorlogic/runtimePathContribution.test.cjs",
+      "test_descriptor": "PATH prepend and clear (T3.1-T3.2)"
+    },
+    {
+      "entry_id": "NEW (governance provider routing)",
+      "operation": "NEW",
+      "test_path": "src/test/governance/providerRouting.test.cjs",
+      "test_descriptor": "no non-ALLOW result is replaced by another provider; workspace settings cannot route (T4.2-T4.4, T4.8)"
+    },
+    {
+      "entry_id": "NEW (provider wiring)",
+      "operation": "NEW",
+      "test_path": "src/test/governance/providerWiring.test.cjs",
+      "test_descriptor": "one bootstrap `FailoverState` instance is the one the router consults, the payload reads and the recorder is called through, and the clear paths act on it (T4.29)"
+    },
+    {
+      "entry_id": "NEW (usage-exhausted failover)",
+      "operation": "NEW",
+      "test_path": "src/test/governance/providerFailover.test.cjs",
+      "test_descriptor": "only a verified usage-exhausted signal from an available, qualified surface on an eligible (surface, capability) pair, today (`qortara-native`, `governance-health`), fails over to embedded, within a window keyed to the session generation and identity, visibly and recorded; every other outcome keeps its LD12 value (T4.26)"
+    },
+    {
+      "entry_id": "FX303 (failover ledger event)",
+      "operation": "MODIFIED",
+      "test_path": "src/test/governance/LedgerRecorder.test.ts",
+      "test_descriptor": "`recordProviderFailover` writes one `PROVIDER_FAILOVER` row to the SOA ledger under a non-reserved FailSafe DID or reports exactly why it did not, including the disabled-ledger stub (T4.27)"
+    },
+    {
+      "entry_id": "NEW (ledger contract 1.3)",
+      "operation": "NEW",
+      "test_path": "src/test/contracts/fixtures.match.test.ts",
+      "test_descriptor": "`ledger_entry.json` 1.3 accepts `PROVIDER_FAILOVER`, keeps the enum closed and the README migration row (T4.28)"
+    },
+    {
+      "entry_id": "NEW (Qortara activate/revoke)",
+      "operation": "NEW",
+      "test_path": "src/test/governance/qortaraNativeProvider.test.cjs",
+      "test_descriptor": "per-surface qualification refusal, consent, revoke resets that surface's routes with no fallback (T4.5-T4.7)"
+    },
+    {
+      "entry_id": "NEW (Qortara catalog admission)",
+      "operation": "NEW",
+      "test_path": "src/test/governance/qortaraAdmission.test.cjs",
+      "test_descriptor": "a routed tool with a changed, duplicate, open or missing schema, a wrong protocol or contract, or an over-bound catalog refuses admission; no write tool is routable (T4.10-T4.12)"
+    },
+    {
+      "entry_id": "NEW (hosted Qortara surface)",
+      "operation": "NEW",
+      "test_path": "src/test/governance/qortaraHostedProvider.test.cjs",
+      "test_descriptor": "the hosted transport refuses other origins, `http:`, private addresses and redirects, caps size and time, never opens a browser outside activation, refuses a scope other than `qortara.mcp.read`, refreshes in-call or proactively without a generation change, and maps 403, a 401 after a completed refresh, a failed refresh and 429 to `UNAVAILABLE` (T4.13-T4.15, T4.21)"
+    },
+    {
+      "entry_id": "NEW (hosted egress contract)",
+      "operation": "NEW",
+      "test_path": "src/test/governance/qortaraEgress.test.cjs",
+      "test_descriptor": "only the listed fields leave the machine: the `tools/call` arguments must match an authorization bound to the request's id, body digest and generation, admitted once more only for the SDK's same-message retry after a 401; every other request matches the closed non-route table, metadata path set, header allowlist and scope pin; outside activation only the bodiless credential-free metadata `GET`s, the refresh `POST` and route traffic pass, and a registration `POST` is refused (T4.21, T4.25); consent is per origin, route and field list (T4.17-T4.18, T4.25)"
+    },
+    {
+      "entry_id": "FX800",
+      "operation": "MODIFIED",
+      "test_path": "src/test/integrations/mcp/McpClientHost.test.ts",
+      "test_descriptor": "a client is not callable or connected until capability fetch and `postConnectAssertion` resolve; optional fail-closed `tools/list`, remote transport and per-call abort (T4.9)"
+    },
+    {
+      "entry_id": "FX962",
+      "operation": "MODIFIED",
+      "test_path": "src/test/integrations/credentials/IntegrationCredentials.test.ts",
+      "test_descriptor": "the managed `qortara.hostedSession` credential is user-scope only, stored with read-back verification, outside the picker, migration and evidence lists, and never logged; each token field is redacted on its own (T4.16, T4.22)"
+    },
+    {
+      "entry_id": "FX1003",
+      "operation": "MODIFIED",
+      "test_path": "src/test/docs/runtimeRunnerContract.test.cjs",
+      "test_descriptor": "a contract cannot cite a `*.runtime.cjs` file as proof at any depth (local runner is not CI); PR-2 and PR-3 contract edits keep every cited line resolving (`integration-contracts.test.cjs`)"
+    },
+    {
+      "entry_id": "NEW (runtime probe)",
+      "operation": "NEW",
+      "test_path": "src/test/scripts/probeRuntime.test.cjs",
+      "test_descriptor": "each LD18 probe step fails closed with a named step when its check fails (T1.15)"
+    },
+    {
+      "entry_id": "NEW (runtime test runner)",
+      "operation": "NEW",
+      "test_path": "src/test/scripts/runRuntimeTests.test.cjs",
+      "test_descriptor": "the runtime runner fails, never skips, without a verified runtime (T1.16)"
+    },
+    {
+      "entry_id": "NEW (release runtime block)",
+      "operation": "NEW",
+      "test_path": "src/test/scripts/releaseRuntimeGates.test.cjs",
+      "test_descriptor": "any release set containing the embedded runtime is refused; LD24 scripts use built-ins only (T1.12, T1.14)"
+    },
+    {
+      "entry_id": "NEW (real-runtime launcher and isolation)",
+      "operation": "NEW",
+      "test_path": "src/test/scripts/embeddedRuntimeReal.runtime.cjs",
+      "test_descriptor": "on the built host runtime, launcher arguments arrive verbatim with no second process, a planted workspace `qor/` never loads, no bytecode is written, and PATH receives only the launcher directory; fixtures equal the pinned wheel (T1.6, T1.10, T1.17, T3.3; `test:runtime`, Windows environment without Code Integrity enforcement, LD23)"
+    },
+    {
+      "entry_id": "NEW (real-runtime spawn isolation)",
+      "operation": "NEW",
+      "test_path": "src/test/qorlogic/embeddedRuntimeReal.runtime.cjs",
+      "test_descriptor": "`QorScriptInvoker` on the built runtime leaves the planted-package sentinel absent and the tree verifying (T2.7; `test:runtime`, Windows environment without Code Integrity enforcement, LD23)"
+    },
+    {
+      "entry_id": "NEW (real-runtime provider decisions)",
+      "operation": "NEW",
+      "test_path": "src/test/governance/embeddedProviderReal.runtime.cjs",
+      "test_descriptor": "the embedded provider returns `BLOCK` for a real chain with one altered entry and `ALLOW` for the intact chain, each with its witness (`test:runtime`, Windows environment without Code Integrity enforcement, LD23); `UNAVAILABLE` on the Smart App Control host"
+    },
+    {
+      "entry_id": "NEW (embedded result classification)",
+      "operation": "NEW",
+      "test_path": "src/test/governance/embeddedQorProvider.test.cjs",
+      "test_descriptor": "`BLOCK`/`ALLOW` only with a decision witness parsed from the real CLI grammar (captured fixtures); `ledger-verify` always runs with an explicit `--boundary` from the workspace's own declaration (never an ancestor's) and `governance-health` is always paired with it; a workspace boundary declaration can never yield `ALLOW` without a verified entry above it; a Code Integrity block is `UNAVAILABLE` `embedded-runtime-blocked-by-policy` and a refused launch `UNAVAILABLE` `embedded-runtime-launch-refused`, each named distinctly on the readiness panel (T4.23, T2.10)"
+    },
+    {
+      "entry_id": "NEW (hosted token refresh)",
+      "operation": "NEW",
+      "test_path": "src/test/governance/qortaraHostedProvider.test.cjs",
+      "test_descriptor": "an in-call or proactive refresh returns the result and keeps the session generation; identity change, deletion, 403 and a 401 after refresh revoke (T4.21, T4.14)"
+    },
+    {
+      "entry_id": "NEW (Console provider disclosure)",
+      "operation": "NEW",
+      "test_path": "src/test/roadmap/governance-provider-tile.test.cjs",
+      "test_descriptor": "the tile shows the provider, surface, hosted origin and decision from the payload (T4.24)"
+    }
+  ],
+  "ci_commands": [
+    "`npm run compile && npm run bundle` (in `FailSafe/extension`) - TypeScript and bundle",
+    "`npm run test:node` - test:node suites including the T1-T5 `.test.cjs`",
+    "`npm run test:runtime` - real-runtime cases (LD23) on a Windows environment that enforces no Code Integrity policy (LD23) with `FAILSAFE_TEST_RUNTIME_DIR` and `FAILSAFE_RUNTIME_OFFLINE=1` (this plan's evidence-host choice applying PR-1 decisions 14 and 19, LD23); fails without a verified runtime",
+    "`node scripts/package-target.cjs win32-x64 --with-runtime --out <tmp>/failsafe-win32-x64.vsix` then `node scripts/validate-vsix.cjs <tmp>/failsafe-win32-x64.vsix --require-runtime` - real VSIX with runtime, LD10 checks (the PR-1 plan's form, owner decision 10)",
+    "`node scripts/embedded-runtime/probe-runtime.cjs <tmp>/failsafe-win32-x64.vsix` - LD18 probe on win32-x64, on a Windows environment that enforces no Code Integrity policy (LD23) (this plan's evidence-host choice applying PR-1 decisions 14 and 19, LD23); on the Smart App Control host it records the policy block only",
+    "`npm test` (extension host) - updated install and bootstrap suites (Phase 2)",
+    "`node scripts/qor-conformance-probe.cjs --embedded runtime` - conformance at 0.176.1 (Phase 5)",
+    "`native-vsix-qualification.yml` - owner-dispatched only, at the exact head of PR-1 and PR-4 (Q9)",
+    "`qor-logic scripts plan_text_consistency_lint --check .failsafe/governance/plans/plan-v610-463-embedded-governance.md`"
+  ],
+  "iteration": 18,
+  "source_revision": "db0b635a0f12ca3550ef9abbaf4c1e8fd524f3a1",
+  "plan_sha256": "1c3c012d7f4b7e41bf5a61f1e55c9eb81110bc05f3a5d40a7e3e78eb7e53de87",
+  "supersedes_plan_sha256": "3d546da9dbe5645c44df5c8b9e24b73327f1f50f0367e08a455dc79a798c7973",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-02T04:00:45Z"
+  }
+}

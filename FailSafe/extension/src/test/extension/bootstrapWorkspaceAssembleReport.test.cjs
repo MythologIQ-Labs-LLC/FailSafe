@@ -26,8 +26,8 @@ describe('bootstrapWorkspace.assembleReport', () => {
     const steps = [
       { name: 'workspace-migration', status: 'ok' },
       { name: 'governance-dirs', status: 'performed', detail: 'created 1 dir(s)' },
-      { name: 'qor-logic-package', status: 'deferred', detail: 'user deferred' },
-      { name: 'skill-ingestion', status: 'deferred', detail: 'qor-logic not installed' },
+      { name: 'embedded-runtime', status: 'deferred', detail: 'user deferred' },
+      { name: 'skill-ingestion', status: 'deferred', detail: 'embedded governance runtime unavailable' },
     ];
     // Mixed deferral (one user-deferred, one auto-deferred) hits the
     // catch-all wording because `every` requires uniform user-deferral.
@@ -42,7 +42,7 @@ describe('bootstrapWorkspace.assembleReport', () => {
     const steps = [
       { name: 'workspace-migration', status: 'ok' },
       { name: 'governance-dirs', status: 'ok' },
-      { name: 'qor-logic-package', status: 'deferred', detail: 'user deferred' },
+      { name: 'embedded-runtime', status: 'deferred', detail: 'user deferred' },
       { name: 'skill-ingestion', status: 'deferred', detail: 'user deferred' },
     ];
     const report = assembleReport(steps);
@@ -57,7 +57,7 @@ describe('bootstrapWorkspace.assembleReport', () => {
     const steps = [
       { name: 'workspace-migration', status: 'ok' },
       { name: 'governance-dirs', status: 'ok' },
-      { name: 'qor-logic-package', status: 'deferred', detail: 'user deferred' },
+      { name: 'embedded-runtime', status: 'deferred', detail: 'user deferred' },
       { name: 'skill-ingestion', status: 'deferred', detail: 'silent mode' },
     ];
     const report = assembleReport(steps);
@@ -67,7 +67,7 @@ describe('bootstrapWorkspace.assembleReport', () => {
   it('failed + deferred → failure branch wins', () => {
     const steps = [
       { name: 'workspace-migration', status: 'failed', detail: 'boom' },
-      { name: 'qor-logic-package', status: 'deferred', detail: 'user deferred' },
+      { name: 'embedded-runtime', status: 'deferred', detail: 'user deferred' },
     ];
     const report = assembleReport(steps);
     assert.equal(report.ok, false);
@@ -78,7 +78,7 @@ describe('bootstrapWorkspace.assembleReport', () => {
     const steps = [
       { name: 'workspace-migration', status: 'ok' },
       { name: 'governance-dirs', status: 'ok' },
-      { name: 'qor-logic-package', status: 'ok' },
+      { name: 'embedded-runtime', status: 'ok' },
       { name: 'skill-ingestion', status: 'ok', detail: 'qor-* skills present' },
     ];
     const report = assembleReport(steps);

@@ -1,0 +1,451 @@
+✔ v6.0.13 remains a frozen, unaffected legacy release (0.7598ms)
+✔ v6.1.0 and later releases require publisher verification (0.4976ms)
+✔ a v6.1 release without owner public key cannot pass source preflight (3.104ms)
+✖ only a bounded regular Ed25519 public key can authorize packaging (3.782ms)
+﹣ a symlinked public key is refused even if it points to valid bytes (0.0646ms) # SKIP
+✔ shipping a v6.1 VSIX without its public key is refused (2.3105ms)
+✔ a duplicate key entry in the archive is refused (2.1661ms)
+✔ packaged key must match exact source bytes, not just Ed25519 algorithm (2.1468ms)
+✔ approved key matches the actual bytes shipped inside the VSIX (1.83ms)
+✔ empty and oversized source keys refuse before parsing or archive reads (2.042ms)
+✔ a canonical LF public PEM passes with its SPKI DER key id (2.3279ms)
+✔ the same canonical public PEM with CRLF line endings passes (2.0532ms)
+✖ a PKCS8 private PEM is refused with the canonical pin message (37.7373ms)
+✖ a private PEM followed by a public PEM is refused with the canonical pin message (1.9914ms)
+✖ a public PEM followed by a private PEM is refused with the canonical pin message (1.8845ms)
+✖ two public PEMs is refused with the canonical pin message (1.8636ms)
+✖ a public PEM with trailing text is refused with the canonical pin message (2.2206ms)
+✖ a public PEM with leading text is refused with the canonical pin message (2.0241ms)
+✖ an RSA public PEM is refused with the canonical pin message (2.1577ms)
+✖ non-PEM bytes is refused with the canonical pin message (1.8643ms)
+✖ a refused pin is rejected before the VSIX archive is read (2.0418ms)
+✖ writeBundledPin without a source pin returns absent and writes nothing (1.8698ms)
+✖ writeBundledPin writes bytes equal to a canonical source pin (1.7199ms)
+✖ writeBundledPin refuses a private PEM and creates no destination (1.765ms)
+✖ writeBundledPin keeps an existing destination and fails with EEXIST (2.765ms)
+✖ mirrorTestPin writes bytes equal to a canonical source pin (1.896ms)
+✖ mirrorTestPin without a source pin removes a stale destination (1.5209ms)
+✖ mirrorTestPin refuses a private PEM and leaves no stale destination (2.1849ms)
+✔ no packaging refusal or output carries private key text (5.0074ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 11
+ℹ fail 17
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 164.6597
+
+✖ failing tests:
+
+test at src\test\scripts\voicePublisherReleaseGate.test.cjs:53:1
+✖ only a bounded regular Ed25519 public key can authorize packaging (3.782ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /pin must be exactly one canonical Ed25519 SPKI public PEM/. Input:
+  
+  'Error: voice publisher release gate: invalid Ed25519 SPKI'
+  
+      at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:59:12
+      at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+      at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:54:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: voice publisher release gate: invalid Ed25519 SPKI
+        at readApprovedPin (<worktree>\FailSafe\extension\scripts\voice-publisher-release-gate.cjs:47:17)
+        at requirePublisherPinForRelease (<worktree>\FailSafe\extension\scripts\voice-publisher-release-gate.cjs:56:25)
+        at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:59:25
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:59:12
+        at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+        at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:54:3)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25),
+    expected: /pin must be exactly one canonical Ed25519 SPKI public PEM/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\voicePublisherReleaseGate.test.cjs:139:3
+✖ a PKCS8 private PEM is refused with the canonical pin message (37.7373ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:142:14
+      at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+      at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:140:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /pin must be exactly one canonical Ed25519 SPKI public PEM/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\voicePublisherReleaseGate.test.cjs:139:3
+✖ a private PEM followed by a public PEM is refused with the canonical pin message (1.9914ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:142:14
+      at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+      at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:140:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /pin must be exactly one canonical Ed25519 SPKI public PEM/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\voicePublisherReleaseGate.test.cjs:139:3
+✖ a public PEM followed by a private PEM is refused with the canonical pin message (1.8845ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:142:14
+      at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+      at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:140:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /pin must be exactly one canonical Ed25519 SPKI public PEM/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\voicePublisherReleaseGate.test.cjs:139:3
+✖ two public PEMs is refused with the canonical pin message (1.8636ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:142:14
+      at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+      at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:140:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /pin must be exactly one canonical Ed25519 SPKI public PEM/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\voicePublisherReleaseGate.test.cjs:139:3
+✖ a public PEM with trailing text is refused with the canonical pin message (2.2206ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:142:14
+      at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+      at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:140:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /pin must be exactly one canonical Ed25519 SPKI public PEM/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\voicePublisherReleaseGate.test.cjs:139:3
+✖ a public PEM with leading text is refused with the canonical pin message (2.0241ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:142:14
+      at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+      at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:140:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /pin must be exactly one canonical Ed25519 SPKI public PEM/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\voicePublisherReleaseGate.test.cjs:139:3
+✖ an RSA public PEM is refused with the canonical pin message (2.1577ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /pin must be exactly one canonical Ed25519 SPKI public PEM/. Input:
+  
+  'AssertionError [ERR_ASSERTION]: voice publisher release gate: wrong publisher key algorithm\n' +
+    '\n' +
+    "'rsa' !== 'ed25519'\n"
+  
+      at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:142:14
+      at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+      at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:140:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: AssertionError [ERR_ASSERTION]: voice publisher release gate: wrong publisher key algorithm
+    
+    'rsa' !== 'ed25519'
+    
+        at readApprovedPin (<worktree>\FailSafe\extension\scripts\voice-publisher-release-gate.cjs:48:10)
+        at requirePublisherPinForRelease (<worktree>\FailSafe\extension\scripts\voice-publisher-release-gate.cjs:56:25)
+        at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:142:27
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:142:14
+        at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+        at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:140:5)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25),
+    expected: /pin must be exactly one canonical Ed25519 SPKI public PEM/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\voicePublisherReleaseGate.test.cjs:139:3
+✖ non-PEM bytes is refused with the canonical pin message (1.8643ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /pin must be exactly one canonical Ed25519 SPKI public PEM/. Input:
+  
+  'Error: voice publisher release gate: invalid Ed25519 SPKI'
+  
+      at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:142:14
+      at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+      at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:140:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: voice publisher release gate: invalid Ed25519 SPKI
+        at readApprovedPin (<worktree>\FailSafe\extension\scripts\voice-publisher-release-gate.cjs:47:17)
+        at requirePublisherPinForRelease (<worktree>\FailSafe\extension\scripts\voice-publisher-release-gate.cjs:56:25)
+        at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:142:27
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:142:14
+        at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+        at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:140:5)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25),
+    expected: /pin must be exactly one canonical Ed25519 SPKI public PEM/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\voicePublisherReleaseGate.test.cjs:146:1
+✖ a refused pin is rejected before the VSIX archive is read (2.0418ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /pin must be exactly one canonical Ed25519 SPKI public PEM/. Input:
+  
+  'AssertionError [ERR_ASSERTION]: voice publisher release gate: packaged key differs from reviewed source'
+  
+      at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:150:12
+      at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+      at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:147:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: AssertionError [ERR_ASSERTION]: voice publisher release gate: packaged key differs from reviewed source
+        at requirePublisherPinForRelease (<worktree>\FailSafe\extension\scripts\voice-publisher-release-gate.cjs:64:12)
+        at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:150:25
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:150:12
+        at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+        at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:147:3)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:960:18),
+    expected: /pin must be exactly one canonical Ed25519 SPKI public PEM/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\voicePublisherReleaseGate.test.cjs:158:1
+✖ writeBundledPin without a source pin returns absent and writes nothing (1.8698ms)
+  TypeError: writeBundledPin is not a function
+      at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:160:18
+      at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+      at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:159:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at src\test\scripts\voicePublisherReleaseGate.test.cjs:163:1
+✖ writeBundledPin writes bytes equal to a canonical source pin (1.7199ms)
+  TypeError: writeBundledPin is not a function
+      at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:166:5
+      at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+      at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:164:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at src\test\scripts\voicePublisherReleaseGate.test.cjs:169:1
+✖ writeBundledPin refuses a private PEM and creates no destination (1.765ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /pin must be exactly one canonical Ed25519 SPKI public PEM/. Input:
+  
+  'TypeError: writeBundledPin is not a function'
+  
+      at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:172:12
+      at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+      at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:170:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: writeBundledPin is not a function
+        at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:172:25
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:172:12
+        at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+        at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:170:3)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+        at Test.postRun (node:internal/test_runner/test:1522:19),
+    expected: /pin must be exactly one canonical Ed25519 SPKI public PEM/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\voicePublisherReleaseGate.test.cjs:175:1
+✖ writeBundledPin keeps an existing destination and fails with EEXIST (2.765ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + Comparison {}
+  - Comparison {
+  -   code: 'EEXIST'
+  - }
+  
+      at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:179:12
+      at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+      at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:176:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: writeBundledPin is not a function
+        at assert.throws.code (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:179:25)
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:179:12
+        at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+        at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:176:3)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+        at Test.postRun (node:internal/test_runner/test:1522:19),
+    expected: { code: 'EEXIST' },
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\voicePublisherReleaseGate.test.cjs:182:1
+✖ mirrorTestPin writes bytes equal to a canonical source pin (1.896ms)
+  TypeError: mirrorTestPin is not a function
+      at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:186:5
+      at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+      at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:183:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at src\test\scripts\voicePublisherReleaseGate.test.cjs:189:1
+✖ mirrorTestPin without a source pin removes a stale destination (1.5209ms)
+  TypeError: mirrorTestPin is not a function
+      at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:192:5
+      at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+      at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:190:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at src\test\scripts\voicePublisherReleaseGate.test.cjs:195:1
+✖ mirrorTestPin refuses a private PEM and leaves no stale destination (2.1849ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /pin must be exactly one canonical Ed25519 SPKI public PEM/. Input:
+  
+  'TypeError: mirrorTestPin is not a function'
+  
+      at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:199:12
+      at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+      at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:196:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: mirrorTestPin is not a function
+        at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:199:25
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at <worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:199:12
+        at fixture (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:21:5)
+        at TestContext.<anonymous> (<worktree>\FailSafe\extension\src\test\scripts\voicePublisherReleaseGate.test.cjs:196:3)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+        at Test.postRun (node:internal/test_runner/test:1522:19),
+    expected: /pin must be exactly one canonical Ed25519 SPKI public PEM/,
+    operator: 'throws',
+    diff: 'simple'
+  }

@@ -1,0 +1,43 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-02T0315-a147ec",
+  "ts": "2026-12-03T21:57:01Z",
+  "files_touched": [
+    "FailSafe/extension/src/test/qorlogic/substrate/secretScannerOutput.test.cjs",
+    "FailSafe/extension/src/qorlogic/containment.ts"
+  ],
+  "commits": [
+    "8029c39c",
+    "00df75f9",
+    "00df75f9e4dc0997c9b58f0326acd5aecae024ec"
+  ],
+  "test_summary": {
+    "command": "npm run compile; npm run lint; npm run test:citation-parity; npm run test:node; PR-2 suites T2.16/17/18/21",
+    "passed": 1511,
+    "failed": 0,
+    "skipped": 35,
+    "full_gate": "tree 00df75f9: compile 0; lint 0 errors 137 warnings; citation-parity OK; test:node 1546 (1511 pass, 0 fail, 35 skipped); T2.16 25/25, T2.17 30+1 skip, T2.18 16+1 skip (POSIX rows on win32), T2.21 write 72+16 skip, read 41+6 skip; red at 8029c39c: (d) W7 W8 W9 W14 W16 W18 W20 W23 misclassified, (e1) (e2) fail at ok, (e3) passes; MC3a-d each fail their named rows, file restored byte-identical; vscode-test not re-run"
+  },
+  "source_revision": "00df75f9e4dc0997c9b58f0326acd5aecae024ec",
+  "audited_source_revision": "b9f0b2ae",
+  "plan_sha256": "69f4b88832a9d7d3bbfd419d891fb1462259b93aba567e2fb9ff5b198e36ae7f",
+  "intent_lock": {
+    "plan_hash": "69f4b88832a9d7d3bbfd419d891fb1462259b93aba567e2fb9ff5b198e36ae7f",
+    "audit_hash": "2ffca2e58a737eca6c70344eee7fe286769de2bbdabd6b36b41adf581fd3af3a",
+    "head_commit": "b9f0b2ae20ce0801a6811ebaaeab86624a474bf8",
+    "captured_ts": "2026-12-03T21:44:42.394170Z",
+    "verify": "VERIFIED: 2026-12-02T0315-a147ec"
+  },
+  "scope": "plan iteration 24 C3 only; C4 is the seal's evidence check; publication block and quota failover untouched",
+  "report_path": ".failsafe/governance/evidence/issue-463/IMPLEMENTATION-PR2-iter24-C3.md",
+  "report_content_hash": "04400cbfc5dc1bc6c9bea97051790e8219ad65fda00015aea30594780da996f6",
+  "delivery_status": "implemented (iteration 24 C3); not sealed, merged or released",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-03T21:57:01Z"
+  }
+}

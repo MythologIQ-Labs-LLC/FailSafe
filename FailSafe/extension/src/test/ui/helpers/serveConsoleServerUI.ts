@@ -37,6 +37,7 @@ import type {
   TimelineEvent,
 } from "./consoleServerFixtures";
 import type { HubFixture, ShieldEntry } from "./ledgerFixtures";
+import { attachVoicePackFixture } from "./voicePackConsoleFixture";
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { privateNode } = require("../../../../src/test/shared/privateNode.cjs") as { privateNode: (base: string) => string };
@@ -402,14 +403,7 @@ export async function serveConsoleServerUI(
     }));
   }
 
-  const voicePackVersion = fixtures.voicePackVersion ?? '5.2.0';
-  const voicePackGlobalStorage = setupVoicePackFixture(workspaceRoot, fixtures, voicePackVersion);
-  if (fixtures.voicePackInstalled) {
-    (server as unknown as { setVoicePackPath: (p: string) => void }).setVoicePackPath(
-      path.join(voicePackGlobalStorage, 'voice-pack'),
-    );
-  }
-  registerVoicePackRouteOnHarness(server, voicePackGlobalStorage, voicePackVersion);
+  const releaseVoiceTrust = attachVoicePackFixture(server, workspaceRoot, fixtures);
 
   const app = (server as unknown as { app: Application }).app;
   // B-EM-4: /api/hub override. ConsoleServer's constructor already registered
@@ -444,60 +438,9 @@ export async function serveConsoleServerUI(
   attachWebSocket(server, harness, sockets, fakes.hubRef, fixtures.liveHubInit === true);
 
   const url = await listenAndResolveUrl(harness);
-  const controller = buildController(url, harness, sockets, checkpointRef, fakes.hubRef, () => { server.stop(); setIntegrationHealthStore(null); releaseNode(); });
+  const controller = buildController(url, harness, sockets, checkpointRef, fakes.hubRef, () => { server.stop(); setIntegrationHealthStore(null); releaseNode(); releaseVoiceTrust(); });
   return Object.assign(controller, {
     themeKey: server.getThemeKey(),
     setTheme: (theme: string) => server.getThemeAuthority().set(theme),
-  });
-}
-
-function setupVoicePackFixture(
-  workspaceRoot: string,
-  fixtures: ConsoleServerFixtures,
-  version: string,
-): string {
-  // Per-fixture globalStoragePath sibling to workspaceRoot.
-  const globalStoragePath = path.join(workspaceRoot, '.test-globalStorage');
-  fs.mkdirSync(globalStoragePath, { recursive: true });
-  if (fixtures.voicePackInstalled) {
-    const packDir = path.join(globalStoragePath, 'voice-pack');
-    fs.mkdirSync(path.join(packDir, 'piper'), { recursive: true });
-    const piperContent = 'STUB-PIPER-PAYLOAD';
-    fs.writeFileSync(path.join(packDir, 'piper', 'piper.min.js'), piperContent, 'utf8');
-    const { createHash } = require('crypto') as typeof import('crypto');
-    const sha = createHash('sha256').update(piperContent).digest('hex');
-    fs.writeFileSync(path.join(packDir, 'voice-pack.manifest.json'), JSON.stringify({
-      version,
-      builtAt: new Date().toISOString(),
-      expectedFiles: ['piper/piper.min.js'],
-      sha256: { 'piper/piper.min.js': sha },
-    }), 'utf8');
-  }
-  return globalStoragePath;
-}
-
-function registerVoicePackRouteOnHarness(
-  server: ConsoleServer,
-  globalStoragePath: string,
-  version: string,
-): void {
-  const { setupVoicePackRoutes } = require('../../../roadmap/routes/VoicePackRoute') as typeof import('../../../roadmap/routes/VoicePackRoute');
-  const app = (server as unknown as { app: Application }).app;
-  setupVoicePackRoutes(app, {
-    rejectIfRemote: () => false, // tests run on 127.0.0.1; allow
-    broadcast: (data) => {
-      const wsm = (server as unknown as { wsManager: { broadcast: (d: Record<string, unknown>) => void } }).wsManager;
-      wsm.broadcast(data);
-    },
-    globalStoragePath,
-    extensionVersion: version,
-    onPackStateChanged: async () => {
-      // Re-probe + update voicePackPath on the harness server so subsequent
-      // /vendor mount reflects post-install/uninstall state.
-      const fsMod = require('fs') as typeof import('fs');
-      const packDir = path.join(globalStoragePath, 'voice-pack');
-      (server as unknown as { setVoicePackPath: (p: string | null) => void })
-        .setVoicePackPath(fsMod.existsSync(packDir) ? packDir : null);
-    },
   });
 }

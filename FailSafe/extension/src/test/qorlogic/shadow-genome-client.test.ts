@@ -1,6 +1,6 @@
 // Functional tests for the shadow-genome client (#118, first slice — data layer).
 // Pure parse/filter/summarize + an off-by-default live loader with an INJECTED
-// RunCommand (no real Python in tests). Consumes qor-logic's
+// EmbeddedSpawner (no real Python in tests). Consumes qor-logic's
 // shadow_genome_graph.to_json() contract: {nodes:[{id,type,label,metadata}],
 // edges:[{id,source,target,type,metadata}]}.
 
@@ -8,7 +8,8 @@ import { strict as assert } from 'assert';
 import {
   parseGenomeGraph, summarizeGenome, governanceSubgraph, loadShadowGenome,
 } from '../../qorlogic/shadow-genome-client';
-import type { RunCommand } from '../../qorlogic/PythonInterpreterResolver';
+import type { InstallerRun } from '../../qorlogic/qorRunTypes';
+import { fakeSpawner } from './fakeEmbeddedSpawner';
 
 const SAMPLE = JSON.stringify({
   nodes: [
@@ -55,21 +56,23 @@ suite('qorlogic shadow-genome client (#118)', () => {
     assert.deepEqual(sub.edges.map((e) => e.id), ['e1'], 'only the governance-incident edge');
   });
 
-  test('loadShadowGenome: OFF by default — enabled!==true ⇒ localOnly, RunCommand never called', async () => {
-    let calls = 0;
-    const run: RunCommand = async () => { calls += 1; return { stdout: '', stderr: '', code: 0 }; };
-    const res = await loadShadowGenome({ run, python: 'python' });
+  test('loadShadowGenome: OFF by default — enabled!==true ⇒ localOnly, no spawner needed', async () => {
+    const res = await loadShadowGenome({});
     assert.equal(res.ok, true);
     assert.equal(res.localOnly, true);
-    assert.equal(calls, 0, 'no Python subprocess unless explicitly enabled');
+    const off = await loadShadowGenome({ enabled: false });
+    assert.equal(off.localOnly, true, 'no Python subprocess unless explicitly enabled');
   });
 
   test('loadShadowGenome: enabled + stub Python ⇒ parsed graph + summary', async () => {
-    const run: RunCommand = async (_cmd, args) => {
+    const run: InstallerRun = async (_cmd, args) => {
       assert.ok(args.includes('-c'), 'runs a python -c one-liner');
-      return { stdout: SAMPLE, stderr: '', code: 0 };
+      return { stdout: SAMPLE, stderr: '', code: 0, timedOut: false };
     };
-    const res = await loadShadowGenome({ run, python: 'python', enabled: true, genomePath: '.qor/genome.jsonl' });
+    const { spawner, calls } = fakeSpawner(run);
+    const res = await loadShadowGenome({ spawner, enabled: true, genomePath: '.qor/genome.jsonl' });
+    assert.equal(calls[0].cmd, spawner.runtime!.command, 'spawns the embedded interpreter');
+    assert.deepEqual(calls[0].args.slice(0, 4), ['-I', '-B', '-X', 'utf8']);
     assert.equal(res.ok, true);
     assert.equal(res.localOnly, undefined);
     assert.equal(res.graph!.nodes.length, 3);
@@ -77,11 +80,18 @@ suite('qorlogic shadow-genome client (#118)', () => {
   });
 
   test('loadShadowGenome: degrade-safe — Python exits non-zero ⇒ ok:false, no throw', async () => {
-    const run: RunCommand = async () => ({ stdout: '', stderr: 'ModuleNotFoundError', code: 1 });
-    const res = await loadShadowGenome({ run, python: 'python', enabled: true });
+    const { spawner } = fakeSpawner({ stdout: '', stderr: 'ModuleNotFoundError', code: 1, timedOut: false });
+    const res = await loadShadowGenome({ spawner, enabled: true });
     assert.equal(res.ok, false);
     assert.ok(res.error && res.error.length > 0);
     assert.equal(res.graph, undefined);
+  });
+
+  test('loadShadowGenome: enabled with an unavailable embedded runtime ⇒ ok:false with the marker, no spawn', async () => {
+    const { spawner, calls } = fakeSpawner(undefined, { unavailable: true });
+    const res = await loadShadowGenome({ spawner, enabled: true });
+    assert.deepEqual(res, { ok: false, error: 'embedded-runtime-unavailable:embedded-runtime-missing' });
+    assert.equal(calls.length, 0);
   });
 
   test('parseGenomeGraph: #213 surfaces (trust_transitions / federation_peers / failure maturity)', () => {
