@@ -39986,3 +39986,27 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for #463 PR-2 plan iteration 26 (audit PASS, recorded as #1112, re-chained to #1126). Step 5.5: governance-health 8/8; verdict_reconcile 0 findings; intent_lock LOCKED and VERIFIED (plan f5682639, audit 51431249, head bb318f9b; VERIFIED again after the merge and at the records head). C7: origin/main confirmed at 33d3d2f6; merge 67646eea (no rebase; f6936e44 and bb318f9b are ancestors); the 9 planned conflicts were resolved per step (ii). no-bare-exec keeps #736 R1 (ps only) and PR-2 R2 (embeddedArgv). voice-pack.md and acp-devin.md take main's text with the bootstrapServers.ts and main.ts citations recomputed. Re-chain per step (iii): ledger #1056-#1112 -> #1070-#1126 from main's #1069 seal 4cc9e101 (only headers, Previous and Chain change; #1126 chain 086af80d); Shadow Genome #383-#410 -> #387-#414 with 32 citations remapped in one pass (30 ledger, 12 citing #1056-#1069; SG #393 -> #397; Failure Entry #405 -> #409), matching the auditor's dry run; LEDGER-RECHAIN-R3.md and rechain463-r3.py. Validated at the merge: verify-ledger post-anchor clean, ledger-fork rc 0 (1144 entries), compile, lint 0 errors, test:node 1603/0 fail, citation-parity, FX1003 91/91, strict doc_integrity, boundary 724 unchanged; decision 9 block and decision 20 untouched. Disclosed merge consequences: main's FX1025-FX1026 renumbered FX1030-FX1031 (FX940; PR-2's claims older); INTEGRATION_PORTFOLIO scan-2-files 5; status-document citations remapped as in round 2. C5: 50e8b775 T2.3 (t1)-(t5) red ((t1)-(t3) and (t5) resolve, (t4) passes); ce992d53 embeddedRuntime.ts:46 component-aware predicate, green 9/9; MA1 fails (t1)-(t3) and (t5); MA3 fails (t4) plus the existing runtime-link row; MA2 and MA4 unbitten (declared). C6: 0c0da05f T2.21 (hb1)-(hb5) red ((hb1)-(hb3) write-failed; hb4 and hb5 pass); fa62a941 skillBackups.ts baseRel with makeDirs from the workspace root, net zero, :149/:153 unmoved, green 47 pass 7 skip; MB1 fails hb1-hb3, MB2 fails hb2 and hb3, MB3 fails hb2 and hb3. Sources were restored byte-identically after each mutation. Full test:node 1610 (1572 pass, 0 fail, 38 skipped); lint 0 errors; boundary 724, 0 added. Owner dispositions are unchanged. Not pushed, sealed, merged or released.
 
 ---
+
+### Entry #1128: SESSION SEAL - plan-v610-463-pr2-embedded-consumption (iteration 26), main 33d3d2f6 merge and re-chain round 3, C5 insideAny, C6 restore host base
+
+**Timestamp**: 2026-12-04T00:08:44Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-02T0315-a147ec`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Entry ID**: `1aa511b9ed81`
+**Target**: branch `feat/463-pr2-embedded-consumption` local HEAD 871edf5b369d086cfc4ca003d580bf97e9238ede, against `.failsafe/governance/plans/plan-v610-463-pr2-embedded-consumption.md` (iteration 26, sha256 f56826391c8a78e62dedaa790ff89f558ef0b63b9024dd18ef06feeb198881bc; audit PASS L3 #1126 (recorded #1112); implement #1127; prior seal #1122 (recorded #1108) at f6936e44)
+**Report**: `.failsafe/governance/evidence/issue-463/SEAL-PR2-iter26.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-02T0315-a147ec/substantiate.json` (verdict PASS, sealed true; copy substantiate-iter11.json)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1, RV.1.2
+**Feature Inventory**: Total: 823 / verified: 783 / unverified: 0 / n/a: 40
+**Newly unverified**: none
+
+**Content Hash**: `7e0b8bbd2998ef809b4b30441d73abd2c7baa2d900a6795a38e15dbdba160872`
+**Previous Hash**: `e0f0d72af5ca04a98df39618f180c3c4e406b40cfd32c64c3b8cae5d33b54962`
+**Chain Hash (Merkle seal)**: `cb8e27dbef674430f69635e1fcb69b5878eeaa1113b4d72096c9a0f0a0af3362`
+
+**Decision**: SESSION SEAL for #463 PR-2 plan iteration 26 by a fresh-context independent Judge. C7: 67646eea is a true merge of main 33d3d2f6; f6936e44 is an ancestor; merge-tree reproduces exactly the 9 planned conflicts; no-bare-exec keeps #736 R1 and PR-2 R2; FX1003 91/91, citation-parity rc 0, strict doc_integrity PASS; decision 9 block and decision 20 unchanged. Re-chain round 3 recomputed by the Judge: main's ledger and Shadow Genome are byte prefixes; 57 entries #1056-#1112 -> #1070-#1126 recompute from main's #1069 seal to 086af80d; 28 Failure Entries #383-#410 -> #387-#414 with 32 remapped citations (30 ledger, 12 citing #1056-#1069, 2 Shadow Genome); masked diffs identical; R3 table complete. Deviations: D1 upheld (FX941/Entry #605 precedent: the older unmerged claim keeps the id, main's newer #736 rows renumbered FX1030-FX1031, sealed history untouched); D2-D5 accepted. C5 and C6 red/green reproduced; MA1, MA3 and MB3 re-run by the Judge; sources restored byte-identically. At HEAD: compile 0; lint 0 errors 148 warnings; test:node 1610 tests 1572 pass 0 fail 38 skipped; vscode-test 6363 passing 0 failing 35 pending; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health 8/8; intent lock VERIFIED; verdict_reconcile 0. Publication boundary: main 698, HEAD 724, per file equal to f6936e44; no owner identifier or local path in any unpushed commit. Owner items P2-1 to P2-4 and A5 remain RECOMMENDED, PENDING EXPLICIT OWNER CONFIRMATION; alert #31 is not a false positive. Not claimed: exact-head CI, thread resolution, alert dismissal, merge, release, signing.
+
+---
