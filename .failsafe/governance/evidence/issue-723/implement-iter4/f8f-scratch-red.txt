@@ -1,0 +1,32 @@
+# F8 (f) red proof against the 215f8dd9 allowlist prefix, in a scratch copy (audit N4); the tree is not changed
+# source: LD14 applied (so only the restored prefix differs); compiled out/ copied to <scratch>/f8copy/out
+# sed -i "s/'--untracked-files=all', '--ignore-submodules=all', '--'\]/'--untracked-files=all', '--']/" <scratch>/f8copy/out/test/shared/preConsentAllowlist.js
+# line 23 after: ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--'],
+# cd <scratch>/f8copy; NODE_PATH=<work>/FailSafe/extension/node_modules <work>/FailSafe/extension/node_modules/.bin/mocha --ui tdd --timeout 60000 --grep F8 out/test/extension/governedCommitPublication.flow.realGit.test.js
+# exit code: 1 (fails at case label f: 0 violations, expected 1); the same F8 in the tree passes (green-mocha.txt)
+
+
+  #723 governed commit publication through the flow (real Git)
+    1) F8: the allowlist rejects program-running options and accepts the recorded F2 log
+
+
+  0 passing (569ms)
+  1 failing
+
+  1) #723 governed commit publication through the flow (real Git)
+       F8: the allowlist rejects program-running options and accepts the recorded F2 log:
+
+      AssertionError [ERR_ASSERTION]: f
+
+0 !== 1
+
+      + expected - actual
+
+      -0
+      +1
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.flow.realGit.test.js:174:29)
+      at process.processImmediate (node:internal/timers:534:21)
+
+
+

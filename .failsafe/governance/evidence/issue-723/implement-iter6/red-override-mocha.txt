@@ -1,0 +1,75 @@
+# step 2 (red), one-process platform override under plain Mocha, source byte-equal to d7877bbc
+# <scratch>/platform-linux.cjs (outside the repository, never committed):
+#   // One-process platform override for the #723 red-first protocol step 2 (plain Mocha only).
+#   // Redefines process.platform as 'linux' from its original descriptor. Never committed.
+#   const original = Object.getOwnPropertyDescriptor(process, 'platform');
+#   Object.defineProperty(process, 'platform', { ...original, value: 'linux' });
+# cwd <work>/FailSafe/extension: npx mocha --require <scratch>/platform-linux.cjs --ui tdd --timeout 60000 out/test/extension/governedCommitManifestMode.realGit.test.js
+# exit 3
+
+
+  #723 approved mode before consent (real Git)
+    1) M1: with core.filemode false the cached-mode lookup runs under the guard and no fsmonitor hook runs
+    2) M2: with core.filemode false a content edit of a tracked executable is approved and committed as 100755
+    3) M3: an unverifiable core.filemode refuses before any file is hashed; a real invalid value refuses earlier
+    ✔ M4: with core.filemode true or unset the approved mode is the committed mode (100644 on Windows) (1675ms)
+
+
+  1 passing (3s)
+  3 failing
+
+  1) #723 approved mode before consent (real Git)
+       M1: with core.filemode false the cached-mode lookup runs under the guard and no fsmonitor hook runs:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    [
+      'docs/a.txt',
++     '100644'
+-     '100755'
+    ]
+  ]
+
+      + expected - actual
+
+       [
+         [
+           "docs/a.txt"
+      -    "100644"
+      +    "100755"
+         ]
+       ]
+      
+      at Context.<anonymous> (out\test\extension\governedCommitManifestMode.realGit.test.js:107:25)
+
+  2) #723 approved mode before consent (real Git)
+       M2: with core.filemode false a content edit of a tracked executable is approved and committed as 100755:
+
+      AssertionError [ERR_ASSERTION]: FailSafe organize applied 1 change(s). Commit, push & open a PR for them? Publication refused: destination unverifiable. Yes commits locally only; nothing is pushed.
+Exact changed files to commit (1):
+ • run.sh ( M, 100644, blob 778b630059d8)
+      + expected - actual
+
+      -false
+      +true
+      
+      at Context.<anonymous> (out\test\extension\governedCommitManifestMode.realGit.test.js:118:25)
+
+  3) #723 approved mode before consent (real Git)
+       M3: an unverifiable core.filemode refuses before any file is hashed; a real invalid value refuses earlier:
+
+      AssertionError [ERR_ASSERTION]: 128: {"ok":true,"selection":{"files":[{"path":"a.txt","state":" M","blob":"6b6523f83d3cab1b1499f671266c2b13523feb74","mode":"100644"}]}}
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\extension\governedCommitManifestMode.realGit.test.js:132:29)
+
+
+

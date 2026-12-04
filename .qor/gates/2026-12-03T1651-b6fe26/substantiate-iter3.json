@@ -1,0 +1,46 @@
+{
+  "phase": "substantiate",
+  "session_id": "2026-12-03T1651-b6fe26",
+  "ts": "2026-12-03T23:17:12Z",
+  "verdict": "PASS",
+  "sealed": true,
+  "merkle_seal": "1b8a3bac4b7ab3f4bcb8dfa92442526059c2608aa24b544a9e8bd330e419cc66",
+  "content_hash": "f290b9394bb3bd47ce4955cbfd6d669ee07fe08ca3dfbc2101665ee9d1b5f736",
+  "previous_hash": "5705e3a9e28f6c4f819ef0178b32b5cbf0c5e5f06a4cdef8c675b20a70cb9a41",
+  "ledger_entry": 1083,
+  "reality_check": {
+    "missing": [],
+    "unplanned": [],
+    "matches": 6
+  },
+  "intent_lock_state": "verified",
+  "boundary_scope": "structural",
+  "report_path": ".failsafe/governance/evidence/issue-723/SEAL-iter4.md",
+  "source_revision": "442609c996d0634e8f896f61eafc7dd7c7ffdbe8",
+  "pushed_head": "215f8dd9fde0225d8a7d2fbf5e6b4a44629d6362",
+  "plan_sha256": "4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff",
+  "dev_host_test_node": {
+    "tests": 1346,
+    "pass": 1333,
+    "fail": 0,
+    "skipped": 13,
+    "head": "442609c9"
+  },
+  "pending": [
+    "O1",
+    "O2",
+    "O3",
+    "#701/#723 re-chain order",
+    "ARCHITECTURE_PLAN drift (report only)",
+    "exact-head CI",
+    "owner note: gitlinks in a selected directory excluded without mention in the consent prompt"
+  ],
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "pass",
+    "ts": "2026-12-03T23:17:12Z"
+  }
+}

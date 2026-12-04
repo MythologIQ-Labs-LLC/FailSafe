@@ -7,19 +7,53 @@ import * as path from 'path';
 import { runGovernedCommitFlow, type GovernedFlowDeps } from '../../extension/governedCommitFlow';
 import { describeAffectedArchitecture } from '../../governance/architecture/affectedArchitecture';
 import type { GitRunner } from '../../extension/governedCommit';
+import { FIXTURE_BASE, withPublication } from '../shared/governedCommitApprovalFixture';
 
 function defaultFor(args: string[]): { code: number; stdout: string; stderr: string } {
   if (args[0] === 'rev-parse' && args.includes('--is-inside-work-tree')) return { code: 0, stdout: 'true', stderr: '' };
+  if (args[0] === 'rev-parse' && args.includes('--show-prefix')) return { code: 0, stdout: '', stderr: '' };
+  // Mock only the precise read-only manifest commands. Real-Git tests validate
+  // the same snapshot against a genuine filesystem and index.
+  const selected = args.slice(args.indexOf('--') + 1).filter(x => x.startsWith(':(literal)'))
+    .map(x => x.slice(':(literal)'.length));
+  if (args.includes('status') && args.includes('-z')) {
+    return { code: 0, stdout: selected.map(p => ' M ' + p + '\\0').join('').replaceAll('\\0', '\0'), stderr: '' };
+  }
+  if (args[0] === 'ls-files' && args.includes('--stage')) {
+    return { code: 0, stdout: selected.map(p => '100644 ' + 'f'.repeat(40) + ' 0\\t' + p + '\\0').join('').replaceAll('\\t', '\t').replaceAll('\\0', '\0'), stderr: '' };
+  }
+  if (args[0] === 'hash-object') return { code: 0, stdout: 'f'.repeat(40), stderr: '' };
+  const bindingOp = args.join(' ');
+  if (bindingOp === 'rev-parse --verify --quiet HEAD') return { code: 0, stdout: 'a'.repeat(40), stderr: '' };
+  if (bindingOp === 'rev-parse --verify HEAD') return { code: 0, stdout: 'b'.repeat(40), stderr: '' };
+  if (bindingOp.startsWith('rev-parse --verify --quiet refs/heads/')) return { code: 0, stdout: 'b'.repeat(40), stderr: '' };
+  if (bindingOp === 'write-tree') return { code: 0, stdout: '7'.repeat(40), stderr: '' };
+  if (args[0] === 'log') return { code: 0, stdout: '7'.repeat(40) + '\0' + 'a'.repeat(40) + '\0' + "chore(organize): apply 2 workspace change(s)\n\n- Create .editorconfig\n- Add patterns" + '\n', stderr: '' };
   if (args[0] === 'rev-parse') return { code: 0, stdout: 'abc1234', stderr: '' };
   if (args[0] === 'status') return { code: 0, stdout: ' M .gitignore\n', stderr: '' };
+  if (args[0] === 'symbolic-ref') return { code: 0, stdout: 'fix/organize-20260610120000', stderr: '' };
   if (args[0] === 'remote') return { code: 0, stdout: 'https://github.com/o/r.git', stderr: '' };
   return { code: 0, stdout: '', stderr: '' };
 }
-const git: GitRunner = async (args) => defaultFor(args);
+// File-only approvals require valid raw filesystem identities before consent. Mock-Git unit
+// fixtures, not a substitute for the real-Git coverage in governedCommitSelection.test.ts.
+const flowRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'failsafe-715-flow-files-'));
+for (const name of ['.gitignore', '.editorconfig', 'src/a.ts', 'src/b.ts', 'src/c.ts']) {
+  const disk = path.join(flowRoot, name);
+  fs.mkdirSync(path.dirname(disk), { recursive: true });
+  fs.writeFileSync(disk, 'test fixture\n');
+}
+process.on('exit', () => fs.rmSync(flowRoot, { recursive: true, force: true }));
+
+// #723: the scope reader and publication guard reads are answered by the shared fixture.
+const git: GitRunner = withPublication(async (args) => defaultFor(args));
+const DEST = ' Git push destination: https://github.com/o/r.git. Repository: github.com/o/r.' +
+  ` Base: main at ${FIXTURE_BASE} (local tracking ref, verified against the remote after you approve;` +
+  ' FailSafe does not fetch). New branch: fix/organize-20260610120000; pushes only the new commit, create-only.';
 
 function baseDeps(over: Partial<GovernedFlowDeps>): GovernedFlowDeps {
   return {
-    workspaceRoot: '/ws', git, confirm: async () => true, recordDeclined: async () => {},
+    workspaceRoot: flowRoot, git, confirm: async () => true, recordDeclined: async () => {},
     now: () => '2026-06-10T12:00:00.000Z', ...over,
   };
 }
@@ -40,7 +74,7 @@ suite('runGovernedCommitFlow', () => {
       baseDeps({
         confirm: async () => false,
         recordDeclined: async (info) => { recorded.push(info); },
-        git: async (a) => { if (a[0] === 'commit') committed = true; return defaultFor(a); },
+        git: withPublication(async (a) => { if (a[0] === 'commit') committed = true; return defaultFor(a); }),
       }),
     );
     assert.deepEqual(r, { step: 'declined' });
@@ -53,7 +87,7 @@ suite('runGovernedCommitFlow', () => {
     const r = await runGovernedCommitFlow(
       'organize', ['.gitignore', '.editorconfig'], ['Create .editorconfig', 'Add patterns'],
       baseDeps({
-        git: async (a) => { calls.push(a); return defaultFor(a); },
+        git: withPublication(async (a) => { calls.push(a); return defaultFor(a); }),
         post: async () => ({ status: 201, body: JSON.stringify({ html_url: 'https://github.com/o/r/pull/3' }) }),
         token: 'tok',
       }),
@@ -72,7 +106,7 @@ suite('runGovernedCommitFlow — linkCommit (#532 B286)', () => {
   const NEW = 'b'.repeat(40);
   const message = 'chore(organize): apply 1 workspace change(s)\n\n- Add patterns';
   function bound(over: (a: string[]) => { code: number; stdout: string; stderr: string } | undefined = () => undefined): GitRunner {
-    return async (a) => {
+    return withPublication(async (a) => {
       const hit = over(a);
       if (hit) return hit;
       const j = a.join(' ');
@@ -82,7 +116,7 @@ suite('runGovernedCommitFlow — linkCommit (#532 B286)', () => {
       if (a[0] === 'log') return { code: 0, stdout: `${TREE}\0${PRE}\0${message}\n`, stderr: '' };
       if (a[0] === 'rev-parse' && a.some((x) => x.startsWith('refs/heads/'))) return { code: 0, stdout: NEW, stderr: '' };
       return defaultFor(a);
-    };
+    });
   }
   const run = (deps: Partial<GovernedFlowDeps>) =>
     runGovernedCommitFlow('organize', ['.gitignore'], ['Add patterns'], baseDeps(deps));
@@ -125,6 +159,9 @@ suite('runGovernedCommitFlow — linkCommit (#532 B286)', () => {
 // unchanged and a Yes still commits.
 suite('runGovernedCommitFlow - affected architecture decisions (B311)', () => {
   const BASE = 'FailSafe organize applied 1 change(s). Commit, push & open a PR for them?';
+  // #719 D5: every selection, not only a directory, names its exact files before consent.
+  const FILES = '\nExact changed files to commit (1):\n • .gitignore ( M, 100644, blob ffffffffffff)';
+
   const withDescribe = (describe: unknown, prompts: string[], extra: Partial<GovernedFlowDeps> = {}) =>
     baseDeps({ confirm: async (m) => { prompts.push(m); return true; }, describeArchitecture: describe, ...extra } as Partial<GovernedFlowDeps>);
 
@@ -137,13 +174,13 @@ suite('runGovernedCommitFlow - affected architecture decisions (B311)', () => {
     }, prompts));
     assert.deepEqual(seen, [['.gitignore']]);
     assert.equal(prompts[0], `${BASE} Architecture decisions these files touch (warn-only): ` +
-      'a: r1 (canonical, "d") docs/A.md, via contract; b: r2 (proposed, "d") docs/B.md, via document; and 1 more.');
+      'a: r1 (canonical, "d") docs/A.md, via contract; b: r2 (proposed, "d") docs/B.md, via document; and 1 more.' + DEST + FILES);
   });
 
   test('no lines: the prompt is unchanged', async () => {
     const prompts: string[] = [];
     await runGovernedCommitFlow('organize', ['.gitignore'], ['x'], withDescribe(async () => [], prompts));
-    assert.equal(prompts[0], BASE);
+    assert.equal(prompts[0], BASE + DEST + FILES);
   });
 
   test('a throwing or rejecting describe leaves the prompt unchanged, and Yes still commits', async () => {
@@ -151,9 +188,9 @@ suite('runGovernedCommitFlow - affected architecture decisions (B311)', () => {
       const prompts: string[] = [];
       let committed = false;
       const r = await runGovernedCommitFlow('organize', ['.gitignore'], ['x'], withDescribe(describe, prompts, {
-        git: async (a) => { if (a[0] === 'commit') committed = true; return defaultFor(a); },
+        git: withPublication(async (a) => { if (a[0] === 'commit') committed = true; return defaultFor(a); }),
       }));
-      assert.equal(prompts[0], BASE);
+      assert.equal(prompts[0], BASE + DEST + FILES);
       assert.equal(committed, true);
       assert.notEqual((r as { step: string }).step, 'declined');
     }
@@ -175,22 +212,39 @@ suite('runGovernedCommitFlow - affected architecture decisions through describe 
     fs.mkdirSync(path.join(root, 'docs'));
     fs.writeFileSync(path.join(root, 'docs', 'ARCHITECTURE_INDEX.md'), ['# Architecture Index', '', '## Registry', '', HEADER,
       '|---|---|---|---|---|---|---|---|---|---|---|', row('rlo', '[evil](../src/%E2%80%AEevil.ts)'), row('long', `\`${LONG}\``),
-      row('a', '`src/a.ts`'), row('b', '`src/b.ts`'), ''].join('\n'));
+      row('a', '`src/a.ts`'), row('b', '`src/b.ts`'), row('c', '`src/c.ts`'), ''].join('\n'));
   });
   suiteTeardown(() => { if (root) removeTempTree(root); });
+  const describe = async (paths: string[]) => (await describeAffectedArchitecture({ workspaceRoot: root }, paths, { maxLines: 3 })).lines;
 
   test('the prompt carries review text, a capped long path and at most 3 lines, then "and N more"', async () => {
     const prompts: string[] = [];
-    await runGovernedCommitFlow('organize', ['src/\u202Eevil.ts', LONG, 'src/a.ts', 'src/b.ts'], ['x'], baseDeps({
+    // Approval tests must use real, bounded filenames. Warn-only architecture
+    // context may still describe a long path without authorizing that path.
+    await runGovernedCommitFlow('organize', ['src/a.ts', 'src/b.ts', 'src/c.ts'], ['x'], baseDeps({
       confirm: async (m) => { prompts.push(m); return true; },
-      describeArchitecture: async (paths) => (await describeAffectedArchitecture({ workspaceRoot: root }, paths, { maxLines: 3 })).lines,
+      describeArchitecture: async () => describe([LONG, 'src/a.ts', 'src/b.ts', 'src/c.ts']),
     }));
     const p = prompts[0];
-    assert.ok(p.includes('src/[U+202E]evil.ts: rlo (canonical, "rlo")'), p);
-    assert.ok(!p.includes('\u202E'), 'no raw RLO in the prompt');
-    const long = p.split('; ').find((s) => s.startsWith('src/LLL')) ?? '';
-    assert.ok(Array.from(long).length <= 240 && long.endsWith('...'), long);
-    assert.ok(p.endsWith('; and 1 more.'), p);
-    assert.ok(!p.includes('src/b.ts: b '), 'the fourth line is not shown');
+    const segment = p.split('; ').find((s) => s.includes('src/LLL')) ?? '';
+    const long = segment.slice(segment.indexOf('src/LLL'));
+    assert.ok(long.length > 0 && Array.from(long).length <= 240 && long.endsWith('...'), long);
+    assert.ok(p.includes('; and 1 more.' + DEST + '\nExact changed files to commit (3):'), p);
+    assert.ok(!p.includes('src/c.ts: c '), 'the fourth line is not shown');
+  });
+
+  // #715 refuses a bidi filename before consent, so it never reaches the prompt;
+  // the describe step it feeds still renders the character as review text.
+  test('an RLO path is rendered as review text and refused before any prompt', async () => {
+    const lines = await describe(['src/\u202Eevil.ts']);
+    assert.ok(lines.some((l) => l.includes('src/[U+202E]evil.ts: rlo (canonical, "rlo")')), lines.join('\n'));
+    assert.ok(!lines.join('').includes('\u202E'), 'no raw RLO in the review text');
+    const prompts: string[] = [];
+    const r = await runGovernedCommitFlow('organize', ['src/\u202Eevil.ts', 'src/a.ts'], ['x'], baseDeps({
+      confirm: async (m) => { prompts.push(m); return true; }, describeArchitecture: describe,
+    }));
+    assert.deepEqual(prompts, []);
+    assert.equal((r as { step: string }).step, 'noop');
+    assert.match((r as { warning?: string }).warning ?? '', /invalid requested file/);
   });
 });

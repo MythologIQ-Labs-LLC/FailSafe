@@ -1,0 +1,48 @@
+{
+  "phase": "substantiate",
+  "session_id": "2026-12-03T1651-b6fe26",
+  "ts": "2026-12-03T20:29:51Z",
+  "verdict": "PASS",
+  "sealed": true,
+  "merkle_seal": "d0f7e52c83c2000b4ac0b57c83c486640c236b5e02589ac70bc59a79a934a296",
+  "content_hash": "730b056a9844ff3278bd8e062b3f5203a22b2721a7ff6244bbe75a93295e2875",
+  "previous_hash": "7ab0df8035fcca06fdded87eab6cffa253c42362ba524cc25623b70d58e03e81",
+  "ledger_entry": 1065,
+  "reality_check": {
+    "missing": [],
+    "unplanned": [
+      "docs/architecture/INTEGRATION_SCENARIOS.md",
+      "FailSafe/extension/src/test/docs/integration-contracts.test.cjs"
+    ],
+    "matches": 21
+  },
+  "intent_lock_state": "verified",
+  "boundary_scope": "structural",
+  "report_path": ".failsafe/governance/evidence/issue-723/SEAL.md",
+  "source_revision": "47e38c9c7f6a2f39a580da5176c4a64d5bf20163",
+  "pushed_head": "1ce100c4a361563c0fb66004eaa1434bf3dd02c6",
+  "plan_sha256": "7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4",
+  "dev_host_test_node": {
+    "tests": 1289,
+    "pass": 1276,
+    "fail": 2,
+    "skipped": 11,
+    "head": "47e38c9c"
+  },
+  "pending": [
+    "O1",
+    "O2",
+    "O3",
+    "#701/#723 re-chain order",
+    "ARCHITECTURE_PLAN drift (report only)",
+    "exact-head CI"
+  ],
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "pass",
+    "ts": "2026-12-03T20:32:28Z"
+  }
+}

@@ -1,0 +1,104 @@
+
+
+  #723 governed commit publication through the flow (real Git)
+    1) F1: the prompt names what leaves the machine; Yes publishes the bound commit and opens the PR
+    2) F2: every Git command before consent is on the allowlist; No leaves the remote unchanged
+    3) F3: local history not on the base refuses publication; Yes commits locally only
+    4) F4: a missing tracking ref refuses publication without fetching; the commit stays local
+    5) F5: an existing local branch refuses publication and then refuses at checkout
+    6) F6: a direct caller without a scope, or with a forged base, commits locally and pushes nothing
+    7) F7: the original leak through commitPushOpenPr commits locally and names the parent
+    ✔ F8: the allowlist rejects program-running options and accepts the recorded F2 log (185ms)
+
+
+  1 passing (10s)
+  7 failing
+
+  1) #723 governed commit publication through the flow (real Git)
+       F1: the prompt names what leaves the machine; Yes publishes the bound commit and opens the PR:
+
+      AssertionError [ERR_ASSERTION]: prompt lacks main: FailSafe organize applied 1 change(s). Commit, push & open a PR for them? Git push destination: https://github.com/acme/repo.git. Repository: github.com/acme/repo. Authenticated PR API: https://api.github.com.
+Exact changed files to commit (1):
+ • a.md
+      + expected - actual
+
+      -false
+      +true
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.flow.realGit.test.js:77:29)
+
+  2) #723 governed commit publication through the flow (real Git)
+       F2: every Git command before consent is on the allowlist; No leaves the remote unchanged:
+
+      AssertionError [ERR_ASSERTION]: expected pre-consent command not seen: check-ref-format refs/heads/*
+      + expected - actual
+
+      -false
+      +true
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.flow.realGit.test.js:95:29)
+
+  3) #723 governed commit publication through the flow (real Git)
+       F3: local history not on the base refuses publication; Yes commits locally only:
+     AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Publication refused/. Input:
+
+'FailSafe organize applied 1 change(s). Commit, push & open a PR for them? Git push destination: https://github.com/acme/repo.git. Repository: github.com/acme/repo. Authenticated PR API: https://api.github.com.\n' +
+  'Exact changed files to commit (1):\n' +
+  ' • a.md'
+
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.flow.realGit.test.js:103:25)
+
+  4) #723 governed commit publication through the flow (real Git)
+       F4: a missing tracking ref refuses publication without fetching; the commit stays local:
+     AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Publication refused/. Input:
+
+'FailSafe organize applied 1 change(s). Commit, push & open a PR for them? Git push destination: https://github.com/acme/repo.git. Repository: github.com/acme/repo. Authenticated PR API: https://api.github.com.\n' +
+  'Exact changed files to commit (1):\n' +
+  ' • a.md'
+
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.flow.realGit.test.js:112:25)
+
+  5) #723 governed commit publication through the flow (real Git)
+       F5: an existing local branch refuses publication and then refuses at checkout:
+     AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Publication refused/. Input:
+
+'FailSafe organize applied 1 change(s). Commit, push & open a PR for them? Git push destination: https://github.com/acme/repo.git. Repository: github.com/acme/repo. Authenticated PR API: https://api.github.com.\n' +
+  'Exact changed files to commit (1):\n' +
+  ' • a.md'
+
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.flow.realGit.test.js:120:25)
+
+  6) #723 governed commit publication through the flow (real Git)
+       F6: a direct caller without a scope, or with a forged base, commits locally and pushes nothing:
+
+      AssertionError [ERR_ASSERTION]: fix/direct-1
++ actual - expected
+
++ 'pushed'
+- 'committed'
+
+      + expected - actual
+
+      -pushed
+      +committed
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.flow.realGit.test.js:141:29)
+
+  7) #723 governed commit publication through the flow (real Git)
+       F7: the original leak through commitPushOpenPr commits locally and names the parent:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'pushed'
+- 'committed'
+
+      + expected - actual
+
+      -pushed
+      +committed
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.flow.realGit.test.js:156:25)
+
+
+

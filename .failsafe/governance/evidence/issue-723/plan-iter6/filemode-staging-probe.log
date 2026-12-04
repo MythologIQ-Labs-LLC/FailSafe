@@ -1,0 +1,10 @@
+git: git version 2.55.0.windows.3
+init wrote core.filemode=false
+node lstat exec bits: none
+core.filemode=true: index before 100755, staged after git add 100644; config --type=bool --get -> true
+init wrote core.filemode=false
+node lstat exec bits: none
+core.filemode=unset: index before 100755, staged after git add 100644; config --type=bool --get -> rc=1 (unset)
+init wrote core.filemode=false
+node lstat exec bits: none
+core.filemode=false: index before 100755, staged after git add 100755; config --type=bool --get -> false

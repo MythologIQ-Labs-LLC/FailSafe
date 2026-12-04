@@ -1,0 +1,66 @@
+{
+  "phase": "research",
+  "session_id": "2026-12-03T1651-b6fe26",
+  "ts": "2026-12-03T16:54:23Z",
+  "questions": [
+    "Does the 2026-11-25 publication-scope falsifier hold at exact head 1ce100c4?",
+    "Do the Git primitives of the 2026-11-29 exact-base, immutable-SHA, create-only candidate behave as claimed on this host?",
+    "Which seams, callers and tests does the remediation touch, and can a direct caller bypass a flow-level guard?",
+    "Does PR #723 merge cleanly with current origin/main and what ledger reconciliation follows?",
+    "Which of #476, #715 and #719 can the remediation resolve?"
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "status": "DRIFT",
+      "summary": "approval binds the last commit; push -u origin <branch> publishes reused-branch and unpublished-ancestor paths",
+      "sources": [
+        "FailSafe/extension/src/extension/governedCommit.ts:142-148",
+        "FailSafe/extension/src/extension/governedCommit.ts:287",
+        "FailSafe/extension/src/extension/governedCommit.ts:330-364",
+        "FailSafe/extension/src/extension/governedCommitFlow.ts:60-62"
+      ]
+    },
+    {
+      "id": "F2",
+      "status": "MATCH",
+      "summary": "create-only empty lease, immutable-SHA push, mirror refusal, --no-follow-tags, --no-replace-objects reproduce on Git 2.55.0.windows.3"
+    },
+    {
+      "id": "F3",
+      "status": "DRIFT",
+      "summary": "commitPushOpenPr exported with optional approvedFiles; guard must be inside it; Razor baseline governedCommit.ts 407 lines, commitPushOpenPr 227 lines",
+      "sources": [
+        "FailSafe/extension/src/extension/governedCommit.ts:41",
+        "FailSafe/extension/src/extension/governedCommit.ts:91",
+        "FailSafe/extension/src/extension/governedCommit.ts:191"
+      ]
+    },
+    {
+      "id": "F4",
+      "status": "MATCH",
+      "summary": "merge-tree clean against origin/main ad94b9dd; branch ledger tip #975 vs main #1055; re-chain required"
+    },
+    {
+      "id": "F5",
+      "status": "SCOPE",
+      "summary": "#715 publication-scope gap resolvable; #476 not (publisher unwired); #719 is a closed PR"
+    }
+  ],
+  "sources": [
+    "docs/research-brief-723-publication-scope-2026-12-03.md",
+    "PR #723 comments 2026-11-25 and 2026-11-29",
+    "issues #476 #715",
+    "PR #719"
+  ],
+  "brief_path": "docs/research-brief-723-publication-scope-2026-12-03.md",
+  "ledger_entry": "#976 (branch-local)",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-03T16:54:56Z"
+  }
+}

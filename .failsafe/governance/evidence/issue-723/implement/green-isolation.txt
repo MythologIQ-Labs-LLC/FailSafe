@@ -1,0 +1,8 @@
+✔ I1: no production source file names the red-baseline switch (449.9973ms)
+✔ I2: the shipped bundle exists and names none of the switch names (384.4544ms)
+✔ I3: production imports the guard statically and the guard reads no environment (1.0851ms)
+✔ I4: a switch name in a temp copy of production source is reported; under test/ it is not (3.9477ms)
+✔ I5: a switch name appended to a temp copy of the bundle is reported (103.2072ms)
+✔ I6: a dynamic require of the guard in a temp copy of the flow fails the wiring check (3.2495ms)
+ℹ pass 6
+ℹ fail 0

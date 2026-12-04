@@ -1,0 +1,43 @@
+{
+  "phase": "substantiate",
+  "session_id": "2026-12-03T1651-b6fe26",
+  "ts": "2026-12-03T19:50:10Z",
+  "verdict": "FAIL",
+  "sealed": false,
+  "merkle_seal": "7ab0df8035fcca06fdded87eab6cffa253c42362ba524cc25623b70d58e03e81",
+  "content_hash": "bd325e2a722c8b2be64c291f1669f39ab52f6dc56a2496c942e0d14454f60eab",
+  "previous_hash": "302db9a8bde4964bfc380d5a9651ca390f26409d2ab9c20c679c85003da764ed",
+  "ledger_entry": 1064,
+  "reality_check": {
+    "missing": [],
+    "unplanned": [
+      "docs/architecture/INTEGRATION_SCENARIOS.md",
+      "FailSafe/extension/src/test/docs/integration-contracts.test.cjs"
+    ],
+    "matches": 21
+  },
+  "intent_lock_state": "verified",
+  "boundary_scope": "structural",
+  "report_path": ".failsafe/governance/evidence/issue-723/SEAL-VETO.md",
+  "source_revision": "20212e6bceb3023ee95d6df854fcea38331cc331",
+  "pushed_head": "1ce100c4a361563c0fb66004eaa1434bf3dd02c6",
+  "plan_sha256": "7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4",
+  "blocking": [
+    "S1: unpushed commit 11a57587 adds four absolute local paths (implement/red-phase1-isolation.txt:21,47,65,83); publication-boundary claim inaccurate (733 vs main 698)"
+  ],
+  "dev_host_test_node": {
+    "tests": 1289,
+    "pass": 1276,
+    "fail": 2,
+    "skipped": 11,
+    "head": "20212e6b"
+  },
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "veto",
+    "ts": "2026-12-03T19:52:09Z"
+  }
+}

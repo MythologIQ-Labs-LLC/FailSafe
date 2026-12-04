@@ -1,0 +1,32 @@
+git --version: git version 2.55.0.windows.3
+superproject config has filter?: none
+submodule-local filter config: filter.evil.clean
+config file: super/.git/modules/sub/config
+A status selector sub/ (215f8dd9 argv)                     rc=0 MARKER CREATED (2 run) | out=''
+B status selector . (dir containing submodule)             rc=0 MARKER CREATED (2 run) | out=''
+C status sub/a.txt (path inside submodule)                 rc=0 no marker | out=''
+D A + --ignore-submodules=all                              rc=0 no marker | out=''
+E B + --ignore-submodules=all                              rc=0 no marker | out=''
+F A + --ignore-submodules=dirty                            rc=0 no marker | out=''
+G A + --ignore-submodules=untracked                        rc=0 MARKER CREATED (2 run) | out=''
+H D + repo submodule.recurse/status.submoduleSummary       rc=0 no marker | out=''
+I E + submodule.sub.ignore=none in config                  rc=0 no marker | out=''
+J ls-files -z sub (core.fsmonitor=false)                   rc=0 no marker | out=sub
+K ls-files --stage -z sub                                  rc=0 no marker | out=$'160000 fa7e7201fa7d8c71dee98dbfd31b4b85fd37edc0 0\tsub'
+L ls-files with submodule.recurse=true                     rc=0 no marker | out=''
+M rev-parse --is-inside-work-tree                          rc=0 no marker | out=true
+N rev-parse --show-prefix                                  rc=0 no marker | out=''
+O hash-object --no-filters sub/a.txt                       rc=0 no marker | out=ce013625030ba8dba906f756967f9e9ca394464a
+P hash-object --no-filters on gitlink dir                  rc=128 no marker | out=fatal:\ Unable\ to\ hash\ \(NULL\)
+Q config --get-regexp ^filter (superproject)               rc=1 no marker | out=''
+R status A w/o guard, -c diff.ignoreSubmodules=all         rc=0 no marker | out=''
+S new-commit gitlink, status A                             rc=0 MARKER CREATED (1 run) | out=\ M\ sub
+T new-commit gitlink, status D (ignore all)                rc=0 no marker | out=''
+U untracked nested repo, status                            no marker | out=\?\?\ nested/
+--trace 215f8dd9 argv
+trace: run_command: cd sub; unset GIT_PREFIX; GIT_DIR=.git git status --porcelai
+trace: start_command: git status --porcelain=2
+trace: run_command: 'sh -c '\''echo ran >> "<work>/...
+trace: start_command: '<git-for-windows>/usr/bin/sh.exe' -c 'sh -c '\''echo ran
+--trace fixed argv
+--trace end

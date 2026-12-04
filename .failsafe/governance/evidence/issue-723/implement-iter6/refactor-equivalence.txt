@@ -1,0 +1,204 @@
+# step 3 (LD17 refactor alone) behavior-equivalence proof, native win32, git 2.55.0.windows.3
+# source: governedCommitSelection.ts split + new governedCommitSelectionFiles.ts; no LD15/LD16 change; test files unchanged since step 1
+
+## (a) preservation suites, plain Mocha (cwd <work>/FailSafe/extension):
+# npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitSelection.test.js out/test/extension/governedCommitDiscovery.test.js out/test/extension/governedCommitFlow.test.js out/test/extension/governedCommitPreEgress.security.test.js out/test/integrations/github-checks/github-token-egress.test.js out/test/extension/governedCommit.test.js out/test/extension/governedCommitPublication.guard.realGit.test.js out/test/extension/governedCommitPublication.remote.realGit.test.js
+# before refactor (d7877bbc source): exit 0, 133 passing (55s)
+# after refactor: exit 0, 133 passing (1m)
+# diff of the two outputs with per-test timings and stack lines removed:
+#   167c167
+#   <   133 passing
+#   ---
+#   >   133 passing 
+
+## (b) preservation suites needing the extension host:
+# npx vscode-test --label default --run out/test/extension/governedCommitLink.test.js --run out/test/integrations/credentials/credentialConsumers.test.js
+# before refactor, run 1: exit 1, 46 passing, 1 failing (15000 ms timeout: governedCommitLink "a commit outside HEAD's 50 most recent and an already-linked commit are refused before any dialog")
+# before refactor, run 2 (one re-run): exit 0, 47 passing
+# after refactor: exit 0, 47 passing (39s)
+# passing titles identical between before-run-2 and after (timings removed)
+
+## (c) red cases unchanged: steps 1 and 2 re-run on the refactored source
+# native: exit 5 (M1, M3, M4, F2, F8 failing; M2, F1, F3-F7 passing); diff against step 1 output (timings and stack lines removed):
+#   identical
+# override: exit 3 (M1, M2, M3 failing; M4 passing); diff against step 2 output:
+#   identical
+
+## native output after refactor
+
+
+  #723 approved mode before consent (real Git)
+    1) M1: with core.filemode false the cached-mode lookup runs under the guard and no fsmonitor hook runs
+    ✔ M2: with core.filemode false a content edit of a tracked executable is approved and committed as 100755 (971ms)
+    2) M3: an unverifiable core.filemode refuses before any file is hashed; a real invalid value refuses earlier
+    3) M4: with core.filemode true or unset the approved mode is the committed mode (100644 on Windows)
+
+  #723 governed commit publication through the flow (real Git)
+    ✔ F1: the prompt names what leaves the machine; Yes publishes the bound commit and opens the PR (1814ms)
+    4) F2: every Git command before consent is on the allowlist; No leaves the remote unchanged
+    ✔ F3: local history not on the base refuses publication; Yes commits locally only (1002ms)
+    ✔ F4: a missing tracking ref refuses publication without fetching; the commit stays local (972ms)
+    ✔ F5: an existing local branch refuses publication and then refuses at checkout (832ms)
+    ✔ F6: a direct caller without a scope, or with a forged base, commits locally and pushes nothing (1777ms)
+    ✔ F7: the original leak through commitPushOpenPr commits locally and names the parent (825ms)
+    5) F8: the allowlist rejects program-running options and accepts the recorded F2 log
+
+
+  7 passing (14s)
+  5 failing
+
+  1) #723 approved mode before consent (real Git)
+       M1: with core.filemode false the cached-mode lookup runs under the guard and no fsmonitor hook runs:
+
+      AssertionError [ERR_ASSERTION]: the pre-consent snapshot ran the configured fsmonitor hook
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\extension\governedCommitManifestMode.realGit.test.js:103:25)
+
+  2) #723 approved mode before consent (real Git)
+       M3: an unverifiable core.filemode refuses before any file is hashed; a real invalid value refuses earlier:
+
+      AssertionError [ERR_ASSERTION]: 128: {"ok":true,"selection":{"files":[{"path":"a.txt","state":" M","blob":"6b6523f83d3cab1b1499f671266c2b13523feb74","mode":"100644"}]}}
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\extension\governedCommitManifestMode.realGit.test.js:132:29)
+
+  3) #723 approved mode before consent (real Git)
+       M4: with core.filemode true or unset the approved mode is the committed mode (100644 on Windows):
+
+      AssertionError [ERR_ASSERTION]: true: {"step":"noop","branch":"fix/organize-20261203120000","warning":"staged executable mode differs from approved file; no commit, push or PR attempted (inspect index)"}
++ actual - expected
+
++ 'noop'
+- 'committed'
+
+      + expected - actual
+
+      -noop
+      +committed
+      
+      at Context.<anonymous> (out\test\extension\governedCommitManifestMode.realGit.test.js:156:29)
+
+  4) #723 governed commit publication through the flow (real Git)
+       F2: every Git command before consent is on the allowlist; No leaves the remote unchanged:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'ls-files --stage -z -- :(literal)a.md'
++ ]
+- []
+
+      + expected - actual
+
+      -[
+      -  "ls-files --stage -z -- :(literal)a.md"
+      -]
+      +[]
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.flow.realGit.test.js:89:25)
+
+  5) #723 governed commit publication through the flow (real Git)
+       F8: the allowlist rejects program-running options and accepts the recorded F2 log:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'ls-files --stage -z -- :(literal)a.md'
++ ]
+- []
+
+      + expected - actual
+
+      -[
+      -  "ls-files --stage -z -- :(literal)a.md"
+      -]
+      +[]
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.flow.realGit.test.js:186:25)
+
+
+
+
+## override output after refactor
+
+
+  #723 approved mode before consent (real Git)
+    1) M1: with core.filemode false the cached-mode lookup runs under the guard and no fsmonitor hook runs
+    2) M2: with core.filemode false a content edit of a tracked executable is approved and committed as 100755
+    3) M3: an unverifiable core.filemode refuses before any file is hashed; a real invalid value refuses earlier
+    ✔ M4: with core.filemode true or unset the approved mode is the committed mode (100644 on Windows) (2491ms)
+
+
+  1 passing (4s)
+  3 failing
+
+  1) #723 approved mode before consent (real Git)
+       M1: with core.filemode false the cached-mode lookup runs under the guard and no fsmonitor hook runs:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    [
+      'docs/a.txt',
++     '100644'
+-     '100755'
+    ]
+  ]
+
+      + expected - actual
+
+       [
+         [
+           "docs/a.txt"
+      -    "100644"
+      +    "100755"
+         ]
+       ]
+      
+      at Context.<anonymous> (out\test\extension\governedCommitManifestMode.realGit.test.js:107:25)
+
+  2) #723 approved mode before consent (real Git)
+       M2: with core.filemode false a content edit of a tracked executable is approved and committed as 100755:
+
+      AssertionError [ERR_ASSERTION]: FailSafe organize applied 1 change(s). Commit, push & open a PR for them? Publication refused: destination unverifiable. Yes commits locally only; nothing is pushed.
+Exact changed files to commit (1):
+ • run.sh ( M, 100644, blob 778b630059d8)
+      + expected - actual
+
+      -false
+      +true
+      
+      at Context.<anonymous> (out\test\extension\governedCommitManifestMode.realGit.test.js:118:25)
+
+  3) #723 approved mode before consent (real Git)
+       M3: an unverifiable core.filemode refuses before any file is hashed; a real invalid value refuses earlier:
+
+      AssertionError [ERR_ASSERTION]: 128: {"ok":true,"selection":{"files":[{"path":"a.txt","state":" M","blob":"6b6523f83d3cab1b1499f671266c2b13523feb74","mode":"100644"}]}}
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\extension\governedCommitManifestMode.realGit.test.js:132:29)
+
+
+

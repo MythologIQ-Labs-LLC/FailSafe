@@ -1,0 +1,103 @@
+# Red run, plan-723 iteration 4 Phase 4 (tests and allowlist written; governedCommitSelection.ts unchanged from 215f8dd9)
+# git version: git version 2.55.0.windows.3
+# cwd: <work>/FailSafe/extension; npm run compile, then:
+# npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitDiscovery.test.js out/test/extension/governedCommitPublication.flow.realGit.test.js
+# exit code: 4
+
+
+  #719 D1-D5 pre-consent discovery, real Git
+    ✔ D1: change discovery runs no fsmonitor hook, clean filter or process filter, and never rewrites the index (592ms)
+    ✔ D1: the directory manifest snapshot runs no filter and never rewrites the index (492ms)
+    ✔ D2: a non-ASCII top-level filename is reported unquoted and committed after approval (1513ms)
+    ✔ D3: a nested workspace reports workspace-relative paths and commits its own new file (1553ms)
+    ✔ D4: an action change outside a nested workspace never commits the operator's same-named file (416ms)
+    ✔ D5: a file-only selection still shows the exact files before consent (1436ms)
+    1) D6: a directory containing a submodule lists only its own new file and runs no submodule filter
+    2) D7: selecting the submodule refuses before the prompt; its parent directory offers only the new file
+
+  #723 governed commit publication through the flow (real Git)
+    ✔ F1: the prompt names what leaves the machine; Yes publishes the bound commit and opens the PR (2134ms)
+    3) F2: every Git command before consent is on the allowlist; No leaves the remote unchanged
+    ✔ F3: local history not on the base refuses publication; Yes commits locally only (1087ms)
+    ✔ F4: a missing tracking ref refuses publication without fetching; the commit stays local (1126ms)
+    ✔ F5: an existing local branch refuses publication and then refuses at checkout (691ms)
+    ✔ F6: a direct caller without a scope, or with a forged base, commits locally and pushes nothing (1605ms)
+    ✔ F7: the original leak through commitPushOpenPr commits locally and names the parent (1012ms)
+    4) F8: the allowlist rejects program-running options and accepts the recorded F2 log
+
+
+  12 passing (26s)
+  4 failing
+
+  1) #719 D1-D5 pre-consent discovery, real Git
+       D6: a directory containing a submodule lists only its own new file and runs no submodule filter:
+
+      AssertionError [ERR_ASSERTION]: no submodule filter before consent (vendor)
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\extension\governedCommitDiscovery.test.js:237:29)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+  2) #719 D1-D5 pre-consent discovery, real Git
+       D7: selecting the submodule refuses before the prompt; its parent directory offers only the new file:
+
+      AssertionError [ERR_ASSERTION]: no submodule filter before consent
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\extension\governedCommitDiscovery.test.js:251:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+  3) #723 governed commit publication through the flow (real Git)
+       F2: every Git command before consent is on the allowlist; No leaves the remote unchanged:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   '--no-optional-locks -c core.fsmonitor=false status --porcelain=v1 -z --untracked-files=all -- :(literal)a.md'
++ ]
+- []
+
+      + expected - actual
+
+      -[
+      -  "--no-optional-locks -c core.fsmonitor=false status --porcelain=v1 -z --untracked-files=all -- :(literal)a.md"
+      -]
+      +[]
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.flow.realGit.test.js:89:25)
+
+  4) #723 governed commit publication through the flow (real Git)
+       F8: the allowlist rejects program-running options and accepts the recorded F2 log:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   '--no-optional-locks -c core.fsmonitor=false status --porcelain=v1 -z --untracked-files=all -- :(literal)a.md'
++ ]
+- []
+
+      + expected - actual
+
+      -[
+      -  "--no-optional-locks -c core.fsmonitor=false status --porcelain=v1 -z --untracked-files=all -- :(literal)a.md"
+      -]
+      +[]
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.flow.realGit.test.js:177:25)
+
+
+
