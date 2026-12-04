@@ -40010,3 +40010,263 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: SESSION SEAL for #463 PR-2 plan iteration 26 by a fresh-context independent Judge. C7: 67646eea is a true merge of main 33d3d2f6; f6936e44 is an ancestor; merge-tree reproduces exactly the 9 planned conflicts; no-bare-exec keeps #736 R1 and PR-2 R2; FX1003 91/91, citation-parity rc 0, strict doc_integrity PASS; decision 9 block and decision 20 unchanged. Re-chain round 3 recomputed by the Judge: main's ledger and Shadow Genome are byte prefixes; 57 entries #1056-#1112 -> #1070-#1126 recompute from main's #1069 seal to 086af80d; 28 Failure Entries #383-#410 -> #387-#414 with 32 remapped citations (30 ledger, 12 citing #1056-#1069, 2 Shadow Genome); masked diffs identical; R3 table complete. Deviations: D1 upheld (FX941/Entry #605 precedent: the older unmerged claim keeps the id, main's newer #736 rows renumbered FX1030-FX1031, sealed history untouched); D2-D5 accepted. C5 and C6 red/green reproduced; MA1, MA3 and MB3 re-run by the Judge; sources restored byte-identically. At HEAD: compile 0; lint 0 errors 148 warnings; test:node 1610 tests 1572 pass 0 fail 38 skipped; vscode-test 6363 passing 0 failing 35 pending; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health 8/8; intent lock VERIFIED; verdict_reconcile 0. Publication boundary: main 698, HEAD 724, per file equal to f6936e44; no owner identifier or local path in any unpushed commit. Owner items P2-1 to P2-4 and A5 remain RECOMMENDED, PENDING EXPLICIT OWNER CONFIRMATION; alert #31 is not a false positive. Not claimed: exact-head CI, thread resolution, alert dismissal, merge, release, signing.
 
 ---
+
+### Entry #1129: RESEARCH BRIEF - #699 SSDF emitter for non-release change classes, recovered onto main
+
+**Timestamp**: 2026-12-03T17:05:00Z
+**Phase**: RESEARCH
+**Author**: Analyst
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Report**: `docs/research-brief-699-ssdf-governance-emit-2026-12-03.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/research.json`
+
+**Content Hash**: `db9e4c96208d54c1a5ddb41311d2806ed182acc9854a4aac225114d3460a747c`
+**Previous Hash**: `cb8e27dbef674430f69635e1fcb69b5878eeaa1113b4d72096c9a0f0a0af3362`
+**Chain Hash (Merkle seal)**: `4c886e5c489e01db3af588e7129aff39dffe6d8f7f5d38e5e67c472f888e0c23`
+
+**Decision**: Research for a fresh #699 cycle on branch fix/699-ssdf-governance-emit. Candidate cdeb4077 is git cherry-pick -x of the sealed source commit 7227df3f onto origin/main ad94b9dd; its three tools/governance files are blob-identical to the source. The sealed line's records (that line's Entries #970-#973, seal #973) are not carried and do not apply: their numbers collide with main's #707 entries and their evidence holds local paths that the owner's #699 decisions keep local. Frozen qor-logic 0.176.1 facts re-verified on this host: pinned SHA-256 of ssdf_tagger.py and version_applicability.py match, the schema accepts governance, the validator lists it as non-release, only the CLI choices list rejects it (negative control exit 2). The #698 stacking dependency is gone (glossary home on main). DRIFT: the sealed design takes the file set from git diff base...HEAD only; a disposable fixture shows the emitter and the frozen CLI both omit staged and untracked changes, so the owner's 2026-11-17 source-binding comment is unanswered; recommended a narrow guard (expected-HEAD pin, refusal of dirty paths outside the governance records substantiation writes). Python tests run locally only; tools/governance/__pycache__ is not ignored. Repository-wide publication_boundary_lint has 698 pre-existing findings on main and the candidate adds none. Branch-local numbering from #1056; draft PR #742 also holds #1056-#1094, so whichever merges second re-chains. Advisory only; delegation to /qor-plan. No source changed in this phase.
+
+---
+
+### Entry #1130: GATE TRIBUNAL - plan-699-ssdf-governance-emit (iteration 1) VETO
+
+**Timestamp**: 2026-12-03T17:23:53Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 1, sha256 631e80657306a566bc6572d613a312c5e5ab557cb95adac6d0da1eb3b142b68c, committed at 38456310)
+**Report**: `.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter1.md` (Content Hash = SHA256, LF-normalized; copy at .agent/staging/AUDIT_REPORT.md)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/audit-iter1.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `5b3369065bba9a08e6a7b44e63ce999ce1bcd213744d2c91a75f9ab82a87ec8d`
+**Previous Hash**: `4c886e5c489e01db3af588e7129aff39dffe6d8f7f5d38e5e67c472f888e0c23`
+**Chain Hash (Merkle seal)**: `88b54f68d1450350f465045c94a8bdf62ee54ec90161d84d326fd9bd26ae1290`
+
+**Decision**: GATE TRIBUNAL VETO for the recovered #699 SSDF emitter plan iteration 1, by a fresh-context independent Judge (solo, codex-plugin shortfall emitted; option_b_required false). Recovery is exact: README, emitter and test blobs are identical at 7227df3f, cdeb4077 and HEAD; cdeb4077 carries the cherry-pick -x trailer on parent ad94b9dd; the 14 recovered tests pass; LD1-LD13 reproduce against main ad94b9dd and installed qor-logic 0.176.1 (pins match; frozen CLI rejects governance, exit 2); the #698 dependency is gone; the frozen package and vendored skills are untouched. The two non-reproducing plan_grep_lint citations (append_epoch_entry.py:23, glossary.md:97) hold their quoted text; all 11 WARNs are false positives. Research is native (no override event); model_family unknown is the ai_provenance env fallback, not a legitimacy defect. Phase 2 source-binding guard kept as justified scope: the owner's 2026-11-17 17:26 comment makes the four source-binding cases a precondition of accepting the plan and the bare recovery fails cases 1-2 (reproduced). Grounds, all plan-text: V1 D3 and the Phase 3 evidence rule are unsatisfiable because docs/META_LEDGER.md is branch-changed and holds 26 pre-existing findings at both base and head (define added-file zero plus per-file count unchanged plus repo-wide equal to main); V2 admissible prefixes .failsafe/governance/ and .qor/ are wider than the seal-commit evidence, admit an uncommitted plan edit, and no case-by-case disposition answers owner case 3 plan and base identity; V3 skip-worktree and assume-unchanged index flags hide modified tracked source from git status, so D1 overclaims; V4 lane facts stale (#742 holds #1056-#1084 at 58a11e2d; the #701 branch already holds a branch-local #1056); V5 Q1 sealed head versus Delivery 6 pushed head conflict (seal commits touch PROCESS_SHADOW_GENOME, which adds RV.1.1 and RV.1.2). Branch files give 0 boundary findings; repo-wide 698 equals main. Branch-local ledger, re-chained at merge. Shadow Genome Failure Entry #383. No plan or source edit, push or GitHub write by the Judge.
+
+---
+
+### Entry #1131: GATE TRIBUNAL - plan-699-ssdf-governance-emit (iteration 2) VETO
+
+**Timestamp**: 2026-12-03T17:36:18Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 2, sha256 e72e3673840f46d4e7c923723e9047beca0505ae51a7ee777dad4be35f3f4c86, committed at f85e435f; supersedes 631e8066)
+**Report**: `.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter2.md` (Content Hash = SHA256, LF-normalized; copy at .agent/staging/AUDIT_REPORT.md)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/audit-iter2.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `ccf0fce8e723801e28282b32f0dfca063c67243cde34ec6da40838decd029756`
+**Previous Hash**: `88b54f68d1450350f465045c94a8bdf62ee54ec90161d84d326fd9bd26ae1290`
+**Chain Hash (Merkle seal)**: `fb2ea1954bb0b920d8d592b45dd4a67d10d8d27c7e86f955fb5634dbaddea837`
+
+**Decision**: GATE TRIBUNAL VETO for the recovered #699 SSDF emitter plan iteration 2, by a fresh-context independent Judge (solo, codex-plugin shortfall emitted). The five iteration 1 grounds are closed on their terms: the three-part Step 4.6.14 rule holds at f85e435f (added files 0; META_LEDGER 26=26, SHADOW_GENOME 4=4; repo-wide 698 equals main); LD12 re-verified on 42410fd3, b0b6c530, fbeeda57, 4f9e5109 and 749099ce (one issue directory, one session directory, four docs files); issue and session pins, plan blob pin and base pin answer owner case 3 and case 4; the iteration 1 skip-worktree and assume-unchanged fixture is refused by the planned git ls-files -v rule; lane facts corrected; pre-seal head, pinned base and pushed head defined and used consistently. LD15 reproduces and file-location loading resists a planted module on sys.path. The guard is still proportionate to the owner's recover-not-rebuild directive, tied to the 17:26 cases. Grounds, both plan-text: V6 the re-chain and pushed-head rules contradict each other when another lane lands first, because merging main puts other lanes' paths into the two-dot pre-seal..pushed diff, and #701 adds a different tools/governance/README.md (merge-tree conflicts in README, .agent/staging/AUDIT_REPORT.md, .qor/session/current, META_LEDGER), so a re-chain is not ledger-only; V7 (A08) spec_from_file_location executes a planted matching-header __pycache__ .pyc under python -I (reproduced: genuine then PLANTED), and the planned .gitignore line hides the plant from the guard. No plan or source edit, push or GitHub write by the Judge. Shadow Genome Failure Entry #384.
+
+---
+
+### Entry #1132: PLAN - plan-699-ssdf-governance-emit (iteration 3)
+
+**Timestamp**: 2026-12-03T17:42:52Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 3, sha256 ada820574a9c447aa9b17ac2cfee5aac5af6b5cbc340bceb4e28358bb6f8e019; supersedes iteration 2 e72e3673, preserved at .failsafe/governance/evidence/issue-699/plan-iter2.md)
+**Answers**: GATE TRIBUNAL VETO Entry #1058, report `.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter2.md`
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/plan-iter3.json` (singleton plan.json is identical; supersedes_plan_sha256 = iteration 2; ai_provenance plan / claude)
+
+**Content Hash**: `ada820574a9c447aa9b17ac2cfee5aac5af6b5cbc340bceb4e28358bb6f8e019`
+**Previous Hash**: `fb2ea1954bb0b920d8d592b45dd4a67d10d8d27c7e86f955fb5634dbaddea837`
+**Chain Hash (Merkle seal)**: `026ca0caa7bdad86430a224a74ae60578c15a993717bfa01af88ba24df3f7bd3`
+
+**Decision**: PLAN iteration 3 for the recovered #699 SSDF emitter, plan text only, answering audit VETO #1058. V6: the first auditor option, fail-closed. If any lane lands on main before #699 merges, #699 merges main, resolves the conflicts (the tools/governance/README.md add/add collision with #701, plus docs/META_LEDGER.md, .agent/staging/AUDIT_REPORT.md and .qor/session/current), treats the README resolution as a source change, and returns through implement and substantiate with a new pre-seal head, new pinned base and fresh Q1 recomputation; the unconditional unchanged claim in Phase 3 step 5 is deleted and the pushed-head definition excludes a post-seal merge of main. V7 (A08): the emitter executes ssdf_source_binding.py from its source bytes through the existing _PinnedSource source-only loader, never spec_from_file_location; a planted-bytecode test writes a matching-header .pyc for the binding module and shows the guard still refuses a pending source file and emits the genuine line; mutant M18 restores spec_from_file_location and is killed by it; LD15 states the bytecode-cache behaviour (Governor reproduction: file-location loading printed PLANTED, source-only loading genuine, a script run ignores its planted .pyc). Notes: N2 case 1 cites M3, M12, M13 (and M18), not M14; N3 ASCII-only [0-9] session pattern with a non-ASCII-digit test value; N4 intent-lock files committed by implement before the pre-seal head; N1 and N5 acknowledged. No guard growth beyond these fixes; Phase 1 byte-exact recovery kept; binding module at most 150 lines, emitter at most 215. Tests 27, mutants M1-M18. No source edit, push or GitHub write.
+
+---
+
+### Entry #1133: GATE TRIBUNAL - plan-699-ssdf-governance-emit (iteration 3) VETO
+
+**Timestamp**: 2026-12-03T17:48:58Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 3, sha256 ada820574a9c447aa9b17ac2cfee5aac5af6b5cbc340bceb4e28358bb6f8e019, committed at 6c47a049; supersedes e72e3673; PLAN #1059)
+**Report**: `.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter3.md` (Content Hash = SHA256, LF-normalized; copy at .agent/staging/AUDIT_REPORT.md)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/audit-iter3.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `468b29b9dcda563ec25b8aa6c799e08b141f81bf7971a62c3373ab2bde027f75`
+**Previous Hash**: `026ca0caa7bdad86430a224a74ae60578c15a993717bfa01af88ba24df3f7bd3`
+**Chain Hash (Merkle seal)**: `264395cff547e830b3574647be6658463643f17892c2dd7d36a761cf30f6fe9e`
+
+**Decision**: GATE TRIBUNAL VETO for the recovered #699 SSDF emitter plan iteration 3, by a fresh-context independent Judge (solo, codex-plugin shortfall emitted). V6 closed: if any lane lands first, #699 merges main, resolves the four merge-tree conflicts (README add/add with #701 counted as a source change) and re-runs implement and substantiate with a new pre-seal head, pinned base and Q1; the unchanged claim is deleted; lane facts reproduce (main ad94b9dd, #701 2879055c, #742 58a11e2d). V7 closed for the production path: _load_binding executes source bytes through _PinnedSource; the planted-bytecode test is non-vacuous on this host and kills M18. N2-N4 folded in; no guard growth beyond the two fixes; 27 tests, M1-M18. Unregistered binding module: functions, Refusal and get_type_hints work; pickle and dataclass fail, neither used. Ground, plan-text: V8 (infrastructure-mismatch) the claim that no bytecode cache is ever executed for the emitter, used to justify ignoring tools/governance/__pycache__, is false for the test harness: the test modules import the emitter, and an import executes a matching-header planted .pyc (reproduced: 0.176.1, then PLANTED, also with PYTHONDONTWRITEBYTECODE and -B; PYTHONPYCACHEPREFIX to an empty directory gives 0.176.1), so the in-process evidence, including the only killers of M8 and M9, can run against unreviewed bytecode hidden by the new ignore rule. Fix: scope the claim, and run tests and mutants with a fresh PYTHONPYCACHEPREFIX or load the emitter from source in tests. No plan or source edit, push or GitHub write by the Judge. Shadow Genome Failure Entry #385.
+
+---
+
+### Entry #1134: PLAN - plan-699-ssdf-governance-emit (iteration 4)
+
+**Timestamp**: 2026-12-03T17:52:25Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 4, sha256 c1335f078886c397bd94be2d1037d798363f414315fe060afeb8980495def4a7; supersedes iteration 3 ada82057, preserved at .failsafe/governance/evidence/issue-699/plan-iter3.md)
+**Answers**: GATE TRIBUNAL VETO Entry #1060, report `.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter3.md`
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/plan-iter4.json` (singleton plan.json is identical; supersedes_plan_sha256 = iteration 3; ai_provenance plan / claude)
+
+**Content Hash**: `c1335f078886c397bd94be2d1037d798363f414315fe060afeb8980495def4a7`
+**Previous Hash**: `264395cff547e830b3574647be6658463643f17892c2dd7d36a761cf30f6fe9e`
+**Chain Hash (Merkle seal)**: `2dada5cb5ae398622d07dd8d054aefe3cbe9d040f933caa943a69f288c3a1c6c`
+
+**Decision**: PLAN iteration 4 for the recovered #699 SSDF emitter, plan text only, answering audit VETO #1060 ground V8. The bytecode claim is narrowed in the boundaries, LD15 and the .gitignore rationale to what holds: the emitter run as a script and the binding module everywhere never execute a bytecode cache; an import by name does. First auditor option, no guard growth: new LD16 requires every local test, red-run, mutation and seal-replay command to run with PYTHONPYCACHEPREFIX set to a fresh, empty directory created per run in the system temporary directory, never in the repository, recorded path-free in committed summaries (CI Commands, D4, red run, implement record, seal replay, mutation script with a pycache-free copy and a fresh prefix per mutant). Governor checks recorded in LD16: cache_from_source resolves under the prefix, children inherit it, python -I ignores it while -X pycache_prefix is honoured, so no top-level command and no emitter child uses -I or -E. Hosted CI starts from a fresh checkout with no tracked .pyc, so no workflow change is needed or proposed. Auditor note N1 recorded as an implementation obligation (_run looks up the emitter's _git at call time so mock.patch.object(E, "_git") reaches the binding checks); N2 folded into the planted-bytecode test (control not registered in sys.modules). Budgets, 27 tests and mutants M1-M18 unchanged. No source edit, push or GitHub write.
+
+---
+
+### Entry #1135: PLAN - plan-699-ssdf-governance-emit (iteration 5)
+
+**Timestamp**: 2026-12-03T17:55:48Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31; supersedes iteration 4 c1335f07, preserved at .failsafe/governance/evidence/issue-699/plan-iter4.md; iteration 4 amended before audit)
+**Answers**: Coordinator decision to keep python -I (iteration 4 had forbidden -I and -E); still answers GATE TRIBUNAL VETO Entry #1060 V8
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/plan-iter5.json` (singleton plan.json is identical; supersedes_plan_sha256 = iteration 4; ai_provenance plan / claude)
+
+**Content Hash**: `2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31`
+**Previous Hash**: `2dada5cb5ae398622d07dd8d054aefe3cbe9d040f933caa943a69f288c3a1c6c`
+**Chain Hash (Merkle seal)**: `c6ae38d1e2677d1338ba3995091023d4789680a78b08b540f33e083e066a4359`
+
+**Decision**: PLAN iteration 5 for the recovered #699 SSDF emitter, plan text only. Iteration 4 forbade -I and -E because python -I ignores PYTHONPYCACHEPREFIX; that would have dropped the LD15 safe_path protection against planted modules on sys.path. Iteration 5 keeps -I and switches LD16 to one mechanism: -X pycache_prefix=<fresh mktemp directory outside the repository> on every local test, red-run, mutation and seal-replay command line, never the environment variable. The seal-time emitter run is python -I -X pycache_prefix=...; unittest and the mutation script use the same -X form. -X options are not inherited, so a Phase 1 fixture helper _xprefix() passes -X pycache_prefix=<sys.pycache_prefix> explicitly into every emitter child argv, and the mutation script passes its own fresh directory per mutant child. Recovered emitter children do not gain -I, which would ignore PYTHONPATH and make the recovered shadow-package test unable to fail on that path. The planted-bytecode test stays non-vacuous: cache_from_source resolves inside the prefix and the child receives the same prefix, so under M18 the child looks up exactly the planted path. Governor checks: -X honoured under -I; PYTHONPYCACHEPREFIX ignored under -I; a plain child does not inherit -X, an explicit -X child does. The -I/-E prohibition is removed. No other change; budgets, 27 tests and M1-M18 unchanged. No source edit, push or GitHub write.
+
+---
+
+### Entry #1136: GATE TRIBUNAL - plan-699-ssdf-governance-emit (iteration 5) PASS
+
+**Timestamp**: 2026-12-03T18:00:28Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31, committed at f94f3e7b; supersedes iteration 4 c1335f07, which was superseded before audit; PLAN #1062)
+**Report**: `.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter5.md` (Content Hash = SHA256, LF-normalized; copy at .agent/staging/AUDIT_REPORT.md)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/audit-iter4.json` (fourth audit of the session; target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `4eddea530ac618cb782b58fa71614d142944bec0ab0fe5875919c350241825f8`
+**Previous Hash**: `c6ae38d1e2677d1338ba3995091023d4789680a78b08b540f33e083e066a4359`
+**Chain Hash (Merkle seal)**: `ba077df88bf680decd0e97460ab6ab0c8745b249474b30bfa0bea96d85fba118`
+
+**Decision**: GATE TRIBUNAL PASS for the recovered #699 SSDF emitter plan iteration 5, by a fresh-context independent Judge (solo, codex-plugin shortfall emitted). V8 closed: the no-bytecode claim is narrowed to the emitter run as a script and the binding module everywhere, and LD16 redirects the cache with -X pycache_prefix=<fresh mktemp directory> for every local test, red-run, mutation and seal-replay command, passed to every emitter child through _xprefix(); the seal-time run keeps python -I. Judge probes on this host: -I with -X keeps safe_path True and sets the prefix; a matching-header .pyc planted at cache_from_source under the prefix is executed by a child given the parent's prefix (PLANTED) and not by an unprefixed child (genuine), so the planted-bytecode test stays non-vacuous and kills M18; under the prefix the unittest parent, both test modules, the emitter imported in-process and the mutation copies (no __pycache__, fresh prefix per mutant) read no bytecode beside the repository sources; omitting -I in test children opens no gap that reaches the -I production line (sourceless .pyc in tools/governance is not gitignored, so it is visible and refused); under Git Bash MSYS converts the mktemp path to a Windows path for the child. V1-V7 stay closed (boundary rule b: META_LEDGER 26/26, SHADOW_GENOME 4/4; merge-tree against #701 at 8b16b9a8 gives the same four conflicts). No guard growth since iteration 3; 27 tests, M1-M18. Notes: an empty -X pycache_prefix value silently disables the redirect, so the recorded prefix basename must be checked; run LD16 commands from Git Bash; standing Step 7.4 adoption stays the owner's decision. Next: /qor-implement. No plan or source edit, push or GitHub write by the Judge.
+
+---
+
+### Entry #1137: IMPLEMENT - plan-699-ssdf-governance-emit (iteration 5); not sealed
+
+**Timestamp**: 2026-12-03T19:26:12Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31; GATE TRIBUNAL PASS #1063)
+**Report**: `.failsafe/governance/evidence/issue-699/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/implement.json` (identical to implement-iter1.json; ai_provenance implement / claude)
+
+**Content Hash**: `656bfebafae5bc7a3f2d6ee29e6ede9a6fdb28c0dfd7042d967d5daed835e0d8`
+**Previous Hash**: `ba077df88bf680decd0e97460ab6ab0c8745b249474b30bfa0bea96d85fba118`
+**Chain Hash (Merkle seal)**: `665b7362cc644f827bcbcdff369072a59395e299555a55184a049f3278606fd8`
+
+**Decision**: IMPLEMENT record for the recovered #699 SSDF emitter, plan iteration 5. Source commit 688a9417: new tools/governance/ssdf_source_binding.py (stdlib only, no dataclass: head, base and committed-plan pins, admissible pending records, skip-worktree and assume-unchanged refusal), executed by the emitter from its source bytes through _PinnedSource; six required pin arguments; _git looked up at call time; planned check order. Emitter 204/215 lines, binding 113/150, tests 243/245 and 224/240; functions at most 27 lines, nesting at most 3. Every Python run used a fresh, empty -X pycache_prefix (LD16), basenames recorded. 14 recovered tests green at baseline; the 13 new Phase 2 tests red before the guard; 27 pass, none skipped. Mutants M1-M18 all killed by their named killers. Deviations disclosed in the report: the staged-rename test also renames a source into the admissible set, because -z status records print the destination first and M10 otherwise survived; positive controls added; Phase 1 fixture helpers; shared _exec_source; publication census recounted to 80 and 17 of 112 for the new Tier 5 row (eb11d4d5, 58a5fe7a). Intent lock committed in eb11d4d5 before the pre-seal head. test:node failure set equals main's (5); vscode-test 4 failing, a subset of main's 5; compile and lint exit 0; boundary rule (a) 0, (b) 26/26 and 4/4, (c) 698 = main, exit 1 pre-existing. origin/main still ad94b9dd. Not a seal, push or merge.
+
+---
+
+### Entry #1138: IMPLEMENTATION ADDENDUM - plan-699-ssdf-governance-emit (iteration 5); not sealed
+
+**Timestamp**: 2026-12-03T19:48:56Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31; GATE TRIBUNAL PASS #1063; amends IMPLEMENT #1064)
+**Answers**: SUBSTANTIATE VETO at pre-seal head 4b382a24 (independent Judge, nothing written by the Judge); Shadow Genome Failure Entry #386
+**Report**: `.failsafe/governance/evidence/issue-699/IMPLEMENTATION-addendum.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/implement-iter2.json` (singleton implement.json is identical; ai_provenance implement / claude)
+
+**Content Hash**: `f501cba66d63c66b45fcc8d4ad725b5fdac1dde568c0a0363d63fbc60d3f4477`
+**Previous Hash**: `665b7362cc644f827bcbcdff369072a59395e299555a55184a049f3278606fd8`
+**Chain Hash (Merkle seal)**: `9ae8a02152f109a8f92bb27907cb593466ae717b011d5e415da97d9cf0e2922f`
+
+**Decision**: IMPLEMENTATION ADDENDUM for the recovered #699 SSDF emitter. The seal Judge vetoed 4b382a24 on one ground: test_ssdf_governance_emit_state.py line 163 held the literal U+0662 character, while plan iteration 5 and audit iteration 3 N3 require a backslash-u escape so the module stays ASCII, and the IMPLEMENT record did not disclose the difference. Root cause: the file-writing tool decodes a backslash-u escape into the literal character, and no byte-level check ran. Commit b280bb01 writes the escape (runtime value unchanged; blob 678c34ff, sha256 73871708...b9e2); grep for non-ASCII bytes finds nothing in the five #699 Python files. Re-runs under LD16: both test modules 27/27, none skipped (prefix tmp.y37PAMJPPG, empty at start); mutants M1-M18 all killed by their named killers at b280bb01 (prefix tmp.ODMkhJfgjB). Deviation 7 added in the addendum; deviations 1-6 stand. Shadow Genome #386 records the pattern: check audit-closed code forms against the committed bytes at implement time. IMPLEMENTATION.md (#1064) is unchanged. origin/main still ad94b9dd. Not a seal, push or merge.
+
+---
+
+### Entry #1139: SESSION SEAL - plan-699-ssdf-governance-emit (iteration 5); sealed head e4d514e4
+
+**Timestamp**: 2026-12-03T20:04:30Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise)
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31; GATE TRIBUNAL PASS #1063; IMPLEMENT #1064; IMPLEMENTATION ADDENDUM #1065)
+**Sealed head**: e4d514e409642811b22298eabb83ae4460eea65c (pre-seal head; pinned base ad94b9dd5ee299eb05659f19a678dacb918e5ea9)
+**Report**: `.failsafe/governance/evidence/issue-699/SUBSTANTIATE.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/substantiate.json` (ai_provenance substantiate / claude)
+**SSDF Practices**: PS.2.1
+**Spec Corpus Hash**: none (no spec deltas declared)
+
+**Content Hash**: `c1cec0880a9c9cf2a166fceff8d422a81e30443b69aeb175f10c8e44a4866195`
+**Previous Hash**: `9ae8a02152f109a8f92bb27907cb593466ae717b011d5e415da97d9cf0e2922f`
+**Chain Hash (Merkle seal)**: `d1dc5a7608797b681c7fe40ff59b02b9bbebe1bb0852358470f91cc8f607aef7`
+
+**Decision**: SESSION SEAL of the recovered #699 SSDF emitter for non-release change classes, by a fresh-context independent Judge that authored none of the research, plan, audits, code, tests or implementation records. Second substantiation: the first, at 4b382a24, was a VETO on one ground (the U+0662 test value written as a literal character instead of the backslash-u escape the plan and audit iteration 3 N3 require); b280bb01 restores the escape and the five #699 Python files are ASCII on the committed blobs. Phase 1 cdeb4077 is byte-exact to 7227df3f (three blobs identical, cherry-pick -x trailer). Phase 2 is limited to plan scope: emitter 204/215, binding 113/150, tests 243/245 and 224/240; _load_binding runs the binding source through _PinnedSource, no spec_from_file_location, no sys.modules registration, no dataclass; _run looks up _git at call time. Under LD16 (fresh, empty -X pycache_prefix per run, basenames in the report) 27/27 tests pass with none skipped at e4d514e4, the 13 Phase 2 tests are red against the pre-guard emitter, and M1-M18 are all killed by their named killers, M10 and M18 included. Deviations 1-7 accepted. Step 7.4 used the emitter, because the frozen ssdf_tagger CLI rejects the governance class (negative control exit 2): python -I -X pycache_prefix with --expect-head e4d514e4 --expect-base ad94b9dd and the audited plan sha256 printed PS.2.1, equal to the independent Q1 recomputation with frozen compute_tags over the 72 files of ad94b9dd...e4d514e4. Sealed-line seal #973 does not apply. test:node failure set at the head (2) is a strict subset of main's (3); the #707 tar failures do not reproduce under the native Windows PATH, and the two bicameral install-handler failures are present on main. Boundary rule: added files 0, META_LEDGER 26/26, SHADOW_GENOME 4/4, repository-wide 698 = main, rc 1 pre-existing. Identifier and path scan of all 16 commits: 0. Intent lock VERIFIED; verify-ledger post-anchor clean; ledger-fork rc 0. origin/main still ad94b9dd. Not merged, released or tagged.
+
+---
+
+### Entry #1140: IMPLEMENT (merge of main 7312c2a9) - plan-699-ssdf-governance-emit (iteration 5); not sealed
+
+**Timestamp**: 2026-12-04T01:58:00Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31; GATE TRIBUNAL PASS #1136; plan Phase 3 step 5 (iii))
+**Merge**: 345e337aac631255c093c8d7cc54e5270bbb65ae (first parent 66396ba5; main 7312c2a93910d472d11bf2719186cb75670e36c8 = new pinned base)
+**Report**: `.failsafe/governance/evidence/issue-699/IMPLEMENTATION-merge.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/implement-iter3.json` (singleton implement.json is identical; ai_provenance implement / claude)
+
+**Content Hash**: `8357e6ea5debc1c05eb2a9c2bc6183cf97551aa2a163836684bfce0a9a0238c1`
+**Previous Hash**: `d1dc5a7608797b681c7fe40ff59b02b9bbebe1bb0852358470f91cc8f607aef7`
+**Chain Hash (Merkle seal)**: `09c573fa49b868ba216e3ac9762da84b49a987158c82227b5ac218584c510da1`
+
+**Decision**: IMPLEMENT record for the merge of main 7312c2a9 (#736, then #742) into the #699 branch, per plan Phase 3 step 5 (iii). Merge 345e337a keeps 66396ba5 as first parent; conflicts were governance records only, no source, test or workflow file; the tools/governance/README.md collision with #701 did not arise because #701 is not on main. Ledger re-chained per step 4: main's META_LEDGER and SHADOW_GENOME are byte prefixes, branch entries #1056-#1066 are now #1129-#1139 from main's #1128 seal and Failure Entries #383-#386 are now #415-#418 (LEDGER-RECHAIN.md, rechain699.py). AUDIT_REPORT.md and the session pointer hold this cycle's values. #699 source, tests, plan and mutation script are byte-identical to 66396ba5. Intent lock re-captured at 345e337a (plan and audit hashes unchanged), committed in 10143b79, VERIFIED. Re-runs under LD16 on the merged tree: both test modules 27/27, none skipped (prefix tmp.3Ckgy1aHvY); mutants M1-M18 all killed by their named killers (prefix tmp.dOdHy9Y1uF). At 345e337a: verify-ledger post-anchor clean, ledger-fork rc 0, governance-health 8/8, citation-parity rc 0, verdict_reconcile 0, compile 0, test:node 1610 tests 0 fail 38 skipped; emitter with the six pins and provisional Q1 over 7312c2a9...345e337a (82 files) both PS.2.1; boundary 724 = main, added files 0. No deviation. The seal #1139 does not carry over. Not a seal, push or merge.
+
+---
+
+### Entry #1141: SESSION SEAL - plan-699-ssdf-governance-emit (iteration 5), merge of main 7312c2a9; sealed head 97fa2d4b
+
+**Timestamp**: 2026-12-04T02:08:05Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise)
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31; GATE TRIBUNAL PASS #1136; IMPLEMENT #1137; IMPLEMENTATION ADDENDUM #1138; IMPLEMENT (merge) #1140; plan Phase 3 step 5 (iii))
+**Sealed head**: 97fa2d4bf2955def413cb1dcdfc255933c0f7c25 (pre-seal head; pinned base 7312c2a93910d472d11bf2719186cb75670e36c8)
+**Report**: `.failsafe/governance/evidence/issue-699/SUBSTANTIATE-merge.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/substantiate-iter2.json` (singleton substantiate.json is identical; ai_provenance substantiate / claude)
+**SSDF Practices**: PS.2.1
+**Spec Corpus Hash**: none (no spec deltas declared)
+
+**Content Hash**: `302730921d8f2e80785ac704efd6e61cc693104b4d08137090723d5f14e27f55`
+**Previous Hash**: `09c573fa49b868ba216e3ac9762da84b49a987158c82227b5ac218584c510da1`
+**Chain Hash (Merkle seal)**: `2afb93658b6825ca50b0859ae3b7f324b0c56d37897560858c3ab4e2983faca7`
+
+**Decision**: SESSION SEAL of the #699 SSDF emitter after the merge of main 7312c2a9 (#736, then #742), by a fresh-context independent Judge that authored none of the research, plan, audits, code, tests, merge, re-chain or implementation records. Merge 345e337a is a true merge (first parent 66396ba5, second 7312c2a9); replaying it with merge-tree conflicts only in six governance records, and the committed tree differs from the automatic merge only there plus LEDGER-RECHAIN.md and rechain699.py. Main's META_LEDGER and SHADOW_GENOME are exact byte prefixes. The Judge recomputed #1129-#1140 with chain_hash from main's #1128 seal: all links and chains match, the 11 re-chain rows equal LEDGER-RECHAIN.md, content hashes are unchanged and masked texts identical; Failure Entries #415-#418 carry 4 remapped Entry citations (+73), bare cross-lane numbers correctly untouched; status documents carry 26 remapped lane citations (23 GOVERNANCE_INDEX, 3 SYSTEM_STATE) and nothing from main was dropped (each dropped lane clause is verbatim in main's line). #699 source, tests, plan and mutation script are byte-identical to 66396ba5. Under LD16 at 97fa2d4b: 27/27 tests, none skipped (prefix tmp.FBZSu2KqlE); M1-M18 all killed by their named killers (prefix tmp.DpSeB51PlT). compile 0, citation-parity 0, test:node 1610 tests 0 fail 38 skipped. Step 7.4 used the emitter, because the frozen ssdf_tagger CLI rejects the governance class (negative control exit 2): python -I -X pycache_prefix with --expect-head 97fa2d4b --expect-base 7312c2a9 and the audited plan sha256 printed PS.2.1, equal to the independent Q1 recomputation with frozen compute_tags over the 86 files of 7312c2a9...97fa2d4b. Seal #973 does not apply; seal #1139 does not carry over. Boundary rule: added files 79 with 0 findings, every modified file at main's count (META_LEDGER 28, SHADOW_GENOME 5, SYSTEM_STATE 4), repository-wide 724 = main, rc 1 pre-existing. Identifier and path scan of the branch content and all 20 branch commit messages: 0. Intent lock VERIFIED; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health 8/8; verdict_reconcile 0. origin/main still 7312c2a9. Not merged, released or tagged.
+
+---

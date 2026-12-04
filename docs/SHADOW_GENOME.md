@@ -4904,3 +4904,108 @@ The precedent's ledger rule (Decision and Target text unchanged) was generalized
 None by the Judge. Required: amend C7 step (iii) to the precedent's Shadow Genome rule and re-audit; C5 and C6 need no change.
 
 ---
+
+## Failure Entry #415
+
+**Date**: 2026-12-03T17:23:53Z
+**Verdict ID**: GATE TRIBUNAL plan-699-ssdf-governance-emit iteration 1 VETO (session 2026-12-03T1705-beec03; report .failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter1.md; ledger Entry #1130, branch-local)
+**Failure Mode**: specification-drift (unsatisfiable boundary-lint Definition of Done; admissible-state rule wider than its evidence and admitting the plan; two definitions of the seal head), coverage-gap (index flags hide modified tracked source from git status), infrastructure-mismatch (stale ledger-lane facts)
+
+### What Failed
+The plan recovered a sealed emitter exactly and added a source-binding guard for the owner's 2026-11-17 comment. Five things went wrong:
+- D3 requires 0 findings in every branch-changed file, but docs/META_LEDGER.md changes in every cycle and holds 26 pre-existing findings (V1).
+- The admissible prefixes .failsafe/governance/ and .qor/ admit an uncommitted plan edit, although the comment asks to pin plan identity, and the seal-commit evidence supports only evidence/issue-N/ and .qor/gates/<session>/ (V2).
+- skip-worktree and assume-unchanged entries make git status silent about modified tracked source, so the guard would pass (V3).
+- The ledger-lane facts were stale minutes after research: #742 ends at #1084, and the #701 branch already holds #1056 (V4).
+- Q1 recomputes at the sealed head, while Delivery names the pushed head, which includes a seal commit that adds RV.1.1 and RV.1.2 (V5).
+
+### Why It Failed
+- The evidence rule was written for added files and then generalised to "changed" files without checking which changed files already carry debt.
+- The admissible set was derived from the ignore rules and skill text, not from the paths actual seal commits touch.
+- git status was treated as a complete oracle of worktree state.
+- Volatile facts were copied from the research brief without re-checking at plan time.
+
+### Pattern to Avoid
+- When defining a zero-findings gate over changed files, separate added files (zero) from modified files (count unchanged against the base).
+- Derive an admissible-state allow-list from observed seal commits, and never admit the plan or source being bound.
+- When git status is the source-binding oracle, account for index flags (git ls-files -v) or declare them trusted.
+- Re-check competing-lane ledger tails at plan time and name every lane.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend Phase 2, Phase 3, D1, D3, Q1 and Delivery 6 for V1-V5, write a new plan gate, then re-run /qor-audit as iteration 2.
+
+---
+
+## Failure Entry #416
+
+**Date**: 2026-12-03T17:36:18Z
+**Verdict ID**: GATE TRIBUNAL plan-699-ssdf-governance-emit iteration 2 VETO (session 2026-12-03T1705-beec03; report .failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter2.md; ledger Entry #1131, branch-local)
+**Failure Mode**: specification-drift (the re-chain is described as ledger-only, but merging main breaks the pushed-head path rule and collides with another lane's source file), owasp-violation A08 (the guard module is loaded through a bytecode cache that the plan's own ignore rule hides)
+
+### What Failed
+Iteration 2 closed all five iteration 1 grounds. Its new additions introduced two defects:
+- Phase 3 says a re-chain touches only admissible records and leaves the pre-seal head and line unchanged. Merging main adds other lanes' paths to the two-dot pre-seal..pushed diff. #701 also adds a different tools/governance/README.md, which conflicts on merge (V6).
+- The binding module is loaded with spec_from_file_location. That runs a matching-header .pyc from __pycache__ even under python -I, and the planned .gitignore line makes such a plant invisible to the pending-state guard (V7).
+
+### Why It Failed
+- The pushed-head rule was written for the simple case (the seal commit on top) and then reused for the merge case without diffing a real merge.
+- "Load by file location" was checked against sys.path hijacking only, not against the import system's bytecode cache.
+- Nobody tested whether the ignore rule added for hygiene interacts with the guard's own blind spot (ignored files).
+
+### Pattern to Avoid
+- Never compare trees across a merge of main with a two-dot diff. Compare each side's three-dot change set against its own base.
+- Before planning a re-chain, run git merge-tree against every competing lane and list the non-ledger conflicts.
+- When integrity matters, load sibling code from source bytes through a source-only loader. Never let importlib read __pycache__.
+- When adding an ignore rule, check whether it hides anything a guard relies on seeing.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend Phase 3 steps 1, 4 and 5 and the pushed-head definition (V6), and the Phase 2 loader, its test, a mutant and LD15 (V7). Then re-run /qor-audit as iteration 3.
+
+---
+
+## Failure Entry #417
+
+**Date**: 2026-12-03T17:48:58Z
+**Verdict ID**: GATE TRIBUNAL plan-699-ssdf-governance-emit iteration 3 VETO (session 2026-12-03T1705-beec03; report .failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter3.md; ledger Entry #1133, branch-local)
+**Failure Mode**: infrastructure-mismatch (an absolute "bytecode is never executed" claim that holds for the script path but not for the test harness's imports, used as the safety basis for ignoring __pycache__)
+
+### What Failed
+The V7 fix moved the binding module to source-byte loading and correctly noted that a script is compiled from source. It then generalised to "the bytecode cache is never executed for the emitter", and used that claim to justify gitignoring tools/governance/__pycache__. But the test modules import the emitter by name. An import executes a matching-header planted .pyc, even with PYTHONDONTWRITEBYTECODE or -B. So the in-process test evidence, including the only killers of M8 and M9, could run against unreviewed bytecode that the new ignore rule hides (V8).
+
+### Why It Failed
+- The fix was verified for the production invocation only, not for every way the code is loaded when its evidence is produced.
+- "-B" was assumed to cover cache reads. It only stops writes.
+
+### Pattern to Avoid
+- When claiming code is never loaded from bytecode, enumerate every loader path: script run, import by tests, runpy, and the mutation harness.
+- To produce test evidence free of the bytecode cache, set PYTHONPYCACHEPREFIX to a fresh empty directory, or load from source bytes. Neither -B nor PYTHONDONTWRITEBYTECODE prevents cache reads.
+- Do not justify an ignore rule with a claim stronger than what was tested.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: scope the LD15, boundaries and .gitignore claims, and run every test and mutation command with a fresh PYTHONPYCACHEPREFIX (or load the emitter from source in tests). Then re-run /qor-audit as iteration 4.
+
+---
+
+## Failure Entry #418
+
+**Date**: 2026-12-03T19:41:25Z
+**Verdict ID**: SUBSTANTIATE plan-699-ssdf-governance-emit iteration 5 VETO at pre-seal head 4b382a24 (session 2026-12-03T1705-beec03; independent Judge, nothing written by the Judge; recorded by the Specialist with the IMPLEMENTATION ADDENDUM, ledger Entry #1138, branch-local)
+**Failure Mode**: plan-reality drift, undisclosed (an audit-closed code form was not carried into the implementation, and the implementation record did not disclose the difference)
+
+### What Failed
+Plan iteration 5 (Phase 2, argument validation) and audit iteration 3 note N3 require the U+0662 test value to be written as a backslash-u escape so that tools/governance/test_ssdf_governance_emit_state.py stays ASCII. The implemented module held the literal UTF-8 character instead. The 27 tests, the mutation map and every other check passed, so nothing behavioural caught it, and IMPLEMENTATION.md listed six deviations but not this one.
+
+### Why It Failed
+- The escape was intended in the authored source, but the file as written held the decoded character. No byte-level check of the written file was run.
+- The implement pass checked behaviour, budgets and mutants. It did not re-read the audit reports' closed notes for code-form obligations (encoding, loader choice, naming) and check each one against the written bytes.
+- The deviation list was built from behaviour differences only, so a form difference had no place in it.
+
+### Pattern to Avoid
+- At implement time, turn every audit-closed code-form obligation into a mechanical check of the committed bytes (for ASCII-only: a grep for any byte above 0x7F in each file), and record the result.
+- Run that check on the committed blob, not on the editor's view of the file. Tools can decode escapes on write.
+- Count a form difference from the plan as a deviation even when behaviour is identical.
+
+### Remediation Attempted
+Commit b280bb01 writes the value as a backslash-u0662 escape followed by P.SESSION[1:] (runtime value unchanged); all five #699 Python files have no non-ASCII byte. Both test modules (27/27) and the M1-M18 mutation check were re-run under LD16 at b280bb01. IMPLEMENTATION-addendum.md records the new blob and digest and the corrected deviation list. The cycle returns to /qor-substantiate with a new pre-seal head.
+
+---

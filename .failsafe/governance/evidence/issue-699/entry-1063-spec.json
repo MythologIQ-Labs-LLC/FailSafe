@@ -1,0 +1,16 @@
+{
+ "number": 1063,
+ "title": "GATE TRIBUNAL - plan-699-ssdf-governance-emit (iteration 5) PASS",
+ "fields": {
+  "Timestamp": "2026-12-03T18:00:28Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-03T1705-beec03`",
+  "Risk Grade": "L2",
+  "Verdict": "PASS",
+  "Target": "`.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31, committed at f94f3e7b; supersedes iteration 4 c1335f07, which was superseded before audit; PLAN #1062)",
+  "Report": "`.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter5.md` (Content Hash = SHA256, LF-normalized; copy at .agent/staging/AUDIT_REPORT.md)",
+  "Gate": "`.qor/gates/2026-12-03T1705-beec03/audit-iter4.json` (fourth audit of the session; target_content_hash = plan sha256; singleton audit.json is identical)"
+ },
+ "body": "GATE TRIBUNAL PASS for the recovered #699 SSDF emitter plan iteration 5, by a fresh-context independent Judge (solo, codex-plugin shortfall emitted). V8 closed: the no-bytecode claim is narrowed to the emitter run as a script and the binding module everywhere, and LD16 redirects the cache with -X pycache_prefix=<fresh mktemp directory> for every local test, red-run, mutation and seal-replay command, passed to every emitter child through _xprefix(); the seal-time run keeps python -I. Judge probes on this host: -I with -X keeps safe_path True and sets the prefix; a matching-header .pyc planted at cache_from_source under the prefix is executed by a child given the parent's prefix (PLANTED) and not by an unprefixed child (genuine), so the planted-bytecode test stays non-vacuous and kills M18; under the prefix the unittest parent, both test modules, the emitter imported in-process and the mutation copies (no __pycache__, fresh prefix per mutant) read no bytecode beside the repository sources; omitting -I in test children opens no gap that reaches the -I production line (sourceless .pyc in tools/governance is not gitignored, so it is visible and refused); under Git Bash MSYS converts the mktemp path to a Windows path for the child. V1-V7 stay closed (boundary rule b: META_LEDGER 26/26, SHADOW_GENOME 4/4; merge-tree against #701 at 8b16b9a8 gives the same four conflicts). No guard growth since iteration 3; 27 tests, M1-M18. Notes: an empty -X pycache_prefix value silently disables the redirect, so the recorded prefix basename must be checked; run LD16 commands from Git Bash; standing Step 7.4 adoption stays the owner's decision. Next: /qor-implement. No plan or source edit, push or GitHub write by the Judge."
+}

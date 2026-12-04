@@ -1,0 +1,16 @@
+{
+ "number": 1140,
+ "title": "IMPLEMENT (merge of main 7312c2a9) - plan-699-ssdf-governance-emit (iteration 5); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-04T01:58:00Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-03T1705-beec03`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31; GATE TRIBUNAL PASS #1136; plan Phase 3 step 5 (iii))",
+  "Merge": "345e337aac631255c093c8d7cc54e5270bbb65ae (first parent 66396ba5; main 7312c2a93910d472d11bf2719186cb75670e36c8 = new pinned base)",
+  "Report": "`.failsafe/governance/evidence/issue-699/IMPLEMENTATION-merge.md` (Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-03T1705-beec03/implement-iter3.json` (singleton implement.json is identical; ai_provenance implement / claude)"
+ },
+ "body": "IMPLEMENT record for the merge of main 7312c2a9 (#736, then #742) into the #699 branch, per plan Phase 3 step 5 (iii). Merge 345e337a keeps 66396ba5 as first parent; conflicts were governance records only, no source, test or workflow file; the tools/governance/README.md collision with #701 did not arise because #701 is not on main. Ledger re-chained per step 4: main's META_LEDGER and SHADOW_GENOME are byte prefixes, branch entries #1056-#1066 are now #1129-#1139 from main's #1128 seal and Failure Entries #383-#386 are now #415-#418 (LEDGER-RECHAIN.md, rechain699.py). AUDIT_REPORT.md and the session pointer hold this cycle's values. #699 source, tests, plan and mutation script are byte-identical to 66396ba5. Intent lock re-captured at 345e337a (plan and audit hashes unchanged), committed in 10143b79, VERIFIED. Re-runs under LD16 on the merged tree: both test modules 27/27, none skipped (prefix tmp.3Ckgy1aHvY); mutants M1-M18 all killed by their named killers (prefix tmp.dOdHy9Y1uF). At 345e337a: verify-ledger post-anchor clean, ledger-fork rc 0, governance-health 8/8, citation-parity rc 0, verdict_reconcile 0, compile 0, test:node 1610 tests 0 fail 38 skipped; emitter with the six pins and provisional Q1 over 7312c2a9...345e337a (82 files) both PS.2.1; boundary 724 = main, added files 0. No deviation. The seal #1139 does not carry over. Not a seal, push or merge."
+}
