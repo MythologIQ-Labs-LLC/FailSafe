@@ -4405,3 +4405,23 @@ Plan iteration 4 swept every pre-consent Git invocation for submodule entry and 
 
 ### Remediation Attempted
 Plan iteration 5: LD15 (guard on the lookup, allowlist requires the fsmonitor pair on status and ls-files), M1 red on d7877bbc, full re-verified invocation table with marker hooks and trace counts.
+
+## Failure Entry #392
+
+**Date**: 2026-12-04T00:00:07Z
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 5 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter5.md; ledger Entry #1085, branch-local)
+**Failure Mode**: SPECIFICATION_DRIFT (a platform-gated rule claimed to be Git's own rule on every setting; specification-drift, coverage-gap)
+
+### What Failed
+Plan iteration 5 LD16 answers Codex 4793033569 (approved mode differs from the staged mode under core.filemode=false) by using the cached index mode when Git reports filemode false, but keeps the cached mode unconditionally on win32. Git for Windows with core.filemode true or unset stages the stat mode, which never carries an executable bit, so a content edit of a tracked 100755 file is approved 100755, staged 100644 and refused after checkout -b and git add. The plan's claims "This is Git's own rule", "LD16 removes the reported false trigger" and DoD D1 "every core.filemode setting" are false on the primary host.
+
+### Why It Failed
+- The fix was derived from the reported POSIX case and the pre-existing win32 branch was declared "unchanged" without measuring what Git for Windows stages for each filemode value.
+- Every planned test fixed core.filemode=false on Windows (M2) or skipped win32 (M3), so no test could observe the win32 filemode=true path.
+
+### Pattern to Avoid
+- A rule that claims to mirror Git's behavior is measured against Git for every input value on every supported platform (matrix of config values x platform), not only on the reported case.
+- Platform-specific branches kept "unchanged" in a fix for the same class of bug are re-examined against the fix's invariant.
+
+### Remediation Attempted
+None by the Judge (records only). Required: plan iteration 6 applies LD16 on every platform (false -> cached index mode; true/unset -> observed bit, 100644 on win32), adds a native win32 M4 (filemode=true, approved and committed 100644, red on d7877bbc), runs M3 natively, updates F2, probe row 13, the limitation and D1; then re-run /qor-audit.

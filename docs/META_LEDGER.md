@@ -39111,3 +39111,25 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Post-seal plan amendment; Phases 1-4 and LD1-LD14 stand. All three findings verified on git 2.55.0.windows.3, not assumed. F1: the Windows cached-mode lookup `ls-files --stage` (selection:216) starts 4 children and runs a configured fsmonitor hook twice before consent; the compiled snapshot reproduces it on native win32. Re-verified table: 18 pre-consent invocations probed with fsmonitor, clean/smudge, pager, external diff and every hook name configured, GIT_TRACE child counts and live controls; only the lookup runs a program. Iteration 4 dispositioned it keep after a submodule-only probe: Shadow Genome #391. LD15 guards the lookup and makes the F2 allowlist require core.fsmonitor=false on every status and ls-files. F3: with core.filemode=false a content edit of a tracked 100755 file is approved as 100644 and refused after branch creation and staging; LD16 uses the cached index mode on win32 or when Git reports filemode false (read once under the guard; invalid booleans already fail every Git command). No rollback after a staged-index refusal (LD10); the false trigger is removed. F2: snapshotExactSelection is 119 lines; LD17 splits it into helpers of at most 40 lines plus a new governedCommitSelectionFiles.ts, with refusal texts and call order unchanged, passing the Simplification Test. Red first: M1 red on d7877bbc on every host, M2 and M3 red under a one-process platform override in plain Mocha (no Linux host), F8 (g)-(h); refactor-only step must keep every suite green and the red cases unchanged. No dependency or workflow change; boundary 728 kept, added files 0. Branch-local ledger. Next: independent /qor-audit. No source edit, push or GitHub write.
 
 ---
+
+### Entry #1085: GATE TRIBUNAL - plan-723-publication-scope (iteration 5) VETO
+
+**Timestamp**: 2026-12-04T00:00:07Z
+**Phase**: AUDIT
+**Author**: Judge
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 5, sha256 4b4a9a5ee10846c759f7a6129bb6672716c448490256c531b4af726dbedeea5e; supersedes 4f852d38)
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (local branch pr723/fix-719-publication-scope plan commit f31df8f6 on pushed sealed head d7877bbc)
+**Report**: `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter5.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/audit.json` (audit-iter5.json, human_oversight veto)
+**Shadow Genome**: Failure Entry #392
+
+**Content Hash**: `96565b9c2436682fa2a0b946689c8c9ff59f6febd2e48158d15400e78c74a0a5`
+**Previous Hash**: `d4a7c503266e92dca937fbd88e2570c7ef41c8acfde157c5d00e44966b01e140`
+**Chain Hash (Merkle seal)**: `181c2dd33ff1b85416d9edf3d5e3225057cf5d061b287d673cc6dcd31da5934f`
+
+**Decision**: VETO by a fresh-context independent Judge that did not write the plan; every keep row re-probed. Hostile fixture on git 2.55.0.windows.3 (fsmonitor, clean/smudge/process filters, pager and pager.<cmd>, diff.external, textconv, hooksPath with every hook plus config-based hook.<name>.command, sshCommand, credential helper, gpg programs, askPass, editors, uploadpack/receivepack, alternateRefsCommand, aliases, gc/maintenance, include.path and includeIf gitdir/onbranch/hasconfig to an attacker config; plain and separate-gitdir layouts): all 18 plan rows plus git --version start 0 children except the d7877bbc ls-files --stage lookup (2 children, included fsmonitor ran); controls prove fsmonitor, filters and both hook kinds live. Compiled d7877bbc flow end-to-end (consent No) reproduces F1; with only the lookup rewritten to the LD15 argv the whole pre-consent sequence starts 0 children. LD15 correct and sufficient; LD17 behavior-preserving, anchors :43-58 resolve; M1 red on d7877bbc. V1 (specification-drift, coverage-gap): LD16 keeps the cached index mode on win32 regardless of core.filemode, but Git for Windows with core.filemode true or unset stages 100644 for a content edit of a tracked 100755 file; the compiled flow approves 100755, creates and checks out the branch, stages 100644 and refuses (staged executable mode differs), the Codex 4793033569 failure on the primary host, falsifying LD16 and D1. Remedy: apply LD16 on every platform (false -> cached; true/unset -> observed bit, always 100644 on win32), add native M4, run M3 natively, update F2, row 13, limitation and D1. Notes N1-N7 (onbranch include flips filemode after checkout -b, fail-closed; post-staging refusal accepted under LD10; read timing; Razor budget; symlink divergence; unreachable empty branch; UNC paths out of scope). Records: plan 4b4a9a5e verified, #1084 chain recomputed, verify-ledger post-anchor clean, ledger-fork rc 0, citation-parity rc 0, boundary 728 = 728 with added files 0. Shadow Genome #392. Next: plan iteration 6 and re-audit. Branch-local; not pushed.
+
+---
