@@ -39133,3 +39133,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: VETO by a fresh-context independent Judge that did not write the plan; every keep row re-probed. Hostile fixture on git 2.55.0.windows.3 (fsmonitor, clean/smudge/process filters, pager and pager.<cmd>, diff.external, textconv, hooksPath with every hook plus config-based hook.<name>.command, sshCommand, credential helper, gpg programs, askPass, editors, uploadpack/receivepack, alternateRefsCommand, aliases, gc/maintenance, include.path and includeIf gitdir/onbranch/hasconfig to an attacker config; plain and separate-gitdir layouts): all 18 plan rows plus git --version start 0 children except the d7877bbc ls-files --stage lookup (2 children, included fsmonitor ran); controls prove fsmonitor, filters and both hook kinds live. Compiled d7877bbc flow end-to-end (consent No) reproduces F1; with only the lookup rewritten to the LD15 argv the whole pre-consent sequence starts 0 children. LD15 correct and sufficient; LD17 behavior-preserving, anchors :43-58 resolve; M1 red on d7877bbc. V1 (specification-drift, coverage-gap): LD16 keeps the cached index mode on win32 regardless of core.filemode, but Git for Windows with core.filemode true or unset stages 100644 for a content edit of a tracked 100755 file; the compiled flow approves 100755, creates and checks out the branch, stages 100644 and refuses (staged executable mode differs), the Codex 4793033569 failure on the primary host, falsifying LD16 and D1. Remedy: apply LD16 on every platform (false -> cached; true/unset -> observed bit, always 100644 on win32), add native M4, run M3 natively, update F2, row 13, limitation and D1. Notes N1-N7 (onbranch include flips filemode after checkout -b, fail-closed; post-staging refusal accepted under LD10; read timing; Razor budget; symlink divergence; unreachable empty branch; UNC paths out of scope). Records: plan 4b4a9a5e verified, #1084 chain recomputed, verify-ledger post-anchor clean, ledger-fork rc 0, citation-parity rc 0, boundary 728 = 728 with added files 0. Shadow Genome #392. Next: plan iteration 6 and re-audit. Branch-local; not pushed.
 
 ---
+
+### Entry #1086: PLAN - plan-723-publication-scope (iteration 6)
+
+**Timestamp**: 2026-12-04T00:10:37Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 6, sha256 0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37; supersedes iteration 5 4b4a9a5ee10846c759f7a6129bb6672716c448490256c531b4af726dbedeea5e, preserved in Git as blob 1796e4484296481ea4dd6808994e2aafe2390f86 at f31df8f6)
+**Answers**: Entry #1085 GATE TRIBUNAL VETO (`.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter5.md`, V1, N1-N7)
+**Evidence**: `.failsafe/governance/evidence/issue-723/plan-iter6/` (filemode-staging-probe.sh and .log)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/plan.json` (plan-iter6.json)
+
+**Content Hash**: `0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37`
+**Previous Hash**: `181c2dd33ff1b85416d9edf3d5e3225057cf5d061b287d673cc6dcd31da5934f`
+**Chain Hash (Merkle seal)**: `b3c624587fd570369adc7b6f122223ed0f14661c3a36e340868c78e58a2f7e07`
+
+**Decision**: Plan-text amendment; LD1-LD15 and LD17 stand (LD15 and LD17 confirmed by #1085). V1 adopted after re-measurement on git 2.55 Windows: for a content edit of a tracked 100755 file Git stages 100644 with core.filemode true or unset and 100755 with false, and neither Git for Windows nor Node lstat reports an executable bit, so the d7877bbc cached-mode branch approves 100755 where Git stages 100644. LD16 now applies on every platform: read core.filemode once per snapshot under the guard, in captureApprovedFiles before the first lstat; false selects the cached index mode via the LD15 argv, true or unset the observed bit (always 100644 on Windows), anything else refuses. Default Windows init and clone write core.filemode=false, so default repositories keep the cached behavior. New native M4 (filemode true and unset: approved mode equals committed mode, 100644 on Windows; red natively on d7877bbc); M3 runs natively and asserts no hash-object precedes the read; F2 expects the read on every platform and ls-files --stage iff the fixture reports filemode false. N1 branch-dependent configuration and N2 checked-out branch with staged files after a staged-index refusal named in the limitation and the line-98 clause; N3 single read point; N4 budget measured at implement; N5-N7 recorded. Probe row 13, D1, D4 and the contract sentence updated. Next: independent /qor-audit. No source edit, push or GitHub write.
+
+---

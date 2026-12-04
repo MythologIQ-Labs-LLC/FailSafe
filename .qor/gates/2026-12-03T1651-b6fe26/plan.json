@@ -1,14 +1,14 @@
 {
   "phase": "plan",
   "session_id": "2026-12-03T1651-b6fe26",
-  "ts": "2026-12-03T23:48:37Z",
+  "ts": "2026-12-04T00:10:37Z",
   "plan_path": ".failsafe/governance/plans/plan-723-publication-scope.md",
   "phases": [
     "Publication guard module and real-Git guard tests",
     "Integration into commitPushOpenPr and the consent flow",
     "Contract, inventory, reconciliation and qualification",
     "Phase 4 (iteration 4): submodule-inert pre-consent manifest (Codex P1 4791182643)",
-    "Phase 5 (iteration 5): fsmonitor-safe mode lookup, core.filemode-aware approved mode, Razor split (Codex 4793033550, 4793033562, 4793033569)"
+    "Phase 5 (iterations 5-6): fsmonitor-safe mode lookup, platform-independent core.filemode-aware approved mode, Razor split (Codex 4793033550, 4793033562, 4793033569; audit #1085 V1)"
   ],
   "open_questions": [],
   "owner_items": [
@@ -38,7 +38,7 @@
       "decoy refs ending in refs/heads/<base> can force refusal by exceeding the 4 KiB ls-remote cap; never wider publication",
       "program-running transport config (remote.<name>.vcs, core.sshCommand, receivepack/uploadpack, credential helpers, hooks) is not contained",
       "iteration 4: a moved, staged or dirty gitlink inside a selected directory is excluded from the pre-consent manifest instead of refusing; it is never committed or published; a submodule-only selection refuses",
-      "iteration 5: a post-consent staged-index refusal happens after checkout -b and git add and leaves the new branch and staged files in place (LD10, no rollback); LD16 removes the core.filemode false trigger"
+      "iteration 5-6: a post-consent staged-index refusal (genuine change, or branch-dependent configuration such as includeIf onbranch flipping core.filemode) happens after checkout -b and git add and leaves the new branch checked out with the selected files staged (LD10, no rollback); LD16 removes the core.filemode triggers on every platform"
     ],
     "non_goals": [
       "automatic fetch or refresh of the tracking ref",
@@ -90,7 +90,7 @@
       "entry_id": "FX885",
       "operation": "MODIFIED",
       "test_path": "FailSafe/extension/src/test/extension/governedCommitManifestMode.realGit.test.ts",
-      "test_descriptor": "(iteration 5) the pre-consent mode lookup never runs a configured fsmonitor hook; with core.filemode off a content-only edit of a tracked executable is approved and committed as 100755; an unreadable core.filemode refuses before hashing"
+      "test_descriptor": "(iterations 5-6) the pre-consent mode lookup never runs a configured fsmonitor hook; with core.filemode off a content-only edit of a tracked executable is approved and committed as 100755, and with it on the approved mode equals the committed mode (100644 on Windows); an unreadable core.filemode refuses before hashing"
     },
     {
       "entry_id": "FX1008",
@@ -116,20 +116,20 @@
     "qor-logic governance-health --profile skill-entry",
     "powershell -NoProfile -ExecutionPolicy Bypass -File tools/reliability/prepush-validate.ps1"
   ],
-  "iteration": 5,
+  "iteration": 6,
   "source_revision": "d7877bbce0e00876aa88238377711167f052e7eb",
   "main_revision": "33d3d2f6",
-  "plan_sha256": "4b4a9a5ee10846c759f7a6129bb6672716c448490256c531b4af726dbedeea5e",
+  "plan_sha256": "0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37",
   "research_brief": "docs/research-brief-723-publication-scope-2026-12-03.md",
-  "supersedes_plan_sha256": "4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff",
-  "answers_audit": "none (post-seal amendment); answers Codex review comments 4793033550 (P1), 4793033562 (P1), 4793033569 (P2) on exact head d7877bbc; findings verified on git 2.55.0.windows.3 (.failsafe/governance/evidence/issue-723/plan-iter5/)",
-  "branch_head": "d7877bbc",
+  "supersedes_plan_sha256": "4b4a9a5ee10846c759f7a6129bb6672716c448490256c531b4af726dbedeea5e",
+  "answers_audit": "#1085 VETO V1 and notes N1-N7 (.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter5.md); Codex 4793033550, 4793033562, 4793033569 on d7877bbc",
+  "branch_head": "ab309624",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-03T23:48:37Z"
+    "ts": "2026-12-04T00:10:37Z"
   }
 }

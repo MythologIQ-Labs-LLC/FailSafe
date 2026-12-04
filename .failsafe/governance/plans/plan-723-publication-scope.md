@@ -1,6 +1,6 @@
 # Plan: #723 governed commit publication scope (exact-base, immutable-SHA, create-only)
 
-**iteration**: 5 (amendment after re-seal #1083; supersedes iteration 4, sha256 4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff, preserved in Git as blob acd61fe85fab6db3d5995098f68cb084a7a48781 (`git show d7877bbc:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). Answers Codex review comments 4793033550 (P1, fsmonitor on the Windows cached-mode lookup), 4793033562 (P1, Razor) and 4793033569 (P2, core.filemode) on exact head d7877bbc. Phases 1-4 are implemented and sealed and are not reopened; this iteration adds LD15-LD17 and Phase 5 only. LD1-LD14 stand. Iteration 4 (amendment after seal #1065; supersedes iteration 3, sha256 7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4, preserved in Git as blob 3aa4948d592c98ee894f278982feaa9243fdea84 (`git show 215f8dd9:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied, so the public tree gains no duplicate fixture-slug findings); iteration 2 at `.failsafe/governance/evidence/issue-723/plan-iter2.md`; iteration 1 at `.failsafe/governance/evidence/issue-723/plan-iter1.md`. Answers Codex P1 review comment 4791182643 on exact head 215f8dd9 (`governedCommitSelection.ts:133`, submodule traversal by the pre-consent status). Phases 1-3 are implemented and sealed at #1065 and are not reopened; this iteration adds LD14 and Phase 4 only. LD1-LD13 stand. Iteration 3 answered audit #980 VETO V1-V2; audit #978 grounds stay closed)
+**iteration**: 6 (answers audit #1085 VETO V1 and notes N1-N7 in `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter5.md`; supersedes iteration 5, sha256 4b4a9a5ee10846c759f7a6129bb6672716c448490256c531b4af726dbedeea5e, preserved in Git as blob 1796e4484296481ea4dd6808994e2aafe2390f86 (`git show f31df8f6:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). LD15 and LD17 are confirmed by #1085 and unchanged; LD16 now applies on every platform. Iteration 5 (amendment after re-seal #1083; supersedes iteration 4, sha256 4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff, preserved in Git as blob acd61fe85fab6db3d5995098f68cb084a7a48781 (`git show d7877bbc:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). Answers Codex review comments 4793033550 (P1, fsmonitor on the Windows cached-mode lookup), 4793033562 (P1, Razor) and 4793033569 (P2, core.filemode) on exact head d7877bbc. Phases 1-4 are implemented and sealed and are not reopened; this iteration adds LD15-LD17 and Phase 5 only. LD1-LD14 stand. Iteration 4 (amendment after seal #1065; supersedes iteration 3, sha256 7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4, preserved in Git as blob 3aa4948d592c98ee894f278982feaa9243fdea84 (`git show 215f8dd9:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied, so the public tree gains no duplicate fixture-slug findings); iteration 2 at `.failsafe/governance/evidence/issue-723/plan-iter2.md`; iteration 1 at `.failsafe/governance/evidence/issue-723/plan-iter1.md`. Answers Codex P1 review comment 4791182643 on exact head 215f8dd9 (`governedCommitSelection.ts:133`, submodule traversal by the pre-consent status). Phases 1-3 are implemented and sealed at #1065 and are not reopened; this iteration adds LD14 and Phase 4 only. LD1-LD13 stand. Iteration 3 answered audit #980 VETO V1-V2; audit #978 grounds stay closed)
 
 **change_class**: feature
 
@@ -21,7 +21,7 @@
   - Anyone with push access to the remote can block governed publication by creating many refs whose names end in `refs/heads/<base>` (for example `refs/heads/x/refs/heads/main`) until `ls-remote` output exceeds the 4 KiB cap. Such decoys never satisfy or replace the exact base (LD5, G16); the effect is refusal, not wider publication.
   - Transport configuration that runs programs is invisible to `inspectPushBinding`: `remote.<name>.vcs` (a `git-remote-<helper>`), `core.sshCommand`, `remote.<name>.receivepack` and `uploadpack`, credential helpers and hooks. They are same-principal configuration and are not contained (audit N5).
   - (iteration 4) Submodule changes inside a selected directory are not offered: a moved, staged or dirty gitlink is excluded from the pre-consent manifest instead of refusing the selection (LD14). It is never committed or published, because staging uses the exact listed files and the post-consent index checks and LD3 run with `--ignore-submodules=none`. A selection that names only a submodule (or a path inside one) refuses because it yields no verifiable files.
-  - (iteration 5) A refusal by the post-consent staged-index verifier (blob, mode or file set differs from the approval) happens after `checkout -b` and `git add`, because the staged blob and mode exist only after staging. The new branch stays checked out with the staged files; nothing is reset, unstaged or deleted (LD10). LD16 removes the reported false trigger (content-only edit of a tracked executable under `core.filemode=false`); a genuine change between consent and staging still refuses at that point.
+  - (iteration 5) A refusal by the post-consent staged-index verifier (blob, mode or file set differs from the approval) happens after `checkout -b` and `git add`, because the staged blob and mode exist only after staging. The new branch stays checked out with the staged files; nothing is reset, unstaged or deleted (LD10). LD16 removes the reported false triggers: a content-only edit of a tracked executable under `core.filemode=false` on POSIX, and under `core.filemode` true or unset on Windows (iteration 6). A genuine change between consent and staging still refuses at that point. So does configuration that depends on the branch, such as `includeIf "onbranch:..."` flipping `core.filemode` after `checkout -b` (audit #1085 N1, measured by the Judge: read `false` on the base, `true` after the switch, staged 100644). In every such case the new branch stays checked out with the selected files staged; nothing is committed or pushed (audit #1085 N2).
 - non_goals:
   - Automatic fetch or refresh of the remote-tracking ref, before or after consent.
   - Publication of pre-existing local history, multi-parent commits or reuse of an existing local or remote branch.
@@ -73,9 +73,9 @@ Design dialogue record: the governing design is the owner's 2026-11-29 PR #723 c
   - git show d7877bbc:FailSafe/extension/src/test/shared/preConsentAllowlist.ts | grep -nE "'ls-files', '--stage'" -> 33:  ['ls-files', '--stage', '-z', '--', ':(literal)*'],
   - git show d7877bbc:FailSafe/extension/src/test/extension/governedCommitSelection.test.ts | grep -n "Host-specific executable proof" -> 251:    if (process.platform === 'win32') return; // Host-specific executable proof requires installed Windows acceptance.
   The only fsmonitor regression skipped Windows, and the POSIX path never runs this lookup, so no test ever ran it with a hook configured.
-- **LD16 (iteration 5) the approved mode is the mode `git add` will stage.** The cached index mode is used (tracked file: its index mode; untracked file: `100644`) when `process.platform === 'win32'` (unchanged) **or** Git reports `core.filemode` false. Otherwise the observed executable bit is used (unchanged POSIX behavior). This is Git's own rule: with the executable bit not trusted, `git add` keeps an existing regular entry's mode and creates new entries as 100644. On non-Windows hosts the setting is read once per snapshot, after status parsing and before any file is inspected, when the status listed at least one path: `[...guard, 'config', '--type=bool', '--get', 'core.filemode']`. The result is interpreted as follows:
+- **LD16 (iteration 5) the approved mode is the mode `git add` will stage.** On every platform (iteration 6; audit #1085 V1), the cached index mode is used (tracked file: its index mode; untracked file: `100644`) when Git reports `core.filemode` false. Otherwise the observed executable bit is used. This is Git's own rule: with the executable bit not trusted, `git add` keeps an existing regular entry's mode and creates new entries as 100644; with it trusted, `git add` stages the stat bit. On Windows, neither Git for Windows' stat nor Node's `lstat` reports an executable bit for a regular file, so the observed bit is `100644`, which is what Git stages there with filemode true or unset. Measured on Git 2.55 Windows: after a content edit of a tracked 100755 file, `git add` stages `100644` with filemode `true`, `100644` unset, and `100755` with `false`. A default Windows `git init` or clone writes `core.filemode=false`, so default Windows repositories keep the cached-mode behavior they have at d7877bbc. If a platform ever reports a bit Git does not stage, the post-consent verifier refuses (fail-closed). The setting is read exactly once per snapshot: in `captureApprovedFiles`, after status parsing and before the first `lstat`, when the status listed at least one path (audit #1085 N3). The read is `[...guard, 'config', '--type=bool', '--get', 'core.filemode']`. The result is interpreted as follows:
   - exit 0 with `false` selects the cached mode;
-  - exit 0 with `true`, exit 1 with empty output (unset; Git's default is true), or exit 0 with empty output (no value reported) keep the observed bit;
+  - exit 0 with `true`, exit 1 with empty output (unset; Git's default is true), or exit 0 with empty output (mock tolerance only; real Git always prints `true`/`false` on exit 0, audit #1085 N6) keep the observed bit;
   - anything else refuses `Git file mode could not be verified`: another exit code, any other text, or output over 16 bytes.
 
   Measured on Git 2.55: an invalid boolean (`core.filemode=maybe`) makes every Git command exit 128 (`bad boolean config value`), including the earlier `rev-parse --is-inside-work-tree`. Such a repository is therefore already refused (`not a verified Git worktree`) before this read; the read's own failure branch guards against runner errors and unexpected output. `core.filemode=2` reads `true`, and an empty value reads `false`.
@@ -413,7 +413,7 @@ Before each invocation a tracked file is edited and touched. Each invocation run
 - Controls prove the fixture is live: an unguarded status starts 8 children and runs fsmonitor, the clean filter and `post-index-change`. An unguarded plain `ls-files` runs fsmonitor.
 
 - **F1 (4793033550) confirmed on Git 2.55 Windows.** The d7877bbc lookup `ls-files --stage -z -- :(literal)docs/a.txt` starts 4 children and runs the fsmonitor hook twice. With `-c core.fsmonitor=false`, or the full guard, it starts none. At unit level, the compiled `snapshotExactSelection` (out/ built from source unchanged since 650e7c91, identical at d7877bbc) on `docs/` runs the hook twice on native win32 and returns `ok: true`. With `process.platform` overridden to `linux` in that one probe process, the branch is skipped and no hook runs.
-- **F3 (4793033569) confirmed** through the compiled flow, with `process.platform` overridden to `linux` in the probe process and a PATH Git runner (no Linux host is available here). The fixture has `core.filemode=false` and a tracked `run.sh` at 100755 after a content edit. The snapshot approves `100644`; after Yes the flow creates `fix/organize-20261203120000`, stages `run.sh`, then returns `noop` with `staged executable mode differs from approved file`. The same fixture on native win32 (the cached-mode branch) commits with mode 100755. That is the behavior LD16 extends to every host with filemode off.
+- **F3 (4793033569) confirmed** through the compiled flow, with `process.platform` overridden to `linux` in the probe process and a PATH Git runner (no Linux host is available here). The fixture has `core.filemode=false` and a tracked `run.sh` at 100755 after a content edit. The snapshot approves `100644`; after Yes the flow creates `fix/organize-20261203120000`, stages `run.sh`, then returns `noop` with `staged executable mode differs from approved file`. The same fixture on native win32 (the cached-mode branch) commits with mode 100755. That is the behavior LD16 extends to every host with filemode off. Iteration 6 (audit #1085 V1, re-measured here): on native win32 with filemode `true` or unset, the d7877bbc cached-mode branch approves `100755` for the same edit while Git stages `100644`, so the flow creates and checks out the branch and refuses identically. This is the same Codex failure on the primary host; LD16 now applies on every platform.
 - **F2 (4793033562) confirmed.** `snapshotExactSelection` spans 114-232 (119 lines) against AGENTS.md:19's 40-line limit. Iterations 3 and 4 disclosed it as pre-existing; the reviewer is right that it is a new security boundary and must comply.
 
 ### Re-verified pre-consent invocation table (every program-running path, not only submodules)
@@ -433,7 +433,7 @@ Before each invocation a tracked file is edited and touched. Each invocation run
 | 10 | `remote get-url --push --all origin` (githubPushBinding:28) | 0 / none | keep |
 | 11 | `check-ref-format refs/heads/<name>` (publication:159) | 0 / none | keep |
 | 12a-c | `--no-replace-objects rev-parse --verify --quiet` of `refs/remotes/origin/<base>`, `HEAD`, `refs/heads/<branch>` (publication:151, 185) | 0 / none each | keep |
-| 13, 13' | (new, LD16) `config --type=bool --get core.filemode`, plain and under the guard | 0 / none | add, under the guard |
+| 13, 13' | (new, LD16) `config --type=bool --get core.filemode`, plain and under the guard | 0 / none | add, under the guard, on every platform (iteration 6), once per snapshot before the first `lstat` |
 
 `describeAffectedArchitecture` runs no Git. No `hash-object --path`, `diff` or `commit` runs before consent; those are post-consent. Correction of record: iteration 4 dispositioned row 07 as "index read ... keep" after probing it only for submodule entry, and audit #1081 accepted that. Recorded as Shadow Genome Failure Entry #391 (ledger #1084).
 
@@ -454,20 +454,20 @@ Before each invocation a tracked file is edited and touched. Each invocation run
   - Imports are `import type { GitRunner } from './governedCommit'` and `import type { ApprovedFile } from './governedCommitSelection'` (type-only, erased, no runtime cycle). Node `fs`/`path` only.
   - It spells no `-c` (it receives `guard`), so `no-bare-exec` R2_ALLOW keeps `governedCommitSelection.ts: 1` and needs no new entry. Git is called only through the injected runner (no new `no-bare-git` site).
   - Ghost check: imported only by `governedCommitSelection.ts`, which `governedCommit.ts` and `governedCommitFlow.ts` import. `bootstrapServers.ts` imports both, and `src/extension/main.ts:35` imports `bootstrapServers`, so the new module is on the build path. The bundle check (I2 scan) covers it.
-- `FailSafe/extension/src/test/extension/governedCommitManifestMode.realGit.test.ts`, NEW, at most 200 lines. M1-M3 below. It imports nothing from `vscode`, so it runs under plain Mocha and `npm test`.
+- `FailSafe/extension/src/test/extension/governedCommitManifestMode.realGit.test.ts`, NEW, at most 200 lines. M1-M4 below. It imports nothing from `vscode`, so it runs under plain Mocha and `npm test`.
 - `FailSafe/extension/src/test/shared/preConsentAllowlist.ts` (85): LD15 fsmonitor-required rule for `status`/`ls-files`; a new prefix `['config', '--type=bool', '--get', 'core.filemode']`. At most 120 lines.
 - `FailSafe/extension/src/test/extension/governedCommitPublication.flow.realGit.test.ts` (163): F8 cases (g)-(i); the F2 expected-seen filter (see Unit Tests). At most 250 lines.
 - `docs/architecture/integrations/governed-commit-pr.md`, line 136:
   - the anchor `governedCommitSelection.ts:133` (`'--ignore-submodules=all'`) moves to the status line's new number, measured after the edit;
-  - add one sentence, anchored, stating that the cached-mode lookup runs under the same guard and that the approved mode follows `core.filemode` (cached when Git does not trust the executable bit);
+  - add one sentence, anchored, stating that the cached-mode lookup runs under the same guard, and that on every platform the approved mode follows `core.filemode`: cached when Git does not trust the executable bit, otherwise the observed bit (always 100644 on Windows);
   - the line-98 residual list gains the post-consent refusal clause from the limitations.
-- `docs/FEATURE_INDEX.md`: append to the FX885 row: fsmonitor-safe mode lookup; filemode-aware approved mode (`governedCommitManifestMode.realGit.test.ts` M1-M3).
+- `docs/FEATURE_INDEX.md`: append to the FX885 row: fsmonitor-safe mode lookup; filemode-aware approved mode (`governedCommitManifestMode.realGit.test.ts` M1-M4).
 - `docs/SHADOW_GENOME.md`: Failure Entry #391 (added with this plan).
 - Records at implement and seal as in Phases 1-4.
 
 No dependency, no `.github/workflows/**` change, no new allowlist entry in `no-bare-git` or `no-bare-exec`. The mock suites are expected to need no edit:
 - the guarded `ls-files --stage` no longer matches mocks keyed on `args[0] === 'ls-files'` and falls through to their empty catch-all, which yields `100644`, the value those mocks returned anyway;
-- the catch-all `{ code: 0, stdout: '' }` answer to the filemode read keeps the observed bit (LD16).
+- the catch-all `{ code: 0, stdout: '' }` answer to the filemode read keeps the observed bit (LD16). On Windows the mock suites move from the cached branch to the observed bit, which is `100644`, the same value their `ls-files --stage` answers returned.
 If any mock edit proves necessary, it is named per file with line counts in the implement report; no assertion changes. `governedCommitFlow.test.ts` is at 250 lines and may not grow.
 
 ### Unit Tests (red first)
@@ -482,32 +482,37 @@ If any mock edit proves necessary, it is named per file with line counts in the 
   - Setup: `core.filemode=false`, tracked `run.sh` at 100755, content edit, no origin.
   - Assertions: `runGovernedCommitFlow('organize', ['run.sh'], ...)` answered Yes; the prompt names `run.sh ( M, 100755, blob <12 hex>)`; the result is `committed`; the committed `run.sh` entry is `100755`.
   - Red on POSIX hosts at d7877bbc (`noop`, `staged executable mode differs`, branch created). Green on native win32 at d7877bbc (already cached); see the red protocol.
-- **M3, unverifiable filemode (LD16 fail-closed).** Real repository with an edited tracked file. The recording runner answers exactly the filemode read with `{ code: 128, stdout: '', stderr: 'fatal' }`, and in a second pass with `{ code: 0, stdout: 'perhaps
-' }`; every other call goes to real Git. Each pass makes the snapshot refuse `Git file mode could not be verified`, and no `ls-files --stage` or `hash-object` call follows the read in the log. A real invalid value cannot reach this branch, because Git rejects it at the first command (LD16 measurement). M3 also asserts that real `core.filemode=maybe` refuses with `not a verified Git worktree`, to pin the fail-closed outcome. On native win32 the read is skipped by design, so the first part returns early there with a comment; it runs under the red-protocol override and on Linux CI.
+- **M4, filemode trusted through the flow (iteration 6, audit #1085 V1).**
+  - Setup: `core.filemode=true`, then a second pass with it unset; tracked `run.sh` at 100755, content edit, no origin.
+  - Assertions: `runGovernedCommitFlow` answered Yes returns `committed`; the approved mode in the prompt equals the committed entry's mode; on win32 that mode is `100644`, the mode Git stages there.
+  - Red natively on win32 at d7877bbc: the cached branch approves `100755`, Git stages `100644`, and the flow returns `noop` after creating the branch. Green on POSIX at d7877bbc: the observed bit is 0755 and Git stages 100755.
+- **M3, unverifiable filemode (LD16 fail-closed).** Real repository with an edited tracked file. The recording runner answers exactly the filemode read with `{ code: 128, stdout: '', stderr: 'fatal' }`, and in a second pass with `{ code: 0, stdout: 'perhaps' }`; every other call goes to real Git. Each pass makes the snapshot refuse `Git file mode could not be verified`. The log shows the read before any `hash-object`, with no `hash-object` or `ls-files --stage` before or after it (audit #1085 N3). A real invalid value cannot reach this branch, because Git rejects it at the first command (LD16 measurement). M3 also asserts that real `core.filemode=maybe` refuses with `not a verified Git worktree`, to pin the fail-closed outcome. M3 runs natively on every platform (iteration 6).
 - **F8 (g)-(i)** in the flow suite:
   - (g) a pre-consent `ls-files --stage -z -- :(literal)a.md` without `-c core.fsmonitor=false` is a violation;
   - (h) `-c filter.evil.clean= status --porcelain=v1 -z --untracked-files=all --ignore-submodules=all --`, with `evil` named by the run but no fsmonitor pair, is a violation;
   - (i) `[guard] config --type=bool --get core.filemode` is not a violation.
 - **F2:**
-  - the expected-seen filter becomes: `ls-files --stage` iff `process.platform === 'win32'` or the fixture repository reports `core.filemode` false; the filemode read iff not win32;
+  - the expected-seen filter becomes: the filemode read on every platform whenever the run's status listed a path; `ls-files --stage` iff the fixture repository reports `core.filemode` false (true on Windows fixtures by default `git init`, not on Linux);
   - every recorded `status`/`ls-files` call must carry the fsmonitor pair (enforced by the matcher).
 - Behavior preservation (LD17): `governedCommitSelection.test.ts` (including the POSIX observed-bit tests at lines 94 and 127), `governedCommitDiscovery.test.ts` D1-D7, the flow suite F1-F8, and the mock suites `governedCommitFlow.test.ts`, `governedCommitLink.test.ts`, `governedCommitPreEgress.security.test.ts`, `credentialConsumers.test.ts` and `github-token-egress.test.ts` pass unchanged.
 
 Red-first protocol (implement phase, order fixed, results per case in the implement report; deviations reported, not relabelled). Run from `FailSafe/extension` in Git Bash, `npm run compile` before each run:
 
-1. Write M1-M3, the allowlist rule and F8 (g)-(i) against the d7877bbc source. Run `npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitManifestMode.realGit.test.js out/test/extension/governedCommitPublication.flow.realGit.test.js`. Expected:
+1. Write M1-M4, the allowlist rule and F8 (g)-(i) against the d7877bbc source. Run `npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitManifestMode.realGit.test.js out/test/extension/governedCommitPublication.flow.realGit.test.js`. Expected:
    - M1 red (marker, unguarded lookup);
    - M2 green on native win32;
-   - M3: injected passes skipped on native win32 (no read by design); its real `maybe` assertion green;
+   - M3 red natively in its injected passes (no read exists yet); its real `maybe` assertion green;
+   - M4 red natively on win32 (approved `100755`, staged `100644`, `noop` after branch creation);
    - F2 red (the d7877bbc lookup lacks the fsmonitor pair; reported by the new rule);
    - F8 green; (g) and (h) are red against the d7877bbc matcher, shown on a scratch copy only.
 2. Same files under the documented one-process platform override, plain Mocha only, never `vscode-test`. A scratch file outside the repository (never committed), `platform-linux.cjs`, redefines `process.platform` as `linux` from the original descriptor. Run `npx mocha --require <scratch>/platform-linux.cjs --ui tdd --timeout 60000 out/test/extension/governedCommitManifestMode.realGit.test.js`. Expected:
    - M2 red (`noop`, `staged executable mode differs`, the branch created, as in `unit-probe.log`);
    - M3 red in its injected passes (the read does not exist yet, so the snapshot does not refuse); its real `maybe` assertion is green on both;
-   - M1 red (no lookup).
+   - M1 red (no lookup);
+   - M4 green (the override makes d7877bbc use the observed bit, `100644`, which Git stages); M4 is a native-win32 red case.
    This stands in for the Linux host this machine lacks; Linux CI then runs M2/M3 natively after the fix.
 3. LD17 refactor alone (no LD15/LD16 change). Every behavior-preservation suite listed above is green and unchanged, and steps 1-2 give the same red cases with the same failure messages. That is the refactor's behavior-equivalence proof.
-4. LD15 and LD16. Steps 1 and 2 are green (M3 under the override refuses as specified). Then run the full CI Commands.
+4. LD15 and LD16. Steps 1 and 2 are green (M3 refuses as specified natively and under the override; M4 commits `100644` natively on win32). Then run the full CI Commands.
 
 Simplification Test (`/qor-refactor`) for LD17, answered here and re-checked in the implement report:
 1. Removed: one 119-line function mixing five concerns.
@@ -522,7 +527,7 @@ Simplification Test (`/qor-refactor`) for LD17, answered here and re-checked in 
 
 A staged-index refusal comes after `checkout -b` and `git add` (governedCommit.ts:122, 140, 203 on d7877bbc). This is inherent: the #715 verifier compares the staged blob and mode, which exist only after staging. A rollback (switch back, delete the branch, unstage) would itself mutate the operator's repository after a failure, against LD10 and the iteration-1 non-goal ("Deleting or rewriting a remote branch after a refusal, or resetting local commits, index or worktree"). The refusal result carries `branch` and `(inspect index)`.
 
-Disposition: no code change. The minimal fix is LD16, which makes the approved mode equal the staged mode for content-only edits on every filemode setting and removes the reported false refusal. The genuine-race residual is disclosed in the limitations and the contract.
+Disposition: no code change. The minimal fix is LD16, which makes the approved mode equal the staged mode for content-only edits on every filemode setting and platform, and removes the reported false refusals. Audit #1085 N2 accepts leaving the checked-out branch and the staged files (pre-existing #715 behavior). The genuine-race residual is disclosed in the limitations and the contract.
 
 ### Publication boundary (repository is public)
 
@@ -548,7 +553,7 @@ The probe fixture uses `example.invalid`, not a GitHub slug. There is no absolut
 | destination | changed push URL reaches `ls-remote` or push | G15 |
 | no program before consent, submodules (iteration 4) | the pre-consent status loses `--ignore-submodules=all` (or uses `untracked`), letting an initialized submodule's own clean filter run | D6, D7 (marker), F2 and F8 (f) (allowlist) |
 | no program before consent, index readers (iteration 5) | an index-reading pre-consent command (`status`, `ls-files` either form) without `-c core.fsmonitor=false` | M1 (marker, guarded lookup seen), F2 and F8 (g), (h) |
-| approved mode equals staged mode (iteration 5) | approved mode taken from the filesystem bit when Git does not trust it, or an unreadable `core.filemode` accepted | M2, M3 |
+| approved mode equals staged mode (iteration 5, 6) | approved mode taken from the filesystem bit when Git does not trust it, the cached mode when Git does trust it (Windows filemode true/unset), or an unreadable `core.filemode` accepted | M2, M3, M4 |
 
 ## Section 4 Razor declarations
 
@@ -595,6 +600,15 @@ The probe fixture uses `example.invalid`, not a GitHub slug. There is no absolut
 - **Codex P1 4793033562** (`:116`): confirmed (119 lines). Answered by LD17, a behavior-preserving split with the Simplification Test, proved by the unchanged suites and unchanged red cases (protocol step 3).
 - **Codex P2 4793033569** (`:215`): confirmed through the compiled flow under the documented platform override. Answered by LD16, M2 and M3. Partial mutation assessed: no rollback (LD10); the false trigger is removed.
 
+## Audit note dispositions (iteration 5, audit #1085)
+
+- **V1** (blocking): adopted. LD16 now applies on every platform. Git reports `core.filemode` false -> cached mode via the LD15 argv; true or unset -> observed bit (always `100644` on Windows, what Git stages); anything else refuses. New native M4. M3 runs natively. F2's expected-seen filter, probe row 13, the limitation, the post-consent disposition, D1 and the contract sentence are updated. Re-measured here on Git 2.55 Windows (`.failsafe/governance/evidence/issue-723/plan-iter6/filemode-staging-probe.sh` and `.log`): Git stages `100644` with filemode true and unset, and `100755` with false.
+- **N1**: adopted in the limitation (branch-dependent configuration such as `includeIf "onbranch:..."`; refusal after staging, fail-closed).
+- **N2**: adopted. The limitation and the line-98 contract clause state that after a staged-index refusal the new branch stays checked out with the selected files staged; refusal texts are unchanged.
+- **N3**: adopted. LD16 states one read per snapshot in `captureApprovedFiles`, before the first `lstat`. M3 asserts no `hash-object` precedes the read.
+- **N4**: noted. The 200-line target for `governedCommitSelection.ts` is tight. The implement report measures it, and any overrun is named there with the line count and still stays within the 250-line limit.
+- **N5** (tracked symlink present as a regular file under filemode false refuses `Git file mode is untrusted`, where Git would stage 100644), **N6** (the exit-0-empty branch is mock tolerance only, now named in LD16), **N7** (network-share `.git`, `include.path` or `core.hooksPath`: environmental, not program execution): recorded observations, no change.
+
 ## Feature Inventory Touches
 
 | entry_id | operation | test_path | test_descriptor |
@@ -604,7 +618,7 @@ The probe fixture uses `example.invalid`, not a GitHub slug. There is no absolut
 | FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitPublication.flow.realGit.test.ts | the prompt names repository, base ref and SHA, branch and per-file blob; every Git command before Yes is on the pre-consent allowlist, with only the exact blanking -c values for drivers the run named; local history off the base or a direct call without a scope commits locally and pushes nothing |
 | FX885 | MODIFIED | FailSafe/extension/src/test/shared/publicationBaselineIsolation.test.cjs | no production source file or the built bundle names the red-baseline switch, and the production modules import the guard statically; inserting the name into a temp copy of a production file or the bundle makes the scan report it |
 | FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitDiscovery.test.ts | (iteration 4) a selected directory containing an initialized submodule, or the submodule itself, never runs that submodule's own clean filter before consent; the gitlink is excluded and a submodule-only selection refuses |
-| FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitManifestMode.realGit.test.ts | (iteration 5) the pre-consent mode lookup never runs a configured fsmonitor hook; with core.filemode off a content-only edit of a tracked executable is approved and committed as 100755; an unreadable core.filemode refuses before hashing |
+| FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitManifestMode.realGit.test.ts | (iteration 5) the pre-consent mode lookup never runs a configured fsmonitor hook; with core.filemode off a content-only edit of a tracked executable is approved and committed as 100755, and with it on the approved mode equals the committed mode (100644 on Windows); an unreadable core.filemode refuses before hashing |
 | FX1008 | n/a-justified | FailSafe/extension/src/test/extension/governedCommitLink.test.ts | the bound commit (parent, tree, message, tip) is still offered for linking after committed, pushed and pr |
 
 ## Definition of Done
@@ -639,10 +653,10 @@ The probe fixture uses `example.invalid`, not a GitHub slug. There is no absolut
 
 ### Deliverable: fsmonitor-safe mode lookup, filemode-aware mode, Razor split (iteration 5)
 
-- **D1**: before consent, no Git command that reads the index runs without `core.fsmonitor=false`; the approved mode equals what `git add` stages for content-only edits on every `core.filemode` setting; the contract says both.
+- **D1**: before consent, no Git command that reads the index runs without `core.fsmonitor=false`; the approved mode equals what `git add` stages for content-only edits on every `core.filemode` setting and every platform (including Windows with filemode true or unset); the contract says both.
 - **D2**: the LD15 lookup argv; the LD16 read and interpretation; `snapshotExactSelection` and every helper at most 40 lines; `governedCommitSelection.ts` at most 200 lines, `governedCommitSelectionFiles.ts` at most 160; no new `-c` site, dependency or workflow change.
 - **D3**: plan-iter5 gate; ledger PLAN #1084 chained from #1083, then audit, implement and seal entries; Shadow Genome #391; FX885 and `governed-commit-pr.md` with FX1003-resolving anchors; publication boundary as in Phase 5.
-- **D4**: protocol steps 1-4 observed as specified (M1 red on d7877bbc on win32; M2, M3 and M1 red under the override; refactor-only step green on every preservation suite with unchanged red cases; all green after LD15/LD16); full CI Commands green.
+- **D4**: protocol steps 1-4 observed as specified (M1, M3 and M4 red natively on d7877bbc on win32; M1, M2 and M3 red under the override; refactor-only step green on every preservation suite with unchanged red cases; all green after LD15/LD16); full CI Commands green.
 
 ## CI Commands
 
@@ -656,7 +670,7 @@ Run from `FailSafe/extension` unless noted:
 - `node --test src/test/docs/integration-contracts.test.cjs` - FX1003 contract anchors
 - `npm run test:citation-parity` - plan citation structure
 - `npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitDiscovery.test.js out/test/extension/governedCommitPublication.flow.realGit.test.js` - (iteration 4) red-first and green run of D6, D7, F2, F8 under plain Mocha
-- `npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitManifestMode.realGit.test.js out/test/extension/governedCommitPublication.flow.realGit.test.js` - (iteration 5) red-first and green run of M1-M3, F2, F8; plus the one-process `--require <scratch>/platform-linux.cjs` run of the M suite (plain Mocha only, protocol step 2)
+- `npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitManifestMode.realGit.test.js out/test/extension/governedCommitPublication.flow.realGit.test.js` - (iteration 5) red-first and green run of M1-M4, F2, F8; plus the one-process `--require <scratch>/platform-linux.cjs` run of the M suite (plain Mocha only, protocol step 2)
 - `npm test` - extension-host Mocha, including the new real-Git suites
 - `npm run test:ui` - Playwright
 - `npm run governance:ledger-fork` - duplicate entry numbers and Previous Hash forks
