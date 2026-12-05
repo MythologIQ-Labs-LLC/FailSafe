@@ -2,7 +2,7 @@
 
 **change_class**: feature
 **doc_tier**: standard
-**iteration**: 5 (review draft; owner clarification of adversarial audit method; native registration and audit not performed)
+**iteration**: 6 (review draft; self-conducted adversarial findings and remediation; native registration and verdict not performed)
 **Risk Grade**: L3 — external authentication/egress and governance decision routing
 **Current Version**: v6.0.13 (release-track baseline; native tag check required)
 **Target Version**: v6.1.0
@@ -153,6 +153,16 @@ Commands for admitted isolated checkout: `git apply --check <verified-flat-patch
 Native planner must verify all cited source preimages, exact recovered path inventory, every inherited test/citation, architecture registry entry and affected callers. Resolve pending native qualification record location/caller, real host custody, OAuth/refresh race handling and exact permitted source list. Challenge no-overlap honesty, dual independent local authority, late authorization, cross-window credential races, no hidden side effects and retained Qor capabilities. Recheck parent O1–O6, V52–55, V84–95. Conduct the adversarial review against the exact registered plan, challenge each authority boundary and acceptance obligation, record specific findings and evidence, and repeat after remediation. Disclose the reviewer identity and non-independent method. A source-bound review draft is not a native recorded PASS. No audit PASS claimed.
 
 After independently audited admission, implement and substantiate on exact revision, preserve native ledger/evidence, merge only on applicable owner authority and passed gates. Do not advance the tested-against version, qualification pins, release readiness or per-skill retirement on fixture counts. PR-4 and #679 remain separate. Rollback disables the opt-in surface, revokes hosted credential, invalidates window and restores prior route configuration without rewriting prior evidence; never use rollback as a bypass for a denial.
+
+### Adversarial review checkpoint (iteration 5 target; iteration 6 proposed remediation)
+
+Review method: self-conducted adversarial review, not independent, not a recorded native SHIELD verdict. Target plan commit `7cd411c8d1b42bc0490902f5a77011eaceda00f3` blob `fefaf3c971a086969457ff0d53f3fd7482694762`; source base `17453f72d5fd8840083e0a4a91544f048e9f76b6`. Disposition **REMEDIATE for product admission**, three executable reference defects corrected:
+
+- A1 HIGH (LD12/30/34, Q3-04): require local and routed provider workspace, principal and policy digests to match before pair admission, opening/reusing a window, dispatch and publication. Identity and generation remain separately pinned per provider. Mismatch refuses fallback, creates no new window, invalidates existing window; never substitute a different governance context. Six red cases now pass. Production must prove the shared context's trusted derivation, not compare provider-supplied digests.
+- A2 HIGH (LD26, Q3-05): native capabilities probe must assert required operation declarations `capabilities.describe`, `lifecycle.inspect`, `verification.inspect` with SUPPORTED status and bounded unique tool arrays containing the corresponding exact route tool. Missing/malformed/mismatched operations refuse admission, no allowlist expansion. Five red cases now pass.
+- A3 MEDIUM (LD31, Q3-05): validate native status lifecycle phase names, positive safe-integer iteration counts, closed per-phase fields, exact audit PASS/VETO and substantiate/QA PASS/FAIL verdicts, session and plan/audit binding consistency; repo_hardening is advisory, not lifecycle phase. Seven red cases now pass. Status remains diagnostic. Upstream source `add2514ef064ef8921f830ebd5ee3554070a38b9`, host_contract.py blob `31ed870033bfbfddf23b44433f2a18313e823f6a`, runtime/gates.py blob `204bef267a956c7af25f295c8581b6e4b71d7394` 992–1016 and shipped audit/substantiate/qa schema verdict enums. Verify against accepted native artifact before qualification.
+
+Reference artifact `failsafe-668-adversarial-remediation-candidate.zip` SHA256 `e42f6537ca86641b2d8d5952a0e61f562e0317827c7ff54b6ec085c0edb84bca`, 106 manifest entries verified, persistent Library `libfile_1b563b026d188191bf1e3a45b39d423d`. Exact predecessor verified before editing. New suite red 2/20, green 20/20, consolidated 322/322 twice, 77/77 targeted mutants killed (68 inherited rerun +9 new). Revised prior unrealistic native positive fixtures to reflect source. Not product, SDK, installed or native audit evidence. Outstanding admission: concrete production capability callers and trusted scope derivation, exact SDK/distribution, credential root/recovery, composition and actual qualification. No qualified overlap pairs. Retain owner clarification; reviewer availability is not a blocker.
 
 ## 7. Current gate state
 
