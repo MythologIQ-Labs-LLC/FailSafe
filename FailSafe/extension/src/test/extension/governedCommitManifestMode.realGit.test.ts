@@ -132,4 +132,34 @@ suite('#723 approved mode before consent (real Git)', function () {
       if (process.platform === 'win32') assert.equal(run.committed, '100644', setting);
     }
   });
+
+  test('M5: POSIX owner execute bit alone controls approved and committed modes for new and tracked files', async function () {
+    if (process.platform === 'win32') { this.skip(); return; }
+    const modes = [
+      [0o644, '100644'], [0o645, '100644'], [0o654, '100644'], [0o655, '100644'],
+      [0o744, '100755'], [0o745, '100755'], [0o754, '100755'], [0o755, '100755'],
+    ] as const;
+    for (const prior of ['new', 'tracked']) {
+      for (const [diskMode, expected] of modes) {
+        const label = prior + '-' + diskMode.toString(8);
+        const repo = makeRepo(root, 'm5-' + label);
+        mustGit(repo, ['config', 'core.filemode', 'true']);
+        mustGit(repo, ['commit', '--allow-empty', '-qm', 'base']);
+        if (prior === 'tracked') {
+          write(repo, 'run.sh', 'base\n');
+          mustGit(repo, ['add', '--', 'run.sh']);
+          mustGit(repo, ['commit', '-qm', 'tracked']);
+        }
+        write(repo, 'run.sh', 'edited\n');
+        fs.chmodSync(path.join(repo, 'run.sh'), diskMode);
+        assert.equal(fs.statSync(path.join(repo, 'run.sh')).mode & 0o777, diskMode, label);
+        const run = await flowYes(repo, 'run.sh');
+        const state = prior === 'new' ? '??' : ' M';
+        assert.ok(run.prompt.includes(`run.sh (${state}, ${expected}, blob `), label + ': ' + run.prompt);
+        assert.equal(run.result.step, 'committed', label + ': ' + JSON.stringify(run.result));
+        assert.equal(run.committed, expected, label);
+      }
+    }
+  });
+
 });
