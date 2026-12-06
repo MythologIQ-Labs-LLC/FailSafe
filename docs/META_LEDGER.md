@@ -40011,7 +40011,267 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 
 ---
 
-### Entry #1129: RESEARCH BRIEF - #723 governed commit publication scope (exact-base, immutable-SHA, create-only)
+### Entry #1129: RESEARCH BRIEF - #699 SSDF emitter for non-release change classes, recovered onto main
+
+**Timestamp**: 2026-12-03T17:05:00Z
+**Phase**: RESEARCH
+**Author**: Analyst
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Report**: `docs/research-brief-699-ssdf-governance-emit-2026-12-03.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/research.json`
+
+**Content Hash**: `db9e4c96208d54c1a5ddb41311d2806ed182acc9854a4aac225114d3460a747c`
+**Previous Hash**: `cb8e27dbef674430f69635e1fcb69b5878eeaa1113b4d72096c9a0f0a0af3362`
+**Chain Hash (Merkle seal)**: `4c886e5c489e01db3af588e7129aff39dffe6d8f7f5d38e5e67c472f888e0c23`
+
+**Decision**: Research for a fresh #699 cycle on branch fix/699-ssdf-governance-emit. Candidate cdeb4077 is git cherry-pick -x of the sealed source commit 7227df3f onto origin/main ad94b9dd; its three tools/governance files are blob-identical to the source. The sealed line's records (that line's Entries #970-#973, seal #973) are not carried and do not apply: their numbers collide with main's #707 entries and their evidence holds local paths that the owner's #699 decisions keep local. Frozen qor-logic 0.176.1 facts re-verified on this host: pinned SHA-256 of ssdf_tagger.py and version_applicability.py match, the schema accepts governance, the validator lists it as non-release, only the CLI choices list rejects it (negative control exit 2). The #698 stacking dependency is gone (glossary home on main). DRIFT: the sealed design takes the file set from git diff base...HEAD only; a disposable fixture shows the emitter and the frozen CLI both omit staged and untracked changes, so the owner's 2026-11-17 source-binding comment is unanswered; recommended a narrow guard (expected-HEAD pin, refusal of dirty paths outside the governance records substantiation writes). Python tests run locally only; tools/governance/__pycache__ is not ignored. Repository-wide publication_boundary_lint has 698 pre-existing findings on main and the candidate adds none. Branch-local numbering from #1056; draft PR #742 also holds #1056-#1094, so whichever merges second re-chains. Advisory only; delegation to /qor-plan. No source changed in this phase.
+
+---
+
+### Entry #1130: GATE TRIBUNAL - plan-699-ssdf-governance-emit (iteration 1) VETO
+
+**Timestamp**: 2026-12-03T17:23:53Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 1, sha256 631e80657306a566bc6572d613a312c5e5ab557cb95adac6d0da1eb3b142b68c, committed at 38456310)
+**Report**: `.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter1.md` (Content Hash = SHA256, LF-normalized; copy at .agent/staging/AUDIT_REPORT.md)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/audit-iter1.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `5b3369065bba9a08e6a7b44e63ce999ce1bcd213744d2c91a75f9ab82a87ec8d`
+**Previous Hash**: `4c886e5c489e01db3af588e7129aff39dffe6d8f7f5d38e5e67c472f888e0c23`
+**Chain Hash (Merkle seal)**: `88b54f68d1450350f465045c94a8bdf62ee54ec90161d84d326fd9bd26ae1290`
+
+**Decision**: GATE TRIBUNAL VETO for the recovered #699 SSDF emitter plan iteration 1, by a fresh-context independent Judge (solo, codex-plugin shortfall emitted; option_b_required false). Recovery is exact: README, emitter and test blobs are identical at 7227df3f, cdeb4077 and HEAD; cdeb4077 carries the cherry-pick -x trailer on parent ad94b9dd; the 14 recovered tests pass; LD1-LD13 reproduce against main ad94b9dd and installed qor-logic 0.176.1 (pins match; frozen CLI rejects governance, exit 2); the #698 dependency is gone; the frozen package and vendored skills are untouched. The two non-reproducing plan_grep_lint citations (append_epoch_entry.py:23, glossary.md:97) hold their quoted text; all 11 WARNs are false positives. Research is native (no override event); model_family unknown is the ai_provenance env fallback, not a legitimacy defect. Phase 2 source-binding guard kept as justified scope: the owner's 2026-11-17 17:26 comment makes the four source-binding cases a precondition of accepting the plan and the bare recovery fails cases 1-2 (reproduced). Grounds, all plan-text: V1 D3 and the Phase 3 evidence rule are unsatisfiable because docs/META_LEDGER.md is branch-changed and holds 26 pre-existing findings at both base and head (define added-file zero plus per-file count unchanged plus repo-wide equal to main); V2 admissible prefixes .failsafe/governance/ and .qor/ are wider than the seal-commit evidence, admit an uncommitted plan edit, and no case-by-case disposition answers owner case 3 plan and base identity; V3 skip-worktree and assume-unchanged index flags hide modified tracked source from git status, so D1 overclaims; V4 lane facts stale (#742 holds #1056-#1084 at 58a11e2d; the #701 branch already holds a branch-local #1056); V5 Q1 sealed head versus Delivery 6 pushed head conflict (seal commits touch PROCESS_SHADOW_GENOME, which adds RV.1.1 and RV.1.2). Branch files give 0 boundary findings; repo-wide 698 equals main. Branch-local ledger, re-chained at merge. Shadow Genome Failure Entry #383. No plan or source edit, push or GitHub write by the Judge.
+
+---
+
+### Entry #1131: GATE TRIBUNAL - plan-699-ssdf-governance-emit (iteration 2) VETO
+
+**Timestamp**: 2026-12-03T17:36:18Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 2, sha256 e72e3673840f46d4e7c923723e9047beca0505ae51a7ee777dad4be35f3f4c86, committed at f85e435f; supersedes 631e8066)
+**Report**: `.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter2.md` (Content Hash = SHA256, LF-normalized; copy at .agent/staging/AUDIT_REPORT.md)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/audit-iter2.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `ccf0fce8e723801e28282b32f0dfca063c67243cde34ec6da40838decd029756`
+**Previous Hash**: `88b54f68d1450350f465045c94a8bdf62ee54ec90161d84d326fd9bd26ae1290`
+**Chain Hash (Merkle seal)**: `fb2ea1954bb0b920d8d592b45dd4a67d10d8d27c7e86f955fb5634dbaddea837`
+
+**Decision**: GATE TRIBUNAL VETO for the recovered #699 SSDF emitter plan iteration 2, by a fresh-context independent Judge (solo, codex-plugin shortfall emitted). The five iteration 1 grounds are closed on their terms: the three-part Step 4.6.14 rule holds at f85e435f (added files 0; META_LEDGER 26=26, SHADOW_GENOME 4=4; repo-wide 698 equals main); LD12 re-verified on 42410fd3, b0b6c530, fbeeda57, 4f9e5109 and 749099ce (one issue directory, one session directory, four docs files); issue and session pins, plan blob pin and base pin answer owner case 3 and case 4; the iteration 1 skip-worktree and assume-unchanged fixture is refused by the planned git ls-files -v rule; lane facts corrected; pre-seal head, pinned base and pushed head defined and used consistently. LD15 reproduces and file-location loading resists a planted module on sys.path. The guard is still proportionate to the owner's recover-not-rebuild directive, tied to the 17:26 cases. Grounds, both plan-text: V6 the re-chain and pushed-head rules contradict each other when another lane lands first, because merging main puts other lanes' paths into the two-dot pre-seal..pushed diff, and #701 adds a different tools/governance/README.md (merge-tree conflicts in README, .agent/staging/AUDIT_REPORT.md, .qor/session/current, META_LEDGER), so a re-chain is not ledger-only; V7 (A08) spec_from_file_location executes a planted matching-header __pycache__ .pyc under python -I (reproduced: genuine then PLANTED), and the planned .gitignore line hides the plant from the guard. No plan or source edit, push or GitHub write by the Judge. Shadow Genome Failure Entry #384.
+
+---
+
+### Entry #1132: PLAN - plan-699-ssdf-governance-emit (iteration 3)
+
+**Timestamp**: 2026-12-03T17:42:52Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 3, sha256 ada820574a9c447aa9b17ac2cfee5aac5af6b5cbc340bceb4e28358bb6f8e019; supersedes iteration 2 e72e3673, preserved at .failsafe/governance/evidence/issue-699/plan-iter2.md)
+**Answers**: GATE TRIBUNAL VETO Entry #1058, report `.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter2.md`
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/plan-iter3.json` (singleton plan.json is identical; supersedes_plan_sha256 = iteration 2; ai_provenance plan / claude)
+
+**Content Hash**: `ada820574a9c447aa9b17ac2cfee5aac5af6b5cbc340bceb4e28358bb6f8e019`
+**Previous Hash**: `fb2ea1954bb0b920d8d592b45dd4a67d10d8d27c7e86f955fb5634dbaddea837`
+**Chain Hash (Merkle seal)**: `026ca0caa7bdad86430a224a74ae60578c15a993717bfa01af88ba24df3f7bd3`
+
+**Decision**: PLAN iteration 3 for the recovered #699 SSDF emitter, plan text only, answering audit VETO #1058. V6: the first auditor option, fail-closed. If any lane lands on main before #699 merges, #699 merges main, resolves the conflicts (the tools/governance/README.md add/add collision with #701, plus docs/META_LEDGER.md, .agent/staging/AUDIT_REPORT.md and .qor/session/current), treats the README resolution as a source change, and returns through implement and substantiate with a new pre-seal head, new pinned base and fresh Q1 recomputation; the unconditional unchanged claim in Phase 3 step 5 is deleted and the pushed-head definition excludes a post-seal merge of main. V7 (A08): the emitter executes ssdf_source_binding.py from its source bytes through the existing _PinnedSource source-only loader, never spec_from_file_location; a planted-bytecode test writes a matching-header .pyc for the binding module and shows the guard still refuses a pending source file and emits the genuine line; mutant M18 restores spec_from_file_location and is killed by it; LD15 states the bytecode-cache behaviour (Governor reproduction: file-location loading printed PLANTED, source-only loading genuine, a script run ignores its planted .pyc). Notes: N2 case 1 cites M3, M12, M13 (and M18), not M14; N3 ASCII-only [0-9] session pattern with a non-ASCII-digit test value; N4 intent-lock files committed by implement before the pre-seal head; N1 and N5 acknowledged. No guard growth beyond these fixes; Phase 1 byte-exact recovery kept; binding module at most 150 lines, emitter at most 215. Tests 27, mutants M1-M18. No source edit, push or GitHub write.
+
+---
+
+### Entry #1133: GATE TRIBUNAL - plan-699-ssdf-governance-emit (iteration 3) VETO
+
+**Timestamp**: 2026-12-03T17:48:58Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 3, sha256 ada820574a9c447aa9b17ac2cfee5aac5af6b5cbc340bceb4e28358bb6f8e019, committed at 6c47a049; supersedes e72e3673; PLAN #1059)
+**Report**: `.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter3.md` (Content Hash = SHA256, LF-normalized; copy at .agent/staging/AUDIT_REPORT.md)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/audit-iter3.json` (target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `468b29b9dcda563ec25b8aa6c799e08b141f81bf7971a62c3373ab2bde027f75`
+**Previous Hash**: `026ca0caa7bdad86430a224a74ae60578c15a993717bfa01af88ba24df3f7bd3`
+**Chain Hash (Merkle seal)**: `264395cff547e830b3574647be6658463643f17892c2dd7d36a761cf30f6fe9e`
+
+**Decision**: GATE TRIBUNAL VETO for the recovered #699 SSDF emitter plan iteration 3, by a fresh-context independent Judge (solo, codex-plugin shortfall emitted). V6 closed: if any lane lands first, #699 merges main, resolves the four merge-tree conflicts (README add/add with #701 counted as a source change) and re-runs implement and substantiate with a new pre-seal head, pinned base and Q1; the unchanged claim is deleted; lane facts reproduce (main ad94b9dd, #701 2879055c, #742 58a11e2d). V7 closed for the production path: _load_binding executes source bytes through _PinnedSource; the planted-bytecode test is non-vacuous on this host and kills M18. N2-N4 folded in; no guard growth beyond the two fixes; 27 tests, M1-M18. Unregistered binding module: functions, Refusal and get_type_hints work; pickle and dataclass fail, neither used. Ground, plan-text: V8 (infrastructure-mismatch) the claim that no bytecode cache is ever executed for the emitter, used to justify ignoring tools/governance/__pycache__, is false for the test harness: the test modules import the emitter, and an import executes a matching-header planted .pyc (reproduced: 0.176.1, then PLANTED, also with PYTHONDONTWRITEBYTECODE and -B; PYTHONPYCACHEPREFIX to an empty directory gives 0.176.1), so the in-process evidence, including the only killers of M8 and M9, can run against unreviewed bytecode hidden by the new ignore rule. Fix: scope the claim, and run tests and mutants with a fresh PYTHONPYCACHEPREFIX or load the emitter from source in tests. No plan or source edit, push or GitHub write by the Judge. Shadow Genome Failure Entry #385.
+
+---
+
+### Entry #1134: PLAN - plan-699-ssdf-governance-emit (iteration 4)
+
+**Timestamp**: 2026-12-03T17:52:25Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 4, sha256 c1335f078886c397bd94be2d1037d798363f414315fe060afeb8980495def4a7; supersedes iteration 3 ada82057, preserved at .failsafe/governance/evidence/issue-699/plan-iter3.md)
+**Answers**: GATE TRIBUNAL VETO Entry #1060, report `.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter3.md`
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/plan-iter4.json` (singleton plan.json is identical; supersedes_plan_sha256 = iteration 3; ai_provenance plan / claude)
+
+**Content Hash**: `c1335f078886c397bd94be2d1037d798363f414315fe060afeb8980495def4a7`
+**Previous Hash**: `264395cff547e830b3574647be6658463643f17892c2dd7d36a761cf30f6fe9e`
+**Chain Hash (Merkle seal)**: `2dada5cb5ae398622d07dd8d054aefe3cbe9d040f933caa943a69f288c3a1c6c`
+
+**Decision**: PLAN iteration 4 for the recovered #699 SSDF emitter, plan text only, answering audit VETO #1060 ground V8. The bytecode claim is narrowed in the boundaries, LD15 and the .gitignore rationale to what holds: the emitter run as a script and the binding module everywhere never execute a bytecode cache; an import by name does. First auditor option, no guard growth: new LD16 requires every local test, red-run, mutation and seal-replay command to run with PYTHONPYCACHEPREFIX set to a fresh, empty directory created per run in the system temporary directory, never in the repository, recorded path-free in committed summaries (CI Commands, D4, red run, implement record, seal replay, mutation script with a pycache-free copy and a fresh prefix per mutant). Governor checks recorded in LD16: cache_from_source resolves under the prefix, children inherit it, python -I ignores it while -X pycache_prefix is honoured, so no top-level command and no emitter child uses -I or -E. Hosted CI starts from a fresh checkout with no tracked .pyc, so no workflow change is needed or proposed. Auditor note N1 recorded as an implementation obligation (_run looks up the emitter's _git at call time so mock.patch.object(E, "_git") reaches the binding checks); N2 folded into the planted-bytecode test (control not registered in sys.modules). Budgets, 27 tests and mutants M1-M18 unchanged. No source edit, push or GitHub write.
+
+---
+
+### Entry #1135: PLAN - plan-699-ssdf-governance-emit (iteration 5)
+
+**Timestamp**: 2026-12-03T17:55:48Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31; supersedes iteration 4 c1335f07, preserved at .failsafe/governance/evidence/issue-699/plan-iter4.md; iteration 4 amended before audit)
+**Answers**: Coordinator decision to keep python -I (iteration 4 had forbidden -I and -E); still answers GATE TRIBUNAL VETO Entry #1060 V8
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/plan-iter5.json` (singleton plan.json is identical; supersedes_plan_sha256 = iteration 4; ai_provenance plan / claude)
+
+**Content Hash**: `2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31`
+**Previous Hash**: `2dada5cb5ae398622d07dd8d054aefe3cbe9d040f933caa943a69f288c3a1c6c`
+**Chain Hash (Merkle seal)**: `c6ae38d1e2677d1338ba3995091023d4789680a78b08b540f33e083e066a4359`
+
+**Decision**: PLAN iteration 5 for the recovered #699 SSDF emitter, plan text only. Iteration 4 forbade -I and -E because python -I ignores PYTHONPYCACHEPREFIX; that would have dropped the LD15 safe_path protection against planted modules on sys.path. Iteration 5 keeps -I and switches LD16 to one mechanism: -X pycache_prefix=<fresh mktemp directory outside the repository> on every local test, red-run, mutation and seal-replay command line, never the environment variable. The seal-time emitter run is python -I -X pycache_prefix=...; unittest and the mutation script use the same -X form. -X options are not inherited, so a Phase 1 fixture helper _xprefix() passes -X pycache_prefix=<sys.pycache_prefix> explicitly into every emitter child argv, and the mutation script passes its own fresh directory per mutant child. Recovered emitter children do not gain -I, which would ignore PYTHONPATH and make the recovered shadow-package test unable to fail on that path. The planted-bytecode test stays non-vacuous: cache_from_source resolves inside the prefix and the child receives the same prefix, so under M18 the child looks up exactly the planted path. Governor checks: -X honoured under -I; PYTHONPYCACHEPREFIX ignored under -I; a plain child does not inherit -X, an explicit -X child does. The -I/-E prohibition is removed. No other change; budgets, 27 tests and M1-M18 unchanged. No source edit, push or GitHub write.
+
+---
+
+### Entry #1136: GATE TRIBUNAL - plan-699-ssdf-governance-emit (iteration 5) PASS
+
+**Timestamp**: 2026-12-03T18:00:28Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31, committed at f94f3e7b; supersedes iteration 4 c1335f07, which was superseded before audit; PLAN #1062)
+**Report**: `.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter5.md` (Content Hash = SHA256, LF-normalized; copy at .agent/staging/AUDIT_REPORT.md)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/audit-iter4.json` (fourth audit of the session; target_content_hash = plan sha256; singleton audit.json is identical)
+
+**Content Hash**: `4eddea530ac618cb782b58fa71614d142944bec0ab0fe5875919c350241825f8`
+**Previous Hash**: `c6ae38d1e2677d1338ba3995091023d4789680a78b08b540f33e083e066a4359`
+**Chain Hash (Merkle seal)**: `ba077df88bf680decd0e97460ab6ab0c8745b249474b30bfa0bea96d85fba118`
+
+**Decision**: GATE TRIBUNAL PASS for the recovered #699 SSDF emitter plan iteration 5, by a fresh-context independent Judge (solo, codex-plugin shortfall emitted). V8 closed: the no-bytecode claim is narrowed to the emitter run as a script and the binding module everywhere, and LD16 redirects the cache with -X pycache_prefix=<fresh mktemp directory> for every local test, red-run, mutation and seal-replay command, passed to every emitter child through _xprefix(); the seal-time run keeps python -I. Judge probes on this host: -I with -X keeps safe_path True and sets the prefix; a matching-header .pyc planted at cache_from_source under the prefix is executed by a child given the parent's prefix (PLANTED) and not by an unprefixed child (genuine), so the planted-bytecode test stays non-vacuous and kills M18; under the prefix the unittest parent, both test modules, the emitter imported in-process and the mutation copies (no __pycache__, fresh prefix per mutant) read no bytecode beside the repository sources; omitting -I in test children opens no gap that reaches the -I production line (sourceless .pyc in tools/governance is not gitignored, so it is visible and refused); under Git Bash MSYS converts the mktemp path to a Windows path for the child. V1-V7 stay closed (boundary rule b: META_LEDGER 26/26, SHADOW_GENOME 4/4; merge-tree against #701 at 8b16b9a8 gives the same four conflicts). No guard growth since iteration 3; 27 tests, M1-M18. Notes: an empty -X pycache_prefix value silently disables the redirect, so the recorded prefix basename must be checked; run LD16 commands from Git Bash; standing Step 7.4 adoption stays the owner's decision. Next: /qor-implement. No plan or source edit, push or GitHub write by the Judge.
+
+---
+
+### Entry #1137: IMPLEMENT - plan-699-ssdf-governance-emit (iteration 5); not sealed
+
+**Timestamp**: 2026-12-03T19:26:12Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31; GATE TRIBUNAL PASS #1063)
+**Report**: `.failsafe/governance/evidence/issue-699/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/implement.json` (identical to implement-iter1.json; ai_provenance implement / claude)
+
+**Content Hash**: `656bfebafae5bc7a3f2d6ee29e6ede9a6fdb28c0dfd7042d967d5daed835e0d8`
+**Previous Hash**: `ba077df88bf680decd0e97460ab6ab0c8745b249474b30bfa0bea96d85fba118`
+**Chain Hash (Merkle seal)**: `665b7362cc644f827bcbcdff369072a59395e299555a55184a049f3278606fd8`
+
+**Decision**: IMPLEMENT record for the recovered #699 SSDF emitter, plan iteration 5. Source commit 688a9417: new tools/governance/ssdf_source_binding.py (stdlib only, no dataclass: head, base and committed-plan pins, admissible pending records, skip-worktree and assume-unchanged refusal), executed by the emitter from its source bytes through _PinnedSource; six required pin arguments; _git looked up at call time; planned check order. Emitter 204/215 lines, binding 113/150, tests 243/245 and 224/240; functions at most 27 lines, nesting at most 3. Every Python run used a fresh, empty -X pycache_prefix (LD16), basenames recorded. 14 recovered tests green at baseline; the 13 new Phase 2 tests red before the guard; 27 pass, none skipped. Mutants M1-M18 all killed by their named killers. Deviations disclosed in the report: the staged-rename test also renames a source into the admissible set, because -z status records print the destination first and M10 otherwise survived; positive controls added; Phase 1 fixture helpers; shared _exec_source; publication census recounted to 80 and 17 of 112 for the new Tier 5 row (eb11d4d5, 58a5fe7a). Intent lock committed in eb11d4d5 before the pre-seal head. test:node failure set equals main's (5); vscode-test 4 failing, a subset of main's 5; compile and lint exit 0; boundary rule (a) 0, (b) 26/26 and 4/4, (c) 698 = main, exit 1 pre-existing. origin/main still ad94b9dd. Not a seal, push or merge.
+
+---
+
+### Entry #1138: IMPLEMENTATION ADDENDUM - plan-699-ssdf-governance-emit (iteration 5); not sealed
+
+**Timestamp**: 2026-12-03T19:48:56Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31; GATE TRIBUNAL PASS #1063; amends IMPLEMENT #1064)
+**Answers**: SUBSTANTIATE VETO at pre-seal head 4b382a24 (independent Judge, nothing written by the Judge); Shadow Genome Failure Entry #386
+**Report**: `.failsafe/governance/evidence/issue-699/IMPLEMENTATION-addendum.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/implement-iter2.json` (singleton implement.json is identical; ai_provenance implement / claude)
+
+**Content Hash**: `f501cba66d63c66b45fcc8d4ad725b5fdac1dde568c0a0363d63fbc60d3f4477`
+**Previous Hash**: `665b7362cc644f827bcbcdff369072a59395e299555a55184a049f3278606fd8`
+**Chain Hash (Merkle seal)**: `9ae8a02152f109a8f92bb27907cb593466ae717b011d5e415da97d9cf0e2922f`
+
+**Decision**: IMPLEMENTATION ADDENDUM for the recovered #699 SSDF emitter. The seal Judge vetoed 4b382a24 on one ground: test_ssdf_governance_emit_state.py line 163 held the literal U+0662 character, while plan iteration 5 and audit iteration 3 N3 require a backslash-u escape so the module stays ASCII, and the IMPLEMENT record did not disclose the difference. Root cause: the file-writing tool decodes a backslash-u escape into the literal character, and no byte-level check ran. Commit b280bb01 writes the escape (runtime value unchanged; blob 678c34ff, sha256 73871708...b9e2); grep for non-ASCII bytes finds nothing in the five #699 Python files. Re-runs under LD16: both test modules 27/27, none skipped (prefix tmp.y37PAMJPPG, empty at start); mutants M1-M18 all killed by their named killers at b280bb01 (prefix tmp.ODMkhJfgjB). Deviation 7 added in the addendum; deviations 1-6 stand. Shadow Genome #386 records the pattern: check audit-closed code forms against the committed bytes at implement time. IMPLEMENTATION.md (#1064) is unchanged. origin/main still ad94b9dd. Not a seal, push or merge.
+
+---
+
+### Entry #1139: SESSION SEAL - plan-699-ssdf-governance-emit (iteration 5); sealed head e4d514e4
+
+**Timestamp**: 2026-12-03T20:04:30Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise)
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31; GATE TRIBUNAL PASS #1063; IMPLEMENT #1064; IMPLEMENTATION ADDENDUM #1065)
+**Sealed head**: e4d514e409642811b22298eabb83ae4460eea65c (pre-seal head; pinned base ad94b9dd5ee299eb05659f19a678dacb918e5ea9)
+**Report**: `.failsafe/governance/evidence/issue-699/SUBSTANTIATE.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/substantiate.json` (ai_provenance substantiate / claude)
+**SSDF Practices**: PS.2.1
+**Spec Corpus Hash**: none (no spec deltas declared)
+
+**Content Hash**: `c1cec0880a9c9cf2a166fceff8d422a81e30443b69aeb175f10c8e44a4866195`
+**Previous Hash**: `9ae8a02152f109a8f92bb27907cb593466ae717b011d5e415da97d9cf0e2922f`
+**Chain Hash (Merkle seal)**: `d1dc5a7608797b681c7fe40ff59b02b9bbebe1bb0852358470f91cc8f607aef7`
+
+**Decision**: SESSION SEAL of the recovered #699 SSDF emitter for non-release change classes, by a fresh-context independent Judge that authored none of the research, plan, audits, code, tests or implementation records. Second substantiation: the first, at 4b382a24, was a VETO on one ground (the U+0662 test value written as a literal character instead of the backslash-u escape the plan and audit iteration 3 N3 require); b280bb01 restores the escape and the five #699 Python files are ASCII on the committed blobs. Phase 1 cdeb4077 is byte-exact to 7227df3f (three blobs identical, cherry-pick -x trailer). Phase 2 is limited to plan scope: emitter 204/215, binding 113/150, tests 243/245 and 224/240; _load_binding runs the binding source through _PinnedSource, no spec_from_file_location, no sys.modules registration, no dataclass; _run looks up _git at call time. Under LD16 (fresh, empty -X pycache_prefix per run, basenames in the report) 27/27 tests pass with none skipped at e4d514e4, the 13 Phase 2 tests are red against the pre-guard emitter, and M1-M18 are all killed by their named killers, M10 and M18 included. Deviations 1-7 accepted. Step 7.4 used the emitter, because the frozen ssdf_tagger CLI rejects the governance class (negative control exit 2): python -I -X pycache_prefix with --expect-head e4d514e4 --expect-base ad94b9dd and the audited plan sha256 printed PS.2.1, equal to the independent Q1 recomputation with frozen compute_tags over the 72 files of ad94b9dd...e4d514e4. Sealed-line seal #973 does not apply. test:node failure set at the head (2) is a strict subset of main's (3); the #707 tar failures do not reproduce under the native Windows PATH, and the two bicameral install-handler failures are present on main. Boundary rule: added files 0, META_LEDGER 26/26, SHADOW_GENOME 4/4, repository-wide 698 = main, rc 1 pre-existing. Identifier and path scan of all 16 commits: 0. Intent lock VERIFIED; verify-ledger post-anchor clean; ledger-fork rc 0. origin/main still ad94b9dd. Not merged, released or tagged.
+
+---
+
+### Entry #1140: IMPLEMENT (merge of main 7312c2a9) - plan-699-ssdf-governance-emit (iteration 5); not sealed
+
+**Timestamp**: 2026-12-04T01:58:00Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31; GATE TRIBUNAL PASS #1136; plan Phase 3 step 5 (iii))
+**Merge**: 345e337aac631255c093c8d7cc54e5270bbb65ae (first parent 66396ba5; main 7312c2a93910d472d11bf2719186cb75670e36c8 = new pinned base)
+**Report**: `.failsafe/governance/evidence/issue-699/IMPLEMENTATION-merge.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/implement-iter3.json` (singleton implement.json is identical; ai_provenance implement / claude)
+
+**Content Hash**: `8357e6ea5debc1c05eb2a9c2bc6183cf97551aa2a163836684bfce0a9a0238c1`
+**Previous Hash**: `d1dc5a7608797b681c7fe40ff59b02b9bbebe1bb0852358470f91cc8f607aef7`
+**Chain Hash (Merkle seal)**: `09c573fa49b868ba216e3ac9762da84b49a987158c82227b5ac218584c510da1`
+
+**Decision**: IMPLEMENT record for the merge of main 7312c2a9 (#736, then #742) into the #699 branch, per plan Phase 3 step 5 (iii). Merge 345e337a keeps 66396ba5 as first parent; conflicts were governance records only, no source, test or workflow file; the tools/governance/README.md collision with #701 did not arise because #701 is not on main. Ledger re-chained per step 4: main's META_LEDGER and SHADOW_GENOME are byte prefixes, branch entries #1056-#1066 are now #1129-#1139 from main's #1128 seal and Failure Entries #383-#386 are now #415-#418 (LEDGER-RECHAIN.md, rechain699.py). AUDIT_REPORT.md and the session pointer hold this cycle's values. #699 source, tests, plan and mutation script are byte-identical to 66396ba5. Intent lock re-captured at 345e337a (plan and audit hashes unchanged), committed in 10143b79, VERIFIED. Re-runs under LD16 on the merged tree: both test modules 27/27, none skipped (prefix tmp.3Ckgy1aHvY); mutants M1-M18 all killed by their named killers (prefix tmp.dOdHy9Y1uF). At 345e337a: verify-ledger post-anchor clean, ledger-fork rc 0, governance-health 8/8, citation-parity rc 0, verdict_reconcile 0, compile 0, test:node 1610 tests 0 fail 38 skipped; emitter with the six pins and provisional Q1 over 7312c2a9...345e337a (82 files) both PS.2.1; boundary 724 = main, added files 0. No deviation. The seal #1139 does not carry over. Not a seal, push or merge.
+
+---
+
+### Entry #1141: SESSION SEAL - plan-699-ssdf-governance-emit (iteration 5), merge of main 7312c2a9; sealed head 97fa2d4b
+
+**Timestamp**: 2026-12-04T02:08:05Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-03T1705-beec03`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise)
+**Target**: `.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31; GATE TRIBUNAL PASS #1136; IMPLEMENT #1137; IMPLEMENTATION ADDENDUM #1138; IMPLEMENT (merge) #1140; plan Phase 3 step 5 (iii))
+**Sealed head**: 97fa2d4bf2955def413cb1dcdfc255933c0f7c25 (pre-seal head; pinned base 7312c2a93910d472d11bf2719186cb75670e36c8)
+**Report**: `.failsafe/governance/evidence/issue-699/SUBSTANTIATE-merge.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1705-beec03/substantiate-iter2.json` (singleton substantiate.json is identical; ai_provenance substantiate / claude)
+**SSDF Practices**: PS.2.1
+**Spec Corpus Hash**: none (no spec deltas declared)
+
+**Content Hash**: `302730921d8f2e80785ac704efd6e61cc693104b4d08137090723d5f14e27f55`
+**Previous Hash**: `09c573fa49b868ba216e3ac9762da84b49a987158c82227b5ac218584c510da1`
+**Chain Hash (Merkle seal)**: `2afb93658b6825ca50b0859ae3b7f324b0c56d37897560858c3ab4e2983faca7`
+
+**Decision**: SESSION SEAL of the #699 SSDF emitter after the merge of main 7312c2a9 (#736, then #742), by a fresh-context independent Judge that authored none of the research, plan, audits, code, tests, merge, re-chain or implementation records. Merge 345e337a is a true merge (first parent 66396ba5, second 7312c2a9); replaying it with merge-tree conflicts only in six governance records, and the committed tree differs from the automatic merge only there plus LEDGER-RECHAIN.md and rechain699.py. Main's META_LEDGER and SHADOW_GENOME are exact byte prefixes. The Judge recomputed #1129-#1140 with chain_hash from main's #1128 seal: all links and chains match, the 11 re-chain rows equal LEDGER-RECHAIN.md, content hashes are unchanged and masked texts identical; Failure Entries #415-#418 carry 4 remapped Entry citations (+73), bare cross-lane numbers correctly untouched; status documents carry 26 remapped lane citations (23 GOVERNANCE_INDEX, 3 SYSTEM_STATE) and nothing from main was dropped (each dropped lane clause is verbatim in main's line). #699 source, tests, plan and mutation script are byte-identical to 66396ba5. Under LD16 at 97fa2d4b: 27/27 tests, none skipped (prefix tmp.FBZSu2KqlE); M1-M18 all killed by their named killers (prefix tmp.DpSeB51PlT). compile 0, citation-parity 0, test:node 1610 tests 0 fail 38 skipped. Step 7.4 used the emitter, because the frozen ssdf_tagger CLI rejects the governance class (negative control exit 2): python -I -X pycache_prefix with --expect-head 97fa2d4b --expect-base 7312c2a9 and the audited plan sha256 printed PS.2.1, equal to the independent Q1 recomputation with frozen compute_tags over the 86 files of 7312c2a9...97fa2d4b. Seal #973 does not apply; seal #1139 does not carry over. Boundary rule: added files 79 with 0 findings, every modified file at main's count (META_LEDGER 28, SHADOW_GENOME 5, SYSTEM_STATE 4), repository-wide 724 = main, rc 1 pre-existing. Identifier and path scan of the branch content and all 20 branch commit messages: 0. Intent lock VERIFIED; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health 8/8; verdict_reconcile 0. origin/main still 7312c2a9. Not merged, released or tagged.
+
+---
+
+### Entry #1142: RESEARCH BRIEF - #723 governed commit publication scope (exact-base, immutable-SHA, create-only)
 
 **Timestamp**: 2026-12-03T16:54:23Z
 **Phase**: RESEARCH
@@ -40023,14 +40283,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Gate**: `.qor/gates/2026-12-03T1651-b6fe26/research.json`
 
 **Content Hash**: `753c38174b1eec261908596765774b095fa33fcbdbd56a2bfddaf8254913054f`
-**Previous Hash**: `cb8e27dbef674430f69635e1fcb69b5878eeaa1113b4d72096c9a0f0a0af3362`
-**Chain Hash (Merkle seal)**: `7307e2413c7af3aeb6821ff8ca366bc52860e85757d6848725623732e780dc15`
+**Previous Hash**: `2afb93658b6825ca50b0859ae3b7f324b0c56d37897560858c3ab4e2983faca7`
+**Chain Hash (Merkle seal)**: `f898e25d7bca54b46f38b6d06c67dca762322a2512fd1ad46f04c630481e3698`
 
 **Decision**: The owner's 2026-11-25 publication-scope falsifier holds at the exact head: consent and #716 binding cover the last commit, while push -u origin <branch> (governedCommit.ts:287) publishes the branch, including a reused existing branch (142-148) and unpublished ancestors of HEAD. Reproduced on Git 2.55.0.windows.3 with a disposable local bare remote, no network. The 2026-11-29 candidate primitives reproduce: create-only empty lease rejects an existing branch and creates a new one; mirror config fails closed; --no-follow-tags overrides push.followTags; --no-replace-objects reads the real parent. The owner's archive was not available; nothing was imported from it. commitPushOpenPr is exported and approvedFiles optional, so the guard must live in it. Merge with origin/main is conflict-free; this cycle's branch-local entries re-chain after the merge per LEDGER-RECHAIN-R2.md. Scope: resolves the #715 publication-scope gap only; #476 stays open (verified SHIELD publisher unwired); #719 is a closed superseded PR. Shadow Genome Failure Entry #337 (branch-local). Advisory; no source change, push or GitHub write.
 
 ---
 
-### Entry #1130: PLAN - plan-723-publication-scope (iteration 1)
+### Entry #1143: PLAN - plan-723-publication-scope (iteration 1)
 
 **Timestamp**: 2026-12-03T17:01:19Z
 **Phase**: PLAN
@@ -40043,14 +40303,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Gate**: `.qor/gates/2026-12-03T1651-b6fe26/plan.json` (plan-iter1.json)
 
 **Content Hash**: `5386a2f5100ec21b7cc584963cfbf2199c417cd53f1871d207c1ffb3cd47a472`
-**Previous Hash**: `7307e2413c7af3aeb6821ff8ca366bc52860e85757d6848725623732e780dc15`
-**Chain Hash (Merkle seal)**: `a1c5934ba20b7c0b55cc329e09707bd8772117f752344d17eaa55a9de1b1a432`
+**Previous Hash**: `f898e25d7bca54b46f38b6d06c67dca762322a2512fd1ad46f04c630481e3698`
+**Chain Hash (Merkle seal)**: `811782ce105ecab4b87f16ecb671c98cb232f4d222dc000484e8bfe2dd069323`
 
 **Decision**: Encode the owner's 2026-11-29 exact-base, immutable-SHA, create-only publication design inside commitPushOpenPr (new governedCommitPublication.ts), so no direct caller can push without an approved PublicationScope and file manifest. Consent names repository, base ref and full SHA (local tracking ref, verified by ls-remote only after consent; no fetch), new branch and per-file blob; nothing leaves the machine before Yes. Publish only a single-parent commit whose parent is the approved base and whose NUL-framed base-relative paths equal the approved set, read with --no-replace-objects, by SHA with an empty-lease create-only push, no tags, no submodules; destination verified before the remote read, before push and before the PR; checkout fallback removed; refusals keep work local. Tests: L0 leak reproduction plus G1-G15 real-Git guard cases and F1-F7 real-Git flow cases. Section 4: new module within limits; governedCommit.ts reduced 407 to at most 365, commitPushOpenPr 227 to at most 185 (pre-existing, disclosed). Reconciliation: merge origin/main after audit PASS, re-chain branch-local entries per LEDGER-RECHAIN-R2.md, local gate, one push, exact-head CI, codex review, seal. Owner items not inferred: O1 single-parent policy acceptance (merge admission), O2 pre-existing holds (owner GO, installed host, #705), O3 #715 closure. #476 stays open; #719 is a closed PR. Next: independent /qor-audit. No source edit, push or GitHub write.
 
 ---
 
-### Entry #1131: GATE TRIBUNAL - plan-723-publication-scope (iteration 1) VETO
+### Entry #1144: GATE TRIBUNAL - plan-723-publication-scope (iteration 1) VETO
 
 **Timestamp**: 2026-12-03T17:14:16Z
 **Phase**: AUDIT
@@ -40064,14 +40324,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Gate**: `.qor/gates/2026-12-03T1651-b6fe26/audit.json` (audit-iter1.json, human_oversight veto)
 
 **Content Hash**: `8deaa602471746f8ed3b22f0237d79fe68a0b79e450d29137434edb43f683a54`
-**Previous Hash**: `a1c5934ba20b7c0b55cc329e09707bd8772117f752344d17eaa55a9de1b1a432`
-**Chain Hash (Merkle seal)**: `5144716d28224c81ed7292647e373bcfed3a0950227db195aea810e630e187f2`
+**Previous Hash**: `811782ce105ecab4b87f16ecb671c98cb232f4d222dc000484e8bfe2dd069323`
+**Chain Hash (Merkle seal)**: `e2bf15732f4da8a8252029e0947fde9737a6230c3cde3060e050288bb2633ab5`
 
 **Decision**: VETO by a fresh-context independent Judge (Option B; audit_risk_score option_b_required). The guard design stands: on Git 2.55.0.windows.3 with disposable local bare remotes and no network, the 1ce100c4 sequence leaks an unapproved path in both variants (fresh branch inheriting an unpublished commit; existing local branch reused by checkout fallback), and the raw single-parent check refuses both; the empty-lease create-only push refuses an existing remote branch and reports up to date without overwrite for a same-SHA creator. Replace refs, GIT_REPLACE_REF_BASE, grafts, shallow clones, mirror, push.followTags, push.default=matching, remote.origin.push globs, submodule.recurse, useForceIfIncludes, multiple URLs, pushInsteadOf, mode-only changes, renames, gitlinks under ignore=all, empty and two-parent commits all behave as LD2-LD6 require. Grounds (plan text): V1 test-failure, D4 red-first claim unsatisfiable (stub undefined; G8 asserts only zero tags and passes on a no-op push; G14 cannot pass on a no-op stub); V2 coverage-gap, F2 checks a fetch/ls-remote/push denylist and would miss remote show, set-head --auto or fetch-pack before consent, so it must assert an LD7 allowlist; V3 infrastructure-mismatch, Affected Files omits governedCommitDiscovery.test.ts:170 (end-anchored prompt regex broken by LD8) and the FX1003 anchors github-checks.md:12 (governedCommit.ts:309) and INTEGRATION_PORTFOLIO.md:197 (governedCommit.ts:293) that Phase 2 moves, and the merge at the branch head conflicts in .qor/session/current, GOVERNANCE_INDEX.md, META_LEDGER.md and SHADOW_GENOME.md, not conflict-free; V4 razor-overage, runGovernedCommitFlow (46 lines) gains logic with no target or exclusion, and new and over-limit test files carry no size bound (#703 precedent). The governedCommit.ts 407->365 and commitPushOpenPr 227->185 exclusion is accepted as a disclosed reduction. Notes: the cited 2026-12-03 owner directive is unrecorded (O1 stays open); issue closure is correctly fenced (#715 conditional, #476 open, #719 a closed PR, no closing keywords in the PR body); ls-remote suffix matching lets a remote writer block publication (fail-closed); transport config (remote.vcs, sshCommand, hooks, helpers) is the disclosed same-principal residual. Lints WARN-only as recorded; verify-ledger post-anchor clean; ledger-fork rc 0; FX1003 91/91. Shadow Genome Failure Entry #338 (branch-local). Next: Governor amends the plan and re-runs /qor-audit. No source or plan edit, push or GitHub write.
 
 ---
 
-### Entry #1132: PLAN - plan-723-publication-scope (iteration 2)
+### Entry #1145: PLAN - plan-723-publication-scope (iteration 2)
 
 **Timestamp**: 2026-12-03T17:21:40Z
 **Phase**: PLAN
@@ -40083,14 +40343,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Gate**: `.qor/gates/2026-12-03T1651-b6fe26/plan.json` (plan-iter2.json)
 
 **Content Hash**: `b16722aea2d10a0e9e26cfa7079bbae2ca285023ea5e5007913dcba72ec910b5`
-**Previous Hash**: `5144716d28224c81ed7292647e373bcfed3a0950227db195aea810e630e187f2`
-**Chain Hash (Merkle seal)**: `513e85840bd951eb61547e98fc7d9224d681a05f96e98d4182a98a9ea1580db2`
+**Previous Hash**: `e2bf15732f4da8a8252029e0947fde9737a6230c3cde3060e050288bb2633ab5`
+**Chain Hash (Merkle seal)**: `1ec9fd90b0d4219162fd659846d5a38f76096feae3a21706bdef05252d5adb6a`
 
 **Decision**: Plan-text amendment; LD1-LD12 stand. V1: the red baseline is defined per export (four checks return ok with no Git command; pushCreateOnly is the 1ce100c4 branch-name push -u), selected by FAILSAFE_PUBLICATION_BASELINE=1 through guardUnderTest(), with an expected red/green row per case: red L0, G1-G8, G10, G11, G13, G15, G16; green G9, G12 (Git refuses --mirror with refspecs for both), G14. G8 also asserts the remote branch equals the SHA; G5 uses a base-SHA competitor so the baseline overwrite is observable (probe on Git 2.55.0.windows.3). V2: F2 is an allowlist of every pre-consent Git argv (named discovery and snapshot commands plus the LD7 commands), with the denylist kept for the No path. V3: governedCommitDiscovery.test.ts:170, governedCommitSelection.test.ts, github-checks.md:12 and INTEGRATION_PORTFOLIO.md:197 added with their updates; the conflict-free claim is replaced by the measured record conflicts at d0e1501e (.agent/staging/AUDIT_REPORT.md, .qor/session/current, GOVERNANCE_INDEX.md, META_LEDGER.md, SHADOW_GENOME.md) and a resolution rule each. V4: runGovernedCommitFlow 46 to at most 40; new test files at most 250 (guard suite split in two); over-250 test files 455, 428, 425, 351, 285 do not grow, or a named exception. N1: the 2026-12-03 directive is the owner's chat instruction to this session and does not answer O1, O2 or O3. N3: LD5 compares full ref names, decoys discarded, G16 added. N4-N6 dispositioned. Next: /qor-audit iteration 2. No source edit, push or GitHub write.
 
 ---
 
-### Entry #1133: GATE TRIBUNAL - plan-723-publication-scope (iteration 2) VETO
+### Entry #1146: GATE TRIBUNAL - plan-723-publication-scope (iteration 2) VETO
 
 **Timestamp**: 2026-12-03T17:27:11Z
 **Phase**: AUDIT
@@ -40104,14 +40364,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Gate**: `.qor/gates/2026-12-03T1651-b6fe26/audit.json` (audit-iter2.json, human_oversight veto)
 
 **Content Hash**: `67b35f3e8fd3da9cbcfb7e8fbc104d752da6107daba836a1d3ce06d4d227f7fa`
-**Previous Hash**: `513e85840bd951eb61547e98fc7d9224d681a05f96e98d4182a98a9ea1580db2`
-**Chain Hash (Merkle seal)**: `3a3c4f9f01967d76318f7091984545dcd73f51a0cf2fa047ba1155fea60ce011`
+**Previous Hash**: `1ec9fd90b0d4219162fd659846d5a38f76096feae3a21706bdef05252d5adb6a`
+**Chain Hash (Merkle seal)**: `11cff965e2eb0a2b57252fd4feb2ed200171f761ed451d99570fb13fc1291ac3`
 
 **Decision**: VETO by a fresh-context independent Judge (Option B). Iteration 2 closes #978 V1-V4 and the closures reproduce: real-Git re-probe of the 1ce100c4 push versus the LD4 push gives baseline red for G3 (moved tip published), G5 (competing base-SHA branch fast-forwarded) and G8 (annotated tag published), G12 fail-closed on both, module green on all four, matching the plan table; merge-tree at eb7325e6 conflicts in exactly the five record files the plan lists (main AUDIT_REPORT.md equals issue-682/AUDIT-PLAN-iter2.md); test sizes and runGovernedCommitFlow 46 re-measure; LD5 full-name compare matches observed ls-remote tail matching (G16); LD1-LD12 otherwise unchanged; O1-O3 fenced and the chat directive does not answer them. Grounds: V1 coverage-gap, the new FAILSAFE_PUBLICATION_BASELINE / guardUnderTest / baselineGuard switch, which replaces the guard with the old branch-name push, has no stated restriction to src/test and no test that production source or dist/extension/main.js never references it (structurally unreachable today: VSIX ships the esbuild bundle and excludes src and out); V2 coverage-gap, the F2 allowlist strips -c core.fsmonitor and filter.<driver>.(clean|process|required) with any value, so a pre-consent program-running value would pass; only the blanking values (fsmonitor=false, clean= and process= empty, required=false) for run-named drivers may be stripped; the blanking options themselves are acceptable before consent. Notes: G16(a) needs update-ref -d in the bare remote (receive.denyDeleteCurrent); name the process-local baseline command. Lints rc 0 (ci_coverage semgrep WARN); verify-ledger post-anchor clean. Shadow Genome Failure Entry #339 (branch-local). Next: Governor amends the plan and re-runs /qor-audit. No source or plan edit, push or GitHub write.
 
 ---
 
-### Entry #1134: PLAN - plan-723-publication-scope (iteration 3)
+### Entry #1147: PLAN - plan-723-publication-scope (iteration 3)
 
 **Timestamp**: 2026-12-03T17:31:34Z
 **Phase**: PLAN
@@ -40123,14 +40383,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Gate**: `.qor/gates/2026-12-03T1651-b6fe26/plan.json` (plan-iter3.json)
 
 **Content Hash**: `7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4`
-**Previous Hash**: `3a3c4f9f01967d76318f7091984545dcd73f51a0cf2fa047ba1155fea60ce011`
-**Chain Hash (Merkle seal)**: `228ba3c95488857ebee277318b4ed9bfd6698328cf436a5e0623ca6a0f296257`
+**Previous Hash**: `11cff965e2eb0a2b57252fd4feb2ed200171f761ed451d99570fb13fc1291ac3`
+**Chain Hash (Merkle seal)**: `1c273292ccd2da69b6174f76dca2cf96787b0efabaad601bd27ab60e3c12407f`
 
 **Decision**: Plan-text amendment; LD1-LD12 and the #978 closures stand. V1: new LD13 - only src/test/** may define or read FAILSAFE_PUBLICATION_BASELINE, guardUnderTest or baselineGuard; governedCommit.ts and governedCommitFlow.ts import the guard statically; governedCommitPublication.ts reads no process.env. Enforced by publicationBaselineIsolation.test.cjs under test:node: I1 non-test src, I2 built dist/extension/main.js (missing bundle fails), I3 static wiring, with red proofs I4-I6 on temp copies (name inserted into a production file, into the bundle, dynamic require). Each guard suite asserts which implementation the selector returned. V2: F2 strips only core.fsmonitor=false and filter.<d>.clean=, process=, required=false for drivers named by the same run's config --get-regexp output; any other -c before consent is a violation; F8 proves the matcher rejects core.fsmonitor=<program>, filter clean commands, unnamed drivers, other -c keys and remote show. N1: G16(a) deletes the base with update-ref -d in the bare repository. N2: the baseline run is plain Mocha with a one-process VAR=value prefix, never vscode-test, no environment change. Boundary-regression table added. Next: /qor-audit iteration 3. No source edit, push or GitHub write.
 
 ---
 
-### Entry #1135: GATE TRIBUNAL - plan-723-publication-scope (iteration 3) PASS
+### Entry #1148: GATE TRIBUNAL - plan-723-publication-scope (iteration 3) PASS
 
 **Timestamp**: 2026-12-03T17:37:50Z
 **Phase**: AUDIT
@@ -40144,14 +40404,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Gate**: `.qor/gates/2026-12-03T1651-b6fe26/audit.json` (audit-iter3.json, human_oversight pass)
 
 **Content Hash**: `8555210b677456e77926b097f17ba24deb795c3c3aeb4c83839e251fe08badd8`
-**Previous Hash**: `228ba3c95488857ebee277318b4ed9bfd6698328cf436a5e0623ca6a0f296257`
-**Chain Hash (Merkle seal)**: `17d0f9971db9013c819dff4e094d3453c398c1b627042667f6ec8c56a44824b7`
+**Previous Hash**: `1c273292ccd2da69b6174f76dca2cf96787b0efabaad601bd27ab60e3c12407f`
+**Chain Hash (Merkle seal)**: `3613b35c5a8f6089f13524904f2906c4b8dbb847a0bac5a4f73715d5e8726edd`
 
 **Decision**: PASS by a fresh-context independent Judge (Option B), verified against the plan text and the tree, not the author summary. #980 V1 closed: LD13 confines FAILSAFE_PUBLICATION_BASELINE, guardUnderTest and baselineGuard to src/test, requires static imports and no process.env in the guard module; publicationBaselineIsolation.test.cjs I1-I3 scan source and dist/extension/main.js (missing bundle fails, as bundleDeps.test.cjs:27) with red proofs I4-I6 on temp copies; I2 is not vacuous: bundle.cjs builds main.js without minify and a Judge esbuild probe with the repo toolchain kept all three names (collision rename keeps the substring; the env literal survives minification); run-node-tests collects src/test/**/*.test.cjs; selector check makes both runs non-vacuous. #980 V2 closed: the F2 matcher strips only core.fsmonitor=false and filter.<d>.clean=, process=, required=false for drivers named by the same run's config output, every other -c (other key, other value, unnamed driver, --config-env) is a violation, F8 (a)-(e) negative plus the F2 log positive. N1 (update-ref -d in the bare repo) and N2 (plain Mocha, one-process variable, no vscode-test; guard import chain has no vscode; mocha hoisted via @vscode/test-cli) closed. Each boundary row has a failing test. LD1-LD12 and #978 closures unchanged. Notes for implement and seal: F8 red claim misstated (key-only matcher accepts (a), (b), (c), rejects (d)); G15 alone does not isolate the scope comparison, which GRB-12/13/14 and githubPushBinding.security.test.ts:93 catch only if migrated with a scope; substring scans target accidental drift; record the mocha version. Owner items O1-O3 remain merge-admission conditions; this verdict grants none. Lints rc 0 (ci_coverage semgrep WARN); verify-ledger post-anchor clean. Next: /qor-implement per Phase 3 order. No source or plan edit, push or GitHub write.
 
 ---
 
-### Entry #1136: IMPLEMENT - plan-723-publication-scope (iteration 3); not sealed
+### Entry #1149: IMPLEMENT - plan-723-publication-scope (iteration 3); not sealed
 
 **Timestamp**: 2026-12-03T19:31:01Z
 **Phase**: IMPLEMENT
@@ -40163,14 +40423,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Gate**: `.qor/gates/2026-12-03T1651-b6fe26/implement.json`
 
 **Content Hash**: `e6a165b40d50a617476a05fd834caf14b3caa8aa280fbf7d80c2dfa85cf70e8f`
-**Previous Hash**: `17d0f9971db9013c819dff4e094d3453c398c1b627042667f6ec8c56a44824b7`
-**Chain Hash (Merkle seal)**: `2e38932ea9c37a206aa8f7971fa11cbd6b521efe5637e1fde174c81879e46b57`
+**Previous Hash**: `3613b35c5a8f6089f13524904f2906c4b8dbb847a0bac5a4f73715d5e8726edd`
+**Chain Hash (Merkle seal)**: `a90f17e28b178402e7e3ccad6a4486c51a55e39b09e43108fa8b2757e390a581`
 
 **Decision**: IMPLEMENT record for the #723 governed commit publication scope (plan iteration 3, audit PASS #1062 on this branch). Commit fc71abc3 merges origin/main ad94b9dd and re-chains the branch entries as #1056-#1062 and Shadow Genome #383-#385 (LEDGER-RECHAIN.md); commit 11a57587 adds governedCommitPublication.ts (frozen scope read locally before consent; single-parent-equals-base and exact path set checks; destination verified twice and exact-ref ls-remote before a create-only SHA push with no tags or submodules; destination and branch rechecked before the PR; refusals keep the commit local), removes the existing-branch fallback, refuses publication without an approved scope and manifest, and shows per-file state, mode and blob in the prompt. Red first: plain Mocha 11.8.0 baseline 5 pass and 14 fail on exactly L0, G1-G8, G10, G11, G13, G15, G16; module 27/27 with F1-F8; I1-I6 red then green. N1: a scratch key-only matcher accepts F8 (a), (b), (c) and rejects (d), (e). N2: GRB-12/13/14 and githubPushBinding :93 migrated with a scope; dropping the scope comparison fails :93, GRB-12 and GRB-13. test:node and vscode-test failures are host pip availability, identical on a main-based tree, plus load timeouts that pass alone. GOVERNANCE_INDEX census re-counted (112/18). Committed locally; not pushed. Owner items O1-O3 open. Not a seal, merge or release.
 
 ---
 
-### Entry #1137: SUBSTANTIATE - plan-723-publication-scope (iteration 3) VETO; not sealed
+### Entry #1150: SUBSTANTIATE - plan-723-publication-scope (iteration 3) VETO; not sealed
 
 **Timestamp**: 2026-12-03T19:50:10Z
 **Phase**: SUBSTANTIATE
@@ -40185,14 +40445,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **SSDF Practices**: PO.1.4, PS.2.1, PW.1.1
 
 **Content Hash**: `bd325e2a722c8b2be64c291f1669f39ab52f6dc56a2496c942e0d14454f60eab`
-**Previous Hash**: `2e38932ea9c37a206aa8f7971fa11cbd6b521efe5637e1fde174c81879e46b57`
-**Chain Hash (Merkle seal)**: `4bd268ec1e578b031ab01b9b3805bb995852895610d60bcbc58e703c8e966a57`
+**Previous Hash**: `a90f17e28b178402e7e3ccad6a4486c51a55e39b09e43108fa8b2757e390a581`
+**Chain Hash (Merkle seal)**: `1d2f8885d2091686b126f60e2526a4b8641e89f1dc2e2da5ba79e4bf07381811`
 
 **Decision**: SUBSTANTIATE VETO for #723 plan iteration 3 by a fresh-context independent Judge; the session is NOT sealed. Reality matches Promise for the code: plain Mocha 11.8.0 baseline exit 14 with red exactly L0, G1-G8, G10, G11, G13, G15, G16 (plan D4); module guard, remote and flow suites 27/27; I1-I6 6/6 on a freshly built bundle; Judge mutations on compiled out/ (restored by hash) caught: pre-consent ls-remote (F2, F4, F8), scope comparison dropped (githubPushBinding HTTPS-to-SSH, GRB-12, GRB-13; N2 confirmed), lease removed (G5), parent check disabled (L0, G11, F7); chain #1056-#1063 recomputed from main #1055 and the branch-local originals; merge conflicts confined to five records; Razor targets met (commitPushOpenPr 171, governedCommit.ts 331, publication module 250/22/2; pre-existing nested ternary in readBeforeCommit unchanged); test:node 1276/1289 with T13(g) and LD20 failing identically on main ad94b9dd; Bicameral pip pair 17/2 on both trees; FX1003 91/91; intent lock VERIFIED, verify-ledger post-anchor clean, ledger-fork rc 0, governance-health 8/8, strict doc_integrity PASS. Blocking S1: unpushed commit 11a57587 adds implement/red-phase1-isolation.txt whose lines 21, 47, 65, 83 carry the implementer's absolute local worktree path; the publication-boundary claim (added files 0, repo-wide 698) is inaccurate: 733 at HEAD vs 698 on main, +35 all in added or modified #723 files (4 local paths blocking; 31 fictional fixture slugs non-blocking). Deviations 1-11 ruled (10 corrected: the fake credential fixture came from PR commit ca293ecc, not main); Judge-found unplanned INTEGRATION_SCENARIOS.md anchor accepted; ARCHITECTURE_PLAN drift reported, not reconciled. Owner items O1-O3 open; #476 open; #719 closed PR. Required: redact the four lines, keep them out of published history (rewrite the unpushed commits; no force push needed), correct the claim, re-run /qor-substantiate. Shadow Genome #386. No push, comment, label, ready, merge or dispatch.
 
 ---
 
-### Entry #1138: SESSION SEAL - plan-723-publication-scope (iteration 3)
+### Entry #1151: SESSION SEAL - plan-723-publication-scope (iteration 3)
 
 **Timestamp**: 2026-12-03T20:29:51Z
 **Phase**: SUBSTANTIATE
@@ -40211,14 +40471,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Spec Corpus Hash**: none (spec_fold: no deltas declared)
 
 **Content Hash**: `730b056a9844ff3278bd8e062b3f5203a22b2721a7ff6244bbe75a93295e2875`
-**Previous Hash**: `4bd268ec1e578b031ab01b9b3805bb995852895610d60bcbc58e703c8e966a57`
-**Chain Hash (Merkle seal)**: `f235fd72d97702746c83142b06ef9dc89f6c0e3614c5e06cf633d48074e0343f`
+**Previous Hash**: `1d2f8885d2091686b126f60e2526a4b8641e89f1dc2e2da5ba79e4bf07381811`
+**Chain Hash (Merkle seal)**: `c7c8fd17ece4294deab351cbe6ced3158af6cce49283f968a1436342f77087e2`
 
 **Decision**: SESSION SEAL for the #723 governed commit publication scope (plan iteration 3) by the independent Judge that issued VETO #1064, after the S1 redaction. S1 cleared: 11a57587 and 20212e6b are not ancestors of HEAD; 47bee2e9 differs from 11a57587 only in the four redacted lines of implement/red-phase1-isolation.txt (now repository-relative), 60955edf carries a byte-identical diff to 20212e6b, and 20212e6b..HEAD changes no source, test or contract file; the 10 commits not on origin/main carry no local path or owner identifier in added lines, merge resolution or messages; boundary 729 vs main 698, absolute paths 277 on both, +31 fictional fixture slugs. The #1064 code findings stand on the unchanged tree: red baseline exactly the plan rows, module 27/27, I1-I6 6/6, four Judge mutations caught (N2 confirmed), chain #1056-#1063 recomputed, conflicts confined to records, Razor targets met. At this head: vscode-test 6396 passing, 34 pending, 2 failing (Bicameral pip pair, identical on main) plus architecture 19/19; test:ui 264 passed, 4 skipped; test:node 1276/1289 (T13(g), LD20 identical on main); lint 0 errors; runner-coverage PASS; citation-parity rc 0; FX1003 91/91. Intent lock VERIFIED, verify-ledger post-anchor clean, ledger-fork rc 0, governance-health 8/8, strict doc_integrity PASS, governance-index enforce rc 0, feature_index_verify rc 0. Disclosed: a transient host exit in the first full run (suite passes alone and in the re-run); two pre-existing fake test credentials flagged by secret_scanner --files; seal_artifacts, seal_entry_check and gate_chain_completeness SKIP or vacuous as at the #682 seals; doc currency WARN README/CHANGELOG; version bump, stamp and tag SKIP (no release). Not merge-admissible: O1-O3, #701/#723 re-chain order, ARCHITECTURE_PLAN drift (reported, not reconciled), exact-head CI (MERGE-ADMISSION.md). #476 stays open; #719 is a closed PR. Branch-local ledger.
 
 ---
 
-### Entry #1139: PLAN - plan-723-publication-scope (iteration 4)
+### Entry #1152: PLAN - plan-723-publication-scope (iteration 4)
 
 **Timestamp**: 2026-12-03T21:13:52Z
 **Phase**: PLAN
@@ -40231,14 +40491,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Gate**: `.qor/gates/2026-12-03T1651-b6fe26/plan.json` (plan-iter4.json)
 
 **Content Hash**: `4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff`
-**Previous Hash**: `f235fd72d97702746c83142b06ef9dc89f6c0e3614c5e06cf633d48074e0343f`
-**Chain Hash (Merkle seal)**: `d4bb1a52ea3ee69091e26b7351a983e4666a69f8e99e0dcc97cbd782d33f0461`
+**Previous Hash**: `c7c8fd17ece4294deab351cbe6ced3158af6cce49283f968a1436342f77087e2`
+**Chain Hash (Merkle seal)**: `d7dd0026092f746cc2097651d90b813b5c9be81148dd9da3799cb8d5cb13e883`
 
 **Decision**: Post-seal plan amendment; Phases 1-3 and LD1-LD13 stand and are not reopened. Finding verified, not assumed, on git 2.55.0.windows.3: with a clean driver defined only in an initialized submodule's own config, the 215f8dd9 pre-consent status (selector sub/ or a parent directory) starts `git status --porcelain=2` inside the submodule and runs the driver (GIT_TRACE, marker file); the compiled snapshotExactSelection reproduces it and returns ok for a parent directory. preConsentGitOptions enumerates only the superproject, and command-line -c reaches the child through GIT_CONFIG_PARAMETERS, so only submodule-only driver names escaped. New LD14: the snapshot status adds --ignore-submodules=all (as statusPaths already does); no child is started and no new -c is added; ignore=untracked is insufficient, ignore=dirty and -c diff.ignoreSubmodules/submodule.recurse rejected with evidence. Gitlinks are excluded (never hashed, staged or published; post-consent checks keep --ignore-submodules=none); a submodule-only selection refuses. Sweep of 12 pre-consent invocations (config, ls-files x2, rev-parse x2, status, hash-object --no-filters, statusPaths, remote get-url x2, check-ref-format, rev-parse --verify) found only the snapshot status entering submodules. Red-first: D6 (directory containing a submodule) and D7 (submodule selected, through the flow) in governedCommitDiscovery.test.ts with a non-vacuous precondition; F2 and new F8 (f) pin the flag in the pre-consent allowlist; protocol.file.allow=always command-scoped in the fixture only. Contract residual removed, FX885 updated. No dependency or workflow change; publication boundary 0 findings in added files. Branch-local ledger; the #701 lane's #1056-#1058 collision is re-chained at merge. Next: independent /qor-audit. No source edit, push or GitHub write.
 
 ---
 
-### Entry #1140: GATE TRIBUNAL - plan-723-publication-scope (iteration 4) PASS
+### Entry #1153: GATE TRIBUNAL - plan-723-publication-scope (iteration 4) PASS
 
 **Timestamp**: 2026-12-03T21:23:56Z
 **Phase**: AUDIT
@@ -40252,14 +40512,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Gate**: `.qor/gates/2026-12-03T1651-b6fe26/audit.json` (audit-iter4.json, human_oversight pass)
 
 **Content Hash**: `b141a607af01107ab57ea6eac6071107c4e890b218bb6410632478a301104378`
-**Previous Hash**: `d4bb1a52ea3ee69091e26b7351a983e4666a69f8e99e0dcc97cbd782d33f0461`
-**Chain Hash (Merkle seal)**: `b17d2dac15f6e74a8d4279994160a722ad453ce13069f1451f64ddd7da8ce527`
+**Previous Hash**: `d7dd0026092f746cc2097651d90b813b5c9be81148dd9da3799cb8d5cb13e883`
+**Chain Hash (Merkle seal)**: `9979a9bf58e47a8355c2386a7b72975aa73cbc9741b8167f1f981e306284c6e7`
 
 **Decision**: PASS by a fresh-context independent Judge that did not write the plan; every claim re-run on Judge fixtures. Codex P1 4791182643 reproduced on git 2.55.0.windows.3: the 215f8dd9 pre-consent snapshot status starts a child git status in each initialized submodule a selector reaches (dir, dir/, ./, ., submodule path; absorbed gitdir and old-style .git dir; recursing into a nested submodule) and runs the submodule-only clean filter (GIT_TRACE 6-20 children). With --ignore-submodules=all: 0 children and no marker for all 11 selector shapes, moved gitlinks, -c submodule.recurse/status.submoduleSummary/submodule.<n>.ignore=none and hostile .gitmodules ignore/update keys; submodule-local fsmonitor and post-index-change hook never fired (command-line -c and --no-optional-locks reach the child). Compiled-unit probe with a scratch copy patched only at the argv reproduces the D6/D7 red-on-215f8dd9 and green-after-LD14 outcomes and refusal texts. Independent pre-consent sweep equals the plan's 12 rows; only the snapshot status entered submodules (describeAffectedArchitecture and organize spawn nothing). Silent gitlink exclusion is safe under exact-file consent: a Yes run commits only the listed file with gitlinks unchanged; a staged gitlink refuses post-consent (--ignore-submodules=none); staging, outsideSelection, the 100644/100755 row regex and LD3 keep gitlinks out; fail-closed preserved. Tests are functionality tests, non-vacuous (D6 precondition), Windows-feasible; protocol.file.allow is command-scoped and does not persist. No guard weakened, no new -c, dependency or workflow change; Razor within caps (snapshotExactSelection 118 lines pre-existing, growth at most 1, disclosed). Boundary 729 = 729, added files 0, per-file counts unchanged (two line shifts in the plan); 0 local-path or identifier hits; #1066 chain recomputes (8a672c80); verify-ledger post-anchor clean; citation-parity rc 0; governance-health OK; gate provenance HMAC OK; verdict_reconcile 0 findings. Notes N1-N5 for the implement and seal Judges (D7 creates its own vendor/new.txt; contract :98 and :136 land with FX1003 anchors; test-file Razor margin; F8 (f) scratch red proof recorded; statusPaths argv outside F2 unchanged). Next: /qor-implement Phase 4. Branch-local; not pushed.
 
 ---
 
-### Entry #1141: IMPLEMENT - plan-723-publication-scope (iteration 4, Phase 4); not sealed
+### Entry #1154: IMPLEMENT - plan-723-publication-scope (iteration 4, Phase 4); not sealed
 
 **Timestamp**: 2026-12-03T22:19:44Z
 **Phase**: IMPLEMENT
@@ -40271,14 +40531,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Gate**: `.qor/gates/2026-12-03T1651-b6fe26/implement.json`
 
 **Content Hash**: `f7dfeb08975b2dfe4232b24d75f61deb9a5ae768e5b28edd46127fe20ff3dcc7`
-**Previous Hash**: `b17d2dac15f6e74a8d4279994160a722ad453ce13069f1451f64ddd7da8ce527`
-**Chain Hash (Merkle seal)**: `3670746398622985c318e4222f88bf71bac9c4b5e08eea819f28198f4de2a0a9`
+**Previous Hash**: `9979a9bf58e47a8355c2386a7b72975aa73cbc9741b8167f1f981e306284c6e7`
+**Chain Hash (Merkle seal)**: `cea53de3fa2d966c6494d0194d029d915f34215b5a90918909d1429348a945ac`
 
 **Decision**: IMPLEMENT record for #723 Phase 4 (plan iteration 4, LD14; audit PASS #1067). Commit 650e7c91 adds --ignore-submodules=all to the snapshotExactSelection pre-consent status (governedCommitSelection.ts:133; no -c added), so Git starts no child process in a submodule and runs no submodule-only filter driver before consent; a gitlink in a selected directory is excluded and a submodule-only selection refuses before the prompt. Red first on the unchanged source: D6, D7 (marker created), F2 (status lacks the flag) and F8 (positive control; plan predicted green, disclosed) red, 12 pass 4 fail; green 16/16 after the edit. F8 (f) red at label f against the 215f8dd9 allowlist prefix in a scratch copy. preConsentAllowlist status prefix requires the flag; governed-commit-pr.md :98 residual clause and :136 rewrite with FX1003 anchor (91/91); FX885 updated. test:node 1278/0 fail; vscode-test 6391 passing, 9 failing (tar PATH artifact and load timeouts; isolated re-run 83/0); test:ui 263/1 (FX589 passes alone). Boundary 728 = 728. Committed locally; not pushed. Owner items O1-O3 open. Not a seal, merge or release.
 
 ---
 
-### Entry #1142: SESSION SEAL - plan-723-publication-scope (iteration 4, Phase 4 LD14), re-seal after the post-seal amendment
+### Entry #1155: SESSION SEAL - plan-723-publication-scope (iteration 4, Phase 4 LD14), re-seal after the post-seal amendment
 
 **Timestamp**: 2026-12-03T23:17:12Z
 **Phase**: SUBSTANTIATE
@@ -40297,14 +40557,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Spec Corpus Hash**: none (spec_fold: no deltas declared)
 
 **Content Hash**: `f290b9394bb3bd47ce4955cbfd6d669ee07fe08ca3dfbc2101665ee9d1b5f736`
-**Previous Hash**: `3670746398622985c318e4222f88bf71bac9c4b5e08eea819f28198f4de2a0a9`
-**Chain Hash (Merkle seal)**: `4ed65b1a6641acc69eb4aa2bd01dff0318d6c90054faa2da79dd9f86ef3a5ba9`
+**Previous Hash**: `cea53de3fa2d966c6494d0194d029d915f34215b5a90918909d1429348a945ac`
+**Chain Hash (Merkle seal)**: `84eeb9474d7df375b86be031f90cd70960b64e4531758cf7810eda7756a9f14c`
 
 **Decision**: SESSION SEAL for the #723 Phase 4 post-seal amendment (plan iteration 4, LD14) by an independent fresh-context Judge, on merge 442609c9. Merge verified: true two-parent merge (c303fb41, 33d3d2f6), 215f8dd9 ancestor, conflicts only in the five record files and the merge tree otherwise equal to the automatic merge; main's META_LEDGER and SHADOW_GENOME are byte prefixes of the merged files (#1056-#1069 and Failure #383-#386 verbatim); lane #1056-#1068 re-chained as #1070-#1082 with only number, Previous and Chain changed, all 13 round-2 rows recomputed and matching; Shadow Genome #387-#390 and Verdict ID mapping consistent; GOVERNANCE_INDEX and SYSTEM_STATE union drops nothing from main; plan 4f852d38 and audit b141a607 bytes unchanged. LD14 re-run at 442609c9: governedCommitSelection.ts at 215f8dd9 gives D6, D7, F2 (and F8 positive control) red, 12 pass 4 fail; restored 16/16. Independent GIT_TRACE fixture: old argv runs a child git status in the submodule and its filter; --ignore-submodules=all runs none. Tests: compile rc 0; test:node 1333/1346, 0 fail, 13 skipped; FX1003 91/91; citation-parity rc 0; vscode-test 6500 passing, 35 pending, 0 failing plus architecture 19; test:ui 264 passed, 4 skipped; no failure to adjudicate. verify-ledger post-anchor clean (boundary 382), ledger-fork rc 0, governance-health 8/8, intent lock VERIFIED, verdict_reconcile 0, feature_index_verify rc 0, secret_scanner rc 0. Boundary: main 698, merge 728, the 30 extra are fictional fixture slugs in six #723 files and main's files keep main's counts; unpushed lane commits carry no owner identifier or local path. Five implementer deviations accepted. Owner note: a gitlink inside a selected directory is excluded without mention in the consent prompt. Codex P1 4791182643 remediated in code; thread not resolved. Not merge-admissible: O1-O3, #701/#723 re-chain order, ARCHITECTURE_PLAN drift (reported), exact-head CI, two pre-existing fake test credentials (MERGE-ADMISSION.md). Branch-local ledger.
 
 ---
 
-### Entry #1143: PLAN - plan-723-publication-scope (iteration 5)
+### Entry #1156: PLAN - plan-723-publication-scope (iteration 5)
 
 **Timestamp**: 2026-12-03T23:48:37Z
 **Phase**: PLAN
@@ -40318,14 +40578,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Gate**: `.qor/gates/2026-12-03T1651-b6fe26/plan.json` (plan-iter5.json)
 
 **Content Hash**: `4b4a9a5ee10846c759f7a6129bb6672716c448490256c531b4af726dbedeea5e`
-**Previous Hash**: `4ed65b1a6641acc69eb4aa2bd01dff0318d6c90054faa2da79dd9f86ef3a5ba9`
-**Chain Hash (Merkle seal)**: `68120b157dd9ebbb4e4e252821d5e7341977cbb927991c8582a00eadc50d2424`
+**Previous Hash**: `84eeb9474d7df375b86be031f90cd70960b64e4531758cf7810eda7756a9f14c`
+**Chain Hash (Merkle seal)**: `411593b9dfc4a3e4e3510dce362ddebce52f0403436e9d52721c070f4b504f0e`
 
 **Decision**: Post-seal plan amendment; Phases 1-4 and LD1-LD14 stand. All three findings verified on git 2.55.0.windows.3, not assumed. F1: the Windows cached-mode lookup `ls-files --stage` (selection:216) starts 4 children and runs a configured fsmonitor hook twice before consent; the compiled snapshot reproduces it on native win32. Re-verified table: 18 pre-consent invocations probed with fsmonitor, clean/smudge, pager, external diff and every hook name configured, GIT_TRACE child counts and live controls; only the lookup runs a program. Iteration 4 dispositioned it keep after a submodule-only probe: Shadow Genome #391. LD15 guards the lookup and makes the F2 allowlist require core.fsmonitor=false on every status and ls-files. F3: with core.filemode=false a content edit of a tracked 100755 file is approved as 100644 and refused after branch creation and staging; LD16 uses the cached index mode on win32 or when Git reports filemode false (read once under the guard; invalid booleans already fail every Git command). No rollback after a staged-index refusal (LD10); the false trigger is removed. F2: snapshotExactSelection is 119 lines; LD17 splits it into helpers of at most 40 lines plus a new governedCommitSelectionFiles.ts, with refusal texts and call order unchanged, passing the Simplification Test. Red first: M1 red on d7877bbc on every host, M2 and M3 red under a one-process platform override in plain Mocha (no Linux host), F8 (g)-(h); refactor-only step must keep every suite green and the red cases unchanged. No dependency or workflow change; boundary 728 kept, added files 0. Branch-local ledger. Next: independent /qor-audit. No source edit, push or GitHub write.
 
 ---
 
-### Entry #1144: GATE TRIBUNAL - plan-723-publication-scope (iteration 5) VETO
+### Entry #1157: GATE TRIBUNAL - plan-723-publication-scope (iteration 5) VETO
 
 **Timestamp**: 2026-12-04T00:00:07Z
 **Phase**: AUDIT
@@ -40340,14 +40600,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Shadow Genome**: Failure Entry #392
 
 **Content Hash**: `96565b9c2436682fa2a0b946689c8c9ff59f6febd2e48158d15400e78c74a0a5`
-**Previous Hash**: `68120b157dd9ebbb4e4e252821d5e7341977cbb927991c8582a00eadc50d2424`
-**Chain Hash (Merkle seal)**: `78758c4e1c8c12582cd0004e05d912f91a99e9300b0c1bb0cf9be6f623a5d8e6`
+**Previous Hash**: `411593b9dfc4a3e4e3510dce362ddebce52f0403436e9d52721c070f4b504f0e`
+**Chain Hash (Merkle seal)**: `af61b13551285523f1fc8f27a263de68df749c791d9201e65415a4c8ce741866`
 
 **Decision**: VETO by a fresh-context independent Judge that did not write the plan; every keep row re-probed. Hostile fixture on git 2.55.0.windows.3 (fsmonitor, clean/smudge/process filters, pager and pager.<cmd>, diff.external, textconv, hooksPath with every hook plus config-based hook.<name>.command, sshCommand, credential helper, gpg programs, askPass, editors, uploadpack/receivepack, alternateRefsCommand, aliases, gc/maintenance, include.path and includeIf gitdir/onbranch/hasconfig to an attacker config; plain and separate-gitdir layouts): all 18 plan rows plus git --version start 0 children except the d7877bbc ls-files --stage lookup (2 children, included fsmonitor ran); controls prove fsmonitor, filters and both hook kinds live. Compiled d7877bbc flow end-to-end (consent No) reproduces F1; with only the lookup rewritten to the LD15 argv the whole pre-consent sequence starts 0 children. LD15 correct and sufficient; LD17 behavior-preserving, anchors :43-58 resolve; M1 red on d7877bbc. V1 (specification-drift, coverage-gap): LD16 keeps the cached index mode on win32 regardless of core.filemode, but Git for Windows with core.filemode true or unset stages 100644 for a content edit of a tracked 100755 file; the compiled flow approves 100755, creates and checks out the branch, stages 100644 and refuses (staged executable mode differs), the Codex 4793033569 failure on the primary host, falsifying LD16 and D1. Remedy: apply LD16 on every platform (false -> cached; true/unset -> observed bit, always 100644 on win32), add native M4, run M3 natively, update F2, row 13, limitation and D1. Notes N1-N7 (onbranch include flips filemode after checkout -b, fail-closed; post-staging refusal accepted under LD10; read timing; Razor budget; symlink divergence; unreachable empty branch; UNC paths out of scope). Records: plan 4b4a9a5e verified, #1084 chain recomputed, verify-ledger post-anchor clean, ledger-fork rc 0, citation-parity rc 0, boundary 728 = 728 with added files 0. Shadow Genome #392. Next: plan iteration 6 and re-audit. Branch-local; not pushed.
 
 ---
 
-### Entry #1145: PLAN - plan-723-publication-scope (iteration 6)
+### Entry #1158: PLAN - plan-723-publication-scope (iteration 6)
 
 **Timestamp**: 2026-12-04T00:10:37Z
 **Phase**: PLAN
@@ -40360,14 +40620,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Gate**: `.qor/gates/2026-12-03T1651-b6fe26/plan.json` (plan-iter6.json)
 
 **Content Hash**: `0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37`
-**Previous Hash**: `78758c4e1c8c12582cd0004e05d912f91a99e9300b0c1bb0cf9be6f623a5d8e6`
-**Chain Hash (Merkle seal)**: `9416dc57a6729eae4ddc361e85d736183807094e6664112a188c6e7884ee19b7`
+**Previous Hash**: `af61b13551285523f1fc8f27a263de68df749c791d9201e65415a4c8ce741866`
+**Chain Hash (Merkle seal)**: `b2ea8e8e80341f6140251ccd67a26f37c1db8409130cbaf582607aa4c8c19160`
 
 **Decision**: Plan-text amendment; LD1-LD15 and LD17 stand (LD15 and LD17 confirmed by #1085). V1 adopted after re-measurement on git 2.55 Windows: for a content edit of a tracked 100755 file Git stages 100644 with core.filemode true or unset and 100755 with false, and neither Git for Windows nor Node lstat reports an executable bit, so the d7877bbc cached-mode branch approves 100755 where Git stages 100644. LD16 now applies on every platform: read core.filemode once per snapshot under the guard, in captureApprovedFiles before the first lstat; false selects the cached index mode via the LD15 argv, true or unset the observed bit (always 100644 on Windows), anything else refuses. Default Windows init and clone write core.filemode=false, so default repositories keep the cached behavior. New native M4 (filemode true and unset: approved mode equals committed mode, 100644 on Windows; red natively on d7877bbc); M3 runs natively and asserts no hash-object precedes the read; F2 expects the read on every platform and ls-files --stage iff the fixture reports filemode false. N1 branch-dependent configuration and N2 checked-out branch with staged files after a staged-index refusal named in the limitation and the line-98 clause; N3 single read point; N4 budget measured at implement; N5-N7 recorded. Probe row 13, D1, D4 and the contract sentence updated. Next: independent /qor-audit. No source edit, push or GitHub write.
 
 ---
 
-### Entry #1146: GATE TRIBUNAL - plan-723-publication-scope (iteration 6) PASS
+### Entry #1159: GATE TRIBUNAL - plan-723-publication-scope (iteration 6) PASS
 
 **Timestamp**: 2026-12-04T00:14:21Z
 **Phase**: AUDIT
@@ -40381,14 +40641,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Gate**: `.qor/gates/2026-12-03T1651-b6fe26/audit.json` (audit-iter6.json, human_oversight pass)
 
 **Content Hash**: `d48e9bfb1c004b4b8ab16d60816773b1b793a7e1fd5daa99891859298574fd76`
-**Previous Hash**: `9416dc57a6729eae4ddc361e85d736183807094e6664112a188c6e7884ee19b7`
-**Chain Hash (Merkle seal)**: `58bb43ed7b330d5db66d675acb25d227f55ed0aa05ed8aedd878eb71b2fafb86`
+**Previous Hash**: `b2ea8e8e80341f6140251ccd67a26f37c1db8409130cbaf582607aa4c8c19160`
+**Chain Hash (Merkle seal)**: `22243a9fbd24ecb57ae9946ebaac8f5df2a75aba761043c57aef92f1c609e5e7`
 
 **Decision**: PASS by the fresh-context Judge that issued VETO #1085 (did not write the plan). Diff ab309624..c0431fa6 is exactly the claimed V1/N1-N3 changes; LD15, LD17, the Phase 5 helper list and the Simplification Test are unchanged; no source, test, contract or workflow file touched. V1 answered: the iteration-6 rule (core.filemode false -> cached mode via the LD15 argv; true/unset -> observed bit; else refuse) emulated with real git 2.55.0.windows.3 and Node matches git add's staged mode for 11 boolean spellings plus unset across tracked 100755, tracked 100644 and new files, 0 mismatches in 33; default Windows init writes core.filemode=false; invalid values still fail upstream; includeIf onbranch flip disclosed and fail-closed; the read starts no child on the #1085 hostile fixture. M4 red natively on d7877bbc (compiled flow with filemode true and unset: noop after branch creation, staged 100644 vs approved 100755), M3 red natively (no read at d7877bbc), both non-vacuous; mock suites fall through to the observed bit (100644). Records: plan 0172950f verified, #1086 chain recomputed (b3c62458), gate provenance OK, verify-ledger post-anchor clean, ledger-fork rc 0, citation-parity rc 0, boundary 728 = 728 with added files 0, ASCII, no identifiers. Notes N1-N4 for implement (M4 POSIX rationale depends on disk mode; readFileModePolicy eager before first lstat; F2 keys on actual filemode; Razor measurement). Next: /qor-implement Phase 5. Branch-local; not pushed.
 
 ---
 
-### Entry #1147: IMPLEMENT - plan-723-publication-scope (iteration 6, Phase 5); not sealed
+### Entry #1160: IMPLEMENT - plan-723-publication-scope (iteration 6, Phase 5); not sealed
 
 **Timestamp**: 2026-12-04T01:06:02Z
 **Phase**: IMPLEMENT
@@ -40400,14 +40660,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Gate**: `.qor/gates/2026-12-03T1651-b6fe26/implement.json`
 
 **Content Hash**: `df5460a855e94ec68369e7eaa1fac31a4d995c43421df7b191548e1d5ae6ce4b`
-**Previous Hash**: `58bb43ed7b330d5db66d675acb25d227f55ed0aa05ed8aedd878eb71b2fafb86`
-**Chain Hash (Merkle seal)**: `78125a5021e1a8348dd8c96b854efbb154df3713d6507128e746165241bef8c6`
+**Previous Hash**: `22243a9fbd24ecb57ae9946ebaac8f5df2a75aba761043c57aef92f1c609e5e7`
+**Chain Hash (Merkle seal)**: `2dd9ad034ebcbe8de23e609270645adecbfd0cf7dbfe7eca5acc4f5143831260`
 
 **Decision**: IMPLEMENT record for #723 Phase 5 (plan iteration 6, LD15-LD17; audit PASS #1087). Commits 3744a3ac (tests red first), 6c6243f1 (LD17 behavior-preserving split: snapshotExactSelection 119 -> 22 lines over named helpers, new governedCommitSelectionFiles.ts; lines 1-107 keep their positions, line 28 replaced in place, disclosed), 7ae8fcf9 (LD15: [guard] ls-files --stage cached-mode lookup; LD16: [guard] config --type=bool --get core.filemode read once before the first lstat on every platform, false -> cached mode, true/unset -> observed bit, else refuse) and 0bd36f2e (governed-commit-pr.md anchors :155, Files:146, Files:63 and the post-consent refusal residual; FX885). Red first: native win32 M1, M3, M4, F2 red (F8 via its F2 positive control, disclosed), M2 green; override M1, M2, M3 red, M4 green; F8 (g)/(h) red against the d7877bbc matcher in a scratch copy. Refactor-only step: preservation suites 133 + 47 unchanged and red output identical. Green 12/12 native, 4/4 override; no mock edit. test:node 1333/0 fail; npm test 6504 passing 0 failing; test:ui 264/0; FX1003 91/91; boundary 728 unchanged. governedCommitSelection.ts 198/200, governedCommitSelectionFiles.ts 155/160, every function at most 28 lines. Committed locally; not pushed. Owner items O1-O3 open. Not a seal, merge or release.
 
 ---
 
-### Entry #1148: SESSION SEAL - plan-723-publication-scope (iteration 6, Phase 5 LD15-LD17), re-seal on merge f0afb80c
+### Entry #1161: SESSION SEAL - plan-723-publication-scope (iteration 6, Phase 5 LD15-LD17), re-seal on merge f0afb80c
 
 **Timestamp**: 2026-12-04T02:20:58Z
 **Phase**: SUBSTANTIATE
@@ -40426,8 +40686,8 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Spec Corpus Hash**: none (spec_fold: no deltas declared)
 
 **Content Hash**: `ebb4a4611969c2aa52e4b47ff68c2f0aecfac7fe2cb9b38940b8fb5493eea98a`
-**Previous Hash**: `78125a5021e1a8348dd8c96b854efbb154df3713d6507128e746165241bef8c6`
-**Chain Hash (Merkle seal)**: `b9eed1c19922ec3d8204ea34b9173aa66d6b5011042c1233eb13e68c650e7eb3`
+**Previous Hash**: `2dd9ad034ebcbe8de23e609270645adecbfd0cf7dbfe7eca5acc4f5143831260`
+**Chain Hash (Merkle seal)**: `1e081efe49497cbd3420328d88bb20b68e4e5032a86178e09fcc292edbbd36c7`
 
 **Decision**: SESSION SEAL for #723 Phase 5 (plan iteration 6, LD15-LD17; Codex 4793033550, 4793033562, 4793033569) by an independent fresh-context Judge, on round-3 merge f0afb80c (parents 0086e94d, origin/main 7312c2a9 #742; d7877bbc ancestor). Phase 5 verified at 0086e94d and source unchanged by the merge: diff matches the plan's Affected Files; LD17 behavior-preserving (Judge harness, 14 real-Git fixtures with per-call fault injection: d7877bbc vs 6c6243f1 byte-identical, 243 native and 210 POSIX-override records; preservation suites 133 at every commit); LD15: hostile fixture (fsmonitor via include/includeIf, required filters, 17 hooks, pager, diff, credential, ssh) with the production runner and GIT_TRACE starts 0 children and no marker in 16 pre-consent runs (d7877bbc 4-16 children); LD16: 30 filemode cases through the flow, 25 committed with approved = committed, maybe refuses, two onbranch flips fail closed after staging (disclosed limitation). Red at 3744a3ac (native M1, M3, M4, F2, F8; Judge POSIX override M1-M3), identical at 6c6243f1, green at 7ae8fcf9. Six deviations accepted. Merge verified: tree equals the automatic merge outside conflicted records and contracts; main's META_LEDGER and SHADOW_GENOME byte prefixes; 19 rows re-chained #1129-#1147 to 78125a50 recomputed; SG #415-#420 with 7 in-entry remaps recounted; PROCESS_SHADOW_GENOME, GOVERNANCE_INDEX, SYSTEM_STATE drop nothing from main; contract anchors resolve. Tests at f0afb80c: compile and build rc 0; test:node 1578/1616, 0 fail, 38 skipped; preservation 133; M and flow 12/12; FX1003 91/91; citation-parity rc 0; strict doc_integrity PASS; vscode-test 6500 passing, 35 pending, 0 failing plus architecture 19; test:ui 264 passed, 4 skipped; no failure to adjudicate. verify-ledger post-anchor clean, ledger-fork rc 0, governance-health 8/8, intent lock VERIFIED, verdict_reconcile 0, feature_index_verify rc 0. Boundary main 724, merge 754 (30 accepted fixture slugs, main's files at main's counts); unpushed lane commits carry no owner identifier or local path. Record notes: github-checks.md keeps main.ts:266 (anchor 263, within window); round-3 text counts 9 index prefixes where 8 exist. Not merge-admissible: O1-O3, #701/#699/#723 re-chain order, ARCHITECTURE_PLAN drift, exact-head CI, two pre-existing fake credentials, gitlink note (MERGE-ADMISSION.md). Codex threads not resolved. Branch-local ledger.
 

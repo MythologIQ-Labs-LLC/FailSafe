@@ -1,0 +1,39 @@
+{
+  "phase": "substantiate",
+  "session_id": "2026-12-03T1705-beec03",
+  "ts": "2026-12-04T02:09:23Z",
+  "verdict": "PASS",
+  "merkle_seal": "2afb93658b6825ca50b0859ae3b7f324b0c56d37897560858c3ab4e2983faca7",
+  "content_hash": "302730921d8f2e80785ac704efd6e61cc693104b4d08137090723d5f14e27f55",
+  "previous_hash": "09c573fa49b868ba216e3ac9762da84b49a987158c82227b5ac218584c510da1",
+  "ledger_entry": 1141,
+  "iteration": 3,
+  "reality_check": {
+    "missing": [],
+    "unplanned": [],
+    "matches": 10
+  },
+  "intent_lock_state": "verified",
+  "boundary_scope": "structural",
+  "report_path": ".failsafe/governance/evidence/issue-699/SUBSTANTIATE-merge.md",
+  "source_revision": "97fa2d4bf2955def413cb1dcdfc255933c0f7c25",
+  "pinned_base": "7312c2a93910d472d11bf2719186cb75670e36c8",
+  "implementation_commits": [
+    "345e337a",
+    "10143b79",
+    "97fa2d4b"
+  ],
+  "plan_sha256": "2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31",
+  "ssdf_practices": "PS.2.1",
+  "ssdf_source": "tools/governance/ssdf_governance_emit.py (frozen ssdf_tagger CLI rejects governance); equals the Q1 recomputation over 7312c2a9...97fa2d4b (86 files)",
+  "prior_substantiation": "SESSION SEAL #1139 at e4d514e4 against ad94b9dd; does not carry over after the merge of main 7312c2a9 (plan Phase 3 step 5)",
+  "sealed": true,
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "pass",
+    "ts": "2026-12-04T02:09:23Z"
+  }
+}

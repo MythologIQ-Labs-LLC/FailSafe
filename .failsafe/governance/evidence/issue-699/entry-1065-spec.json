@@ -1,0 +1,16 @@
+{
+ "number": 1065,
+ "title": "IMPLEMENTATION ADDENDUM - plan-699-ssdf-governance-emit (iteration 5); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-03T19:48:56Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-03T1705-beec03`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31; GATE TRIBUNAL PASS #1063; amends IMPLEMENT #1064)",
+  "Answers": "SUBSTANTIATE VETO at pre-seal head 4b382a24 (independent Judge, nothing written by the Judge); Shadow Genome Failure Entry #386",
+  "Report": "`.failsafe/governance/evidence/issue-699/IMPLEMENTATION-addendum.md` (Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-03T1705-beec03/implement-iter2.json` (singleton implement.json is identical; ai_provenance implement / claude)"
+ },
+ "body": "IMPLEMENTATION ADDENDUM for the recovered #699 SSDF emitter. The seal Judge vetoed 4b382a24 on one ground: test_ssdf_governance_emit_state.py line 163 held the literal U+0662 character, while plan iteration 5 and audit iteration 3 N3 require a backslash-u escape so the module stays ASCII, and the IMPLEMENT record did not disclose the difference. Root cause: the file-writing tool decodes a backslash-u escape into the literal character, and no byte-level check ran. Commit b280bb01 writes the escape (runtime value unchanged; blob 678c34ff, sha256 73871708...b9e2); grep for non-ASCII bytes finds nothing in the five #699 Python files. Re-runs under LD16: both test modules 27/27, none skipped (prefix tmp.y37PAMJPPG, empty at start); mutants M1-M18 all killed by their named killers at b280bb01 (prefix tmp.ODMkhJfgjB). Deviation 7 added in the addendum; deviations 1-6 stand. Shadow Genome #386 records the pattern: check audit-closed code forms against the committed bytes at implement time. IMPLEMENTATION.md (#1064) is unchanged. origin/main still ad94b9dd. Not a seal, push or merge."
+}

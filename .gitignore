@@ -146,3 +146,6 @@ docs/roadmap/programs.generated.yaml
 # Embedded Qor-logic runtime build output and download cache (#463 PR-1)
 FailSafe/extension/runtime/
 FailSafe/extension/.runtime-cache/
+
+# #699: local emitter test runs; the emitter run as a script and its binding module never execute this cache (LD15), and test runs redirect it with -X pycache_prefix (LD16)
+tools/governance/__pycache__/

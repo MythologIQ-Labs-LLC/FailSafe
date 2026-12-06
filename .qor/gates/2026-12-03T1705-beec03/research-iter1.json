@@ -1,0 +1,90 @@
+{
+  "phase": "research",
+  "session_id": "2026-12-03T1705-beec03",
+  "ts": "2026-12-03T17:08:25Z",
+  "target": "FailSafe #699 frozen SSDF tagger rejects the governance change class (recovered branch fix/699-ssdf-governance-emit)",
+  "brief_path": "docs/research-brief-699-ssdf-governance-emit-2026-12-03.md",
+  "brief_content_hash": "db9e4c96208d54c1a5ddb41311d2806ed182acc9854a4aac225114d3460a747c",
+  "ledger_entry": 1056,
+  "risk_grade": "L2",
+  "source_revision": "cdeb40777f51325fd40db11eeb3df3156f35cadc",
+  "base_revision": "ad94b9dd5ee299eb05659f19a678dacb918e5ea9",
+  "questions": [
+    "Is the candidate byte-identical to the sealed source 7227df3f?",
+    "Do the sealed plan's locked decisions hold against the installed frozen qor-logic 0.176.1 on current main?",
+    "Is the #698 stacking dependency still needed?",
+    "Does the sealed design answer the owner's 2026-11-17 source-binding comment?",
+    "Which paths does native substantiation write before Step 7.4?",
+    "Which tests reach CI?",
+    "What publication-boundary constraints apply to new evidence?",
+    "Which ledger lanes compete for numbers after #1055?"
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "disposition": "MATCH",
+      "evidence": "three tools/governance blobs identical at 7227df3f and cdeb4077; parent ad94b9dd"
+    },
+    {
+      "id": "F2",
+      "disposition": "MATCH",
+      "evidence": "pinned SHA-256 of both frozen files match; schema enum includes governance; NON_RELEASE_CLASSES={governance}; CLI choices reject it, exit 2"
+    },
+    {
+      "id": "F3",
+      "disposition": "RESOLVED",
+      "evidence": "Vacuous pass glossary home is docs/SYSTEM_STATE.md on main"
+    },
+    {
+      "id": "F4",
+      "disposition": "DRIFT",
+      "evidence": "disposable fixture: untracked and staged qor/scripts file omitted by emitter and frozen CLI; sealed design does not answer the 17:26 comment"
+    },
+    {
+      "id": "F5",
+      "disposition": "INPUT",
+      "evidence": "substantiation writes .failsafe/governance/, .qor/, docs/META_LEDGER.md, SHADOW_GENOME, PROCESS_SHADOW_GENOME(_UPSTREAM), SYSTEM_STATE, GOVERNANCE_INDEX, FEATURE_INDEX, dist/ (ignored)"
+    },
+    {
+      "id": "F6",
+      "disposition": "LIMIT",
+      "evidence": "Python tests are local only; tools/governance/__pycache__ not ignored"
+    },
+    {
+      "id": "F7",
+      "disposition": "CONSTRAINT",
+      "evidence": "candidate files 0 boundary findings; repo-wide 698 pre-existing; sealed-line originals 7 structural findings in 3 files, kept local"
+    },
+    {
+      "id": "F8",
+      "disposition": "VOLATILE",
+      "evidence": "main tail #1055; PR #742 holds branch-local #1056-#1094; #701 branch has no records; re-chain at merge"
+    }
+  ],
+  "drifts": [
+    "file set from git diff base...HEAD omits staged/untracked work (F4)",
+    "stacked baseline a2f411ed obsolete (F3)",
+    "__pycache__ not ignored (F6)"
+  ],
+  "recommendation": "fresh governance-class plan on ad94b9dd carrying the sealed design plus a narrow source-binding guard and a __pycache__ ignore rule; path-free evidence only",
+  "sources": [
+    "tools/governance/ssdf_governance_emit.py",
+    "tools/governance/test_ssdf_governance_emit.py",
+    "tools/governance/README.md",
+    "<site-packages>/qor/scripts/ssdf_tagger.py",
+    "<site-packages>/qor/scripts/version_applicability.py",
+    "<site-packages>/qor/gates/schema/plan.schema.json",
+    "qor/references/glossary.md",
+    "docs/META_LEDGER.md",
+    ".gitignore",
+    "FailSafe issue #699 and comments"
+  ],
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "unknown",
+    "human_oversight": "absent",
+    "ts": "2026-12-03T17:08:25Z"
+  }
+}
