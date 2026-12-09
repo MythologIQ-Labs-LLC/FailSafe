@@ -1,6 +1,6 @@
 # Plan: #723 governed commit publication scope (exact-base, immutable-SHA, create-only)
 
-**iteration**: 6 (answers audit #1085 VETO V1 and notes N1-N7 in `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter5.md`; supersedes iteration 5, sha256 4b4a9a5ee10846c759f7a6129bb6672716c448490256c531b4af726dbedeea5e, preserved in Git as blob 1796e4484296481ea4dd6808994e2aafe2390f86 (`git show f31df8f6:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). LD15 and LD17 are confirmed by #1085 and unchanged; LD16 now applies on every platform. Iteration 5 (amendment after re-seal #1083; supersedes iteration 4, sha256 4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff, preserved in Git as blob acd61fe85fab6db3d5995098f68cb084a7a48781 (`git show d7877bbc:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). Answers Codex review comments 4793033550 (P1, fsmonitor on the Windows cached-mode lookup), 4793033562 (P1, Razor) and 4793033569 (P2, core.filemode) on exact head d7877bbc. Phases 1-4 are implemented and sealed and are not reopened; this iteration adds LD15-LD17 and Phase 5 only. LD1-LD14 stand. Iteration 4 (amendment after seal #1065; supersedes iteration 3, sha256 7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4, preserved in Git as blob 3aa4948d592c98ee894f278982feaa9243fdea84 (`git show 215f8dd9:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied, so the public tree gains no duplicate fixture-slug findings); iteration 2 at `.failsafe/governance/evidence/issue-723/plan-iter2.md`; iteration 1 at `.failsafe/governance/evidence/issue-723/plan-iter1.md`. Answers Codex P1 review comment 4791182643 on exact head 215f8dd9 (`governedCommitSelection.ts:133`, submodule traversal by the pre-consent status). Phases 1-3 are implemented and sealed at #1065 and are not reopened; this iteration adds LD14 and Phase 4 only. LD1-LD13 stand. Iteration 3 answered audit #980 VETO V1-V2; audit #978 grounds stay closed)
+**iteration**: 7 (amendment after re-seal #1148; answers Codex P2 review comment 4794400631 on exact head 0c335c92, `governedCommitSelectionFiles.ts:136`, the approved executable mode must follow the owner execute bit. Supersedes iteration 6, sha256 0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37, preserved in Git as blob 4e21f8eb456277ad2482c2d7233d278ac9c76600 (`git show 0c335c92:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied, as for iterations 3-5, so the public tree gains no duplicate fixture-slug findings). Phases 1-5 are implemented and sealed and are not reopened; this iteration adds LD18 and Phase 6 only. LD1-LD17 stand. Iteration 6 (answers audit #1085 VETO V1 and notes N1-N7 in `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter5.md`; supersedes iteration 5, sha256 4b4a9a5ee10846c759f7a6129bb6672716c448490256c531b4af726dbedeea5e, preserved in Git as blob 1796e4484296481ea4dd6808994e2aafe2390f86 (`git show f31df8f6:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). LD15 and LD17 are confirmed by #1085 and unchanged; LD16 now applies on every platform. Iteration 5 (amendment after re-seal #1083; supersedes iteration 4, sha256 4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff, preserved in Git as blob acd61fe85fab6db3d5995098f68cb084a7a48781 (`git show d7877bbc:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). Answers Codex review comments 4793033550 (P1, fsmonitor on the Windows cached-mode lookup), 4793033562 (P1, Razor) and 4793033569 (P2, core.filemode) on exact head d7877bbc. Phases 1-4 are implemented and sealed and are not reopened; this iteration adds LD15-LD17 and Phase 5 only. LD1-LD14 stand. Iteration 4 (amendment after seal #1065; supersedes iteration 3, sha256 7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4, preserved in Git as blob 3aa4948d592c98ee894f278982feaa9243fdea84 (`git show 215f8dd9:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied, so the public tree gains no duplicate fixture-slug findings); iteration 2 at `.failsafe/governance/evidence/issue-723/plan-iter2.md`; iteration 1 at `.failsafe/governance/evidence/issue-723/plan-iter1.md`. Answers Codex P1 review comment 4791182643 on exact head 215f8dd9 (`governedCommitSelection.ts:133`, submodule traversal by the pre-consent status). Phases 1-3 are implemented and sealed at #1065 and are not reopened; this iteration adds LD14 and Phase 4 only. LD1-LD13 stand. Iteration 3 answered audit #980 VETO V1-V2; audit #978 grounds stay closed)
 
 **change_class**: feature
 
@@ -29,6 +29,8 @@
   - Wiring the verified SHIELD Check Run publisher (#476 remains open for that).
   - Version bump, CHANGELOG stamp, tag or release.
 - exclusions:
+  - (iteration 7) Create-only receipt candidate `d5dccdf4a862627564faa056a42c146067267899` (PR #723 comment 7491073538; present only in an owner archive, not in this repository) is excluded from this cycle by owner direction of 2026-12-09. The exclusion is not a rejection, an implementation or a resolution of that candidate: it remains a separate candidate, and whether it is required for release acceptance is established separately (O4). LD4's exit-0 receipt rule and the disclosed same-SHA residual are unchanged here.
+  - (iteration 7) Of the owner staging branch `fix/723-unadmitted-review-staging`, only `a1105538` (the one-line fix) and `4023f132` (its POSIX regression test M5) are taken, by `git cherry-pick -x`. Not taken: `87c18f73` (governedCommit.ts staging extraction; the second open review finding, a separate cycle), `3b2eb15d` (round-4 main reconciliation and prospective ledger renumbering, redone after #701 merges) and the documentation commits `1c3909cc`, `3838517d`, `504d9ecc` that describe them.
   - `.github/workflows/**` (protected).
   - The owner's evidence archive `failsafe-shield-publication.zip` is not available to this cycle; nothing is imported from it. The guard and its tests are re-derived from the 2026-11-29 comment text and reproduced on this host (research brief F2).
   - Pre-existing Section 4 findings in `governedCommit.ts` (407 lines; `commitPushOpenPr` 227 lines) are reduced, not removed (targets below).
@@ -40,6 +42,7 @@ None blocking. Owner items for merge admission (not inferred, not approved by th
 - **O1**: owner acceptance of the single-parent publication policy (LD2) as the default. It is fail-closed and grants no new authority. Until accepted, #723 is not merge-admissible.
 - **O2**: the pre-existing #723 holds remain: owner GO for merge, installed Windows VS Code / Dev Container acceptance (#719 handoff contract of 2026-11-19), and the #705 credential separation gate.
 - **O3**: whether #715 closes at merge depends on the owner recording the #715 consent-scope decision (#715 checklist item 1) and on O2. This plan supplies the evidence; it does not decide closure.
+- **O4** (iteration 7): whether receipt candidate `d5dccdf4` is required for #723 release acceptance. Owner decision; not inferred, and not blocking this cycle.
 
 Design dialogue record: the governing design is the owner's 2026-11-29 PR #723 comment "Native integration design (proposed, no policy approval inferred)", which already allows "refuse or offer separately authorized refresh"; this plan takes the refusal branch. The 2026-12-03 owner directive cited in iteration 1 is the owner's chat instruction to this planning session (delivery-first: complete #723 using the evidence and remediation candidates recorded in its comments, preserving security, acceptance, privacy and authority boundaries; plan the single-parent policy as the default and list its acceptance as an owner item). It is not recorded in a PR comment or repository file. It does NOT answer O1 (acceptance of the single-parent policy), O2 or O3; those remain open owner items. Approaches weighed: (a) flow-level guard only: rejected, `commitPushOpenPr` is exported and `approvedFiles` is optional (research F3), so a direct caller could bypass it; (b) bind and publish full outgoing history with a wider consent: rejected, it widens authority and needs a different owner decision; (c) guard inside `commitPushOpenPr` with an approved publication scope as a value object: chosen.
 
@@ -81,6 +84,10 @@ Design dialogue record: the governing design is the owner's 2026-11-29 PR #723 c
   Measured on Git 2.55: an invalid boolean (`core.filemode=maybe`) makes every Git command exit 128 (`bad boolean config value`), including the earlier `rev-parse --is-inside-work-tree`. Such a repository is therefore already refused (`not a verified Git worktree`) before this read; the read's own failure branch guards against runner errors and unexpected output. `core.filemode=2` reads `true`, and an empty value reads `false`.
   The observed bit is never a weaker choice. The post-consent verifier still refuses any staged mode that differs from the approved one, so no unapproved mode can be committed or published. Evidence: `governedCommit.ts:203` on d7877bbc (`staged executable mode differs from approved file`) and probes 13 and 13' (the config read starts no program).
 - **LD17 (iteration 5) Razor split, behavior-preserving.** `snapshotExactSelection` spans lines 114-232 at d7877bbc (119 lines; AGENTS.md:19 sets 40). It becomes an orchestrator of at most 40 lines over named helpers, each at most 40 lines with nesting at most 3. Refusal texts are byte-identical. The order of Git calls and checks is unchanged apart from LD15 and LD16. Lines 1-107 (`preConsentGitOptions`, `safePath`, `requiresExactSelection`) do not move, so the FX1003 anchor `governedCommitSelection.ts:43-58` still resolves. Per-file capture moves to a new module, because 239 lines plus helper signatures and LD16 would exceed the 250-line file limit. Evidence: `git show d7877bbc:FailSafe/extension/src/extension/governedCommitSelection.ts | grep -nE "export async function snapshotExactSelection"` -> 114, closing `}` at 232; `wc -l` 239.
+- **LD18 (iteration 7) the observed bit is the owner execute bit.** When LD16 keeps the observed bit (Git trusts the executable bit), the approved mode is `100755` exactly when the owner execute bit (`S_IXUSR`, `0o100`) is set, and `100644` otherwise. Group and other execute bits are ignored. This is the rule Git applies when it stages a regular file with `core.filemode` trusted (it canonicalizes permissions to 0755 or 0644 from the owner bit only). The change is one expression in `resolveApprovedMode`: `info.mode & 0o111` becomes `info.mode & 0o100`. Evidence:
+  - git show 0c335c92:FailSafe/extension/src/extension/governedCommitSelectionFiles.ts | grep -nE "info.mode & 0o111" -> 136:  const observed: FileMode = info.mode & 0o111 ? '100755' : '100644';
+  - git show a1105538 | grep -nE "^\+  const observed" -> 18:+  const observed: FileMode = info.mode & 0o100 ? '100755' : '100644';
+  Before the fix a file at 0645, 0654 or 0655 with `core.filemode` true or unset is approved as `100755`, Git stages `100644`, and the post-consent verifier refuses after `checkout -b` and `git add` (LD10 limitation): a false refusal, never a wider publication. The fix removes the false refusal; the verifier still refuses any staged mode that differs from the approval. Windows is unaffected in production (Node `lstat` reports no execute bit for a regular file there), and default Windows repositories use the cached mode (LD16).
 
 ## Phase 1: Publication guard module and real-Git guard tests
 
@@ -538,6 +545,41 @@ Measured with `collect_findings` on `git archive` trees, structural scope:
 
 The probe fixture uses `example.invalid`, not a GitHub slug. There is no absolute local path, user name or owner identifier in committed text, logs or messages. Ledger text is ASCII only.
 
+## Phase 6 (iteration 7): owner execute bit (Codex P2 4794400631)
+
+### Verification (performed by this plan, not assumed)
+
+- Codex P2 4794400631 (exact head 0c335c92, line 136) reports that a file with group or other execute permission and no owner execute permission is approved as `100755` while Git records `100644`.
+- Owner real-Git evidence on Linux, Git 2.47.3, Node 22.16.0, recorded on PR #723 and not re-run here (no POSIX host on this machine):
+  - comment 7418875365: `captureApprovedFiles` from the exact 0c335c92 blob over core.filemode true, false and unset times new, tracked 100644 and tracked 100755 times all eight owner/group/other execute combinations on 0644: original 54/72 agree with `git add`, candidate 72/72; all 18 disagreements are 0645, 0654 and 0655 under true or unset;
+  - comment 7489203802: the committed M1-M5 suite at staging `4023f132`, 5/5 pass; the falsifying control (restore `0o111`) gives 4 pass and 1 fail, M5 failing at `new-645` with an incorrect `100755` prompt.
+- Reproduced on this Windows host (Git 2.55.0.windows.3, Node 22.24.0) by the platform-independent M6 below, as a plan-time probe on an uncommitted copy: red at 0c335c92 (`645`: approved `100755`, expected `100644`), green with `a1105538` applied (M1-M4 and M6 pass, M5 pending on win32).
+
+### Affected Files
+
+- `FailSafe/extension/src/extension/governedCommitSelectionFiles.ts` (155): line 136 only, by cherry-pick of `a1105538`. Line count unchanged, so the FX1003 anchors at lines 63 and 146 still resolve.
+- `FailSafe/extension/src/test/extension/governedCommitManifestMode.realGit.test.ts` (135): M5 by cherry-pick of `4023f132` (unchanged, +30), then M6 (new, about 25 lines). At most 200 lines; each test body at most 40 lines.
+- `docs/architecture/integrations/governed-commit-pr.md`, line 137: "otherwise the observed bit (always 100644 on Windows)" becomes "otherwise the observed owner execute bit (always 100644 on Windows)". No anchor moves.
+- `docs/FEATURE_INDEX.md`: in the FX885 row, the two `M1-M4` references become `M1-M6`.
+- Records at implement and seal as in Phases 1-5.
+
+No dependency, workflow, allowlist, `-c` site or other production change.
+
+### Unit Tests (red first)
+
+- **M5 (from `4023f132`, unchanged), POSIX real Git through the flow.** For new and tracked `run.sh` with `core.filemode=true`, each disk mode 0644, 0645, 0654, 0655, 0744, 0745, 0754, 0755: the prompt names the expected mode (`100755` iff the owner bit is set), the flow commits, and the committed entry equals it. It skips on win32 (Node cannot set or report these bits there). Its red/green evidence is the owner's Linux run (comment 7489203802); Linux CI runs it natively at the exact head.
+- **M6 (new), platform-independent.** `core.filemode=true`; untracked `run.sh`; the test replaces `fs.lstatSync` on the shared `fs` module object (precedent: `tracker-config-route.test.ts` T5n) so the stat of exactly that path reports permission bits 0645, 0654, 0655, 0744 and 0700 with its real file type; every other call is unchanged and the original is restored in `finally`. `snapshotExactSelection(runner, repo, ['run.sh'])` must approve `100644`, `100644`, `100644`, `100755`, `100755`. The 0744 and 0700 cases are green before and after the fix and prove the injected mode reaches `resolveApprovedMode`. M6 asserts only the approved mode, not the committed mode (on Windows Git stages from its own stat).
+
+Red-first protocol (implement phase; results per case in the implement report). From `FailSafe/extension`, Node 22, `npm run compile` before each run:
+
+1. Commit the test changes (cherry-pick `4023f132`, then M6) on the 0c335c92 source. Run `npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitManifestMode.realGit.test.js`. Expected on win32: M1-M4 pass, M5 pending, M6 red at `645` (approved `100755`).
+2. Cherry-pick `a1105538`. Same run: M1-M4 and M6 pass, M5 pending.
+3. Full CI Commands.
+
+### Publication boundary (repository is public)
+
+The new test uses only temporary repositories; no slug, path, user name or owner identifier is added. `collect_findings` totals at the seal must equal those at 0c335c92 for every touched file.
+
 ## Boundary regressions each test must catch (audit #980 advisory)
 
 | L3 boundary | Regression | Test that fails under it |
@@ -554,6 +596,7 @@ The probe fixture uses `example.invalid`, not a GitHub slug. There is no absolut
 | no program before consent, submodules (iteration 4) | the pre-consent status loses `--ignore-submodules=all` (or uses `untracked`), letting an initialized submodule's own clean filter run | D6, D7 (marker), F2 and F8 (f) (allowlist) |
 | no program before consent, index readers (iteration 5) | an index-reading pre-consent command (`status`, `ls-files` either form) without `-c core.fsmonitor=false` | M1 (marker, guarded lookup seen), F2 and F8 (g), (h) |
 | approved mode equals staged mode (iteration 5, 6) | approved mode taken from the filesystem bit when Git does not trust it, the cached mode when Git does trust it (Windows filemode true/unset), or an unreadable `core.filemode` accepted | M2, M3, M4 |
+| observed mode is Git's (iteration 7) | group or other execute bit without the owner bit approved as `100755` | M5 (POSIX), M6 (every platform) |
 
 ## Section 4 Razor declarations
 
@@ -571,6 +614,7 @@ The probe fixture uses `example.invalid`, not a GitHub slug. There is no absolut
 | (iteration 5) `snapshotExactSelection` | 119 lines at d7877bbc | orchestrator at most 40; every helper at most 40, nesting at most 3 | brought within limit (LD17) |
 | (iteration 5) `governedCommitSelection.ts`, new `governedCommitSelectionFiles.ts` | 239, new | at most 200, at most 160 | within limit (split justified in LD17) |
 | (iteration 5) new `governedCommitManifestMode.realGit.test.ts`; `preConsentAllowlist.ts`; flow suite | new; 85; 163 | at most 200; 120; 250 | within limit |
+| (iteration 7) `governedCommitManifestMode.realGit.test.ts`; `governedCommitSelectionFiles.ts` | 135; 155 | at most 200, test bodies at most 40; unchanged length | within limit |
 
 ## Audit note dispositions (iteration 1)
 
@@ -609,6 +653,11 @@ The probe fixture uses `example.invalid`, not a GitHub slug. There is no absolut
 - **N4**: noted. The 200-line target for `governedCommitSelection.ts` is tight. The implement report measures it, and any overrun is named there with the line count and still stays within the 250-line limit.
 - **N5** (tracked symlink present as a regular file under filemode false refuses `Git file mode is untrusted`, where Git would stage 100644), **N6** (the exit-0-empty branch is mock tolerance only, now named in LD16), **N7** (network-share `.git`, `include.path` or `core.hooksPath`: environmental, not program execution): recorded observations, no change.
 
+## Review dispositions (iteration 7)
+
+- **Codex P2 4794400631** (0c335c92, `governedCommitSelectionFiles.ts:136`): confirmed by the owner's Linux matrices (comments 7418875365, 7489203802) and by M6 on this host. Answered by LD18, M5 and M6.
+- The second open review finding (`governedCommit.ts` staged-manifest and orchestration Razor, staging `87c18f73`) is not in this iteration; it stays open.
+
 ## Feature Inventory Touches
 
 | entry_id | operation | test_path | test_descriptor |
@@ -618,7 +667,7 @@ The probe fixture uses `example.invalid`, not a GitHub slug. There is no absolut
 | FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitPublication.flow.realGit.test.ts | the prompt names repository, base ref and SHA, branch and per-file blob; every Git command before Yes is on the pre-consent allowlist, with only the exact blanking -c values for drivers the run named; local history off the base or a direct call without a scope commits locally and pushes nothing |
 | FX885 | MODIFIED | FailSafe/extension/src/test/shared/publicationBaselineIsolation.test.cjs | no production source file or the built bundle names the red-baseline switch, and the production modules import the guard statically; inserting the name into a temp copy of a production file or the bundle makes the scan report it |
 | FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitDiscovery.test.ts | (iteration 4) a selected directory containing an initialized submodule, or the submodule itself, never runs that submodule's own clean filter before consent; the gitlink is excluded and a submodule-only selection refuses |
-| FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitManifestMode.realGit.test.ts | (iteration 5) the pre-consent mode lookup never runs a configured fsmonitor hook; with core.filemode off a content-only edit of a tracked executable is approved and committed as 100755, and with it on the approved mode equals the committed mode (100644 on Windows); an unreadable core.filemode refuses before hashing |
+| FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitManifestMode.realGit.test.ts | (iteration 5) the pre-consent mode lookup never runs a configured fsmonitor hook; with core.filemode off a content-only edit of a tracked executable is approved and committed as 100755, and with it on the approved mode equals the committed mode (100644 on Windows); an unreadable core.filemode refuses before hashing; (iteration 7) the observed mode follows the owner execute bit only (M5 POSIX, M6 every platform) |
 | FX1008 | n/a-justified | FailSafe/extension/src/test/extension/governedCommitLink.test.ts | the bound commit (parent, tree, message, tip) is still offered for linking after committed, pushed and pr |
 
 ## Definition of Done
@@ -658,6 +707,13 @@ The probe fixture uses `example.invalid`, not a GitHub slug. There is no absolut
 - **D3**: plan-iter5 gate; ledger PLAN #1084 chained from #1083, then audit, implement and seal entries; Shadow Genome #391; FX885 and `governed-commit-pr.md` with FX1003-resolving anchors; publication boundary as in Phase 5.
 - **D4**: protocol steps 1-4 observed as specified (M1, M3 and M4 red natively on d7877bbc on win32; M1, M2 and M3 red under the override; refactor-only step green on every preservation suite with unchanged red cases; all green after LD15/LD16); full CI Commands green.
 
+### Deliverable: owner execute bit (iteration 7)
+
+- **D1**: with `core.filemode` trusted, the approved mode is `100755` iff the owner execute bit is set; group and other bits never make a file executable; the contract says so.
+- **D2**: exactly the `a1105538` expression change in production; `4023f132` unchanged; M6 added; no other production, dependency, workflow or allowlist change; d5dccdf4 and the other staging commits not taken.
+- **D3**: plan gate for iteration 7; ledger PLAN chained from #1148, then audit, implement and seal entries, all branch-local and re-chained after #701 merges; FX885 and `governed-commit-pr.md` updated with FX1003-resolving anchors.
+- **D4**: protocol steps 1-3 observed as specified; full CI Commands on Node 22 with every failure compared against the same command on the 0c335c92 baseline.
+
 ## CI Commands
 
 Run from `FailSafe/extension` unless noted:
@@ -672,6 +728,7 @@ Run from `FailSafe/extension` unless noted:
 - `npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitDiscovery.test.js out/test/extension/governedCommitPublication.flow.realGit.test.js` - (iteration 4) red-first and green run of D6, D7, F2, F8 under plain Mocha
 - `npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitManifestMode.realGit.test.js out/test/extension/governedCommitPublication.flow.realGit.test.js` - (iteration 5) red-first and green run of M1-M4, F2, F8; plus the one-process `--require <scratch>/platform-linux.cjs` run of the M suite (plain Mocha only, protocol step 2)
 - `npm test` - extension-host Mocha, including the new real-Git suites
+- `npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitManifestMode.realGit.test.js` - (iteration 7) red-first and green run of M1-M6
 - `npm run test:ui` - Playwright
 - `npm run governance:ledger-fork` - duplicate entry numbers and Previous Hash forks
 - `qor-logic verify-ledger --post-anchor --boundary 382` (repository root) - chain verification
