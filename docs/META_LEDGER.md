@@ -40270,3 +40270,39 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: SESSION SEAL of the #699 SSDF emitter after the merge of main 7312c2a9 (#736, then #742), by a fresh-context independent Judge that authored none of the research, plan, audits, code, tests, merge, re-chain or implementation records. Merge 345e337a is a true merge (first parent 66396ba5, second 7312c2a9); replaying it with merge-tree conflicts only in six governance records, and the committed tree differs from the automatic merge only there plus LEDGER-RECHAIN.md and rechain699.py. Main's META_LEDGER and SHADOW_GENOME are exact byte prefixes. The Judge recomputed #1129-#1140 with chain_hash from main's #1128 seal: all links and chains match, the 11 re-chain rows equal LEDGER-RECHAIN.md, content hashes are unchanged and masked texts identical; Failure Entries #415-#418 carry 4 remapped Entry citations (+73), bare cross-lane numbers correctly untouched; status documents carry 26 remapped lane citations (23 GOVERNANCE_INDEX, 3 SYSTEM_STATE) and nothing from main was dropped (each dropped lane clause is verbatim in main's line). #699 source, tests, plan and mutation script are byte-identical to 66396ba5. Under LD16 at 97fa2d4b: 27/27 tests, none skipped (prefix tmp.FBZSu2KqlE); M1-M18 all killed by their named killers (prefix tmp.DpSeB51PlT). compile 0, citation-parity 0, test:node 1610 tests 0 fail 38 skipped. Step 7.4 used the emitter, because the frozen ssdf_tagger CLI rejects the governance class (negative control exit 2): python -I -X pycache_prefix with --expect-head 97fa2d4b --expect-base 7312c2a9 and the audited plan sha256 printed PS.2.1, equal to the independent Q1 recomputation with frozen compute_tags over the 86 files of 7312c2a9...97fa2d4b. Seal #973 does not apply; seal #1139 does not carry over. Boundary rule: added files 79 with 0 findings, every modified file at main's count (META_LEDGER 28, SHADOW_GENOME 5, SYSTEM_STATE 4), repository-wide 724 = main, rc 1 pre-existing. Identifier and path scan of the branch content and all 20 branch commit messages: 0. Intent lock VERIFIED; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health 8/8; verdict_reconcile 0. origin/main still 7312c2a9. Not merged, released or tagged.
 
 ---
+
+### Entry #1142: RESEARCH BRIEF - #701 nested-manifest version applicability, fresh cycle from recovered implementations
+
+**Timestamp**: 2026-12-09T22:10:00Z
+**Phase**: RESEARCH
+**Author**: Analyst
+**Session**: `2026-12-09T2210-f2fdcc`
+**Risk Grade**: L2
+**Report**: `docs/research-brief-701-nested-manifest-reconstruction-2026-12-09.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-09T2210-f2fdcc/research.json`
+
+**Content Hash**: `b6d986bbbfba69a10482346d713c729078f3e6b9466c38b7f6f1587e621cae07`
+**Previous Hash**: `2afb93658b6825ca50b0859ae3b7f324b0c56d37897560858c3ab4e2983faca7`
+**Chain Hash (Merkle seal)**: `8bd33802410060a95b4e00fab2092c003b9c76ce2791cb2ae3bca49a9d32761d`
+
+**Decision**: Research for a fresh #701 cycle on branch fix/701-version-applicability-nested at protected main 17453f72, under the owner's Option B direction (issue #701 comment 7567270165): the recovered original seal commit 2dad165e and the later branch-local line 8b16b9a8 are reference inputs only. Their four tool files are blob-identical; only the README differs, and the later README drops the #699 section main carries, so it is not carried. Historical seal #984 and the later line's #1056-#1058 are custody history, not carried, and grant nothing. Frozen qor-logic 0.176.1 pins re-verified; governance_helpers imports no qor at module level and _compute_new imports qor only past the release classes. The defect reproduces on main (frozen validate FileNotFoundError pyproject.toml); 69 v* tags, highest v6.0.13, local tags equal remote, clone not shallow. Three defects reproduced on disposable fixtures: a dirty manifest under assume-unchanged or skip-worktree is accepted (git diff trusts index flags); a configured core.fsmonitor program runs during a read-only check; two change_class declarations give an order-dependent verdict. Constraint: system core.autocrlf=true leaves the manifest LF in the index and CRLF in the working tree, so the identity rule must accept the exact CRLF image without running git filters. The 29 recovered tests pass against the installed runtime; none covers the three defects. Branch-local numbering from #1142. Advisory only; delegation to /qor-plan. No source changed in this phase.
+
+---
+
+### Entry #1143: PLAN - plan-701-version-applicability-nested (iteration 1)
+
+**Timestamp**: 2026-12-09T22:40:00Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-09T2210-f2fdcc`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 1, sha256 dbce3550c3f07f4fb2a1de56036e1821bcda95e57c43b1d017cf2e373e4beb5d)
+**Gate**: `.qor/gates/2026-12-09T2210-f2fdcc/plan-iter1.json` (singleton plan.json is identical; ai_provenance plan / claude)
+
+**Content Hash**: `dbce3550c3f07f4fb2a1de56036e1821bcda95e57c43b1d017cf2e373e4beb5d`
+**Previous Hash**: `8bd33802410060a95b4e00fab2092c003b9c76ce2791cb2ae3bca49a9d32761d`
+**Chain Hash (Merkle seal)**: `f9f59de159e9822346337064e5e3fb97839b8e0b21df20ef72e7827aaa8881a9`
+
+**Decision**: PLAN iteration 1 for #701 on protected main 17453f72, change_class governance, doc_tier standard, after operator design dialogue. Option B: the four tool blobs recovered from 2dad165e (identical at 8b16b9a8) are carried byte-for-byte as the first source commit and then corrected red-first; seal #984 and the later line's #1056-#1058 are not carried and grant nothing. Three corrections, each answering a defect reproduced in research #1142: LD2 working-tree identity by direct bytes in place of git diff (closes the assume-unchanged and skip-worktree bypass and the core.fsmonitor program run), refusing symbolic links and reparse points on the path and accepting only the exact blob or, when the blob holds no CR, its exact CRLF image (operator decision, because core.autocrlf=true leaves the manifest LF in the index and CRLF in the working tree); LD3 exactly one change_class declaration and one pinned-regex match, read from the same plan bytes that are hashed; LD5 README section appended after main's, preserving #699. Operator-confirmed non-goals with rationale: expect-head and expect-plan pins, full admission for the governance class, an AST allow-list instead of the whole pinned helper module, remote tag verification inside the tool. 11 new tests in test_nested_manifest_identity.py, 7 red on the carried code; 29 carried tests are the differential baseline. plan_text_consistency_lint rc 0; plan_grep_lint 5 citations truth-checked, 0 warnings; frozen validate on this plan returns version-not-applicable natively. Next: independent /qor-audit. No source edit, push or merge.
+
+---

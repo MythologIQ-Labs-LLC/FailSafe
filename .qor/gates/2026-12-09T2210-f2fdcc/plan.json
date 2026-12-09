@@ -1,0 +1,64 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-09T2210-f2fdcc",
+  "ts": "2026-12-09T22:14:48Z",
+  "plan_path": ".failsafe/governance/plans/plan-701-version-applicability-nested.md",
+  "phases": [
+    "Carry the recovered implementation",
+    "Red-first corrections",
+    "Documentation and records"
+  ],
+  "open_questions": [
+    "Q1 Leaf-link test coverage (disclosed, non-blocking)",
+    "Q2 Merge order with other lanes (disclosed, non-blocking)"
+  ],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "governance",
+  "originating_remediation": "FailSafe #701 frozen version_applicability reads only a root pyproject.toml; the canonical manifest is FailSafe/extension/package.json",
+  "boundaries": {
+    "limitations": [
+      "local Python tool",
+      "its tests need the installed frozen qor-logic 0.176.1 and are not run by repository CI (they are local evidence)",
+      "the checker refuses by design when the installed files differ from the pinned bytes",
+      "trusted, not pinned: the Python interpreter and its standard library, the git executable, the repository's git configuration for the read-only plumbing calls it still makes (`rev-parse`, `for-each-ref`, `cat-file`, `tag --list`), the directory named by `--repo-root` and its ancestors, and the completeness of the local `v*` tag set (the operator compares `tag_count` and `highest_tag` with the remote's tags)",
+      "the working-tree identity check runs as the operator's own principal and is not an OS isolation boundary (a same-principal writer racing between the link checks and the read is out of scope; the verdict is always computed from the verified HEAD blob, never from working-tree bytes)",
+      "a change-class declaration line inside a fenced code block still counts as a declaration and refuses",
+      "tests that need a file symbolic link skip where the host cannot create one, and the directory-link test uses a junction on Windows and a symbolic link elsewhere, so it always runs"
+    ],
+    "non_goals": [
+      "editing frozen Qor-logic source, the installed package or any vendored qor-* skill",
+      "the substantiate Step 7.5 version bump (still root-manifest only; release-time owner decision)",
+      "any Qortara hosted substitution",
+      "changing #695, #705 or #709 plans, records or VETOs",
+      "carrying or re-validating historical seal #984 or the later line's #1056-#1058",
+      "refusal pins `--expect-head` and `--expect-plan-sha256` (the verdict prints `head`, `blob` and `plan_sha256`, which the auditor compares; no reproduced defect needs a pin)",
+      "full repository admission for the `governance` class (the frozen validator reads no manifest for it, and parity is kept)",
+      "executing an AST allow-list of selected definitions instead of the whole pinned `governance_helpers.py` (research F3: the module imports no `qor` at load, and the one `qor` import sits past the release classes)",
+      "verifying remote tag completeness inside the tool"
+    ],
+    "exclusions": [
+      "version bump, tag, CHANGELOG stamp, ledger write by the checker, importing `qor` at runtime, running `git diff`, `git status` or any git filter from the checker, any change under `.github/workflows/`, any new dependency"
+    ]
+  },
+  "feature_inventory_touches": [],
+  "ci_commands": [
+    "`python -X pycache_prefix=\"$(mktemp -d)\" -m unittest discover -s tools/governance -p \"test_*nested*.py\" -v` - the carried and new checker tests against the installed frozen runtime",
+    "`python -I -X pycache_prefix=\"$(mktemp -d)\" tools/governance/version_applicability_nested.py --plan <feature probe plan> --manifest FailSafe/extension/package.json --repo-root .` - real-repository verdict at the pre-seal head",
+    "`python -X pycache_prefix=\"$(mktemp -d)\" -m unittest discover -s tools/governance -p \"test_ssdf_governance_emit*.py\"` - #699 emitter unaffected",
+    "`qor-logic governance-health --profile skill-entry` - governance artifacts healthy",
+    "`npm --prefix FailSafe/extension run test:node` - repository guard tests unaffected (records-only changes still run guards)"
+  ],
+  "iteration": 1,
+  "source_revision": "17453f72d5fd8840083e0a4a91544f048e9f76b6",
+  "plan_sha256": "dbce3550c3f07f4fb2a1de56036e1821bcda95e57c43b1d017cf2e373e4beb5d",
+  "provenance_note": "fresh cycle on 17453f72 from recovered reference inputs 2dad165e and 8b16b9a8 (Option B); seal #984 and #1056-#1058 do not apply",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-09T22:14:48Z"
+  }
+}
