@@ -40423,3 +40423,27 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT for #701 after GATE TRIBUNAL PASS #1148. Intent lock captured at 4c57694a. Phase 1 deb1ac97 carries the four recovered 2dad165e blobs byte-identical (29/29 carried tests pass). Phase 2 red 5d64c039 adds the 14 planned tests; on the carried code exactly the 12 red-marked tests fail, each on behaviour, the CR-holding guard passes and the leaf-link test skips (no file-symlink privilege on this host). Phase 2 green e6e5267b: LD2 worktree_identity (direct bytes, exact blob or exact CRLF image, links and reparse points refused, no git filter or hook), LD3 single change_class declaration from the hashed plan bytes, LD9 nested_manifest_version.py canonical root version (json repeated-key and NaN refusal, tomllib), LD10 required --repo-root. Phase 3 9606ef0c appends the README section; main's README is a byte prefix. Qualification at 9606ef0c: 43 tests, 42 pass, 1 skip; real-repository feature probe exit 0 target 6.1.0 highest v6.0.13 blob c5e9a878; #699 emitter 27/27; governance-health 8/8; test:node 1610 tests 1569 pass 2 fail 39 skipped, both failures in the planted-interpreter suite and host-environmental (no file under FailSafe/ changed). Razor: max 249 lines per file, 21 per function, nesting 3. The owner-required symlink leaf qualification on a capable host is pending and not claimed. Not sealed, pushed or merged.
 
 ---
+
+### Entry #1150: SESSION SEAL - plan-701-version-applicability-nested (iteration 3); sealed head acff61ab
+
+**Timestamp**: 2026-12-09T23:19:23Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-09T2210-f2fdcc`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise)
+**Entry ID**: `6ddf3e4339ea`
+**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 3, sha256 fa0146f26b2bddcb598eb04b03a273e4db923e03d615dea4f27fc19592264667; GATE TRIBUNAL PASS #1148; IMPLEMENT #1149)
+**Sealed head**: acff61abe1bad6272fa12b7c5b00be1e98c4bbe3 (pre-seal head; pinned base 17453f72d5fd8840083e0a4a91544f048e9f76b6)
+**Report**: `.failsafe/governance/evidence/issue-701/SUBSTANTIATE.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-09T2210-f2fdcc/substantiate-iter1.json` (singleton substantiate.json is identical; ai_provenance substantiate / claude)
+**SSDF Practices**: PS.2.1
+**Spec Corpus Hash**: none (no spec deltas declared)
+
+**Content Hash**: `fb397bcf2cd6c159a5366234776a33eb981c1b56a6197f488774f9e30dcabf3e`
+**Previous Hash**: `7659c4131fdc1d7dd9d592dc64a7b84a00302d528c53e3e11180ce2828e6a26e`
+**Chain Hash (Merkle seal)**: `21cd961263c100afb567dbbf4589809fe9be4345ee5855ddb31030b2572bb2c5`
+
+**Decision**: SESSION SEAL of #701 (nested-manifest version applicability, Option B fresh cycle on protected main 17453f72) by a fresh-context independent Judge that authored none of the research, plan, audits, code, tests or implementation records. deb1ac97 carries exactly the four 2dad165e blobs (ebfb9e2e, a242fb17, 2577b732, 68016048). Red run on an archive of 5d64c039: 43 run, 23 failures, 0 errors, 1 skip; the distinct failing tests are exactly the 12 marked red, each an assertion on behaviour; the CR-holding guard passes. Green on an archive of acff61ab: 43 run, 42 pass, 1 skip (leaf link, WinError 1314). #699 emitter 27/27. Real-repository feature probe: exit 0, target 6.1.0, highest v6.0.13, 69 tags, blob c5e9a878. Razor: max 249 lines per file, 21 per function, nesting 3, no nested ternaries. Main's README is an LF byte prefix of the head README. No file under FailSafe/ or .github/ changed (FailSafe tree 499db6ad on both). test:node 1610 tests, 1569 pass, 2 fail, 39 skipped: T13 (g) and LD20, traced to the host pip launchers failing to start (exit 126) while the FailSafe tree equals main's; host-environmental. Step 7.4 used the #699 emitter (frozen ssdf_tagger rejects governance, exit 2) on a clean tree at acff61ab: PS.2.1, equal to the independent compute_tags recomputation over 58 files. Ledger #1142-#1149 recomputed from main's #1141 chain 2afb9365: all links, chains and content hashes match; main's META_LEDGER and SHADOW_GENOME are byte prefixes. Intent lock VERIFIED; governance-health 8/8; verify-ledger post-anchor clean; ledger-fork rc 0; citation-parity rc 0; verdict_reconcile 0; doc_integrity strict PASS. Boundary: added 52 files 0 findings, modified files at main's counts (META_LEDGER 28, SHADOW_GENOME 5), repository-wide 724 = main, rc 1 pre-existing; identifier and path scan of content and 12 commit messages 0. Step 7.7 seal_entry_check rc 1 (no parseable latest entry) is identical on main 17453f72 (frozen checker expects phase-tagged plan names); substituted by the independent chain recomputation and ledger-fork rc 0. Step 7.8 inspected 0 sessions; the five gate artifacts were confirmed by hand. UNPLANNED, non-blocking: worktree_identity takes a commit parameter beyond the planned signature (needed for the LD2 message) and LD3 sits in helper declared_class. Open admission conditions, not claimed: capable-host symlink leaf run (owner), POSIX link behaviour, re-chain if main moves (plan Q2), remote tag comparison. Not pushed, merged, released or tagged.
+
+---
