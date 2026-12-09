@@ -1,0 +1,15 @@
+{
+ "number": 1145,
+ "title": "PLAN - plan-701-version-applicability-nested (iteration 2)",
+ "fields": {
+  "Timestamp": "2026-12-09T22:29:23Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-09T2210-f2fdcc`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 2, sha256 877c34e63c71641e1cbb5f9afb6fd5a4b3e408b65bc59f9a3b904ee33732651f; supersedes iteration 1 dbce3550, preserved at .failsafe/governance/evidence/issue-701/plan-iter1.md)",
+  "Answers": "GATE TRIBUNAL VETO Entry #1144, report `.failsafe/governance/evidence/issue-701/AUDIT-PLAN-iter1.md`",
+  "Gate": "`.qor/gates/2026-12-09T2210-f2fdcc/plan-iter2.json` (singleton plan.json is identical; supersedes_plan_sha256 = iteration 1; ai_provenance plan / claude)"
+ },
+ "body": "PLAN iteration 2 for #701, answering audit VETO #1144. V1: new LD9 refuses a manifest whose single frozen-pattern match is not its canonical root version (root object of package.json, [project] of pyproject.toml, [package] of Cargo.toml), refusing repeated JSON keys at any depth and unparsable manifests, with standard-library json and tomllib only, in a new module tools/governance/nested_manifest_version.py; this answers the owner's pre-native evidence comment 7565620758, which rejects the duplicate-JSON-version evasion and asks for duplicate-key and canonical-root refusal. The same comment's explicit-root requirement (auditor note N2) becomes LD10, --repo-root required. V2: the single-read test counts Path.open of the plan, which both read_text and read_bytes use, so it fails on the carried code. V3: line-ending tests set the fixture repository's own core.autocrlf (false for the CRLF image, true for near images), so their red results do not depend on host configuration. N1: the link refusal message wording is fixed. N3: #1143's late Timestamp is recorded, not edited. 14 new tests; re-run on a scratch copy before this iteration: 13 fail on the carried code (12 on behaviour, 1 on wording), the leaf-link test skips on this host, and with the drafted corrections 43 tests pass with that one skip. plan_text_consistency_lint rc 0; plan_grep_lint 5 citations, 0 warnings. Next: independent /qor-audit iteration 2. No source edit, push or merge."
+}

@@ -40326,3 +40326,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Independent fresh-context GATE TRIBUNAL (Option B; audit_risk_score option_b_required true) of plan-701 iteration 1 on protected main 17453f72. Reproduced: the four carried blobs at 2dad165e and 8b16b9a8; 29 carried tests green under a fresh pycache prefix; the three frozen pins and 0.176.1; every plan citation; research F4 (assume-unchanged and skip-worktree dirty manifest accepted), F5 (core.fsmonitor program runs) and F6 (order-dependent class). Soundness: the CRLF-image rule cannot change a verdict (computed from the verified blob; the image decodes to identical text); the lstat walk catches junctions only through FILE_ATTRIBUTE_REPARSE_POINT (S_ISLNK is false for a junction); the remaining rev-parse, for-each-ref, cat-file and tag calls run no configured fsmonitor, filter, textconv, pager or external diff program (control: git diff runs it); LD3 equals frozen parse_change_class when exactly one match exists. VETO grounds, all plan-text: V1 specification-drift, the owner's negative-evidence item 'malformed duplicate JSON version can evade a count of regex matches' (NOT accepted for the successor) is carried silently (duplicate key and nested-only version both exit 0 target 6.1.0); V2 test-failure, the same-bytes test as described passes on the carried code (1 read_bytes call, hash equal) because frozen read_text does not use read_bytes; V3 test-failure, the CRLF red claim is false with make_repo fixtures under system core.autocrlf=true (exit 0; red only with repository-local autocrlf=false), so DoD D4 is unattainable as written. Ledger: main is a byte prefix; #1142 and #1143 recomputed with frozen chain_hash from #1141 2afb9365. Razor feasible. Shadow Genome Failure Entry #419. Next: /qor-plan iteration 2. No source, plan, push or merge.
 
 ---
+
+### Entry #1145: PLAN - plan-701-version-applicability-nested (iteration 2)
+
+**Timestamp**: 2026-12-09T22:29:23Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-09T2210-f2fdcc`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 2, sha256 877c34e63c71641e1cbb5f9afb6fd5a4b3e408b65bc59f9a3b904ee33732651f; supersedes iteration 1 dbce3550, preserved at .failsafe/governance/evidence/issue-701/plan-iter1.md)
+**Answers**: GATE TRIBUNAL VETO Entry #1144, report `.failsafe/governance/evidence/issue-701/AUDIT-PLAN-iter1.md`
+**Gate**: `.qor/gates/2026-12-09T2210-f2fdcc/plan-iter2.json` (singleton plan.json is identical; supersedes_plan_sha256 = iteration 1; ai_provenance plan / claude)
+
+**Content Hash**: `877c34e63c71641e1cbb5f9afb6fd5a4b3e408b65bc59f9a3b904ee33732651f`
+**Previous Hash**: `59b9e459bd055980a434e542aaa7b004d939510a0b7148f596a540584a388328`
+**Chain Hash (Merkle seal)**: `df9fe94729999b5f2dcbb4b5149377c8ae40086de6ea2e695cd7327970eb36a9`
+
+**Decision**: PLAN iteration 2 for #701, answering audit VETO #1144. V1: new LD9 refuses a manifest whose single frozen-pattern match is not its canonical root version (root object of package.json, [project] of pyproject.toml, [package] of Cargo.toml), refusing repeated JSON keys at any depth and unparsable manifests, with standard-library json and tomllib only, in a new module tools/governance/nested_manifest_version.py; this answers the owner's pre-native evidence comment 7565620758, which rejects the duplicate-JSON-version evasion and asks for duplicate-key and canonical-root refusal. The same comment's explicit-root requirement (auditor note N2) becomes LD10, --repo-root required. V2: the single-read test counts Path.open of the plan, which both read_text and read_bytes use, so it fails on the carried code. V3: line-ending tests set the fixture repository's own core.autocrlf (false for the CRLF image, true for near images), so their red results do not depend on host configuration. N1: the link refusal message wording is fixed. N3: #1143's late Timestamp is recorded, not edited. 14 new tests; re-run on a scratch copy before this iteration: 13 fail on the carried code (12 on behaviour, 1 on wording), the leaf-link test skips on this host, and with the drafted corrections 43 tests pass with that one skip. plan_text_consistency_lint rc 0; plan_grep_lint 5 citations, 0 warnings. Next: independent /qor-audit iteration 2. No source edit, push or merge.
+
+---
