@@ -16,7 +16,7 @@ git executable and the repository's git configuration, and the completeness of
 the local ``v*`` tag set (run ``git fetch --tags origin`` first). See
 tools/governance/README.md.
 
-Usage: python version_applicability_nested.py --plan <plan.md> --manifest <path> [--repo-root .]
+Usage: python version_applicability_nested.py --plan <plan.md> --manifest <path> --repo-root <root>
 """
 from __future__ import annotations
 
@@ -39,6 +39,7 @@ _HERE = str(Path(__file__).resolve().parent)
 if _HERE not in sys.path:  # `python -I` leaves the script directory off the path
     sys.path.append(_HERE)
 import nested_manifest_git as g  # noqa: E402
+import nested_manifest_version as mv  # noqa: E402
 from nested_manifest_git import Refusal  # noqa: E402
 
 PINNED_VERSION = "0.176.1"
@@ -187,14 +188,24 @@ def _result(fz: Frozen, change_class: str, target, highest, tags: list[str], ext
             **extra, "tag_count": len(tags), "highest_tag": name}
 
 
+_DECLARATION = re.compile(r"^\*\*change_class\*\*:", re.MULTILINE)
+
+
+def declared_class(text: str, fz: Frozen) -> str:
+    """The class of the plan's single declaration, matched once by the pinned regex."""
+    declarations = len(_DECLARATION.findall(text))
+    matches = list(fz.helpers._CHANGE_CLASS_RE.finditer(text))
+    if declarations != 1 or len(matches) != 1:
+        raise Refusal(f"the plan needs exactly one canonical **change_class** declaration "
+                      f"({declarations} declarations, {len(matches)} canonical)")
+    return matches[0].group(1)
+
+
 def verdict(plan: Path, repo_root: Path, manifest: str, fz: Frozen) -> dict:
     """The frozen verdict for ``plan`` with ``manifest`` read at HEAD."""
-    try:
-        change_class = fz.helpers.parse_change_class(plan)
-    except ValueError as exc:
-        raise Refusal(str(exc)) from exc
-    extra = {"manifest": manifest, "blob": None, "head": None,
-             "plan_sha256": hashlib.sha256(plan.read_bytes()).hexdigest()}
+    raw = plan.read_bytes()
+    change_class = declared_class(g.decode(raw, str(plan)), fz)
+    extra = {"manifest": manifest, "blob": None, "head": None, "plan_sha256": hashlib.sha256(raw).hexdigest()}
     if change_class in fz.non_release:
         tags = g.tag_names(repo_root)
         return _result(fz, change_class, None, fz.helpers._highest_tag(tags), tags, extra)
@@ -203,7 +214,10 @@ def verdict(plan: Path, repo_root: Path, manifest: str, fz: Frozen) -> dict:
     fmt = g.check_repository(repo_root)
     extra["head"] = g.head_commit(repo_root)
     extra["blob"], text = g.manifest_blob(repo_root, fmt, extra["head"], manifest, fz.patterns)
-    current = current_version(text, fz.patterns[manifest.rsplit("/", 1)[-1]])
+    name = manifest.rsplit("/", 1)[-1]
+    current = current_version(text, fz.patterns[name])
+    if mv.canonical_version(name, text) != "%d.%d.%d" % current:
+        raise Refusal(f"the pattern match {current} is not the manifest's canonical root version")
     tags, highest = release_tags(repo_root, fz.helpers)
     return _result(fz, change_class, fz.helpers._compute_new(*current, change_class), highest, tags, extra)
 
@@ -220,7 +234,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--plan", required=True)
     parser.add_argument("--manifest", required=True)
-    parser.add_argument("--repo-root", default=".")
+    parser.add_argument("--repo-root", required=True)
     args = parser.parse_args(argv)
     try:
         result = _run(args)

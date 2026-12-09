@@ -20,6 +20,7 @@ import hashlib
 import io
 import os
 import re
+import stat
 import subprocess
 from pathlib import Path
 
@@ -116,7 +117,7 @@ def _entry(tree: bytes, name: str, want: bytes) -> str:
     raise Refusal(f"{name!r} not found in the tree")
 
 
-def _decode(data: bytes, path: str) -> str:
+def decode(data: bytes, path: str) -> str:
     """Strict UTF-8 with universal newlines, as the frozen ``Path.read_text`` decodes."""
     try:
         return io.TextIOWrapper(io.BytesIO(data), encoding="utf-8", newline=None).read()
@@ -137,11 +138,36 @@ def manifest_blob(repo_root: Path, fmt: str, commit: str, path: str, names) -> t
         want = _REGULAR_FILE if index == len(parts) - 1 else _DIRECTORY
         oid = _entry(verified(repo_root, fmt, "tree", oid), part, want)
     data = verified(repo_root, fmt, "blob", oid)
-    try:
-        git(repo_root, "diff", "--quiet", commit, "--", path)
-    except Refusal:
-        raise Refusal(f"{path} in the working tree differs from commit {commit}") from None
-    return oid, _decode(data, path)
+    worktree_identity(repo_root, path, data, commit)
+    return oid, decode(data, path)
+
+
+def _is_link(info: os.stat_result) -> bool:
+    reparse = getattr(info, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)
+    return stat.S_ISLNK(info.st_mode) or bool(reparse)
+
+
+def worktree_identity(repo_root: Path, path: str, blob: bytes, commit: str) -> None:
+    """Refuse unless the working copy of ``path`` is ``blob`` or its exact CRLF image.
+
+    Reads the file directly; runs no git command, filter or hook. Every component
+    below ``repo_root`` must be a plain directory or, last, a regular file.
+    """
+    parts, current = path.split("/"), Path(repo_root)
+    for index, part in enumerate(parts):
+        current = current / part
+        shown = "/".join(parts[:index + 1])
+        try:
+            info = os.lstat(current)
+        except OSError as exc:
+            raise Refusal(f"{path} in the working tree differs from commit {commit}: {exc}") from exc
+        kind_ok = stat.S_ISREG(info.st_mode) if index == len(parts) - 1 else stat.S_ISDIR(info.st_mode)
+        if _is_link(info) or not kind_ok:
+            what = "is a link or reparse point" if _is_link(info) else "has the wrong file type"
+            raise Refusal(f"{path} in the working tree differs from commit {commit}: {shown!r} {what}")
+    data = current.read_bytes()
+    if data != blob and (b"\r" in blob or data != blob.replace(b"\n", b"\r\n")):
+        raise Refusal(f"{path} in the working tree differs from commit {commit}")
 
 
 def tag_names(repo_root: Path) -> list[str]:
