@@ -1,37 +1,20 @@
 {
   "phase": "audit",
   "session_id": "2026-12-09T2210-f2fdcc",
-  "ts": "2026-12-09T22:40:26Z",
+  "ts": "2026-12-09T22:53:09Z",
   "target": ".failsafe/governance/plans/plan-701-version-applicability-nested.md",
-  "verdict": "VETO",
+  "verdict": "PASS",
   "report_path": ".agent/staging/AUDIT_REPORT.md",
   "risk_grade": "L2",
-  "findings_categories": [
-    "test-failure",
-    "specification-drift"
-  ],
-  "target_content_hash": "877c34e63c71641e1cbb5f9afb6fd5a4b3e408b65bc59f9a3b904ee33732651f",
-  "violations": [
-    {
-      "id": "V1",
-      "category": "test-failure",
-      "location": "iteration history; Phase 2 red-first summary; DoD D4",
-      "description": "red-first counts false: 11 tests marked not 12; linked-ancestor test is behaviour-red (carried accepts identical-bytes junction, exit 0); CR-holding test passes on carried; at most 12 fail, D4 requires 13"
-    },
-    {
-      "id": "V2",
-      "category": "specification-drift",
-      "location": "LD9; Phase 2 tests; DoD D1",
-      "description": "non-mapping JSON root or TOML project/package value passes the single match; LD9 lists no refusal and no test; conforming draft tracebacks exit 1"
-    }
-  ],
+  "findings_categories": [],
+  "target_content_hash": "fa0146f26b2bddcb598eb04b03a273e4db923e03d615dea4f27fc19592264667",
   "reviews_remediate_gate": null,
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
-    "human_oversight": "veto",
-    "ts": "2026-12-09T22:40:26Z"
+    "human_oversight": "pass",
+    "ts": "2026-12-09T22:53:09Z"
   }
 }

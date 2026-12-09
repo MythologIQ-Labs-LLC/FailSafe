@@ -40384,3 +40384,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: PLAN iteration 3 for #701, answering audit VETO #1146. V1: red-first count corrected from the actual scratch run: the linked-ancestor test is red on behaviour (the carried git diff follows a junction to identical bytes, exit 0) and is now marked; the CR-holding test passes on the carried code and is not red; exactly 12 of the 14 new tests fail on the carried code, each on behaviour, the leaf-link test skips on this host; D4 says 12. V2: LD9 now requires every step of the root path to be an object or table, so a JSON array root, [[project]] or [[package]] arrays of tables and a scalar project key refuse with the no-string-version message instead of a traceback; four cases added to the existing canonical-root test. Notes: N1 parse_constant refuses NaN and Infinity (one case added); N2 README names the manifests refused although frozen validate reads them (Poetry-only pyproject, workspace-inherited Cargo version, dynamic version); N3 LD3 says one caller; N4 st_file_attributes read with getattr. Re-run before this iteration: the 12 marked tests fail on the carried code, and with the drafted corrections all 43 tests pass with the one leaf-link skip. plan_text_consistency_lint rc 0; plan_grep_lint 5 citations, 0 warnings. Next: independent /qor-audit iteration 3. No source edit, push or merge.
 
 ---
+
+### Entry #1148: GATE TRIBUNAL - plan-701-version-applicability-nested (iteration 3) PASS
+
+**Timestamp**: 2026-12-09T22:53:21Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-09T2210-f2fdcc`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 3, sha256 fa0146f26b2bddcb598eb04b03a273e4db923e03d615dea4f27fc19592264667)
+**Report**: `.failsafe/governance/evidence/issue-701/AUDIT-PLAN-iter3.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-09T2210-f2fdcc/audit-iter3.json` (singleton audit.json is identical; ai_provenance audit / claude / pass)
+
+**Content Hash**: `0a612547ea9f10a69c77912294ac5552bafc5bbee1f5d350d3b31a2968cde871`
+**Previous Hash**: `2edd646e1fe6269ab32188f54855e6e9db9dbdbd84006e5c0e3174c4f0c0f214`
+**Chain Hash (Merkle seal)**: `33e1f0069f316997a0e4bf4d869e9c8d0b9f9e1a6f9de271a0ca4f71c540fdf2`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL (Option B; audit_risk_score option_b_required true; not the iteration 1 or 2 Judge) of plan-701 iteration 3 on protected main 17453f72. Prior grounds closed: #1144 V1-V3 and #1146 V1-V2. The Judge built the 14 planned tests from the plan text in a scratch directory and ran them with the 29 carried tests against git archive 2dad165e: 43 ran, the 29 carried pass, exactly the 12 red-marked tests fail, each on behaviour (exit code, fsmonitor marker or 2 plan opens), the CR-holding guard passes and the leaf-link test skips (WinError 1314, Q1); D4 is met. A scratch draft of LD2, LD3, LD9 and LD10 written from the plan text alone passes all 43 tests with that one skip within the Razor (checker 246 lines, functions at most 20, nesting 3). A 30-case manifest fuzz and a plan and argument sweep end only in exit 0 or exit 2, never a traceback or exit 1. Real-repository probe: exit 0, target 6.1.0, highest v6.0.13, blob c5e9a878. Every LD1-LD10 citation re-walked; frozen pins and 0.176.1 re-hashed. Ledger: main is a byte prefix of HEAD; #1142-#1147 recomputed with frozen chain_hash from #1141 2afb9365. Notes: N1 the linked-ancestor red mark rests on the Windows junction (the implement record names its host); N2 escaped root key with equal nested match accepted, consistent; N3 test:node and ledger-fork not run by the Judge. Next: /qor-implement. No source, plan, push or merge.
+
+---
