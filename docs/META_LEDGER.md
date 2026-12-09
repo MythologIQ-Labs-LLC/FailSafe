@@ -40365,3 +40365,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Independent fresh-context GATE TRIBUNAL (Option B; audit_risk_score option_b_required true; not the iteration 1 Judge) of plan-701 iteration 2 on protected main 17453f72. All #1144 grounds closed: the Judge rebuilt the 14 planned tests in a scratch directory and ran them against the carried 2dad165e code. V1 repeated-key, non-root-version and missing --repo-root cases exit 0 on carried (red); V2 open-count test fails on carried (2 opens); V3 CRLF-image (exit 2) and near-image (exit 0) results are red with repository-local core.autocrlf whatever the host setting. A scratch draft of LD2, LD3, LD9 and LD10 passes 43 tests with 1 skip within the Razor (checker 244 lines). On the real repository it gives exit 0, target 6.1.0, highest v6.0.13, blob c5e9a878. Every LD1-LD10 citation re-walked; frozen pins and 0.176.1 re-hashed. VETO grounds, all plan-text: V1 test-failure, the red-first evidence and DoD D4 are false. Only 11 tests carry a red mark, not 12. The linked-ancestor test is red on behaviour, not wording: the carried git diff follows a junction to identical bytes and exits 0. The CR-holding test passes on carried in 12 variants. At most 12 new tests fail on Phase 1, but D4 requires 13. V2 specification-drift, LD9 has no refusal for a non-mapping JSON root or TOML project/package value. Each of the four such manifests reproduced exits 0 on carried; a draft that follows the LD9 text and passes all planned tests tracebacks with exit 1 (AttributeError), contradicting D1 and the 0/1/2 contract. Ledger: main is a byte prefix of HEAD; #1142-#1145 recomputed with frozen chain_hash from #1141 2afb9365. Shadow Genome Failure Entry #420. Next: /qor-plan iteration 3. No source, plan, push or merge.
 
 ---
+
+### Entry #1147: PLAN - plan-701-version-applicability-nested (iteration 3)
+
+**Timestamp**: 2026-12-09T22:44:28Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-09T2210-f2fdcc`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 3, sha256 fa0146f26b2bddcb598eb04b03a273e4db923e03d615dea4f27fc19592264667; supersedes iteration 2 877c34e6, preserved at .failsafe/governance/evidence/issue-701/plan-iter2.md)
+**Answers**: GATE TRIBUNAL VETO Entry #1146, report `.failsafe/governance/evidence/issue-701/AUDIT-PLAN-iter2.md`
+**Gate**: `.qor/gates/2026-12-09T2210-f2fdcc/plan-iter3.json` (singleton plan.json is identical; supersedes_plan_sha256 = iteration 2; ai_provenance plan / claude)
+
+**Content Hash**: `fa0146f26b2bddcb598eb04b03a273e4db923e03d615dea4f27fc19592264667`
+**Previous Hash**: `d20f798cb4d44fee49d32f44b764c08bb2af4c2d908f0449a84a3b90d5f985de`
+**Chain Hash (Merkle seal)**: `2edd646e1fe6269ab32188f54855e6e9db9dbdbd84006e5c0e3174c4f0c0f214`
+
+**Decision**: PLAN iteration 3 for #701, answering audit VETO #1146. V1: red-first count corrected from the actual scratch run: the linked-ancestor test is red on behaviour (the carried git diff follows a junction to identical bytes, exit 0) and is now marked; the CR-holding test passes on the carried code and is not red; exactly 12 of the 14 new tests fail on the carried code, each on behaviour, the leaf-link test skips on this host; D4 says 12. V2: LD9 now requires every step of the root path to be an object or table, so a JSON array root, [[project]] or [[package]] arrays of tables and a scalar project key refuse with the no-string-version message instead of a traceback; four cases added to the existing canonical-root test. Notes: N1 parse_constant refuses NaN and Infinity (one case added); N2 README names the manifests refused although frozen validate reads them (Poetry-only pyproject, workspace-inherited Cargo version, dynamic version); N3 LD3 says one caller; N4 st_file_attributes read with getattr. Re-run before this iteration: the 12 marked tests fail on the carried code, and with the drafted corrections all 43 tests pass with the one leaf-link skip. plan_text_consistency_lint rc 0; plan_grep_lint 5 citations, 0 warnings. Next: independent /qor-audit iteration 3. No source edit, push or merge.
+
+---

@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-09T2210-f2fdcc",
-  "ts": "2026-12-09T22:29:23Z",
+  "ts": "2026-12-09T22:44:28Z",
   "plan_path": ".failsafe/governance/plans/plan-701-version-applicability-nested.md",
   "phases": [
     "Carry the recovered implementation",
@@ -51,17 +51,17 @@
     "`qor-logic governance-health --profile skill-entry` - governance artifacts healthy",
     "`npm --prefix FailSafe/extension run test:node` - repository guard tests unaffected (records-only changes still run guards)"
   ],
-  "iteration": 2,
-  "source_revision": "03e97ac6f289c2963847d676a61c15bd6cf44243",
-  "plan_sha256": "877c34e63c71641e1cbb5f9afb6fd5a4b3e408b65bc59f9a3b904ee33732651f",
+  "iteration": 3,
+  "source_revision": "52bfc94984c75cdf467e858e3862819ea8b74e7e",
+  "plan_sha256": "fa0146f26b2bddcb598eb04b03a273e4db923e03d615dea4f27fc19592264667",
   "provenance_note": "fresh cycle on 17453f72 from recovered reference inputs 2dad165e and 8b16b9a8 (Option B); seal #984 and #1056-#1058 do not apply",
-  "supersedes_plan_sha256": "dbce3550c3f07f4fb2a1de56036e1821bcda95e57c43b1d017cf2e373e4beb5d",
+  "supersedes_plan_sha256": "877c34e63c71641e1cbb5f9afb6fd5a4b3e408b65bc59f9a3b904ee33732651f",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-09T22:29:23Z"
+    "ts": "2026-12-09T22:44:28Z"
   }
 }
