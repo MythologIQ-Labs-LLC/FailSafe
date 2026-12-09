@@ -1,0 +1,16 @@
+{
+ "number": 1146,
+ "title": "GATE TRIBUNAL - plan-701-version-applicability-nested (iteration 2) VETO",
+ "fields": {
+  "Timestamp": "2026-12-09T22:41:03Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-09T2210-f2fdcc`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO (test-failure, specification-drift)",
+  "Target": "`.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 2, sha256 877c34e63c71641e1cbb5f9afb6fd5a4b3e408b65bc59f9a3b904ee33732651f)",
+  "Report": "`.failsafe/governance/evidence/issue-701/AUDIT-PLAN-iter2.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-09T2210-f2fdcc/audit-iter2.json` (singleton audit.json is identical; ai_provenance audit / claude / veto)"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL (Option B; audit_risk_score option_b_required true; not the iteration 1 Judge) of plan-701 iteration 2 on protected main 17453f72. All #1144 grounds closed: the Judge rebuilt the 14 planned tests in a scratch directory and ran them against the carried 2dad165e code. V1 repeated-key, non-root-version and missing --repo-root cases exit 0 on carried (red); V2 open-count test fails on carried (2 opens); V3 CRLF-image (exit 2) and near-image (exit 0) results are red with repository-local core.autocrlf whatever the host setting. A scratch draft of LD2, LD3, LD9 and LD10 passes 43 tests with 1 skip within the Razor (checker 244 lines). On the real repository it gives exit 0, target 6.1.0, highest v6.0.13, blob c5e9a878. Every LD1-LD10 citation re-walked; frozen pins and 0.176.1 re-hashed. VETO grounds, all plan-text: V1 test-failure, the red-first evidence and DoD D4 are false. Only 11 tests carry a red mark, not 12. The linked-ancestor test is red on behaviour, not wording: the carried git diff follows a junction to identical bytes and exits 0. The CR-holding test passes on carried in 12 variants. At most 12 new tests fail on Phase 1, but D4 requires 13. V2 specification-drift, LD9 has no refusal for a non-mapping JSON root or TOML project/package value. Each of the four such manifests reproduced exits 0 on carried; a draft that follows the LD9 text and passes all planned tests tracebacks with exit 1 (AttributeError), contradicting D1 and the 0/1/2 contract. Ledger: main is a byte prefix of HEAD; #1142-#1145 recomputed with frozen chain_hash from #1141 2afb9365. Shadow Genome Failure Entry #420. Next: /qor-plan iteration 3. No source, plan, push or merge."
+}

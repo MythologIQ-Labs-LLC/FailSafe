@@ -40345,3 +40345,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: PLAN iteration 2 for #701, answering audit VETO #1144. V1: new LD9 refuses a manifest whose single frozen-pattern match is not its canonical root version (root object of package.json, [project] of pyproject.toml, [package] of Cargo.toml), refusing repeated JSON keys at any depth and unparsable manifests, with standard-library json and tomllib only, in a new module tools/governance/nested_manifest_version.py; this answers the owner's pre-native evidence comment 7565620758, which rejects the duplicate-JSON-version evasion and asks for duplicate-key and canonical-root refusal. The same comment's explicit-root requirement (auditor note N2) becomes LD10, --repo-root required. V2: the single-read test counts Path.open of the plan, which both read_text and read_bytes use, so it fails on the carried code. V3: line-ending tests set the fixture repository's own core.autocrlf (false for the CRLF image, true for near images), so their red results do not depend on host configuration. N1: the link refusal message wording is fixed. N3: #1143's late Timestamp is recorded, not edited. 14 new tests; re-run on a scratch copy before this iteration: 13 fail on the carried code (12 on behaviour, 1 on wording), the leaf-link test skips on this host, and with the drafted corrections 43 tests pass with that one skip. plan_text_consistency_lint rc 0; plan_grep_lint 5 citations, 0 warnings. Next: independent /qor-audit iteration 2. No source edit, push or merge.
 
 ---
+
+### Entry #1146: GATE TRIBUNAL - plan-701-version-applicability-nested (iteration 2) VETO
+
+**Timestamp**: 2026-12-09T22:41:03Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-09T2210-f2fdcc`
+**Risk Grade**: L2
+**Verdict**: VETO (test-failure, specification-drift)
+**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 2, sha256 877c34e63c71641e1cbb5f9afb6fd5a4b3e408b65bc59f9a3b904ee33732651f)
+**Report**: `.failsafe/governance/evidence/issue-701/AUDIT-PLAN-iter2.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-09T2210-f2fdcc/audit-iter2.json` (singleton audit.json is identical; ai_provenance audit / claude / veto)
+
+**Content Hash**: `c62926981ba884584cf40fcaf633e6c7f4a323e50594de200344dd6f15cb541c`
+**Previous Hash**: `df9fe94729999b5f2dcbb4b5149377c8ae40086de6ea2e695cd7327970eb36a9`
+**Chain Hash (Merkle seal)**: `d20f798cb4d44fee49d32f44b764c08bb2af4c2d908f0449a84a3b90d5f985de`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL (Option B; audit_risk_score option_b_required true; not the iteration 1 Judge) of plan-701 iteration 2 on protected main 17453f72. All #1144 grounds closed: the Judge rebuilt the 14 planned tests in a scratch directory and ran them against the carried 2dad165e code. V1 repeated-key, non-root-version and missing --repo-root cases exit 0 on carried (red); V2 open-count test fails on carried (2 opens); V3 CRLF-image (exit 2) and near-image (exit 0) results are red with repository-local core.autocrlf whatever the host setting. A scratch draft of LD2, LD3, LD9 and LD10 passes 43 tests with 1 skip within the Razor (checker 244 lines). On the real repository it gives exit 0, target 6.1.0, highest v6.0.13, blob c5e9a878. Every LD1-LD10 citation re-walked; frozen pins and 0.176.1 re-hashed. VETO grounds, all plan-text: V1 test-failure, the red-first evidence and DoD D4 are false. Only 11 tests carry a red mark, not 12. The linked-ancestor test is red on behaviour, not wording: the carried git diff follows a junction to identical bytes and exits 0. The CR-holding test passes on carried in 12 variants. At most 12 new tests fail on Phase 1, but D4 requires 13. V2 specification-drift, LD9 has no refusal for a non-mapping JSON root or TOML project/package value. Each of the four such manifests reproduced exits 0 on carried; a draft that follows the LD9 text and passes all planned tests tracebacks with exit 1 (AttributeError), contradicting D1 and the 0/1/2 contract. Ledger: main is a byte prefix of HEAD; #1142-#1145 recomputed with frozen chain_hash from #1141 2afb9365. Shadow Genome Failure Entry #420. Next: /qor-plan iteration 3. No source, plan, push or merge.
+
+---

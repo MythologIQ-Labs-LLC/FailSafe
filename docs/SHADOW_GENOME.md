@@ -5035,3 +5035,27 @@ The plan carries the recovered #701 checker and corrects three reproduced defect
 None by the Judge, who may not edit plans. Required: amend the plan for V1, V2 and V3, then re-run /qor-audit as iteration 2.
 
 ---
+
+## Failure Entry #420
+
+**Date**: 2026-12-09T22:40:32Z
+**Verdict ID**: GATE TRIBUNAL plan-701-version-applicability-nested iteration 2 VETO (session 2026-12-09T2210-f2fdcc; report .failsafe/governance/evidence/issue-701/AUDIT-PLAN-iter2.md; ledger Entry #1146, branch-local)
+**Failure Mode**: test-failure and specification-drift (the red-first counts and D4 were not reproduced against the carried commit, and the new LD9 refusal contract can end in a traceback and exit 1)
+
+### What Failed
+Iteration 2 closed all three #1144 grounds; the Judge reproduced each red result on the carried 2dad165e code. Two new problems:
+- The red-first evidence is false as written (V1). Only 11 tests carry a red mark, but the plan says 12. The linked-ancestor test is red on behaviour, not wording: the carried git diff follows a junction to identical bytes and accepts it (exit 0). The CR-holding test passes on the carried code. At most 12 new tests fail on the Phase 1 commit, but D4 requires 13.
+- LD9 refuses only when the text does not parse or the version is absent or not a string (V2). A JSON array root, a TOML array of tables, or a non-table project value passes the single-match rule. A draft that follows the LD9 text and passes all 43 planned tests tracebacks on these with exit 1, the "computed, not ok" exit code.
+
+### Why It Failed
+- The red counts were tallied by hand, not taken from a run of the drafted tests against the carried commit.
+- The refusal list for the new parser enumerated the value-level failures (absent, wrong type), not the container-level ones (wrong root or table type).
+
+### Pattern to Avoid
+- Take red-first counts and DoD numbers from the output of the planned tests run against the pre-fix commit on the qualification host, not from the plan's own marks.
+- When a refusal contract parses untrusted structured data, enumerate the failure at every level the code dereferences (root, table, value), and give each one an exit-2 refusal and a test.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V1 and V2, then re-run /qor-audit as iteration 3.
+
+---
