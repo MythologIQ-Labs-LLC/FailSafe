@@ -40404,3 +40404,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Independent fresh-context GATE TRIBUNAL (Option B; audit_risk_score option_b_required true; not the iteration 1 or 2 Judge) of plan-701 iteration 3 on protected main 17453f72. Prior grounds closed: #1144 V1-V3 and #1146 V1-V2. The Judge built the 14 planned tests from the plan text in a scratch directory and ran them with the 29 carried tests against git archive 2dad165e: 43 ran, the 29 carried pass, exactly the 12 red-marked tests fail, each on behaviour (exit code, fsmonitor marker or 2 plan opens), the CR-holding guard passes and the leaf-link test skips (WinError 1314, Q1); D4 is met. A scratch draft of LD2, LD3, LD9 and LD10 written from the plan text alone passes all 43 tests with that one skip within the Razor (checker 246 lines, functions at most 20, nesting 3). A 30-case manifest fuzz and a plan and argument sweep end only in exit 0 or exit 2, never a traceback or exit 1. Real-repository probe: exit 0, target 6.1.0, highest v6.0.13, blob c5e9a878. Every LD1-LD10 citation re-walked; frozen pins and 0.176.1 re-hashed. Ledger: main is a byte prefix of HEAD; #1142-#1147 recomputed with frozen chain_hash from #1141 2afb9365. Notes: N1 the linked-ancestor red mark rests on the Windows junction (the implement record names its host); N2 escaped root key with equal nested match accepted, consistent; N3 test:node and ledger-fork not run by the Judge. Next: /qor-implement. No source, plan, push or merge.
 
 ---
+
+### Entry #1149: IMPLEMENT - plan-701-version-applicability-nested (iteration 3); not sealed
+
+**Timestamp**: 2026-12-09T23:05:29Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-09T2210-f2fdcc`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 3, sha256 fa0146f26b2bddcb598eb04b03a273e4db923e03d615dea4f27fc19592264667), audited at 4c57694a (PASS #1148)
+**Report**: `.failsafe/governance/evidence/issue-701/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-09T2210-f2fdcc/implement-iter1.json` (singleton implement.json is identical; ai_provenance implement / claude)
+
+**Content Hash**: `fc8a0b4b7e2762158d34c09b2773d3fedc75da3316b8d1f1a489ed1a1e79ebc8`
+**Previous Hash**: `33e1f0069f316997a0e4bf4d869e9c8d0b9f9e1a6f9de271a0ca4f71c540fdf2`
+**Chain Hash (Merkle seal)**: `7659c4131fdc1d7dd9d592dc64a7b84a00302d528c53e3e11180ce2828e6a26e`
+
+**Decision**: IMPLEMENT for #701 after GATE TRIBUNAL PASS #1148. Intent lock captured at 4c57694a. Phase 1 deb1ac97 carries the four recovered 2dad165e blobs byte-identical (29/29 carried tests pass). Phase 2 red 5d64c039 adds the 14 planned tests; on the carried code exactly the 12 red-marked tests fail, each on behaviour, the CR-holding guard passes and the leaf-link test skips (no file-symlink privilege on this host). Phase 2 green e6e5267b: LD2 worktree_identity (direct bytes, exact blob or exact CRLF image, links and reparse points refused, no git filter or hook), LD3 single change_class declaration from the hashed plan bytes, LD9 nested_manifest_version.py canonical root version (json repeated-key and NaN refusal, tomllib), LD10 required --repo-root. Phase 3 9606ef0c appends the README section; main's README is a byte prefix. Qualification at 9606ef0c: 43 tests, 42 pass, 1 skip; real-repository feature probe exit 0 target 6.1.0 highest v6.0.13 blob c5e9a878; #699 emitter 27/27; governance-health 8/8; test:node 1610 tests 1569 pass 2 fail 39 skipped, both failures in the planted-interpreter suite and host-environmental (no file under FailSafe/ changed). Razor: max 249 lines per file, 21 per function, nesting 3. The owner-required symlink leaf qualification on a capable host is pending and not claimed. Not sealed, pushed or merged.
+
+---
