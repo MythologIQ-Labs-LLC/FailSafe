@@ -1,100 +1,124 @@
 # AUDIT REPORT
 
-**Date**: 2026-12-04
-**Phase**: GATE (/qor-audit, Qor-logic 0.176.1), re-audit after VETO #1085
-**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 6, sha256 0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37, verified; supersedes iteration 5 4b4a9a5e..., preserved as blob 1796e448 at f31df8f6)
-**Branch / head**: local `pr723/fix-719-publication-scope` at c0431fa6 (plan commit) on audit commit ab309624 (#1085); pushed sealed head d7877bbc
-**Session**: `2026-12-03T1651-b6fe26` (plan #1086, chained from audit #1085)
+**Date**: 2026-12-09
+**Phase**: GATE (/qor-audit, Qor-logic 0.176.1), audit of a post-seal amendment
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 7, sha256 b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153, verified on the committed blob; supersedes iteration 6 0172950f..., preserved as blob 4e21f8eb at 0c335c92)
+**Branch / head**: local `work/723-execbit` at e6f387a7 (plan commit); parent 0c335c92 is the sealed PR #723 head (seal #1148)
+**Session**: `2026-12-09T2337-54a5f8` (plan #1149, chained from seal #1148)
 **Risk Grade**: L3
-**Mode**: solo, by the fresh-context Judge that issued VETO #1085. It did not write the plan. Every V1 claim was re-measured on Judge fixtures.
+**Mode**: solo, by an independent fresh-context Judge that did not write the plan. `audit_risk_score` requires Option B (high-citation-surface); this fresh-context audit is that independent review. No Codex plugin or external reviewer is configured.
 
 ## Verdict: PASS
 
 ### Summary
 
-Iteration 6 answers V1 in full. LD16 now applies on every platform:
-- Git reports `core.filemode` false: the cached index mode, read with the LD15 argv;
-- true or unset: the observed bit;
-- anything else: refuse.
+Iteration 7 adds LD18, Phase 6, owner item O4, two exclusions, a review disposition, a DoD deliverable and one CI line. Phases 1-5 and LD1-LD17 are untouched. The defect is real, and the one-expression fix matches Git's staging rule. The Judge ran M6 on this host: it is red on the 0c335c92 source and green with the a1105538 change. The scope is exactly the fix, M5, M6 and the two documentation touches. The exclusion of receipt candidate d5dccdf4 is recorded as neither rejection, implementation nor resolution. The records verify.
 
-The Judge emulated that rule with real Git 2.55 Windows and Node. It agrees with what `git add` stages for all 11 boolean spellings, unset included, and for three file kinds: 0 mismatches in 33 cases. The diff from iteration 5 contains exactly the claimed changes; LD15 and LD17 are untouched. M4 and M3 are red natively on d7877bbc and are not vacuous. The records verify.
-
-## Diff scope (ab309624..c0431fa6)
+## Diff scope (0c335c92..e6f387a7)
 
 Files changed:
-- the plan;
-- `plan-iter6/filemode-staging-probe.sh` and `.log` (new);
-- the `plan-iter6.json` gate and its provenance; `plan.json` and its provenance;
+- the plan (61 lines changed);
+- `.failsafe/governance/evidence/issue-723/plan-iter7-gate.py` and `entry-1149-spec.json` (new);
+- the `plan-iter1.json` and `plan.json` gates and their provenance (new session);
+- `.qor/session/current`;
 - GOVERNANCE_INDEX (one Last Reviewed line);
-- META_LEDGER (#1086).
+- META_LEDGER (#1149).
 
 No source, test, contract or workflow file is touched.
 
 Plan hunks:
 - iteration header;
-- limitation (Windows trigger, N1 branch-dependent config, N2 branch stays checked out with the files staged);
-- LD16, now on every platform, with the Windows rationale, the default-init note, the read once in `captureApprovedFiles` before the first `lstat` (N3) and the N6 wording;
-- F3 verification paragraph;
-- probe row 13 disposition;
-- Phase 5 contract sentence and FX885 text;
-- the note on the mock-suite move to 100644 on Windows;
-- M4 added;
-- M3: runs natively, no `hash-object` before the read, stray newline in `'perhaps'` removed;
-- F2 expected-seen filter;
-- red-first protocol steps 1, 2 and 4;
-- post-consent disposition;
-- boundary-regression row;
-- the new "Audit note dispositions (iteration 5, audit #1085)" section;
-- FX885 inventory row, D1, D4, CI command text.
+- two exclusions (d5dccdf4; the untaken staging commits);
+- O4;
+- LD18;
+- Phase 6 (verification, affected files, M5, M6, red-first protocol, publication boundary);
+- one boundary-regression row;
+- one Razor row;
+- the iteration-7 review dispositions;
+- the FX885 inventory text;
+- iteration-7 DoD D1-D4;
+- one CI command.
 
-LD15 and LD17 text, the Phase 5 helper list and the Simplification Test are unchanged.
+The header, LD1-LD17 and Phases 1-5 are unchanged apart from the iteration header.
 
-## V1 re-verification (Judge, Git 2.55.0.windows.3, native win32)
+## Defect and Git's rule
 
-**Emulation of the iteration-6 rule:**
-- The rule: the guarded `config --type=bool --get core.filemode` read; `false` gives the guarded `ls-files --stage` mode, or 100644 for an untracked file; `true`, empty, or rc 1 empty gives Node's `lstat` executable bit; anything else refuses.
-- Compared with the staged mode after a content edit and `git add`, for a tracked 100755 file, a tracked 100644 file and a new file.
+- **Codex P2 4794400631** is on exact head 0c335c92, `governedCommitSelectionFiles.ts:136`, and was read through the API. The report: a file with a group or other execute bit but no owner execute bit is approved as `100755`, and Git records `100644`.
+- **The code at 0c335c92**: line 136 is `const observed: FileMode = info.mode & 0o111 ? '100755' : '100644';`. Any execute bit therefore gives `100755`.
+- **Git's rule**: when Git stages a regular file with the executable bit trusted, it builds the mode as `S_IFREG | ce_permissions(st_mode)`, where `ce_permissions(mode)` is `(mode & 0100) ? 0755 : 0644`. Only the owner execute bit counts. The owner's Linux oracle confirms this:
+  - comment 7418875365, Git 2.47.3: the exact 0c335c92 module agrees with `git add` in 54 of 72 cells; the candidate agrees in 72 of 72. All 18 disagreements are 0645, 0654 and 0655 under true or unset.
+  - comment 7489203802: M1-M5 at 4023f132 pass 5 of 5. The falsifying control (restoring `0o111`) gives 4 passes and 1 failure, with M5 failing at `new-645`.
+  The plan's citations of both comments match their text.
+- **Effect**: a false refusal after `checkout -b` and `git add`, never a wider publication. The post-consent verifier still refuses any staged mode that differs from the approval. LD18 states this correctly.
+- **The fix**: `a1105538` has parent 0c335c92 and changes that one expression to `0o100`. Nothing else changes, and the file stays at 155 lines, so the FX1003 anchors `governedCommitSelectionFiles.ts:63` and `:146` (`governed-commit-pr.md:137`) still resolve.
 
-| core.filemode | tracked 100755 | tracked 100644 | new file |
+## Scope
+
+- **Staging branch**: `fix/723-unadmitted-review-staging` is a1105538, 87c18f73, 3b2eb15d, 1c3909cc, 3838517d, 504d9ecc, 4023f132 on 17453f72. The plan takes a1105538 and 4023f132 and lists the other five as not taken. That matches.
+- **M5 applies cleanly**: the test file at `4023f132^` is byte-identical to 0c335c92's, so 4023f132 adds M5 only (+30). Both commits pass `git apply --check` on e6f387a7.
+- **Documentation touches**:
+  - `governed-commit-pr.md` line 137 contains "otherwise the observed bit (always 100644 on Windows)".
+  - `FEATURE_INDEX.md` FX885 contains exactly two `M1-M4` references.
+  - No anchor moves.
+- **Gate payload**: `carried_commits` (a1105538, 4023f132), `excluded_candidates` and the boundary exclusions match the plan.
+- **D2** forbids any other production, dependency, workflow or allowlist change.
+
+## M6 non-vacuity (Judge-run, this host)
+
+Environment: Git 2.55.0.windows.3, Node 22.24.0, win32. The draft M5+M6 test file (189 lines; M6 body 24 lines) was applied as uncommitted changes to e6f387a7, which has the same source as 0c335c92. From FailSafe/extension the Judge ran `npm run compile` and then `npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitManifestMode.realGit.test.js`.
+
+| Source | M1-M4 | M5 | M6 |
 |---|---|---|---|
-| true, yes, on, 1, 2 | 100644 / 100644 | 100644 / 100644 | 100644 / 100644 |
-| false, no, off, 0, empty | 100755 / 100755 | 100644 / 100644 | 100644 / 100644 |
-| unset | 100644 / 100644 | 100644 / 100644 | 100644 / 100644 |
+| 0c335c92 (`0o111`) | 4 pass | pending (win32) | **fail** at `645`: approved `100755`, expected `100644` |
+| with the a1105538 expression (diff lines identical to a1105538) | 4 pass | pending | pass |
 
-(approved / staged; 0 mismatches in 33 cases)
+On win32, Node's `lstat` reports no execute bit for the real file. A red result at 645 is therefore itself proof that the injected bits reach `resolveApprovedMode`. The 0744 and 0700 controls stay green on both sources, as the plan says. The stub keeps the real file type, so `governedCommitSelection.ts:88`'s `lstatSync` on the same path still sees a regular file. The production `import * as fs` resolves through the shared module object. Both changes were reverted and the tree recompiled; the worktree was clean before this record was written.
 
-- **Defaults:** a default Windows `git init` writes `core.filemode=false`, so default Windows repositories keep the d7877bbc cached-mode behavior, as the plan states.
-- **Invalid values:** `maybe` and `garbage` still fail every Git command (rc 128), so the flow refuses upstream (#1085 matrix).
-- **Branch-dependent config:** an `includeIf onbranch:` flip after `checkout -b` leads to a refusal after staging, which fails closed. It is now disclosed in the limitation, which also states that the branch stays checked out with the files staged and nothing is committed or pushed (N1 and N2 adopted).
-- **Pre-consent safety of the read on Windows:** row 13/13' starts 0 children on the #1085 hostile fixture, and F2's allowlist carries the `config --type=bool --get core.filemode` prefix.
-- **The author's probe** (`plan-iter6/filemode-staging-probe.sh` and `.log`) agrees with the Judge's measurements: staged 100644 with true and unset, 100755 with false; init writes false; no exec bit from Node `lstat`.
+## Exclusion record (d5dccdf4)
 
-## Tests
+- **Plan exclusions**: "not a rejection, an implementation or a resolution of that candidate: it remains a separate candidate". Whether it is required for release acceptance "is established separately (O4)". LD4's exit-0 receipt rule and the disclosed residual are unchanged.
+- **O4**: an owner decision, "not inferred, and not blocking this cycle".
+- **Gate payload and ledger #1149**: `owner_items`, `excluded_candidates`, `boundaries.exclusions` and the #1149 body carry the same three negations.
+- **Not in the repository**: `git cat-file -t d5dccdf4...` fails here, which matches "present only in an owner archive".
+- The candidate itself was not judged.
 
-- **M4 is red natively on d7877bbc.** The #1085 Judge run of the compiled d7877bbc flow, with filemode true and with it unset, returned `noop` (`staged executable mode differs`), created the branch, and staged 100644 after approving 100755. M4 requires `committed` and approved == committed, so it is not vacuous. After the fix it commits 100644 on Windows. Under the linux override it is green, as the plan says; the native Windows run is its red proof.
-- **M3 is red natively on d7877bbc.** d7877bbc never issues the filemode read, so the injected answers are never consulted and the snapshot returns `ok`. M3 demands the refusal. The assertion that no `hash-object` comes before the read pins N3. The real `maybe` assertion is a fail-closed pin, green on both.
-- **Mock suites.** In `governedCommitFlow.test.ts` `defaultFor`, `governedCommit.test.ts` `bindGit` and their siblings, the guarded filemode read (argv[0] is `--no-optional-locks`, no `status`) falls through to the catch-all `{ code: 0, stdout: '' }`. That keeps the observed bit, which is 100644 for the real temp files on Windows, the same value the mocked `ls-files --stage` returned. `governedCommitSelection.test.ts:94` sets `core.filemode true` on POSIX only and expects the observed bit, so it is unchanged. The claim of no assertion change is plausible, and any edit must be named in the implement report.
+## Adversarial passes
+
+| Pass | Result |
+|---|---|
+| Plan-iteration status lint (Step 0.3) | rc 0 |
+| Unchanged-plan short-circuit / cycle-count escalation | not triggered / none |
+| Prompt injection canaries | rc 0; 4 `<script` WARNs in META_LEDGER at offsets beyond 870 KB, pre-existing ledger prose, none in the plan |
+| Version applicability | not applicable: no `pyproject.toml` (prerequisite absent); the plan excludes version bump and release |
+| Security L3 / OWASP | no auth, credential or bypass; no subprocess or deserialization change; fail-closed verifier retained |
+| Ghost UI | none (no UI) |
+| Razor | `governedCommitSelectionFiles.ts` 155 lines, unchanged; test file 135 -> 189 (limit 200 declared); M5 and M6 bodies under 40; no nested ternary |
+| Test functionality | M5 drives `runGovernedCommitFlow` and asserts the prompt mode and the committed mode; M6 calls `snapshotExactSelection` and asserts the approved mode; both non-vacuous (M6 Judge-run, M5 owner falsifying control) |
+| Dependency | none added |
+| Macro architecture / orphans | no new module; the test file is in the existing compiled suite and is covered by `test:all` on ubuntu-24.04 (pr-full-test) |
+| Feature test coverage | FX885 row extended with a behavioral descriptor |
+| Infrastructure alignment | every iteration-7 citation re-measured; `plan_grep_lint`'s 4 WARNs are at lines 49 and 403 from earlier iterations and not in iteration-7 text |
+| Filter-stage ordering | unchanged; LD16 read before the first `lstat` stands |
 
 ## Records
 
 | Check | Result |
 |---|---|
-| Plan hash (LF) | 0172950f... = claimed = `plan.json` / `plan-iter6.json` `plan_sha256` = #1086 Content Hash; committed blob has 0 CR; `supersedes_plan_sha256` 4b4a9a5e... |
-| #1086 chain | `chain_hash(0172950f..., 181c2dd3...)` = b3c624587fd570369adc7b6f122223ed0f14661c3a36e340868c78e58a2f7e07, recomputed |
-| Gate provenance | `verify_sidecar` plan-iter6.json and plan.json: payload_ok, hmac_ok |
+| Plan hash | committed blob b58ddd63... = `plan.json` / `plan-iter1.json` `plan_sha256` = #1149 Content Hash; `supersedes_plan_sha256` 0172950f... |
+| #1149 chain | `chain_hash(b58ddd63..., b9eed1c1...)` = 2bbb6d201c228a39f55f77a04b1cf4640a65e57b79bf15711c6e853d2944219a, recomputed |
+| Gate provenance | `verify_sidecar` plan.json and plan-iter1.json: payload_ok, hmac_ok |
 | `verify-ledger --post-anchor --boundary 382` | post-anchor clean |
-| `governance:ledger-fork` | rc 0 (1104 entries) |
-| `test:citation-parity` | rc 0 (58 plans) |
-| Publication boundary (`collect_findings`, archive trees) | ab309624 728, c0431fa6 728; identical finding strings; 2 added files, 0 findings |
-| Added lines | 0 non-ASCII bytes; 0 local-path or owner-identifier hits |
+| `governance:ledger-fork` | rc 0 (1167 entries) |
+| governance-health skill-entry | 8/8 OK |
+| Publication boundary | `publication_boundary_lint` 754 (= #1148 seal count); iteration-7 added lines carry 0 non-ASCII bytes and 0 local-path or owner-identifier hits |
+| Audit gate | **not written**. The frozen 0.176.1 `build_manifest("audit", ...)` rejects `human_oversight=absent` (audit has an operator decision gate and requires pass, veto or override). No human reviewed this audit, so `pass` was not recorded on the operator's behalf. `.qor/gates/2026-12-09T2337-54a5f8/audit.json` stays absent until the operator decides which oversight value to record. |
 
 ## Notes for the implement and seal Judges (non-blocking)
 
-- **N1**: M4's POSIX rationale ("the observed bit is 0755") holds only if the fixture sets the disk mode. With `update-index --chmod=+x` the disk stays 0644, and approved and staged are both 100644. The M4 assertion (`committed`, approved == committed) holds either way. Do not assert 100755 on POSIX unless the fixture `chmod`s the file.
-- **N2**: the Phase 5 helper list still describes `readFileModePolicy` as "memoized per snapshot call". Implement it as one eager call at the start of `captureApprovedFiles`, before the first `lstat`, as LD16 now states. M3 enforces the order.
-- **N3**: F2's expected-seen filter should key on the fixture's actual `core.filemode` value, not on `process.platform`.
-- **N4**: carried forward. Measure the 200-line target for `governedCommitSelection.ts` in the implement report.
+- **N1**: after the fix, the docstrings at `governedCommitSelectionFiles.ts:56` and `:131` and the FX885 prose ("true or unset the observed bit") still say "observed bit", not "owner execute bit". The statement stays true but less precise. The plan updates only the contract line, which is within D1.
+- **N2**: the plan records the medium of the 2026-12-09 owner direction excluding d5dccdf4 only as "owner direction". Comment 7491073538 is the candidate, not the direction. Name the medium (chat or comment id) in the implement report, as iteration 1 did for its 2026-12-03 directive.
+- **N3**: M5's red evidence is the owner's Linux run, not this host's. The exact-head Linux CI leg is its only native proof in this repository; read its M5 result at the seal.
 
 ## Disposition
 
-PASS. Next: /qor-implement Phase 5 under the red-first protocol (steps 1-4), then an independent substantiation. Branch-local; nothing pushed.
+PASS. Next: the operator records the audit gate (oversight value), then /qor-implement Phase 6 under the red-first protocol (steps 1-3), then independent substantiation. Branch-local; nothing pushed.

@@ -40451,3 +40451,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Post-seal amendment after #1148; LD1-LD17 and Phases 1-5 stand and are not reopened. LD18: when Git trusts the executable bit, the approved mode is 100755 exactly when the owner execute bit (0o100) is set; group and other bits are ignored, as Git does when staging. Phase 6 takes, by cherry-pick -x from the owner staging branch, only a1105538 (the one-expression fix 0o111 -> 0o100 in resolveApprovedMode) and 4023f132 (POSIX real-Git M5, unchanged), and adds a platform-independent M6 that injects the reported permission bits through fs.lstatSync so the defect is red on Windows. Evidence: owner Linux matrices 54/72 -> 72/72 (PR comment 7418875365) and M5 falsifying control 4 pass 1 fail at new-645 (7489203802); plan-time probe on this host, Node 22.24.0 and Git 2.55 Windows, M6 red at 645 on 0c335c92 and green with a1105538. Receipt candidate d5dccdf4 is excluded from this cycle by owner direction of 2026-12-09; the exclusion is not rejection, implementation or resolution, it stays a separate candidate, and whether it is required for release acceptance is owner item O4. Staging commits 87c18f73, 3b2eb15d and the docs commits describing them are not taken. Branch-local entry on work/723-execbit after #1148; its number collides with main and #701 and is re-chained after #701 merges. Next: independent /qor-audit. No push or GitHub write.
 
 ---
+
+### Entry #1150: GATE TRIBUNAL - plan-723-publication-scope (iteration 7)
+
+**Timestamp**: 2026-12-09T23:59:00Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-09T2337-54a5f8`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 7, sha256 b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153)
+**Report**: `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter7.md` (copy at `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: not written: frozen qor-logic 0.176.1 rejects human_oversight=absent for audit, and no human reviewed this audit; `.qor/gates/2026-12-09T2337-54a5f8/audit.json` awaits the operator's oversight decision
+
+**Content Hash**: `abc0a6de2583d1634786a72a5f4276b4103bb8475c53a4ad3b36eb3a9654f518`
+**Previous Hash**: `2bbb6d201c228a39f55f77a04b1cf4640a65e57b79bf15711c6e853d2944219a`
+**Chain Hash (Merkle seal)**: `aa1ef67928be229392c69309d639cb165f4af1f41d778915921f293602c0e1fa`
+
+**Decision**: Independent fresh-context Judge (solo; Option B required by audit_risk_score and satisfied by this independent review). Iteration 7 diff 0c335c92..e6f387a7 holds exactly the claimed hunks: LD18, Phase 6, O4, two exclusions, review dispositions, DoD and one CI line; LD1-LD17 and Phases 1-5 untouched; no source, test, contract or workflow file. Defect confirmed: governedCommitSelectionFiles.ts:136 at 0c335c92 tests 0o111, while Git stages S_IFREG | ce_permissions(mode), (mode & 0100) ? 0755 : 0644, so 0645, 0654 and 0655 under core.filemode true or unset are approved 100755 and staged 100644 (owner Linux oracle 54/72 -> 72/72, comment 7418875365; M5 falsifying control fails at new-645, comment 7489203802; Codex 4794400631). The result is a false refusal after staging, never a wider publication. Scope: a1105538 (parent 0c335c92, one expression to 0o100) and 4023f132 (M5 only; test file at its parent identical to 0c335c92) both apply cleanly; 87c18f73, 3b2eb15d, 1c3909cc, 3838517d and 504d9ecc are listed as not taken; doc touches governed-commit-pr.md:137 and the two FX885 M1-M4 references exist; FX1003 anchors :63 and :146 unchanged. M6 run by the Judge on Git 2.55 Windows and Node 22.24.0 as uncommitted changes, reverted afterwards: red at the 0c335c92 source (645 approved 100755, expected 100644), green with the a1105538 expression (M1-M4 and M6 pass, M5 pending on win32); non-vacuous because Windows lstat reports no execute bit. The d5dccdf4 exclusion is recorded in the plan, O4, the gate payload and #1149 as not rejection, implementation or resolution; the candidate was not judged. Records: plan blob hash and #1149 chain 2bbb6d20 recomputed; plan gate provenance ok; verify-ledger post-anchor clean; ledger-fork rc 0; boundary 754. Non-blocking notes N1-N3 (observed-bit docstrings, medium of the owner direction, M5 Linux CI proof). Branch-local entry on work/723-execbit; its number collides with main and #701 and it is re-chained after #701 merges. Next: operator records the audit gate, then /qor-implement Phase 6. No push or GitHub write.
+
+---
