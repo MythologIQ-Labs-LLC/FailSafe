@@ -116,3 +116,111 @@ until someone re-audits it against the new files.
 
 Appends the EPOCH entry that opened the verified ledger epoch at boundary
 #382. Its header comment is the reference.
+
+## version_applicability_nested.py (#701)
+
+### Why it exists
+
+The audit Version-Applicability Pass names
+`version_applicability.validate(plan, '.')`. In frozen 0.176.1 that validator
+reads only the root `pyproject.toml`, and raises `FileNotFoundError` here: this
+repository's version lives in the nested Node manifest
+`FailSafe/extension/package.json`. The same frozen release already parses Node
+manifests and computes bump targets; only the manifest location is hard-wired.
+This tool returns the verdict the frozen validator would return for one
+explicitly named manifest, computed by the frozen functions.
+
+### When to use it
+
+At the audit Version-Applicability Pass for a release-class plan (`hotfix`,
+`feature`, `breaking`), in place of the frozen call. Record in the audit report
+that this tool was used and why. A `governance` plan does not need it: the
+frozen validator answers `version-not-applicable` before reading any manifest.
+
+Fetch tags first, then run it from Git Bash with a fresh bytecode prefix:
+
+```
+git fetch --tags origin
+python -I -X pycache_prefix="$(mktemp -d)" tools/governance/version_applicability_nested.py \
+  --plan .failsafe/governance/plans/plan-<name>.md \
+  --manifest FailSafe/extension/package.json --repo-root .
+```
+
+All three arguments are required. `--manifest` is a plain repository-relative
+path whose file name is `package.json`, `pyproject.toml` or `Cargo.toml`.
+
+### Output and exit codes
+
+One JSON line on stdout with the frozen `VersionVerdict` fields (`ok`,
+`classification`, `change_class`, `target`, `current_highest`, `reason`) plus
+`manifest`, `blob`, `head`, `plan_sha256`, `tag_count` and `highest_tag`.
+
+| Exit | Meaning |
+|---|---|
+| 0 | ok: version-not-applicable, or target above the highest `vX.Y.Z` tag |
+| 1 | not ok (VETO): the target is not above the highest tag |
+| 2 | refused: `REFUSED: <reason>` on stderr, empty stdout, no verdict |
+
+Compare `head` with the audited commit, `plan_sha256` with the audited plan,
+and `tag_count` and `highest_tag` with `git ls-remote --tags origin`.
+
+### What it checks
+
+- Reads `qor/scripts/governance_helpers.py`, `version_applicability.py` and
+  `version_backends.py` from the installed distribution and refuses unless the
+  version is 0.176.1 and each file's SHA-256 equals its pin. It executes only
+  the verified `governance_helpers` bytes and reads the class sets and manifest
+  patterns from the other two with `ast`. It never imports `qor`.
+- The plan must hold exactly one `**change_class**:` line, matched once by the
+  frozen header pattern. The class and `plan_sha256` come from one read.
+- For a release class: `--repo-root` must be the repository top level; the
+  clone must not be shallow; no `refs/replace` or grafts; object format `sha1`.
+  `HEAD` is resolved once and the manifest is walked through commit and tree
+  objects, each hashed and compared with its id. Directories must be mode
+  `40000` and the manifest `100644`.
+- The working copy must equal the committed blob byte for byte, or be its exact
+  CRLF image when the blob has no CR (`core.autocrlf=true` checkouts). It is
+  read directly: no `git diff`, `git status`, filter or hook runs, so index
+  flags (`assume-unchanged`, `skip-worktree`) and `core.fsmonitor` cannot hide
+  or run anything. Any symbolic link, junction or other reparse point on the
+  path is refused.
+- The frozen pattern must match exactly once, and that match must equal the
+  manifest's canonical root version: the root `version` of `package.json`, or
+  `version` in `[project]` (`pyproject.toml`) or `[package]` (`Cargo.toml`).
+  Repeated JSON keys, `NaN` or `Infinity`, and unparsable files are refused.
+- At least one local tag must parse as `vX.Y.Z`; the target comes from the
+  frozen `_compute_new` and must exceed the frozen `_highest_tag`.
+- It writes nothing: no bump, tag, CHANGELOG stamp or ledger entry.
+
+### Trust assumptions and limits
+
+Trusted, not pinned: the Python interpreter and its standard library (including
+the `json` and `tomllib` grammars), the git executable, the repository's git
+configuration for the read-only plumbing calls it makes (`rev-parse`,
+`for-each-ref`, `cat-file`, `tag --list`), the directory named by `--repo-root`
+and its ancestors, and the completeness of the local tag set. The working-tree
+check runs as the operator's own account and is not an isolation boundary: a
+process racing it as the same user is out of scope. The verdict is always
+computed from the verified blob, never from working-tree bytes.
+
+It refuses some manifests that frozen `validate` would read: a Poetry-only root
+`pyproject.toml` (version only under `[tool.poetry]`), a dynamic `[project]`
+version, and a Cargo workspace-inherited version. It does not cover the
+substantiate Step 7.5 version bump, which still detects only root manifests.
+
+### Tests
+
+```
+python -X pycache_prefix="$(mktemp -d)" -m unittest discover -s tools/governance -p "test_*nested*.py" -v
+```
+
+They need the installed frozen 0.176.1 and are local evidence, not run by
+repository CI. The leaf-link test skips where the host cannot create a file
+symbolic link (Windows without Developer Mode or elevation).
+
+### Retirement
+
+Retire this tool when frozen Qor-logic is unfrozen and its validator reads a
+named manifest, or when this repository gains a root manifest the frozen
+validator reads. The pins make an upgrade automatic: the tool refuses until it
+is re-audited against the new files.
