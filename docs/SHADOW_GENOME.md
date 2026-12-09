@@ -5009,3 +5009,29 @@ Plan iteration 5 (Phase 2, argument validation) and audit iteration 3 note N3 re
 Commit b280bb01 writes the value as a backslash-u0662 escape followed by P.SESSION[1:] (runtime value unchanged); all five #699 Python files have no non-ASCII byte. Both test modules (27/27) and the M1-M18 mutation check were re-run under LD16 at b280bb01. IMPLEMENTATION-addendum.md records the new blob and digest and the corrected deviation list. The cycle returns to /qor-substantiate with a new pre-seal head.
 
 ---
+
+## Failure Entry #419
+
+**Date**: 2026-12-09T22:24:38Z
+**Verdict ID**: GATE TRIBUNAL plan-701-version-applicability-nested iteration 1 VETO (session 2026-12-09T2210-f2fdcc; report .failsafe/governance/evidence/issue-701/AUDIT-PLAN-iter1.md; ledger Entry #1144, branch-local)
+**Failure Mode**: specification-drift and test-failure (an owner-rejected behaviour was carried without a decision, and two red-first claims do not hold as specified)
+
+### What Failed
+The plan carries the recovered #701 checker and corrects three reproduced defects. The corrections are sound, but three problems remain:
+- An item the owner listed as "NOT accepted behavior for the successor" is carried silently: a duplicate or non-root JSON "version" evades the single-match count (V1).
+- The same-bytes test counts only Path.read_bytes calls. It passes on the carried code, which also reads the plan through read_text (V2).
+- The CRLF red claim assumes the checker's git sees core.autocrlf=false. The named fixtures set that only on their own commands, while the host's system config is true (V3).
+
+### Why It Failed
+- Research checked the recovered code against the issue body only. It did not check the owner's later negative-evidence list item by item.
+- The red claims were reasoned from the code, not run against the carried commit on the qualification host.
+
+### Pattern to Avoid
+- When an owner comment lists behaviours the successor must not keep, map each one to a refusal, a test, or an explicit non-goal that cites an owner disposition.
+- Before declaring a test red-first, run it against the pre-fix commit on the host that will qualify the work. Check that the assertion observes the defect itself, not a proxy the defect also satisfies.
+- For tests that depend on git configuration, set the configuration in the repository. Per-command -c flags do not reach a subprocess under test.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V1, V2 and V3, then re-run /qor-audit as iteration 2.
+
+---

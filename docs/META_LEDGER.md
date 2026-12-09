@@ -40306,3 +40306,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: PLAN iteration 1 for #701 on protected main 17453f72, change_class governance, doc_tier standard, after operator design dialogue. Option B: the four tool blobs recovered from 2dad165e (identical at 8b16b9a8) are carried byte-for-byte as the first source commit and then corrected red-first; seal #984 and the later line's #1056-#1058 are not carried and grant nothing. Three corrections, each answering a defect reproduced in research #1142: LD2 working-tree identity by direct bytes in place of git diff (closes the assume-unchanged and skip-worktree bypass and the core.fsmonitor program run), refusing symbolic links and reparse points on the path and accepting only the exact blob or, when the blob holds no CR, its exact CRLF image (operator decision, because core.autocrlf=true leaves the manifest LF in the index and CRLF in the working tree); LD3 exactly one change_class declaration and one pinned-regex match, read from the same plan bytes that are hashed; LD5 README section appended after main's, preserving #699. Operator-confirmed non-goals with rationale: expect-head and expect-plan pins, full admission for the governance class, an AST allow-list instead of the whole pinned helper module, remote tag verification inside the tool. 11 new tests in test_nested_manifest_identity.py, 7 red on the carried code; 29 carried tests are the differential baseline. plan_text_consistency_lint rc 0; plan_grep_lint 5 citations truth-checked, 0 warnings; frozen validate on this plan returns version-not-applicable natively. Next: independent /qor-audit. No source edit, push or merge.
 
 ---
+
+### Entry #1144: GATE TRIBUNAL - plan-701-version-applicability-nested (iteration 1) VETO
+
+**Timestamp**: 2026-12-09T22:24:53Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-09T2210-f2fdcc`
+**Risk Grade**: L2
+**Verdict**: VETO (specification-drift, test-failure)
+**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 1, sha256 dbce3550c3f07f4fb2a1de56036e1821bcda95e57c43b1d017cf2e373e4beb5d)
+**Report**: `.failsafe/governance/evidence/issue-701/AUDIT-PLAN-iter1.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-09T2210-f2fdcc/audit-iter1.json` (singleton audit.json is identical; ai_provenance audit / claude / veto)
+
+**Content Hash**: `154315f079aa4409bcb2fdb1a57c1c3e76cf9b6dcb31356d3c7126abefbd3212`
+**Previous Hash**: `f9f59de159e9822346337064e5e3fb97839b8e0b21df20ef72e7827aaa8881a9`
+**Chain Hash (Merkle seal)**: `59b9e459bd055980a434e542aaa7b004d939510a0b7148f596a540584a388328`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL (Option B; audit_risk_score option_b_required true) of plan-701 iteration 1 on protected main 17453f72. Reproduced: the four carried blobs at 2dad165e and 8b16b9a8; 29 carried tests green under a fresh pycache prefix; the three frozen pins and 0.176.1; every plan citation; research F4 (assume-unchanged and skip-worktree dirty manifest accepted), F5 (core.fsmonitor program runs) and F6 (order-dependent class). Soundness: the CRLF-image rule cannot change a verdict (computed from the verified blob; the image decodes to identical text); the lstat walk catches junctions only through FILE_ATTRIBUTE_REPARSE_POINT (S_ISLNK is false for a junction); the remaining rev-parse, for-each-ref, cat-file and tag calls run no configured fsmonitor, filter, textconv, pager or external diff program (control: git diff runs it); LD3 equals frozen parse_change_class when exactly one match exists. VETO grounds, all plan-text: V1 specification-drift, the owner's negative-evidence item 'malformed duplicate JSON version can evade a count of regex matches' (NOT accepted for the successor) is carried silently (duplicate key and nested-only version both exit 0 target 6.1.0); V2 test-failure, the same-bytes test as described passes on the carried code (1 read_bytes call, hash equal) because frozen read_text does not use read_bytes; V3 test-failure, the CRLF red claim is false with make_repo fixtures under system core.autocrlf=true (exit 0; red only with repository-local autocrlf=false), so DoD D4 is unattainable as written. Ledger: main is a byte prefix; #1142 and #1143 recomputed with frozen chain_hash from #1141 2afb9365. Razor feasible. Shadow Genome Failure Entry #419. Next: /qor-plan iteration 2. No source, plan, push or merge.
+
+---
