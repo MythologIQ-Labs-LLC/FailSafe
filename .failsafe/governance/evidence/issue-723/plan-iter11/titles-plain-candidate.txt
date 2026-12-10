@@ -1,0 +1,71 @@
+#538 GitHub token host affinity (B265, B279) G1 with a GHE base, the linkage check reads and publishes on the GHE origin only, token on each
+#538 GitHub token host affinity (B265, B279) G2 runLinkageAudit takes the API base
+#538 GitHub token host affinity (B265, B279) G2b with no base, the linkage check still uses api.github.com, token on each
+#538 GitHub token host affinity (B265, B279) G3 the default transports keep the base URL port
+#538 GitHub token host affinity (B265, B279) G4 a 3xx from GitHub fails the linkage audit and nothing further is requested
+#538 GitHub token host affinity (B265, B279) G4b the default GET transport returns a 3xx and never follows it
+#538 GitHub token host affinity (B265, B279) G5 an http base on a network host is refused before any send, with an https hint
+#538 GitHub token host affinity (B265, B279) G5b a base carrying a query string or fragment is refused before any send
+#538 GitHub token host affinity: new seams (B265, B279) G10 a connection reset mid-body settles the promise (rejects) and raises no unhandled error
+#538 GitHub token host affinity: new seams (B265, B279) G11 the transports never use a pooled agent
+#538 GitHub token host affinity: new seams (B265, B279) G12 a response over the cap is aborted
+#538 GitHub token host affinity: new seams (B265, B279) G13 the 8-second deadline covers the whole request: a server that keeps trickling bytes is cut off
+#538 GitHub token host affinity: new seams (B265, B279) G3b request options keep the port, strip IPv6 brackets, guard loopback http and refuse network http
+#538 GitHub token host affinity: new seams (B265, B279) G6 the Authorization header is attached only for the base origin (host, scheme and port)
+#538 GitHub token host affinity: new seams (B265, B279) G7 governedCommitConnection keeps the workspace-endpoint refusal and stays silent without a token
+#538 GitHub token host affinity: new seams (B265, B279) G8 only github-host-affinity.ts builds a GitHub token Authorization header (tests excluded)
+#538 GitHub token host affinity: new seams (B265, B279) G9 the production option helper sends the governed-commit PR to the endpoint paired with the token
+#538 GitHub token host affinity: new seams (B265, B279) GRB-12 GHES origin changed after the operator consent never becomes a push or PR
+#538 GitHub token host affinity: new seams (B265, B279) GRB-13 GHES origin changed during push blocks credential-backed PR
+#538 GitHub token host affinity: new seams (B265, B279) GRB-14 an alternate pushurl or multiple push targets cannot redirect an approved GHES push
+#538 GitHub token host affinity: new seams (B265, B279) S9 invalid untrusted GHES API base blocks both Git push and authenticated PR
+#715 exact-directory manifest, real Git #715: changed contents of a selected single file after approval refuse before checkout
+#715 exact-directory manifest, real Git #715: unchanged selected single file is committed with the same content identity
+#715 exact-directory manifest, real Git Unicode bidi controls cannot visually spoof approved filenames
+#715 exact-directory manifest, real Git a symlinked selected file is refused before any content hashing
+#715 exact-directory manifest, real Git an approved tracked deletion remains a valid directory change
+#715 exact-directory manifest, real Git approved CRLF content can be staged with Git text normalization
+#715 exact-directory manifest, real Git approved directory lists exact filenames and commits only that reviewed set
+#715 exact-directory manifest, real Git approved regular-file mode must also bind the executable bit in the staged Git index
+#715 exact-directory manifest, real Git changed contents after directory approval refuse even when filename set is unchanged
+#715 exact-directory manifest, real Git consent and commit count use expanded file count, not collapsed directory count
+#715 exact-directory manifest, real Git deleted last tracked child still makes a missing bare directory selector unsafe
+#715 exact-directory manifest, real Git direct bare directory cannot stage more than the authorized file manifest
+#715 exact-directory manifest, real Git directory without trailing slash is expanded and shown as exact files before approval
+#715 exact-directory manifest, real Git more than 64 untracked files refuse rather than silently truncate approval
+#715 exact-directory manifest, real Git nested workspace returns workspace-relative exact filenames
+#715 exact-directory manifest, real Git new descendant after checkpoint changes the manifest; content change also changes it
+#715 exact-directory manifest, real Git new descendant appearing after the recheck still cannot enter approved commit
+#715 exact-directory manifest, real Git new file inside selected directory after consent refuses without checkout or staging
+#715 exact-directory manifest, real Git pre-approval file hashes never invoke configured Git clean filters
+#715 exact-directory manifest, real Git preconsent status and tracked-file lookup do not invoke core.fsmonitor commands
+#715 exact-directory manifest, real Git tracked deletion in selected directory has an explicit null blob
+#715 exact-directory manifest, real Git unmerged and conflicted Git porcelain states cannot be approved
+#715 exact-directory manifest, real Git unreadable, misleading or truncated porcelain cannot authorize any filenames
+#715 exact-directory manifest, real Git untracked directory is expanded to reviewed individual filenames, not "docs/"
+commitPushOpenPr — commit binding (#532 B286) a branch tip that is not the commit, and a non-full name, leave commitSha unset
+commitPushOpenPr — commit binding (#532 B286) a changed tree or message leaves commitSha unset and names hooks and trailers
+commitPushOpenPr — commit binding (#532 B286) a foreign parent (another commit landed after the pre-HEAD read) leaves commitSha unset; the warning names the parent check
+commitPushOpenPr — commit binding (#532 B286) a pre-HEAD git cannot read leaves commitSha unset
+commitPushOpenPr — commit binding (#532 B286) an unborn pre-HEAD binds a root commit (no parents) and refuses a commit that has a parent
+commitPushOpenPr — commit binding (#532 B286) bound: parent, tree, message and branch tip match -> commitSha is the full name
+commitPushOpenPr — commit binding (#532 B286) review N5: a runner that could not start git (exit 1 with an error) is not an unborn branch; the warning says it could not read HEAD
+commitPushOpenPr — commit binding (#532 B286) unverified new commit never reaches remote push or authenticated PR
+commitPushOpenPr — credential redaction (#241 F-3) credential-bearing Git fetch URL is redacted and cannot authorize outbound push or PR
+commitPushOpenPr — credential redaction (#241 F-3) credentialed origin → remoteUrl in the result is redacted
+commitPushOpenPr — credential redaction (#241 F-3) push stderr echoing a credentialed url → warning is redacted
+commitPushOpenPr — credential redaction (#241 F-3) ssh remotes are untouched — `git@` is a username, not a secret
+commitPushOpenPr — credential redaction (#241 F-3) token-as-username origin (no colon) is redacted too
+commitPushOpenPr — governed Organize ladder PR rejected (422) → step "pushed" + compare url, never throws
+commitPushOpenPr — governed Organize ladder full path → step "pr" with the PR url
+commitPushOpenPr — governed Organize ladder no origin remote → step "committed" locally only
+commitPushOpenPr — governed Organize ladder no token → step "pushed" + compare url (floor)
+commitPushOpenPr — governed Organize ladder not a git repo → step "not-a-repo", no writes
+commitPushOpenPr — governed Organize ladder nothing staged among paths → step "noop"
+commitPushOpenPr — governed Organize ladder push fails → step "committed" with the push error
+commitPushOpenPr — governed Organize ladder stages exactly the named paths (add -A -- <paths>)
+redactUrlCredentials #349 — a previously partial redaction collapses correctly
+redactUrlCredentials #349 — a raw @ inside the password redacts to the LAST @ (no tail leak)
+redactUrlCredentials is idempotent — re-redacting an already-redacted url is stable
+redactUrlCredentials leaves urls without userinfo untouched, including @ inside a path
+redactUrlCredentials redacts every credentialed http(s) url in a multi-line blob

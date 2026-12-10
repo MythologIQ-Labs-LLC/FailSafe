@@ -1,0 +1,4 @@
+60c60
+< #532 governed commit link (B286) `#715: ignored staged gitlink at ${injectionPhase} cannot escape the index guard` :: assert.match(run.warning || '', injectionPhase === 'pre-existing' ? /pre-existing staged/i : injectionPhase === 'checkout' ? /staged changes appeared during checkout/i : /staged changes outside selected paths/i)
+---
+> #532 governed commit link (B286) `#715: ignored staged gitlink at ${injectionPhase} cannot escape the index guard` :: assert.match(run.warning || '', EXPECTED_WARNING[injectionPhase])

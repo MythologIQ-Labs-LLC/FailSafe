@@ -1,0 +1,56 @@
+range 9c70ad92; 62 TypeScript files; revisions 9c70ad92, df5c8021, WORKTREE
+FailSafe/extension/src/extension/bootstrapServers.ts
+  file lines: 9c70ad92 527 | df5c8021 527 | WORKTREE 527
+  fn offerGovernedCommit: 9c70ad92 44/2@51 | df5c8021 44/2@51 | WORKTREE 44/2@51
+  fn bootstrapServers: 9c70ad92 277/1@137 | df5c8021 277/1@137 | WORKTREE 277/1@137
+FailSafe/extension/src/extension/github-checks-command.ts
+  fn publishAdvisory: 9c70ad92 44/2@69 | df5c8021 61/2@69 | WORKTREE 10/1@156
+FailSafe/extension/src/extension/governedCommit.ts
+  nested ternaries: 9c70ad92 1 @159 | df5c8021 1 @117 | WORKTREE 0
+  fn commitPushOpenPr: 9c70ad92 47/1@83 | df5c8021 23/1@72 | WORKTREE 23/1@72
+FailSafe/extension/src/integrations/credentials/credentialGates.ts
+  nested ternaries: 9c70ad92 1 @171 | df5c8021 1 @187 | WORKTREE 0
+FailSafe/extension/src/integrations/github-checks/github-checks-client.ts
+  fn createPullRequest: 9c70ad92 42/3@120 | df5c8021 43/3@122 | WORKTREE 31/1@123
+  fn sendGitHubRequest: 9c70ad92 46/0@192 | df5c8021 46/0@195 | WORKTREE 46/0@183
+  fn <anon>: 9c70ad92 41/2@195 | df5c8021 41/2@198 | WORKTREE 41/2@186
+FailSafe/extension/src/integrations/github-checks/pr-linkage-audit.ts
+  file lines: 9c70ad92 262 | df5c8021 266 | WORKTREE 233
+  nested ternaries: 9c70ad92 1 @131 | df5c8021 1 @131 | WORKTREE 0
+  fn runLinkageAudit: 9c70ad92 56/3@194 | df5c8021 60/3@194 | WORKTREE 37/2@199
+FailSafe/extension/src/integrations/github-checks/shield-check-publish.ts
+  nested ternaries: 9c70ad92 1 @127 | df5c8021 1 @129 | WORKTREE 0
+FailSafe/extension/src/test/docs/integration-contracts.test.cjs
+  file lines: 9c70ad92 1875 | df5c8021 1876 | WORKTREE 1875
+  nested ternaries: 9c70ad92 5 @676,677,678,824,1160 | df5c8021 5 @677,678,679,825,1161 | WORKTREE 5 @676,677,678,824,1160
+  fn closeOf: 9c70ad92 18/4@110 | df5c8021 18/4@111 | WORKTREE 18/4@110
+  fn templateEnd: 9c70ad92 16/5@129 | df5c8021 16/5@130 | WORKTREE 16/5@129
+  fn callArgs: 9c70ad92 19/4@146 | df5c8021 19/4@147 | WORKTREE 19/4@146
+  fn branches: 9c70ad92 14/4@166 | df5c8021 14/4@167 | WORKTREE 14/4@166
+  fn blankComments: 9c70ad92 22/4@187 | df5c8021 22/4@188 | WORKTREE 22/4@187
+  fn classifyTarget: 9c70ad92 43/3@277 | df5c8021 43/3@278 | WORKTREE 43/3@277
+  fn assignedValues: 9c70ad92 21/5@313 | df5c8021 21/5@314 | WORKTREE 21/5@313
+  fn baseDefinitionProblems: 9c70ad92 60/4@375 | df5c8021 60/4@376 | WORKTREE 60/4@375
+  fn parseContract: 9c70ad92 76/3@559 | df5c8021 76/3@560 | WORKTREE 76/3@559
+  fn featureStateProblems: 9c70ad92 47/3@643 | df5c8021 47/3@644 | WORKTREE 47/3@643
+  fn parsePortfolio: 9c70ad92 49/1@692 | df5c8021 49/1@693 | WORKTREE 49/1@692
+  fn validate: 9c70ad92 201/4@791 | df5c8021 201/4@792 | WORKTREE 201/4@791
+  fn it():RT20 gitHistory reads every git answer strictly (table): 9c70ad92 55/1@1748 | df5c8021 55/1@1749 | WORKTREE 55/1@1748
+  fn it(): 9c70ad92 29/4@1830 | df5c8021 29/4@1831 | WORKTREE 29/4@1830
+FailSafe/extension/src/test/extension/governedCommit.test.ts
+  file lines: 9c70ad92 241 | df5c8021 285 | WORKTREE 144
+FailSafe/extension/src/test/extension/governedCommitLink.test.ts
+  file lines: 9c70ad92 228 | df5c8021 455 | WORKTREE 182
+  nested ternaries: 9c70ad92 0 | df5c8021 1 @140 | WORKTREE 0
+  fn test(): 9c70ad92 - | df5c8021 53/1@103 | WORKTREE -
+FailSafe/extension/src/test/extension/governedCommitSelection.test.ts
+  file lines: 9c70ad92 absent | df5c8021 428 | WORKTREE 131
+FailSafe/extension/src/test/integrations/credentials/credentialConsumers.test.ts
+  file lines: 9c70ad92 324 | df5c8021 351 | WORKTREE 200
+  fn test():governed commit: a stored token reaches the PR creator; plai: 9c70ad92 34/0@258 | df5c8021 41/0@278 | WORKTREE -
+FailSafe/extension/src/test/integrations/github-checks/github-token-egress.test.ts
+  file lines: 9c70ad92 324 | df5c8021 425 | WORKTREE 230
+FailSafe/extension/src/test/shared/governedCommitApprovalFixture.ts
+  fn createApprovalFixture: 9c70ad92 absent | df5c8021 47/1@60 | WORKTREE 19/1@98
+violations at WORKTREE (file > 250, function > 40 effective lines or nesting > 3, nested ternaries): 25
+nested ternaries at WORKTREE on lines the range adds or changes: 0

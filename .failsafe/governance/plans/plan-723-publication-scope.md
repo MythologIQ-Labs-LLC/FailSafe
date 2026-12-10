@@ -1,6 +1,6 @@
 # Plan: #723 governed commit publication scope (exact-base, immutable-SHA, create-only)
 
-**iteration**: 10 (answers audit #1181 VETO V1-V3 and its notes in `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter9.md`; supersedes iteration 9, sha256 ab52431c (ledger #1180), preserved in Git (`git show b16f9f41:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). LD19's scope, Phase 7's production files and E1 are unchanged; the label change now covers both places `3838517d` writes it, D2 states it, and E2 is a committed script whose normalized moved-code diff is pinned byte for byte by SHA-256. Iteration 9 (answers audit #1179 VETO V1-V2 and note N1 in `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter8.md`; supersedes iteration 8, sha256 74dd17d4199d8fe470355cdda157cfdd3aa5353a69c45a44525567cca992e1ab, preserved in Git (`git show 94dc47be:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). LD19's scope and Phase 7's files are unchanged; the equivalence proof, the baseline statement and one docs label change. Iteration 8 (amendment after seal #1177 (branch-local #1153 before the round-4 re-chain) and the merge of main 9c70ad92 (ff607167); answers Codex P1 review comment 4794400635 on exact head 0c335c92, `governedCommit.ts:170`: the file and `commitPushOpenPr` exceed the AGENTS.md Section 4 limits. Supersedes iteration 7, sha256 b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153, preserved in Git (`git show e6f387a7:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). Phases 1-6 are implemented and sealed and are not reopened; this iteration adds LD19 and Phase 7 only and corrects the Razor baseline statement. LD1-LD18 stand. Iteration 7 (amendment after re-seal #1148; answers Codex P2 review comment 4794400631 on exact head 0c335c92, `governedCommitSelectionFiles.ts:136`, the approved executable mode must follow the owner execute bit. Supersedes iteration 6, sha256 0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37, preserved in Git as blob 4e21f8eb456277ad2482c2d7233d278ac9c76600 (`git show 0c335c92:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied, as for iterations 3-5, so the public tree gains no duplicate fixture-slug findings). Phases 1-5 are implemented and sealed and are not reopened; this iteration adds LD18 and Phase 6 only. LD1-LD17 stand. Iteration 6 (answers audit #1085 VETO V1 and notes N1-N7 in `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter5.md`; supersedes iteration 5, sha256 4b4a9a5ee10846c759f7a6129bb6672716c448490256c531b4af726dbedeea5e, preserved in Git as blob 1796e4484296481ea4dd6808994e2aafe2390f86 (`git show f31df8f6:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). LD15 and LD17 are confirmed by #1085 and unchanged; LD16 now applies on every platform. Iteration 5 (amendment after re-seal #1083; supersedes iteration 4, sha256 4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff, preserved in Git as blob acd61fe85fab6db3d5995098f68cb084a7a48781 (`git show d7877bbc:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). Answers Codex review comments 4793033550 (P1, fsmonitor on the Windows cached-mode lookup), 4793033562 (P1, Razor) and 4793033569 (P2, core.filemode) on exact head d7877bbc. Phases 1-4 are implemented and sealed and are not reopened; this iteration adds LD15-LD17 and Phase 5 only. LD1-LD14 stand. Iteration 4 (amendment after seal #1065; supersedes iteration 3, sha256 7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4, preserved in Git as blob 3aa4948d592c98ee894f278982feaa9243fdea84 (`git show 215f8dd9:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied, so the public tree gains no duplicate fixture-slug findings); iteration 2 at `.failsafe/governance/evidence/issue-723/plan-iter2.md`; iteration 1 at `.failsafe/governance/evidence/issue-723/plan-iter1.md`. Answers Codex P1 review comment 4791182643 on exact head 215f8dd9 (`governedCommitSelection.ts:133`, submodule traversal by the pre-consent status). Phases 1-3 are implemented and sealed at #1065 and are not reopened; this iteration adds LD14 and Phase 4 only. LD1-LD13 stand. Iteration 3 answered audit #980 VETO V1-V2; audit #978 grounds stay closed)
+**iteration**: 11 (owner direction of 2026-12-10, "Option 2", after the admission findings at df5c8021 (evidence commit 61997b96): Razor remediation of every violation this PR introduced or worsened, all five nested ternaries, and the LD20 interpretation amendment to `docs/ARCHITECTURE_PLAN.md`; supersedes iteration 10, sha256 d42f08c02c4a0e7eca21616d81d698ad2c6cac4a5b7e688a58b85efda0be489e (ledger #1182), preserved in Git (`git show 61997b96:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). Phases 1-7 are implemented and sealed and are not reopened; this iteration adds LD20, LD21 and Phase 8 only. LD1-LD19 stand. Iteration 10 (answers audit #1181 VETO V1-V3 and its notes in `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter9.md`; supersedes iteration 9, sha256 ab52431c (ledger #1180), preserved in Git (`git show b16f9f41:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). LD19's scope, Phase 7's production files and E1 are unchanged; the label change now covers both places `3838517d` writes it, D2 states it, and E2 is a committed script whose normalized moved-code diff is pinned byte for byte by SHA-256. Iteration 9 (answers audit #1179 VETO V1-V2 and note N1 in `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter8.md`; supersedes iteration 8, sha256 74dd17d4199d8fe470355cdda157cfdd3aa5353a69c45a44525567cca992e1ab, preserved in Git (`git show 94dc47be:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). LD19's scope and Phase 7's files are unchanged; the equivalence proof, the baseline statement and one docs label change. Iteration 8 (amendment after seal #1177 (branch-local #1153 before the round-4 re-chain) and the merge of main 9c70ad92 (ff607167); answers Codex P1 review comment 4794400635 on exact head 0c335c92, `governedCommit.ts:170`: the file and `commitPushOpenPr` exceed the AGENTS.md Section 4 limits. Supersedes iteration 7, sha256 b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153, preserved in Git (`git show e6f387a7:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). Phases 1-6 are implemented and sealed and are not reopened; this iteration adds LD19 and Phase 7 only and corrects the Razor baseline statement. LD1-LD18 stand. Iteration 7 (amendment after re-seal #1148; answers Codex P2 review comment 4794400631 on exact head 0c335c92, `governedCommitSelectionFiles.ts:136`, the approved executable mode must follow the owner execute bit. Supersedes iteration 6, sha256 0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37, preserved in Git as blob 4e21f8eb456277ad2482c2d7233d278ac9c76600 (`git show 0c335c92:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied, as for iterations 3-5, so the public tree gains no duplicate fixture-slug findings). Phases 1-5 are implemented and sealed and are not reopened; this iteration adds LD18 and Phase 6 only. LD1-LD17 stand. Iteration 6 (answers audit #1085 VETO V1 and notes N1-N7 in `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter5.md`; supersedes iteration 5, sha256 4b4a9a5ee10846c759f7a6129bb6672716c448490256c531b4af726dbedeea5e, preserved in Git as blob 1796e4484296481ea4dd6808994e2aafe2390f86 (`git show f31df8f6:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). LD15 and LD17 are confirmed by #1085 and unchanged; LD16 now applies on every platform. Iteration 5 (amendment after re-seal #1083; supersedes iteration 4, sha256 4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff, preserved in Git as blob acd61fe85fab6db3d5995098f68cb084a7a48781 (`git show d7877bbc:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). Answers Codex review comments 4793033550 (P1, fsmonitor on the Windows cached-mode lookup), 4793033562 (P1, Razor) and 4793033569 (P2, core.filemode) on exact head d7877bbc. Phases 1-4 are implemented and sealed and are not reopened; this iteration adds LD15-LD17 and Phase 5 only. LD1-LD14 stand. Iteration 4 (amendment after seal #1065; supersedes iteration 3, sha256 7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4, preserved in Git as blob 3aa4948d592c98ee894f278982feaa9243fdea84 (`git show 215f8dd9:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied, so the public tree gains no duplicate fixture-slug findings); iteration 2 at `.failsafe/governance/evidence/issue-723/plan-iter2.md`; iteration 1 at `.failsafe/governance/evidence/issue-723/plan-iter1.md`. Answers Codex P1 review comment 4791182643 on exact head 215f8dd9 (`governedCommitSelection.ts:133`, submodule traversal by the pre-consent status). Phases 1-3 are implemented and sealed at #1065 and are not reopened; this iteration adds LD14 and Phase 4 only. LD1-LD13 stand. Iteration 3 answered audit #980 VETO V1-V2; audit #978 grounds stay closed)
 
 **change_class**: feature
 
@@ -33,6 +33,7 @@
   - (iteration 8) Phase 7 additionally takes `87c18f73` (staging extraction) and `3838517d` (its contract-anchor and FX885 reconciliation) by `git cherry-pick -x`; `3b2eb15d`, `1c3909cc` and `504d9ecc` remain not taken (round-4 reconciliation is done by the merge ff607167; the docs commits describe staging-branch states).
   - (iteration 7) Of the owner staging branch `fix/723-unadmitted-review-staging`, only `a1105538` (the one-line fix) and `4023f132` (its POSIX regression test M5) are taken, by `git cherry-pick -x`. Not taken: `87c18f73` (governedCommit.ts staging extraction; the second open review finding, a separate cycle), `3b2eb15d` (round-4 main reconciliation and prospective ledger renumbering, redone after #701 merges) and the documentation commits `1c3909cc`, `3838517d`, `504d9ecc` that describe them.
   - `.github/workflows/**` (protected).
+  - (iteration 11) Unchanged inherited Section 4 violations: `bootstrapServers.ts` (file, `bootstrapServers`, `offerGovernedCommit`; the PR changes only the #476 modal line), `sendGitHubRequest` and its request arrow in `github-checks-client.ts`, and the five nested ternaries and fourteen over-limit functions of `integration-contracts.test.cjs`. Disclosed in Phase 8, not refactored (owner direction).
   - The owner's evidence archive `failsafe-shield-publication.zip` is not available to this cycle; nothing is imported from it. The guard and its tests are re-derived from the 2026-11-29 comment text and reproduced on this host (research brief F2).
   - Pre-existing Section 4 findings in `governedCommit.ts` (407 lines; `commitPushOpenPr` 227 lines) are reduced, not removed (targets below).
   - (iteration 8 correction) The line above measured against 1ce100c4, a commit on this PR branch that is not on main. Against main the two findings have different baselines (iteration 9, audit #1179 V2): the file finding is introduced by this PR (`governedCommit.ts` 209 lines on main 9c70ad92, within 250; 331 at 0c335c92 and ff607167); the function finding is pre-existing on main and grown by this PR (`commitPushOpenPr` 58 lines, nesting 1, on main, already over 40; 171 lines, nesting 4, at 0c335c92 and ff607167). LD19 and Phase 7 remove both (188 lines; 27 lines, nesting 2).
@@ -97,6 +98,8 @@ Design dialogue record: the governing design is the owner's 2026-11-29 PR #723 c
   - git show 87c18f73:FailSafe/extension/src/extension/governedCommitStaging.ts | grep -nE "^export async function prepareCommit" -> 178:export async function prepareCommit(git: GitRunner, cwd: string, req: GovernedCommitRequest): Promise<{ prefix: string } | GovernedCommitResult> {
   The pre-image of `87c18f73` is byte-identical to this branch: `governedCommit.ts` at 87c18f73's parent and at ff607167 is blob d494940f79fac5eb16d30bb0a44d093a6d0de4e0, the blob the owner reconstructed and verified (review reply 4813335993). The result blobs are 32c8deaf0fcc1d24189a7c5cae235754dcfc02e1 (`governedCommit.ts`) and bf62daf54ab7d7798d37fe9299cde72dc80ed332 (`governedCommitStaging.ts`), the recovered candidate blobs (PR comment 7462614243).
   (iteration 9, audit #1179 V1) Equivalence is not proved by the suites: the Judge's single-mutant battery showed that removing `verifyManifest`, the raw re-hash, the manifest set check or the staged-mode check, dropping `--ignore-submodules=none` from the initial-index argv, or rewording a refusal text all leave the nine named suites at 125 passing. The in-repository proof is therefore the equivalence check E1-E3 in Phase 7, which fails on any such deviation; the suites are a regression guard only, and the owner's 69 scenario pairs are cited evidence, not re-run.
+- **LD20 (iteration 11) Section 4 interpretation.** `docs/ARCHITECTURE_PLAN.md` Build and Verification Path item 4 states how a change meets the unchanged Razor limits, in the owner's words (Phase 8). The Judge rules on whether the amendment is minimal and correct.
+- **LD21 (iteration 11) Razor remediation across the PR range, behavior-preserving.** Every unit this PR introduced over a limit or worsened is brought within the limits; the five nested ternaries are removed; unchanged inherited violations are disclosed and not refactored. Exactly the candidate patch (sha256 90575c41, patch id e940afa14248e537851049ab4e21dc889cb6dc70), proved by X1, X2, the test inventories and the differential tests (Phase 8).
 
 ## Phase 1: Publication guard module and real-Git guard tests
 
@@ -654,6 +657,229 @@ Simplification Test (`/qor-refactor`):
 
 `collect_findings` totals must equal those at ff607167 (754) for every touched file. The new module adds no slug, path or identifier.
 
+## Phase 8 (iteration 11): Razor remediation across the PR range and the Section 4 interpretation
+
+Owner direction (2026-12-10, "Option 2", relayed in full to this session): remediate every Razor violation #723 introduced or worsened, fix all five nested ternaries, record unchanged inherited violations without refactoring them, and encode the owner's interpretation of the binding Razor rule through the authority for `docs/ARCHITECTURE_PLAN.md` (`ARCHITECTURE_INDEX.md` registry row `runtime-composition`: `/qor-plan` updates; `/qor-audit` reviews). The limits do not change.
+
+### LD20 (iteration 11) interpretation amendment to `docs/ARCHITECTURE_PLAN.md`
+
+The owner's interpretation, verbatim:
+
+> - New files and functions must comply with all applicable Razor limits.
+> - Existing compliant files and functions must remain compliant.
+> - Existing architectural violations must not be introduced, increased or deliberately propagated.
+> - Where a change worsens an existing violation, remediate the affected architectural unit to compliance.
+> - Unchanged inherited violations must be identified and disclosed, but must not automatically require unrelated historical refactoring as a condition of delivering a bounded correction.
+>
+> This is not a blanket exemption from architectural standards.
+
+This plan commit amends `docs/ARCHITECTURE_PLAN.md` Build and Verification Path item 4 (line 107) by appending sentences to the existing one. The first sentence, which carries the limits, is unchanged:
+
+- Before: `4. Binding Razor checks enforce 250 physical lines per touched file, 40 effective lines per function, nesting depth three, and no nested ternaries.`
+- After: `4. Binding Razor checks enforce 250 physical lines per touched file, 40 effective lines per function, nesting depth three, and no nested ternaries. A change meets them as follows: new files and functions meet every limit; files and functions that met the limits still meet them; a change does not introduce, increase or deliberately propagate a violation, and a change that worsens a violation brings the affected file or function into compliance; violations a change leaves unchanged are identified and disclosed, and do not by themselves require refactoring unrelated code before a bounded correction is delivered. This is not an exemption from the limits.`
+
+Minimality claim, for the Judge's ruling: one sentence per owner bullet, in the owner's order, with the owner's verbs (introduce, increase, deliberately propagate, worsen, identify, disclose); "the affected architectural unit" is rendered as "the affected file or function", the two units the limits measure; the closing sentence is the owner's last line. No limit, unit of measure or enforcement mechanism changes. The text is ASCII, like the rest of the file. `AGENTS.md:19` (limits only) is not changed; `docs/ARCHITECTURE_PLAN.md` is the canonical source the index names.
+
+### Verification (performed by this plan, not assumed)
+
+Measurement: `.failsafe/governance/evidence/issue-723/razor11-measure.cjs` (sha256 e1663567a1b2c927d6f361493d79682083256c8a40a8c250dc894b03080eb1e0), committed with this plan. It parses every product code file changed in the range (TypeScript anywhere, JavaScript under `FailSafe/`; governance evidence scripts under `.failsafe/` are records, not product) with the repository's TypeScript compiler, from Git blobs, at each revision:
+- file lines: physical lines; limit 250;
+- functions: every declaration, expression, arrow, method, constructor and accessor; effective lines are the distinct lines in the function's span that carry a token (blank and comment-only lines do not count); limit 40;
+- nesting: ESLint `max-depth` semantics (`if`, loops, `try`, `switch`, `with` add one; `else if` adds none; a nested function starts again at 0); limit 3;
+- nested ternary: a conditional whose condition or either branch is (after parentheses) a conditional; limit 0;
+- **Mocha convention (stated once, applied everywhere):** a callback passed directly to `suite()`, `describe()` or `context()` (with `.only`/`.skip`) is a test-registration container, governed by the 250-line file limit and not the 40-line function limit. Callbacks passed to `test()`, `it()`, `specify()`, `setup()`, `teardown()`, `suiteSetup()`, `suiteTeardown()`, `before()`, `after()`, `beforeEach()` and `afterEach()` are functions like any other and meet the 40-line and nesting limits.
+
+Range: every product code file changed between main and the candidate (`--range 9c70ad92` against the scratch worktree: 62 files, the 41 that `git diff --name-only --diff-filter=AMR 9c70ad92...df5c8021` lists plus the 21 the candidate adds), measured at main 9c70ad92, at the PR head df5c8021 and at the candidate (df5c8021 plus the candidate patch, measured in a scratch worktree as `WORKTREE`). The complete per-file table (lines, largest function, nested ternaries at each revision) and the per-unit classification are `plan-iter11/razor-table-candidate.md`; every function's measurement is `plan-iter11/razor-measure-candidate.json`.
+
+Classification (units over a limit at any of the three revisions; "class" compares 9c70ad92 with df5c8021):
+
+| File (under `FailSafe/extension/src/`) | Unit | 9c70ad92 | df5c8021 | candidate | Class | Candidate |
+|---|---|---|---|---|---|---|
+| extension/github-checks-command.ts | `publishAdvisory` | 44/2 | 61/2 | 10/1 | worsened | compliant |
+| integrations/github-checks/github-checks-client.ts | `createPullRequest` | 42/3 | 43/3 | 31/1 | worsened | compliant |
+| integrations/github-checks/pr-linkage-audit.ts | file lines | 262 | 266 | 233 | worsened | compliant |
+| integrations/github-checks/pr-linkage-audit.ts | `runLinkageAudit` | 56/3 | 60/3 | 37/2 | worsened | compliant |
+| test/integrations/credentials/credentialConsumers.test.ts | file lines | 324 | 351 | 200 | worsened | compliant |
+| test/integrations/github-checks/github-token-egress.test.ts | file lines | 324 | 425 | 230 | worsened | compliant |
+| test/docs/integration-contracts.test.cjs | file lines | 1875 | 1876 | 1875 | worsened (one comment line) | equal to the base |
+| test/extension/governedCommit.test.ts | file lines | 241 | 285 | 144 | new | compliant |
+| test/extension/governedCommitLink.test.ts | file lines | 228 | 455 | 182 | new | compliant |
+| test/extension/governedCommitLink.test.ts | nested ternary | 0 | 1 (line 140) | 0 | new | compliant |
+| test/extension/governedCommitLink.test.ts | gitlink `test()` (line 103) | absent | 53/1 | 38/1 (moved) | new | compliant |
+| test/extension/governedCommitSelection.test.ts | file lines | absent | 428 | 131 | new | compliant |
+| test/integrations/credentials/credentialConsumers.test.ts | governed-commit `test()` | 34/0 | 41/0 | 27/0 (moved) | new (was compliant) | compliant |
+| test/shared/governedCommitApprovalFixture.ts | `createApprovalFixture` | absent | 47/1 | 19/1 | new | compliant |
+| extension/governedCommit.ts | nested ternary | 1 | 1 | 0 | inherited (fixed by direction) | compliant |
+| integrations/credentials/credentialGates.ts | nested ternary | 1 | 1 | 0 | inherited (fixed by direction) | compliant |
+| integrations/github-checks/pr-linkage-audit.ts | nested ternary | 1 | 1 | 0 | inherited (fixed by direction) | compliant |
+| integrations/github-checks/shield-check-publish.ts | nested ternary | 1 | 1 | 0 | inherited (fixed by direction) | compliant |
+| extension/governedCommit.ts | `commitPushOpenPr` | 47/1 | 23/1 | 23/1 | inherited, removed by LD19 | compliant |
+| extension/bootstrapServers.ts | file lines; `bootstrapServers`; `offerGovernedCommit` | 527; 277/1; 44/2 | same | same | unchanged inherited | disclosed, not refactored |
+| integrations/github-checks/github-checks-client.ts | `sendGitHubRequest`; its request arrow (df5c8021 line 198) | 46/0; 41/2 | same | same | unchanged inherited | disclosed, not refactored |
+| test/docs/integration-contracts.test.cjs | 5 nested ternaries; 14 functions over 40 lines or depth 3 | same | same | same | unchanged inherited | disclosed, not refactored |
+
+Function cells are effective lines/nesting. Confirmations behind the inherited rows:
+- `github-checks-client.ts` from `function sendGitHubRequest(` to the end of the file is byte-identical at 9c70ad92, df5c8021 and the candidate (the arrow at df5c8021 line 198 is inside it): neither introduced nor worsened, so it is recorded as inherited.
+- `bootstrapServers.ts`: the complete PR-range change (9c70ad92...df5c8021) is the one modal line, and the candidate does not touch the file:
+  - git show df5c8021:FailSafe/extension/src/extension/bootstrapServers.ts | grep -nE 'showWarningMessage\(msg, \{ modal: true \}' -> 70:      confirm: async (msg) => (await vscode.window.showWarningMessage(msg, { modal: true }, "Yes", "No")) === "Yes",
+- `integration-contracts.test.cjs`: #723 adds one comment line to a 1875-line inherited file; the candidate moves that comment onto the entry's own line, so the file is 1875 lines again and the PR's change to it is one line. Its five nested ternaries and fourteen over-limit functions are inherited, line-for-line unchanged (`razor-table-candidate.md`), and are not refactored (owner direction: "Do not refactor bootstrapServers.ts or other unchanged inherited violations").
+
+Plan-time results on the candidate: violations at the candidate 25, every one equal to its 9c70ad92 value (bootstrapServers.ts 3, `github-checks-client.ts` 2, `integration-contracts.test.cjs` 20); nested ternaries on lines the range adds or changes: 0; nested ternaries in every TypeScript file of the range: 0.
+
+**For the Judge's ruling (zero nested ternaries across the full PR range).** The owner's iteration-11 direction asks for zero nested ternaries across the full PR range and also forbids refactoring unchanged inherited violations. The JavaScript file `integration-contracts.test.cjs` (touched by one line) holds five inherited nested ternaries that the earlier TypeScript-only scan did not report. This plan leaves them unchanged and discloses them, because the second instruction is explicit and the amendment's last clause covers them. It demonstrates zero on every line the PR adds or changes and zero in every TypeScript file of the range. If the Judge reads "full PR range" as every line of every touched file, this is a VETO ground and implementation stops.
+
+### LD21 (iteration 11) remediation design, behavior-preserving
+
+Every new file and function meets every limit; no oversized function moves anywhere; refusal and message texts are byte-identical; evaluation order, error handling and security checks are unchanged. The complete candidate is the patch `candidate.patch` (sha256 90575c410ded8081f67e3eba34ce8b21689bf2c08c09eeab01327108dae45e3c, `git patch-id --stable` e940afa14248e537851049ab4e21dc889cb6dc70), measured and tested at plan time as recorded below. It is kept in the ignored local folder `.failsafe/local/723-iter11/` for the audit and is not committed: it carries the relocated fake credential twice (removed and added lines), which would add two secret-scan findings to the public tree. It is bound by its sha256 and patch id (E1'), and the implement diff reproduces it.
+
+Nested ternaries (each case list is the old expression's complete outcome table; evaluation order is preserved because every condition is side-effect free and is evaluated in the same order):
+- **T1 `governedCommit.ts` `readBeforeCommit`:**
+  - git show df5c8021:FailSafe/extension/src/extension/governedCommit.ts | grep -nE 'unborn \? null : undefined' -> 117:  const head = pre.code === 0 && FULL_NAME.test(preName) ? preName : unborn ? null : undefined;
+  - becomes `headBeforeCommit(pre, preName)`: `if (pre.code === 0 && FULL_NAME.test(preName)) return preName; if (pre.code === 1 && !preName && !pre.stderr.trim()) return null; return undefined;` (exit 0 with a full name: HEAD; silent exit 1: unborn; anything else: unreadable). `governedCommit.ts` 188 -> 194 lines.
+- **T2 `credentialGates.ts` `buildCredentialSnapshot`:**
+  - git show df5c8021:FailSafe/extension/src/integrations/credentials/credentialGates.ts | grep -nE "typeof value === 'string' \? value.trim" -> 187:      snapshot[key] = value === true ? true : typeof value === 'string' ? value.trim().length > 0 : false;
+  - becomes `value === true || (typeof value === 'string' && value.trim().length > 0)` (true: true; a string: non-blank; anything else: false). One line; no line shift.
+- **T3 `pr-linkage-audit.ts` `auditPrLinkage`:**
+  - git show df5c8021:FailSafe/extension/src/integrations/github-checks/pr-linkage-audit.ts | grep -nE "hasWarn \? 'neutral'" -> 131:  const conclusion: CheckConclusion = hasFail ? 'failure' : hasWarn ? 'neutral' : 'success';
+  - becomes `linkageConclusion(findings)`: any fail finding: failure; else any warn: neutral; else success. The old code computed both `some()` calls first; both are pure, so short-circuiting the second changes no result.
+- **T4 `shield-check-publish.ts` `publishVerifiedShieldCheck`:**
+  - git show df5c8021:FailSafe/extension/src/integrations/github-checks/shield-check-publish.ts | grep -nE "res.status === 201 \? 'unconfirmed-response'" -> 129:      const reason = res.status === undefined ? 'transport-refused' : res.status === 201 ? 'unconfirmed-response' : 'github-error';
+  - becomes `notPublished(refusalReason(res.status), res.error, res.status)` with `refusalReason(status: number | undefined): string` (no status: transport-refused; 201: unconfirmed-response; other: github-error). `notPublished` takes `reason: string`, so the type is unchanged.
+- **T5 `governedCommitLink.test.ts` (introduced by #715 in this PR):**
+  - git show df5c8021:FailSafe/extension/src/test/extension/governedCommitLink.test.ts | grep -nE "assert.match\(run.warning \|\| '', injectionPhase === 'pre-existing'" -> 140:      assert.match(run.warning || '', injectionPhase === 'pre-existing'
+  - becomes `assert.match(run.warning || '', EXPECTED_WARNING[injectionPhase])` with a `Record<InjectionPhase, RegExp>` holding the same three regular expressions. This is the only assertion whose text changes in the whole remediation.
+
+Production splits:
+- **P1 `pr-linkage-audit.ts` (266 -> 233) and `runLinkageAudit` (60 -> 37 effective):**
+  - git show df5c8021:FailSafe/extension/src/integrations/github-checks/pr-linkage-audit.ts | grep -nE '^export async function runLinkageAudit' -> 194:export async function runLinkageAudit(opts: LinkageRunOptions): Promise<LinkageRunResult> {
+  - The issue-page loop (10-page cap, `per_page=100`, state=all, PRs separated, `truncated` on a full tenth page, the HTTP-failure result) moves unchanged to the new `pr-linkage-issues.ts` (59 lines) as `fetchIssueWindow(get, base, failed)`. The truncation disclosure moves unchanged to `withTruncationDisclosure(findings, truncated)` in the same file. The PR fetch, the head check and the generic catch stay in `runLinkageAudit`; the loop's throws (a malformed page, `token host mismatch`) still reach that catch. The request order is unchanged: PR first, then pages 1..n.
+- **P2 `publishAdvisory` (61 -> 10 effective):**
+  - git show df5c8021:FailSafe/extension/src/extension/github-checks-command.ts | grep -nE '^async function publishAdvisory' -> 69:async function publishAdvisory(opts: GitHubAdvisoryOptions, creds: IntegrationCredentials): Promise<void> {
+  - Three exported helpers, each under 40:
+    - `approveAdvisory(opts, readContext = readGitContext)` (33): workspace, origin and HEAD, `bindGitRemote`, modal consent, re-read after consent;
+    - `reportAdvisory(result, creds)`: health record, then the same three messages;
+    - `publishLinkageForHead(approved, opts, creds, readContext = readGitContext)`: fresh re-read, slug, PR number, linkage publish, the same two messages.
+  - The orchestrator calls them in the old order. `readContext` defaults to the old `readGitContext`, so production behavior is identical; the parameter exists for the differential tests. `if (slug && prNumber) { ... }` becomes `if (!slug || !prNumber) return;` at the end of the function (same outcome). The local `error()` helper is inlined at its two uses (`providerMessage(x ?? 'unknown error', creds)`, identical text). File 152 -> 178.
+- **P3 `createPullRequest` (43/3 -> 31/1):**
+  - git show df5c8021:FailSafe/extension/src/integrations/github-checks/github-checks-client.ts | grep -nE '^export async function createPullRequest' -> 122:export async function createPullRequest(
+  - The status mapping (401/403, 422, other non-2xx, tolerant body parse) moves unchanged to the new `pull-request-response.ts` (25 lines) as `interpretPullRequestResponse(res)`, called inside the same `try`, so a thrown transport error is still mapped by the same `catch`. `github-checks-client.ts` 250 -> 238.
+- **P4 `createApprovalFixture` (47/1 -> 19/1; test-only shared fixture):**
+  - git show df5c8021:FailSafe/extension/src/test/shared/governedCommitApprovalFixture.ts | grep -nE '^export function createApprovalFixture' -> 60:export function createApprovalFixture(files: string[]) {
+  - `fixtureContentId(workspaceRoot, names)` and `fixtureAnswer(contentId)` take the content-id closure and the Git answer table unchanged. `wrap` still routes only `cwd === workspaceRoot` to the fixture. One fixture per `createApprovalFixture` call, as before.
+
+Test files (tests are relocated verbatim. Each moved test keeps its suite title, so Mocha's full titles are unchanged. Each new file re-registers the same `setup`/`teardown` per test or the same per-suite fixture. Shared helpers move to test-only modules):
+
+| Original (df5c8021 lines) | Candidate files (lines) | Shared test-only module |
+|---|---|---|
+| `governedCommit.test.ts` (285) | `governedCommit.test.ts` (144: ladder, redaction, `redactUrlCredentials`); `governedCommitBinding.test.ts` (114: commit binding suite) | `test/shared/governedCommitMockLadder.ts` (39: `defaultFor`, approval fixture, `gitWith`, `okPost`, `REQ`, `pub`; one module instance, as one file had) |
+| `governedCommitLink.test.ts` (455) | `governedCommitLink.test.ts` (182: link offer); `governedCommitIndexGuard.test.ts` (174: #715 index guard); `governedCommitScope.test.ts` (129: #715 nested workspace, unborn, root selectors, pathspec) | `test/shared/governedCommitLinkFixture.ts` (59: `linkWorkspace()` builds the same workspace, identity, no signing, no hooks and IntentService per test; `linkHelpers()` the same history reader, confirmer, governed commit and offer) |
+| `governedCommitSelection.test.ts` (428) | `governedCommitSelection.test.ts` (131), `governedCommitSelectionScan.test.ts` (155), `governedCommitSelectionCommit.test.ts` (162) | `test/shared/exactSelectionRepo.ts` (26: `git`, `initExactSelectionRepo()`, the same setup body) |
+| `credentialConsumers.test.ts` (351) | `credentialConsumers.test.ts` (200); `credentialProviderConnection.test.ts` (75: the requireCredential/providerConnection suite); `credentialConsumers.governedCommit.test.ts` (60: the governed-commit test with its own `createApprovalFixture(['.gitignore'])`, which in the original only that test used) | `test/integrations/credentials/consumerHarness.ts` (42: `TOKEN`, `WS`, `RecordingUi`, `FakeEndpoints`, `h`, `flush`, `migrate`) |
+| `github-token-egress.test.ts` (425) | `github-token-egress.test.ts` (230: G1-G8); `github-token-egress.publication.test.ts` (129: G9, GRB-12, GRB-13, GRB-14, S9 with the suite's approval fixture, which in the original only these used) | `test/integrations/github-checks/egressHarness.ts` (80: transports, local server, credential fakes, `fakeGit`) |
+
+- **S6** the gitlink test (`#715: ignored staged gitlink at ${injectionPhase} ...`, 53 -> 38 effective): three non-assertion helpers move to module level in `governedCommitIndexGuard.test.ts`:
+  - `cachedDiffStatus(root, withOverride, outsideSelection)`, the same `spawnSync` argv;
+  - `atInjectionSeam(phase, args)`, the same `checkout -b` / `add` condition;
+  - the `IGNORED_SUBMODULE` string.
+  The local `check` and `stageGitlink` keep their names and calls, so every assertion except T5 is textually identical.
+- **S7** the governed-commit consumer test (41 -> 27 effective): the mocked Git runner moves verbatim to module level as `git` in `credentialConsumers.governedCommit.test.ts`; the test body and its assertions are unchanged.
+
+### Differential tests (new; implement red-first)
+
+The units and their outcome tables are pinned by six new test files (17 tests), each file within the limits:
+- `governedCommitHeadBefore.test.ts` (T1);
+- `credentialSnapshotSetting.test.ts` (T2, through `buildCredentialSnapshot`, 14 values);
+- `pr-linkage-issues.test.ts` (T3; P1 request order, page cap, truncation, HTTP failure, malformed page, PR-head mismatch requesting no issues);
+- `shield-check-refusal.test.ts` (T4);
+- `pull-request-response.test.ts` (P3 statuses and body tolerance; `createPullRequest` still mapping 422 and a thrown transport error);
+- `githubAdvisoryApproval.test.ts` (P2, extension host, with the VS Code message functions stubbed and the Git context injected):
+  - each refusal before consent;
+  - a declined consent;
+  - a HEAD change during consent;
+  - the consent text naming the API base, repository and token origin;
+  - the five report messages and health records;
+  - the linkage refusal on a changed origin or HEAD, before any PR lookup or request.
+
+  No case reaches the network or `gh`.
+
+Protocol at implement:
+1. Red: commit the six test files alone on the plan commit; `npm run compile` must fail, naming exactly the missing exports (`headBeforeCommit`, `linkageConclusion`, `refusalReason`, `approveAdvisory`, `reportAdvisory`, `publishLinkageForHead`, and the modules `pr-linkage-issues` and `pull-request-response`). Record the output.
+2. Green: apply the rest of the candidate; every differential test passes.
+3. **X1** (`razor11-equivalence.cjs`, sha256 8a3dea665ebf7c8ff1b1a864c5fe34d91b7ce74204dcb1105831e3ba7e58341f): each removed ternary is compiled from the df5c8021 blob's own source line, located by its text, and evaluated beside the compiled replacement. Plan time: T1 160 inputs, T2 17, T3 85, T4 17, 0 differences.
+4. **X2** (same script): over the production files, the multiset of normalized removed code lines against added code lines. The difference set (29 lines only removed, 77 only added) is listed in `plan-iter11/equivalence-candidate.txt`; the script prints its SHA-256 as `X2 difference-set sha256: 1dc201ca3bbbfe81c9126189c47d299d707ca229cd8e6d3338fd10db8684748e`. It consists only of:
+   - the five ternary rewrites;
+   - the new signatures, types and imports;
+   - calls to the extracted helpers;
+   - `return;` becoming `return undefined;` in `approveAdvisory`;
+   - the inverted `slug && prNumber` guard;
+   - the inlined `error()` helper;
+   - `readGitContext(root)` becoming `readContext(root)`;
+   - closing braces.
+
+   The implement run must reproduce this hash.
+
+Relocation proof (tests are moved, not changed):
+- **Static inventory** (`razor11-test-inventory.cjs`, sha256 d8bf1e2de80dc3ce95b9f5c8b6e0500349c6b9c003a4b855ee380802c595bdcd): one line per assertion (`full title :: assertion text`, whitespace collapsed), including helper assertions. It runs over the five original files at df5c8021 and over their candidate versions plus the eight new split test files and five shared modules (the two file lists are `plan-iter11/test-inventory-files.txt`): 426 lines before and 426 after. `plan-iter11/test-inventory.diff` is exactly one changed line, T5. The two full inventories (sha256 42c8d9af5ddc99a5e598d16be32e625b4e5c4ffbd1a16f86f7f8fd5f48b22483 at df5c8021, 262bb1cf4d010de81019c227c9512ac2b2afed0ff4cf0ba4dd93fe71c2dd8e80 on the candidate) are kept in `.failsafe/local/723-iter11/` and not committed, because they repeat the tests' fixture repository slugs (20 publication-boundary findings); the committed script regenerates them.
+- **Runtime titles:**
+  - plain Mocha `--dry-run` over the relocated plain suites: 71 full titles at df5c8021 and 71 at the candidate, identical (`titles-plain-*.txt`);
+  - extension host (`vscode-test --label default`): the 47 passing titles of `governedCommitLink` and `credentialConsumers` at df5c8021 equal the 47 relocated titles at the candidate. The only additions are the five new differential tests (`titles-host.diff`).
+- Plan-time runs on the candidate, Node 22.24.0:
+  - plain Mocha over the 13 governed-commit files (the nine plus Binding, SelectionScan, SelectionCommit and HeadBefore): 127 passing, 1 pending (M5, POSIX only); before, the nine gave 125 passing, 1 pending, and the 2 additions are HeadBefore;
+  - plain Mocha over every `github-checks` test plus the three split credential files and the snapshot test: 169 passing;
+  - extension host over the Link family, the credential family and `githubAdvisoryApproval`: 52 passing;
+  - `tsc --noEmit` rc 0; eslint 0 warnings on every touched and new file;
+  - `test:runner-coverage` PASS (828 files, all claimed);
+  - FX1003 91/91 after re-anchoring.
+  M5 and M6 are in `governedCommitManifestMode.realGit.test.ts`, which this iteration does not touch.
+
+### Affected Files
+
+- Production: `github-checks-command.ts`, `governedCommit.ts`, `credentialGates.ts`, `github-checks-client.ts`, `pr-linkage-audit.ts`, `shield-check-publish.ts`; new `pr-linkage-issues.ts`, `pull-request-response.ts`.
+- Tests: the five split files and the shared fixture as tabled above; `integration-contracts.test.cjs` (the one comment moved onto its entry line); the six differential test files.
+- Docs:
+  - FX1003 citations re-anchored where code moved: 36 citations in `docs/architecture/integrations/github-checks.md`, `governed-commit-pr.md`, `shield-receipts.md` and `docs/architecture/INTEGRATION_PORTFOLIO.md`, each to the anchor's new line (or its new file) with the anchor text unchanged. The exception is the T3 citation, whose anchor becomes `export function linkageConclusion(...)`. FX1003 is 91/91 with them and 90/91 without them.
+  - `docs/FEATURE_INDEX.md` rows FX914, FX926, FX965, FX1005, FX1008, FX885, FX971 and FX864 name the new modules and test files.
+  - `docs/ARCHITECTURE_PLAN.md` (LD20, applied by this plan commit).
+- Evidence: the three scripts and `plan-iter11/` (measurement, tables, inventory file lists and diff, titles, equivalence listing), committed with this plan; the candidate patch and the two full inventories stay in `.failsafe/local/723-iter11/`, bound by sha256.
+- Not changed: `bootstrapServers.ts`; `sendGitHubRequest`; `.github/workflows/**`; versions; dependencies; allowlists (no `no-bare-git`/`no-bare-exec` change); the secret-scanner allowlist.
+- The fake credential `tok_SECRET_value_1234` moves with its declaration from `credentialConsumers.test.ts:26` to `consumerHarness.ts:10`. It is the same pre-existing finding (`secret_scanner --files`), relocated, not allowlisted, and remains the owner's decision.
+
+Implementation binding (**E1'**): `git diff <plan commit> <implement head> -- FailSafe docs/FEATURE_INDEX.md docs/architecture | git patch-id --stable` must equal e940afa14248e537851049ab4e21dc889cb6dc70, the candidate's patch id. A needed change outside the candidate stops implementation and is reported; it is not added under this plan.
+
+### E2E coverage gate
+
+`bootstrapServers.ts` is an E2E surface. Its only PR-range change is the #476 modal confirm, which has no automated test (admission finding at df5c8021). The implement commit message carries the scoped token `[no-e2e: bootstrapServers.ts — the only change is the #476 modal confirm of the governed commit (line 70); covered by installed-host acceptance step 4, PENDING]`. The token is per file and grants nothing for any other file. Release mode (`FAILSAFE_GATE_MODE=release`, base 9c70ad92) must log its `[e2e-gate] AUDIT:` line for `bootstrapServers.ts` and pass. Hosted CI does not run this gate, so the AUDIT line is shown from the local release-mode run. The installed-host checklist records step 4 as the coverage, PENDING, with an evidence template.
+
+### Unit and suite gates at implement
+
+The full CI Commands, plus:
+- X1 and X2 as above;
+- the static inventory and runtime-title diffs repeated on the implemented head;
+- the Razor measurement at 9c70ad92, df5c8021 and the implemented head, with 0 new or worsened violations and every remaining violation equal to its 9c70ad92 value;
+- `git diff --stat df5c8021 HEAD` listing only the candidate's files plus governance records.
+
+Simplification Test (`/qor-refactor`):
+1. Removed:
+   - five nested ternaries;
+   - three over-limit production functions (`publishAdvisory`, `runLinkageAudit`, `createPullRequest`) and one over-limit fixture function;
+   - two over-limit tests;
+   - five over-limit test files.
+2. Each over-limit unit mixed separate decisions: consent with reporting, transport with pagination, publication with response mapping.
+3. Must not change: messages, refusal texts, Git and HTTP request order, the consent and re-read points, the generic linkage error, token placement, test titles and assertions (except T5's equivalent lookup).
+4. Evidence:
+   - X1 (old source against new code);
+   - X2 (pinned difference set);
+   - the static and runtime test inventories;
+   - the differential tests;
+   - unchanged suites green.
+5. Easier to understand: each helper names one step.
+6. No defensive check is removed: the bindings, re-reads, head check, catch and page cap each move intact.
+7. Equivalence: X1 0 differences; X2 hash reproduced; inventory diff exactly T5.
+
+### Publication boundary (repository is public)
+
+`publication_boundary_lint` stays at 754 findings. The new modules and evidence add no slug, absolute path, account name or e-mail address.
+
 ## Boundary regressions each test must catch (audit #980 advisory)
 
 | L3 boundary | Regression | Test that fails under it |
@@ -692,6 +918,12 @@ Simplification Test (`/qor-refactor`):
 | (iteration 8, correction) `governedCommit.ts`; `commitPushOpenPr` | main 9c70ad92: 209; 58. ff607167: 331; 171 | at most 250 (188 measured in trial); at most 40 (27) | file: introduced by this PR (main 209, within limit); function: pre-existing on main (58 > 40, nesting 1), grown by this PR to 171 (nesting 4); both removed by LD19 |
 | (iteration 8) new `governedCommitStaging.ts` | new | at most 250 (189), functions at most 40 (35), nesting at most 3 (2) | new |
 | (iteration 7) `governedCommitManifestMode.realGit.test.ts`; `governedCommitSelectionFiles.ts` | 135; 155 | at most 200, test bodies at most 40; unchanged length | within limit |
+| (iteration 11) `publishAdvisory`; `runLinkageAudit`; `createPullRequest`; `createApprovalFixture` | 61/2; 60/3; 43/3; 47/1 at df5c8021 | at most 40, nesting at most 3 (10/1; 37/2; 31/1; 19/1 measured on the candidate) | worsened or new; brought within limit (LD21) |
+| (iteration 11) `pr-linkage-audit.ts`; `github-checks-client.ts`; `github-checks-command.ts`; `governedCommit.ts` | 266; 250; 152; 188 | at most 250 (233; 238; 178; 194) | `pr-linkage-audit.ts` worsened, brought within limit; others within limit |
+| (iteration 11) new `pr-linkage-issues.ts`, `pull-request-response.ts`, split test files, shared test modules, differential test files | new | file at most 250, functions at most 40, nesting at most 3 | new |
+| (iteration 11) `governedCommitLink.test.ts`, `github-token-egress.test.ts`, `governedCommitSelection.test.ts`, `credentialConsumers.test.ts`, `governedCommit.test.ts` | 455, 425, 428, 351, 285 at df5c8021 | at most 250 (182, 230, 131, 200, 144); every `test()` at most 40 | worsened or new; split (LD21); supersedes the "no growth" row above |
+| (iteration 11) five nested ternaries (`governedCommit.ts`, `credentialGates.ts`, `pr-linkage-audit.ts`, `shield-check-publish.ts`, `governedCommitLink.test.ts`) | 5 | 0 | four inherited and one introduced; removed (LD21) |
+| (iteration 11) `bootstrapServers.ts` (527; `bootstrapServers` 277; `offerGovernedCommit` 44), `sendGitHubRequest` (46) and its request arrow (41/2), `integration-contracts.test.cjs` (1875; 5 nested ternaries; 14 functions) | equal at 9c70ad92 | unchanged | unchanged inherited; disclosed, not refactored (LD20) |
 
 ## Audit note dispositions (iteration 1)
 
@@ -765,6 +997,14 @@ Simplification Test (`/qor-refactor`):
 | FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitDiscovery.test.ts | (iteration 4) a selected directory containing an initialized submodule, or the submodule itself, never runs that submodule's own clean filter before consent; the gitlink is excluded and a submodule-only selection refuses |
 | FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitManifestMode.realGit.test.ts | (iteration 5) the pre-consent mode lookup never runs a configured fsmonitor hook; with core.filemode off a content-only edit of a tracked executable is approved and committed as 100755, and with it on the approved mode equals the committed mode (100644 on Windows); an unreadable core.filemode refuses before hashing; (iteration 7) the observed mode follows the owner execute bit only (M5 POSIX, M6 every platform) |
 | FX1008 | n/a-justified | FailSafe/extension/src/test/extension/governedCommitLink.test.ts | the bound commit (parent, tree, message, tip) is still offered for linking after committed, pushed and pr |
+| FX885 | MODIFIED | FailSafe/extension/src/test/extension/governedCommitHeadBefore.test.ts | (iteration 11) the pre-commit HEAD is the full ref name on exit 0, null for a silent unborn exit 1, and unreadable otherwise |
+| FX885 | MODIFIED | FailSafe/extension/src/test/integrations/github-checks/pull-request-response.test.ts | (iteration 11) a pull-request response maps 401/403, 422, other errors and a tolerant body exactly as before, and a thrown transport error is still mapped |
+| FX914 | MODIFIED | FailSafe/extension/src/test/integrations/credentials/credentialSnapshotSetting.test.ts | (iteration 11) a credential setting snapshots true for true or a non-blank string and false for every other value |
+| FX926 | MODIFIED | FailSafe/extension/src/test/integrations/github-checks/pr-linkage-issues.test.ts | (iteration 11) the linkage audit requests the PR then issue pages in order, stops at the page cap with a truncation disclosure, and refuses on an HTTP failure, a malformed page or a PR-head mismatch |
+| FX971 | MODIFIED | FailSafe/extension/src/test/integrations/github-checks/shield-check-refusal.test.ts | (iteration 11) a refused SHIELD check publication is transport-refused without a status, unconfirmed on 201 and a GitHub error otherwise |
+| FX864 | MODIFIED | FailSafe/extension/src/test/extension/githubAdvisoryApproval.test.ts | (iteration 11) the advisory publish refuses before consent, on a declined consent or a HEAD change, names API base, repository and token origin in the consent, and reports each result as before |
+| FX1005 | n/a-justified | FailSafe/extension/src/test/integrations/github-checks/github-token-egress.publication.test.ts | (iteration 11) G9, GRB-12/13/14 and S9 relocated unchanged from github-token-egress.test.ts |
+| FX1008 | n/a-justified | FailSafe/extension/src/test/extension/governedCommitBinding.test.ts | (iteration 11) the commit binding suite relocated unchanged from governedCommit.test.ts |
 
 ## Definition of Done
 
@@ -817,6 +1057,15 @@ Simplification Test (`/qor-refactor`):
 - **D3**: plan gate for iteration 8; ledger PLAN chained from #1177, then audit, implement and seal entries; FX1003 91/91.
 - **D4**: E1-E3 pass with the pinned E2c hash and are recorded (iterations 9-10); the regression suites give identical results before and after; full CI Commands on Node 22 with failures compared against ff607167 under the same Node version.
 
+### Deliverable: Razor remediation and Section 4 interpretation (iteration 11)
+
+- **D1**: `docs/ARCHITECTURE_PLAN.md` item 4 carries exactly the LD20 text, with the limits unchanged; the Judge's ruling on minimality and correctness is recorded in the audit.
+- **D2**: exactly the candidate (E1': patch id e940afa14248e537851049ab4e21dc889cb6dc70 over `FailSafe docs/FEATURE_INDEX.md docs/architecture` from the plan commit to the implement head); `bootstrapServers.ts` and `sendGitHubRequest` unchanged; no workflow, version, dependency or allowlist change.
+- **D3**: the Razor measurement at 9c70ad92, df5c8021 and the implement head shows 0 new or worsened violations, every remaining violation equal to its 9c70ad92 value, and 0 nested ternaries on lines the range adds or changes; the table is committed as evidence.
+- **D4**: red step fails compile on exactly the missing exports; X1 0 differences; X2 hash 1dc201ca reproduced; static inventory diff exactly T5; runtime titles identical apart from the new differential tests; the governed-commit suites green with M5 and M6 present; FX1003 91/91; the full CI Commands green, with host-only failures compared against df5c8021.
+- **D5**: the implement commit message carries the scoped `[no-e2e: bootstrapServers.ts — ...]` token; the local release-mode E2E gate logs its AUDIT line and passes; installed-host acceptance step 4 is recorded PENDING with an evidence template.
+- **D6**: plan gate, audit gate and seal gate for session 2026-12-10T0824-811214; audit and substantiate gates cite `OWNER-OVERRIDE-AUTHORIZATION-3.md` by path and sha256; intent lock captured at Step 5.5; ledger PLAN #1187 chained from #1186, then audit, implement and seal entries.
+
 ## CI Commands
 
 Run from `FailSafe/extension` unless noted:
@@ -833,6 +1082,12 @@ Run from `FailSafe/extension` unless noted:
 - `npm test` - extension-host Mocha, including the new real-Git suites
 - `npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitManifestMode.realGit.test.js` - (iteration 7) red-first and green run of M1-M6
 - `npm run test:ui` - Playwright
+- `npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommit*.test.js out/test/integrations/github-checks/*.test.js out/test/integrations/credentials/credentialSnapshotSetting.test.js` - (iteration 11) plain-Mocha differential and relocated suites (the Link, IndexGuard and Scope suites import `vscode` and run in the extension host)
+- `npx vscode-test --label default --run out/test/extension/governedCommitLink.test.js --run out/test/extension/governedCommitIndexGuard.test.js --run out/test/extension/governedCommitScope.test.js --run out/test/extension/githubAdvisoryApproval.test.js --run out/test/integrations/credentials/credentialConsumers.test.js --run out/test/integrations/credentials/credentialConsumers.governedCommit.test.js --run out/test/integrations/credentials/credentialProviderConnection.test.js` - (iteration 11) extension-host differential and relocated suites
+- `node .failsafe/governance/evidence/issue-723/razor11-measure.cjs --range 9c70ad92...HEAD --revs 9c70ad92,df5c8021,HEAD --markdown` (repository root) - (iteration 11) Razor table and classification
+- `node .failsafe/governance/evidence/issue-723/razor11-equivalence.cjs` (repository root, after `npm run compile`) - (iteration 11) X1 and X2
+- `node .failsafe/governance/evidence/issue-723/razor11-test-inventory.cjs --rev <rev> --files <list> --helpers` (repository root; `--rev df5c8021` and `--rev HEAD` with the two file lists in `plan-iter11/test-inventory-files.txt`) - (iteration 11) assertion inventory before and after
+- `FAILSAFE_GATE_MODE=release FAILSAFE_RELEASE_BASE=9c70ad92 FAILSAFE_RELEASE_HEAD=HEAD node scripts/check-e2e-coverage.cjs` - (iteration 11) E2E gate AUDIT line for `bootstrapServers.ts`
 - `npm run governance:ledger-fork` - duplicate entry numbers and Previous Hash forks
 - `qor-logic verify-ledger --post-anchor --boundary 382` (repository root) - chain verification
 - `qor-logic governance-health --profile skill-entry` (repository root) - governance artifact health

@@ -1,0 +1,15 @@
+{
+ "number": 1187,
+ "title": "PLAN - plan-723-publication-scope (iteration 11)",
+ "fields": {
+  "Timestamp": "2026-12-10T08:36:56Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-10T0824-811214`",
+  "Risk Grade": "L3",
+  "Plan": "`.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 11, sha256 3746d0b93e81563fb9d6491574691ff43c56a777791e5ac1a433e3ef6c878291; supersedes iteration 10 d42f08c02c4a0e7eca21616d81d698ad2c6cac4a5b7e688a58b85efda0be489e, preserved in Git at 61997b96)",
+  "Answers": "Owner direction 2026-12-10 Option 2 after the admission findings at df5c8021 (`.failsafe/governance/evidence/issue-723/ADMISSION-FINDINGS-df5c8021.md`)",
+  "Gate": "`.qor/gates/2026-12-10T0824-811214/plan.json` (plan-iter1.json)"
+ },
+ "body": "Adds LD20, LD21 and Phase 8; Phases 1-7 are sealed and not reopened. LD20: docs/ARCHITECTURE_PLAN.md Build and Verification Path item 4 keeps its limits (250 lines per touched file, 40 effective lines per function, nesting 3, no nested ternaries) and gains the owner's interpretation, one sentence per owner bullet plus 'This is not an exemption from the limits.'; applied in this plan commit for the Judge to rule on minimality and correctness. LD21: every unit this PR introduced over a limit or worsened is brought within the limits (publishAdvisory 61->10, runLinkageAudit 60->37, createPullRequest 43/3->31/1, createApprovalFixture 47->19, pr-linkage-audit.ts 266->233, the five oversized test files split with identical full titles, two over-limit tests reduced), all five nested ternaries removed, integration-contracts.test.cjs restored to its main length. Unchanged inherited violations (bootstrapServers.ts, sendGitHubRequest and its arrow, integration-contracts.test.cjs ternaries and functions) are disclosed and not refactored; the Judge is asked to rule on the 'zero nested ternaries across the full PR range' reading for the five inherited ternaries in integration-contracts.test.cjs. Candidate patch (kept in the ignored .failsafe/local/723-iter11/, not committed: it repeats the relocated fake credential) sha256 90575c410ded8081f67e3eba34ce8b21689bf2c08c09eeab01327108dae45e3c, patch id e940afa14248e537851049ab4e21dc889cb6dc70 (E1' binding). Plan-time on the candidate: 25 remaining violations, all equal to main; 0 nested ternaries on changed lines; X1 0 differences; X2 difference-set sha256 1dc201ca; static inventory 426/426 with one changed line (T5); runtime titles identical plus 17 new differential tests; governed-commit plain suites 127 passing 1 pending; extension host 52 passing; FX1003 91/91. Evidence scripts razor11-measure.cjs, razor11-equivalence.cjs, razor11-test-inventory.cjs and OWNER-OVERRIDE-AUTHORIZATION-3.md committed. Plan gate human_oversight absent. Branch-local. Next: fresh independent /qor-audit."
+}
