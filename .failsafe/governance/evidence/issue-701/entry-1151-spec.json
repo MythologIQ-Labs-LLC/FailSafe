@@ -1,0 +1,14 @@
+{
+ "number": 1151,
+ "title": "OVERSIGHT CORRECTION - #701 gate human-oversight attribution (sealed head 38be32f5)",
+ "fields": {
+  "Timestamp": "2026-12-10T00:34:54Z",
+  "Phase": "CORRECTION",
+  "Author": "Governor",
+  "Session": "`2026-12-09T2210-f2fdcc`",
+  "Risk Grade": "L2",
+  "Target": "`.qor/gates/2026-12-09T2210-f2fdcc/` audit-iter1, audit-iter2, audit-iter3, audit, substantiate-iter1, substantiate (blobs at 38be32f5399e08c08b5ee9803e9c1f4f486ffe9e, unchanged)",
+  "Report": "`.failsafe/governance/evidence/issue-701/OVERSIGHT-CORRECTION.md` (Content Hash = SHA256, LF-normalized)"
+ },
+ "body": "OVERSIGHT CORRECTION by owner direction (Option B, 2026-12-09, after the agent disclosed the defect). The audit and substantiate gates of session 2026-12-09T2210-f2fdcc record ai_provenance.human_oversight pass (audit-iter3, audit, substantiate-iter1, substantiate) or veto (audit-iter1, audit-iter2). No human reviewed any of them. Each was an independent AI adversarial review by a fresh-context Qor-logic Judge that authored none of the reviewed work; frozen qor-logic 0.176.1 refuses absent for these phases and the agent recorded the Judge verdict in the oversight field. The verdicts (#1144 VETO, #1146 VETO, #1148 PASS, #1150 SEAL PASS) stand; only the oversight attribution is superseded. The gate files, reports and entries #1142-#1150 are kept byte-identical; their blob ids and SHA-256 are listed in the report. Corrections of record: the full tag census is 71 (69 release-version tags, as #1150 reported, plus two archive/prune-2026-08-21 tags), remote equals local, newest v6.0.13; ledger_hash verify reports a pre-existing BREAK at #382 and gaps #158 and #298, identical on main 17453f72, with #1142-#1150 chaining cleanly from main's #1141. No code, test, plan or FailSafe/ change. Next: seal refresh of the corrected head by a fresh-context Judge, gate written in a new session with override (runtime refuses absent; no human review is claimed). Not merged, released or tagged."
+}

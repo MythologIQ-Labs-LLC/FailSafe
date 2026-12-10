@@ -1,0 +1,7 @@
+{
+  "alg": "HMAC-SHA256",
+  "hmac_tag": "2f37fa695ebe3d81d5411b224a2c7108ecfeaa8f82b3c7359cbf41c013c1672f",
+  "payload_sha256": "ff3b9a217122f5920f7ee381bbda7e9fc842a980cb788ff397b98f69741b2a39",
+  "phase": "plan",
+  "session_id": "2026-12-09T2210-f2fdcc"
+}

@@ -1,0 +1,69 @@
+{
+  "phase": "substantiate",
+  "session_id": "2026-12-10T0048-4531c8",
+  "ts": "2026-12-10T00:49:00Z",
+  "verdict": "PASS",
+  "merkle_seal": "ed09dffc5a2678e045fde86b0b3be9f4f0bffa00290c02bcebb03f51ca9f809c",
+  "content_hash": "ab2e301930451d87b97f0f7e5991ceefad318a99c0afdda68d7db699bfb9b856",
+  "previous_hash": "2d416c1a7e4a99c29422bb0aea3a39815855bc41569bc3e3fd5964eefef52b30",
+  "ledger_entry": 1152,
+  "entry_id": "8d262ce06cd1",
+  "seal_kind": "refresh after oversight correction #1151",
+  "prior_seal": {
+    "ledger_entry": 1150,
+    "session_id": "2026-12-09T2210-f2fdcc",
+    "sealed_head": "38be32f5399e08c08b5ee9803e9c1f4f486ffe9e"
+  },
+  "reality_check": {
+    "missing": [],
+    "unplanned": [
+      "worktree_identity commit parameter (signature-level, required by the LD2 message)",
+      "declared_class helper (LD3 check placement)"
+    ],
+    "matches": 10,
+    "source": "reused from #1150; code, tests and plan byte-identical"
+  },
+  "intent_lock_state": "verified",
+  "intent_lock_note": "reused from #1150; plan sha256 unchanged",
+  "boundary_scope": "structural",
+  "report_path": ".failsafe/governance/evidence/issue-701/SEAL-REFRESH.md",
+  "source_revision": "aeb92c04fc7029d8153b811c4e1295ce18b9a998",
+  "pinned_base": "17453f72d5fd8840083e0a4a91544f048e9f76b6",
+  "implementation_commits": [
+    "deb1ac97",
+    "5d64c039",
+    "e6e5267b",
+    "9606ef0c"
+  ],
+  "plan_sha256": "fa0146f26b2bddcb598eb04b03a273e4db923e03d615dea4f27fc19592264667",
+  "ssdf_practices": "PS.2.1",
+  "ssdf_source": "reused from #1150; 38be32f5..aeb92c04 touches governance records only",
+  "test_summary": {
+    "nested_recheck": "43 run, 42 pass, 1 skip (leaf link, WinError 1314) from git archive of aeb92c04",
+    "ssdf_emitter_recheck": "27/27",
+    "governance_health": "skill-entry 8/8 rc 0",
+    "red": "reused from #1150: 12 red-marked tests fail on 5d64c039",
+    "test_node": "reused from #1150 (no FailSafe/ change): 1610 tests, 1569 pass, 2 fail host-environmental (T13 (g)/LD20), 39 skipped",
+    "owner_linux": "PR #747 comments 7569315068, 7569636134: 43 discovered, 42 pass, 1 Windows-only junction skip; leaf and POSIX ancestor symlink pass"
+  },
+  "ledger_verify": "rc 1, identical to main 17453f72 apart from TAINTED #1142-#1151; pre-existing BREAK #340 and #382, gaps 158/298, duplicate numbers, 333 legacy hash-form FAIL, 13 skipped",
+  "open_admission_conditions": [
+    "owner merge authorization"
+  ],
+  "version_bump": "not applicable (governance)",
+  "tag": "none",
+  "sealed": true,
+  "human_oversight_note": "override authorized by the repository owner for this gate only (OWNER-OVERRIDE-AUTHORIZATION.md, received 2026-12-10T00:47:29Z); independent AI adversarial Judge review; no human reviewed this gate; not a standing policy",
+  "owner_authorization": {
+    "path": ".failsafe/governance/evidence/issue-701/OWNER-OVERRIDE-AUTHORIZATION.md",
+    "sha256": "c10277187626a1fe01a400f7d8cf60f308d64fe13dfaa5b4e3ac49dbb4490ef4"
+  },
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "override",
+    "ts": "2026-12-10T00:49:26Z"
+  }
+}

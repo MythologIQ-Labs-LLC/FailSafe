@@ -1,0 +1,99 @@
+{
+  "phase": "research",
+  "session_id": "2026-12-09T2210-f2fdcc",
+  "ts": "2026-12-09T22:11:45Z",
+  "target": "FailSafe #701 frozen version applicability cannot read the nested Node manifest (fresh cycle from recovered implementations 2dad165e and 8b16b9a8)",
+  "brief_path": "docs/research-brief-701-nested-manifest-reconstruction-2026-12-09.md",
+  "brief_content_hash": "b6d986bbbfba69a10482346d713c729078f3e6b9466c38b7f6f1587e621cae07",
+  "ledger_entry": 1142,
+  "risk_grade": "L2",
+  "source_revision": "17453f72d5fd8840083e0a4a91544f048e9f76b6",
+  "base_revision": "17453f72d5fd8840083e0a4a91544f048e9f76b6",
+  "questions": [
+    "What do the two recovered implementations contain, and how do they differ?",
+    "Does the defect still reproduce on protected main?",
+    "Do the frozen helper pins and the helper load surface still hold?",
+    "Does the recovered checker meet every clause of the issue contract, tested adversarially?",
+    "What constrains a working-tree identity check in this repository?",
+    "What test baseline and size budget does the recovered code bring?",
+    "Which ledger and custody facts bind the new cycle?"
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "disposition": "MATCH",
+      "evidence": "four tool blobs identical at 2dad165e and 8b16b9a8; later README eb5738db drops the #699 section of main 43cc3f1a"
+    },
+    {
+      "id": "F2",
+      "disposition": "REPRO",
+      "evidence": "frozen validate FileNotFoundError pyproject.toml on main; manifest blob c5e9a878 6.0.13; 69 v* tags, highest v6.0.13; tags equal remote; not shallow"
+    },
+    {
+      "id": "F3",
+      "disposition": "MATCH",
+      "evidence": "three pins match; governance_helpers imports no qor at module level; _compute_new imports qor only on non-release path; parse_change_class keeps first match"
+    },
+    {
+      "id": "F4",
+      "disposition": "DEFECT",
+      "evidence": "fixture: dirty manifest under assume-unchanged or skip-worktree accepted exit 0 (git diff trusts index flags)"
+    },
+    {
+      "id": "F5",
+      "disposition": "DEFECT",
+      "evidence": "fixture: core.fsmonitor program executed by git diff during a clean read-only run"
+    },
+    {
+      "id": "F6",
+      "disposition": "DEFECT",
+      "evidence": "fixture: governance then feature declarations give exit 0 version-not-applicable; plan read twice"
+    },
+    {
+      "id": "F7",
+      "disposition": "CONSTRAINT",
+      "evidence": "system core.autocrlf=true; manifest i/lf w/crlf; strict raw equality refuses; git filters can run programs"
+    },
+    {
+      "id": "F8",
+      "disposition": "BASELINE",
+      "evidence": "29 recovered tests pass against installed 0.176.1; none covers F4-F6"
+    },
+    {
+      "id": "F9",
+      "disposition": "LIMIT",
+      "evidence": "Razor 40/250/3; checker 235 lines, tests 250 and 241; tests local only; tools/governance/__pycache__ ignored"
+    },
+    {
+      "id": "F10",
+      "disposition": "VOLATILE",
+      "evidence": "main ledger tail #1141; branch-local from #1142; #984 and #1056-#1058 custody only"
+    }
+  ],
+  "drifts": [
+    "working-tree identity bypassed by index flags (F4)",
+    "configured program executed by a read-only check (F5)",
+    "order-dependent change class and double plan read (F6)",
+    "later line's README drops the #699 section (F1)"
+  ],
+  "recommendation": "fresh governance-class plan on 17453f72 carrying the recovered tool files with three narrow corrections (byte-level worktree identity under the CRLF-image rule with link refusal; single change-class declaration from the hashed plan bytes; README appended after #699); red-first tests in a new test file",
+  "sources": [
+    "tools/governance/README.md",
+    ".gitignore",
+    "recovered commits 2dad165e and 8b16b9a8",
+    "<site-packages>/qor/scripts/governance_helpers.py",
+    "<site-packages>/qor/scripts/version_applicability.py",
+    "<site-packages>/qor/scripts/version_backends.py",
+    "FailSafe/extension/package.json",
+    "docs/META_LEDGER.md",
+    "FailSafe issue #701 and comments"
+  ],
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "unknown",
+    "human_oversight": "absent",
+    "ts": "2026-12-09T22:11:45Z"
+  }
+}

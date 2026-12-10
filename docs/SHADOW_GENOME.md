@@ -5009,3 +5009,53 @@ Plan iteration 5 (Phase 2, argument validation) and audit iteration 3 note N3 re
 Commit b280bb01 writes the value as a backslash-u0662 escape followed by P.SESSION[1:] (runtime value unchanged); all five #699 Python files have no non-ASCII byte. Both test modules (27/27) and the M1-M18 mutation check were re-run under LD16 at b280bb01. IMPLEMENTATION-addendum.md records the new blob and digest and the corrected deviation list. The cycle returns to /qor-substantiate with a new pre-seal head.
 
 ---
+
+## Failure Entry #419
+
+**Date**: 2026-12-09T22:24:38Z
+**Verdict ID**: GATE TRIBUNAL plan-701-version-applicability-nested iteration 1 VETO (session 2026-12-09T2210-f2fdcc; report .failsafe/governance/evidence/issue-701/AUDIT-PLAN-iter1.md; ledger Entry #1144, branch-local)
+**Failure Mode**: specification-drift and test-failure (an owner-rejected behaviour was carried without a decision, and two red-first claims do not hold as specified)
+
+### What Failed
+The plan carries the recovered #701 checker and corrects three reproduced defects. The corrections are sound, but three problems remain:
+- An item the owner listed as "NOT accepted behavior for the successor" is carried silently: a duplicate or non-root JSON "version" evades the single-match count (V1).
+- The same-bytes test counts only Path.read_bytes calls. It passes on the carried code, which also reads the plan through read_text (V2).
+- The CRLF red claim assumes the checker's git sees core.autocrlf=false. The named fixtures set that only on their own commands, while the host's system config is true (V3).
+
+### Why It Failed
+- Research checked the recovered code against the issue body only. It did not check the owner's later negative-evidence list item by item.
+- The red claims were reasoned from the code, not run against the carried commit on the qualification host.
+
+### Pattern to Avoid
+- When an owner comment lists behaviours the successor must not keep, map each one to a refusal, a test, or an explicit non-goal that cites an owner disposition.
+- Before declaring a test red-first, run it against the pre-fix commit on the host that will qualify the work. Check that the assertion observes the defect itself, not a proxy the defect also satisfies.
+- For tests that depend on git configuration, set the configuration in the repository. Per-command -c flags do not reach a subprocess under test.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V1, V2 and V3, then re-run /qor-audit as iteration 2.
+
+---
+
+## Failure Entry #420
+
+**Date**: 2026-12-09T22:40:32Z
+**Verdict ID**: GATE TRIBUNAL plan-701-version-applicability-nested iteration 2 VETO (session 2026-12-09T2210-f2fdcc; report .failsafe/governance/evidence/issue-701/AUDIT-PLAN-iter2.md; ledger Entry #1146, branch-local)
+**Failure Mode**: test-failure and specification-drift (the red-first counts and D4 were not reproduced against the carried commit, and the new LD9 refusal contract can end in a traceback and exit 1)
+
+### What Failed
+Iteration 2 closed all three #1144 grounds; the Judge reproduced each red result on the carried 2dad165e code. Two new problems:
+- The red-first evidence is false as written (V1). Only 11 tests carry a red mark, but the plan says 12. The linked-ancestor test is red on behaviour, not wording: the carried git diff follows a junction to identical bytes and accepts it (exit 0). The CR-holding test passes on the carried code. At most 12 new tests fail on the Phase 1 commit, but D4 requires 13.
+- LD9 refuses only when the text does not parse or the version is absent or not a string (V2). A JSON array root, a TOML array of tables, or a non-table project value passes the single-match rule. A draft that follows the LD9 text and passes all 43 planned tests tracebacks on these with exit 1, the "computed, not ok" exit code.
+
+### Why It Failed
+- The red counts were tallied by hand, not taken from a run of the drafted tests against the carried commit.
+- The refusal list for the new parser enumerated the value-level failures (absent, wrong type), not the container-level ones (wrong root or table type).
+
+### Pattern to Avoid
+- Take red-first counts and DoD numbers from the output of the planned tests run against the pre-fix commit on the qualification host, not from the plan's own marks.
+- When a refusal contract parses untrusted structured data, enumerate the failure at every level the code dereferences (root, table, value), and give each one an exit-2 refusal and a test.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V1 and V2, then re-run /qor-audit as iteration 3.
+
+---

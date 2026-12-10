@@ -40270,3 +40270,223 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: SESSION SEAL of the #699 SSDF emitter after the merge of main 7312c2a9 (#736, then #742), by a fresh-context independent Judge that authored none of the research, plan, audits, code, tests, merge, re-chain or implementation records. Merge 345e337a is a true merge (first parent 66396ba5, second 7312c2a9); replaying it with merge-tree conflicts only in six governance records, and the committed tree differs from the automatic merge only there plus LEDGER-RECHAIN.md and rechain699.py. Main's META_LEDGER and SHADOW_GENOME are exact byte prefixes. The Judge recomputed #1129-#1140 with chain_hash from main's #1128 seal: all links and chains match, the 11 re-chain rows equal LEDGER-RECHAIN.md, content hashes are unchanged and masked texts identical; Failure Entries #415-#418 carry 4 remapped Entry citations (+73), bare cross-lane numbers correctly untouched; status documents carry 26 remapped lane citations (23 GOVERNANCE_INDEX, 3 SYSTEM_STATE) and nothing from main was dropped (each dropped lane clause is verbatim in main's line). #699 source, tests, plan and mutation script are byte-identical to 66396ba5. Under LD16 at 97fa2d4b: 27/27 tests, none skipped (prefix tmp.FBZSu2KqlE); M1-M18 all killed by their named killers (prefix tmp.DpSeB51PlT). compile 0, citation-parity 0, test:node 1610 tests 0 fail 38 skipped. Step 7.4 used the emitter, because the frozen ssdf_tagger CLI rejects the governance class (negative control exit 2): python -I -X pycache_prefix with --expect-head 97fa2d4b --expect-base 7312c2a9 and the audited plan sha256 printed PS.2.1, equal to the independent Q1 recomputation with frozen compute_tags over the 86 files of 7312c2a9...97fa2d4b. Seal #973 does not apply; seal #1139 does not carry over. Boundary rule: added files 79 with 0 findings, every modified file at main's count (META_LEDGER 28, SHADOW_GENOME 5, SYSTEM_STATE 4), repository-wide 724 = main, rc 1 pre-existing. Identifier and path scan of the branch content and all 20 branch commit messages: 0. Intent lock VERIFIED; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health 8/8; verdict_reconcile 0. origin/main still 7312c2a9. Not merged, released or tagged.
 
 ---
+
+### Entry #1142: RESEARCH BRIEF - #701 nested-manifest version applicability, fresh cycle from recovered implementations
+
+**Timestamp**: 2026-12-09T22:10:00Z
+**Phase**: RESEARCH
+**Author**: Analyst
+**Session**: `2026-12-09T2210-f2fdcc`
+**Risk Grade**: L2
+**Report**: `docs/research-brief-701-nested-manifest-reconstruction-2026-12-09.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-09T2210-f2fdcc/research.json`
+
+**Content Hash**: `b6d986bbbfba69a10482346d713c729078f3e6b9466c38b7f6f1587e621cae07`
+**Previous Hash**: `2afb93658b6825ca50b0859ae3b7f324b0c56d37897560858c3ab4e2983faca7`
+**Chain Hash (Merkle seal)**: `8bd33802410060a95b4e00fab2092c003b9c76ce2791cb2ae3bca49a9d32761d`
+
+**Decision**: Research for a fresh #701 cycle on branch fix/701-version-applicability-nested at protected main 17453f72, under the owner's Option B direction (issue #701 comment 7567270165): the recovered original seal commit 2dad165e and the later branch-local line 8b16b9a8 are reference inputs only. Their four tool files are blob-identical; only the README differs, and the later README drops the #699 section main carries, so it is not carried. Historical seal #984 and the later line's #1056-#1058 are custody history, not carried, and grant nothing. Frozen qor-logic 0.176.1 pins re-verified; governance_helpers imports no qor at module level and _compute_new imports qor only past the release classes. The defect reproduces on main (frozen validate FileNotFoundError pyproject.toml); 69 v* tags, highest v6.0.13, local tags equal remote, clone not shallow. Three defects reproduced on disposable fixtures: a dirty manifest under assume-unchanged or skip-worktree is accepted (git diff trusts index flags); a configured core.fsmonitor program runs during a read-only check; two change_class declarations give an order-dependent verdict. Constraint: system core.autocrlf=true leaves the manifest LF in the index and CRLF in the working tree, so the identity rule must accept the exact CRLF image without running git filters. The 29 recovered tests pass against the installed runtime; none covers the three defects. Branch-local numbering from #1142. Advisory only; delegation to /qor-plan. No source changed in this phase.
+
+---
+
+### Entry #1143: PLAN - plan-701-version-applicability-nested (iteration 1)
+
+**Timestamp**: 2026-12-09T22:40:00Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-09T2210-f2fdcc`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 1, sha256 dbce3550c3f07f4fb2a1de56036e1821bcda95e57c43b1d017cf2e373e4beb5d)
+**Gate**: `.qor/gates/2026-12-09T2210-f2fdcc/plan-iter1.json` (singleton plan.json is identical; ai_provenance plan / claude)
+
+**Content Hash**: `dbce3550c3f07f4fb2a1de56036e1821bcda95e57c43b1d017cf2e373e4beb5d`
+**Previous Hash**: `8bd33802410060a95b4e00fab2092c003b9c76ce2791cb2ae3bca49a9d32761d`
+**Chain Hash (Merkle seal)**: `f9f59de159e9822346337064e5e3fb97839b8e0b21df20ef72e7827aaa8881a9`
+
+**Decision**: PLAN iteration 1 for #701 on protected main 17453f72, change_class governance, doc_tier standard, after operator design dialogue. Option B: the four tool blobs recovered from 2dad165e (identical at 8b16b9a8) are carried byte-for-byte as the first source commit and then corrected red-first; seal #984 and the later line's #1056-#1058 are not carried and grant nothing. Three corrections, each answering a defect reproduced in research #1142: LD2 working-tree identity by direct bytes in place of git diff (closes the assume-unchanged and skip-worktree bypass and the core.fsmonitor program run), refusing symbolic links and reparse points on the path and accepting only the exact blob or, when the blob holds no CR, its exact CRLF image (operator decision, because core.autocrlf=true leaves the manifest LF in the index and CRLF in the working tree); LD3 exactly one change_class declaration and one pinned-regex match, read from the same plan bytes that are hashed; LD5 README section appended after main's, preserving #699. Operator-confirmed non-goals with rationale: expect-head and expect-plan pins, full admission for the governance class, an AST allow-list instead of the whole pinned helper module, remote tag verification inside the tool. 11 new tests in test_nested_manifest_identity.py, 7 red on the carried code; 29 carried tests are the differential baseline. plan_text_consistency_lint rc 0; plan_grep_lint 5 citations truth-checked, 0 warnings; frozen validate on this plan returns version-not-applicable natively. Next: independent /qor-audit. No source edit, push or merge.
+
+---
+
+### Entry #1144: GATE TRIBUNAL - plan-701-version-applicability-nested (iteration 1) VETO
+
+**Timestamp**: 2026-12-09T22:24:53Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-09T2210-f2fdcc`
+**Risk Grade**: L2
+**Verdict**: VETO (specification-drift, test-failure)
+**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 1, sha256 dbce3550c3f07f4fb2a1de56036e1821bcda95e57c43b1d017cf2e373e4beb5d)
+**Report**: `.failsafe/governance/evidence/issue-701/AUDIT-PLAN-iter1.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-09T2210-f2fdcc/audit-iter1.json` (singleton audit.json is identical; ai_provenance audit / claude / veto)
+
+**Content Hash**: `154315f079aa4409bcb2fdb1a57c1c3e76cf9b6dcb31356d3c7126abefbd3212`
+**Previous Hash**: `f9f59de159e9822346337064e5e3fb97839b8e0b21df20ef72e7827aaa8881a9`
+**Chain Hash (Merkle seal)**: `59b9e459bd055980a434e542aaa7b004d939510a0b7148f596a540584a388328`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL (Option B; audit_risk_score option_b_required true) of plan-701 iteration 1 on protected main 17453f72. Reproduced: the four carried blobs at 2dad165e and 8b16b9a8; 29 carried tests green under a fresh pycache prefix; the three frozen pins and 0.176.1; every plan citation; research F4 (assume-unchanged and skip-worktree dirty manifest accepted), F5 (core.fsmonitor program runs) and F6 (order-dependent class). Soundness: the CRLF-image rule cannot change a verdict (computed from the verified blob; the image decodes to identical text); the lstat walk catches junctions only through FILE_ATTRIBUTE_REPARSE_POINT (S_ISLNK is false for a junction); the remaining rev-parse, for-each-ref, cat-file and tag calls run no configured fsmonitor, filter, textconv, pager or external diff program (control: git diff runs it); LD3 equals frozen parse_change_class when exactly one match exists. VETO grounds, all plan-text: V1 specification-drift, the owner's negative-evidence item 'malformed duplicate JSON version can evade a count of regex matches' (NOT accepted for the successor) is carried silently (duplicate key and nested-only version both exit 0 target 6.1.0); V2 test-failure, the same-bytes test as described passes on the carried code (1 read_bytes call, hash equal) because frozen read_text does not use read_bytes; V3 test-failure, the CRLF red claim is false with make_repo fixtures under system core.autocrlf=true (exit 0; red only with repository-local autocrlf=false), so DoD D4 is unattainable as written. Ledger: main is a byte prefix; #1142 and #1143 recomputed with frozen chain_hash from #1141 2afb9365. Razor feasible. Shadow Genome Failure Entry #419. Next: /qor-plan iteration 2. No source, plan, push or merge.
+
+---
+
+### Entry #1145: PLAN - plan-701-version-applicability-nested (iteration 2)
+
+**Timestamp**: 2026-12-09T22:29:23Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-09T2210-f2fdcc`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 2, sha256 877c34e63c71641e1cbb5f9afb6fd5a4b3e408b65bc59f9a3b904ee33732651f; supersedes iteration 1 dbce3550, preserved at .failsafe/governance/evidence/issue-701/plan-iter1.md)
+**Answers**: GATE TRIBUNAL VETO Entry #1144, report `.failsafe/governance/evidence/issue-701/AUDIT-PLAN-iter1.md`
+**Gate**: `.qor/gates/2026-12-09T2210-f2fdcc/plan-iter2.json` (singleton plan.json is identical; supersedes_plan_sha256 = iteration 1; ai_provenance plan / claude)
+
+**Content Hash**: `877c34e63c71641e1cbb5f9afb6fd5a4b3e408b65bc59f9a3b904ee33732651f`
+**Previous Hash**: `59b9e459bd055980a434e542aaa7b004d939510a0b7148f596a540584a388328`
+**Chain Hash (Merkle seal)**: `df9fe94729999b5f2dcbb4b5149377c8ae40086de6ea2e695cd7327970eb36a9`
+
+**Decision**: PLAN iteration 2 for #701, answering audit VETO #1144. V1: new LD9 refuses a manifest whose single frozen-pattern match is not its canonical root version (root object of package.json, [project] of pyproject.toml, [package] of Cargo.toml), refusing repeated JSON keys at any depth and unparsable manifests, with standard-library json and tomllib only, in a new module tools/governance/nested_manifest_version.py; this answers the owner's pre-native evidence comment 7565620758, which rejects the duplicate-JSON-version evasion and asks for duplicate-key and canonical-root refusal. The same comment's explicit-root requirement (auditor note N2) becomes LD10, --repo-root required. V2: the single-read test counts Path.open of the plan, which both read_text and read_bytes use, so it fails on the carried code. V3: line-ending tests set the fixture repository's own core.autocrlf (false for the CRLF image, true for near images), so their red results do not depend on host configuration. N1: the link refusal message wording is fixed. N3: #1143's late Timestamp is recorded, not edited. 14 new tests; re-run on a scratch copy before this iteration: 13 fail on the carried code (12 on behaviour, 1 on wording), the leaf-link test skips on this host, and with the drafted corrections 43 tests pass with that one skip. plan_text_consistency_lint rc 0; plan_grep_lint 5 citations, 0 warnings. Next: independent /qor-audit iteration 2. No source edit, push or merge.
+
+---
+
+### Entry #1146: GATE TRIBUNAL - plan-701-version-applicability-nested (iteration 2) VETO
+
+**Timestamp**: 2026-12-09T22:41:03Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-09T2210-f2fdcc`
+**Risk Grade**: L2
+**Verdict**: VETO (test-failure, specification-drift)
+**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 2, sha256 877c34e63c71641e1cbb5f9afb6fd5a4b3e408b65bc59f9a3b904ee33732651f)
+**Report**: `.failsafe/governance/evidence/issue-701/AUDIT-PLAN-iter2.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-09T2210-f2fdcc/audit-iter2.json` (singleton audit.json is identical; ai_provenance audit / claude / veto)
+
+**Content Hash**: `c62926981ba884584cf40fcaf633e6c7f4a323e50594de200344dd6f15cb541c`
+**Previous Hash**: `df9fe94729999b5f2dcbb4b5149377c8ae40086de6ea2e695cd7327970eb36a9`
+**Chain Hash (Merkle seal)**: `d20f798cb4d44fee49d32f44b764c08bb2af4c2d908f0449a84a3b90d5f985de`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL (Option B; audit_risk_score option_b_required true; not the iteration 1 Judge) of plan-701 iteration 2 on protected main 17453f72. All #1144 grounds closed: the Judge rebuilt the 14 planned tests in a scratch directory and ran them against the carried 2dad165e code. V1 repeated-key, non-root-version and missing --repo-root cases exit 0 on carried (red); V2 open-count test fails on carried (2 opens); V3 CRLF-image (exit 2) and near-image (exit 0) results are red with repository-local core.autocrlf whatever the host setting. A scratch draft of LD2, LD3, LD9 and LD10 passes 43 tests with 1 skip within the Razor (checker 244 lines). On the real repository it gives exit 0, target 6.1.0, highest v6.0.13, blob c5e9a878. Every LD1-LD10 citation re-walked; frozen pins and 0.176.1 re-hashed. VETO grounds, all plan-text: V1 test-failure, the red-first evidence and DoD D4 are false. Only 11 tests carry a red mark, not 12. The linked-ancestor test is red on behaviour, not wording: the carried git diff follows a junction to identical bytes and exits 0. The CR-holding test passes on carried in 12 variants. At most 12 new tests fail on Phase 1, but D4 requires 13. V2 specification-drift, LD9 has no refusal for a non-mapping JSON root or TOML project/package value. Each of the four such manifests reproduced exits 0 on carried; a draft that follows the LD9 text and passes all planned tests tracebacks with exit 1 (AttributeError), contradicting D1 and the 0/1/2 contract. Ledger: main is a byte prefix of HEAD; #1142-#1145 recomputed with frozen chain_hash from #1141 2afb9365. Shadow Genome Failure Entry #420. Next: /qor-plan iteration 3. No source, plan, push or merge.
+
+---
+
+### Entry #1147: PLAN - plan-701-version-applicability-nested (iteration 3)
+
+**Timestamp**: 2026-12-09T22:44:28Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-09T2210-f2fdcc`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 3, sha256 fa0146f26b2bddcb598eb04b03a273e4db923e03d615dea4f27fc19592264667; supersedes iteration 2 877c34e6, preserved at .failsafe/governance/evidence/issue-701/plan-iter2.md)
+**Answers**: GATE TRIBUNAL VETO Entry #1146, report `.failsafe/governance/evidence/issue-701/AUDIT-PLAN-iter2.md`
+**Gate**: `.qor/gates/2026-12-09T2210-f2fdcc/plan-iter3.json` (singleton plan.json is identical; supersedes_plan_sha256 = iteration 2; ai_provenance plan / claude)
+
+**Content Hash**: `fa0146f26b2bddcb598eb04b03a273e4db923e03d615dea4f27fc19592264667`
+**Previous Hash**: `d20f798cb4d44fee49d32f44b764c08bb2af4c2d908f0449a84a3b90d5f985de`
+**Chain Hash (Merkle seal)**: `2edd646e1fe6269ab32188f54855e6e9db9dbdbd84006e5c0e3174c4f0c0f214`
+
+**Decision**: PLAN iteration 3 for #701, answering audit VETO #1146. V1: red-first count corrected from the actual scratch run: the linked-ancestor test is red on behaviour (the carried git diff follows a junction to identical bytes, exit 0) and is now marked; the CR-holding test passes on the carried code and is not red; exactly 12 of the 14 new tests fail on the carried code, each on behaviour, the leaf-link test skips on this host; D4 says 12. V2: LD9 now requires every step of the root path to be an object or table, so a JSON array root, [[project]] or [[package]] arrays of tables and a scalar project key refuse with the no-string-version message instead of a traceback; four cases added to the existing canonical-root test. Notes: N1 parse_constant refuses NaN and Infinity (one case added); N2 README names the manifests refused although frozen validate reads them (Poetry-only pyproject, workspace-inherited Cargo version, dynamic version); N3 LD3 says one caller; N4 st_file_attributes read with getattr. Re-run before this iteration: the 12 marked tests fail on the carried code, and with the drafted corrections all 43 tests pass with the one leaf-link skip. plan_text_consistency_lint rc 0; plan_grep_lint 5 citations, 0 warnings. Next: independent /qor-audit iteration 3. No source edit, push or merge.
+
+---
+
+### Entry #1148: GATE TRIBUNAL - plan-701-version-applicability-nested (iteration 3) PASS
+
+**Timestamp**: 2026-12-09T22:53:21Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-09T2210-f2fdcc`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 3, sha256 fa0146f26b2bddcb598eb04b03a273e4db923e03d615dea4f27fc19592264667)
+**Report**: `.failsafe/governance/evidence/issue-701/AUDIT-PLAN-iter3.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-09T2210-f2fdcc/audit-iter3.json` (singleton audit.json is identical; ai_provenance audit / claude / pass)
+
+**Content Hash**: `0a612547ea9f10a69c77912294ac5552bafc5bbee1f5d350d3b31a2968cde871`
+**Previous Hash**: `2edd646e1fe6269ab32188f54855e6e9db9dbdbd84006e5c0e3174c4f0c0f214`
+**Chain Hash (Merkle seal)**: `33e1f0069f316997a0e4bf4d869e9c8d0b9f9e1a6f9de271a0ca4f71c540fdf2`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL (Option B; audit_risk_score option_b_required true; not the iteration 1 or 2 Judge) of plan-701 iteration 3 on protected main 17453f72. Prior grounds closed: #1144 V1-V3 and #1146 V1-V2. The Judge built the 14 planned tests from the plan text in a scratch directory and ran them with the 29 carried tests against git archive 2dad165e: 43 ran, the 29 carried pass, exactly the 12 red-marked tests fail, each on behaviour (exit code, fsmonitor marker or 2 plan opens), the CR-holding guard passes and the leaf-link test skips (WinError 1314, Q1); D4 is met. A scratch draft of LD2, LD3, LD9 and LD10 written from the plan text alone passes all 43 tests with that one skip within the Razor (checker 246 lines, functions at most 20, nesting 3). A 30-case manifest fuzz and a plan and argument sweep end only in exit 0 or exit 2, never a traceback or exit 1. Real-repository probe: exit 0, target 6.1.0, highest v6.0.13, blob c5e9a878. Every LD1-LD10 citation re-walked; frozen pins and 0.176.1 re-hashed. Ledger: main is a byte prefix of HEAD; #1142-#1147 recomputed with frozen chain_hash from #1141 2afb9365. Notes: N1 the linked-ancestor red mark rests on the Windows junction (the implement record names its host); N2 escaped root key with equal nested match accepted, consistent; N3 test:node and ledger-fork not run by the Judge. Next: /qor-implement. No source, plan, push or merge.
+
+---
+
+### Entry #1149: IMPLEMENT - plan-701-version-applicability-nested (iteration 3); not sealed
+
+**Timestamp**: 2026-12-09T23:05:29Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-09T2210-f2fdcc`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 3, sha256 fa0146f26b2bddcb598eb04b03a273e4db923e03d615dea4f27fc19592264667), audited at 4c57694a (PASS #1148)
+**Report**: `.failsafe/governance/evidence/issue-701/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-09T2210-f2fdcc/implement-iter1.json` (singleton implement.json is identical; ai_provenance implement / claude)
+
+**Content Hash**: `fc8a0b4b7e2762158d34c09b2773d3fedc75da3316b8d1f1a489ed1a1e79ebc8`
+**Previous Hash**: `33e1f0069f316997a0e4bf4d869e9c8d0b9f9e1a6f9de271a0ca4f71c540fdf2`
+**Chain Hash (Merkle seal)**: `7659c4131fdc1d7dd9d592dc64a7b84a00302d528c53e3e11180ce2828e6a26e`
+
+**Decision**: IMPLEMENT for #701 after GATE TRIBUNAL PASS #1148. Intent lock captured at 4c57694a. Phase 1 deb1ac97 carries the four recovered 2dad165e blobs byte-identical (29/29 carried tests pass). Phase 2 red 5d64c039 adds the 14 planned tests; on the carried code exactly the 12 red-marked tests fail, each on behaviour, the CR-holding guard passes and the leaf-link test skips (no file-symlink privilege on this host). Phase 2 green e6e5267b: LD2 worktree_identity (direct bytes, exact blob or exact CRLF image, links and reparse points refused, no git filter or hook), LD3 single change_class declaration from the hashed plan bytes, LD9 nested_manifest_version.py canonical root version (json repeated-key and NaN refusal, tomllib), LD10 required --repo-root. Phase 3 9606ef0c appends the README section; main's README is a byte prefix. Qualification at 9606ef0c: 43 tests, 42 pass, 1 skip; real-repository feature probe exit 0 target 6.1.0 highest v6.0.13 blob c5e9a878; #699 emitter 27/27; governance-health 8/8; test:node 1610 tests 1569 pass 2 fail 39 skipped, both failures in the planted-interpreter suite and host-environmental (no file under FailSafe/ changed). Razor: max 249 lines per file, 21 per function, nesting 3. The owner-required symlink leaf qualification on a capable host is pending and not claimed. Not sealed, pushed or merged.
+
+---
+
+### Entry #1150: SESSION SEAL - plan-701-version-applicability-nested (iteration 3); sealed head acff61ab
+
+**Timestamp**: 2026-12-09T23:19:23Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-09T2210-f2fdcc`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise)
+**Entry ID**: `6ddf3e4339ea`
+**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 3, sha256 fa0146f26b2bddcb598eb04b03a273e4db923e03d615dea4f27fc19592264667; GATE TRIBUNAL PASS #1148; IMPLEMENT #1149)
+**Sealed head**: acff61abe1bad6272fa12b7c5b00be1e98c4bbe3 (pre-seal head; pinned base 17453f72d5fd8840083e0a4a91544f048e9f76b6)
+**Report**: `.failsafe/governance/evidence/issue-701/SUBSTANTIATE.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-09T2210-f2fdcc/substantiate-iter1.json` (singleton substantiate.json is identical; ai_provenance substantiate / claude)
+**SSDF Practices**: PS.2.1
+**Spec Corpus Hash**: none (no spec deltas declared)
+
+**Content Hash**: `fb397bcf2cd6c159a5366234776a33eb981c1b56a6197f488774f9e30dcabf3e`
+**Previous Hash**: `7659c4131fdc1d7dd9d592dc64a7b84a00302d528c53e3e11180ce2828e6a26e`
+**Chain Hash (Merkle seal)**: `21cd961263c100afb567dbbf4589809fe9be4345ee5855ddb31030b2572bb2c5`
+
+**Decision**: SESSION SEAL of #701 (nested-manifest version applicability, Option B fresh cycle on protected main 17453f72) by a fresh-context independent Judge that authored none of the research, plan, audits, code, tests or implementation records. deb1ac97 carries exactly the four 2dad165e blobs (ebfb9e2e, a242fb17, 2577b732, 68016048). Red run on an archive of 5d64c039: 43 run, 23 failures, 0 errors, 1 skip; the distinct failing tests are exactly the 12 marked red, each an assertion on behaviour; the CR-holding guard passes. Green on an archive of acff61ab: 43 run, 42 pass, 1 skip (leaf link, WinError 1314). #699 emitter 27/27. Real-repository feature probe: exit 0, target 6.1.0, highest v6.0.13, 69 tags, blob c5e9a878. Razor: max 249 lines per file, 21 per function, nesting 3, no nested ternaries. Main's README is an LF byte prefix of the head README. No file under FailSafe/ or .github/ changed (FailSafe tree 499db6ad on both). test:node 1610 tests, 1569 pass, 2 fail, 39 skipped: T13 (g) and LD20, traced to the host pip launchers failing to start (exit 126) while the FailSafe tree equals main's; host-environmental. Step 7.4 used the #699 emitter (frozen ssdf_tagger rejects governance, exit 2) on a clean tree at acff61ab: PS.2.1, equal to the independent compute_tags recomputation over 58 files. Ledger #1142-#1149 recomputed from main's #1141 chain 2afb9365: all links, chains and content hashes match; main's META_LEDGER and SHADOW_GENOME are byte prefixes. Intent lock VERIFIED; governance-health 8/8; verify-ledger post-anchor clean; ledger-fork rc 0; citation-parity rc 0; verdict_reconcile 0; doc_integrity strict PASS. Boundary: added 52 files 0 findings, modified files at main's counts (META_LEDGER 28, SHADOW_GENOME 5), repository-wide 724 = main, rc 1 pre-existing; identifier and path scan of content and 12 commit messages 0. Step 7.7 seal_entry_check rc 1 (no parseable latest entry) is identical on main 17453f72 (frozen checker expects phase-tagged plan names); substituted by the independent chain recomputation and ledger-fork rc 0. Step 7.8 inspected 0 sessions; the five gate artifacts were confirmed by hand. UNPLANNED, non-blocking: worktree_identity takes a commit parameter beyond the planned signature (needed for the LD2 message) and LD3 sits in helper declared_class. Open admission conditions, not claimed: capable-host symlink leaf run (owner), POSIX link behaviour, re-chain if main moves (plan Q2), remote tag comparison. Not pushed, merged, released or tagged.
+
+---
+
+### Entry #1151: OVERSIGHT CORRECTION - #701 gate human-oversight attribution (sealed head 38be32f5)
+
+**Timestamp**: 2026-12-10T00:34:54Z
+**Phase**: CORRECTION
+**Author**: Governor
+**Session**: `2026-12-09T2210-f2fdcc`
+**Risk Grade**: L2
+**Target**: `.qor/gates/2026-12-09T2210-f2fdcc/` audit-iter1, audit-iter2, audit-iter3, audit, substantiate-iter1, substantiate (blobs at 38be32f5399e08c08b5ee9803e9c1f4f486ffe9e, unchanged)
+**Report**: `.failsafe/governance/evidence/issue-701/OVERSIGHT-CORRECTION.md` (Content Hash = SHA256, LF-normalized)
+
+**Content Hash**: `7e304eab2e1d274bab754afb45fdf21adb05dbafcb774375abf9578dae978499`
+**Previous Hash**: `21cd961263c100afb567dbbf4589809fe9be4345ee5855ddb31030b2572bb2c5`
+**Chain Hash (Merkle seal)**: `2d416c1a7e4a99c29422bb0aea3a39815855bc41569bc3e3fd5964eefef52b30`
+
+**Decision**: OVERSIGHT CORRECTION by owner direction (Option B, 2026-12-09, after the agent disclosed the defect). The audit and substantiate gates of session 2026-12-09T2210-f2fdcc record ai_provenance.human_oversight pass (audit-iter3, audit, substantiate-iter1, substantiate) or veto (audit-iter1, audit-iter2). No human reviewed any of them. Each was an independent AI adversarial review by a fresh-context Qor-logic Judge that authored none of the reviewed work; frozen qor-logic 0.176.1 refuses absent for these phases and the agent recorded the Judge verdict in the oversight field. The verdicts (#1144 VETO, #1146 VETO, #1148 PASS, #1150 SEAL PASS) stand; only the oversight attribution is superseded. The gate files, reports and entries #1142-#1150 are kept byte-identical; their blob ids and SHA-256 are listed in the report. Corrections of record: the full tag census is 71 (69 release-version tags, as #1150 reported, plus two archive/prune-2026-08-21 tags), remote equals local, newest v6.0.13; ledger_hash verify reports a pre-existing BREAK at #382 and gaps #158 and #298, identical on main 17453f72, with #1142-#1150 chaining cleanly from main's #1141. No code, test, plan or FailSafe/ change. Next: seal refresh of the corrected head by a fresh-context Judge, gate written in a new session with override (runtime refuses absent; no human review is claimed). Not merged, released or tagged.
+
+---
+
+### Entry #1152: SESSION SEAL REFRESH - plan-701-version-applicability-nested; sealed head aeb92c04
+
+**Timestamp**: 2026-12-10T00:49:00Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-10T0048-4531c8`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise; seal refresh after oversight correction #1151)
+**Entry ID**: `8d262ce06cd1`
+**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 3, sha256 fa0146f26b2bddcb598eb04b03a273e4db923e03d615dea4f27fc19592264667; GATE TRIBUNAL PASS #1148; IMPLEMENT #1149; SESSION SEAL #1150; OVERSIGHT CORRECTION #1151)
+**Sealed head**: aeb92c04fc7029d8153b811c4e1295ce18b9a998 (pre-seal head; prior sealed head 38be32f5399e08c08b5ee9803e9c1f4f486ffe9e; pinned base 17453f72d5fd8840083e0a4a91544f048e9f76b6)
+**Report**: `.failsafe/governance/evidence/issue-701/SEAL-REFRESH.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-10T0048-4531c8/substantiate-iter1.json` (singleton substantiate.json is identical; ai_provenance substantiate / claude; human_oversight override, owner-authorized for this gate only)
+**Owner Authorization**: `.failsafe/governance/evidence/issue-701/OWNER-OVERRIDE-AUTHORIZATION.md` (sha256 c10277187626a1fe01a400f7d8cf60f308d64fe13dfaa5b4e3ac49dbb4490ef4)
+**SSDF Practices**: PS.2.1 (reused from #1150: the correction touches governance records only; no code, test or plan change)
+**Spec Corpus Hash**: none (no spec deltas declared)
+
+**Content Hash**: `ab2e301930451d87b97f0f7e5991ceefad318a99c0afdda68d7db699bfb9b856`
+**Previous Hash**: `2d416c1a7e4a99c29422bb0aea3a39815855bc41569bc3e3fd5964eefef52b30`
+**Chain Hash (Merkle seal)**: `ed09dffc5a2678e045fde86b0b3be9f4f0bffa00290c02bcebb03f51ca9f809c`
+
+**Decision**: SESSION SEAL REFRESH of #701 by a fresh-context independent AI Judge that authored none of the reviewed work; no human reviewed it. Owner direction (Option B, #1151): keep historical records, do not rewrite sealed evidence, refresh with the minimum native procedure. 38be32f5..aeb92c04 changes only OVERSIGHT-CORRECTION.md, entry-1151-spec.json, META_LEDGER (#1151) and one GOVERNANCE_INDEX line; nothing under tools/, FailSafe/ or .github/. The six tools/governance blobs (7d0c66a0, 72b84472, 9d84f171, 68016048, 036ecf76, 2577b732) and the six session 2026-12-09T2210-f2fdcc gate files are byte-identical; gate blob ids, SHA-256 and human_oversight values match the correction. #1151 recomputes (content 7e304eab, previous = #1150 chain 21cd9612, chain 2d416c1a); main's and 38be32f5's ledgers are byte prefixes. ledger_hash verify output equals main's apart from TAINTED lines for #1142-#1151; complete pre-existing findings (BREAK #340 and #382, gaps 158/298, duplicate numbers, 333 legacy hash-form FAIL lines, 13 skipped, TAINTED from #341) are listed in the report, which completes #1151's understated list without changing #1151. Correction claims verified: Judge authorship statements; tag census 71 remote = local, 69 vX.Y.Z, newest v6.0.13; origin main 17453f72. Targeted re-check from an archive of the head: #701 suite 43 run, 42 pass, 1 skip (leaf link, WinError 1314); #699 emitter 27/27; governance-health 8/8. Reused unchanged from #1150 (identical code, tests, plan, FailSafe tree): red run, probe, Razor, README prefix, SSDF PS.2.1, test:node 1610/1569/2 host-environmental/39. Owner Linux qualification at identical blobs (PR #747 comments 7569315068, 7569636134) closes the leaf and POSIX link conditions. Gate human_oversight override, authorized by the owner for this gate only (OWNER-OVERRIDE-AUTHORIZATION.md); not a human review and not a standing policy. Open admission: owner merge authorization. Not pushed, merged, released or tagged.
+
+---
