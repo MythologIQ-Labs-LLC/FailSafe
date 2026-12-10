@@ -41343,3 +41343,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Plan-text correction of iteration 14 line 3 for the frozen draft-iteration lint: the lint's draft tokens are 'draft' and 'pre-audit', and line 3 contained '`npm test` in the pre-audit verification' (a false positive; the plan is not a draft). Line 3 now reads '`npm test` in the verification before audit'. Iteration number 14 and meaning unchanged. No other change: no other plan line, no candidate, measurement, design or scope change. Candidate patch unchanged: .failsafe/local/723-iter14/candidate.patch sha256 ac9e86282b110146a79fe2875da7307074b9954d1f1d69b50c94527be95f572c, patch id c9114339f64fd376d61be5a0ec28b71311404603 (re-verified). plan_iteration_status_lint rc 0; plan_text_consistency_lint --check rc 0. Supersedes plan sha a4ca6e14. Plan gate re-written by plan-iter14b-gate.py, human_oversight absent. Branch-local. Next: fresh independent /qor-audit.
 
 ---
+
+### Entry #1195: GATE TRIBUNAL - plan-723-publication-scope (iteration 14)
+
+**Timestamp**: 2026-12-10T20:47:08Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-10T0824-811214`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 14, sha256 3be39ff47e78f532ecc4ecc0d91a00d2d406442134be0e7ec79247417833ee81, commit ff66cca3)
+**Report**: `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter14.md`
+**Gate**: `.qor/gates/2026-12-10T0824-811214/audit.json` (audit-iter4.json), verdict PASS, human_oversight override under `OWNER-OVERRIDE-AUTHORIZATION-6.md` (sha256 19662e26125ba43332e20dd973ad38be3214fe0e157b06cc6f0d6531bca5cae5) and `OWNER-OVERRIDE-AUTHORIZATION-6-EXTENSION.md` (sha256 d45bf8d1737933bcfcc3709720862754db9972787350f827fdf49d7319dc1ed7), which name the #723 plan iteration 14 audit gate at 28ad20d7 / #1193 and at ff66cca3 / #1194; the gate records the independent Judge's PASS and no human reviewed it
+
+**Content Hash**: `fe77d1f52ddf00476c011a61a9c026e09fc3335ab821cf760321614ca596b399`
+**Previous Hash**: `63666baca1edb43114f7a000da9458b9e031e81759d58ffbf078a3aeca8bc085`
+**Chain Hash (Merkle seal)**: `c24523497e943c20ae85cd381ea342f7de81c9a5aad70c2cff534d317194c577`
+
+**Decision**: Independent fresh-context Judge. PASS. A first run at 28ad20d7 aborted at Step 0.3 (draft-iteration lint matched 'pre-audit' in plan:3; no gate or entry); ff66cca3 changes only that phrase and the lint is rc 0. Candidate sha256 ac9e8628, patch id c9114339 and delta patch id 33451023 reproduced; scratch worktree equal byte for byte. Re-run on the candidate (Node 24.19.0): 127 passing 1 pending; 160 passing; 51 passing; #474 C4 conformance 9 passing; full-range Razor table byte-identical to the plan (sha256 3761810e), publishAdvisory 11/1, no new or increased violation; X1 0 differences, X2 1dc201ca; inventory 426/426, diff T5; FX1003 91/91; eslint rc 0; npm test 6463 passing, 35 pending, 2 failing (tar only), census 621/621. Owner check 1: no material assurance deficiency (C4 mutation test detects deletion, misplacement, wrong id or mapper, early return, commenting out; only conditional or throw edits escape; health values runtime-tested; iteration 13 had no orchestrator runtime test either). Owner check 2: both tar failures reproduce identically at 9c70ad92 (vendorVoiceSource.test.js:71, packageVoicePack.test.js:94), tests and scripts untouched in the PR range. Notes N1-N6 in the report. Branch-local.
+
+---

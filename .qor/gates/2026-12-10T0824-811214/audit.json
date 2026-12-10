@@ -1,45 +1,60 @@
 {
   "phase": "audit",
   "session_id": "2026-12-10T0824-811214",
-  "ts": "2026-12-10T18:22:13Z",
+  "ts": "2026-12-10T20:47:08Z",
   "target": ".failsafe/governance/plans/plan-723-publication-scope.md",
   "verdict": "PASS",
-  "report_path": ".failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter13.md",
-  "report_sha256": "d6c5638c690a7aa50fedda72f2194706ab17bb7100114a20e2f5822fdebef931",
+  "report_path": ".failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter14.md",
+  "report_sha256": "fe77d1f52ddf00476c011a61a9c026e09fc3335ab821cf760321614ca596b399",
   "risk_grade": "L3",
   "findings_categories": [],
   "veto_grounds": [],
   "closed_prior_grounds": [
-    "#1190 V1 closed: D6 names no specific authorization; override only with an owner record naming the gate by phase and plan iteration, cited by path and sha256; otherwise truthful (frozen runtime refuses absent for audit/substantiate, verified in ai_provenance.py); ledger sequence PLAN #1191 from GATE #1190"
+    "#474 C4 regression from the stopped iteration-13 implement closed: the github-checks recorder returns to publishAdvisory after withProgress (option A); conformance 9 passing; npm test failures only the two baseline tar failures",
+    "Step 0.3 abort at 28ad20d7 (draft-iteration lint on 'pre-audit' in plan:3) closed by ff66cca3; plan_iteration_status_lint rc 0"
   ],
+  "owner_checks": {
+    "1_runtime_coverage": "no material deficiency: C4 detects deletion, misplacement into reportAdvisory, wrong id, wrong mapper, early return, commenting out; undetected only conditional/throw edits; health values runtime-tested in integration-health.test.ts; iteration 13 had no orchestrator runtime test either",
+    "2_tar_baseline": "both failures reproduce identically at 9c70ad92 (vendorVoiceSource.test.js:71:25, packageVoicePack.test.js:94:29; Node 24.19.0, GNU tar on PATH); tests and exercised scripts untouched in the PR range; compiled tests byte-identical"
+  },
   "measured": {
     "plain_mocha_governed_commit_13": "127 passing, 1 pending",
     "plain_mocha_github_checks_plus_snapshot": "160 passing",
     "vscode_test_host_7": "51 passing",
+    "conformance_474": "9 passing",
+    "npm_test_default": "6463 passing, 35 pending, 2 failing (tar, baseline-reproduced); census 621/621; architecture-index 19 passing",
     "x1": "T1 160, T2 17, T3 85, T4 17, 0 differences",
     "x2_difference_set_sha256": "1dc201ca3bbbfe81c9126189c47d299d707ca229cd8e6d3338fd10db8684748e",
-    "razor_full_range_table_sha256": "1ddf41915db0176e9cfde64cc1215bc6f00d972a819f10988a73a78886471b11",
-    "razor_full_range_files": 62
+    "razor_full_range_table_sha256": "3761810e1217cedb86ba25bf75a5b8e3afb565952659806d847a2211f3090a2b",
+    "inventory_candidate_sha256": "262bb1cf4d010de81019c227c9512ac2b2afed0ff4cf0ba4dd93fe71c2dd8e80",
+    "fx1003": "91/91"
   },
   "non_blocking_notes": [
-    "N1-N5 (see report)"
+    "N1-N6 (see report)"
   ],
-  "candidate_patch_sha256": "90575c410ded8081f67e3eba34ce8b21689bf2c08c09eeab01327108dae45e3c",
-  "candidate_patch_id": "e940afa14248e537851049ab4e21dc889cb6dc70",
-  "target_content_hash": "93060e20259851e46e61863db45102e16fc185098059470389e426e34ed26cf8",
-  "target_revision": "9b134c2b",
-  "ledger_entry": 1192,
-  "human_oversight_note": "override authorized by the repository owner for this gate (OWNER-OVERRIDE-AUTHORIZATION-5.md, received 2026-12-10T18:16:14Z; '#723 plan iteration 13 audit gate'); this gate records the independent AI adversarial Judge's PASS (#1192); no human reviewed this gate; the authorization is not an audit PASS; not a standing policy",
-  "owner_authorization": {
-    "path": ".failsafe/governance/evidence/issue-723/OWNER-OVERRIDE-AUTHORIZATION-5.md",
-    "sha256": "5b0bd39689a70bd7ab89c9c87bf9b9482d6a2b5d4b2fb13de6090d2b2a70e887"
-  },
+  "candidate_patch_sha256": "ac9e86282b110146a79fe2875da7307074b9954d1f1d69b50c94527be95f572c",
+  "candidate_patch_id": "c9114339f64fd376d61be5a0ec28b71311404603",
+  "delta_patch_id": "33451023e10d1b06dd222cf0992a911f8312da8b",
+  "target_content_hash": "3be39ff47e78f532ecc4ecc0d91a00d2d406442134be0e7ec79247417833ee81",
+  "target_revision": "ff66cca3",
+  "ledger_entry": 1195,
+  "human_oversight_note": "override authorized by the repository owner for this gate (OWNER-OVERRIDE-AUTHORIZATION-6.md, received 2026-12-10T19:44:01Z, '#723 plan iteration 14 audit gate'; extended to ff66cca3 / #1194 by OWNER-OVERRIDE-AUTHORIZATION-6-EXTENSION.md, received 2026-12-10T20:44:35Z); this gate records the independent AI adversarial Judge's PASS (#1195); no human reviewed this gate; the authorization is not an audit PASS; not a standing policy",
+  "owner_authorization": [
+    {
+      "path": ".failsafe/governance/evidence/issue-723/OWNER-OVERRIDE-AUTHORIZATION-6.md",
+      "sha256": "19662e26125ba43332e20dd973ad38be3214fe0e157b06cc6f0d6531bca5cae5"
+    },
+    {
+      "path": ".failsafe/governance/evidence/issue-723/OWNER-OVERRIDE-AUTHORIZATION-6-EXTENSION.md",
+      "sha256": "d45bf8d1737933bcfcc3709720862754db9972787350f827fdf49d7319dc1ed7"
+    }
+  ],
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "override",
-    "ts": "2026-12-10T18:22:13Z"
+    "ts": "2026-12-10T20:47:08Z"
   }
 }
