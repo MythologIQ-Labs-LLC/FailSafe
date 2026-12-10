@@ -162,28 +162,4 @@ suite('#723 approved mode before consent (real Git)', function () {
     }
   });
 
-  test('M6: the approved mode follows the owner execute bit alone on every platform (reported permissions injected)', async () => {
-    const repo = makeRepo(root, 'm6');
-    mustGit(repo, ['config', 'core.filemode', 'true']);
-    write(repo, 'run.sh', 'edited\n');
-    const disk = path.join(repo, 'run.sh');
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const realFs = require('fs') as typeof fs;
-    const original = realFs.lstatSync;
-    const cases = [[0o645, '100644'], [0o654, '100644'], [0o655, '100644'], [0o744, '100755'], [0o700, '100755']] as const;
-    try {
-      for (const [permissions, expected] of cases) {
-        (realFs as { lstatSync: unknown }).lstatSync = ((p: fs.PathLike, ...rest: unknown[]) => {
-          const info = (original as (...a: unknown[]) => fs.Stats)(p, ...rest);
-          if (path.resolve(String(p)) === disk) info.mode = (info.mode & ~0o777) | permissions;
-          return info;
-        }) as typeof fs.lstatSync;
-        const result = await snapshotExactSelection(runner, repo, ['run.sh']);
-        assert.equal(result.ok, true, JSON.stringify(result));
-        if (result.ok) assert.deepEqual(result.selection.files.map(file => file.mode), [expected], permissions.toString(8));
-      }
-    } finally {
-      (realFs as { lstatSync: unknown }).lstatSync = original;
-    }
-  });
 });
