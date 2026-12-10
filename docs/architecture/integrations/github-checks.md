@@ -45,7 +45,7 @@ Minting App installation tokens or posting PR reviews would need App credentials
 | Capability | State | Symbol | Reached from | Test (depth) | Notes |
 |---|---|---|---|---|---|
 | check-publish | verified-shipped | `publishCheckRunPayload` `FailSafe/extension/src/integrations/github-checks/github-checks-client.ts:68` (`export async function publishCheckRunPayload(`) | `FailSafe/extension/src/extension/main.ts:266` (`registerGitHubChecksCommand(context, credentials.creds, credentials.endpoints)`) | `FailSafe/extension/src/test/integrations/github-checks/github-checks.test.ts` (unit) | Neutral manual advisory only `FailSafe/extension/src/integrations/github-checks/github-checks-map.ts:109` (`conclusion: 'neutral',`) |
-| pr-linkage-check | verified-shipped | `publishLinkageCheck` `FailSafe/extension/src/integrations/github-checks/pr-linkage-publish.ts:56` (`export async function publishLinkageCheck(`) | `FailSafe/extension/src/extension/github-checks-command.ts:143` (`() => publishLinkageCheck({`) | `FailSafe/extension/src/test/integrations/github-checks/pr-linkage-publish.test.ts` (unit) | In v6.0.8 the reads ignore the API base URL (F11). Main differs (unreleased): see linkage-api-base |
+| pr-linkage-check | verified-shipped | `publishLinkageCheck` `FailSafe/extension/src/integrations/github-checks/pr-linkage-publish.ts:56` (`export async function publishLinkageCheck(`) | `FailSafe/extension/src/extension/github-checks-command.ts:142` (`() => publishLinkageCheck({`) | `FailSafe/extension/src/test/integrations/github-checks/pr-linkage-publish.test.ts` (unit) | In v6.0.8 the reads ignore the API base URL (F11). Main differs (unreleased): see linkage-api-base |
 | verified-shield-check | shipped-inert | `publishVerifiedShieldCheck` `FailSafe/extension/src/integrations/github-checks/shield-check-publish.ts:119` (`export async function publishVerifiedShieldCheck(`) | none | none | Absent call site: no source file imports it, and a docs test holds the READMEs to that `FailSafe/extension/src/test/docs/integration-claims.test.cjs:122-128` (`No command publishes a verified SHIELD check yet`) |
 | linkage-api-base | main-unreleased | `runLinkageAudit` `FailSafe/extension/src/integrations/github-checks/pr-linkage-audit.ts:203` (`const api = apiBaseFor(opts.apiBaseUrl);`) | `FailSafe/extension/src/integrations/github-checks/pr-linkage-publish.ts:62` (`apiBaseUrl: args.opts.apiBaseUrl`) | `FailSafe/extension/src/test/integrations/github-checks/github-token-egress.test.ts` (unit) | The linkage reads go to the resolved base, and a 3xx is a failure (B265). Main only, not in v6.0.8 |
 | token-host-affinity | main-unreleased | `githubAuthHeaders` `FailSafe/extension/src/integrations/github-checks/github-host-affinity.ts:39` (`export function githubAuthHeaders(`) | `FailSafe/extension/src/integrations/github-checks/check-run-transport.ts:169` (`githubAuthHeaders(api.base, url, token`) | `FailSafe/extension/src/test/integrations/github-checks/github-token-egress.test.ts` (unit) | The only builder of the token header; also used by the linkage audit and the PR create. Main only, not in v6.0.8 |
@@ -80,7 +80,7 @@ The Git remote is parsed as a complete HTTPS, SSH or scp identity (host + owner 
 ## Persisted artifacts
 
 None in the workspace or in GitHub beyond the posted check runs (unverified beyond the absence of file writes in the owned files).
-Health evidence of the last advisory publish is kept in VS Code workspace state `FailSafe/extension/src/extension/github-checks-command.ts:113` (`recordIntegrationHealth('github-checks', ...healthFromGitHubPublish(result));`).
+Health evidence of the last advisory publish is kept in VS Code workspace state `FailSafe/extension/src/extension/github-checks-command.ts:162` (`recordIntegrationHealth('github-checks', ...healthFromGitHubPublish(result));`).
 The unwired SHIELD publisher accepts a `recordPublication` callback that no caller supplies `FailSafe/extension/src/integrations/github-checks/shield-check-publish.ts:48` (`recordPublication?: (p: ShieldPublication) => void`).
 
 ## Graph links
@@ -93,7 +93,7 @@ Proposed (not built): receipt-to-check edges in the local relationship graph, sp
 
 Command palette: "FailSafe: Publish Manual GitHub Advisory" `FailSafe/extension/package.json:170-171` (`"title": "FailSafe: Publish Manual GitHub Advisory"`).
 The modal discloses the neutral advisory, optional PR-linkage Check Run (which can succeed without being SHIELD proof), exact API endpoint, Git repository and token destination, and offers only "Publish advisory" `FailSafe/extension/src/extension/github-checks-command.ts:98` (`Publish a neutral manual advisory`).
-The same command also publishes the PR-linkage check when HEAD has a PR `FailSafe/extension/src/extension/github-checks-command.ts:124` (`also publish the PR↔issue linkage check when HEAD has a PR`).
+The same command also publishes the PR-linkage check when HEAD has a PR `FailSafe/extension/src/extension/github-checks-command.ts:123` (`also publish the PR↔issue linkage check when HEAD has a PR`).
 Status: a Console Integrations catalog card `FailSafe/extension/src/roadmap/ui/modules/integration-catalog-renderer.js:196` (`fetch('/api/v1/integrations/catalog')`).
 
 ## Governance policy and enforceability limits

@@ -108,9 +108,8 @@ export async function approveAdvisory(
   return { root, ctx };
 }
 
-/** Record integration health and tell the user what the advisory post did. */
+/** Tell the user what the advisory post did. */
 export function reportAdvisory(result: PublishCheckResult, creds: IntegrationCredentials): void {
-  recordIntegrationHealth('github-checks', ...healthFromGitHubPublish(result));
   if (result.localOnly) {
     vscode.window.showWarningMessage(`No GitHub advisory was published (${providerMessage(result.error ?? 'unavailable', creds)}).`);
   } else if (result.ok) {
@@ -160,6 +159,7 @@ async function publishAdvisory(opts: GitHubAdvisoryOptions, creds: IntegrationCr
     { location: vscode.ProgressLocation.Notification, title: 'Publishing manual GitHub advisory…' },
     () => publishCheckRunPayload(buildManualAdvisoryPayload(approved.ctx.headSha!), approved.ctx, opts, defaultGitHubPost),
   );
+  recordIntegrationHealth('github-checks', ...healthFromGitHubPublish(result));
   reportAdvisory(result, creds);
   await publishLinkageForHead(approved, opts, creds);
 }

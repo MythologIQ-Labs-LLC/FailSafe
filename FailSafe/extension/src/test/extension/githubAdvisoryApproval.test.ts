@@ -6,9 +6,6 @@ import { strict as assert } from 'assert';
 import * as vscode from 'vscode';
 import { approveAdvisory, publishLinkageForHead, reportAdvisory } from '../../extension/github-checks-command';
 import type { GitContext } from '../../integrations/github-checks/github-checks-client';
-import {
-  getIntegrationHealthStore, setIntegrationHealthStore, type IntegrationHealthStore,
-} from '../../integrations/catalog/integration-health';
 import { IntegrationCredentials } from '../../integrations/credentials/IntegrationCredentials';
 import { FakeInspector, FakeSecretStore, RecordingLogger } from '../integrations/credentials/fakes';
 
@@ -62,23 +59,14 @@ suite('#723 publishAdvisory units (approval, report, linkage hand-off)', () => {
     assert.deepEqual(shown.filter((s) => !s.modal).map((s) => s.message), ['Git origin or HEAD changed during approval. No advisory published.']);
   });
 
-  test('reportAdvisory: records health and shows the local-only, published or failed message', async () => {
+  test('reportAdvisory: shows the local-only, published or failed message', async () => {
     const creds = new IntegrationCredentials(new FakeSecretStore(), new FakeInspector(), new RecordingLogger());
     await creds.init();
-    const recorded: unknown[][] = [];
-    const previous = getIntegrationHealthStore();
-    setIntegrationHealthStore({ record: (...args: unknown[]) => { recorded.push(args); } } as unknown as IntegrationHealthStore);
-    try {
-      reportAdvisory({ ok: true, localOnly: true, error: 'no token configured' }, creds);
-      reportAdvisory({ ok: true, checkRunId: 42 }, creds);
-      reportAdvisory({ ok: true }, creds);
-      reportAdvisory({ ok: false, error: 'HTTP 500' }, creds);
-      reportAdvisory({ ok: false }, creds);
-    } finally {
-      setIntegrationHealthStore(previous);
-    }
-    assert.equal(recorded.length, 5);
-    assert.ok(recorded.every((args) => args[0] === 'github-checks'));
+    reportAdvisory({ ok: true, localOnly: true, error: 'no token configured' }, creds);
+    reportAdvisory({ ok: true, checkRunId: 42 }, creds);
+    reportAdvisory({ ok: true }, creds);
+    reportAdvisory({ ok: false, error: 'HTTP 500' }, creds);
+    reportAdvisory({ ok: false }, creds);
     assert.deepEqual(shown.map((s) => [s.kind, s.message]), [
       ['warn', 'No GitHub advisory was published (no token configured).'],
       ['info', 'Published neutral manual advisory (not a verified SHIELD PASS) (run #42).'],
