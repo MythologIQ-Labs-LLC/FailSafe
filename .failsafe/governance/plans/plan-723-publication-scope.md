@@ -1,6 +1,6 @@
 # Plan: #723 governed commit publication scope (exact-base, immutable-SHA, create-only)
 
-**iteration**: 7 (amendment after re-seal #1148; answers Codex P2 review comment 4794400631 on exact head 0c335c92, `governedCommitSelectionFiles.ts:136`, the approved executable mode must follow the owner execute bit. Supersedes iteration 6, sha256 0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37, preserved in Git as blob 4e21f8eb456277ad2482c2d7233d278ac9c76600 (`git show 0c335c92:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied, as for iterations 3-5, so the public tree gains no duplicate fixture-slug findings). Phases 1-5 are implemented and sealed and are not reopened; this iteration adds LD18 and Phase 6 only. LD1-LD17 stand. Iteration 6 (answers audit #1085 VETO V1 and notes N1-N7 in `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter5.md`; supersedes iteration 5, sha256 4b4a9a5ee10846c759f7a6129bb6672716c448490256c531b4af726dbedeea5e, preserved in Git as blob 1796e4484296481ea4dd6808994e2aafe2390f86 (`git show f31df8f6:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). LD15 and LD17 are confirmed by #1085 and unchanged; LD16 now applies on every platform. Iteration 5 (amendment after re-seal #1083; supersedes iteration 4, sha256 4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff, preserved in Git as blob acd61fe85fab6db3d5995098f68cb084a7a48781 (`git show d7877bbc:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). Answers Codex review comments 4793033550 (P1, fsmonitor on the Windows cached-mode lookup), 4793033562 (P1, Razor) and 4793033569 (P2, core.filemode) on exact head d7877bbc. Phases 1-4 are implemented and sealed and are not reopened; this iteration adds LD15-LD17 and Phase 5 only. LD1-LD14 stand. Iteration 4 (amendment after seal #1065; supersedes iteration 3, sha256 7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4, preserved in Git as blob 3aa4948d592c98ee894f278982feaa9243fdea84 (`git show 215f8dd9:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied, so the public tree gains no duplicate fixture-slug findings); iteration 2 at `.failsafe/governance/evidence/issue-723/plan-iter2.md`; iteration 1 at `.failsafe/governance/evidence/issue-723/plan-iter1.md`. Answers Codex P1 review comment 4791182643 on exact head 215f8dd9 (`governedCommitSelection.ts:133`, submodule traversal by the pre-consent status). Phases 1-3 are implemented and sealed at #1065 and are not reopened; this iteration adds LD14 and Phase 4 only. LD1-LD13 stand. Iteration 3 answered audit #980 VETO V1-V2; audit #978 grounds stay closed)
+**iteration**: 8 (amendment after seal #1177 (branch-local #1153 before the round-4 re-chain) and the merge of main 9c70ad92 (ff607167); answers Codex P1 review comment 4794400635 on exact head 0c335c92, `governedCommit.ts:170`: the file and `commitPushOpenPr` exceed the AGENTS.md Section 4 limits. Supersedes iteration 7, sha256 b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153, preserved in Git (`git show e6f387a7:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). Phases 1-6 are implemented and sealed and are not reopened; this iteration adds LD19 and Phase 7 only and corrects the Razor baseline statement. LD1-LD18 stand. Iteration 7 (amendment after re-seal #1148; answers Codex P2 review comment 4794400631 on exact head 0c335c92, `governedCommitSelectionFiles.ts:136`, the approved executable mode must follow the owner execute bit. Supersedes iteration 6, sha256 0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37, preserved in Git as blob 4e21f8eb456277ad2482c2d7233d278ac9c76600 (`git show 0c335c92:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied, as for iterations 3-5, so the public tree gains no duplicate fixture-slug findings). Phases 1-5 are implemented and sealed and are not reopened; this iteration adds LD18 and Phase 6 only. LD1-LD17 stand. Iteration 6 (answers audit #1085 VETO V1 and notes N1-N7 in `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter5.md`; supersedes iteration 5, sha256 4b4a9a5ee10846c759f7a6129bb6672716c448490256c531b4af726dbedeea5e, preserved in Git as blob 1796e4484296481ea4dd6808994e2aafe2390f86 (`git show f31df8f6:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). LD15 and LD17 are confirmed by #1085 and unchanged; LD16 now applies on every platform. Iteration 5 (amendment after re-seal #1083; supersedes iteration 4, sha256 4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff, preserved in Git as blob acd61fe85fab6db3d5995098f68cb084a7a48781 (`git show d7877bbc:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied). Answers Codex review comments 4793033550 (P1, fsmonitor on the Windows cached-mode lookup), 4793033562 (P1, Razor) and 4793033569 (P2, core.filemode) on exact head d7877bbc. Phases 1-4 are implemented and sealed and are not reopened; this iteration adds LD15-LD17 and Phase 5 only. LD1-LD14 stand. Iteration 4 (amendment after seal #1065; supersedes iteration 3, sha256 7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4, preserved in Git as blob 3aa4948d592c98ee894f278982feaa9243fdea84 (`git show 215f8dd9:.failsafe/governance/plans/plan-723-publication-scope.md`; not copied, so the public tree gains no duplicate fixture-slug findings); iteration 2 at `.failsafe/governance/evidence/issue-723/plan-iter2.md`; iteration 1 at `.failsafe/governance/evidence/issue-723/plan-iter1.md`. Answers Codex P1 review comment 4791182643 on exact head 215f8dd9 (`governedCommitSelection.ts:133`, submodule traversal by the pre-consent status). Phases 1-3 are implemented and sealed at #1065 and are not reopened; this iteration adds LD14 and Phase 4 only. LD1-LD13 stand. Iteration 3 answered audit #980 VETO V1-V2; audit #978 grounds stay closed)
 
 **change_class**: feature
 
@@ -30,10 +30,12 @@
   - Version bump, CHANGELOG stamp, tag or release.
 - exclusions:
   - (iteration 7) Create-only receipt candidate `d5dccdf4a862627564faa056a42c146067267899` (PR #723 comment 7491073538; present only in an owner archive, not in this repository) is excluded from this cycle by owner direction of 2026-12-09. The exclusion is not a rejection, an implementation or a resolution of that candidate: it remains a separate candidate, and whether it is required for release acceptance is established separately (O4). LD4's exit-0 receipt rule and the disclosed same-SHA residual are unchanged here.
+  - (iteration 8) Phase 7 additionally takes `87c18f73` (staging extraction) and `3838517d` (its contract-anchor and FX885 reconciliation) by `git cherry-pick -x`; `3b2eb15d`, `1c3909cc` and `504d9ecc` remain not taken (round-4 reconciliation is done by the merge ff607167; the docs commits describe staging-branch states).
   - (iteration 7) Of the owner staging branch `fix/723-unadmitted-review-staging`, only `a1105538` (the one-line fix) and `4023f132` (its POSIX regression test M5) are taken, by `git cherry-pick -x`. Not taken: `87c18f73` (governedCommit.ts staging extraction; the second open review finding, a separate cycle), `3b2eb15d` (round-4 main reconciliation and prospective ledger renumbering, redone after #701 merges) and the documentation commits `1c3909cc`, `3838517d`, `504d9ecc` that describe them.
   - `.github/workflows/**` (protected).
   - The owner's evidence archive `failsafe-shield-publication.zip` is not available to this cycle; nothing is imported from it. The guard and its tests are re-derived from the 2026-11-29 comment text and reproduced on this host (research brief F2).
   - Pre-existing Section 4 findings in `governedCommit.ts` (407 lines; `commitPushOpenPr` 227 lines) are reduced, not removed (targets below).
+  - (iteration 8 correction) The line above measured against 1ce100c4, a commit on this PR branch that is not on main. Against main the findings are not pre-existing: on main 9c70ad92 `governedCommit.ts` has 209 lines and `commitPushOpenPr` 58; at 0c335c92 and ff607167 they are 331 and 171. This PR therefore takes the file over the 250-line limit and grows the function excess. LD19 and Phase 7 remove both.
 
 ## Open Questions
 
@@ -88,6 +90,12 @@ Design dialogue record: the governing design is the owner's 2026-11-29 PR #723 c
   - git show 0c335c92:FailSafe/extension/src/extension/governedCommitSelectionFiles.ts | grep -nE "info.mode & 0o111" -> 136:  const observed: FileMode = info.mode & 0o111 ? '100755' : '100644';
   - git show a1105538 | grep -nE "^\+  const observed" -> 18:+  const observed: FileMode = info.mode & 0o100 ? '100755' : '100644';
   Before the fix a file at 0645, 0654 or 0655 with `core.filemode` true or unset is approved as `100755`, Git stages `100644`, and the post-consent verifier refuses after `checkout -b` and `git add` (LD10 limitation): a false refusal, never a wider publication. The fix removes the false refusal; the verifier still refuses any staged mode that differs from the approval. Windows is unaffected in production (Node `lstat` reports no execute bit for a regular file there), and default Windows repositories use the cached mode (LD16).
+- **LD19 (iteration 8) Section 4 Razor for the governed-commit orchestration, behavior-preserving.** Relative to main 9c70ad92, `governedCommit.ts` must be at most 250 lines and every function in it and in any module split from it at most 40 lines with nesting at most 3 (AGENTS.md Section 4). The split is the owner's tested extraction `87c18f73` unchanged: staged-file parsing, index, scope and manifest verification and the branch/stage preparation move to a new `governedCommitStaging.ts`; `commitPushOpenPr` keeps the orchestration. No refusal text, Git argv, call order or result changes. Evidence:
+  - git show 9c70ad92:FailSafe/extension/src/extension/governedCommit.ts | grep -nE "^export async function commitPushOpenPr" -> 83:export async function commitPushOpenPr(
+  - git show ff607167:FailSafe/extension/src/extension/governedCommit.ts | grep -nE "^export async function commitPushOpenPr" -> 71:export async function commitPushOpenPr(
+  - git show 87c18f73:FailSafe/extension/src/extension/governedCommit.ts | grep -nE "^export async function commitPushOpenPr" -> 72:export async function commitPushOpenPr(
+  - git show 87c18f73:FailSafe/extension/src/extension/governedCommitStaging.ts | grep -nE "^export async function prepareCommit" -> 178:export async function prepareCommit(git: GitRunner, cwd: string, req: GovernedCommitRequest): Promise<{ prefix: string } | GovernedCommitResult> {
+  The pre-image of `87c18f73` is byte-identical to this branch: `governedCommit.ts` at 87c18f73's parent and at ff607167 is blob d494940f79fac5eb16d30bb0a44d093a6d0de4e0, the blob the owner reconstructed and verified (review reply 4813335993). The result blobs are 32c8deaf0fcc1d24189a7c5cae235754dcfc02e1 (`governedCommit.ts`) and bf62daf54ab7d7798d37fe9299cde72dc80ed332 (`governedCommitStaging.ts`), the recovered candidate blobs (PR comment 7462614243).
 
 ## Phase 1: Publication guard module and real-Git guard tests
 
@@ -580,6 +588,53 @@ Red-first protocol (implement phase; results per case in the implement report). 
 
 The new test uses only temporary repositories; no slug, path, user name or owner identifier is added. `collect_findings` totals at the seal must equal those at 0c335c92 for every touched file.
 
+## Phase 7 (iteration 8): Section 4 Razor of governedCommit.ts (Codex P1 4794400635)
+
+### Verification (performed by this plan, not assumed)
+
+- Measured with the TypeScript compiler API (every function-like node's line span and its if/loop/try/switch nesting), Node 22.24.0:
+
+| Unit | main 9c70ad92 | ff607167 (now) | after 87c18f73 + 3838517d (scratch trial) | Limit |
+|---|---|---|---|---|
+| `governedCommit.ts` lines | 209 | 331 | 188 | 250 |
+| `commitPushOpenPr` lines | 58 | 171 (nesting 4) | 27 (nesting 2) | 40, nesting 3 |
+| `governedCommitStaging.ts` lines | absent | absent | 189; 16 functions, longest 35 (`verifyFile`), nesting at most 2 | 250, 40, 3 |
+| every other function in `governedCommit.ts` | within | within | longest 22 (`bindCommit`) | 40 |
+
+- Owner equivalence evidence (review reply 4813335993, not re-run here): original/candidate in 69 actual-Git scenario pairs (14 baseline, 55 per-command failure injections), identical argv, results and status; 18/18 Node tests; patch SHA-256 c35aba757c608dc52c08dc8683e63f1608dba293f65c4a73bf0b8e77c1c580b0 (owner's archive). Limits stated there: TypeScript transpileModule, not a full typecheck, no real push or installed flow.
+- Scratch trial on ff607167 (`git cherry-pick -n 87c18f73 3838517d`, reverted afterwards), Node 22.24.0, Git 2.55 Windows:
+  - `npm run compile` and `npm run bundle` rc 0; eslint `--max-warnings 0` on both modules rc 0;
+  - plain Mocha, governed-commit real-Git suites (manifest mode M1-M6, selection, discovery, publication flow, guard, remote) and the mock suites `governedCommit.test`, `governedCommitFlow.test`, `governedCommitPreEgress.security.test`: 125 passing, 1 pending (M5 on win32), 0 failing, with no test file changed;
+  - FX1003 contract anchors: 90/91 with `87c18f73` alone (17 stale `governedCommit.ts` anchors in `governed-commit-pr.md`), 91/91 with `3838517d`;
+  - `npm run test:node` with `87c18f73` alone: the only failure beyond the four environment failures recorded at #1176/#1177 was FX1003.
+- `3838517d` conflicts with iteration 7 in two places only: the FX885 row (iteration 7 changed `M1-M4` to `M1-M6`; resolved by taking `3838517d`'s row with `M1-M6` restored) and the `governed-commit-pr.md` paragraph (`3838517d`'s text is a superset: it re-anchors `statusPaths` and adds the owner-execute-bit citation `governedCommitSelectionFiles.ts:136`).
+
+### Affected Files
+
+- `FailSafe/extension/src/extension/governedCommit.ts` (331 -> 188) and new `FailSafe/extension/src/extension/governedCommitStaging.ts` (189): exactly `87c18f73`, unchanged.
+- `docs/architecture/integrations/governed-commit-pr.md` and `docs/FEATURE_INDEX.md`: `3838517d` (17 anchors re-measured, `governedCommitStaging.ts` registered in the contract and FX885), with the two conflicts resolved as stated above.
+- No test file, dependency, workflow, allowlist or other production change. If the full CI Commands show a needed change beyond these, implementation stops and reports it; it is not added under this plan.
+
+### Unit Tests (behavior preservation, no red phase)
+
+LD19 is a behavior-preserving refactor, so no new test is written and no assertion changes. The guard is the existing suites, run unchanged before and after the cherry-pick:
+- plain Mocha: `governedCommitManifestMode.realGit` (M1-M6), `governedCommitSelection`, `governedCommitDiscovery`, `governedCommitPublication.flow.realGit`, `.guard.realGit`, `.remote.realGit`, `governedCommit.test`, `governedCommitFlow.test`, `governedCommitPreEgress.security.test`: identical pass/pending/fail counts and test names before and after;
+- extension host (`npm test`), which also runs `governedCommitLink.test` (it needs vscode);
+- `npm run test:node` (including `no-bare-git`, `no-bare-exec` and FX1003) with failures compared against ff607167 under the same Node version.
+
+Simplification Test (`/qor-refactor`):
+1. Removed: one 171-line function mixing branch creation, staging, index and scope verification and manifest checks.
+2. The mix hides which verification runs before which Git write; that ordering is the #715 consent contract.
+3. Must not change: result type, refusal texts, Git argv and order, the no-reset/no-delete guarantees (LD10), the publication guard call (LD1-LD6).
+4. Evidence: the unchanged suites above and the owner's 69 scenario pairs.
+5. Easier to understand: each helper names one check.
+6. No defensive check is removed; each moves intact.
+7. Equivalence: identical suite results before and after on the same host and toolchain.
+
+### Publication boundary (repository is public)
+
+`collect_findings` totals must equal those at ff607167 (754) for every touched file. The new module adds no slug, path or identifier.
+
 ## Boundary regressions each test must catch (audit #980 advisory)
 
 | L3 boundary | Regression | Test that fails under it |
@@ -596,6 +651,7 @@ The new test uses only temporary repositories; no slug, path, user name or owner
 | no program before consent, submodules (iteration 4) | the pre-consent status loses `--ignore-submodules=all` (or uses `untracked`), letting an initialized submodule's own clean filter run | D6, D7 (marker), F2 and F8 (f) (allowlist) |
 | no program before consent, index readers (iteration 5) | an index-reading pre-consent command (`status`, `ls-files` either form) without `-c core.fsmonitor=false` | M1 (marker, guarded lookup seen), F2 and F8 (g), (h) |
 | approved mode equals staged mode (iteration 5, 6) | approved mode taken from the filesystem bit when Git does not trust it, the cached mode when Git does trust it (Windows filemode true/unset), or an unreadable `core.filemode` accepted | M2, M3, M4 |
+| orchestration stays bounded (iteration 8) | the staging or verification logic moves back into `commitPushOpenPr` or a helper grows past the limits | Razor measurement at implement and seal (no test asserts line counts) |
 | observed mode is Git's (iteration 7) | group or other execute bit without the owner bit approved as `100755` | M5 (POSIX), M6 (every platform) |
 
 ## Section 4 Razor declarations
@@ -614,6 +670,8 @@ The new test uses only temporary repositories; no slug, path, user name or owner
 | (iteration 5) `snapshotExactSelection` | 119 lines at d7877bbc | orchestrator at most 40; every helper at most 40, nesting at most 3 | brought within limit (LD17) |
 | (iteration 5) `governedCommitSelection.ts`, new `governedCommitSelectionFiles.ts` | 239, new | at most 200, at most 160 | within limit (split justified in LD17) |
 | (iteration 5) new `governedCommitManifestMode.realGit.test.ts`; `preConsentAllowlist.ts`; flow suite | new; 85; 163 | at most 200; 120; 250 | within limit |
+| (iteration 8, correction) `governedCommit.ts`; `commitPushOpenPr` | main 9c70ad92: 209; 58. ff607167: 331; 171 | at most 250 (188 measured in trial); at most 40 (27) | introduced by this PR relative to main; removed by LD19 |
+| (iteration 8) new `governedCommitStaging.ts` | new | at most 250 (189), functions at most 40 (35), nesting at most 3 (2) | new |
 | (iteration 7) `governedCommitManifestMode.realGit.test.ts`; `governedCommitSelectionFiles.ts` | 135; 155 | at most 200, test bodies at most 40; unchanged length | within limit |
 
 ## Audit note dispositions (iteration 1)
@@ -657,6 +715,11 @@ The new test uses only temporary repositories; no slug, path, user name or owner
 
 - **Codex P2 4794400631** (0c335c92, `governedCommitSelectionFiles.ts:136`): confirmed by the owner's Linux matrices (comments 7418875365, 7489203802) and by M6 on this host. Answered by LD18, M5 and M6.
 - The second open review finding (`governedCommit.ts` staged-manifest and orchestration Razor, staging `87c18f73`) is not in this iteration; it stays open.
+
+## Review dispositions (iteration 8)
+
+- **Codex P1 4794400635** (0c335c92, `governedCommit.ts:170`): confirmed by measurement against main 9c70ad92 (209 -> 331 lines; `commitPushOpenPr` 58 -> 171). Answered by LD19 and Phase 7, adopting the owner's tested extraction `87c18f73` (equivalence evidence in reply 4813335993) with its anchor reconciliation `3838517d`.
+- The iteration-1 Razor rows that called these findings pre-existing measured against 1ce100c4 (PR branch, not main); corrected in the exclusions and the Section 4 Razor declarations.
 
 ## Feature Inventory Touches
 
@@ -713,6 +776,13 @@ The new test uses only temporary repositories; no slug, path, user name or owner
 - **D2**: exactly the `a1105538` expression change in production; `4023f132` unchanged; M6 added; no other production, dependency, workflow or allowlist change; d5dccdf4 and the other staging commits not taken.
 - **D3**: plan gate for iteration 7; ledger PLAN chained from #1148, then audit, implement and seal entries, all branch-local and re-chained after #701 merges; FX885 and `governed-commit-pr.md` updated with FX1003-resolving anchors.
 - **D4**: protocol steps 1-3 observed as specified; full CI Commands on Node 22 with every failure compared against the same command on the 0c335c92 baseline.
+
+### Deliverable: Section 4 Razor of governedCommit.ts (iteration 8)
+
+- **D1**: `governedCommit.ts` at most 250 lines; `commitPushOpenPr` and every function in `governedCommit.ts` and `governedCommitStaging.ts` at most 40 lines with nesting at most 3, measured by the TypeScript compiler API at implement and seal.
+- **D2**: exactly `87c18f73` in production and `3838517d` in docs (conflicts resolved as stated); no test, dependency, workflow or allowlist change.
+- **D3**: plan gate for iteration 8; ledger PLAN chained from #1177, then audit, implement and seal entries; FX1003 91/91.
+- **D4**: the preservation suites give identical results before and after; full CI Commands on Node 22 with failures compared against ff607167 under the same Node version.
 
 ## CI Commands
 

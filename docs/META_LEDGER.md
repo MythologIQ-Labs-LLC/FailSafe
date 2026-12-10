@@ -41013,3 +41013,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Independent fresh-context Judge. Reality = Promise: outside governance records the diff 0c335c92..4668dc0f is exactly the line-136 expression 0o111 -> 0o100 in governedCommitSelectionFiles.ts, M5 (from 4023f132, unchanged) and M6 in governedCommitManifestMode.realGit.test.ts, and the two doc touches (contract line 137 'owner execute'; FX885 M1-M4 -> M1-M6). Re-applied blobs equal the reverted originals (62232cab, fe4f2924, 49ebc545, f1ffe420). Judge-run on Node 22.24.0 win32: M6 red at 645 with the expression reverted (source = 0c335c92), red at 744 under a 0o000 mutation, green at HEAD; governed-commit suites 64 passing, 1 pending (M5); npm test 6446 passing, 35 pending, 2 failing (bicameral install-handler, host pip not on a trusted path), architecture 19; test:node 1476/1457 pass, 4 fail (containmentMatrix read/write 0xC0000409 on Node 22, read passes on Node 24; T13(g)/LD20 host pip), all environmental and outside the change; test:ui 264 passed; FX1003 91/91; citation-parity rc 0. Ledger #1149-#1152 recomputed; verify-ledger post-anchor clean; ledger-fork rc 0; sidecars payload_ok/hmac_ok; intent lock VERIFIED; governance-health 8/8; publication boundary 754 = 754; ledger additions ASCII; no local paths or identifiers. human_oversight override is recorded under the owner's authorization for this gate only; it covers only the oversight field, not any technical finding; no human reviewed this gate. Receipt candidate d5dccdf4 stays excluded; not rejected, implemented or resolved (O4). M5 native proof pending exact-head Linux CI. Not merge-admissible: O1-O4, exact-head CI, second review finding (87c18f73). Branch-local entry on work/723-execbit: its number collides with main and #701, and it is re-chained after #701 merges.
 
 ---
+
+### Entry #1178: PLAN - plan-723-publication-scope (iteration 8)
+
+**Timestamp**: 2026-12-10T04:41:19Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-10T0440-c9c1ea`
+**Risk Grade**: L3
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 8, sha256 74dd17d4199d8fe470355cdda157cfdd3aa5353a69c45a44525567cca992e1ab; supersedes iteration 7 b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153, preserved in Git at e6f387a7)
+**Answers**: Codex P1 review comment 4794400635 on exact head 0c335c92 (governedCommit.ts:170, Section 4 Razor)
+**Gate**: `.qor/gates/2026-12-10T0440-c9c1ea/plan.json`
+
+**Content Hash**: `74dd17d4199d8fe470355cdda157cfdd3aa5353a69c45a44525567cca992e1ab`
+**Previous Hash**: `a5203fe5a5dcff3958e9712a56bf8ced944847028440f66a9b049503358bbb75`
+**Chain Hash (Merkle seal)**: `d040d160ddb70ffba44ff1a6ca4ba8ca16a714cd49f167981915d56ccfd3800b`
+
+**Decision**: Post-seal amendment after #1177 and the merge of main 9c70ad92 (ff607167); LD1-LD18 and Phases 1-6 stand. LD19: governedCommit.ts at most 250 lines and every function at most 40 lines, nesting at most 3, relative to main, by adopting the owner's tested extraction 87c18f73 unchanged (new governedCommitStaging.ts) plus its anchor reconciliation 3838517d; behavior-preserving, no test or assertion change. Measured with the TypeScript compiler API: main 209 lines and commitPushOpenPr 58; now 331 and 171 (nesting 4); scratch trial 188 and 27, governedCommitStaging.ts 189 with longest function 35, nesting at most 2. Trial on Node 22.24.0: compile, bundle, eslint rc 0; governed-commit real-Git and mock suites 125 passing, 1 pending, 0 failing unchanged; FX1003 91/91 only with 3838517d; test:node had no other new failure. Owner equivalence evidence: review reply 4813335993 (69 actual-Git scenario pairs, 18/18 tests). Correction: the iteration-1 Razor rows called these findings pre-existing, measuring against 1ce100c4 on the PR branch, not main. Receipt candidate d5dccdf4 stays excluded; not rejected, implemented or resolved. Plan gate human_oversight absent. Branch-local entry after main's #1152. Next: independent /qor-audit. No push or GitHub write.
+
+---
