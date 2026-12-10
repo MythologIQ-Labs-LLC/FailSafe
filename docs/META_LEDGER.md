@@ -41149,3 +41149,24 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Phase 7 (LD19) implemented after audit #1183 PASS; audit gate 2df3e8fc records override under OWNER-OVERRIDE-AUTHORIZATION-2.md, which names that gate; no human reviewed it. Intent lock captured at 2df3e8fc. cherry-pick -x 87c18f73 (979822ff) and 3838517d (176edc77, conflicts resolved as planned, M1-M6 restored); both labels admitted (71c9c75b). E1 blobs 32c8deaf and bf62daf5 pass; E2a, E2b, E2c pass (pinned diff ef2edcef); E3 8/8. The two verifyManifest lines audit note 1 named are governedCommitStaging.ts:170-171. Razor: governedCommit.ts 188 (main 209, ff607167 331), commitPushOpenPr 27 (main 58, ff607167 171), governedCommitStaging.ts 189, longest 35, nesting at most 2. Node 22.24.0: nine governed-commit suites 125 passing, 1 pending before and after with identical names; compile and bundle rc 0; lint 0 errors; test:node 1476/1457, same 4 environment failures as ff607167; FX1003 91/91; npm test 6444 passing, 4 failing (host pip pair; two #707 voice tar tests failing only under Git Bash GNU tar, 12/12 with Windows tar). No test or assertion change. d5dccdf4 stays excluded; not rejected, implemented or resolved. Branch-local. Next: independent /qor-substantiate.
 
 ---
+
+### Entry #1185: SESSION SEAL - plan-723-publication-scope (iteration 10, Phase 7 LD19 Section 4 Razor of governedCommit.ts)
+
+**Timestamp**: 2026-12-10T06:18:53Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-10T0440-c9c1ea`
+**Risk Grade**: L3
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 10, sha256 d42f08c02c4a0e7eca21616d81d698ad2c6cac4a5b7e688a58b85efda0be489e; plan #1182, audit PASS #1183, implement #1184)
+**Target**: local `work/723-execbit` at 56c08c8da8ba153c72676eb630909f32607c5f64 (Phase 7 commits 979822ff, 176edc77, 71c9c75b; audited base 2df3e8fc)
+**Report**: `.failsafe/governance/evidence/issue-723/SEAL-iter10.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-10T0440-c9c1ea/substantiate.json` (verdict PASS; human_oversight override under OWNER-OVERRIDE-AUTHORIZATION-2.md, which names this gate; no human reviewed it)
+
+**Content Hash**: `4262cc8e595e407ba919558dd8fcab6891d4c982d4ccb0589463b8ef6ac42a93`
+**Previous Hash**: `04b091469cf5dd4ac5dba6f458be8a1d39dc08ffad0f049f516f1f42c7d837f4`
+**Chain Hash (Merkle seal)**: `476819a78af0d27d7f2a5d02cc962415fa2761095f420636629cdcde220c8356`
+
+**Decision**: Independent fresh-context Judge. Reality = Promise: outside governance records 2df3e8fc..56c08c8d changes only governedCommit.ts and governedCommitStaging.ts (979822ff, blobs 32c8deaf and bf62daf5, equal to 87c18f73) and the two docs files; git diff 3838517d HEAD on the docs is exactly the FX885 row (label, M1-M6 x2) and the contract bullet label; grep -c unadmitted 0. No test, dependency, workflow or allowlist change. Judge-run: razor8-equivalence.py E1, E2a, E2b, E2c pass at HEAD (pinned diff ef2edcef); --self-test E1 8/8, E2 8/8; script sha256 aef6a9f6 unchanged. Razor by TypeScript compiler API: governedCommit.ts 188 (main 209), commitPushOpenPr 27 nesting 1 (main 58), governedCommitStaging.ts 189, longest verifyFile 35, nesting at most 2; eslint --max-warnings 0 rc 0. #715 consent order intact (initial-index check before checkout -b, symbolic-ref check, post-switch check before add, scope guard, manifest verification before commit); publishApprovedCommit call unchanged (LD1-LD6). Node 22.24.0: nine governed-commit suites 125 passing, 1 pending; FX1003 91/91; test:node 1476/1457, 4 environment failures (containmentMatrix read/write 0xC0000409, T13(g), LD20); npm test 6446 passing, 35 pending, 2 failing (host pip install-handler pair), census 607/607, architecture 19. #1184 recomputed; verify-ledger post-anchor clean; governance-health 8/8; intent lock VERIFIED; sidecars payload_ok/hmac_ok; publication boundary 754 = 754. Disclosures: pre-existing nested ternary governedCommit.ts:117 (on main since #532, outside Phase 7, bound by E1); commitPushOpenPr own nesting 1. human_oversight override covers only the oversight field; no human reviewed this gate. d5dccdf4 stays excluded; not rejected, implemented or resolved. Not merge-admissible: O1-O4, re-chain, exact-head CI including M5. Branch-local.
+
+---
