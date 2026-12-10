@@ -1,0 +1,40 @@
+# step 1 (red), native win32, git 2.55.0.windows.3, node v22.24.0, production source byte-equal to 0c335c92 (git diff --quiet 0c335c92 HEAD -- FailSafe/extension/src/extension true); head e9955ac0
+# cwd <work>/FailSafe/extension: npm run compile && npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitManifestMode.realGit.test.js
+
+
+  #723 approved mode before consent (real Git)
+    ✔ M1: with core.filemode false the cached-mode lookup runs under the guard and no fsmonitor hook runs 
+    ✔ M2: with core.filemode false a content edit of a tracked executable is approved and committed as 100755 
+    ✔ M3: an unverifiable core.filemode refuses before any file is hashed; a real invalid value refuses earlier 
+    ✔ M4: with core.filemode true or unset the approved mode is the committed mode (100644 on Windows) 
+    - M5: POSIX owner execute bit alone controls approved and committed modes for new and tracked files
+    1) M6: the approved mode follows the owner execute bit alone on every platform (reported permissions injected)
+
+
+  4 passing 
+  1 pending
+  1 failing
+
+  1) #723 approved mode before consent (real Git)
+       M6: the approved mode follows the owner execute bit alone on every platform (reported permissions injected):
+
+      AssertionError [ERR_ASSERTION]: 645
++ actual - expected
+
+  [
++   '100755'
+-   '100644'
+  ]
+
+      + expected - actual
+
+       [
+      -  "100755"
+      +  "100644"
+       ]
+      
+      at Context.<anonymous> (out\test\extension\governedCommitManifestMode.realGit.test.js:213:37)
+
+
+
+# exit 1
