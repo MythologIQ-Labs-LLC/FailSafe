@@ -1,0 +1,21 @@
+{
+  "phase": "audit",
+  "session_id": "2026-12-09T2337-54a5f8",
+  "ts": "2026-12-10T00:38:03Z",
+  "target": ".failsafe/governance/plans/plan-723-publication-scope.md",
+  "verdict": "PASS",
+  "report_path": ".agent/staging/AUDIT_REPORT.md",
+  "risk_grade": "L3",
+  "findings_categories": [],
+  "target_content_hash": "b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153",
+  "ledger_entry": 1150,
+  "human_oversight_note": "override: frozen qor-logic 0.176.1 refuses absent for audit; independent AI Judge review, no human reviewed it; owner directed proceeding on 2026-12-09 (Option B)",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "override",
+    "ts": "2026-12-10T00:38:03Z"
+  }
+}
