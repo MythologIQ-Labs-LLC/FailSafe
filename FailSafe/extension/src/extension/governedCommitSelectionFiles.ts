@@ -133,7 +133,7 @@ async function hashRawBlob(
  * (core.filemode false), Git keeps the cached index mode, and a new file is 100644.
  */
 async function resolveApprovedMode(context: CaptureContext, path: string, info: fs.Stats): Promise<ModeResult> {
-  const observed: FileMode = info.mode & 0o100 ? '100755' : '100644';
+  const observed: FileMode = info.mode & 0o111 ? '100755' : '100644';
   if (!context.cachedMode) return { ok: true, mode: observed };
   return readCachedMode(context, path);
 }
