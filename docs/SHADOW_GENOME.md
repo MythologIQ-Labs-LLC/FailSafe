@@ -5231,3 +5231,23 @@ Plan iteration 9 closed audit #1179 V1 and V2 on substance (E1 blob identity wit
 
 ### Remediation Attempted
 None by the Judge (records only). Required: plan iteration 10 applies one label decision to FX885 and governed-commit-pr.md line 9 and corrects the N1 disposition, restates D2 to permit exactly the label deviations, and enumerates E2's permitted difference kinds exhaustively (or fixes the expected normalized diff); then re-run /qor-audit.
+
+## Failure Entry #429
+
+**Date**: 2026-12-10T17:20:00Z
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 12 VETO (session 2026-12-10T0824-811214; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter12.md; ledger Entry #1190, branch-local)
+**Failure Mode**: SPECIFICATION_DRIFT (a Definition-of-Done item left naming an authorization the plan's own ledger entry says does not cover it)
+
+### What Failed
+Plan iteration 12 closed audit #1188 V1-V3 on substance (13 plain-Mocha files listed, re-run 127 passing and 1 pending; the owner's E2E token record cited by sha256; the item-4 closing sentence verbatim). But D6 still directs the audit and substantiate gates to cite OWNER-OVERRIDE-AUTHORIZATION-3.md, which by its own text covers only the vetoed iteration-11 gates, and still names the ledger sequence PLAN #1187 from #1186. Ledger #1189 and audit #1188 N10 both said authorization 3 does not extend to iteration 12. Read literally, D6 makes every iteration-12 override gate cite an authorization that does not cover it.
+
+### Why It Failed
+- The iteration was scoped to "changes only" the three VETO grounds and three notes; N10 was treated as outside scope although it bound a DoD line.
+- The author recorded the gap in the ledger body but did not carry it into the plan text that implement and seal execute.
+
+### Pattern to Avoid
+- When an iteration supersedes the one an authorization names, re-read every DoD line that cites an authorization, gate or ledger number, and restate it for the new iteration.
+- A fact stated in a ledger entry about the plan (an authorization does not cover a gate) must also be true of the plan text.
+
+### Remediation Attempted
+None by the Judge (records only). Required: the next plan iteration amends D6 only, so each override gate cites an owner authorization whose text names that gate (OWNER-OVERRIDE-AUTHORIZATION-4.md, sha256 1d95dd2b, names only the iteration-12 audit and substantiation gates; a plan numbered iteration 13 needs an authorization naming its gates, or truthful human_oversight), and corrects the ledger sequence; then re-run /qor-audit. Candidate and measurements carry forward unchanged.
