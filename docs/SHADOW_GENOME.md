@@ -5188,3 +5188,24 @@ Plan iteration 5 LD16 answers Codex 4793033569 (approved mode differs from the s
 
 ### Remediation Attempted
 None by the Judge (records only). Required: plan iteration 6 applies LD16 on every platform (false -> cached index mode; true/unset -> observed bit, 100644 on win32), adds a native win32 M4 (filemode=true, approved and committed 100644, red on d7877bbc), runs M3 natively, updates F2, probe row 13, the limitation and D1; then re-run /qor-audit.
+
+## Failure Entry #427
+
+**Date**: 2026-12-10T05:10:00Z
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 8 VETO (session 2026-12-10T0440-c9c1ea; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter8.md; ledger Entry #1179, branch-local)
+**Failure Mode**: SPECIFICATION_DRIFT (a refactor's equivalence claimed from suites that cannot observe the moved behavior; test-failure, specification-drift)
+
+### What Failed
+Plan iteration 8 LD19 adopts the owner's Razor extraction 87c18f73 (governedCommit.ts 331 -> 188; new governedCommitStaging.ts 189) and asserts no refusal text, Git argv, call order or result changes, citing as native evidence identical results of nine unchanged governed-commit suites (125 passing, 1 pending). Judge mutation of the trial showed the suites still pass with the entire staged-manifest verifier removed, the raw re-hash removed, the manifest set check removed, the staged-mode check removed (win32), --ignore-submodules=none dropped from the initial-index argv, and a refusal text reworded; only call order, branch identity, scope prefix and switched-index checks are guarded. The baseline correction also called the commitPushOpenPr finding not pre-existing relative to main, where it is already 58 lines (limit 40).
+
+### Why It Failed
+- Suite identity before and after a move was treated as an equivalence proof without asking whether the suites can fail on the moved statements (SG-035 at refactor scope).
+- The only evidence covering the unguarded paths is the owner's off-repository scenario harness, recorded as not re-run.
+- The correction generalized the file finding (introduced by the PR) to the function finding (pre-existing on main, enlarged by the PR).
+
+### Pattern to Avoid
+- A behavior-preserving refactor names a native proof that would fail under a deliberate change to the moved code: result blob identity plus a statement-level normalized diff, or mutation-killed tests; unchanged-suite identity alone is reported as regression evidence, not equivalence.
+- Baseline corrections state each finding's main value separately.
+
+### Remediation Attempted
+None by the Judge (records only). Required: plan iteration 9 declares a non-vacuous native equivalence proof (blob identity 32c8deaf/bf62daf5 and a recorded normalized moved-line diff, or owner-approved tests killing the surviving mutants), restates Simplification Test items 4 and 7 and D4, discloses the coverage gap as a residual, and corrects the commitPushOpenPr baseline (58 on main, over the limit, grown to 171 nesting 4); then re-run /qor-audit.
