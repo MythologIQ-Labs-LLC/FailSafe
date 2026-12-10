@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-10T0824-811214",
-  "ts": "2026-12-10T19:12:01Z",
+  "ts": "2026-12-10T20:07:33Z",
   "plan_path": ".failsafe/governance/plans/plan-723-publication-scope.md",
   "phases": [
     "Publication guard module and real-Git guard tests",
@@ -125,12 +125,12 @@
     "npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitManifestMode.realGit.test.js"
   ],
   "iteration": 14,
-  "source_revision": "b32c621d9ad108cda96f038bc3ffd4bba299e4bd",
+  "source_revision": "28ad20d72417d2f8d8e6c27d52d305eb3b8f974f",
   "main_revision": "9c70ad92",
-  "plan_sha256": "a4ca6e149eaff1d9dc1005e6f790fd1e0bd6a33126c58f7bc173b80e5d55ae4c",
+  "plan_sha256": "3be39ff47e78f532ecc4ecc0d91a00d2d406442134be0e7ec79247417833ee81",
   "research_brief": "docs/research-brief-723-publication-scope-2026-12-03.md",
-  "supersedes_plan_sha256": "93060e20259851e46e61863db45102e16fc185098059470389e426e34ed26cf8",
-  "branch_head": "b32c621d",
+  "supersedes_plan_sha256": "a4ca6e149eaff1d9dc1005e6f790fd1e0bd6a33126c58f7bc173b80e5d55ae4c",
+  "branch_head": "28ad20d7",
   "excluded_candidates": [
     "d5dccdf4a862627564faa056a42c146067267899 (create-only receipt; separate candidate, exclusion is not rejection, implementation or resolution)"
   ],
@@ -165,12 +165,13 @@
   "delta_patch_location": ".failsafe/local/723-iter14/delta-from-b32c621d.patch (ignored; not committed)",
   "supersedes_candidate_patch_sha256": "90575c410ded8081f67e3eba34ce8b21689bf2c08c09eeab01327108dae45e3c",
   "supersedes_candidate_patch_id": "e940afa14248e537851049ab4e21dc889cb6dc70",
+  "plan_text_correction": "line 3 only: '`npm test` in the pre-audit verification' -> '`npm test` in the verification before audit'; frozen plan_iteration_status_lint [draft-iteration] false positive on 'pre-audit'; candidate patch id c9114339 unchanged",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-10T19:12:01Z"
+    "ts": "2026-12-10T20:07:33Z"
   }
 }

@@ -41324,3 +41324,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Iteration 13 implement stopped under E1' after audit PASS #1192: npm test (default config) at b32c621d failed capability-conformance.test.ts:83, because P2 moved recordIntegrationHealth('github-checks', ...) into reportAdvisory, above the withProgress anchor. Option A chosen: the recorder returns to the publishAdvisory orchestrator directly after withProgress (where df5c8021 has it); the conformance row is unchanged. Option B (editing the contract row) rejected because A meets the Razor: publishAdvisory 11/1, reportAdvisory 10/1, file 178 lines, no nested ternary, nothing moved or duplicated. Delta from b32c621d: 3 files (command, the reportAdvisory differential test without the health assertions, three FX1003 citations re-anchored), patch id 33451023e10d1b06dd222cf0992a911f8312da8b. New candidate sha256 ac9e86282b110146a79fe2875da7307074b9954d1f1d69b50c94527be95f572c, patch id c9114339f64fd376d61be5a0ec28b71311404603 (supersedes 90575c41 / e940afa1); E1' is two-part (from 51bdb75c and from this plan commit). Plan-time on the candidate: conformance 9 passing; 127 passing 1 pending; 160 passing; 51 passing; full-range Razor no new or increased violation (two cells differ from b32c621d); X1 0 differences; X2 hash 1dc201ca unchanged; inventory 426/426 unchanged; FX1003 91/91; npm test 6463 passing, 35 pending, 2 failing (known host tar failures only). Plan-text corrections: red-step prediction (consumerHarness TS2307 and three TS7006), npm test added to pre-audit verification, D6 ledger sequence PLAN #1193 from GATE #1192, no owner authorization names any iteration-14 gate, intent lock re-captured at the iteration-14 implement, g4RepoIntegrity ENOENT recorded as an observation. Plan gate human_oversight absent. Branch-local. Next: fresh independent /qor-audit.
 
 ---
+
+### Entry #1194: PLAN - plan-723-publication-scope (iteration 14, line 3 plan-text correction)
+
+**Timestamp**: 2026-12-10T20:07:43Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-10T0824-811214`
+**Risk Grade**: L3
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 14, sha256 3be39ff47e78f532ecc4ecc0d91a00d2d406442134be0e7ec79247417833ee81; supersedes iteration 14 text a4ca6e149eaff1d9dc1005e6f790fd1e0bd6a33126c58f7bc173b80e5d55ae4c, ledger #1193, preserved in Git at 28ad20d7)
+**Answers**: Frozen qor-logic 0.176.1 plan_iteration_status_lint [draft-iteration] false positive on line 3 (token 'pre-audit')
+**Gate**: `.qor/gates/2026-12-10T0824-811214/plan.json` (plan-iter5.json)
+
+**Content Hash**: `3be39ff47e78f532ecc4ecc0d91a00d2d406442134be0e7ec79247417833ee81`
+**Previous Hash**: `803dba13ef4fc9f58831cc0c9c591e27480c0e2be0a5eae03c1f8a62980bafaa`
+**Chain Hash (Merkle seal)**: `63666baca1edb43114f7a000da9458b9e031e81759d58ffbf078a3aeca8bc085`
+
+**Decision**: Plan-text correction of iteration 14 line 3 for the frozen draft-iteration lint: the lint's draft tokens are 'draft' and 'pre-audit', and line 3 contained '`npm test` in the pre-audit verification' (a false positive; the plan is not a draft). Line 3 now reads '`npm test` in the verification before audit'. Iteration number 14 and meaning unchanged. No other change: no other plan line, no candidate, measurement, design or scope change. Candidate patch unchanged: .failsafe/local/723-iter14/candidate.patch sha256 ac9e86282b110146a79fe2875da7307074b9954d1f1d69b50c94527be95f572c, patch id c9114339f64fd376d61be5a0ec28b71311404603 (re-verified). plan_iteration_status_lint rc 0; plan_text_consistency_lint --check rc 0. Supersedes plan sha a4ca6e14. Plan gate re-written by plan-iter14b-gate.py, human_oversight absent. Branch-local. Next: fresh independent /qor-audit.
+
+---
