@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-10T0440-c9c1ea",
-  "ts": "2026-12-10T05:06:44Z",
+  "ts": "2026-12-10T05:18:09Z",
   "plan_path": ".failsafe/governance/plans/plan-723-publication-scope.md",
   "phases": [
     "Publication guard module and real-Git guard tests",
@@ -123,14 +123,14 @@
     "powershell -NoProfile -ExecutionPolicy Bypass -File tools/reliability/prepush-validate.ps1",
     "npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitManifestMode.realGit.test.js"
   ],
-  "iteration": 9,
-  "source_revision": "eb173cb70bc0eaf0541110375ce1ff71707d8490",
+  "iteration": 10,
+  "source_revision": "e7199ac514976712bfbd9ddb90614814273182f3",
   "main_revision": "9c70ad92",
-  "plan_sha256": "ab52431c1e88bacb39a2e24d7aff83e62a5e4bee0fb5b9da2747dfde806d1782",
+  "plan_sha256": "d42f08c02c4a0e7eca21616d81d698ad2c6cac4a5b7e688a58b85efda0be489e",
   "research_brief": "docs/research-brief-723-publication-scope-2026-12-03.md",
-  "supersedes_plan_sha256": "74dd17d4199d8fe470355cdda157cfdd3aa5353a69c45a44525567cca992e1ab",
-  "answers_audit": "#1179 VETO V1 (equivalence proof E1-E3, residual) and V2 (baseline per finding), note N1",
-  "branch_head": "eb173cb7",
+  "supersedes_plan_sha256": "ab52431c1e88bacb39a2e24d7aff83e62a5e4bee0fb5b9da2747dfde806d1782",
+  "answers_audit": "#1181 VETO V1 (both label locations), V2 (D2 restated), V3 (E2 pinned: razor8-equivalence.py committed, normalized moved-code diff SHA-256 ef2edcef70495a48fea24d2ef414a606d576b5e986528fb2982dc6cb0fe6819c), notes (E2 scope residual, #1179 timestamp ordering)",
+  "branch_head": "e7199ac5",
   "excluded_candidates": [
     "d5dccdf4a862627564faa056a42c146067267899 (create-only receipt; separate candidate, exclusion is not rejection, implementation or resolution)"
   ],
@@ -140,12 +140,13 @@
   ],
   "owner_equivalence_evidence": "PR #723 review reply 4813335993 (69 actual-Git scenario pairs, 18/18 tests)",
   "razor_baseline_correction": "file finding introduced by this PR (main 209 lines); commitPushOpenPr pre-existing on main (58 lines) and grown to 171",
+  "equivalence_script_sha256": "aef6a9f6e5e80e04986f5911bcf2a5394a91c5bbfb76a0dfc1e9c748fe2e9139",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-10T05:06:44Z"
+    "ts": "2026-12-10T05:18:09Z"
   }
 }
