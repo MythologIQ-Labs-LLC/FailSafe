@@ -1,0 +1,16 @@
+{
+ "number": 1192,
+ "title": "GATE TRIBUNAL - plan-723-publication-scope (iteration 13)",
+ "fields": {
+  "Timestamp": "2026-12-10T18:22:13Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-10T0824-811214`",
+  "Risk Grade": "L3",
+  "Verdict": "PASS",
+  "Target": "`.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 13, sha256 93060e20259851e46e61863db45102e16fc185098059470389e426e34ed26cf8, commit 9b134c2b)",
+  "Report": "`.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter13.md`",
+  "Gate": "`.qor/gates/2026-12-10T0824-811214/audit.json` (audit-iter3.json), verdict PASS, human_oversight override under `OWNER-OVERRIDE-AUTHORIZATION-5.md` (sha256 5b0bd39689a70bd7ab89c9c87bf9b9482d6a2b5d4b2fb13de6090d2b2a70e887), which names the #723 plan iteration 13 audit gate; the gate records the independent Judge's PASS and no human reviewed it"
+ },
+ "body": "Independent fresh-context Judge. PASS. #1190 V1 closed: D6 names no specific authorization or iteration; a gate records override only when its owner_authorization cites, by path and sha256, an owner record naming that gate by phase and plan iteration, otherwise human_oversight is recorded truthfully; the claim that frozen qor-logic 0.176.1 refuses absent for audit and substantiate is verified in ai_provenance.py; ledger sequence PLAN #1191 from GATE #1190 verified. The plan diff a0d9af01..9b134c2b is exactly four lines (header, N3 clause, N1 clause, D6); nothing else drifted. Candidate byte-identical: sha256 90575c41, patch id e940afa1 reproduced, scratch worktree diff equal by patch id, applies cleanly at 9b134c2b. Qualification evidence re-run at this HEAD: 13 plain-Mocha governed-commit files 127 passing, 1 pending; github-checks plus snapshot 160 passing; vscode-test seven files 51 passing; full-range Razor table (62 files) byte-identical to the committed table (sha256 1ddf4191); X1 0 differences, X2 1dc201ca reproduced. Notes N1-N5 (authorization 5 postdates the D6 sentence on existing authorizations; implement gate not covered by authorization 5; O3 byte offset in the scratch diff; Node 24 vs 22; #1190 N2, N5, N6 carried). Branch-local."
+}

@@ -41285,3 +41285,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Answers VETO #1190 only. V1: Phase 8 D6 no longer names a specific override authorization or iteration. Every gate records human_oversight as it truly is; a gate records override only if its owner_authorization cites, by path and sha256, an owner authorization record whose verbatim text names that specific gate by phase and plan iteration, and override means no human reviewed the gate. The existing override authorizations name only iteration-11 and iteration-12 gates and cover no gate of iteration 13 or later. Without such an authorization the gate records human_oversight truthfully; the frozen runtime refuses absent for audit and substantiate, so the work stops there for an owner decision. The stale ledger sequence (PLAN #1187 from #1186) is corrected to this PLAN #1191 chained from GATE #1190. Wording corrections from notes: N1 (no repository artifact defines installed-host acceptance step 4 yet; the planned checklist entry first defines it) and N3 (the committed host-title evidence is the diff regenerated at implement, replacing the stale titles-host.diff). Notes N2, N4, N5 and N6 need no plan-text correction and are left to implement, seal or the owner. The candidate patch is unchanged (sha256 90575c41, patch id e940afa14248e537851049ab4e21dc889cb6dc70); LD20, LD21, every measurement and the 160 count stand. Plan gate human_oversight absent. Branch-local. Next: an owner authorization naming the iteration-13 audit gate, or a truthfully recorded human audit, then a fresh independent /qor-audit.
 
 ---
+
+### Entry #1192: GATE TRIBUNAL - plan-723-publication-scope (iteration 13)
+
+**Timestamp**: 2026-12-10T18:22:13Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-10T0824-811214`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 13, sha256 93060e20259851e46e61863db45102e16fc185098059470389e426e34ed26cf8, commit 9b134c2b)
+**Report**: `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter13.md`
+**Gate**: `.qor/gates/2026-12-10T0824-811214/audit.json` (audit-iter3.json), verdict PASS, human_oversight override under `OWNER-OVERRIDE-AUTHORIZATION-5.md` (sha256 5b0bd39689a70bd7ab89c9c87bf9b9482d6a2b5d4b2fb13de6090d2b2a70e887), which names the #723 plan iteration 13 audit gate; the gate records the independent Judge's PASS and no human reviewed it
+
+**Content Hash**: `d6c5638c690a7aa50fedda72f2194706ab17bb7100114a20e2f5822fdebef931`
+**Previous Hash**: `dc414e21a2435910b653eaa7e3d3d3908b12b326da69850a55cb00eb5d23c082`
+**Chain Hash (Merkle seal)**: `8763e067d32a53bdc345f91e795bb04ad952b4a61d6e8a85603749429ad57c7d`
+
+**Decision**: Independent fresh-context Judge. PASS. #1190 V1 closed: D6 names no specific authorization or iteration; a gate records override only when its owner_authorization cites, by path and sha256, an owner record naming that gate by phase and plan iteration, otherwise human_oversight is recorded truthfully; the claim that frozen qor-logic 0.176.1 refuses absent for audit and substantiate is verified in ai_provenance.py; ledger sequence PLAN #1191 from GATE #1190 verified. The plan diff a0d9af01..9b134c2b is exactly four lines (header, N3 clause, N1 clause, D6); nothing else drifted. Candidate byte-identical: sha256 90575c41, patch id e940afa1 reproduced, scratch worktree diff equal by patch id, applies cleanly at 9b134c2b. Qualification evidence re-run at this HEAD: 13 plain-Mocha governed-commit files 127 passing, 1 pending; github-checks plus snapshot 160 passing; vscode-test seven files 51 passing; full-range Razor table (62 files) byte-identical to the committed table (sha256 1ddf4191); X1 0 differences, X2 1dc201ca reproduced. Notes N1-N5 (authorization 5 postdates the D6 sentence on existing authorizations; implement gate not covered by authorization 5; O3 byte offset in the scratch diff; Node 24 vs 22; #1190 N2, N5, N6 carried). Branch-local.
+
+---
