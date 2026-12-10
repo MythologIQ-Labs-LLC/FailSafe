@@ -1,0 +1,90 @@
+{
+  "phase": "substantiate",
+  "session_id": "2026-12-10T0824-811214",
+  "ts": "2026-12-10T21:37:51Z",
+  "verdict": "PASS",
+  "sealed": true,
+  "merkle_seal": "4bc02d7e169976d33a9fef23c78f451b1bee718632f8f904e5fc0b4555d0aae4",
+  "content_hash": "096695dab4bdbb01160452a28ef7cd821fc4d43d9fd43947e996af276fc2e9bc",
+  "previous_hash": "e7a31e3ca6144f2a9f7e9904a4674504900e96ad249c4a4294e81bb823f6abe3",
+  "ledger_entry": 1197,
+  "reality_check": {
+    "missing": [],
+    "unplanned": [],
+    "matches": 39
+  },
+  "intent_lock_state": "verified",
+  "boundary_scope": "structural",
+  "report_path": ".failsafe/governance/evidence/issue-723/SUBSTANTIATE-iter14.md",
+  "report_content_hash": "096695dab4bdbb01160452a28ef7cd821fc4d43d9fd43947e996af276fc2e9bc",
+  "source_revision": "f669c64b1d35dac8e829a6e68794416b6bc11723",
+  "implement_revision": "d9fc6dc746a99f8b132a3577fbc35d457e952e94",
+  "audited_source_revision": "cafb1b5b",
+  "plan_sha256": "3be39ff47e78f532ecc4ecc0d91a00d2d406442134be0e7ec79247417833ee81",
+  "e1_prime": {
+    "a_from_51bdb75c": "c9114339f64fd376d61be5a0ec28b71311404603",
+    "b_from_ff66cca3": "33451023e10d1b06dd222cf0992a911f8312da8b"
+  },
+  "candidate_patch_sha256": "ac9e86282b110146a79fe2875da7307074b9954d1f1d69b50c94527be95f572c",
+  "delta_patch_sha256": "4282c8f471f99f695d4529540ff08677e55e19bff7235d04adc65bc4027ff7db",
+  "judge_runs": {
+    "node": "v24.19.0",
+    "compile": "rc 0 (out/ rebuilt)",
+    "plain_mocha_governed_commit_13": "127 passing, 1 pending",
+    "plain_mocha_github_checks_plus_snapshot": "160 passing",
+    "vscode_test_host_7": "51 passing",
+    "c4_static_conformance": "9 passing",
+    "npm_test_default": "6463 passing, 35 pending, 2 failing (vendorVoiceSource.test.js:71, packageVoicePack.test.js:94; GNU tar, baseline-reproduced); census 621/621; architecture-index 19 passing, 5/5",
+    "test_node": "1616 tests, 1578 pass, 0 fail, 38 skipped",
+    "fx1003": "91/91",
+    "eslint_changed": "rc 0",
+    "citation_parity": "rc 0",
+    "runner_coverage": "PASS 828",
+    "verify_ledger": "post-anchor clean (boundary 382)",
+    "governance_health": "8/8 OK",
+    "ledger_fork": "rc 0",
+    "publication_boundary": "754 = 754 (51bdb75c), identical set"
+  },
+  "equivalence": "X1 T1 160, T2 17, T3 85, T4 17, 0 differences; X2 1dc201ca (print byte-identical to plan-iter14)",
+  "inventory": "426/426 (42c8d9af / 262bb1cf); diff byte-identical to plan-iter11/test-inventory.diff (T5)",
+  "razor": "razor11-measure full range 9c70ad92...HEAD: table byte-identical to implement-iter14/razor-table-HEAD.md and to plan-iter14 apart from the revision label; no new or increased violation; every remaining violation equal to 9c70ad92; publishAdvisory 11/1",
+  "c4_conformance": "static #474 C4 source-text check: 9 passing (github-checks row included); not a runtime test of publishAdvisory",
+  "e2e_gate": "release mode base 9c70ad92: AUDIT line for bootstrapServers.ts, then PASS; PR-range change to the file is the one modal line",
+  "disclosures": [
+    "installed-host acceptance step 4 PENDING (owner action; merge-admission item; modal not covered until performed)",
+    "inherited violations unchanged and disclosed (bootstrapServers.ts, sendGitHubRequest and its arrow, integration-contracts.test.cjs incl. five nested ternaries)",
+    "fake credential tok_SECRET_value_1234 relocated to consumerHarness.ts:10, not allowlisted (owner decision)",
+    "reportAdvisory test no longer asserts the health record; placement pinned by the static C4 check; orchestrator runtime test is a recommended follow-up",
+    "host Node 24.19.0 (Node 22 not installed); prepush-validate not run (nothing pushed)"
+  ],
+  "excluded_candidates": [
+    "d5dccdf4 (receipt; separate candidate, exclusion is not rejection, implementation or resolution)"
+  ],
+  "human_oversight_note": "override authorized by the repository owner for this gate (OWNER-OVERRIDE-AUTHORIZATION-6.md, received 2026-12-10T19:44:01Z, '#723 plan iteration 14 seal (substantiation) gate'; extended to ff66cca3 / #1194 by OWNER-OVERRIDE-AUTHORIZATION-6-EXTENSION.md, received 2026-12-10T20:44:35Z); independent AI adversarial Judge review (PASS #1197); no human reviewed this gate; the authorization is not a PASS; not a standing policy",
+  "owner_authorization": [
+    {
+      "path": ".failsafe/governance/evidence/issue-723/OWNER-OVERRIDE-AUTHORIZATION-6.md",
+      "sha256": "19662e26125ba43332e20dd973ad38be3214fe0e157b06cc6f0d6531bca5cae5"
+    },
+    {
+      "path": ".failsafe/governance/evidence/issue-723/OWNER-OVERRIDE-AUTHORIZATION-6-EXTENSION.md",
+      "sha256": "d45bf8d1737933bcfcc3709720862754db9972787350f827fdf49d7319dc1ed7"
+    }
+  ],
+  "pending": [
+    "installed-host acceptance step 4 (owner)",
+    "O2 installed-host acceptance",
+    "re-chain of branch-local entries",
+    "exact-head hosted CI (incl. M5 natively)",
+    "VSIX reconstruction",
+    "merge admission"
+  ],
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "override",
+    "ts": "2026-12-10T21:37:51Z"
+  }
+}
