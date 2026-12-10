@@ -40465,3 +40465,28 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: OVERSIGHT CORRECTION by owner direction (Option B, 2026-12-09, after the agent disclosed the defect). The audit and substantiate gates of session 2026-12-09T2210-f2fdcc record ai_provenance.human_oversight pass (audit-iter3, audit, substantiate-iter1, substantiate) or veto (audit-iter1, audit-iter2). No human reviewed any of them. Each was an independent AI adversarial review by a fresh-context Qor-logic Judge that authored none of the reviewed work; frozen qor-logic 0.176.1 refuses absent for these phases and the agent recorded the Judge verdict in the oversight field. The verdicts (#1144 VETO, #1146 VETO, #1148 PASS, #1150 SEAL PASS) stand; only the oversight attribution is superseded. The gate files, reports and entries #1142-#1150 are kept byte-identical; their blob ids and SHA-256 are listed in the report. Corrections of record: the full tag census is 71 (69 release-version tags, as #1150 reported, plus two archive/prune-2026-08-21 tags), remote equals local, newest v6.0.13; ledger_hash verify reports a pre-existing BREAK at #382 and gaps #158 and #298, identical on main 17453f72, with #1142-#1150 chaining cleanly from main's #1141. No code, test, plan or FailSafe/ change. Next: seal refresh of the corrected head by a fresh-context Judge, gate written in a new session with override (runtime refuses absent; no human review is claimed). Not merged, released or tagged.
 
 ---
+
+### Entry #1152: SESSION SEAL REFRESH - plan-701-version-applicability-nested; sealed head aeb92c04
+
+**Timestamp**: 2026-12-10T00:49:00Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-10T0048-4531c8`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise; seal refresh after oversight correction #1151)
+**Entry ID**: `8d262ce06cd1`
+**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 3, sha256 fa0146f26b2bddcb598eb04b03a273e4db923e03d615dea4f27fc19592264667; GATE TRIBUNAL PASS #1148; IMPLEMENT #1149; SESSION SEAL #1150; OVERSIGHT CORRECTION #1151)
+**Sealed head**: aeb92c04fc7029d8153b811c4e1295ce18b9a998 (pre-seal head; prior sealed head 38be32f5399e08c08b5ee9803e9c1f4f486ffe9e; pinned base 17453f72d5fd8840083e0a4a91544f048e9f76b6)
+**Report**: `.failsafe/governance/evidence/issue-701/SEAL-REFRESH.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-10T0048-4531c8/substantiate-iter1.json` (singleton substantiate.json is identical; ai_provenance substantiate / claude; human_oversight override, owner-authorized for this gate only)
+**Owner Authorization**: `.failsafe/governance/evidence/issue-701/OWNER-OVERRIDE-AUTHORIZATION.md` (sha256 c10277187626a1fe01a400f7d8cf60f308d64fe13dfaa5b4e3ac49dbb4490ef4)
+**SSDF Practices**: PS.2.1 (reused from #1150: the correction touches governance records only; no code, test or plan change)
+**Spec Corpus Hash**: none (no spec deltas declared)
+
+**Content Hash**: `ab2e301930451d87b97f0f7e5991ceefad318a99c0afdda68d7db699bfb9b856`
+**Previous Hash**: `2d416c1a7e4a99c29422bb0aea3a39815855bc41569bc3e3fd5964eefef52b30`
+**Chain Hash (Merkle seal)**: `ed09dffc5a2678e045fde86b0b3be9f4f0bffa00290c02bcebb03f51ca9f809c`
+
+**Decision**: SESSION SEAL REFRESH of #701 by a fresh-context independent AI Judge that authored none of the reviewed work; no human reviewed it. Owner direction (Option B, #1151): keep historical records, do not rewrite sealed evidence, refresh with the minimum native procedure. 38be32f5..aeb92c04 changes only OVERSIGHT-CORRECTION.md, entry-1151-spec.json, META_LEDGER (#1151) and one GOVERNANCE_INDEX line; nothing under tools/, FailSafe/ or .github/. The six tools/governance blobs (7d0c66a0, 72b84472, 9d84f171, 68016048, 036ecf76, 2577b732) and the six session 2026-12-09T2210-f2fdcc gate files are byte-identical; gate blob ids, SHA-256 and human_oversight values match the correction. #1151 recomputes (content 7e304eab, previous = #1150 chain 21cd9612, chain 2d416c1a); main's and 38be32f5's ledgers are byte prefixes. ledger_hash verify output equals main's apart from TAINTED lines for #1142-#1151; complete pre-existing findings (BREAK #340 and #382, gaps 158/298, duplicate numbers, 333 legacy hash-form FAIL lines, 13 skipped, TAINTED from #341) are listed in the report, which completes #1151's understated list without changing #1151. Correction claims verified: Judge authorship statements; tag census 71 remote = local, 69 vX.Y.Z, newest v6.0.13; origin main 17453f72. Targeted re-check from an archive of the head: #701 suite 43 run, 42 pass, 1 skip (leaf link, WinError 1314); #699 emitter 27/27; governance-health 8/8. Reused unchanged from #1150 (identical code, tests, plan, FailSafe tree): red run, probe, Razor, README prefix, SSDF PS.2.1, test:node 1610/1569/2 host-environmental/39. Owner Linux qualification at identical blobs (PR #747 comments 7569315068, 7569636134) closes the leaf and POSIX link conditions. Gate human_oversight override, authorized by the owner for this gate only (OWNER-OVERRIDE-AUTHORIZATION.md); not a human review and not a standing policy. Open admission: owner merge authorization. Not pushed, merged, released or tagged.
+
+---
