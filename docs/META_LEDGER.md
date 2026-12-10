@@ -41071,3 +41071,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Native remediation of VETO #1179; LD19 scope and Phase 7 files unchanged. V1: suite identity is no longer the equivalence proof. New E1 (result blobs must be the owner-tested candidates 32c8deaf and bf62daf5), E2 (razor8-equivalence.py compares the multiset of string and template literals and the ordered git argv and refusal statements of the moved code; plan-time prototype: 111 literals removed, 118 added, the 7 extra are 3 import specifiers and 4 'step' keys) and E3 (self-test: E1 fails on every #1179 surviving mutant class, E2 on each that changes a literal or argv; undetected classes named). Simplification items 4 and 7 and D4 restated; the suite coverage gap is disclosed as a residual, and mutant-killing tests are left to the owner. V2: the file finding is introduced by this PR (main 209 lines), the commitPushOpenPr finding is pre-existing on main (58 lines) and grown to 171 (nesting 4); stated separately. N1: the FX885 label drops unadmitted. d5dccdf4 stays excluded; not rejected, implemented or resolved. Plan gate human_oversight absent. Branch-local. Next: fresh independent /qor-audit.
 
 ---
+
+### Entry #1181: GATE TRIBUNAL - plan-723-publication-scope (iteration 9)
+
+**Timestamp**: 2026-12-10T05:12:37Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-10T0440-c9c1ea`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 9, sha256 ab52431c1e88bacb39a2e24d7aff83e62a5e4bee0fb5b9da2747dfde806d1782)
+**Report**: `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter9.md` (copy at `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: not written: the human_oversight value for this cycle is pending an owner decision; `.qor/gates/2026-12-10T0440-c9c1ea/audit.json` stays absent whatever the verdict
+
+**Content Hash**: `a6919ddbbd91115b8174df70a6f2a19bd8ed636168b32191f31f938921f21666`
+**Previous Hash**: `ce87cfc45bd1b3665b7cb2cc0caef48ecba3d8bbe69cbc13607bb8199bdac18a`
+**Chain Hash (Merkle seal)**: `0c459506f57828114bd394263f4c125103767d9cabe229f305b1849ea5f511c3`
+
+**Decision**: Independent fresh-context Judge (solo; Option B required by audit_risk_score and satisfied by this independent review), judging iterations 8 and 9 together. Diff eb173cb7..b16f9f41 holds only the claimed plan hunks, gate, spec, index and ledger records; LD1-LD18 and Phases 1-6 untouched. #1179 V1 closed: E1 binds the result to the owner-tested candidate blobs 32c8deaf and bf62daf5 (trial cherry-pick reproduced both; staging comment 7462614243 and reply 4813335993 read via API); Judge E2 prototype on d494940f, 32c8deaf and bf62daf5 reproduced 111 literals removed, 118 added, 7 extra (3 import specifiers, 4 'step'), ordered argv (12) and refusals (19) equal; Judge mutants on copies: E1 fails on all eight, E2 fails on D, H, I, J, K and passes A and two condition-only mutants, as the plan discloses; Judge normalized moved-line diff shows no condition, literal, argv, refusal or order change. #1179 V2 closed: file finding introduced (main 209), function finding pre-existing (main 58, nesting 1) and grown (171, nesting 4). Razor on result blobs 188/27/2 and 189/35/2. VETO on new plan-text defects: V1 (specification-drift) N1 half-applied: FX885 drops unadmitted but the plan forbids other docs changes, so governed-commit-pr.md line 9 keeps 'unadmitted #723 staging refactor, not released' after admission; V2 (specification-drift) D2 still requires docs exactly 3838517d, contradicting the FX885 label change; V3 (E2 feasibility) the line-diff criterion lists four wrapper kinds but the true diff also holds the StagedEntry alias, the approvedFiles parameter substitution, imports, helper returns and the prepareCommit composition, so read literally it stops a correct implementation. Records verified: plan sha = plan.json = plan-iter2.json plan_sha256 = #1180 content ab52431c; #1180 chain ce87cfc4 from #1179 chain d0d762fe recomputed; provenance ok; verify-ledger post-anchor clean; boundary 754. d5dccdf4 stays excluded, recorded as not rejected, implemented or resolved; not judged. Notes: #1179 timestamp 05:10:00Z is later than its commit and than #1180 (not rewritten); residual should name regex literals and conditions as E1-only; npm test and full test:node not run by the Judge. Shadow Genome #428. Audit gate not written: human_oversight pending owner decision. Next: plan iteration 10, then independent /qor-audit. No push or GitHub write.
+
+---

@@ -5209,3 +5209,25 @@ Plan iteration 8 LD19 adopts the owner's Razor extraction 87c18f73 (governedComm
 
 ### Remediation Attempted
 None by the Judge (records only). Required: plan iteration 9 declares a non-vacuous native equivalence proof (blob identity 32c8deaf/bf62daf5 and a recorded normalized moved-line diff, or owner-approved tests killing the surviving mutants), restates Simplification Test items 4 and 7 and D4, discloses the coverage gap as a residual, and corrects the commitPushOpenPr baseline (58 on main, over the limit, grown to 171 nesting 4); then re-run /qor-audit.
+
+## Failure Entry #428
+
+**Date**: 2026-12-10T05:12:37Z
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 9 VETO (session 2026-12-10T0440-c9c1ea; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter9.md; ledger Entry #1181, branch-local)
+**Failure Mode**: SPECIFICATION_DRIFT (a remediation applied to one of two named sites, a deliverable not updated for the new change, and an acceptance criterion narrower than the known-correct result)
+
+### What Failed
+Plan iteration 9 closed audit #1179 V1 and V2 on substance (E1 blob identity with the owner-tested candidate 32c8deaf/bf62daf5; E2 literal and argv comparison reproduced by the Judge at 111/118/7; per-finding baseline). But the N1 fix changed the FX885 label only and stated "No other docs text changes", so governed-commit-pr.md keeps "unadmitted #723 staging refactor, not released" after admission, although #1179 N1 named both sites. D2 still requires docs exactly 3838517d, contradicting the new FX885 change. E2's line-diff criterion lists four wrapper kinds while the true diff also holds a type alias, a parameter substitution, imports, helper returns and the composition function, so read literally it stops the correct implementation.
+
+### Why It Failed
+- The note was answered at the site named first; the second site in the same source commit was not re-checked.
+- The deliverable list was not re-read against the Affected Files change of the same iteration.
+- The acceptance criterion was written from memory of the diff rather than enumerated from the prototype that the plan had already run.
+
+### Pattern to Avoid
+- When a finding names several sites, apply one decision to every site, or state per site why it differs.
+- Any iteration that changes Affected Files re-reads every DoD item that says "exactly".
+- A pass/fail criterion over a known artifact is enumerated from that artifact (or fixed byte-for-byte) and tested against the known-correct case before the plan is gated.
+
+### Remediation Attempted
+None by the Judge (records only). Required: plan iteration 10 applies one label decision to FX885 and governed-commit-pr.md line 9 and corrects the N1 disposition, restates D2 to permit exactly the label deviations, and enumerates E2's permitted difference kinds exhaustively (or fixes the expected normalized diff); then re-run /qor-audit.
