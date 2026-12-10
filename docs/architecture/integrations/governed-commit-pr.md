@@ -6,7 +6,7 @@ No legacy review in `docs/research/integrations/` covers this flow; the GitHub r
 
 **Owned files:**
 - `FailSafe/extension/src/extension/governedCommit.ts`
-- `FailSafe/extension/src/extension/governedCommitStaging.ts` (staged-index ownership, scope and manifest verification; unadmitted #723 staging refactor, not released)
+- `FailSafe/extension/src/extension/governedCommitStaging.ts` (staged-index ownership, scope and manifest verification; #723 staging refactor (plan-723 iteration 8), not released)
 - `FailSafe/extension/src/extension/governedCommitFlow.ts`
 - `FailSafe/extension/src/extension/governedCommitSelection.ts` (draft exact-file manifest candidate, not shipped)
 - `FailSafe/extension/src/extension/governedCommitSelectionFiles.ts` (per-file capture for that manifest, split out on draft PR #723, not released)
