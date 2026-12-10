@@ -40471,3 +40471,21 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Independent fresh-context Judge (solo; Option B required by audit_risk_score and satisfied by this independent review). Iteration 7 diff 0c335c92..e6f387a7 holds exactly the claimed hunks: LD18, Phase 6, O4, two exclusions, review dispositions, DoD and one CI line; LD1-LD17 and Phases 1-5 untouched; no source, test, contract or workflow file. Defect confirmed: governedCommitSelectionFiles.ts:136 at 0c335c92 tests 0o111, while Git stages S_IFREG | ce_permissions(mode), (mode & 0100) ? 0755 : 0644, so 0645, 0654 and 0655 under core.filemode true or unset are approved 100755 and staged 100644 (owner Linux oracle 54/72 -> 72/72, comment 7418875365; M5 falsifying control fails at new-645, comment 7489203802; Codex 4794400631). The result is a false refusal after staging, never a wider publication. Scope: a1105538 (parent 0c335c92, one expression to 0o100) and 4023f132 (M5 only; test file at its parent identical to 0c335c92) both apply cleanly; 87c18f73, 3b2eb15d, 1c3909cc, 3838517d and 504d9ecc are listed as not taken; doc touches governed-commit-pr.md:137 and the two FX885 M1-M4 references exist; FX1003 anchors :63 and :146 unchanged. M6 run by the Judge on Git 2.55 Windows and Node 22.24.0 as uncommitted changes, reverted afterwards: red at the 0c335c92 source (645 approved 100755, expected 100644), green with the a1105538 expression (M1-M4 and M6 pass, M5 pending on win32); non-vacuous because Windows lstat reports no execute bit. The d5dccdf4 exclusion is recorded in the plan, O4, the gate payload and #1149 as not rejection, implementation or resolution; the candidate was not judged. Records: plan blob hash and #1149 chain 2bbb6d20 recomputed; plan gate provenance ok; verify-ledger post-anchor clean; ledger-fork rc 0; boundary 754. Non-blocking notes N1-N3 (observed-bit docstrings, medium of the owner direction, M5 Linux CI proof). Branch-local entry on work/723-execbit; its number collides with main and #701 and it is re-chained after #701 merges. Next: operator records the audit gate, then /qor-implement Phase 6. No push or GitHub write.
 
 ---
+
+### Entry #1151: CORRECTION - #723 gate human-oversight attribution
+
+**Timestamp**: 2026-12-10T00:37:23Z
+**Phase**: CORRECTION
+**Author**: Governor
+**Session**: `2026-12-09T2337-54a5f8`
+**Risk Grade**: L3
+**Report**: `.failsafe/governance/evidence/issue-723/OVERSIGHT-CORRECTION.md` (Content Hash = SHA256, LF-normalized)
+**Corrects**: gate files of session `2026-12-03T1651-b6fe26` that record human_oversight pass or veto (12 files)
+
+**Content Hash**: `b37c6e3c7488cd3cdce4470b9278338cb26b6b160712571da5791c129a944341`
+**Previous Hash**: `aa1ef67928be229392c69309d639cb165f4af1f41d778915921f293602c0e1fa`
+**Chain Hash (Merkle seal)**: `78cf0d8cdefc5e5195ac505c062de0e19263a2339ff3d4517581204d4737f8d4`
+
+**Decision**: Administrative correction under owner direction (Option B, chat, 2026-12-09). The twelve #723 audit and substantiate gate files of session 2026-12-03T1651-b6fe26 recorded the AI Judge verdict in ai_provenance.human_oversight (pass or veto) because frozen qor-logic 0.176.1 refuses absent for those phases. Each was an independent fresh-context AI adversarial Judge review; no human reviewed any of them. The verdicts stand (GATE TRIBUNAL #1131 VETO, #1133 VETO, #1135 PASS, #1140 PASS, #1144 VETO, #1146 PASS; SUBSTANTIATE #1137 VETO; SESSION SEAL #1138, #1142, #1148); only the oversight attribution is superseded. The gate files, reports and ledger entries #1131-#1150 stay byte-identical; the record lists each file's value, Git blob and SHA-256. From here on audit and substantiate gates of this lane record override with a note: no human review, owner direction to proceed. Receipt candidate d5dccdf4 stays excluded; not rejected, implemented or resolved. Branch-local entry on work/723-execbit; its number collides with main and #701 and is re-chained after #701 merges. No code, test or plan change.
+
+---
