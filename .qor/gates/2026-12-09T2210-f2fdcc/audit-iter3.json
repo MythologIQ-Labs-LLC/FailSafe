@@ -1,0 +1,20 @@
+{
+  "phase": "audit",
+  "session_id": "2026-12-09T2210-f2fdcc",
+  "ts": "2026-12-09T22:53:09Z",
+  "target": ".failsafe/governance/plans/plan-701-version-applicability-nested.md",
+  "verdict": "PASS",
+  "report_path": ".agent/staging/AUDIT_REPORT.md",
+  "risk_grade": "L2",
+  "findings_categories": [],
+  "target_content_hash": "fa0146f26b2bddcb598eb04b03a273e4db923e03d615dea4f27fc19592264667",
+  "reviews_remediate_gate": null,
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "pass",
+    "ts": "2026-12-09T22:53:09Z"
+  }
+}

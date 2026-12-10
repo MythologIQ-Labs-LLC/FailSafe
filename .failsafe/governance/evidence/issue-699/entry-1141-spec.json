@@ -1,0 +1,19 @@
+{
+ "number": 1141,
+ "title": "SESSION SEAL - plan-699-ssdf-governance-emit (iteration 5), merge of main 7312c2a9; sealed head 97fa2d4b",
+ "fields": {
+  "Timestamp": "2026-12-04T02:08:05Z",
+  "Phase": "SUBSTANTIATE",
+  "Author": "Judge",
+  "Session": "`2026-12-03T1705-beec03`",
+  "Risk Grade": "L2",
+  "Verdict": "PASS (Reality = Promise)",
+  "Target": "`.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 5, sha256 2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31; GATE TRIBUNAL PASS #1136; IMPLEMENT #1137; IMPLEMENTATION ADDENDUM #1138; IMPLEMENT (merge) #1140; plan Phase 3 step 5 (iii))",
+  "Sealed head": "97fa2d4bf2955def413cb1dcdfc255933c0f7c25 (pre-seal head; pinned base 7312c2a93910d472d11bf2719186cb75670e36c8)",
+  "Report": "`.failsafe/governance/evidence/issue-699/SUBSTANTIATE-merge.md` (Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-03T1705-beec03/substantiate-iter2.json` (singleton substantiate.json is identical; ai_provenance substantiate / claude)",
+  "SSDF Practices": "PS.2.1",
+  "Spec Corpus Hash": "none (no spec deltas declared)"
+ },
+ "body": "SESSION SEAL of the #699 SSDF emitter after the merge of main 7312c2a9 (#736, then #742), by a fresh-context independent Judge that authored none of the research, plan, audits, code, tests, merge, re-chain or implementation records. Merge 345e337a is a true merge (first parent 66396ba5, second 7312c2a9); replaying it with merge-tree conflicts only in six governance records, and the committed tree differs from the automatic merge only there plus LEDGER-RECHAIN.md and rechain699.py. Main's META_LEDGER and SHADOW_GENOME are exact byte prefixes. The Judge recomputed #1129-#1140 with chain_hash from main's #1128 seal: all links and chains match, the 11 re-chain rows equal LEDGER-RECHAIN.md, content hashes are unchanged and masked texts identical; Failure Entries #415-#418 carry 4 remapped Entry citations (+73), bare cross-lane numbers correctly untouched; status documents carry 26 remapped lane citations (23 GOVERNANCE_INDEX, 3 SYSTEM_STATE) and nothing from main was dropped (each dropped lane clause is verbatim in main's line). #699 source, tests, plan and mutation script are byte-identical to 66396ba5. Under LD16 at 97fa2d4b: 27/27 tests, none skipped (prefix tmp.FBZSu2KqlE); M1-M18 all killed by their named killers (prefix tmp.DpSeB51PlT). compile 0, citation-parity 0, test:node 1610 tests 0 fail 38 skipped. Step 7.4 used the emitter, because the frozen ssdf_tagger CLI rejects the governance class (negative control exit 2): python -I -X pycache_prefix with --expect-head 97fa2d4b --expect-base 7312c2a9 and the audited plan sha256 printed PS.2.1, equal to the independent Q1 recomputation with frozen compute_tags over the 86 files of 7312c2a9...97fa2d4b. Seal #973 does not apply; seal #1139 does not carry over. Boundary rule: added files 79 with 0 findings, every modified file at main's count (META_LEDGER 28, SHADOW_GENOME 5, SYSTEM_STATE 4), repository-wide 724 = main, rc 1 pre-existing. Identifier and path scan of the branch content and all 20 branch commit messages: 0. Intent lock VERIFIED; verify-ledger post-anchor clean; ledger-fork rc 0; governance-health 8/8; verdict_reconcile 0. origin/main still 7312c2a9. Not merged, released or tagged."
+}

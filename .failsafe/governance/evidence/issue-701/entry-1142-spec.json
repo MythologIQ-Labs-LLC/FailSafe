@@ -1,0 +1,14 @@
+{
+ "number": 1142,
+ "title": "RESEARCH BRIEF - #701 nested-manifest version applicability, fresh cycle from recovered implementations",
+ "fields": {
+  "Timestamp": "2026-12-09T22:10:00Z",
+  "Phase": "RESEARCH",
+  "Author": "Analyst",
+  "Session": "`2026-12-09T2210-f2fdcc`",
+  "Risk Grade": "L2",
+  "Report": "`docs/research-brief-701-nested-manifest-reconstruction-2026-12-09.md` (Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-09T2210-f2fdcc/research.json`"
+ },
+ "body": "Research for a fresh #701 cycle on branch fix/701-version-applicability-nested at protected main 17453f72, under the owner's Option B direction (issue #701 comment 7567270165): the recovered original seal commit 2dad165e and the later branch-local line 8b16b9a8 are reference inputs only. Their four tool files are blob-identical; only the README differs, and the later README drops the #699 section main carries, so it is not carried. Historical seal #984 and the later line's #1056-#1058 are custody history, not carried, and grant nothing. Frozen qor-logic 0.176.1 pins re-verified; governance_helpers imports no qor at module level and _compute_new imports qor only past the release classes. The defect reproduces on main (frozen validate FileNotFoundError pyproject.toml); 69 v* tags, highest v6.0.13, local tags equal remote, clone not shallow. Three defects reproduced on disposable fixtures: a dirty manifest under assume-unchanged or skip-worktree is accepted (git diff trusts index flags); a configured core.fsmonitor program runs during a read-only check; two change_class declarations give an order-dependent verdict. Constraint: system core.autocrlf=true leaves the manifest LF in the index and CRLF in the working tree, so the identity rule must accept the exact CRLF image without running git filters. The 29 recovered tests pass against the installed runtime; none covers the three defects. Branch-local numbering from #1142. Advisory only; delegation to /qor-plan. No source changed in this phase."
+}

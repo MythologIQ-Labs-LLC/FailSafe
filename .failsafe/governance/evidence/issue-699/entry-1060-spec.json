@@ -1,0 +1,16 @@
+{
+ "number": 1060,
+ "title": "GATE TRIBUNAL - plan-699-ssdf-governance-emit (iteration 3) VETO",
+ "fields": {
+  "Timestamp": "2026-12-03T17:48:58Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-03T1705-beec03`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-699-ssdf-governance-emit.md` (iteration 3, sha256 ada820574a9c447aa9b17ac2cfee5aac5af6b5cbc340bceb4e28358bb6f8e019, committed at 6c47a049; supersedes e72e3673; PLAN #1059)",
+  "Report": "`.failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter3.md` (Content Hash = SHA256, LF-normalized; copy at .agent/staging/AUDIT_REPORT.md)",
+  "Gate": "`.qor/gates/2026-12-03T1705-beec03/audit-iter3.json` (target_content_hash = plan sha256; singleton audit.json is identical)"
+ },
+ "body": "GATE TRIBUNAL VETO for the recovered #699 SSDF emitter plan iteration 3, by a fresh-context independent Judge (solo, codex-plugin shortfall emitted). V6 closed: if any lane lands first, #699 merges main, resolves the four merge-tree conflicts (README add/add with #701 counted as a source change) and re-runs implement and substantiate with a new pre-seal head, pinned base and Q1; the unchanged claim is deleted; lane facts reproduce (main ad94b9dd, #701 2879055c, #742 58a11e2d). V7 closed for the production path: _load_binding executes source bytes through _PinnedSource; the planted-bytecode test is non-vacuous on this host and kills M18. N2-N4 folded in; no guard growth beyond the two fixes; 27 tests, M1-M18. Unregistered binding module: functions, Refusal and get_type_hints work; pickle and dataclass fail, neither used. Ground, plan-text: V8 (infrastructure-mismatch) the claim that no bytecode cache is ever executed for the emitter, used to justify ignoring tools/governance/__pycache__, is false for the test harness: the test modules import the emitter, and an import executes a matching-header planted .pyc (reproduced: 0.176.1, then PLANTED, also with PYTHONDONTWRITEBYTECODE and -B; PYTHONPYCACHEPREFIX to an empty directory gives 0.176.1), so the in-process evidence, including the only killers of M8 and M9, can run against unreviewed bytecode hidden by the new ignore rule. Fix: scope the claim, and run tests and mutants with a fresh PYTHONPYCACHEPREFIX or load the emitter from source in tests. No plan or source edit, push or GitHub write by the Judge. Shadow Genome Failure Entry #385."
+}

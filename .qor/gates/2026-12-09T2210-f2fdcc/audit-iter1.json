@@ -1,0 +1,43 @@
+{
+  "phase": "audit",
+  "session_id": "2026-12-09T2210-f2fdcc",
+  "ts": "2026-12-09T22:24:25Z",
+  "target": ".failsafe/governance/plans/plan-701-version-applicability-nested.md",
+  "verdict": "VETO",
+  "report_path": ".agent/staging/AUDIT_REPORT.md",
+  "risk_grade": "L2",
+  "findings_categories": [
+    "specification-drift",
+    "test-failure"
+  ],
+  "target_content_hash": "dbce3550c3f07f4fb2a1de56036e1821bcda95e57c43b1d017cf2e373e4beb5d",
+  "violations": [
+    {
+      "id": "V1",
+      "category": "specification-drift",
+      "location": "plan boundaries.non_goals; Phase 2",
+      "description": "duplicate or non-root JSON version evades the single-match count; owner-rejected behaviour carried without decision"
+    },
+    {
+      "id": "V2",
+      "category": "test-failure",
+      "location": "Phase 2 test_class_and_plan_sha256_come_from_the_same_bytes",
+      "description": "as described the test passes on the carried double-read code"
+    },
+    {
+      "id": "V3",
+      "category": "test-failure",
+      "location": "Phase 2 test_crlf_image_of_an_lf_blob_is_accepted; DoD D4",
+      "description": "red claim false with make_repo fixtures under system core.autocrlf=true"
+    }
+  ],
+  "reviews_remediate_gate": null,
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "veto",
+    "ts": "2026-12-09T22:24:25Z"
+  }
+}

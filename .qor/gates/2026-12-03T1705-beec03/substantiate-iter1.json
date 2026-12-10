@@ -1,0 +1,38 @@
+{
+  "phase": "substantiate",
+  "session_id": "2026-12-03T1705-beec03",
+  "ts": "2026-12-03T20:05:59Z",
+  "verdict": "PASS",
+  "merkle_seal": "3f91525807be008ffaa093832b5d6910d1403966cedbc5b68295fdbbb2a1b943",
+  "content_hash": "c1cec0880a9c9cf2a166fceff8d422a81e30443b69aeb175f10c8e44a4866195",
+  "previous_hash": "5213a7fdfada07f88bab6d4ee96bc38bb72472ad4e803a37e6e04aea873a7b25",
+  "ledger_entry": 1066,
+  "iteration": 2,
+  "reality_check": {
+    "missing": [],
+    "unplanned": [],
+    "matches": 10
+  },
+  "intent_lock_state": "verified",
+  "boundary_scope": "structural",
+  "report_path": ".failsafe/governance/evidence/issue-699/SUBSTANTIATE.md",
+  "source_revision": "e4d514e409642811b22298eabb83ae4460eea65c",
+  "pinned_base": "ad94b9dd5ee299eb05659f19a678dacb918e5ea9",
+  "implementation_commits": [
+    "688a9417",
+    "b280bb01"
+  ],
+  "plan_sha256": "2a13853defebc1d6682e1bc09a85c820d35106d24801245097b661a00622ee31",
+  "ssdf_practices": "PS.2.1",
+  "ssdf_source": "tools/governance/ssdf_governance_emit.py (frozen ssdf_tagger CLI rejects governance); equals the Q1 recomputation",
+  "prior_substantiation": "VETO at 4b382a24 (not recorded as a gate; answered by IMPLEMENTATION ADDENDUM #1065)",
+  "sealed": true,
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "pass",
+    "ts": "2026-12-03T20:05:59Z"
+  }
+}

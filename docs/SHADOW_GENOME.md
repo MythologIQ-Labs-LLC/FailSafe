@@ -4907,8 +4907,163 @@ None by the Judge. Required: amend C7 step (iii) to the precedent's Shadow Genom
 
 ## Failure Entry #415
 
+**Date**: 2026-12-03T17:23:53Z
+**Verdict ID**: GATE TRIBUNAL plan-699-ssdf-governance-emit iteration 1 VETO (session 2026-12-03T1705-beec03; report .failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter1.md; ledger Entry #1130, branch-local)
+**Failure Mode**: specification-drift (unsatisfiable boundary-lint Definition of Done; admissible-state rule wider than its evidence and admitting the plan; two definitions of the seal head), coverage-gap (index flags hide modified tracked source from git status), infrastructure-mismatch (stale ledger-lane facts)
+
+### What Failed
+The plan recovered a sealed emitter exactly and added a source-binding guard for the owner's 2026-11-17 comment. Five things went wrong:
+- D3 requires 0 findings in every branch-changed file, but docs/META_LEDGER.md changes in every cycle and holds 26 pre-existing findings (V1).
+- The admissible prefixes .failsafe/governance/ and .qor/ admit an uncommitted plan edit, although the comment asks to pin plan identity, and the seal-commit evidence supports only evidence/issue-N/ and .qor/gates/<session>/ (V2).
+- skip-worktree and assume-unchanged entries make git status silent about modified tracked source, so the guard would pass (V3).
+- The ledger-lane facts were stale minutes after research: #742 ends at #1084, and the #701 branch already holds #1056 (V4).
+- Q1 recomputes at the sealed head, while Delivery names the pushed head, which includes a seal commit that adds RV.1.1 and RV.1.2 (V5).
+
+### Why It Failed
+- The evidence rule was written for added files and then generalised to "changed" files without checking which changed files already carry debt.
+- The admissible set was derived from the ignore rules and skill text, not from the paths actual seal commits touch.
+- git status was treated as a complete oracle of worktree state.
+- Volatile facts were copied from the research brief without re-checking at plan time.
+
+### Pattern to Avoid
+- When defining a zero-findings gate over changed files, separate added files (zero) from modified files (count unchanged against the base).
+- Derive an admissible-state allow-list from observed seal commits, and never admit the plan or source being bound.
+- When git status is the source-binding oracle, account for index flags (git ls-files -v) or declare them trusted.
+- Re-check competing-lane ledger tails at plan time and name every lane.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend Phase 2, Phase 3, D1, D3, Q1 and Delivery 6 for V1-V5, write a new plan gate, then re-run /qor-audit as iteration 2.
+
+---
+
+## Failure Entry #416
+
+**Date**: 2026-12-03T17:36:18Z
+**Verdict ID**: GATE TRIBUNAL plan-699-ssdf-governance-emit iteration 2 VETO (session 2026-12-03T1705-beec03; report .failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter2.md; ledger Entry #1131, branch-local)
+**Failure Mode**: specification-drift (the re-chain is described as ledger-only, but merging main breaks the pushed-head path rule and collides with another lane's source file), owasp-violation A08 (the guard module is loaded through a bytecode cache that the plan's own ignore rule hides)
+
+### What Failed
+Iteration 2 closed all five iteration 1 grounds. Its new additions introduced two defects:
+- Phase 3 says a re-chain touches only admissible records and leaves the pre-seal head and line unchanged. Merging main adds other lanes' paths to the two-dot pre-seal..pushed diff. #701 also adds a different tools/governance/README.md, which conflicts on merge (V6).
+- The binding module is loaded with spec_from_file_location. That runs a matching-header .pyc from __pycache__ even under python -I, and the planned .gitignore line makes such a plant invisible to the pending-state guard (V7).
+
+### Why It Failed
+- The pushed-head rule was written for the simple case (the seal commit on top) and then reused for the merge case without diffing a real merge.
+- "Load by file location" was checked against sys.path hijacking only, not against the import system's bytecode cache.
+- Nobody tested whether the ignore rule added for hygiene interacts with the guard's own blind spot (ignored files).
+
+### Pattern to Avoid
+- Never compare trees across a merge of main with a two-dot diff. Compare each side's three-dot change set against its own base.
+- Before planning a re-chain, run git merge-tree against every competing lane and list the non-ledger conflicts.
+- When integrity matters, load sibling code from source bytes through a source-only loader. Never let importlib read __pycache__.
+- When adding an ignore rule, check whether it hides anything a guard relies on seeing.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend Phase 3 steps 1, 4 and 5 and the pushed-head definition (V6), and the Phase 2 loader, its test, a mutant and LD15 (V7). Then re-run /qor-audit as iteration 3.
+
+---
+
+## Failure Entry #417
+
+**Date**: 2026-12-03T17:48:58Z
+**Verdict ID**: GATE TRIBUNAL plan-699-ssdf-governance-emit iteration 3 VETO (session 2026-12-03T1705-beec03; report .failsafe/governance/evidence/issue-699/AUDIT-PLAN-699-recovered-iter3.md; ledger Entry #1133, branch-local)
+**Failure Mode**: infrastructure-mismatch (an absolute "bytecode is never executed" claim that holds for the script path but not for the test harness's imports, used as the safety basis for ignoring __pycache__)
+
+### What Failed
+The V7 fix moved the binding module to source-byte loading and correctly noted that a script is compiled from source. It then generalised to "the bytecode cache is never executed for the emitter", and used that claim to justify gitignoring tools/governance/__pycache__. But the test modules import the emitter by name. An import executes a matching-header planted .pyc, even with PYTHONDONTWRITEBYTECODE or -B. So the in-process test evidence, including the only killers of M8 and M9, could run against unreviewed bytecode that the new ignore rule hides (V8).
+
+### Why It Failed
+- The fix was verified for the production invocation only, not for every way the code is loaded when its evidence is produced.
+- "-B" was assumed to cover cache reads. It only stops writes.
+
+### Pattern to Avoid
+- When claiming code is never loaded from bytecode, enumerate every loader path: script run, import by tests, runpy, and the mutation harness.
+- To produce test evidence free of the bytecode cache, set PYTHONPYCACHEPREFIX to a fresh empty directory, or load from source bytes. Neither -B nor PYTHONDONTWRITEBYTECODE prevents cache reads.
+- Do not justify an ignore rule with a claim stronger than what was tested.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: scope the LD15, boundaries and .gitignore claims, and run every test and mutation command with a fresh PYTHONPYCACHEPREFIX (or load the emitter from source in tests). Then re-run /qor-audit as iteration 4.
+
+---
+
+## Failure Entry #418
+
+**Date**: 2026-12-03T19:41:25Z
+**Verdict ID**: SUBSTANTIATE plan-699-ssdf-governance-emit iteration 5 VETO at pre-seal head 4b382a24 (session 2026-12-03T1705-beec03; independent Judge, nothing written by the Judge; recorded by the Specialist with the IMPLEMENTATION ADDENDUM, ledger Entry #1138, branch-local)
+**Failure Mode**: plan-reality drift, undisclosed (an audit-closed code form was not carried into the implementation, and the implementation record did not disclose the difference)
+
+### What Failed
+Plan iteration 5 (Phase 2, argument validation) and audit iteration 3 note N3 require the U+0662 test value to be written as a backslash-u escape so that tools/governance/test_ssdf_governance_emit_state.py stays ASCII. The implemented module held the literal UTF-8 character instead. The 27 tests, the mutation map and every other check passed, so nothing behavioural caught it, and IMPLEMENTATION.md listed six deviations but not this one.
+
+### Why It Failed
+- The escape was intended in the authored source, but the file as written held the decoded character. No byte-level check of the written file was run.
+- The implement pass checked behaviour, budgets and mutants. It did not re-read the audit reports' closed notes for code-form obligations (encoding, loader choice, naming) and check each one against the written bytes.
+- The deviation list was built from behaviour differences only, so a form difference had no place in it.
+
+### Pattern to Avoid
+- At implement time, turn every audit-closed code-form obligation into a mechanical check of the committed bytes (for ASCII-only: a grep for any byte above 0x7F in each file), and record the result.
+- Run that check on the committed blob, not on the editor's view of the file. Tools can decode escapes on write.
+- Count a form difference from the plan as a deviation even when behaviour is identical.
+
+### Remediation Attempted
+Commit b280bb01 writes the value as a backslash-u0662 escape followed by P.SESSION[1:] (runtime value unchanged); all five #699 Python files have no non-ASCII byte. Both test modules (27/27) and the M1-M18 mutation check were re-run under LD16 at b280bb01. IMPLEMENTATION-addendum.md records the new blob and digest and the corrected deviation list. The cycle returns to /qor-substantiate with a new pre-seal head.
+
+---
+
+## Failure Entry #419
+
+**Date**: 2026-12-09T22:24:38Z
+**Verdict ID**: GATE TRIBUNAL plan-701-version-applicability-nested iteration 1 VETO (session 2026-12-09T2210-f2fdcc; report .failsafe/governance/evidence/issue-701/AUDIT-PLAN-iter1.md; ledger Entry #1144, branch-local)
+**Failure Mode**: specification-drift and test-failure (an owner-rejected behaviour was carried without a decision, and two red-first claims do not hold as specified)
+
+### What Failed
+The plan carries the recovered #701 checker and corrects three reproduced defects. The corrections are sound, but three problems remain:
+- An item the owner listed as "NOT accepted behavior for the successor" is carried silently: a duplicate or non-root JSON "version" evades the single-match count (V1).
+- The same-bytes test counts only Path.read_bytes calls. It passes on the carried code, which also reads the plan through read_text (V2).
+- The CRLF red claim assumes the checker's git sees core.autocrlf=false. The named fixtures set that only on their own commands, while the host's system config is true (V3).
+
+### Why It Failed
+- Research checked the recovered code against the issue body only. It did not check the owner's later negative-evidence list item by item.
+- The red claims were reasoned from the code, not run against the carried commit on the qualification host.
+
+### Pattern to Avoid
+- When an owner comment lists behaviours the successor must not keep, map each one to a refusal, a test, or an explicit non-goal that cites an owner disposition.
+- Before declaring a test red-first, run it against the pre-fix commit on the host that will qualify the work. Check that the assertion observes the defect itself, not a proxy the defect also satisfies.
+- For tests that depend on git configuration, set the configuration in the repository. Per-command -c flags do not reach a subprocess under test.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V1, V2 and V3, then re-run /qor-audit as iteration 2.
+
+---
+
+## Failure Entry #420
+
+**Date**: 2026-12-09T22:40:32Z
+**Verdict ID**: GATE TRIBUNAL plan-701-version-applicability-nested iteration 2 VETO (session 2026-12-09T2210-f2fdcc; report .failsafe/governance/evidence/issue-701/AUDIT-PLAN-iter2.md; ledger Entry #1146, branch-local)
+**Failure Mode**: test-failure and specification-drift (the red-first counts and D4 were not reproduced against the carried commit, and the new LD9 refusal contract can end in a traceback and exit 1)
+
+### What Failed
+Iteration 2 closed all three #1144 grounds; the Judge reproduced each red result on the carried 2dad165e code. Two new problems:
+- The red-first evidence is false as written (V1). Only 11 tests carry a red mark, but the plan says 12. The linked-ancestor test is red on behaviour, not wording: the carried git diff follows a junction to identical bytes and accepts it (exit 0). The CR-holding test passes on the carried code. At most 12 new tests fail on the Phase 1 commit, but D4 requires 13.
+- LD9 refuses only when the text does not parse or the version is absent or not a string (V2). A JSON array root, a TOML array of tables, or a non-table project value passes the single-match rule. A draft that follows the LD9 text and passes all 43 planned tests tracebacks on these with exit 1, the "computed, not ok" exit code.
+
+### Why It Failed
+- The red counts were tallied by hand, not taken from a run of the drafted tests against the carried commit.
+- The refusal list for the new parser enumerated the value-level failures (absent, wrong type), not the container-level ones (wrong root or table type).
+
+### Pattern to Avoid
+- Take red-first counts and DoD numbers from the output of the planned tests run against the pre-fix commit on the qualification host, not from the plan's own marks.
+- When a refusal contract parses untrusted structured data, enumerate the failure at every level the code dereferences (root, table, value), and give each one an exit-2 refusal and a test.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V1 and V2, then re-run /qor-audit as iteration 3.
+
+---
+
+## Failure Entry #421
+
 **Date**: 2026-12-03T16:54:23Z
-**Verdict ID**: RESEARCH research-brief-723-publication-scope (session 2026-12-03T1651-b6fe26; brief docs/research-brief-723-publication-scope-2026-12-03.md; ledger Entry #1129, branch-local #976)
+**Verdict ID**: RESEARCH research-brief-723-publication-scope (session 2026-12-03T1651-b6fe26; brief docs/research-brief-723-publication-scope-2026-12-03.md; ledger Entry #1153, branch-local #976)
 **Failure Mode**: consent scope narrower than publication scope (approval binds the last commit; a branch-name push publishes the branch)
 
 ### What Failed
@@ -4927,10 +5082,10 @@ Draft PR #723 governed commit at 1ce100c4. Exact-file consent, staged-index owne
 ### Remediation Attempted
 Native plan for PR #723 (exact-base, immutable-SHA, create-only publication guard inside commitPushOpenPr), pending /qor-audit.
 
-## Failure Entry #416
+## Failure Entry #422
 
 **Date**: 2026-12-03T17:14:16Z
-**Verdict ID**: AUDIT plan-723-publication-scope iteration 1 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter1.md; ledger Entry #1131, branch-local #978)
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 1 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter1.md; ledger Entry #1155, branch-local #978)
 **Failure Mode**: COMPLEXITY_VIOLATION and unprovable evidence claims in a sound L3 design (test-failure, coverage-gap, infrastructure-mismatch, razor-overage)
 
 ### What Failed
@@ -4951,10 +5106,10 @@ The L3 plan for the #723 exact-base, immutable-SHA, create-only publication guar
 ### Remediation Attempted
 None by the Judge (no plan or source edits). Required: amend the plan for V1-V4 and re-run /qor-audit.
 
-## Failure Entry #417
+## Failure Entry #423
 
 **Date**: 2026-12-03T17:27:11Z
-**Verdict ID**: AUDIT plan-723-publication-scope iteration 2 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter2.md; ledger Entry #1133, branch-local #980)
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 2 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter2.md; ledger Entry #1157, branch-local #980)
 **Failure Mode**: SECURITY_STUB risk by test seam, and an allowlist that strips unvalidated values (coverage-gap)
 
 ### What Failed
@@ -4972,10 +5127,10 @@ Iteration 2 of the #723 publication-scope plan. It closed every iteration-1 grou
 ### Remediation Attempted
 None by the Judge (no plan or source edits). Required: amend the plan for V1-V2 and re-run /qor-audit.
 
-## Failure Entry #418
+## Failure Entry #424
 
 **Date**: 2026-12-03T19:50:10Z
-**Verdict ID**: SUBSTANTIATE plan-723-publication-scope iteration 3 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/SEAL-VETO.md; ledger Entry #1137)
+**Verdict ID**: SUBSTANTIATE plan-723-publication-scope iteration 3 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/SEAL-VETO.md; ledger Entry #1161)
 **Failure Mode**: GHOST_PATH (publication-boundary claim asserted without the measurement it names): raw test-runner logs committed as evidence carry absolute local paths, and the boundary result was reported from a truncated lint listing
 
 ### What Failed
@@ -4992,14 +5147,14 @@ The session seal for #723 (draft PR #723). The code, tests, chain and merge all 
 ### Remediation Attempted
 None by the Judge (records only). Required: redact the four lines in the unpushed history, correct the boundary claim, then re-run /qor-substantiate.
 
-## Failure Entry #419
+## Failure Entry #425
 
 **Date**: 2026-12-03T23:48:37Z
-**Verdict ID**: PLAN plan-723-publication-scope iteration 5 correction of record (session 2026-12-03T1651-b6fe26; Codex review comment 4793033550 on d7877bbc; ledger Entry #1143)
+**Verdict ID**: PLAN plan-723-publication-scope iteration 5 correction of record (session 2026-12-03T1651-b6fe26; Codex review comment 4793033550 on d7877bbc; ledger Entry #1167)
 **Failure Mode**: SECURITY_GAP (a pre-consent invocation dispositioned "keep" from a probe that tested only the hazard in focus)
 
 ### What Failed
-Plan iteration 4 swept every pre-consent Git invocation for submodule entry and dispositioned the Windows cached-mode lookup `ls-files --stage -z -- :(literal)<path>` (governedCommitSelection.ts:216) as "index read; keep". Audit #1140 accepted the table. The lookup carries no `-c core.fsmonitor=false`, and on Git 2.55 Windows it runs a configured fsmonitor hook twice before consent (plan-iter5 probe row 07; compiled unit probe). Codex found it on the sealed head d7877bbc.
+Plan iteration 4 swept every pre-consent Git invocation for submodule entry and dispositioned the Windows cached-mode lookup `ls-files --stage -z -- :(literal)<path>` (governedCommitSelection.ts:216) as "index read; keep". Audit #1164 accepted the table. The lookup carries no `-c core.fsmonitor=false`, and on Git 2.55 Windows it runs a configured fsmonitor hook twice before consent (plan-iter5 probe row 07; compiled unit probe). Codex found it on the sealed head d7877bbc.
 
 ### Why It Failed
 - The sweep asked one question (does this command enter a submodule?) and recorded the answer as a general safety disposition.
@@ -5014,10 +5169,10 @@ Plan iteration 4 swept every pre-consent Git invocation for submodule entry and 
 ### Remediation Attempted
 Plan iteration 5: LD15 (guard on the lookup, allowlist requires the fsmonitor pair on status and ls-files), M1 red on d7877bbc, full re-verified invocation table with marker hooks and trace counts.
 
-## Failure Entry #420
+## Failure Entry #426
 
 **Date**: 2026-12-04T00:00:07Z
-**Verdict ID**: AUDIT plan-723-publication-scope iteration 5 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter5.md; ledger Entry #1144, branch-local)
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 5 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter5.md; ledger Entry #1168, branch-local)
 **Failure Mode**: SPECIFICATION_DRIFT (a platform-gated rule claimed to be Git's own rule on every setting; specification-drift, coverage-gap)
 
 ### What Failed

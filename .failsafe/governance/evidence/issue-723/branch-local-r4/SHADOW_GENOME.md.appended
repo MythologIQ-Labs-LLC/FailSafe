@@ -1,0 +1,129 @@
+
+## Failure Entry #415
+
+**Date**: 2026-12-03T16:54:23Z
+**Verdict ID**: RESEARCH research-brief-723-publication-scope (session 2026-12-03T1651-b6fe26; brief docs/research-brief-723-publication-scope-2026-12-03.md; ledger Entry #1129, branch-local #976)
+**Failure Mode**: consent scope narrower than publication scope (approval binds the last commit; a branch-name push publishes the branch)
+
+### What Failed
+Draft PR #723 governed commit at 1ce100c4. Exact-file consent, staged-index ownership and #716 commit binding all held, yet `git push -u origin <branch>` published paths the operator never approved: an existing branch was reused on checkout fallback, and a fresh branch inherited unpublished local commits from HEAD. Reported by the owner on 2026-11-25 and reproduced on Git 2.55.0.windows.3 against a local bare remote.
+
+### Why It Failed
+- Every check bound the new commit to the HEAD read just before it, never that HEAD to the destination base.
+- The push named a mutable branch, not the immutable approved commit, and inherited push config (follow tags, submodule recursion).
+- The prompt named files and destination but not the base ref, base SHA or branch, so the operator could not see the published diff.
+
+### Pattern to Avoid
+- Bind consent to what leaves the machine: the base-relative published diff and the exact object pushed, not only the last local change.
+- Push an immutable SHA to a create-only ref; never push a branch name after a commit-level check.
+- A local remote-tracking ref is a claim, not proof of the remote; verify it against the remote after consent, before push and before the PR.
+
+### Remediation Attempted
+Native plan for PR #723 (exact-base, immutable-SHA, create-only publication guard inside commitPushOpenPr), pending /qor-audit.
+
+## Failure Entry #416
+
+**Date**: 2026-12-03T17:14:16Z
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 1 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter1.md; ledger Entry #1131, branch-local #978)
+**Failure Mode**: COMPLEXITY_VIOLATION and unprovable evidence claims in a sound L3 design (test-failure, coverage-gap, infrastructure-mismatch, razor-overage)
+
+### What Failed
+The L3 plan for the #723 exact-base, immutable-SHA, create-only publication guard. The guard itself held under the Judge's real-Git attack matrix; the plan text did not.
+
+### Why It Failed
+- A red-first deliverable named "a stub returning ok: true" without defining it; under any reading at least one case (G8 zero tags, G14 positive control) contradicts the claim, so the implement report could not state it truthfully.
+- The no-egress-before-consent test was a denylist (fetch, ls-remote, push); network-capable commands outside it (remote show, remote set-head --auto, fetch-pack) would pass.
+- Affected Files was enumerated from tests that fake push, missing a test that asserts the prompt text and FX1003 contract anchors on moved lines; the reconciliation claim was measured before the cycle's own record commits created merge conflicts.
+- The Razor disclosure covered the headline file and function but not a second modified over-limit function or test-file sizes.
+
+### Pattern to Avoid
+- Define every red-first baseline concretely (per export, with expected red/green per case) and make each negative test also assert the positive effect it depends on.
+- Prove "nothing before consent" with an allowlist of permitted commands, not a denylist of known egress commands.
+- Enumerate affected files by every consumer of the changed behaviour (prompt text, contract anchors, direct callers), not by one mechanism; re-measure merge cleanliness at the head that will actually be merged.
+- Measure and disclose every changed function and every created or grown file against Section 4, not only the largest.
+
+### Remediation Attempted
+None by the Judge (no plan or source edits). Required: amend the plan for V1-V4 and re-run /qor-audit.
+
+## Failure Entry #417
+
+**Date**: 2026-12-03T17:27:11Z
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 2 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter2.md; ledger Entry #1133, branch-local #980)
+**Failure Mode**: SECURITY_STUB risk by test seam, and an allowlist that strips unvalidated values (coverage-gap)
+
+### What Failed
+Iteration 2 of the #723 publication-scope plan. It closed every iteration-1 ground, but the remediation itself introduced two unproven boundaries.
+
+### Why It Failed
+- To make a red baseline runnable, the plan added an environment switch that swaps the L3 guard for the old branch-name push. It placed the switch in a test fixture, but stated no prohibition and no check that production code or the shipped bundle never reads it.
+- The no-egress allowlist normalised argv by stripping whole option families (-c core.fsmonitor=*, -c filter.<d>.*=*) instead of their exact safe values, so the normaliser could hide the very program execution the pre-consent options exist to suppress.
+
+### Pattern to Avoid
+- Any seam that can disable or replace a security guard must come with a stated scope (test-only paths) and a test that scans production source and the packaged artifact for it.
+- An allowlist normaliser may only strip exact, known-safe tokens. Stripping a key with any value turns the allowlist back into a denylist for that key.
+- When a remediation adds mechanism (switches, matchers), audit the mechanism against the same boundary it was added to prove.
+
+### Remediation Attempted
+None by the Judge (no plan or source edits). Required: amend the plan for V1-V2 and re-run /qor-audit.
+
+## Failure Entry #418
+
+**Date**: 2026-12-03T19:50:10Z
+**Verdict ID**: SUBSTANTIATE plan-723-publication-scope iteration 3 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/SEAL-VETO.md; ledger Entry #1137)
+**Failure Mode**: GHOST_PATH (publication-boundary claim asserted without the measurement it names): raw test-runner logs committed as evidence carry absolute local paths, and the boundary result was reported from a truncated lint listing
+
+### What Failed
+The session seal for #723 (draft PR #723). The code, tests, chain and merge all verified, but unpushed commit 11a57587 adds a red-run log whose Node stack frames name the implementer's absolute local worktree path (four lines). The record's boundary claim (added files 0 findings, repo-wide 698) did not match the measured 733 versus main's 698.
+
+### Why It Failed
+- Red/green evidence was captured by redirecting raw `node --test` and Mocha output into committed files; stack traces embed absolute paths.
+- `publication_boundary_lint` prints only the first 200 findings, so a listing-based comparison of HEAD and main can show no new findings while the totals differ.
+
+### Pattern to Avoid
+- Before committing captured test output, rewrite absolute paths to repository-relative ones (or capture with a reporter that omits stacks) and scan the added lines of `HEAD --not --remotes`.
+- Compare boundary findings by total and by file through `collect_findings`, never from the 200-line CLI listing.
+
+### Remediation Attempted
+None by the Judge (records only). Required: redact the four lines in the unpushed history, correct the boundary claim, then re-run /qor-substantiate.
+
+## Failure Entry #419
+
+**Date**: 2026-12-03T23:48:37Z
+**Verdict ID**: PLAN plan-723-publication-scope iteration 5 correction of record (session 2026-12-03T1651-b6fe26; Codex review comment 4793033550 on d7877bbc; ledger Entry #1143)
+**Failure Mode**: SECURITY_GAP (a pre-consent invocation dispositioned "keep" from a probe that tested only the hazard in focus)
+
+### What Failed
+Plan iteration 4 swept every pre-consent Git invocation for submodule entry and dispositioned the Windows cached-mode lookup `ls-files --stage -z -- :(literal)<path>` (governedCommitSelection.ts:216) as "index read; keep". Audit #1140 accepted the table. The lookup carries no `-c core.fsmonitor=false`, and on Git 2.55 Windows it runs a configured fsmonitor hook twice before consent (plan-iter5 probe row 07; compiled unit probe). Codex found it on the sealed head d7877bbc.
+
+### Why It Failed
+- The sweep asked one question (does this command enter a submodule?) and recorded the answer as a general safety disposition.
+- "Index read" was treated as inert, but loading the index with `core.fsmonitor` configured invokes the hook.
+- The only fsmonitor regression returned early on win32, and the POSIX path never runs this lookup, so no test ever executed it with a hook configured. The F2 allowlist checked only that any `-c` values were harmless, not that index readers carried the fsmonitor pair.
+
+### Pattern to Avoid
+- A pre-consent sweep probes every invocation against every program-running path (fsmonitor, filters, hooks via core.hooksPath, pager, external diff), with a live control, and counts child processes with GIT_TRACE.
+- Platform-gated code paths need a regression that executes them on some host; a test that returns early on the only platform where the path runs is no coverage.
+- An allowlist for pre-consent commands requires the protective options on index readers; it does not merely tolerate them.
+
+### Remediation Attempted
+Plan iteration 5: LD15 (guard on the lookup, allowlist requires the fsmonitor pair on status and ls-files), M1 red on d7877bbc, full re-verified invocation table with marker hooks and trace counts.
+
+## Failure Entry #420
+
+**Date**: 2026-12-04T00:00:07Z
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 5 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter5.md; ledger Entry #1144, branch-local)
+**Failure Mode**: SPECIFICATION_DRIFT (a platform-gated rule claimed to be Git's own rule on every setting; specification-drift, coverage-gap)
+
+### What Failed
+Plan iteration 5 LD16 answers Codex 4793033569 (approved mode differs from the staged mode under core.filemode=false) by using the cached index mode when Git reports filemode false, but keeps the cached mode unconditionally on win32. Git for Windows with core.filemode true or unset stages the stat mode, which never carries an executable bit, so a content edit of a tracked 100755 file is approved 100755, staged 100644 and refused after checkout -b and git add. The plan's claims "This is Git's own rule", "LD16 removes the reported false trigger" and DoD D1 "every core.filemode setting" are false on the primary host.
+
+### Why It Failed
+- The fix was derived from the reported POSIX case and the pre-existing win32 branch was declared "unchanged" without measuring what Git for Windows stages for each filemode value.
+- Every planned test fixed core.filemode=false on Windows (M2) or skipped win32 (M3), so no test could observe the win32 filemode=true path.
+
+### Pattern to Avoid
+- A rule that claims to mirror Git's behavior is measured against Git for every input value on every supported platform (matrix of config values x platform), not only on the reported case.
+- Platform-specific branches kept "unchanged" in a fix for the same class of bug are re-examined against the fix's invariant.
+
+### Remediation Attempted
+None by the Judge (records only). Required: plan iteration 6 applies LD16 on every platform (false -> cached index mode; true/unset -> observed bit, 100644 on win32), adds a native win32 M4 (filemode=true, approved and committed 100644, red on d7877bbc), runs M3 natively, updates F2, probe row 13, the limitation and D1; then re-run /qor-audit.
