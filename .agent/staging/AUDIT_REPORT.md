@@ -2,230 +2,208 @@
 
 **Date**: 2026-12-10
 **Phase**: GATE (/qor-audit, Qor-logic 0.176.1), re-audit of a post-seal amendment
-**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 9, sha256 ab52431c1e88bacb39a2e24d7aff83e62a5e4bee0fb5b9da2747dfde806d1782, verified on the committed blob; supersedes iteration 8 74dd17d4..., preserved in Git at 94dc47be). Judged as the whole of iterations 8 and 9: LD19, Phase 7, E1-E3, the residual and the baseline corrections.
-**Branch / head**: local `work/723-execbit` at b16f9f41 (plan commit); parent eb173cb7 (audit #1179 VETO)
-**Session**: `2026-12-10T0440-c9c1ea` (plan #1180, chained from GATE #1179)
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 10, sha256 d42f08c02c4a0e7eca21616d81d698ad2c6cac4a5b7e688a58b85efda0be489e, verified on the LF-normalized committed blob; supersedes iteration 9 ab52431c..., preserved in Git at b16f9f41). Judged as the whole of iterations 8-10: LD19, Phase 7, E1-E3, the residual, the baseline corrections and the label and D2 amendments.
+**Branch / head**: local `work/723-execbit` at 2a4ced4f (plan commit); parent e7199ac5 (audit #1181 VETO)
+**Session**: `2026-12-10T0440-c9c1ea` (plan #1182, chained from GATE #1181)
 **Risk Grade**: L3
-**Mode**: solo, by an independent fresh-context Judge that wrote neither the plan nor audit #1179. `audit_risk_score` requires Option B (high-citation-surface); this fresh-context audit is that independent review. No Codex plugin or external reviewer is configured.
+**Mode**: solo, by an independent fresh-context Judge that wrote neither the plan nor audits #1179 and #1181. `audit_risk_score` requires Option B (high-citation-surface); this fresh-context audit is that independent review. No Codex plugin or external reviewer is configured.
 
-## Verdict: VETO
+## Verdict: PASS
 
 ### Summary
 
-The two grounds of #1179 are closed on substance:
+All three grounds of #1181 are closed on substance, and the #1179 grounds stay closed:
 
-- **#1179 V1 (equivalence)** is answered. E1 binds the result to the owner-tested candidate blobs, and every #1179 mutant changes those bytes. The Judge prototyped E2 on the blobs and reproduced the plan's numbers exactly. The Judge's own normalized moved-line diff shows no condition, literal, argv or ordering change.
-- **#1179 V2 (baseline)** is answered. The baseline is now stated separately for each finding, with correct values.
+- **#1181 V1 (label half-applied)**: both places where `3838517d` writes `unadmitted` now change, with exact before and after text. The Judge's trial reproduces the result: after the change, `grep -c unadmitted` returns 0 on both files.
+- **#1181 V2 (D2)**: D2 now names exactly the two label changes. In the Judge's trial, the docs differ from `3838517d` by exactly those two labels plus the two stated `M1-M6` restorations.
+- **#1181 V3 (E2 unbounded)**: E2c pins the SHA-256 of the complete normalized moved-code diff. The committed script reproduces the pinned hash, passes on `87c18f73` and on a trial implementation, and detects 8/8 plan mutants and 7/9 Judge mutants. Both Judge mutants it misses are caught by E1.
 
-The records hold, and d5dccdf4 remains correctly excluded.
+No new defect is a ground. Four non-blocking notes are recorded for the implement and seal Judges.
 
-The iteration-9 text nevertheless introduces three new plan-text defects:
-
-- **V1**: the N1 fix is half-applied, and the plan requires a stale "unadmitted" label to remain in the architecture contract.
-- **V2**: deliverable D2 contradicts the new FX885 label change.
-- **V3**: E2's line-diff acceptance criterion, read as written, would stop a correct implementation.
-
-None of these is a code defect. Each needs a plan-text amendment of a line or two.
-
-## Diff scope (eb173cb7..b16f9f41)
+## Diff scope (e7199ac5..2a4ced4f)
 
 Files changed:
-- the plan (34 lines changed);
-- `.failsafe/governance/evidence/issue-723/plan-iter9-gate.py` and `entry-1180-spec.json` (new);
-- `plan-iter2.json` and `plan-iter2.provenance` (new), with `plan.json` and `plan.provenance` updated to match;
+- the plan (33 lines changed);
+- `razor8-equivalence.py`, `plan-iter10-gate.py` and `entry-1182-spec.json` (new);
+- `plan-iter3.json` and `plan-iter3.provenance` (new), with `plan.json` and `plan.provenance` updated to match;
 - GOVERNANCE_INDEX (one Last Reviewed line);
-- META_LEDGER (#1180).
+- META_LEDGER (#1182).
 
-No source, test, contract or workflow file is touched.
+No source, test, contract or workflow file is touched. The added lines contain no drive path, user-profile path or e-mail address.
 
-Plan hunks (from `git diff 94dc47be b16f9f41`):
+Plan hunks (from `git diff b16f9f41 2a4ced4f`):
 - iteration header;
-- the per-finding baseline correction;
-- the LD19 V1 paragraph;
-- Phase 7 Affected Files (FX885 label and the evidence script);
-- a new "Equivalence proof" subsection with E1-E3 and the residual;
-- the Unit Tests heading and lead;
-- Simplification items 4 and 7;
-- the Razor correction row;
-- the #1179 note dispositions;
-- D4.
+- Phase 7 Affected Files: the two-location label change and the evidence script committed now;
+- E2, rewritten as E2a, E2b and E2c with the pinned hash, the list of allowed kinds and the `--rev` behaviour;
+- E3, now eight in-memory mutants;
+- the residual, now stating the limits of E2;
+- the #1179 N1 disposition corrected;
+- new #1181 dispositions;
+- D2 and D4.
 
 LD1-LD18 and Phases 1-6 are unchanged.
 
-## 1. Did #1179 V1, V2 and N1 get answered?
+## 1. Did #1181 V1-V3 and its notes get answered?
 
-| #1179 item | Answer in iteration 9 | Judge assessment |
+| #1181 item | Answer in iteration 10 | Judge assessment (measured) |
 |---|---|---|
-| V1 (a) non-vacuous native proof | E1 blob identity (32c8deaf, bf62daf5); E2 literal multiset and ordered argv and refusal comparison plus a normalized line diff; E3 self-test | Substantive. Adopts the remedy #1179 offered (blob identity plus a recorded normalized diff). See section 2. |
-| V1 (b) claims restated | LD19 V1 paragraph, Simplification items 4 and 7 and D4 now name E1-E3; the suites are "regression guard only", and identity is "necessary but not sufficient" | Done. LD19's sentence "No refusal text, Git argv, call order or result changes" is now backed by E1 plus the reviewed diff. |
-| V1 (c) residual | "Residual (disclosed)" paragraph; E3's undetected-class clause | Honest (section 3). |
-| V2 | The correction and the Razor row state the file finding as introduced (main 209, within 250) and the function finding as pre-existing on main (58, nesting 1, already over 40) and grown to 171 (nesting 4) | Correct. Values match #1179's measurements and the Judge's TypeScript-AST run on the result blobs (188/27/2; 189/35/2). |
-| N1 | The FX885 label changes. "No other docs text changes" | **Half-applied** (V1 below). |
-| N2 | `npm test` and full `test:node` at implement (CI Commands) | Acceptable for a plan. |
+| V1 | Both label sites change. Exact before and after text is given for FX885 and for the contract's `governedCommitStaging.ts` bullet. `grep -c unadmitted` returns 0 on both files after implement. | **Closed.** See section 2. |
+| V2 | D2 allows `87c18f73` in production (E1). In docs it allows `3838517d` with the two conflict resolutions and exactly the two label changes, nothing else. | **Closed.** See section 2. |
+| V3 | The script is committed now. E2c pins the diff SHA-256 `ef2edcef...819c`, and the allowed kinds are listed. | **Closed.** See section 3. The listed kinds omit one pair of lines (note N1). The hash, not the prose, is the acceptance test. |
+| Note on E2 scope | The residual now says E2a and E2b do not check conditions, that E2c binds conditions and regex literals, and that whitespace-only and comment-only changes are covered by E1 alone. | Adopted. The residual is slightly incomplete (note N2). |
+| Note on ledger ordering | Recorded in the plan; #1182 is timestamped from the clock. | Adopted. #1182 05:18:22Z is later than #1181 05:12:37Z. |
 
-## 2. E1-E3 feasibility and fail-capability (Judge-prototyped on the blobs)
+## 2. Label sites and D2 (Judge-measured)
 
-**Inputs**: the Judge extracted d494940f (pre-image), 32c8deaf and bf62daf5 into scratch, then wrote an independent E2 prototype:
-- a difflib line diff of the pre-image against the result `governedCommit.ts` gives the removed and added lines; all of `governedCommitStaging.ts` counts as added;
-- string and template literals are compared as multisets, ignoring comment lines;
-- `git([...])` argv arrays and `warning:` refusal values are compared as ordered sequences, with the staging helpers concatenated in file order.
+`git show 3838517d | grep '^+.*unadmitted'` returns exactly two lines:
+- diff line 16, the FX885 row: `extension/governedCommitStaging.ts (index, scope and manifest verification; unadmitted #723 staging refactor)`;
+- diff line 28, the contract bullet: `` `FailSafe/extension/src/extension/governedCommitStaging.ts` (staged-index ownership, scope and manifest verification; unadmitted #723 staging refactor, not released) ``.
 
-**E2 results on the true blobs**:
-- 111 literals removed and 118 added;
-- nothing removed that is not added;
-- the extra literals are exactly `'./governedCommit'`, `'./governedCommitSelection'`, `'./governedCommitStaging'` (one each) and `'step'` (four);
-- the argv sequence matches in order (12 arrays);
-- the refusal sequence matches in order (19 values);
-- rc 0.
+The plan's two "before" strings equal these byte for byte. At HEAD, neither file contains `unadmitted`.
 
-This reproduces the plan's "111 / 118 / 7 extra" claim exactly. The helpers in `governedCommitStaging.ts` appear in call order, so a file-order concatenation is a valid reading of "ordered ... per moved function".
+**Implement-path trial** (scratch worktree detached at 2a4ced4f, removed afterwards; HEAD tree untouched):
+1. `git cherry-pick -x 87c18f73` applied cleanly.
+2. `git cherry-pick -x 3838517d` conflicted in exactly one hunk per file:
+   - the FX885 row in `FEATURE_INDEX.md`;
+   - one paragraph in `governed-commit-pr.md`, at lines 138-142.
+3. Both hunks were resolved by taking `3838517d`'s side and restoring `M1-M6` in the FX885 row (2 occurrences).
+4. Applying the plan's two replacements found each "before" string exactly once.
+5. After that, `grep -c unadmitted` returned 0 on both files.
+6. The word-level diff of the trial result against `3838517d` for both docs files contains only:
+   - `M1-M4` -> `M1-M6` (x2);
+   - the FX885 label: `unadmitted ... refactor)` -> `refactor, plan-723 iteration 8)`;
+   - the contract label: `unadmitted ... refactor,` -> `refactor (plan-723 iteration 8),`.
 
-**E1 trial**: in a trial in this worktree, `git cherry-pick -n 87c18f73 3838517d` gave index blobs 32c8deaf and bf62daf5. The trial was aborted and reset; the tree is clean.
+   This is exactly what D2 permits.
+7. FX1003 (`node --test src/test/docs/integration-contracts.test.cjs`) on the trial: 91/91.
 
-**E3: Judge mutants applied to copies of bf62daf5**:
+D2, the Affected Files list and the dispositions now agree.
 
-| Mutant | E1 (blob differs) | E2 prototype |
+## 3. The equivalence script (Judge-run)
+
+**Pins**:
+- The script's `DIFF_SHA256` and the hash the plan states in E2c are both `ef2edcef70495a48fea24d2ef414a606d576b5e986528fb2982dc6cb0fe6819c`.
+- The script file's SHA-256 is aef6a9f6e5e80e04986f5911bcf2a5394a91c5bbfb76a0dfc1e9c748fe2e9139, the same for the committed blob and the working copy (ASCII, LF). It equals the plan gate's `equivalence_script_sha256`.
+- The script's constants equal the plan's E1 and E2 values: `PRE` d494940f, `POST_GC` 32c8deaf, `POST_ST` bf62daf5.
+- `d494940f` is the `governedCommit.ts` blob at HEAD, at ff607167 and at 87c18f73^.
+
+**Runs** (from the worktree root):
+
+| Command | Output | rc |
 |---|---|---|
-| A: `verifyManifest` call removed | fails (afff4527) | passes (not detected) |
-| D: raw re-hash removed | fails | fails |
-| H: `--ignore-submodules=none` dropped | fails | fails |
-| I: refusal text reworded | fails | fails |
-| J: manifest set check block removed | fails | fails |
-| K: staged-mode check block removed | fails | fails |
-| J2: condition only (`approved.size !==` clause removed) | fails | passes |
-| K2: condition only (`stagedEntry.mode !== file.mode` removed) | fails | passes |
+| `--rev 87c18f73` | `E1, E2a, E2b, E2c: pass at 87c18f73` | 0 |
+| `--self-test` | E1 FAIL 8/8; E2 FAIL 8/8: A, J2 and K2 by E2c alone; D, H, I, J and K also by E2a or E2b; `E3: E1 detects 8/8 mutants` | 0 |
+| default (HEAD 2a4ced4f) | `E1 not applicable: ... absent at HEAD (the split is not yet committed)` | 1 |
+| `--rev ff607167` | E1 not applicable | 1 |
+| `--print-diff` | 66 diff lines plus the `SHA-256 ef2edcef...` line, 67 output lines in all | 0 |
+| default, on the trial commit after both cherry-picks | `E1, E2a, E2b, E2c: pass at HEAD` | 0 |
 
-E1 fails on every mutant. E2 fails on each mutant that changes a literal or argv array, which is what the plan claims. Condition-only and call-removal mutants (A, J2, K2) are caught by E1 alone, and the plan states this ("Any mutant class E2 does not detect ... remains covered by E1 only").
+**Mutants hit real code.** Each `MUTANTS` target is asserted to occur exactly once in blob bf62daf5, and the self-test passed that assertion for all eight. Applying each mutant gives a new staging blob, so E1 fails.
 
-**Owner evidence (read via API)**:
-- Reply 4813335993 states 69 scenario pairs with identical argv, results and status, on transpileModule only.
-- Staging comment 7462614243 states that 87c18f73's two result blobs match the recovered tested candidate (32c8deaf, bf62daf5).
+**E2 is not vacuous.** The Judge loaded the script as a module from a scratch file outside the repository and ran nine further mutants:
 
-E1's claim to bind the result to the owner-tested candidate is therefore supported.
+| Mutant | E1 | E2 |
+|---|---|---|
+| X1 prefix regex `/^[A-Za-z]:/` -> `/^[a-z]:/` | FAIL | FAIL (E2a, E2c) |
+| X2 double space inside a refusal literal | FAIL | **pass** |
+| X3 `if ('step' in prepared) return prepared;` removed from `governedCommit.ts` | FAIL | FAIL (E2a, E2c) |
+| X4 `createBranch` and `stageFiles` swapped in `prepareCommit` | FAIL | FAIL (E2c) |
+| X5 `StagedEntry` mode union narrowed | FAIL | FAIL (E2a, E2c) |
+| X6 condition negated in `bindCommit`, a region the split leaves unchanged | FAIL | FAIL (E2c) |
+| X7 inserted line `/**/ await git(['reset', '--hard'], cwd);` | FAIL | **pass** |
+| X8 trailing comment added to a code line | FAIL | FAIL (E2c) |
+| X9 `return undefined;` -> `return;` | FAIL | FAIL (E2c) |
 
-**Judge's statement-level review of the moved code** (normalized diff, all differences listed):
-- import lines;
-- the `prepareCommit` call site and the `'step' in prepared` / `{ prefix }` destructure;
-- the `StagedEntry` type alias and its two uses;
-- `req.approvedFiles` -> `approvedFiles` in `readApprovedIndex` (2 lines);
-- helper headers and their returns (`{ literalPaths }`, `{ prefix }`, `{ actual }`, implicit undefined);
-- `continue` -> `return undefined`;
-- the `if (req.approvedFiles)` block -> `if (!req.approvedFiles) return;`;
-- the `verifyManifest` loop and the `prepareCommit` composition;
-- two dropped comment lines.
+E2c binds condition changes, call order and changes to regions the split leaves unchanged, as the plan claims. The two E2 misses are both caught by E1, which is mandatory. They are recorded as note N2 because the residual describes them only partly.
 
-No condition, literal, argv, refusal or call order differs. The moved code is behavior-equivalent, which confirms #1179 section 3. E1 pins these exact bytes.
+**The listed kinds against the printed diff.** Every line of the 66-line diff was checked against the plan's list of kinds:
+- the two `governedCommit.ts` import lines;
+- the 3-line `prepareCommit` call site;
+- the two staging imports and `StagedEntry`;
+- the eight helper signatures with their braces and the `{ literalPaths }`, `{ prefix }` and `{ actual }` returns;
+- `if (req.approvedFiles) {` -> signature plus `if (!req.approvedFiles) return;`;
+- the `Map<string, StagedEntry>` line;
+- the two `approvedFiles` set-check lines;
+- `continue;` -> `return undefined;`;
+- the moved `for` loop with `verifyFile` and `if (failure) return failure;`;
+- the 5-step `prepareCommit` composition ending in `return manifestFailure ?? scope;`.
 
-## 3. Residual disclosure
+All are listed except `const index = await readApprovedIndex(git, cwd, req, literalPaths, req.approvedFiles);` and `if ('step' in index) return index;` inside `verifyManifest`. That `'step' in index` is the fourth of the four allow-listed `'step'` literals. See note N1.
 
-The residual is honest about what matters:
-- the suites do not detect the #1179 deviations;
-- no test is added;
-- E1 binds the result to the owner-tested candidate, and the owner's pairs are cited, not re-run;
-- mutant-killing tests are an owner follow-up.
+## 4. Razor counts (Judge-measured)
 
-It is incomplete in one respect: it says "E2 binds the moved literals and argv" without saying that E2 does not bind conditions, call presence or regex literals (path and prefix validation regexes, the `ls-files` row regex). E3 states the condition point; the regex point is unstated. Non-blocking (note N2), because E1 covers all of these.
+Measured with the TypeScript compiler API from the worktree's `node_modules`: line spans of function-like nodes, and if/loop/try/switch nesting that does not descend into nested functions. File lengths from `wc -l`.
+
+| Unit | main 9c70ad92 | ff607167 | 87c18f73 | Plan claim |
+|---|---|---|---|---|
+| `governedCommit.ts` lines | 209 | 331 | 188 | 209 / 331 / 188 (match) |
+| `commitPushOpenPr` lines (own nesting) | 58 (1), starts at line 83 | 171 (4), starts at line 71 | 27 (1), starts at line 72 | 58 / 171 (4) / 27 (2) |
+| maximum nesting in `governedCommit.ts` | 1 | 4 | 2 (`statusPaths`) | n/a |
+| `governedCommitStaging.ts` | absent | absent | 189 lines; longest `verifyFile` 35 at line 132, then `selectedPaths` 31 and `createBranch` 26; maximum nesting 2 | 189 / 35 / at most 2 (match) |
+
+Every unit is within 250 / 40 / 3. No nested ternaries.
+
+The plan's "27 (nesting 2)" for `commitPushOpenPr` is the file maximum. The function's own nesting is 1 under this method. This is non-blocking and does not affect compliance (note N3).
+
+## 5. Records (Judge-verified)
+
+**Plan hash**: the sha256 of the LF-normalized plan blob at HEAD is d42f08c0.... It equals all of the following:
+- `plan.json` `plan_sha256`;
+- `plan-iter3.json` `plan_sha256` (`plan.json` is byte-identical to it);
+- the #1182 Content Hash.
+
+`supersedes_plan_sha256` is ab52431c....
+
+**Gate provenance**: `verify_sidecar` gives payload_ok, hmac_ok and key_present for `plan.json`, `plan-iter3.json` and `plan-iter2.json`. The plan gate's `ai_provenance.human_oversight` is `absent`, and the gate has no top-level `human_oversight` key. `carried_commits` is [87c18f73, 3838517d]. `excluded_candidates` keeps d5dccdf4 with the negation "exclusion is not rejection, implementation or resolution".
+
+**Ledger**:
+- #1182's Previous Hash is 0c459506... (#1181).
+- `chain_hash(d42f08c0..., 0c459506...)` = c93e162a074dce9f1b0fc7220303755d2a4e5bada0dba06519bbdb729cded2f6, recomputed with the qor-logic primitive. This equals the stated #1182 chain hash.
+- `ledger_hash verify` reports only the known pre-anchor breaks (#340, #382).
+- `verify-ledger --post-anchor --boundary 382`: post-anchor clean, rc 0.
 
 ## Findings
 
-### V1 (specification-drift, new in iteration 9): the N1 label fix is half-applied, and the plan requires the architecture contract to keep a false status
+No V-grade finding. All #1181 grounds are closed (section 1), and all #1179 grounds stay closed.
 
-Phase 7 Affected Files (iteration 9) changes 3838517d's FX885 label `unadmitted #723 staging refactor` to `#723 staging refactor, plan-723 iteration 8`, "because this cycle is its admission route", and then states "No other docs text changes."
+### Notes (non-blocking, for the implement and seal Judges)
 
-3838517d also writes into `docs/architecture/integrations/governed-commit-pr.md`. In the Judge's trial that line auto-merges outside the conflict region and lands at line 9:
+- **N1 (specification-drift, cosmetic): the listed kinds miss one pair of lines.** Plan line 631 says the diff "consists of exactly these kinds and no others". The list omits the `readApprovedIndex` call and its `'step' in index` discriminator inside `verifyManifest` (2 of the 66 lines). The same sentence makes the pinned diff content the complete set of allowed differences, so E2c accepts or rejects mechanically and the omission cannot pass or stop any implementation. The implement report, which lists each difference, should name these two lines.
+- **N2 (residual completeness): two E2 blind spots are only partly described.** E2 collapses whitespace before extracting literals, so a whitespace change inside a refusal or argv literal passes E2 (X2) although it changes runtime text. E2 also drops any line whose first non-blank characters are `//`, `*` or `/*`, so a code line hidden behind a leading `/**/` passes E2 (X7). The residual says "whitespace-only and comment-only changes" are covered by E1 alone. That is true for both cases, but X7 is not comment-only. Both are caught by E1, which is mandatory, so there is no gap in the proof.
+- **N3 (measurement wording)**: "27 (nesting 2)" for `commitPushOpenPr` is the file-level maximum; the function's own nesting is 1. Both are within 3.
+- **N4 (test scope)**: the Judge did not run the extension-host suite (`npm test`), the full `npm run test:node` or the nine plain-Mocha suites; on the trial, only FX1003 was run (91/91). The plan's D4 requires all of them at implement.
 
-```
-- `FailSafe/extension/src/extension/governedCommitStaging.ts` (staged-index ownership, scope and manifest verification; unadmitted #723 staging refactor, not released)
-```
-
-#1179 N1 named both locations. Implemented as written, the plan leaves FEATURE_INDEX saying the module is admitted by plan-723 iteration 8, while the architecture contract says it is unadmitted. The plan's own rationale applies equally to both texts.
-
-The disposition "N1: adopted (FX885 label)" and the #1180 body ("the FX885 label drops unadmitted") do not disclose that the contract text is kept.
-
-**Required next action (Governor: amend plan text, re-run /qor-audit):** apply one decision to both 3838517d label sites. For example, change `unadmitted #723 staging refactor, not released` in `governed-commit-pr.md` to wording consistent with the FX885 change, keeping "not released" while it is true. Otherwise state explicitly why the contract keeps "unadmitted". Correct the N1 disposition to match.
-
-### V2 (specification-drift, new in iteration 9): D2 contradicts the iteration-9 docs change
-
-D2 (iteration 8 deliverable, unchanged in iteration 9) reads: "exactly `87c18f73` in production and `3838517d` in docs (conflicts resolved as stated)".
-
-Iteration 9 adds a docs change that is in neither 3838517d nor the stated conflict resolution: the FX885 label, and under V1 possibly the contract label too. A substantiation check of D2 as written fails, or has to ignore the Affected Files bullet. Phase 7's file list and D2 must agree.
-
-**Required next action (Governor: amend plan text, re-run /qor-audit):** restate D2 to name the label change or changes as the only permitted deviations from 3838517d.
-
-### V3 (feasibility of E2 as specified): the line-diff acceptance criterion would stop a correct implementation
-
-E2 states: "every remaining difference must be a wrapper change (helper signature, `continue` -> `return undefined`, early return, removed comment)". The Equivalence proof section states: "any failure stops implementation".
-
-The Judge's normalized diff of the true blobs (section 2) contains differences outside those four categories:
-- the `StagedEntry` type alias replacing the inline Map value type;
-- `req.approvedFiles` replaced by the `approvedFiles` parameter in two statements;
-- import-line changes;
-- the helpers' result returns;
-- the `prepareCommit` composition and its call site with the `'step' in` discriminators.
-
-All of these are equivalence-preserving, but none is one of the four named kinds. Read as an exhaustive list, the criterion fails the correct, owner-tested result. Read as examples, it has no bound, and the implementer decides alone what counts as a wrapper change.
-
-**Required next action (Governor: amend plan text, re-run /qor-audit):** enumerate the permitted difference kinds exhaustively against the blobs. Section 2 lists them, and #1179 section 3 lists most of them. Alternatively, state that the expected normalized diff is fixed by E1, recorded at plan time, and must be reproduced byte for byte.
-
-## Confirmations (not grounds)
-
-- **Records**:
-  - the committed plan blob sha256, the `plan.json` / `plan-iter2.json` `plan_sha256` and the #1180 Content Hash are all ab52431c...;
-  - `supersedes_plan_sha256` is 74dd17d4...;
-  - `plan.json` is byte-identical to `plan-iter2.json`;
-  - `verify_sidecar` gives payload_ok and hmac_ok for `plan.json`, `plan-iter2.json` and `plan-iter1.json`;
-  - #1180's Previous Hash is d0d762fe... (#1179's chain), and `chain_hash(ab52431c..., d0d762fe...)` = ce87cfc45bd1b3665b7cb2cc0caef48ecba3d8bbe69cbc13607bb8199bdac18a, recomputed with the qor-logic primitive;
-  - #1179's chain d0d762fe was also recomputed from cd4d1185 and d040d160;
-  - `verify-ledger --post-anchor --boundary 382` is post-anchor clean;
-  - `human_oversight` is absent from the plan gate.
-- **d5dccdf4 exclusion**:
-  - the iteration-7 exclusion text is unchanged ("not a rejection, an implementation or a resolution of that candidate");
-  - O4 is unchanged (owner decision, not inferred);
-  - the gate payload `excluded_candidates` carries the same negation;
-  - the #1180 body reads "not rejected, implemented or resolved";
-  - Phase 7 and `carried_commits` (87c18f73, 3838517d) do not take it;
-  - `git cat-file -t d5dccdf4...` fails here, so the candidate is not in the repository;
-  - the candidate itself was not judged.
-- **Razor**: TypeScript compiler API on the result blobs: `governedCommit.ts` 188 lines, 10 functions, max 27, nesting 2; `governedCommitStaging.ts` 189 lines, 16 functions, max 35, nesting 2; no over-limit unit; no nested ternary.
-- **Scope**:
-  - 87c18f73 applies cleanly on b16f9f41;
-  - 3838517d conflicts only in FX885 and the `governed-commit-pr.md` #719 paragraph, where 3838517d is the superset (`:312-331` -> `:169` and the `:136` owner-bit citation added);
-  - trial aborted and reset.
-- **Publication boundary**: `publication_boundary_lint` gives 754 at b16f9f41, which equals the plan's figure. The iteration-9 commit adds no local path or account identifier to tracked text; the author e-mail appears only in Git metadata.
+Two further observations:
+- The `[UNADMITTED]` subject lines carried by `cherry-pick -x` follow the iteration-7 precedent (a1105538). Commit history is not docs text, so they are not covered by the label change.
+- The script's `assert` uniqueness check is skipped under `python -O`. The plan's command runs without `-O`.
 
 ## Adversarial passes
 
 | Pass | Result |
 |---|---|
-| governance-health skill-entry | 8/8 OK |
-| Plan-iteration status lint (Step 0.3) | rc 0 |
-| Prompt injection canaries (ARCHITECTURE_PLAN, CONCEPT, plan) | rc 0 |
-| plan_text_consistency_lint | rc 0 |
-| plan_grep_lint | 4 WARNs at plan lines 51 and 412, from earlier iterations; none in iteration-9 text |
+| Plan grep lint | rc 0; the same 4 WARNs at plan lines 51 and 412 as #1181, from earlier iterations; none in iteration-10 text |
 | Version applicability | not applicable (`change_class: feature`; no version bump or release) |
-| Security L3 / OWASP | no auth, credential or bypass change; argv list-form unchanged; fail-closed refusals moved intact (section 2) |
+| Security L3 / OWASP | no auth, credential or bypass change; argv stays list-form; fail-closed refusals moved intact (E2a/E2b/E2c on the candidate) |
 | Ghost UI | none (no UI) |
-| Razor | within limits (confirmations) |
-| Test functionality | #1179 V1 closed by E1-E3; suites correctly demoted to a regression guard |
-| Dependency | none added; E2 script uses Git and the standard library only, as specified |
-| Macro architecture / orphans | new module imported by `governedCommit.ts`; back-import is type-only |
-| Feature test coverage | FX885 row extended; descriptor unchanged |
-| Infrastructure alignment | E1 blobs, E2 prototype numbers, owner-comment claims and baselines re-measured and matched |
-| Filter-stage ordering | argv and refusal order equal (E2 prototype); call order equal (diff review) |
-| Docs consistency | **V1, V2** |
-| Evidence-spec executability | **V3** |
-
-## Notes (non-blocking)
-
-- **N1**: ledger #1179's Timestamp (05:10:00Z) is later than its own commit eb173cb7 (05:04:27Z) and later than #1180 (05:06:44Z), so ledger timestamps run backwards between those two entries. Committed entries are not rewritten; this is disclosed here so that a later CORRECTION entry can record it if the owner wants.
-- **N2**: the residual should say that E2 does not bind conditions, call presence or regex literals, which are covered by E1 only.
-- **N3**: E2(b)'s "per moved function" works only if the staging helpers are read in file order. The script should say so, because one function becomes eight.
-- **N4**: the Judge did not run the extension-host suite (`npm test`) or the full `npm run test:node`, and did not re-run the nine plain-Mocha suites (#1179 ran them on the identical bytes).
+| Razor | within limits (section 4) |
+| Logic stubs / placeholders | none in the plan scope or the evidence script |
+| Hallucinated dependencies | none; the script uses Git and the Python standard library only |
+| Macro architecture / orphans | the new module is imported by `governedCommit.ts`; the back-import is type-only |
+| Docs consistency | the labels, D2 and Affected Files agree (section 2) |
+| Evidence-spec executability | E1, E2 and E3 run and are reproducible; no vacuous check (section 3) |
+| Merkle chain | valid post-anchor (section 5) |
 
 ## Audit gate
 
-**Not written.** The human_oversight value for this cycle is pending an owner decision, so `.qor/gates/2026-12-10T0440-c9c1ea/audit.json` stays absent whatever the verdict.
+**Not written.** The human_oversight value for this cycle is pending an owner decision, so `.qor/gates/2026-12-10T0440-c9c1ea/audit.json` stays absent whatever the verdict. The owner reviews the gate.
 
 ## Disposition
 
-VETO (V1, V2 and V3; plan text only). #1179 V1 and V2 are closed. Next: the Governor amends plan iteration 10 per the required actions above, then re-runs an independent /qor-audit. No implementation, push or GitHub write.
+PASS (L3). Phase 7 may proceed to implementation once the owner records the audit gate oversight decision. Implementation steps:
+1. Cherry-pick `87c18f73` and `3838517d` with `-x`.
+2. Resolve the two conflicts as stated.
+3. Apply the two label changes.
+4. Run E1-E3 and the full CI Commands.
+5. Commit the run log.
+
+The implement report must name the two `readApprovedIndex` lines (N1). No push or GitHub write was made.
