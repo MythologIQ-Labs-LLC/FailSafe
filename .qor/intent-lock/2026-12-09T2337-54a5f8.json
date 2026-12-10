@@ -1,0 +1,9 @@
+{
+  "session": "2026-12-09T2337-54a5f8",
+  "plan_path": ".failsafe/governance/plans/plan-723-publication-scope.md",
+  "plan_hash": "b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153",
+  "audit_path": ".agent/staging/AUDIT_REPORT.md",
+  "audit_hash": "abc0a6de2583d1634786a72a5f4276b4103bb8475c53a4ad3b36eb3a9654f518",
+  "head_commit": "3bf51170759300aa6c5fb14c0d1b85f69da800b8",
+  "captured_ts": "2026-12-10T00:48:45.171702Z"
+}
