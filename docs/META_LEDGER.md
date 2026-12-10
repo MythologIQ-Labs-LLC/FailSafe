@@ -41227,3 +41227,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Independent fresh-context Judge. VETO on three plan-text grounds; the candidate code held under every check run. V1 (test-failure): the iteration-11 plain-Mocha CI glob governedCommit*.test.js includes the host-only Link, IndexGuard and Scope suites and stops on a missing vscode module; list the 13 plain files. V2 (governance provenance, gate category coverage-gap): the bootstrapServers.ts no-e2e token cites no owner record; cite the owner's choice verbatim by path and sha256. V3 (specification-drift): the amendment's closing sentence is not the owner's verbatim line; use 'This is not a blanket exemption from architectural standards.' and correct the minimality claim. Rulings: R1 amendment minimal apart from V3; R2 the five inherited nested ternaries in integration-contracts.test.cjs are not a VETO ground if the seal discloses them by line; R3 classification table reproduced cell for cell (25 remaining violations, each equal to main); R4 behaviour preserved (X1 0 differences, X2 1dc201ca reproduced, inventory diff exactly T5, titles identical); R5 E1' patch id e940afa1 reproduced. Notes N1-N10 for implement and seal (N4: the host command gives 51 passing, not 52). Authorization 3 does not extend to iteration 12. Branch-local.
 
 ---
+
+### Entry #1189: PLAN - plan-723-publication-scope (iteration 12)
+
+**Timestamp**: 2026-12-10T08:55:36Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-10T0824-811214`
+**Risk Grade**: L3
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 12, sha256 6c09d5fb98e7ad5b77d379e43a45435a078a909d232d4648c08a79b8e8be15ed; supersedes iteration 11 3746d0b93e81563fb9d6491574691ff43c56a777791e5ac1a433e3ef6c878291, preserved in Git at 553e4b55)
+**Answers**: Entry #1188 GATE TRIBUNAL VETO (`.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter11.md`, V1, V2, V3)
+**Gate**: `.qor/gates/2026-12-10T0824-811214/plan.json` (plan-iter2.json)
+
+**Content Hash**: `6c09d5fb98e7ad5b77d379e43a45435a078a909d232d4648c08a79b8e8be15ed`
+**Previous Hash**: `78282492fc0544795aea5d71eb7fbd8375116e6c89efca3717b57a68bfe173a4`
+**Chain Hash (Merkle seal)**: `588a11b22b0bbf782ba6ebc5d46ffe3fcc5cb9d2cd62d7848d4cd0736236ede8`
+
+**Decision**: Answers VETO #1188 only. V1: the plain-Mocha CI command lists the 13 governed-commit files explicitly (Link, IndexGuard and Scope stay in the extension-host command); plan time on the candidate 127 passing, 1 pending. V2: new record OWNER-E2E-TOKEN-AUTHORIZATION.md (sha256 2ef061a4881186633e9ed30e55c53705146154df9f597d36e45af94a15bc91b8) quotes the three owner messages authorizing the path-scoped bootstrapServers.ts token under B-B199-5, verbatim with provenance; the plan's E2E section and D5 cite it and bind its conditions (modal change only, re-verified PR-range change, installed-host step 4 PENDING until performed). V3: the docs/ARCHITECTURE_PLAN.md item-4 closing sentence and the plan's After text become exactly 'This is not a blanket exemption from architectural standards.'; the minimality claim is corrected. Factual corrections from notes: N3 (no-workspace refusal not covered by the advisory tests), N4 (host command 51 passing; titles-host.diff wrongly lists the plain snapshot test), N7 (snapshot test is a characterization test at the red step); the github-checks plus snapshot command re-measured at 160 passing. The candidate patch is unchanged (sha256 90575c41, patch id e940afa14248e537851049ab4e21dc889cb6dc70); LD20's clauses, LD21 and every measurement stand. Plan gate human_oversight absent. OWNER-OVERRIDE-AUTHORIZATION-3 does not cover iteration-12 gates. Branch-local. Next: owner oversight authorization for the iteration-12 gates, then a fresh independent /qor-audit.
+
+---

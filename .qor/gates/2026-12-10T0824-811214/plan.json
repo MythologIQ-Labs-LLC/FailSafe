@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-10T0824-811214",
-  "ts": "2026-12-10T08:36:46Z",
+  "ts": "2026-12-10T08:55:22Z",
   "plan_path": ".failsafe/governance/plans/plan-723-publication-scope.md",
   "phases": [
     "Publication guard module and real-Git guard tests",
@@ -124,13 +124,13 @@
     "powershell -NoProfile -ExecutionPolicy Bypass -File tools/reliability/prepush-validate.ps1",
     "npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitManifestMode.realGit.test.js"
   ],
-  "iteration": 11,
-  "source_revision": "61997b967e6c27fd994930b187f7ae0b17615e42",
+  "iteration": 12,
+  "source_revision": "ea4d16221ae537c4c3d477046536ea48cbce8909",
   "main_revision": "9c70ad92",
-  "plan_sha256": "3746d0b93e81563fb9d6491574691ff43c56a777791e5ac1a433e3ef6c878291",
+  "plan_sha256": "6c09d5fb98e7ad5b77d379e43a45435a078a909d232d4648c08a79b8e8be15ed",
   "research_brief": "docs/research-brief-723-publication-scope-2026-12-03.md",
-  "supersedes_plan_sha256": "d42f08c02c4a0e7eca21616d81d698ad2c6cac4a5b7e688a58b85efda0be489e",
-  "branch_head": "61997b96",
+  "supersedes_plan_sha256": "3746d0b93e81563fb9d6491574691ff43c56a777791e5ac1a433e3ef6c878291",
+  "branch_head": "ea4d1622",
   "excluded_candidates": [
     "d5dccdf4a862627564faa056a42c146067267899 (create-only receipt; separate candidate, exclusion is not rejection, implementation or resolution)"
   ],
@@ -140,7 +140,6 @@
   ],
   "owner_equivalence_evidence": "PR #723 review reply 4813335993 (69 actual-Git scenario pairs, 18/18 tests)",
   "razor_baseline_correction": "file finding introduced by this PR (main 209 lines); commitPushOpenPr pre-existing on main (58 lines) and grown to 171",
-  "answers_direction": "owner direction 2026-12-10 Option 2 (Razor remediation across the PR range; interpretation amendment to docs/ARCHITECTURE_PLAN.md item 4) after admission findings 61997b96",
   "candidate_patch_sha256": "90575c410ded8081f67e3eba34ce8b21689bf2c08c09eeab01327108dae45e3c",
   "candidate_patch_location": ".failsafe/local/723-iter11/candidate.patch (ignored; not committed)",
   "candidate_patch_id": "e940afa14248e537851049ab4e21dc889cb6dc70",
@@ -150,13 +149,18 @@
     "razor11-equivalence.cjs": "8a3dea665ebf7c8ff1b1a864c5fe34d91b7ce74204dcb1105831e3ba7e58341f",
     "razor11-test-inventory.cjs": "d8bf1e2de80dc3ce95b9f5c8b6e0500349c6b9c003a4b855ee380802c595bdcd"
   },
-  "architecture_plan_sha256": "146a15971d0e5a19f6b64b5cdc01ce966f8c71d37943f23c76ea58689a406fbf",
+  "architecture_plan_sha256": "97918e988c964b806b3666a8a489cf0a6f763891c34a96e1cf159b9c62f35ec5",
+  "answers_audit": "#1188 VETO V1 (13 plain-Mocha files listed), V2 (OWNER-E2E-TOKEN-AUTHORIZATION.md cited by sha256), V3 (amendment closing sentence verbatim owner line); notes N3, N4, N7 as factual corrections; candidate patch unchanged",
+  "e2e_token_authorization": {
+    "path": ".failsafe/governance/evidence/issue-723/OWNER-E2E-TOKEN-AUTHORIZATION.md",
+    "sha256": "2ef061a4881186633e9ed30e55c53705146154df9f597d36e45af94a15bc91b8"
+  },
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-10T08:36:46Z"
+    "ts": "2026-12-10T08:55:22Z"
   }
 }
