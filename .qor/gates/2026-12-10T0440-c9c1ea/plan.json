@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-10T0440-c9c1ea",
-  "ts": "2026-12-10T04:41:19Z",
+  "ts": "2026-12-10T05:06:44Z",
   "plan_path": ".failsafe/governance/plans/plan-723-publication-scope.md",
   "phases": [
     "Publication guard module and real-Git guard tests",
@@ -123,14 +123,14 @@
     "powershell -NoProfile -ExecutionPolicy Bypass -File tools/reliability/prepush-validate.ps1",
     "npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitManifestMode.realGit.test.js"
   ],
-  "iteration": 8,
-  "source_revision": "ff6071671772b97c3f122e5e011a0b796d159483",
+  "iteration": 9,
+  "source_revision": "eb173cb70bc0eaf0541110375ce1ff71707d8490",
   "main_revision": "9c70ad92",
-  "plan_sha256": "74dd17d4199d8fe470355cdda157cfdd3aa5353a69c45a44525567cca992e1ab",
+  "plan_sha256": "ab52431c1e88bacb39a2e24d7aff83e62a5e4bee0fb5b9da2747dfde806d1782",
   "research_brief": "docs/research-brief-723-publication-scope-2026-12-03.md",
-  "supersedes_plan_sha256": "b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153",
-  "answers_audit": "none (post-seal amendment after #1177); answers Codex P1 4794400635 on 0c335c92",
-  "branch_head": "ff607167",
+  "supersedes_plan_sha256": "74dd17d4199d8fe470355cdda157cfdd3aa5353a69c45a44525567cca992e1ab",
+  "answers_audit": "#1179 VETO V1 (equivalence proof E1-E3, residual) and V2 (baseline per finding), note N1",
+  "branch_head": "eb173cb7",
   "excluded_candidates": [
     "d5dccdf4a862627564faa056a42c146067267899 (create-only receipt; separate candidate, exclusion is not rejection, implementation or resolution)"
   ],
@@ -139,13 +139,13 @@
     "3838517d (contract anchors and FX885)"
   ],
   "owner_equivalence_evidence": "PR #723 review reply 4813335993 (69 actual-Git scenario pairs, 18/18 tests)",
-  "razor_baseline_correction": "iteration-1 Razor rows measured against 1ce100c4 (PR branch); against main 9c70ad92 governedCommit.ts 209 lines, commitPushOpenPr 58",
+  "razor_baseline_correction": "file finding introduced by this PR (main 209 lines); commitPushOpenPr pre-existing on main (58 lines) and grown to 171",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-10T04:41:19Z"
+    "ts": "2026-12-10T05:06:44Z"
   }
 }

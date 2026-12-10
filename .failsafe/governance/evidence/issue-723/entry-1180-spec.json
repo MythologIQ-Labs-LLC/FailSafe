@@ -1,0 +1,15 @@
+{
+ "number": 1180,
+ "title": "PLAN - plan-723-publication-scope (iteration 9)",
+ "fields": {
+  "Timestamp": "2026-12-10T05:06:44Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-10T0440-c9c1ea`",
+  "Risk Grade": "L3",
+  "Plan": "`.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 9, sha256 ab52431c1e88bacb39a2e24d7aff83e62a5e4bee0fb5b9da2747dfde806d1782; supersedes iteration 8 74dd17d4199d8fe470355cdda157cfdd3aa5353a69c45a44525567cca992e1ab, preserved in Git at 94dc47be)",
+  "Answers": "Entry #1179 GATE TRIBUNAL VETO (`.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter8.md`, V1, V2, N1)",
+  "Gate": "`.qor/gates/2026-12-10T0440-c9c1ea/plan.json` (plan-iter2.json)"
+ },
+ "body": "Native remediation of VETO #1179; LD19 scope and Phase 7 files unchanged. V1: suite identity is no longer the equivalence proof. New E1 (result blobs must be the owner-tested candidates 32c8deaf and bf62daf5), E2 (razor8-equivalence.py compares the multiset of string and template literals and the ordered git argv and refusal statements of the moved code; plan-time prototype: 111 literals removed, 118 added, the 7 extra are 3 import specifiers and 4 'step' keys) and E3 (self-test: E1 fails on every #1179 surviving mutant class, E2 on each that changes a literal or argv; undetected classes named). Simplification items 4 and 7 and D4 restated; the suite coverage gap is disclosed as a residual, and mutant-killing tests are left to the owner. V2: the file finding is introduced by this PR (main 209 lines), the commitPushOpenPr finding is pre-existing on main (58 lines) and grown to 171 (nesting 4); stated separately. N1: the FX885 label drops unadmitted. d5dccdf4 stays excluded; not rejected, implemented or resolved. Plan gate human_oversight absent. Branch-local. Next: fresh independent /qor-audit."
+}
