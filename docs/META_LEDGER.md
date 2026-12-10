@@ -41130,3 +41130,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Independent fresh-context Judge (solo; Option B required by audit_risk_score and satisfied by this independent review), judging iterations 8-10 together. Diff e7199ac5..2a4ced4f holds only the plan hunks, razor8-equivalence.py, plan-iter10-gate.py, entry-1182-spec.json, plan-iter3 gate and provenance, index and ledger records; LD1-LD18 and Phases 1-6 untouched. #1181 V1 closed: 3838517d writes 'unadmitted' in exactly two places (diff lines 16 and 28) and the plan's before strings match byte for byte; V2 closed: D2 names exactly the two label changes. Implement-path trial in a scratch worktree (removed): cherry-pick -x 87c18f73 clean, 3838517d conflicts in the FX885 row and one contract paragraph, resolved as stated; both label replacements hit once; grep -c unadmitted 0 on both files; word diff against 3838517d is only M1-M6 x2 and the two labels; FX1003 91/91; razor8-equivalence.py passes E1, E2a, E2b, E2c at the trial HEAD. #1181 V3 closed: script DIFF_SHA256 = plan E2c = ef2edcef; script sha256 aef6a9f6 = gate equivalence_script_sha256; --rev 87c18f73 pass; --self-test E1 8/8 and E2 8/8 (mutant targets unique in blob bf62daf5); default at HEAD reports E1 not applicable; --print-diff 66 diff lines plus the hash line. Judge mutants X1-X9: E1 fails 9/9, E2 fails 7/9 (regex, removed discriminator, reordered calls, type change, unmoved-region condition, trailing comment, return form); misses only whitespace inside a literal and a code line hidden behind a leading block comment, both caught by mandatory E1. Razor measured: main 209/58, ff607167 331/171 (nesting 4), after 87c18f73 188/27 (file nesting 2), staging 189, longest 35, nesting 2. Records: plan LF sha = plan.json = plan-iter3.json plan_sha256 = #1182 content d42f08c0; provenance ok; ai_provenance human_oversight absent; #1182 chain c93e162a recomputed from 0c459506; verify-ledger post-anchor clean. d5dccdf4 stays excluded, not rejected, implemented or resolved; not judged. Notes: N1 the listed difference kinds omit the readApprovedIndex call and its 'step' in index line in verifyManifest (hash is authoritative); N2 residual understates the two E2 blind spots; N3 commitPushOpenPr own nesting is 1 (plan cites file max 2); N4 npm test and full test:node not run by the Judge. Audit gate not written: human_oversight pending owner decision. Next: owner gate decision, then implement. No push or GitHub write.
 
 ---
+
+### Entry #1184: IMPLEMENT - plan-723-publication-scope (iteration 10, Phase 7); not sealed
+
+**Timestamp**: 2026-12-10T05:55:37Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-10T0440-c9c1ea`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 10, sha256 d42f08c02c4a0e7eca21616d81d698ad2c6cac4a5b7e688a58b85efda0be489e)
+**Report**: `.failsafe/governance/evidence/issue-723/IMPLEMENTATION-iter10.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-10T0440-c9c1ea/implement.json`
+
+**Content Hash**: `def4f2b76ad1c0c63a8166229d184e186f5e825dbc7065b582f956a6d4357b8e`
+**Previous Hash**: `a1421dbd13436510e20f94d3593714931f59156903d4060f0dea5c24ac99a334`
+**Chain Hash (Merkle seal)**: `04b091469cf5dd4ac5dba6f458be8a1d39dc08ffad0f049f516f1f42c7d837f4`
+
+**Decision**: Phase 7 (LD19) implemented after audit #1183 PASS; audit gate 2df3e8fc records override under OWNER-OVERRIDE-AUTHORIZATION-2.md, which names that gate; no human reviewed it. Intent lock captured at 2df3e8fc. cherry-pick -x 87c18f73 (979822ff) and 3838517d (176edc77, conflicts resolved as planned, M1-M6 restored); both labels admitted (71c9c75b). E1 blobs 32c8deaf and bf62daf5 pass; E2a, E2b, E2c pass (pinned diff ef2edcef); E3 8/8. The two verifyManifest lines audit note 1 named are governedCommitStaging.ts:170-171. Razor: governedCommit.ts 188 (main 209, ff607167 331), commitPushOpenPr 27 (main 58, ff607167 171), governedCommitStaging.ts 189, longest 35, nesting at most 2. Node 22.24.0: nine governed-commit suites 125 passing, 1 pending before and after with identical names; compile and bundle rc 0; lint 0 errors; test:node 1476/1457, same 4 environment failures as ff607167; FX1003 91/91; npm test 6444 passing, 4 failing (host pip pair; two #707 voice tar tests failing only under Git Bash GNU tar, 12/12 with Windows tar). No test or assertion change. d5dccdf4 stays excluded; not rejected, implemented or resolved. Branch-local. Next: independent /qor-substantiate.
+
+---

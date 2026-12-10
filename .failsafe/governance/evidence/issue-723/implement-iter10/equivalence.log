@@ -1,0 +1,84 @@
+$ python razor8-equivalence.py   (HEAD 71c9c75b)
+E1, E2a, E2b, E2c: pass at HEAD
+rc=0
+
+$ python razor8-equivalence.py --self-test
+A verifyManifest call removed            E1 FAIL  E2 FAIL (E2c)
+D raw re-hash removed                    E1 FAIL  E2 FAIL (E2a; E2b; E2b; E2c)
+H --ignore-submodules=none dropped       E1 FAIL  E2 FAIL (E2a; E2b; E2c)
+I refusal reworded                       E1 FAIL  E2 FAIL (E2a; E2a; E2c)
+J manifest set check removed             E1 FAIL  E2 FAIL (E2a; E2b; E2c)
+J2 manifest size comparison removed      E1 FAIL  E2 FAIL (E2c)
+K staged-mode check removed              E1 FAIL  E2 FAIL (E2a; E2b; E2c)
+K2 staged-mode comparison removed        E1 FAIL  E2 FAIL (E2c)
+E3: E1 detects 8/8 mutants
+rc=0
+
+$ python razor8-equivalence.py --print-diff
+--- removed-from-governedCommit.ts
++++ added-in-split
+@@ -1 +1,9 @@
+-import { preConsentGitOptions, requiresExactSelection, type ApprovedFile } from './governedCommitSelection';
++import { preConsentGitOptions, type ApprovedFile } from './governedCommitSelection';
++import { prepareCommit } from './governedCommitStaging';
++const prepared = await prepareCommit(git, cwd, req);
++if ('step' in prepared) return prepared;
++const { prefix } = prepared;
++import type { GitRunner, GovernedCommitRequest, GovernedCommitResult } from './governedCommit';
++import { requiresExactSelection, type ApprovedFile } from './governedCommitSelection';
++type StagedEntry = { blob: string; mode: '100644' | '100755' };
++async function selectedPaths(git: GitRunner, cwd: string, req: GovernedCommitRequest): Promise<{ literalPaths: string[] } | GovernedCommitResult> {
+@@ -20,0 +29,3 @@
++return { literalPaths };
++}
++async function createBranch(git: GitRunner, cwd: string, req: GovernedCommitRequest): Promise<GovernedCommitResult | undefined> {
+@@ -34,0 +46,2 @@
++}
++async function stageFiles(git: GitRunner, cwd: string, req: GovernedCommitRequest, literalPaths: string[]): Promise<GovernedCommitResult | undefined> {
+@@ -43,0 +57,2 @@
++}
++async function verifyScope(git: GitRunner, cwd: string, req: GovernedCommitRequest): Promise<{ prefix: string } | GovernedCommitResult> {
+@@ -60 +75,3 @@
+-if (req.approvedFiles) {
++return { prefix };
++}
++async function readApprovedIndex(git: GitRunner, cwd: string, req: GovernedCommitRequest, literalPaths: string[], approvedFiles: ApprovedFile[]): Promise<{ actual: Map<string, StagedEntry> } | GovernedCommitResult> {
+@@ -67 +84 @@
+-const actual = new Map<string, { blob: string; mode: '100644' | '100755' }>();
++const actual = new Map<string, StagedEntry>();
+@@ -76,2 +93,2 @@
+-const approved = new Map(req.approvedFiles.map(file => [file.path, file.blob]));
+-if (approved.size !== req.approvedFiles.length ||
++const approved = new Map(approvedFiles.map(file => [file.path, file.blob]));
++if (approved.size !== approvedFiles.length ||
+@@ -82 +99,3 @@
+-for (const file of req.approvedFiles) {
++return { actual };
++}
++async function verifyFile(git: GitRunner, cwd: string, req: GovernedCommitRequest, actual: Map<string, StagedEntry>, file: ApprovedFile): Promise<GovernedCommitResult | undefined> {
+@@ -87 +106 @@
+-continue;
++return undefined;
+@@ -113,0 +133,7 @@
++async function verifyManifest(git: GitRunner, cwd: string, req: GovernedCommitRequest, literalPaths: string[]): Promise<GovernedCommitResult | undefined> {
++if (!req.approvedFiles) return;
++const index = await readApprovedIndex(git, cwd, req, literalPaths, req.approvedFiles);
++if ('step' in index) return index;
++for (const file of req.approvedFiles) {
++const failure = await verifyFile(git, cwd, req, index.actual, file);
++if (failure) return failure;
+@@ -114,0 +141,13 @@
++}
++export async function prepareCommit(git: GitRunner, cwd: string, req: GovernedCommitRequest): Promise<{ prefix: string } | GovernedCommitResult> {
++const selection = await selectedPaths(git, cwd, req);
++if ('step' in selection) return selection;
++const branchFailure = await createBranch(git, cwd, req);
++if (branchFailure) return branchFailure;
++const stageFailure = await stageFiles(git, cwd, req, selection.literalPaths);
++if (stageFailure) return stageFailure;
++const scope = await verifyScope(git, cwd, req);
++if ('step' in scope) return scope;
++const manifestFailure = await verifyManifest(git, cwd, req, selection.literalPaths);
++return manifestFailure ?? scope;
++}
+SHA-256 ef2edcef70495a48fea24d2ef414a606d576b5e986528fb2982dc6cb0fe6819c

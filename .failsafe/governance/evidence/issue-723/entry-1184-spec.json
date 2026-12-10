@@ -1,0 +1,15 @@
+{
+ "number": 1184,
+ "title": "IMPLEMENT - plan-723-publication-scope (iteration 10, Phase 7); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-10T05:55:37Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-10T0440-c9c1ea`",
+  "Risk Grade": "L3",
+  "Target": "`.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 10, sha256 d42f08c02c4a0e7eca21616d81d698ad2c6cac4a5b7e688a58b85efda0be489e)",
+  "Report": "`.failsafe/governance/evidence/issue-723/IMPLEMENTATION-iter10.md` (Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-10T0440-c9c1ea/implement.json`"
+ },
+ "body": "Phase 7 (LD19) implemented after audit #1183 PASS; audit gate 2df3e8fc records override under OWNER-OVERRIDE-AUTHORIZATION-2.md, which names that gate; no human reviewed it. Intent lock captured at 2df3e8fc. cherry-pick -x 87c18f73 (979822ff) and 3838517d (176edc77, conflicts resolved as planned, M1-M6 restored); both labels admitted (71c9c75b). E1 blobs 32c8deaf and bf62daf5 pass; E2a, E2b, E2c pass (pinned diff ef2edcef); E3 8/8. The two verifyManifest lines audit note 1 named are governedCommitStaging.ts:170-171. Razor: governedCommit.ts 188 (main 209, ff607167 331), commitPushOpenPr 27 (main 58, ff607167 171), governedCommitStaging.ts 189, longest 35, nesting at most 2. Node 22.24.0: nine governed-commit suites 125 passing, 1 pending before and after with identical names; compile and bundle rc 0; lint 0 errors; test:node 1476/1457, same 4 environment failures as ff607167; FX1003 91/91; npm test 6444 passing, 4 failing (host pip pair; two #707 voice tar tests failing only under Git Bash GNU tar, 12/12 with Windows tar). No test or assertion change. d5dccdf4 stays excluded; not rejected, implemented or resolved. Branch-local. Next: independent /qor-substantiate."
+}
