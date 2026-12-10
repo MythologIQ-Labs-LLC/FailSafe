@@ -107,14 +107,20 @@ interface BeforeCommit {
   tree: string | undefined;
 }
 
+/** HEAD's full name; null for an unborn branch (a silent exit 1); undefined when git could not read it. */
+export function headBeforeCommit(pre: { code: number; stderr: string }, preName: string): string | null | undefined {
+  if (pre.code === 0 && FULL_NAME.test(preName)) return preName;
+  if (pre.code === 1 && !preName && !pre.stderr.trim()) return null;
+  return undefined;
+}
+
 /** #532 (plan-532c LD7a): HEAD (or unborn) and the index tree, read after staging and before the commit. */
 async function readBeforeCommit(git: GitRunner, cwd: string): Promise<BeforeCommit> {
   const pre = await git(['rev-parse', '--verify', '--quiet', 'HEAD'], cwd);
   const preName = pre.stdout.trim();
   // `--verify --quiet` exits 1 with no output on an unborn branch; a runner that could not start git
   // also answers code 1, but with an error message, so only a silent exit 1 is unborn.
-  const unborn = pre.code === 1 && !preName && !pre.stderr.trim();
-  const head = pre.code === 0 && FULL_NAME.test(preName) ? preName : unborn ? null : undefined;
+  const head = headBeforeCommit(pre, preName);
   const tree = await git(['write-tree'], cwd);
   const treeName = tree.stdout.trim();
   return { head, tree: tree.code === 0 && FULL_NAME.test(treeName) ? treeName : undefined };

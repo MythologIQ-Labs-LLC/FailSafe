@@ -184,7 +184,7 @@ export function buildCredentialSnapshot(
     else if (id) snapshot[key] = evaluate(creds, id).kind === 'value';
     else {
       const value = readSetting(key);
-      snapshot[key] = value === true ? true : typeof value === 'string' ? value.trim().length > 0 : false;
+      snapshot[key] = value === true || (typeof value === 'string' && value.trim().length > 0);
     }
   }
   return snapshot;

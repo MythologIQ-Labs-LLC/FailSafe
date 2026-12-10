@@ -9,7 +9,7 @@
 
 import * as vscode from 'vscode';
 import { execFileSync } from 'child_process';
-import { publishCheckRunPayload, defaultGitHubPost, defaultGitHubGet, resolveApiBase, type GitContext } from '../integrations/github-checks/github-checks-client';
+import { publishCheckRunPayload, defaultGitHubPost, defaultGitHubGet, resolveApiBase, type GitContext, type PublishCheckResult } from '../integrations/github-checks/github-checks-client';
 import { publishLinkageCheck } from '../integrations/github-checks/pr-linkage-publish';
 import { bindGitRemote, buildManualAdvisoryPayload, parseRepoSlug } from '../integrations/github-checks/github-checks-map';
 import { providerMessage, type IntegrationCredentials } from '../integrations/credentials/IntegrationCredentials';
@@ -66,20 +66,29 @@ export async function runGitHubAdvisory(deps: GitHubAdvisoryDeps): Promise<void>
   await deps.publish({ enabled: true, token: conn.credential, apiBaseUrl: conn.endpoint });
 }
 
-async function publishAdvisory(opts: GitHubAdvisoryOptions, creds: IntegrationCredentials): Promise<void> {
-  const root = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
-  if (!root) { vscode.window.showWarningMessage('No workspace folder open.'); return; }
+type ReadContext = (cwd: string) => GitContext;
+interface ApprovedAdvisory { root: string; ctx: GitContext }
 
-  const ctx = readGitContext(root);
+/**
+ * Workspace, origin and HEAD, the remote bound to the configured API host, then the
+ * modal consent; HEAD and origin are re-read after consent. Undefined when any step refuses.
+ */
+export async function approveAdvisory(
+  opts: GitHubAdvisoryOptions, readContext: ReadContext = readGitContext,
+): Promise<ApprovedAdvisory | undefined> {
+  const root = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
+  if (!root) { vscode.window.showWarningMessage('No workspace folder open.'); return undefined; }
+
+  const ctx = readContext(root);
   if (!ctx.remoteUrl || !ctx.headSha) {
     vscode.window.showWarningMessage('Could not resolve the git origin remote and HEAD — publishing a check requires both.');
-    return;
+    return undefined;
   }
   const api = resolveApiBase(opts.apiBaseUrl);
   const id = api && bindGitRemote(ctx.remoteUrl, api.apiHost, !!opts.apiBaseUrl?.trim());
   if (!api || !id) {
     vscode.window.showWarningMessage('Git origin is not bound to the configured GitHub API host. No publishing attempted.');
-    return;
+    return undefined;
   }
 
   // A human selection is NOT an independently verified Qor gate. Offer a
@@ -90,52 +99,69 @@ async function publishAdvisory(opts: GitHubAdvisoryOptions, creds: IntegrationCr
     { modal: true },
     'Publish advisory',
   );
-  if (consent !== 'Publish advisory') return;
-  const approved = readGitContext(root);
+  if (consent !== 'Publish advisory') return undefined;
+  const approved = readContext(root);
   if (approved.remoteUrl !== ctx.remoteUrl || approved.headSha !== ctx.headSha) {
     vscode.window.showWarningMessage('Git origin or HEAD changed during approval. No advisory published.');
-    return;
+    return undefined;
   }
+  return { root, ctx };
+}
 
-  const result = await vscode.window.withProgress(
-    { location: vscode.ProgressLocation.Notification, title: 'Publishing manual GitHub advisory…' },
-    () => publishCheckRunPayload(buildManualAdvisoryPayload(ctx.headSha!), ctx, opts, defaultGitHubPost),
-  );
+/** Record integration health and tell the user what the advisory post did. */
+export function reportAdvisory(result: PublishCheckResult, creds: IntegrationCredentials): void {
   recordIntegrationHealth('github-checks', ...healthFromGitHubPublish(result));
-  const error = (e: string | undefined): string => providerMessage(e ?? 'unknown error', creds);
-
   if (result.localOnly) {
     vscode.window.showWarningMessage(`No GitHub advisory was published (${providerMessage(result.error ?? 'unavailable', creds)}).`);
   } else if (result.ok) {
     vscode.window.showInformationMessage(`Published neutral manual advisory (not a verified SHIELD PASS)${result.checkRunId ? ` (run #${result.checkRunId})` : ''}.`);
   } else {
-    vscode.window.showErrorMessage(`GitHub advisory publish failed: ${error(result.error)}`);
+    vscode.window.showErrorMessage(`GitHub advisory publish failed: ${providerMessage(result.error ?? 'unknown error', creds)}`);
   }
+}
 
-  // #154: also publish the PR↔issue linkage check when HEAD has a PR — the
-  // `Closes #1, #2` footgun guard, beside the SHIELD verdict.
-  const fresh = readGitContext(root);
+/**
+ * #154: also publish the PR↔issue linkage check when HEAD has a PR — the
+ * `Closes #1, #2` footgun guard, beside the SHIELD verdict. Nothing is sent
+ * when origin or HEAD moved since consent.
+ */
+export async function publishLinkageForHead(
+  approved: ApprovedAdvisory, opts: GitHubAdvisoryOptions, creds: IntegrationCredentials,
+  readContext: ReadContext = readGitContext,
+): Promise<void> {
+  const { root, ctx } = approved;
+  const fresh = readContext(root);
   if (fresh.remoteUrl !== ctx.remoteUrl || fresh.headSha !== ctx.headSha) {
     vscode.window.showWarningMessage('Git origin or HEAD changed before linkage. No PR-linkage check published.');
     return;
   }
   const slug = parseRepoSlug(ctx.remoteUrl || '');
   const prNumber = resolvePrNumber(root);
-  if (slug && prNumber) {
-    const linkage = await vscode.window.withProgress(
-      { location: vscode.ProgressLocation.Notification, title: 'Publishing PR-linkage check…' },
-      () => publishLinkageCheck({
-        ctx, opts, owner: slug.owner, repo: slug.repo,
-        prNumber, get: defaultGitHubGet, post: defaultGitHubPost,
-        freshContext: async () => readGitContext(root),
-      }),
-    );
-    if (!linkage.localOnly && linkage.ok) {
-      vscode.window.showInformationMessage(`Published PR-linkage check to GitHub${linkage.checkRunId ? ` (run #${linkage.checkRunId})` : ''}.`);
-    } else if (!linkage.ok) {
-      vscode.window.showWarningMessage(`PR-linkage check skipped: ${error(linkage.error)}.`);
-    }
+  if (!slug || !prNumber) return;
+  const linkage = await vscode.window.withProgress(
+    { location: vscode.ProgressLocation.Notification, title: 'Publishing PR-linkage check…' },
+    () => publishLinkageCheck({
+      ctx, opts, owner: slug.owner, repo: slug.repo,
+      prNumber, get: defaultGitHubGet, post: defaultGitHubPost,
+      freshContext: async () => readContext(root),
+    }),
+  );
+  if (!linkage.localOnly && linkage.ok) {
+    vscode.window.showInformationMessage(`Published PR-linkage check to GitHub${linkage.checkRunId ? ` (run #${linkage.checkRunId})` : ''}.`);
+  } else if (!linkage.ok) {
+    vscode.window.showWarningMessage(`PR-linkage check skipped: ${providerMessage(linkage.error ?? 'unknown error', creds)}.`);
   }
+}
+
+async function publishAdvisory(opts: GitHubAdvisoryOptions, creds: IntegrationCredentials): Promise<void> {
+  const approved = await approveAdvisory(opts);
+  if (!approved) return;
+  const result = await vscode.window.withProgress(
+    { location: vscode.ProgressLocation.Notification, title: 'Publishing manual GitHub advisory…' },
+    () => publishCheckRunPayload(buildManualAdvisoryPayload(approved.ctx.headSha!), approved.ctx, opts, defaultGitHubPost),
+  );
+  reportAdvisory(result, creds);
+  await publishLinkageForHead(approved, opts, creds);
 }
 
 export function registerGitHubChecksCommand(

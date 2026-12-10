@@ -88,6 +88,13 @@ export function shieldCheckDecision(v: ShieldVerification, headSha: string): Shi
 const notPublished = (reason: string, detail?: string, status?: number): ShieldPublishResult =>
   ({ published: false, reason, detail, status });
 
+/** Why a post GitHub did not confirm failed: no response, a 201 without an id, or an error status. */
+export function refusalReason(status: number | undefined): string {
+  if (status === undefined) return 'transport-refused';
+  if (status === 201) return 'unconfirmed-response';
+  return 'github-error';
+}
+
 function configGuard(a: ShieldPublishArgs): ShieldPublishResult | { repo: string; apiHost: string; baseUrl: string } {
   if (!a.opts.enabled) return notPublished('disabled');
   if (!a.opts.token || !a.opts.token.trim()) return notPublished('no-token');
@@ -126,8 +133,7 @@ export async function publishVerifiedShieldCheck(a: ShieldPublishArgs): Promise<
     if ((await a.src.headSha()) !== d.payload.head_sha) return notPublished('head-moved', 'HEAD changed after verification');
     const res = await postCheckRun(d.payload, target, token, a.post, d.authority);
     if (!res.ok || res.checkRunId === undefined) {
-      const reason = res.status === undefined ? 'transport-refused' : res.status === 201 ? 'unconfirmed-response' : 'github-error';
-      return notPublished(reason, res.error, res.status);
+      return notPublished(refusalReason(res.status), res.error, res.status);
     }
     // GitHub confirmed a create (201 + id), so the check run exists even when its
     // echo differs from what was sent: report it as published and flag the

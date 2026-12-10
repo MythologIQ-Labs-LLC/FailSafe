@@ -57,15 +57,9 @@ export function withPublication(delegate: GitRunner): GitRunner {
   };
 }
 
-export function createApprovalFixture(files: string[]) {
-  const workspaceRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'failsafe-approval-fixture-'));
-  const names = new Set(files);
-  for (const name of names) {
-    const absolute = path.join(workspaceRoot, name);
-    fs.mkdirSync(path.dirname(absolute), { recursive: true });
-    fs.writeFileSync(absolute, 'selected file fixture\n');
-  }
-  const contentId = (name: string): string | null => {
+/** The Git blob id of a selected fixture file; null when it is not selected or cannot be read. */
+function fixtureContentId(workspaceRoot: string, names: Set<string>): (name: string) => string | null {
+  return (name: string): string | null => {
     if (!names.has(name)) return null;
     try {
       const bytes = fs.readFileSync(path.join(workspaceRoot, name));
@@ -74,12 +68,12 @@ export function createApprovalFixture(files: string[]) {
       ])).digest('hex');
     } catch { return null; }
   };
+}
+
+/** Answers the workspace, status, hash and index queries from fixture content; the rest goes to `delegate`. */
+function fixtureAnswer(contentId: (name: string) => string | null) {
   const selected = literalPaths;
-  const wrap = (inner: GitRunner): GitRunner => {
-    const delegate = withPublication(inner);
-    return async (args, cwd) => (cwd === workspaceRoot ? answer(args, cwd, delegate) : inner(args, cwd));
-  };
-  const answer = async (args: string[], cwd: string, delegate: GitRunner) => {
+  return async (args: string[], cwd: string, delegate: GitRunner) => {
     if (args[0] === 'rev-parse' && args.includes('--is-inside-work-tree')) return ok('true');
     if (args[0] === 'rev-parse' && args.includes('--show-prefix')) return ok('');
     if (args.includes('status') && args.includes('--porcelain=v1') && args.includes('-z')) {
@@ -98,6 +92,22 @@ export function createApprovalFixture(files: string[]) {
         '100644 ' + contentId(name) + ' 0\t' + name + '\0').join(''));
     }
     return delegate(args, cwd);
+  };
+}
+
+export function createApprovalFixture(files: string[]) {
+  const workspaceRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'failsafe-approval-fixture-'));
+  const names = new Set(files);
+  for (const name of names) {
+    const absolute = path.join(workspaceRoot, name);
+    fs.mkdirSync(path.dirname(absolute), { recursive: true });
+    fs.writeFileSync(absolute, 'selected file fixture\n');
+  }
+  const contentId = fixtureContentId(workspaceRoot, names);
+  const answer = fixtureAnswer(contentId);
+  const wrap = (inner: GitRunner): GitRunner => {
+    const delegate = withPublication(inner);
+    return async (args, cwd) => (cwd === workspaceRoot ? answer(args, cwd, delegate) : inner(args, cwd));
   };
   /** The exact-file manifest the fixture files would produce before consent. */
   const approvedFiles = (): ApprovedFile[] => [...names].sort().map(name =>

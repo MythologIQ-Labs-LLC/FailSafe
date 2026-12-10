@@ -20,6 +20,7 @@ import { bindGitRemote, isPublishable, type CheckRunPayload } from './github-che
 import { postCheckRun, toWirePayload } from './check-run-transport';
 import { INVALID_API_BASE_ERROR, NOT_PUBLISHABLE_ERROR } from './check-run-errors';
 import { apiBaseFor, githubAuthHeaders } from './github-host-affinity';
+import { interpretPullRequestResponse } from './pull-request-response';
 import { bareHost, guardedLookup, isLoopbackHostName } from '../../shared/net/addressPolicy';
 
 export interface GitHubPostFn {
@@ -141,20 +142,7 @@ export async function createPullRequest(
   if (!headers) return { ok: false, error: INVALID_API_BASE_ERROR };
   try {
     const res = await post(url, headers, JSON.stringify({ title: opts.title, head: opts.head, base: opts.base, body: opts.body }));
-    if (res.status === 401 || res.status === 403) {
-      return { ok: false, status: res.status, error: 'GitHub auth failed — check the token / pull-request write permission.' };
-    }
-    if (res.status === 422) {
-      // 422 also fires when a PR for this head already exists — not a hard failure.
-      return { ok: false, status: 422, error: 'GitHub rejected the PR (422) — branch may be unpushed or a PR already exists for it.' };
-    }
-    if (res.status < 200 || res.status >= 300) {
-      return { ok: false, status: res.status, error: `GitHub returned HTTP ${res.status}.` };
-    }
-    let prUrl: string | undefined;
-    let num: number | undefined;
-    try { const j = JSON.parse(res.body); if (j && typeof j.html_url === 'string') prUrl = j.html_url; if (j && typeof j.number === 'number') num = j.number; } catch { /* tolerate */ }
-    return { ok: true, status: res.status, url: prUrl, number: num };
+    return interpretPullRequestResponse(res);
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : String(e) };
   }
