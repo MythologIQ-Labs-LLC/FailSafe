@@ -1,0 +1,25 @@
+{
+  "phase": "audit",
+  "session_id": "2026-12-09T2337-54a5f8",
+  "ts": "2026-12-10T00:48:28Z",
+  "target": ".failsafe/governance/plans/plan-723-publication-scope.md",
+  "verdict": "PASS",
+  "report_path": ".agent/staging/AUDIT_REPORT.md",
+  "risk_grade": "L3",
+  "findings_categories": [],
+  "target_content_hash": "b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153",
+  "ledger_entry": 1150,
+  "human_oversight_note": "override authorized by the repository owner for this gate only (OWNER-OVERRIDE-AUTHORIZATION.md, received 2026-12-10T00:47:29Z); independent AI adversarial Judge review (PASS #1150); no human reviewed this gate; not a standing policy",
+  "owner_authorization": {
+    "path": ".failsafe/governance/evidence/issue-723/OWNER-OVERRIDE-AUTHORIZATION.md",
+    "sha256": "c10277187626a1fe01a400f7d8cf60f308d64fe13dfaa5b4e3ac49dbb4490ef4"
+  },
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "override",
+    "ts": "2026-12-10T00:48:28Z"
+  }
+}
