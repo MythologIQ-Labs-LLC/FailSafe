@@ -1,0 +1,41 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-09T2337-54a5f8",
+  "ts": "2026-12-10T00:51:30Z",
+  "files_touched": [
+    "FailSafe/extension/src/extension/governedCommitSelectionFiles.ts",
+    "FailSafe/extension/src/test/extension/governedCommitManifestMode.realGit.test.ts",
+    "docs/architecture/integrations/governed-commit-pr.md",
+    "docs/FEATURE_INDEX.md"
+  ],
+  "commits": [
+    "d5493aeb",
+    "1ea3e790",
+    "ed258038",
+    "8ad30e41"
+  ],
+  "test_summary": {
+    "red": "1ea3e790 (source = 0c335c92): M1-M4 pass, M5 pending (win32), M6 fail at 645; exit 1",
+    "green": "ed258038/8ad30e41: M1-M4, M6 pass, M5 pending; governed-commit suites 64 passing, 1 pending, 0 failing",
+    "test_node": "Node 22.24.0: 1476 tests, 1457 pass, 4 fail, 15 skipped; identical on baseline 0c335c92 (containmentMatrix read/write 0xC0000409 on Node 22 win32; T13(g)/LD20 host pip shims)",
+    "other": "compile and bundle rc 0; lint 0 errors 148 warnings; FX1003 91/91; citation-parity rc 0",
+    "not_run": "npm test (extension host), test:ui; M5 native (POSIX only; owner Linux evidence, exact-head CI)"
+  },
+  "source_revision": "8ad30e41a6bc8220d31def9138ae01a2ee50d675",
+  "audited_source_revision": "e6f387a7",
+  "plan_sha256": "b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153",
+  "report_path": ".failsafe/governance/evidence/issue-723/IMPLEMENTATION-iter7.md",
+  "report_content_hash": "ffcceea2c2e51849106a6766abc4a8df7d2243f7709765c3dcc0dc64580fa5e8",
+  "excluded_candidates": [
+    "d5dccdf4 (receipt; separate candidate, exclusion is not rejection, implementation or resolution)"
+  ],
+  "delivery_status": "implemented on local branch work/723-execbit; not pushed, sealed, merged or released",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-10T00:51:30Z"
+  }
+}

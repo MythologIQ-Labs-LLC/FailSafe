@@ -40489,3 +40489,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Administrative correction under owner direction (Option B, chat, 2026-12-09). The twelve #723 audit and substantiate gate files of session 2026-12-03T1651-b6fe26 recorded the AI Judge verdict in ai_provenance.human_oversight (pass or veto) because frozen qor-logic 0.176.1 refuses absent for those phases. Each was an independent fresh-context AI adversarial Judge review; no human reviewed any of them. The verdicts stand (GATE TRIBUNAL #1131 VETO, #1133 VETO, #1135 PASS, #1140 PASS, #1144 VETO, #1146 PASS; SUBSTANTIATE #1137 VETO; SESSION SEAL #1138, #1142, #1148); only the oversight attribution is superseded. The gate files, reports and ledger entries #1131-#1150 stay byte-identical; the record lists each file's value, Git blob and SHA-256. From here on audit and substantiate gates of this lane record override with a note: no human review, owner direction to proceed. Receipt candidate d5dccdf4 stays excluded; not rejected, implemented or resolved. Branch-local entry on work/723-execbit; its number collides with main and #701 and is re-chained after #701 merges. No code, test or plan change.
 
 ---
+
+### Entry #1152: IMPLEMENT - plan-723-publication-scope (iteration 7, Phase 6); not sealed
+
+**Timestamp**: 2026-12-10T00:51:30Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-09T2337-54a5f8`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 7, sha256 b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153)
+**Report**: `.failsafe/governance/evidence/issue-723/IMPLEMENTATION-iter7.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-09T2337-54a5f8/implement.json`
+
+**Content Hash**: `ffcceea2c2e51849106a6766abc4a8df7d2243f7709765c3dcc0dc64580fa5e8`
+**Previous Hash**: `78cf0d8cdefc5e5195ac505c062de0e19263a2339ff3d4517581204d4737f8d4`
+**Chain Hash (Merkle seal)**: `f9d8612cdefe97f3ec2211a3310757b140547f9f5ae0cd23925e4b9fd21c7fc6`
+
+**Decision**: Phase 6 implemented red first after audit #1150 PASS; audit gate 3bf51170 records override under the owner's authorization for that gate only (OWNER-OVERRIDE-AUTHORIZATION.md); no human reviewed it. An earlier application (94ffa2db..e93f0053) on an unauthorized override gate is reverted (d1a6069f..414a2177); the four work commits were re-applied by cherry-pick -x with identical blobs: M5 (4023f132) d5493aeb, M6 1ea3e790, fix (a1105538, 0o111 -> 0o100) ed258038, docs 8ad30e41. Red at 1ea3e790 with source equal to 0c335c92: M6 fails at 645 (approved 100755); green at ed258038: M1-M4 and M6 pass, M5 pending on win32; governed-commit suites 64 passing, 0 failing. Node 22.24.0: compile, bundle rc 0; lint 0 errors; test:node 1476/1457 pass, 4 fail, identical on baseline 0c335c92 (containmentMatrix read/write crash 0xC0000409 on Node 22 win32; T13(g)/LD20 host pip shims); FX1003 91/91; citation-parity rc 0. Not run: extension host, test:ui; M5 native proof is owner Linux evidence and exact-head CI. Receipt candidate d5dccdf4 stays excluded; not rejected, implemented or resolved. Branch-local; re-chained after #701 merges. Next: independent /qor-substantiate.
+
+---
