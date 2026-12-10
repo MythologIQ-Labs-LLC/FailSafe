@@ -41207,3 +41207,23 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Adds LD20, LD21 and Phase 8; Phases 1-7 are sealed and not reopened. LD20: docs/ARCHITECTURE_PLAN.md Build and Verification Path item 4 keeps its limits (250 lines per touched file, 40 effective lines per function, nesting 3, no nested ternaries) and gains the owner's interpretation, one sentence per owner bullet plus 'This is not an exemption from the limits.'; applied in this plan commit for the Judge to rule on minimality and correctness. LD21: every unit this PR introduced over a limit or worsened is brought within the limits (publishAdvisory 61->10, runLinkageAudit 60->37, createPullRequest 43/3->31/1, createApprovalFixture 47->19, pr-linkage-audit.ts 266->233, the five oversized test files split with identical full titles, two over-limit tests reduced), all five nested ternaries removed, integration-contracts.test.cjs restored to its main length. Unchanged inherited violations (bootstrapServers.ts, sendGitHubRequest and its arrow, integration-contracts.test.cjs ternaries and functions) are disclosed and not refactored; the Judge is asked to rule on the 'zero nested ternaries across the full PR range' reading for the five inherited ternaries in integration-contracts.test.cjs. Candidate patch (kept in the ignored .failsafe/local/723-iter11/, not committed: it repeats the relocated fake credential) sha256 90575c410ded8081f67e3eba34ce8b21689bf2c08c09eeab01327108dae45e3c, patch id e940afa14248e537851049ab4e21dc889cb6dc70 (E1' binding). Plan-time on the candidate: 25 remaining violations, all equal to main; 0 nested ternaries on changed lines; X1 0 differences; X2 difference-set sha256 1dc201ca; static inventory 426/426 with one changed line (T5); runtime titles identical plus 17 new differential tests; governed-commit plain suites 127 passing 1 pending; extension host 52 passing; FX1003 91/91. Evidence scripts razor11-measure.cjs, razor11-equivalence.cjs, razor11-test-inventory.cjs and OWNER-OVERRIDE-AUTHORIZATION-3.md committed. Plan gate human_oversight absent. Branch-local. Next: fresh independent /qor-audit.
 
 ---
+
+### Entry #1188: GATE TRIBUNAL - plan-723-publication-scope (iteration 11)
+
+**Timestamp**: 2026-12-10T08:51:51Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-10T0824-811214`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 11, sha256 3746d0b93e81563fb9d6491574691ff43c56a777791e5ac1a433e3ef6c878291, commit 553e4b55)
+**Report**: `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter11.md`
+**Gate**: `.qor/gates/2026-12-10T0824-811214/audit.json` (audit-iter1.json), verdict VETO, human_oversight override under `OWNER-OVERRIDE-AUTHORIZATION-3.md` (sha256 c1178dccaf236615b9c087c565d4a45e5b7842d262e1c114facb9cf8fea89513), which names the #723 iteration-11 audit gate; the gate records the independent Judge's VETO and no human reviewed it
+
+**Content Hash**: `f940efa67020f3751d5882aa04e033889e4947b90c1bb9ae0e2418c5943952c3`
+**Previous Hash**: `53a7ef3796896c4c8b1f3edee33acf1439628931350cd12c5223a8cf3e1b43ce`
+**Chain Hash (Merkle seal)**: `78282492fc0544795aea5d71eb7fbd8375116e6c89efca3717b57a68bfe173a4`
+
+**Decision**: Independent fresh-context Judge. VETO on three plan-text grounds; the candidate code held under every check run. V1 (test-failure): the iteration-11 plain-Mocha CI glob governedCommit*.test.js includes the host-only Link, IndexGuard and Scope suites and stops on a missing vscode module; list the 13 plain files. V2 (governance provenance, gate category coverage-gap): the bootstrapServers.ts no-e2e token cites no owner record; cite the owner's choice verbatim by path and sha256. V3 (specification-drift): the amendment's closing sentence is not the owner's verbatim line; use 'This is not a blanket exemption from architectural standards.' and correct the minimality claim. Rulings: R1 amendment minimal apart from V3; R2 the five inherited nested ternaries in integration-contracts.test.cjs are not a VETO ground if the seal discloses them by line; R3 classification table reproduced cell for cell (25 remaining violations, each equal to main); R4 behaviour preserved (X1 0 differences, X2 1dc201ca reproduced, inventory diff exactly T5, titles identical); R5 E1' patch id e940afa1 reproduced. Notes N1-N10 for implement and seal (N4: the host command gives 51 passing, not 52). Authorization 3 does not extend to iteration 12. Branch-local.
+
+---

@@ -1,0 +1,39 @@
+{
+  "phase": "audit",
+  "session_id": "2026-12-10T0824-811214",
+  "ts": "2026-12-10T08:51:39Z",
+  "target": ".failsafe/governance/plans/plan-723-publication-scope.md",
+  "verdict": "VETO",
+  "report_path": ".failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter11.md",
+  "report_sha256": "f940efa67020f3751d5882aa04e033889e4947b90c1bb9ae0e2418c5943952c3",
+  "risk_grade": "L3",
+  "findings_categories": [
+    "test-failure",
+    "coverage-gap",
+    "specification-drift"
+  ],
+  "veto_grounds": [
+    "V1 test adequacy: plain-Mocha CI glob governedCommit*.test.js includes host-only suites (Link, IndexGuard, Scope)",
+    "V2 governance provenance: no cited owner record for the bootstrapServers.ts no-e2e token",
+    "V3 specification drift: amendment closing sentence is not the owner's verbatim line; minimality claim incorrect"
+  ],
+  "non_blocking_notes": [
+    "N1-N10 (see report)"
+  ],
+  "target_content_hash": "3746d0b93e81563fb9d6491574691ff43c56a777791e5ac1a433e3ef6c878291",
+  "target_revision": "553e4b55",
+  "ledger_entry": 1188,
+  "human_oversight_note": "override authorized by the repository owner for this gate (OWNER-OVERRIDE-AUTHORIZATION-3.md, received 2026-12-10T07:48:50Z; '#723 iteration-11 audit gate'); this gate records the independent AI adversarial Judge's VETO (#1188); no human reviewed this gate; not a standing policy; the authorization does not extend to iteration 12",
+  "owner_authorization": {
+    "path": ".failsafe/governance/evidence/issue-723/OWNER-OVERRIDE-AUTHORIZATION-3.md",
+    "sha256": "c1178dccaf236615b9c087c565d4a45e5b7842d262e1c114facb9cf8fea89513"
+  },
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "override",
+    "ts": "2026-12-10T08:51:39Z"
+  }
+}
