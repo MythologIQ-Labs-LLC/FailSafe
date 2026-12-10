@@ -41170,3 +41170,21 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Independent fresh-context Judge. Reality = Promise: outside governance records 2df3e8fc..56c08c8d changes only governedCommit.ts and governedCommitStaging.ts (979822ff, blobs 32c8deaf and bf62daf5, equal to 87c18f73) and the two docs files; git diff 3838517d HEAD on the docs is exactly the FX885 row (label, M1-M6 x2) and the contract bullet label; grep -c unadmitted 0. No test, dependency, workflow or allowlist change. Judge-run: razor8-equivalence.py E1, E2a, E2b, E2c pass at HEAD (pinned diff ef2edcef); --self-test E1 8/8, E2 8/8; script sha256 aef6a9f6 unchanged. Razor by TypeScript compiler API: governedCommit.ts 188 (main 209), commitPushOpenPr 27 nesting 1 (main 58), governedCommitStaging.ts 189, longest verifyFile 35, nesting at most 2; eslint --max-warnings 0 rc 0. #715 consent order intact (initial-index check before checkout -b, symbolic-ref check, post-switch check before add, scope guard, manifest verification before commit); publishApprovedCommit call unchanged (LD1-LD6). Node 22.24.0: nine governed-commit suites 125 passing, 1 pending; FX1003 91/91; test:node 1476/1457, 4 environment failures (containmentMatrix read/write 0xC0000409, T13(g), LD20); npm test 6446 passing, 35 pending, 2 failing (host pip install-handler pair), census 607/607, architecture 19. #1184 recomputed; verify-ledger post-anchor clean; governance-health 8/8; intent lock VERIFIED; sidecars payload_ok/hmac_ok; publication boundary 754 = 754. Disclosures: pre-existing nested ternary governedCommit.ts:117 (on main since #532, outside Phase 7, bound by E1); commitPushOpenPr own nesting 1. human_oversight override covers only the oversight field; no human reviewed this gate. d5dccdf4 stays excluded; not rejected, implemented or resolved. Not merge-admissible: O1-O4, re-chain, exact-head CI including M5. Branch-local.
 
 ---
+
+### Entry #1186: DECISION - #723 owner holds O1, O3 and O4
+
+**Timestamp**: 2026-12-10T07:17:11Z
+**Phase**: DECISION
+**Author**: Governor
+**Session**: `2026-12-10T0440-c9c1ea`
+**Risk Grade**: L3
+**Report**: `.failsafe/governance/evidence/issue-723/OWNER-DECISIONS-O1-O3-O4.md` (Content Hash = SHA256, LF-normalized)
+**Decided by**: repository owner, message of 2026-12-10 relayed verbatim in the operator session
+
+**Content Hash**: `88213f178eb2fb7d97566bb769312c9a330234002c05901826b1f820bdbdfdc3`
+**Previous Hash**: `476819a78af0d27d7f2a5d02cc962415fa2761095f420636629cdcde220c8356`
+**Chain Hash (Merkle seal)**: `72eac78826690fd3ac391158fc89cdc0c6b12b1a3f5b504ff493d10b3381fd65`
+
+**Decision**: Owner decisions recorded verbatim with their boundaries. O1 accepted: single-parent exact-base create-only publication (LD2) is the default, under invariants LD1-LD10 and the disclosed limitations; no automatic merge-commit publication or other publication strategy in this release scope. O3 accepted after a pre-recording check at df5c8021 found no material discrepancy: least-privilege consent A2 + B-B + C1 + D1; one modal Yes covers commit, create-only push to the stated destination and, only with a configured token whose API origin is shown, the PR; two non-material wording notes surfaced (headline names push and PR when publication is refused or no token is configured). Recorded in the governed-commit-pr contract (#715 checklist item 1). O4: d5dccdf4 excluded from the current release scope; a release-scope disposition, not a rejection, implementation or resolution; reopened only for a binding release requirement or demonstrated security defect. MERGE-ADMISSION updated (O4 row added). O2 stays open; no merge authorization. Branch-local.
+
+---

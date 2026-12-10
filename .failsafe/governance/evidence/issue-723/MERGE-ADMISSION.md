@@ -3,14 +3,16 @@
 **Session**: `2026-12-03T1651-b6fe26`
 **Seal**: ledger Entry #1148 (`SEAL-iter6.md`, plan iteration 6 Phase 5, LD15-LD17, on merge f0afb80c with origin/main 7312c2a9), on top of the Phase 4 re-seal (`SEAL-iter4.md`, Entry #1083 when written, #1142 after the round-3 re-chain) and the iteration-3 seal (`SEAL.md`, Entry #1065 branch-local, #1079 after round 2, #1138 after round 3), which followed the VETO (`SEAL-VETO.md`, #1064, #1078, now #1137) and the redaction (`REDACTION.md`). Ledger and Shadow Genome numbers below are round-3 values unless marked; read older records through the tables in `LEDGER-RECHAIN.md`.
 **Status**: sealed on the branch; not merge-admissible. Every item below is open. The seal grants none of them.
+**Update 2026-12-10**: the owner decided O1 (accepted), O3 (accepted) and O4 (release-scope exclusion) in `OWNER-DECISIONS-O1-O3-O4.md` (ledger #1186). O2 stays open, and #723 stays not merge-admissible until it is met. O4 was added in plan iteration 7 and is listed here now. Later seals: #1177 (Phase 6, after the round-4 re-chain) and #1185 (Phase 7, df5c8021).
 
 ## Owner items (not inferred, not approved by the plan, the audit or the seal)
 
 | Item | What is needed | State |
 |---|---|---|
-| O1 | Owner acceptance of the single-parent publication policy (plan LD2) as the default. It fails closed: multi-commit local history, multi-parent commits and existing target branches are refused for publication and stay local. | open |
+| O1 | Owner acceptance of the single-parent publication policy (plan LD2) as the default. It fails closed: multi-commit local history, multi-parent commits and existing target branches are refused for publication and stay local. | accepted 2026-12-10, with the boundaries in `OWNER-DECISIONS-O1-O3-O4.md` (no merge-commit or other publication strategy in this release scope) |
 | O2 | The holds that already existed on #723: (a) owner GO for merge; (b) installed VS Code on Windows and Dev Container acceptance (the #719 handoff contract of 2026-11-19); (c) the #705 credential separation gate. | open |
-| O3 | #715 closes at merge only if the owner records the #715 consent-scope decision (#715 checklist item 1) and O2 is met. Otherwise #715 gets a status comment and stays open. | open |
+| O3 | #715 closes at merge only if the owner records the #715 consent-scope decision (#715 checklist item 1) and O2 is met. Otherwise #715 gets a status comment and stays open. | consent scope accepted 2026-12-10 (A2 + B-B + C1 + D1; recorded in the contract); #715 closure still waits for O2 |
+| O4 | Receipt candidate d5dccdf4 (PR #723 comment 7491073538). | excluded from the current release scope 2026-12-10; a release-scope disposition, not a rejection, implementation or resolution; reopened only for a binding release requirement or a demonstrated security defect |
 
 ## Issue dispositions after merge (evidence-backed, plan Phase 3 step 8)
 

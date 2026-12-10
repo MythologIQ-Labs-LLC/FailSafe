@@ -1,0 +1,14 @@
+{
+ "number": 1186,
+ "title": "DECISION - #723 owner holds O1, O3 and O4",
+ "fields": {
+  "Timestamp": "2026-12-10T07:17:11Z",
+  "Phase": "DECISION",
+  "Author": "Governor",
+  "Session": "`2026-12-10T0440-c9c1ea`",
+  "Risk Grade": "L3",
+  "Report": "`.failsafe/governance/evidence/issue-723/OWNER-DECISIONS-O1-O3-O4.md` (Content Hash = SHA256, LF-normalized)",
+  "Decided by": "repository owner, message of 2026-12-10 relayed verbatim in the operator session"
+ },
+ "body": "Owner decisions recorded verbatim with their boundaries. O1 accepted: single-parent exact-base create-only publication (LD2) is the default, under invariants LD1-LD10 and the disclosed limitations; no automatic merge-commit publication or other publication strategy in this release scope. O3 accepted after a pre-recording check at df5c8021 found no material discrepancy: least-privilege consent A2 + B-B + C1 + D1; one modal Yes covers commit, create-only push to the stated destination and, only with a configured token whose API origin is shown, the PR; two non-material wording notes surfaced (headline names push and PR when publication is refused or no token is configured). Recorded in the governed-commit-pr contract (#715 checklist item 1). O4: d5dccdf4 excluded from the current release scope; a release-scope disposition, not a rejection, implementation or resolution; reopened only for a binding release requirement or demonstrated security defect. MERGE-ADMISSION updated (O4 row added). O2 stays open; no merge authorization. Branch-local."
+}
