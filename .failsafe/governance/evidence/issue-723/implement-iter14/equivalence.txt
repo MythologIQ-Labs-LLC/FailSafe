@@ -1,0 +1,8 @@
+X1 T1: 160 inputs, 0 differences
+X1 T2: 17 inputs, 0 differences
+X1 T3: 85 inputs, 0 differences
+X1 T4: 17 inputs, 0 differences
+X2 files: 8 changed, 0 added; code lines removed 80, added 128; only removed 29, only added 77
+X2 difference-set sha256: 1dc201ca3bbbfe81c9126189c47d299d707ca229cd8e6d3338fd10db8684748e
+X1 and X2: pass (X2 difference set printed with --print; compare its hash with the plan)
+rc=0

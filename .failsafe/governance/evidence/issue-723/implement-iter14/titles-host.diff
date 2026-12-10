@@ -1,0 +1,5 @@
+23a24,27
+> #723 publishAdvisory units (approval, report, linkage hand-off) approveAdvisory: declined consent returns nothing; a HEAD change during consent refuses; unchanged returns the context
+> #723 publishAdvisory units (approval, report, linkage hand-off) approveAdvisory: no origin or HEAD, and an origin not bound to the API host, refuse before the consent dialog
+> #723 publishAdvisory units (approval, report, linkage hand-off) publishLinkageForHead: an origin or HEAD change since consent refuses before any PR lookup or request
+> #723 publishAdvisory units (approval, report, linkage hand-off) reportAdvisory: shows the local-only, published or failed message

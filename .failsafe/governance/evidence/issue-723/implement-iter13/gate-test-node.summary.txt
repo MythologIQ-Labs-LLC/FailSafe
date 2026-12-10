@@ -1,0 +1,35 @@
+# Summary of the full log (kept in the ignored folder .failsafe/local/723-iter14/full-logs/implement-iter13/gate-test-node.txt.clean, sha256 3f218832e567eff12ff8885a03752bc8ae91dee115c5e7698b9a6bda5896ff3e; ANSI colour codes stripped, host paths redacted)
+
+ℹ wall-clock, above-normal priority: worst turn held 42.0 ms (wall 42.0, main-thread CPU 47.0, run-queue wait 0.0) over 15 turns
+ℹ every call: wall-clock, above-normal priority: worst turn held 229.3 ms (wall 229.3, main-thread CPU 219.0, run-queue wait 0.0) over 12 turns
+ℹ call 1 of 5 only: wall-clock, above-normal priority: worst turn held 225.6 ms (wall 225.6, main-thread CPU 218.0, run-queue wait 0.0) over 14 turns
+ℹ call 3 of 5 only: wall-clock, above-normal priority: worst turn held 217.8 ms (wall 217.8, main-thread CPU 219.0, run-queue wait 0.0) over 15 turns
+ℹ 120 ms on every call: wall-clock, above-normal priority: worst turn held 138.8 ms (wall 138.8, main-thread CPU 141.0, run-queue wait 0.0) over 9 turns
+ℹ live Atomics.wait: wall-clock, above-normal priority: worst turn held 215.1 ms (wall 215.1, main-thread CPU 0.0, run-queue wait 0.0) over 9 turns
+ℹ live spawnSync: wall-clock, above-normal priority: worst turn held 392.6 ms (wall 392.6, main-thread CPU 16.0, run-queue wait 0.0) over 6 turns
+ℹ captured Atomics.wait: wall-clock, above-normal priority: worst turn held 213.4 ms (wall 213.4, main-thread CPU 0.0, run-queue wait 0.0) over 6 turns
+ℹ captured spawnSync: wall-clock, above-normal priority: worst turn held 309.1 ms (wall 309.1, main-thread CPU 16.0, run-queue wait 0.0) over 6 turns
+ℹ destructured execSync: wall-clock, above-normal priority: worst turn held 449.4 ms (wall 449.4, main-thread CPU 0.0, run-queue wait 0.0) over 6 turns
+ℹ tests 1616
+ℹ suites 110
+ℹ pass 1577
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 38
+ℹ todo 0
+ℹ duration_ms 147925.0671
+
+test at src\test\scripts\g4RepoIntegrity.test.cjs:17:26
+✖ an object substituted under the same id is BLOCKED (audit #962 V9) (11301.5038ms)
+  Error: ENOENT: no such file or directory, copyfile '<user-profile>\AppData\Local\Temp\g4-falsify-9c8MQm\case-1\.git\objects\35\47c2085f8fdada9b440d61ebb4e4c5b2b5e70c' -> '<user-profile>\AppData\Local\Temp\g4-falsify-9c8MQm\case-1\.git\objects\45\c43ede35a32c223fff6b10f0534b061c4e47ee'
+      at Object.copyFileSync (node:fs:3177:11)
+      at TestContext.<anonymous> (FailSafe\extension\src\test\scripts\g4RepoIntegrity.test.cjs:73:6)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'copyfile',
+    path: '<user-profile>\\AppData\\Local\\Temp\\g4-falsify-9c8MQm\\case-1\\.git\\objects\\35\\47c2085f8fdada9b440d61ebb4e4c5b2b5e70c',
+    dest: '<user-profile>\\AppData\\Local\\Temp\\g4-falsify-9c8MQm\\case-1\\.git\\objects\\45\\c43ede35a32c223fff6b10f0534b061c4e47ee'
+  }
+rc=1

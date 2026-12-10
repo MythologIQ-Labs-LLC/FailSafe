@@ -1,0 +1,8 @@
+
+> mythologiq-failsafe@6.0.13 compile
+> tsc -p ./ && node ./scripts/copy-ui-js.cjs
+
+copy-ui-js: mirrored 130 .js file(s) src/ → out/
+copy-ui-js: emitted browser-ESM education/lessons.js → out/education-browser/
+copy-ui-js: emitted browser-ESM education/lessonTriggers.js → out/education-browser/
+rc=0

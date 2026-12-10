@@ -1,0 +1,5 @@
+# Summary of the full log (kept in the ignored folder .failsafe/local/723-iter14/full-logs/implement-iter14/gate-test-ui.txt.clean, sha256 05d51b5e5af11f446436b05097fb065eba7b3aa0b03aa71676e1be5e9d9fa9c5; ANSI colour codes stripped, host paths redacted)
+
+  4 skipped
+  264 passed (2.8m)
+rc=0

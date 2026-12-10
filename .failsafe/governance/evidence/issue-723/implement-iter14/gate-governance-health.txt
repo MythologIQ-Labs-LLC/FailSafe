@@ -1,0 +1,9 @@
+OK            docs/META_LEDGER.md  passes health checks (disclosed pre-anchor residuals tolerated; post-anchor band clean)  -> 
+OK            docs/CONCEPT.md  passes health checks  -> 
+OK            docs/ARCHITECTURE_PLAN.md  passes health checks  -> 
+OK            docs/SYSTEM_STATE.md  passes health checks  -> 
+OK            docs/SHADOW_GENOME.md  passes health checks  -> 
+OK            docs/BACKLOG.md  passes health checks  -> 
+OK            docs/FEATURE_INDEX.md  passes health checks  -> 
+OK            docs/GOVERNANCE_INDEX.md  passes health checks  -> 
+rc=0

@@ -1,0 +1,15 @@
+{
+ "number": 1196,
+ "title": "IMPLEMENT - plan-723-publication-scope (iteration 14, Phase 8); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-10T21:15:48Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-10T0824-811214`",
+  "Risk Grade": "L3",
+  "Target": "`.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 14, sha256 3be39ff47e78f532ecc4ecc0d91a00d2d406442134be0e7ec79247417833ee81)",
+  "Report": "`.failsafe/governance/evidence/issue-723/IMPLEMENTATION-iter14.md` (Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-10T0824-811214/implement.json` (implement-iter1.json), human_oversight absent (accurate; no owner authorization covers the implement gate)"
+ },
+ "body": "Phase 8 implemented after audit #1195 PASS. verdict_reconcile 0 findings; intent lock re-captured at cafb1b5b for plan 3be39ff4 (iteration-13 lock kept). Commits c20792b5 (red, iteration 13), b32c621d (green, iteration 13; that implement stopped at the #474 C4 regression with no gate or entry) and d9fc6dc7 (iteration-14 delta, one commit, scoped no-e2e token for bootstrapServers.ts repeated verbatim). E1': from 51bdb75c c9114339, from ff66cca3 33451023. Static #474 C4 check: 8 passing 1 failing at cafb1b5b, 9 passing at d9fc6dc7. Node v24.19.0 (Node 22 not installed): 127 passing 1 pending; 160 passing; 51 passing; npm test 6463 passing, 35 pending, 2 failing (vendorVoiceSource and packageVoicePack GNU tar host failures, reproduced on 9c70ad92), architecture-index 19; test:node 1616/1578, 0 fail; test:ui 264 passed, 4 skipped; FX1003 91/91; lint 0 errors; runner-coverage PASS 828; citation-parity rc 0. X1 0 differences, X2 1dc201ca; inventory 426/426, diff T5; plain titles identical, host titles 47 relocated plus 4; Razor table equal to the plan, 25 violations each equal to 9c70ad92, 0 new or worsened. Release-mode E2E gate AUDIT line and PASS; installed-host step 4 PENDING (INSTALLED-HOST-ACCEPTANCE-STEP4.md). Boundary 754 unchanged; full test logs kept local, summaries committed. Branch-local. Next: independent /qor-substantiate."
+}

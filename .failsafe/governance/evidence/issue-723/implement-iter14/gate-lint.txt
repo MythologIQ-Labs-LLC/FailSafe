@@ -1,0 +1,288 @@
+
+> mythologiq-failsafe@6.0.13 lint
+> eslint src --ext ts
+
+
+FailSafe\extension\src\extension\bootstrapServers.ts
+  502:16  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+  503:18  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\extension\bootstrapVoicePack.ts
+  54:20  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\extension\commands.ts
+  229:30  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+FailSafe\extension\src\extension\main.ts
+  81:5  warning  'featureGate' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+FailSafe\extension\src\genesis\chat\handlers\RiskChatHandler.ts
+  91:5  warning  'riskManager' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+FailSafe\extension\src\integrations\mcp\mcpSession.ts
+  46:9  warning  'session' is never reassigned. Use 'const' instead  prefer-const
+
+FailSafe\extension\src\integrations\open-design\OpenDesignSseClient.ts
+  87:12  warning  Unexpected constant condition  no-constant-condition
+
+FailSafe\extension\src\qorelogic\risk\wireAutoDerivation.ts
+  37:53  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  40:43  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+FailSafe\extension\src\qorlogic\qorHostReceiptVerify.ts
+  41:10  warning  Unexpected constant condition  no-constant-condition
+
+FailSafe\extension\src\roadmap\ConsoleServer.ts
+  337:85  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  342:61  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  344:59  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  345:65  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  350:67  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  351:67  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  352:59  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+FailSafe\extension\src\roadmap\routes\ActionsRoute.ts
+  277:17  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+FailSafe\extension\src\roadmap\routes\CheckpointRoute.ts
+  12:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+FailSafe\extension\src\roadmap\routes\SettingsRoute.ts
+  7:32  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+FailSafe\extension\src\roadmap\routes\TransparencyRiskRoute.ts
+  101:41  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  125:41  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+FailSafe\extension\src\roadmap\routes\VoicePackRoute.ts
+   99:16  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+  100:18  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\roadmap\routes\types.ts
+  13:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  13:35  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  31:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  32:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  33:44  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  34:38  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  36:18  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  37:19  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  38:16  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  39:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  40:29  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  41:33  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  45:45  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  46:26  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  48:32  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  50:39  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  66:33  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  66:41  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  67:27  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  68:36  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  69:39  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  70:51  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  85:24  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  86:27  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  87:30  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  88:31  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  89:35  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+FailSafe\extension\src\roadmap\services\CheckpointStore.ts
+  8:21  warning  'inferPhaseKeyFromPlan' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+FailSafe\extension\src\roadmap\services\ConsoleRouteRegistrar.ts
+  248:69   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  265:37   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  310:46   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  314:49   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  353:59   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  354:63   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  355:53   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  356:71   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  362:51   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  399:71   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  456:45   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  457:71   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  458:83   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  459:62   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  461:67   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  462:71   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  575:68   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  582:108  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  583:120  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  584:118  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+FailSafe\extension\src\test\education\education-glossary.test.ts
+  104:24  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\education\education-lesson.test.ts
+  103:24  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\education\learn-essay-list.test.ts
+  123:24  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\education\learn-essay-sections.test.ts
+  130:24  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+  157:37  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+  257:32  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+  289:26  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\education\learn-glossary-render.test.ts
+  111:26  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\extension\agents-window-configure.test.ts
+  69:16  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+  70:18  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\extension\teardownResources.test.ts
+  61:16  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+  62:18  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\extension\voice-pack-activation.test.ts
+  44:23  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\extension\voice-pack-install-custody.test.ts
+  157:20  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\extension\voice-pack-install-test-helpers.ts
+  29:16  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+  59:18  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\genesis\FeedbackManager.test.ts
+  127:11  warning  'entry' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+FailSafe\extension\src\test\integrations\agent-observe\openhands-import.extensionHost.test.ts
+  262:5  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\integrations\bicameral\echo-mcp-server.test.ts
+  20:7  warning  'sideChannelFile' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+FailSafe\extension\src\test\integrations\mcp\McpClientHost.test.ts
+  33:7  warning  'onClose' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+FailSafe\extension\src\test\integrations\open-design\OpenDesignSseClient.test.ts
+  146:53  warning  'init' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+FailSafe\extension\src\test\integrations\sarif\sarif-parser.test.ts
+  142:16  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+  143:18  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\planning\PlanManager.test.ts
+  865:20  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\qorelogic\WorkspaceMigration.test.ts
+  142:20  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\qorlogic\QorLogicSkillIngestor.test.ts
+  54:10  warning  'ensureSkillDir' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+FailSafe\extension\src\test\roadmap\AudioVaultService.test.ts
+  5:13  warning  'crypto' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+FailSafe\extension\src\test\roadmap\BrainstormService.test.ts
+  121:11  warning  'node' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+FailSafe\extension\src\test\roadmap\ConsoleRouteRegistrar.test.ts
+  264:16  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+  265:16  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+  266:18  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\roadmap\EventSubscriptionManager.test.ts
+  23:15  warning  'planId' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+FailSafe\extension\src\test\roadmap\HubSnapshotService.test.ts
+  238:16  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\roadmap\IdeationBuffer.test.ts
+  28:20  warning  'lastDropped' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+FailSafe\extension\src\test\roadmap\ModelAdapter.test.ts
+  34:72  warning  Empty block statement  no-empty
+
+FailSafe\extension\src\test\roadmap\SreRoute.test.ts
+  3:68  warning  'SreViewModel' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+FailSafe\extension\src\test\roadmap\brainstorm-canvas.test.ts
+  66:28  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\roadmap\command-center-deeplink.test.ts
+  7:5  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\roadmap\connection.test.ts
+  177:35  warning  'cb' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  194:35  warning  'cb' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+FailSafe\extension\src\test\roadmap\console-xss-integrations.test.ts
+  19:57  warning  'settle' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+FailSafe\extension\src\test\roadmap\llm-status.test.ts
+  180:9  warning  'recheckCount' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+FailSafe\extension\src\test\roadmap\silence-timer.test.ts
+  81:14  warning  Unexpected constant condition  no-constant-condition
+
+FailSafe\extension\src\test\roadmap\transparency-renderer.test.ts
+  105:13  warning  'container' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  126:13  warning  'container' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  147:13  warning  'container' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  186:13  warning  'container' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+FailSafe\extension\src\test\roadmap\voice-controller-transitions.test.ts
+  11:10  warning  'applyVoiceSettings' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  13:10  warning  'SttEngine' is defined but never used. Allowed unused vars must match /^_/u           @typescript-eslint/no-unused-vars
+
+FailSafe\extension\src\test\roadmap\wake-word-listener-retry-teardown.test.ts
+  31:14  warning  Unexpected constant condition  no-constant-condition
+
+FailSafe\extension\src\test\scripts\packageVoicePack.test.ts
+  199:22  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\scripts\vendorVoiceTestSupport.ts
+  7:27  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\security.test.ts
+    8:5   warning  'validateAgentPersona' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  135:21  warning  'publicKey' is assigned a value but never used. Allowed unused vars must match /^_/u    @typescript-eslint/no-unused-vars
+  146:21  warning  'publicKey' is assigned a value but never used. Allowed unused vars must match /^_/u    @typescript-eslint/no-unused-vars
+
+FailSafe\extension\src\test\ui\brainstorm-render-idempotency.spec.ts
+  29:6  warning  'Pg' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+FailSafe\extension\src\test\ui\helpers\voicePackConsoleFixture.ts
+   15:35  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+   19:16  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+   40:28  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+   41:26  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+   58:26  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+   59:25  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+   91:36  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+  104:39  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\ui\replay-tab.spec.ts
+  257:7  warning  'startCount' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+FailSafe\extension\src\test\voice-pack\publisher-auth.test.ts
+  8:14  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\voice-pack\transactional-swap-custody.test.ts
+  57:36  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\voice-pack\voice-pack-detector-fixture.ts
+  13:23  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\test\voice-pack\voice-pack-restart-auth.test.ts
+  11:23  warning  Require statement not part of import statement  @typescript-eslint/no-var-requires
+
+FailSafe\extension\src\webui\lib\failsafe-client.ts
+  61:45  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  62:24  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+FailSafe\extension\src\webui\protocol.ts
+  133:45  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  134:24  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  208:38  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  209:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+✖ 148 problems (0 errors, 148 warnings)
+
+rc=0

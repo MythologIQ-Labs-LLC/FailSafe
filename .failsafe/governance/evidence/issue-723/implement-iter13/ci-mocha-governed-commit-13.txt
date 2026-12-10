@@ -1,0 +1,171 @@
+
+
+  commitPushOpenPr — governed Organize ladder
+    ✔ full path → step "pr" with the PR url
+    ✔ not a git repo → step "not-a-repo", no writes
+    ✔ nothing staged among paths → step "noop"
+    ✔ no token → step "pushed" + compare url (floor)
+    ✔ no origin remote → step "committed" locally only
+    ✔ push fails → step "committed" with the push error
+    ✔ PR rejected (422) → step "pushed" + compare url, never throws
+    ✔ stages exactly the named paths (add -A -- <paths>)
+
+  commitPushOpenPr — credential redaction (#241 F-3)
+    ✔ credentialed origin → remoteUrl in the result is redacted
+    ✔ push stderr echoing a credentialed url → warning is redacted
+    ✔ credential-bearing Git fetch URL is redacted and cannot authorize outbound push or PR
+    ✔ ssh remotes are untouched — `git@` is a username, not a secret
+    ✔ token-as-username origin (no colon) is redacted too
+
+  redactUrlCredentials
+    ✔ redacts every credentialed http(s) url in a multi-line blob
+    ✔ leaves urls without userinfo untouched, including @ inside a path
+    ✔ #349 — a raw @ inside the password redacts to the LAST @ (no tail leak)
+    ✔ #349 — a previously partial redaction collapses correctly
+    ✔ is idempotent — re-redacting an already-redacted url is stable
+
+  commitPushOpenPr — commit binding (#532 B286)
+    ✔ bound: parent, tree, message and branch tip match -> commitSha is the full name
+    ✔ a foreign parent (another commit landed after the pre-HEAD read) leaves commitSha unset; the warning names the parent check
+    ✔ a changed tree or message leaves commitSha unset and names hooks and trailers
+    ✔ a branch tip that is not the commit, and a non-full name, leave commitSha unset
+    ✔ an unborn pre-HEAD binds a root commit (no parents) and refuses a commit that has a parent
+    ✔ review N5: a runner that could not start git (exit 1 with an error) is not an unborn branch; the warning says it could not read HEAD
+    ✔ a pre-HEAD git cannot read leaves commitSha unset
+    ✔ unverified new commit never reaches remote push or authenticated PR
+
+  #719 D1-D5 pre-consent discovery, real Git
+    ✔ D1: change discovery runs no fsmonitor hook, clean filter or process filter, and never rewrites the index (461ms)
+    ✔ D1: the directory manifest snapshot runs no filter and never rewrites the index (480ms)
+    ✔ D2: a non-ASCII top-level filename is reported unquoted and committed after approval (1282ms)
+    ✔ D3: a nested workspace reports workspace-relative paths and commits its own new file (1358ms)
+    ✔ D4: an action change outside a nested workspace never commits the operator's same-named file (339ms)
+    ✔ D5: a file-only selection still shows the exact files before consent (1257ms)
+    ✔ D6: a directory containing a submodule lists only its own new file and runs no submodule filter (1922ms)
+    ✔ D7: selecting the submodule refuses before the prompt; its parent directory offers only the new file (1800ms)
+
+  runGovernedCommitFlow
+    ✔ no changes → noop, never prompts
+    ✔ declined → records to the ledger, no commit
+    ✔ approved + token → drives the ladder to a PR; branch is timestamp-stamped
+
+  runGovernedCommitFlow — linkCommit (#532 B286)
+    ✔ committed, pushed and pr each call linkCommit once with the bound commit and the run
+    ✔ never called on declined, noop, not-a-repo, a failed commit or an unbound commit
+    ✔ a throwing linkCommit leaves the result unchanged
+
+  runGovernedCommitFlow - affected architecture decisions (B311)
+    ✔ lines are appended to the prompt, capped at 3
+    ✔ no lines: the prompt is unchanged
+    ✔ a throwing or rejecting describe leaves the prompt unchanged, and Yes still commits
+
+  runGovernedCommitFlow - affected architecture decisions through describe (B311)
+    ✔ the prompt carries review text, a capped long path and at most 3 lines, then "and N more"
+    ✔ an RLO path is rendered as review text and refused before any prompt
+
+  #723 pre-commit HEAD classification
+    ✔ exit 0 with a full SHA-1 or SHA-256 name is that name; any other name is unreadable
+    ✔ a silent exit 1 is unborn; exit 1 with a name or an error, and other exits, are unreadable
+
+  #723 approved mode before consent (real Git)
+    ✔ M1: with core.filemode false the cached-mode lookup runs under the guard and no fsmonitor hook runs (352ms)
+    ✔ M2: with core.filemode false a content edit of a tracked executable is approved and committed as 100755 (899ms)
+    ✔ M3: an unverifiable core.filemode refuses before any file is hashed; a real invalid value refuses earlier (305ms)
+    ✔ M4: with core.filemode true or unset the approved mode is the committed mode (100644 on Windows) (1622ms)
+    - M5: POSIX owner execute bit alone controls approved and committed modes for new and tracked files
+    ✔ M6: the approved mode follows the owner execute bit alone on every platform (reported permissions injected) (626ms)
+
+  commitPushOpenPr #476 pre-egress branch/index identity
+    ✔ #715 empty path set refuses before any status, checkout, add, commit, push or PR
+    ✔ #715 blank filename refuses before any status, checkout, add, commit, push or PR
+    ✔ #715 NUL in filename refuses before any status, checkout, add, commit, push or PR
+    ✔ #715 root dot refuses before any status, checkout, add, commit, push or PR
+    ✔ #715 root dot slash refuses before any status, checkout, add, commit, push or PR
+    ✔ #715 parent-normalized directory refuses before any status, checkout, add, commit, push or PR
+    ✔ #715 parent-normalized file refuses before any status, checkout, add, commit, push or PR
+    ✔ #715 parent outside repository refuses before any status, checkout, add, commit, push or PR
+    ✔ #715 absolute POSIX path refuses before any status, checkout, add, commit, push or PR
+    ✔ #715 absolute Windows drive path refuses before any status, checkout, add, commit, push or PR
+    ✔ #715: direct directory selector without file-by-file approval refuses before any Git mutation
+    ✔ failed git status refuses before branch selection, staging or external egress
+    ✔ #715 unrelated index entries already staged: no branch switch, stage, commit, push or PR
+    ✔ #715 unreadable staged index: no branch switch, stage, commit, push or PR
+    ✔ #715: checkout hook stages content: second index gate refuses before git add/commit/egress
+    ✔ branch checkout fails: no staging, commit, push or authenticated PR
+    ✔ successful checkout reporting the wrong active branch refuses all writes
+    ✔ #715 unreadable repository scope after git add refuses without committing or publishing
+    ✔ #715 parent-traversal scope after git add refuses without committing or publishing
+    ✔ #715 absolute scope after git add refuses without committing or publishing
+    ✔ #715 unexpected staged path after git add blocks commit, push and PR
+    ✔ #715 unreadable post-add index after git add blocks commit, push and PR
+    ✔ failed git add must not commit unrelated index state or publish
+    ✔ #723 LD9: an existing target branch is never reused (no fallback checkout, staging, commit or push)
+
+  #723 governed commit publication through the flow (real Git)
+    ✔ F1: the prompt names what leaves the machine; Yes publishes the bound commit and opens the PR (1278ms)
+    ✔ F2: every Git command before consent is on the allowlist; No leaves the remote unchanged (312ms)
+    ✔ F3: local history not on the base refuses publication; Yes commits locally only (871ms)
+    ✔ F4: a missing tracking ref refuses publication without fetching; the commit stays local (790ms)
+    ✔ F5: an existing local branch refuses publication and then refuses at checkout (547ms)
+    ✔ F6: a direct caller without a scope, or with a forged base, commits locally and pushes nothing (1274ms)
+    ✔ F7: the original leak through commitPushOpenPr commits locally and names the parent (712ms)
+    ✔ F8: the allowlist rejects program-running options and accepts the recorded F2 log (244ms)
+
+  #723 publication guard (real Git): leak, ancestry, paths, create-only, tags
+    ✔ selector: the guard under test matches this run mode
+    ✔ L0: the old branch push leaks an unpublished ancestor; the guard names the parent (461ms)
+    ✔ G1: an unpublished ancestor refuses; no remote branch is created (259ms)
+    ✔ G2: a single-parent commit on the base with an extra path refuses (300ms)
+    ✔ G3: a moved local branch tip is not published; the approved SHA is (424ms)
+    ✔ G4: an existing remote branch refuses; the remote branch is unchanged (365ms)
+    ✔ G5: a branch created on the remote after the check makes the push refuse (266ms)
+    ✔ G6: a remote base that moved after scope creation refuses (255ms)
+    ✔ G7: base or branch drift after the push refuses the post-push check (959ms)
+    ✔ G8: push.followTags and an annotated tag publish the SHA and no tag (374ms)
+
+  #723 publication guard (real Git): scope, approvals, destination, ref names
+    ✔ selector: the guard under test matches this run mode
+    ✔ G9: a nested workspace maps a.md to docs/a.md and publishes exactly that path (405ms)
+    ✔ G10: duplicate, empty and absent approved paths each refuse (186ms)
+    ✔ G11: a replacement ref whose parent is the base does not hide the real parent (288ms)
+    ✔ G12: remote.origin.mirror fails closed; nothing is published (174ms)
+    ✔ G13: a remote branch already at the approved SHA is refused before push and never overwritten (449ms)
+    ✔ G14: a clean single-parent commit on the remote base is published by SHA (543ms)
+    ✔ G15: a push URL changed after scope creation refuses before any ls-remote or push (243ms)
+    ✔ G16: decoy refs ending in the requested names never count as the base or the branch (599ms)
+
+  #715 exact-directory manifest, real Git
+    ✔ directory without trailing slash is expanded and shown as exact files before approval (1012ms)
+    ✔ deleted last tracked child still makes a missing bare directory selector unsafe (1329ms)
+    ✔ direct bare directory cannot stage more than the authorized file manifest (305ms)
+    ✔ approved regular-file mode must also bind the executable bit in the staged Git index
+    ✔ untracked directory is expanded to reviewed individual filenames, not "docs/" (381ms)
+
+  #715 exact-directory manifest, real Git
+    ✔ approved CRLF content can be staged with Git text normalization (1108ms)
+    ✔ consent and commit count use expanded file count, not collapsed directory count (1210ms)
+    ✔ approved directory lists exact filenames and commits only that reviewed set (988ms)
+    ✔ new file inside selected directory after consent refuses without checkout or staging (577ms)
+    ✔ #715: changed contents of a selected single file after approval refuse before checkout (530ms)
+    ✔ #715: unchanged selected single file is committed with the same content identity (966ms)
+    ✔ changed contents after directory approval refuse even when filename set is unchanged (474ms)
+    ✔ new descendant appearing after the recheck still cannot enter approved commit (1005ms)
+    ✔ an approved tracked deletion remains a valid directory change (1010ms)
+
+  #715 exact-directory manifest, real Git
+    ✔ new descendant after checkpoint changes the manifest; content change also changes it (689ms)
+    ✔ nested workspace returns workspace-relative exact filenames (196ms)
+    ✔ tracked deletion in selected directory has an explicit null blob (233ms)
+    ✔ more than 64 untracked files refuse rather than silently truncate approval (124ms)
+    ✔ Unicode bidi controls cannot visually spoof approved filenames
+    ✔ unmerged and conflicted Git porcelain states cannot be approved (587ms)
+    ✔ unreadable, misleading or truncated porcelain cannot authorize any filenames (469ms)
+    ✔ a symlinked selected file is refused before any content hashing
+    ✔ preconsent status and tracked-file lookup do not invoke core.fsmonitor commands
+    ✔ pre-approval file hashes never invoke configured Git clean filters (200ms)
+
+
+  127 passing (55s)
+  1 pending
+
+rc=0

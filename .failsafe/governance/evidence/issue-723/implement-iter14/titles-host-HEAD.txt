@@ -1,0 +1,51 @@
+#532 governed commit link (B286) #715: Git pathspec magic must not expand a selected literal filename into unrelated files
+#532 governed commit link (B286) #715: Git-normalized root selection '.' refuses before any staging
+#532 governed commit link (B286) #715: Git-normalized root selection 'docs/..' refuses before any staging
+#532 governed commit link (B286) #715: a partially staged selected file is preserved and refuses auto-commit
+#532 governed commit link (B286) #715: clean index on an unborn branch still permits a bound root commit
+#532 governed commit link (B286) #715: ignored staged gitlink at checkout cannot escape the index guard
+#532 governed commit link (B286) #715: ignored staged gitlink at post-add cannot escape the index guard
+#532 governed commit link (B286) #715: ignored staged gitlink at pre-existing cannot escape the index guard
+#532 governed commit link (B286) #715: nested workspace with only requested file staged succeeds, not a false-positive off-scope refusal
+#532 governed commit link (B286) #715: post-add guard checks entire repository when workspace is a nested directory
+#532 governed commit link (B286) #715: pre-staged unrelated content refuses automated commit and remains staged
+#532 governed commit link (B286) #715: staged deletion in unrelated paths refuses without disturbing the index
+#532 governed commit link (B286) #715: staged rename in unrelated paths refuses without disturbing the index
+#532 governed commit link (B286) #715: unexpected staging after selected git add cannot be committed or published
+#532 governed commit link (B286) a commit outside HEAD's 50 most recent and an already-linked commit are refused before any dialog
+#532 governed commit link (B286) a directory path counts the files under it as staged by FailSafe
+#532 governed commit link (B286) after HEAD moves on, the edge still names FailSafe's commit, not HEAD
+#532 governed commit link (B286) an unbound commit (no commitSha) never opens the dialog
+#532 governed commit link (B286) approved: one LINKED entry naming the commit, tree, branch, via governed-commit and the action; the dialog shows them
+#532 governed commit link (B286) declined, busy and unwired append nothing
+#532 governed commit link (B286) foreign parent end to end: a commit made between the pre-HEAD read and the commit leaves commitSha unset, and the linker opens no dialog
+#532 governed commit link (B286) no active intent: no dialog, nothing written
+#532 governed commit link (B286) the linker wired into the flow links the bound commit and logs one line per outcome
+#723 publishAdvisory units (approval, report, linkage hand-off) approveAdvisory: declined consent returns nothing; a HEAD change during consent refuses; unchanged returns the context
+#723 publishAdvisory units (approval, report, linkage hand-off) approveAdvisory: no origin or HEAD, and an origin not bound to the API host, refuse before the consent dialog
+#723 publishAdvisory units (approval, report, linkage hand-off) publishLinkageForHead: an origin or HEAD change since consent refuses before any PR lookup or request
+#723 publishAdvisory units (approval, report, linkage hand-off) reportAdvisory: shows the local-only, published or failed message
+integration consumers (FX965 #482) Continue: stored key -> used; plain text only -> refused; nothing -> runs without a key
+integration consumers (FX965 #482) Sentry disabled: options returned without consulting credentials (the import reports disabled)
+integration consumers (FX965 #482) Sentry: options take the token and endpoint from the connection; workspace endpoint + user token -> refused, no options
+integration consumers (FX965 #482) buildCredentialSnapshot: booleans only; plain text -> false; stored -> true; user GitHub token with workspace endpoint -> false; other keys from settings
+integration consumers (FX965 #482) governed commit: a stored token reaches the PR creator; plain text only -> PR step skipped, commit still made
+integration consumers (FX965 #482) notifierConfig Slack: disabled never consults credentials; plain text -> skipped, warned once; stored -> that webhook
+integration consumers (FX965 #482) notifierConfig Teams: disabled never consults credentials; plain text -> skipped, warned once; stored -> that webhook
+integration consumers (FX965 #482) runGitHubAdvisory: workspace API base URL + user token -> publish never called; workspace token -> published with it
+integration consumers (FX965 #482) runJiraImport: plain-text token only -> transport never called, move message
+integration consumers (FX965 #482) runJiraImport: workspace base URL + user token -> transport never called, refusal shown; workspace token -> called with it
+integration consumers (FX965 #482) runLinearImport: a transport error containing the key is shown redacted
+integration consumers (FX965 #482) runLinearImport: after migration the transport receives the migrated key; with only plain text it is never called
+integration consumers (FX965 #482) source scan: no integration reads a credential or credential endpoint setting; every consumer uses a gate
+integration consumers (FX965 #482) the delivery-failure text names the credential command, not the setting
+integration consumers (FX965 #482) the removal question names a value that came from workspace settings
+integration consumers (FX965 #482) workspace credentials are keyed per workspace identity
+requireCredential and providerConnection (FX965 #482) B290: a Dev Container globalValue cannot authorize user GitHub credentials to another host
+requireCredential and providerConnection (FX965 #482) endpoint trust: endpoint from default + user credential -> allowed
+requireCredential and providerConnection (FX965 #482) endpoint trust: endpoint from user + user credential -> refused
+requireCredential and providerConnection (FX965 #482) endpoint trust: endpoint from user + workspace credential -> allowed
+requireCredential and providerConnection (FX965 #482) endpoint trust: endpoint from workspace + user credential -> refused
+requireCredential and providerConnection (FX965 #482) endpoint trust: endpoint from workspace + workspace credential -> allowed
+requireCredential and providerConnection (FX965 #482) precedence: a workspace plain-text copy over a stored user value -> refused with the move message
+requireCredential and providerConnection (FX965 #482) value -> returned; plain text -> move message with the move action; unavailable -> unavailable message; none -> not-configured message

@@ -41363,3 +41363,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Independent fresh-context Judge. PASS. A first run at 28ad20d7 aborted at Step 0.3 (draft-iteration lint matched 'pre-audit' in plan:3; no gate or entry); ff66cca3 changes only that phrase and the lint is rc 0. Candidate sha256 ac9e8628, patch id c9114339 and delta patch id 33451023 reproduced; scratch worktree equal byte for byte. Re-run on the candidate (Node 24.19.0): 127 passing 1 pending; 160 passing; 51 passing; #474 C4 conformance 9 passing; full-range Razor table byte-identical to the plan (sha256 3761810e), publishAdvisory 11/1, no new or increased violation; X1 0 differences, X2 1dc201ca; inventory 426/426, diff T5; FX1003 91/91; eslint rc 0; npm test 6463 passing, 35 pending, 2 failing (tar only), census 621/621. Owner check 1: no material assurance deficiency (C4 mutation test detects deletion, misplacement, wrong id or mapper, early return, commenting out; only conditional or throw edits escape; health values runtime-tested; iteration 13 had no orchestrator runtime test either). Owner check 2: both tar failures reproduce identically at 9c70ad92 (vendorVoiceSource.test.js:71, packageVoicePack.test.js:94), tests and scripts untouched in the PR range. Notes N1-N6 in the report. Branch-local.
 
 ---
+
+### Entry #1196: IMPLEMENT - plan-723-publication-scope (iteration 14, Phase 8); not sealed
+
+**Timestamp**: 2026-12-10T21:15:48Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-10T0824-811214`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 14, sha256 3be39ff47e78f532ecc4ecc0d91a00d2d406442134be0e7ec79247417833ee81)
+**Report**: `.failsafe/governance/evidence/issue-723/IMPLEMENTATION-iter14.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-10T0824-811214/implement.json` (implement-iter1.json), human_oversight absent (accurate; no owner authorization covers the implement gate)
+
+**Content Hash**: `4c300a14c4f5b29c232cb14307d38399e08a7c81fc7c90f126ed0c4093507064`
+**Previous Hash**: `c24523497e943c20ae85cd381ea342f7de81c9a5aad70c2cff534d317194c577`
+**Chain Hash (Merkle seal)**: `e7a31e3ca6144f2a9f7e9904a4674504900e96ad249c4a4294e81bb823f6abe3`
+
+**Decision**: Phase 8 implemented after audit #1195 PASS. verdict_reconcile 0 findings; intent lock re-captured at cafb1b5b for plan 3be39ff4 (iteration-13 lock kept). Commits c20792b5 (red, iteration 13), b32c621d (green, iteration 13; that implement stopped at the #474 C4 regression with no gate or entry) and d9fc6dc7 (iteration-14 delta, one commit, scoped no-e2e token for bootstrapServers.ts repeated verbatim). E1': from 51bdb75c c9114339, from ff66cca3 33451023. Static #474 C4 check: 8 passing 1 failing at cafb1b5b, 9 passing at d9fc6dc7. Node v24.19.0 (Node 22 not installed): 127 passing 1 pending; 160 passing; 51 passing; npm test 6463 passing, 35 pending, 2 failing (vendorVoiceSource and packageVoicePack GNU tar host failures, reproduced on 9c70ad92), architecture-index 19; test:node 1616/1578, 0 fail; test:ui 264 passed, 4 skipped; FX1003 91/91; lint 0 errors; runner-coverage PASS 828; citation-parity rc 0. X1 0 differences, X2 1dc201ca; inventory 426/426, diff T5; plain titles identical, host titles 47 relocated plus 4; Razor table equal to the plan, 25 violations each equal to 9c70ad92, 0 new or worsened. Release-mode E2E gate AUDIT line and PASS; installed-host step 4 PENDING (INSTALLED-HOST-ACCEPTANCE-STEP4.md). Boundary 754 unchanged; full test logs kept local, summaries committed. Branch-local. Next: independent /qor-substantiate.
+
+---

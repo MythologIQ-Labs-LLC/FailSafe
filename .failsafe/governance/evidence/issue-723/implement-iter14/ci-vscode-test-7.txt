@@ -1,0 +1,88 @@
+- Resolving version...
+✔ Validated version: 1.122.1
+✔ Found existing install in FailSafe\extension\.vscode-test\vscode-win32-x64-archive-1.122.1
+(node:40676) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[main 2026-12-10T20:51:29.270Z] StorageMainService: creating application shared storage
+[main 2026-12-10T20:51:29.310Z] [shared storage] Creating shared storage database at ':memory:' (wasCreated: true)
+[main 2026-12-10T20:51:29.310Z] [shared storage] Initializing fallback application storage (path: in-memory)
+[main 2026-12-10T20:51:29.314Z] Error: Error mutex already exists
+    at xs.installMutex (file:///FailSafe/extension/.vscode-test/vscode-win32-x64-archive-1.122.1/8761a5560c/resources/app/out/main.js:529:25857)
+[main 2026-12-10T20:51:29.331Z] [shared storage] Fallback application storage initialized with 3 items
+[main 2026-12-10T20:51:29.332Z] update#setState disabled
+[main 2026-12-10T20:51:29.332Z] update#ctor - updates are disabled by the environment
+Started local extension host with pid 40932.
+Loading development extension at FailSafe\extension
+[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
+Settings Sync: Account status changed from uninitialized to unavailable
+[0m[0m
+[0m  #532 governed commit link (B286)[0m
+[main 2026-12-10T20:51:31.825Z] updateWindowsJumpList#setJumpList unexpected result: error
+  [32m  ✔[0m[90m approved: one LINKED entry naming the commit, tree, branch, via governed-commit and the action; the dialog shows them[0m[31m (1344ms)[0m
+  [32m  ✔[0m[90m a directory path counts the files under it as staged by FailSafe[0m[31m (1307ms)[0m
+[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
+  [32m  ✔[0m[90m declined, busy and unwired append nothing[0m[31m (1443ms)[0m
+  [32m  ✔[0m[90m no active intent: no dialog, nothing written[0m[31m (972ms)[0m
+  [32m  ✔[0m[90m an unbound commit (no commitSha) never opens the dialog[0m
+  [32m  ✔[0m[90m foreign parent end to end: a commit made between the pre-HEAD read and the commit leaves commitSha unset, and the linker opens no dialog[0m[31m (1021ms)[0m
+  [32m  ✔[0m[90m the linker wired into the flow links the bound commit and logs one line per outcome[0m[31m (1117ms)[0m
+Extension host (LocalProcess pid: 40932) is unresponsive.
+UNRESPONSIVE extension host: starting to profile NOW
+Extension host (LocalProcess pid: 40932) is responsive.
+UNRESPONSIVE extension host: received responsive event and cancelling profiling session
+  [32m  ✔[0m[90m a commit outside HEAD's 50 most recent and an already-linked commit are refused before any dialog[0m[31m (7230ms)[0m
+  [32m  ✔[0m[90m after HEAD moves on, the edge still names FailSafe's commit, not HEAD[0m[31m (1290ms)[0m
+[0m  #532 governed commit link (B286)[0m
+  [32m  ✔[0m[90m #715: ignored staged gitlink at pre-existing cannot escape the index guard[0m[31m (760ms)[0m
+  [32m  ✔[0m[90m #715: ignored staged gitlink at checkout cannot escape the index guard[0m[31m (801ms)[0m
+  [32m  ✔[0m[90m #715: ignored staged gitlink at post-add cannot escape the index guard[0m[31m (881ms)[0m
+  [32m  ✔[0m[90m #715: pre-staged unrelated content refuses automated commit and remains staged[0m[31m (757ms)[0m
+  [32m  ✔[0m[90m #715: a partially staged selected file is preserved and refuses auto-commit[0m[31m (664ms)[0m
+  [32m  ✔[0m[90m #715: staged deletion in unrelated paths refuses without disturbing the index[0m[31m (660ms)[0m
+  [32m  ✔[0m[90m #715: staged rename in unrelated paths refuses without disturbing the index[0m[31m (667ms)[0m
+  [32m  ✔[0m[90m #715: unexpected staging after selected git add cannot be committed or published[0m[31m (810ms)[0m
+[0m  #532 governed commit link (B286)[0m
+  [32m  ✔[0m[90m #715: nested workspace with only requested file staged succeeds, not a false-positive off-scope refusal[0m[31m (633ms)[0m
+  [32m  ✔[0m[90m #715: post-add guard checks entire repository when workspace is a nested directory[0m[31m (425ms)[0m
+  [32m  ✔[0m[90m #715: clean index on an unborn branch still permits a bound root commit[0m[31m (1280ms)[0m
+  [32m  ✔[0m[90m #715: Git-normalized root selection '.' refuses before any staging[0m[31m (189ms)[0m
+  [32m  ✔[0m[90m #715: Git-normalized root selection 'docs/..' refuses before any staging[0m[31m (174ms)[0m
+  [32m  ✔[0m[90m #715: Git pathspec magic must not expand a selected literal filename into unrelated files[0m[31m (219ms)[0m
+[0m  #723 publishAdvisory units (approval, report, linkage hand-off)[0m
+  [32m  ✔[0m[90m approveAdvisory: no origin or HEAD, and an origin not bound to the API host, refuse before the consent dialog[0m
+  [32m  ✔[0m[90m approveAdvisory: declined consent returns nothing; a HEAD change during consent refuses; unchanged returns the context[0m
+  [32m  ✔[0m[90m reportAdvisory: shows the local-only, published or failed message[0m
+  [32m  ✔[0m[90m publishLinkageForHead: an origin or HEAD change since consent refuses before any PR lookup or request[0m
+[0m  integration consumers (FX965 #482)[0m
+  [32m  ✔[0m[90m runLinearImport: after migration the transport receives the migrated key; with only plain text it is never called[0m
+  [32m  ✔[0m[90m runLinearImport: a transport error containing the key is shown redacted[0m
+  [32m  ✔[0m[90m runJiraImport: workspace base URL + user token -> transport never called, refusal shown; workspace token -> called with it[0m
+  [32m  ✔[0m[90m runJiraImport: plain-text token only -> transport never called, move message[0m
+  [32m  ✔[0m[90m runGitHubAdvisory: workspace API base URL + user token -> publish never called; workspace token -> published with it[0m
+  [32m  ✔[0m[90m Sentry: options take the token and endpoint from the connection; workspace endpoint + user token -> refused, no options[0m
+  [32m  ✔[0m[90m Sentry disabled: options returned without consulting credentials (the import reports disabled)[0m
+  [32m  ✔[0m[90m buildCredentialSnapshot: booleans only; plain text -> false; stored -> true; user GitHub token with workspace endpoint -> false; other keys from settings[0m
+  [32m  ✔[0m[90m notifierConfig Slack: disabled never consults credentials; plain text -> skipped, warned once; stored -> that webhook[0m
+  [32m  ✔[0m[90m notifierConfig Teams: disabled never consults credentials; plain text -> skipped, warned once; stored -> that webhook[0m
+  [32m  ✔[0m[90m the delivery-failure text names the credential command, not the setting[0m
+  [32m  ✔[0m[90m Continue: stored key -> used; plain text only -> refused; nothing -> runs without a key[0m
+  [32m  ✔[0m[90m the removal question names a value that came from workspace settings[0m
+  [32m  ✔[0m[90m workspace credentials are keyed per workspace identity[0m
+  [32m  ✔[0m[90m source scan: no integration reads a credential or credential endpoint setting; every consumer uses a gate[0m[33m (46ms)[0m
+[0m  integration consumers (FX965 #482)[0m
+  [32m  ✔[0m[90m governed commit: a stored token reaches the PR creator; plain text only -> PR step skipped, commit still made[0m
+[0m  requireCredential and providerConnection (FX965 #482)[0m
+  [32m  ✔[0m[90m value -> returned; plain text -> move message with the move action; unavailable -> unavailable message; none -> not-configured message[0m
+  [32m  ✔[0m[90m precedence: a workspace plain-text copy over a stored user value -> refused with the move message[0m
+  [32m  ✔[0m[90m endpoint trust: endpoint from workspace + user credential -> refused[0m
+  [32m  ✔[0m[90m endpoint trust: endpoint from workspace + workspace credential -> allowed[0m
+  [32m  ✔[0m[90m endpoint trust: endpoint from user + user credential -> refused[0m
+  [32m  ✔[0m[90m endpoint trust: endpoint from user + workspace credential -> allowed[0m
+  [32m  ✔[0m[90m endpoint trust: endpoint from default + user credential -> allowed[0m
+  [32m  ✔[0m[90m B290: a Dev Container globalValue cannot authorize user GitHub credentials to another host[0m
+[92m [0m[32m 51 passing[0m[90m (32s)[0m
+census[default]: executed 7/621 (missing 614)
+[main 2026-12-10T20:52:03.392Z] Extension host with pid 40932 exited with code: 0, signal: unknown.
+Exit code:   0
+rc=0

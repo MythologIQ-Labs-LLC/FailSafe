@@ -1,0 +1,128 @@
+[integration-contracts] counts {"scan-1-files":54,"scan-1-call-sites":104,"scan-2-files":5,"browser-files":39,"browser-targets":87,"loopback-targets":1,"catalog-ids":11,"integration-entries":22,"contracts":30}
+[integration-contracts] tag check: 343 claims checked against v6.0.8
+[integration-contracts] retired: governance-webhook checked 90 citations and owned paths at b83d83a3beda9a20c043d3ec6c6baed3738c0a6c
+[integration-contracts] retired: qor-runtime checked 168 citations and owned paths at b83d83a3beda9a20c043d3ec6c6baed3738c0a6c
+▶ FX1003 integration contracts: the fixture world is clean
+  ✔ a complete world produces no problem (a check that fired on everything fails here) (5.3311ms)
+✔ FX1003 integration contracts: the fixture world is clean (6.0761ms)
+▶ FX1003 integration contracts: scans
+  ✔ scan 1 finds calls and skips method definitions (0.2224ms)
+  ✔ scan 2 needs a process call and a whole quoted network word, in any quote (0.1598ms)
+  ✔ an unowned egress file is red (2.2041ms)
+  ✔ an unowned file building pip arguments on one line and running this.runner on another is red (1.8624ms)
+✔ FX1003 integration contracts: scans (4.6831ms)
+▶ FX1003 integration contracts: coverage from the code
+  ✔ a new catalog id without a contract is red (2.0285ms)
+  ✔ catalog ids come only from quoted literals inside the array (0.1632ms)
+  ✔ a new integrations folder without an owner is red (1.8465ms)
+  ✔ an LD1 integration with no contract is red (1.4438ms)
+  ✔ a file owned by two contracts, and a missing owned path, are red (3.7298ms)
+✔ FX1003 integration contracts: coverage from the code (9.4812ms)
+▶ FX1003 integration contracts: structure and citations
+  ✔ sections out of LD2 order are red (3.7639ms)
+  ✔ a factual line with no citation is red; unverified passes (2.277ms)
+  ✔ an anchor that is absent, outside 3 lines, short, or a malformed citation token is red (9.1162ms)
+  ✔ the window is L-3 to M+3, clamped to the file (0.1065ms)
+✔ FX1003 integration contracts: structure and citations (15.4025ms)
+▶ FX1003 integration contracts: feature states
+  ✔ a verified-shipped row without Reached from is red (1.2774ms)
+  ✔ Reached from in the implementation file is red (1.2799ms)
+  ✔ a row with Switch: that is not shipped-inert is red; shipped-inert without a switch is red (4.862ms)
+  ✔ an unknown state, a missing test, a test without the symbol and a depth that does not match the runner are red (5.4278ms)
+  ✔ a catalog capability with no row is red (1.1639ms)
+  ✔ the matrix must list exactly the contract's states (2.2497ms)
+✔ FX1003 integration contracts: feature states (16.445ms)
+▶ FX1003 integration contracts: browser accept rules (a)-(e)
+  ✔ (a) green: a relative literal, a ../ literal and a template led by / pass (1.2257ms)
+  ✔ (a) red: an absolute URL and //evil.example are red, as literal or template (3.3283ms)
+  ✔ (b) green: an allowlisted base leads the template; red: another base, or a changed base definition (6.3064ms)
+  ✔ (c) green: an identifier assigned relative values, a parameter whose call sites pass relative literals (1.9964ms)
+  ✔ (c) red: an identifier assigned an absolute URL, a parameter called with one (2.4006ms)
+  ✔ (d) green: a loopback literal with a per-file row; red: without one (2.2424ms)
+  ✔ (e) green: ws://${window.location.host}; red: another host, or a ConnectionClient given a base (4.6243ms)
+  ✔ a postAction caller passing a non-/api/ endpoint is red (1.1034ms)
+  ✔ a webui bridge gaining a caller is red (the first new caller is checked) (1.0684ms)
+✔ FX1003 integration contracts: browser accept rules (a)-(e) (24.5258ms)
+▶ FX1003 integration contracts: portfolio, facts, legacy map, registration
+  ✔ a reported count that differs from the computed count is red (criterion 4) (0.6608ms)
+  ✔ a missing fact, a confirmed defect with no B-number and a B-number absent from BACKLOG are red (2.6745ms)
+  ✔ a review cited by a contract the map does not name is red (1.8091ms)
+  ✔ a missing registry row, a row without the 3-line rule and a misplaced tier are red (2.9872ms)
+  ✔ a scenarios citation that does not resolve is red (1.0677ms)
+  ✔ a reconciliation row naming an unknown contract is red (1.0944ms)
+✔ FX1003 integration contracts: portfolio, facts, legacy map, registration (10.4498ms)
+▶ FX1003 #538 owner dispositions
+  ✔ T1 a disposition that does not record the owner decision is red (1.1571ms)
+  ✔ T1b a disposition that mentions an owner decision without the recorded prefix is red (1.1303ms)
+  ✔ T2a a portfolio without the owner decision section is red (1.0628ms)
+  ✔ T2b a portfolio that keeps the stale "recorded later" framing is red (1.1274ms)
+  ✔ T2d preservation: the stale framing in the preamble is red (1.1204ms)
+  ✔ T2e the stale phrase quoted as history in a later section is not the framing (1.0336ms)
+  ✔ T2c an owner decision section that does not say what COMPLETE means is red (1.603ms)
+  ✔ T3a a Totals line with a wrong disposition count is red (1.8584ms)
+  ✔ T3b a Totals line with a wrong priority count is red (2.2403ms)
+  ✔ T3c a portfolio with no Totals line is red (1.0243ms)
+  ✔ T4 positive control: a RETIRE contract with one cited review, a backlog item and the portfolio link is clean (1.4852ms)
+  ✔ T4a a RETIRE contract with no review is red (1.1486ms)
+  ✔ T4b a review that names no backlog item is red (1.0471ms)
+  ✔ T4c a review naming a B-number absent from BACKLOG is red (1.0954ms)
+  ✔ T4d a review line with no citation is red (1.1314ms)
+  ✔ T4e a portfolio that does not link the review is red (1.284ms)
+  ✔ T4i the review anchor named in plain text, not as a link, is red (1.0562ms)
+  ✔ T4f a review on a contract that is not RETIRE is red (1.1156ms)
+  ✔ T4g a fenced block in a review is red (1.4762ms)
+  ✔ T4h two review sections are red (exactly one) (1.6857ms)
+  ✔ T5a a whole-file citation whose anchor is far from the top passes in a review (1.6952ms)
+  ✔ T5b a whole-file citation whose anchor is absent is red (1.5522ms)
+  ✔ T5c preservation: the whole-file form is not a citation outside a review (1.5746ms)
+  ✔ T5d a source file is cited by line, never by the whole-file form (1.7161ms)
+  ✔ T5f the whole-file form is refused for a file that is not a growing document (2.022ms)
+  ✔ T5g a contract citing itself by whole file is red (1.3776ms)
+  ✔ T5e a whole-file anchor that is short or contains a pipe is red (2.9348ms)
+✔ FX1003 #538 owner dispositions (39.4328ms)
+▶ FX1003 B288 retired contracts
+  ✔ RT1 positive control: a retired contract checked at an ancestor base is clean and counted (3.4645ms)
+  ✔ RT2 a retired owned file still in the working tree is red (2.3454ms)
+  ✔ RT3a a product import of the retired module with a case-variant path is red (2.4978ms)
+  ✔ RT3b a comment naming the retired module in capitals is red (2.7217ms)
+  ✔ RT3c a name that only resembles the stem is not a hit (1.7397ms)
+  ✔ RT3d a longer name containing the stem is red (substring, not whole word) (1.9353ms)
+  ✔ RT4 the retirement item must exist and be done (4.1804ms)
+  ✔ RT5 a Retired line on a contract that is not RETIRE is red (1.6126ms)
+  ✔ RT6 a malformed Retired line is red (2.6089ms)
+  ✔ RT7 a retired contract holds only retired rows, and only a retired contract holds them (4.0498ms)
+  ✔ RT8 a retired contract is registered historical; a live one stays canonical (4.207ms)
+  ✔ RT9 citations of a retired contract resolve at the base, not the working tree (4.2665ms)
+  ✔ RT10 a full clone without the base commit is red, also when every git call fails (2.451ms)
+  ✔ RT11 a base that is not an ancestor of HEAD is red (1.2775ms)
+  ✔ RT12 an owned path absent at the base is red (1.295ms)
+  ✔ RT13 the shallow skip needs a shallow clone AND an absent base, and is counted (6.9861ms)
+  ✔ RT14 a retired contract cannot absorb a reconciliation row (folded into) (1.7323ms)
+  ✔ RT15 a retired contract cannot share a reconciliation row (shared by) (1.4946ms)
+  ✔ RT16 a retired contract cannot be a catalog id (1.4748ms)
+  ✔ RT17 the manifest is scanned for the stem, case-insensitively, as a substring (7.2346ms)
+  ✔ RT18 preservation: a live contract never reads the base (1.2553ms)
+  ✔ RT19 the matrix must say retired for a retired contract (1.6377ms)
+  ✔ RT20 gitHistory reads every git answer strictly (table) (0.4848ms)
+  ✔ RT21 a git that cannot be spawned is a counted skip; any other spawn error is red (3.4147ms)
+✔ FX1003 B288 retired contracts (67.0258ms)
+▶ FX1003 integration contracts: this repository
+  ✔ every scan hit, catalog id and integrations entry is owned or reconciled, and every document check passes (0.1058ms)
+  ✔ each file the plan names as a scan hit is a hit (criterion 2) (0.0696ms)
+  ✔ reports the counts it checked (0.4491ms)
+  ℹ counts {"scan-1-files":54,"scan-1-call-sites":104,"scan-2-files":5,"browser-files":39,"browser-targets":87,"loopback-targets":1,"catalog-ids":11,"integration-entries":22,"contracts":30}
+  ✔ tag check: shipped-state anchors are in v6.0.8 and main-unreleased anchors are not (3762.6236ms)
+  ℹ tag check: 343 claims checked against v6.0.8
+  ✔ retired contracts: citations and owned paths are checked at the retirement base (B288) (0.288ms)
+  ℹ retired: governance-webhook checked 90 citations and owned paths at b83d83a3beda9a20c043d3ec6c6baed3738c0a6c
+  ℹ retired: qor-runtime checked 168 citations and owned paths at b83d83a3beda9a20c043d3ec6c6baed3738c0a6c
+✔ FX1003 integration contracts: this repository (3763.883ms)
+ℹ tests 91
+ℹ suites 10
+ℹ pass 91
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6413.5994
+rc=0
