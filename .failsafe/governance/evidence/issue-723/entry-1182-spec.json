@@ -1,0 +1,15 @@
+{
+ "number": 1182,
+ "title": "PLAN - plan-723-publication-scope (iteration 10)",
+ "fields": {
+  "Timestamp": "2026-12-10T05:18:22Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-10T0440-c9c1ea`",
+  "Risk Grade": "L3",
+  "Plan": "`.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 10, sha256 d42f08c02c4a0e7eca21616d81d698ad2c6cac4a5b7e688a58b85efda0be489e; supersedes iteration 9 ab52431c1e88bacb39a2e24d7aff83e62a5e4bee0fb5b9da2747dfde806d1782, preserved in Git at b16f9f41)",
+  "Answers": "Entry #1181 GATE TRIBUNAL VETO (`.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter9.md`, V1, V2, V3, notes)",
+  "Gate": "`.qor/gates/2026-12-10T0440-c9c1ea/plan.json` (plan-iter3.json)"
+ },
+ "body": "Native remediation of VETO #1181 (final iteration allowed by the coordinator's 3-iteration limit); LD19 scope, Phase 7 production files and E1 unchanged. V1: both places 3838517d writes 'unadmitted #723 staging refactor' change (FX885 row; the contract's governedCommitStaging.ts bullet), exact before and after text stated; the #1179 N1 disposition is corrected. V2: D2 allows exactly 87c18f73 in production and, in docs, 3838517d with the stated conflict resolutions and exactly those two label changes. V3: razor8-equivalence.py is committed with this plan; E2a literal multiset with an exact surplus allow-list, E2b ordered git argv and refusal texts, E2c the SHA-256 of the complete normalized moved-code diff pinned at ef2edcef70495a48fea24d2ef414a606d576b5e986528fb2982dc6cb0fe6819c, with every allowed difference kind listed. Plan-time runs: --rev 87c18f73 passes E1, E2a, E2b and E2c; --self-test: E1 and E2 each detect 8/8 mutants, including the two condition-only mutants. Residual extended: E2a and E2b do not check conditions; E2c and E1 bind them; whitespace and comment changes are bound by E1 alone. Note: #1179's Timestamp (05:10:00Z) is later than its commit and than #1180; recorded, not rewritten. d5dccdf4 stays excluded; not rejected, implemented or resolved. Plan gate human_oversight absent. Branch-local. Next: fresh independent /qor-audit."
+}

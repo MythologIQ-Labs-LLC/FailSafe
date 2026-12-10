@@ -1,0 +1,97 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-10T0824-811214",
+  "ts": "2026-12-10T21:15:29Z",
+  "files_touched": [
+    "FailSafe/extension/src/extension/github-checks-command.ts",
+    "FailSafe/extension/src/extension/governedCommit.ts",
+    "FailSafe/extension/src/integrations/credentials/credentialGates.ts",
+    "FailSafe/extension/src/integrations/github-checks/github-checks-client.ts",
+    "FailSafe/extension/src/integrations/github-checks/pr-linkage-audit.ts",
+    "FailSafe/extension/src/integrations/github-checks/pr-linkage-issues.ts",
+    "FailSafe/extension/src/integrations/github-checks/pull-request-response.ts",
+    "FailSafe/extension/src/integrations/github-checks/shield-check-publish.ts",
+    "FailSafe/extension/src/test/docs/integration-contracts.test.cjs",
+    "FailSafe/extension/src/test/extension/githubAdvisoryApproval.test.ts",
+    "FailSafe/extension/src/test/extension/governedCommit.test.ts",
+    "FailSafe/extension/src/test/extension/governedCommitBinding.test.ts",
+    "FailSafe/extension/src/test/extension/governedCommitHeadBefore.test.ts",
+    "FailSafe/extension/src/test/extension/governedCommitIndexGuard.test.ts",
+    "FailSafe/extension/src/test/extension/governedCommitLink.test.ts",
+    "FailSafe/extension/src/test/extension/governedCommitScope.test.ts",
+    "FailSafe/extension/src/test/extension/governedCommitSelection.test.ts",
+    "FailSafe/extension/src/test/extension/governedCommitSelectionCommit.test.ts",
+    "FailSafe/extension/src/test/extension/governedCommitSelectionScan.test.ts",
+    "FailSafe/extension/src/test/integrations/credentials/consumerHarness.ts",
+    "FailSafe/extension/src/test/integrations/credentials/credentialConsumers.governedCommit.test.ts",
+    "FailSafe/extension/src/test/integrations/credentials/credentialConsumers.test.ts",
+    "FailSafe/extension/src/test/integrations/credentials/credentialProviderConnection.test.ts",
+    "FailSafe/extension/src/test/integrations/credentials/credentialSnapshotSetting.test.ts",
+    "FailSafe/extension/src/test/integrations/github-checks/egressHarness.ts",
+    "FailSafe/extension/src/test/integrations/github-checks/github-token-egress.publication.test.ts",
+    "FailSafe/extension/src/test/integrations/github-checks/github-token-egress.test.ts",
+    "FailSafe/extension/src/test/integrations/github-checks/pr-linkage-issues.test.ts",
+    "FailSafe/extension/src/test/integrations/github-checks/pull-request-response.test.ts",
+    "FailSafe/extension/src/test/integrations/github-checks/shield-check-refusal.test.ts",
+    "FailSafe/extension/src/test/shared/exactSelectionRepo.ts",
+    "FailSafe/extension/src/test/shared/governedCommitApprovalFixture.ts",
+    "FailSafe/extension/src/test/shared/governedCommitLinkFixture.ts",
+    "FailSafe/extension/src/test/shared/governedCommitMockLadder.ts",
+    "docs/FEATURE_INDEX.md",
+    "docs/architecture/INTEGRATION_PORTFOLIO.md",
+    "docs/architecture/integrations/github-checks.md",
+    "docs/architecture/integrations/governed-commit-pr.md",
+    "docs/architecture/integrations/shield-receipts.md"
+  ],
+  "commits": [
+    "c20792b5 (iteration-13 red: six differential test files alone)",
+    "b32c621d (iteration-13 green; stopped at the #474 C4 regression, no gate or ledger entry)",
+    "d9fc6dc7 (iteration-14 delta, one commit; scoped no-e2e token repeated verbatim)"
+  ],
+  "e1_prime": {
+    "a_from_51bdb75c": "c9114339f64fd376d61be5a0ec28b71311404603",
+    "b_from_plan_commit_ff66cca3": "33451023e10d1b06dd222cf0992a911f8312da8b",
+    "expected": [
+      "c9114339f64fd376d61be5a0ec28b71311404603",
+      "33451023e10d1b06dd222cf0992a911f8312da8b"
+    ]
+  },
+  "candidate_patch_sha256": "ac9e86282b110146a79fe2875da7307074b9954d1f1d69b50c94527be95f572c",
+  "delta_patch_sha256": "4282c8f471f99f695d4529540ff08677e55e19bff7235d04adc65bc4027ff7db",
+  "red_green": "static #474 C4 conformance: 8 passing 1 failing at cafb1b5b; 9 passing at d9fc6dc7",
+  "equivalence": "X1 T1 160, T2 17, T3 85, T4 17, 0 differences; X2 80/128, 29/77, 1dc201ca3bbbfe81c9126189c47d299d707ca229cd8e6d3338fd10db8684748e",
+  "inventory": "static 426/426 (42c8d9af, 262bb1cf), diff exactly T5; plain titles 71 identical; host titles 47 relocated + 4 new",
+  "razor": "62 files; table byte-identical to plan-iter14/razor-table-candidate.md apart from the revision label; 25 violations at HEAD, each equal to 9c70ad92; 0 nested ternaries on added or changed lines",
+  "test_summary": {
+    "node": "Node v24.19.0, npm 11.17.0, Git 2.55.0.windows.3 (Node 22 not installed)",
+    "ci_commands": "127 passing 1 pending; 160 passing; 51 passing",
+    "npm_test": "6463 passing, 35 pending, 2 failing (vendorVoiceSource:71, packageVoicePack:94; GNU tar host failures reproduced on 9c70ad92), architecture-index 19 passing",
+    "test_node": "1616 tests, 1578 pass, 0 fail, 38 skipped",
+    "test_ui": "264 passed, 4 skipped",
+    "other": "compile, build:package rc 0; lint 0 errors 148 warnings; FX1003 91/91; citation-parity rc 0; runner-coverage PASS 828; ledger-fork rc 0; verify-ledger post-anchor clean; governance-health 8/8"
+  },
+  "e2e_gate": "release mode base 9c70ad92: AUDIT line for bootstrapServers.ts, PASS; installed-host step 4 PENDING (.failsafe/governance/evidence/issue-723/INSTALLED-HOST-ACCEPTANCE-STEP4.md)",
+  "e2e_token_authorization": {
+    "path": ".failsafe/governance/evidence/issue-723/OWNER-E2E-TOKEN-AUTHORIZATION.md",
+    "sha256": "2ef061a4881186633e9ed30e55c53705146154df9f597d36e45af94a15bc91b8"
+  },
+  "intent_lock": ".qor/intent-lock/2026-12-10T0824-811214.json re-captured at cafb1b5b (plan 3be39ff4, audit fe77d1f5); iteration-13 lock kept as 2026-12-10T0824-811214.iter13-51bdb75c.json",
+  "publication_boundary": "754 at d9fc6dc7 with and without the evidence (identical finding set); full test logs kept local, summaries committed",
+  "source_revision": "d9fc6dc746a99f8b132a3577fbc35d457e952e94",
+  "audited_source_revision": "cafb1b5b",
+  "plan_sha256": "3be39ff47e78f532ecc4ecc0d91a00d2d406442134be0e7ec79247417833ee81",
+  "report_path": ".failsafe/governance/evidence/issue-723/IMPLEMENTATION-iter14.md",
+  "report_content_hash": "4c300a14c4f5b29c232cb14307d38399e08a7c81fc7c90f126ed0c4093507064",
+  "excluded_candidates": [
+    "d5dccdf4 (receipt; separate candidate, exclusion is not rejection, implementation or resolution)"
+  ],
+  "delivery_status": "implemented on local branch work/723-execbit; not pushed, sealed, merged or released",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-10T21:15:30Z"
+  }
+}

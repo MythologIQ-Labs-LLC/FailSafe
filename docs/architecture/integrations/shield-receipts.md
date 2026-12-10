@@ -38,7 +38,7 @@ Publishing a SHIELD check needs `checks:write` and is marked requires separate a
 
 | Capability | State | Symbol | Reached from | Test (depth) | Notes |
 |---|---|---|---|---|---|
-| verify-receipt | shipped-inert | `verifyShieldReceipt` `FailSafe/extension/src/integrations/shield-receipts/shield-receipt-verifier.ts:94` (`export async function verifyShieldReceipt(`) | none | none | Absent call site: its only caller `publishVerifiedShieldCheck` has no production caller, filed as [B216] `FailSafe/extension/src/integrations/github-checks/shield-check-publish.ts:119` (`const verify = a.verify ?? verifyShieldReceipt;`); unit-tested in `FailSafe/extension/src/test/integrations/shield-receipts/shield-receipt-verifier.test.ts` |
+| verify-receipt | shipped-inert | `verifyShieldReceipt` `FailSafe/extension/src/integrations/shield-receipts/shield-receipt-verifier.ts:94` (`export async function verifyShieldReceipt(`) | none | none | Absent call site: its only caller `publishVerifiedShieldCheck` has no production caller, filed as [B216] `FailSafe/extension/src/integrations/github-checks/shield-check-publish.ts:128` (`const verify = a.verify ?? verifyShieldReceipt;`); unit-tested in `FailSafe/extension/src/test/integrations/shield-receipts/shield-receipt-verifier.test.ts` |
 | issue-receipt | shipped-inert | `issueShieldReceipt` `FailSafe/extension/src/integrations/shield-receipts/shield-receipt-verifier.ts:157` (`export async function issueShieldReceipt(`) | none | none | Absent call site: no source file outside the folder imports it (unverified beyond a search of `FailSafe/extension/src`) |
 | workspace-evidence-source | shipped-inert | `createWorkspaceEvidenceSource` `FailSafe/extension/src/integrations/shield-receipts/workspace-evidence-source.ts:190` (`export function createWorkspaceEvidenceSource(`) | none | none | Absent call site: no production module constructs it (unverified beyond a search of `FailSafe/extension/src`) |
 | native-chain-status | proposed | none | none | none | The default is UNAVAILABLE until a native ledger verifier exists `FailSafe/extension/src/integrations/shield-receipts/shield-receipt-verifier.ts:44` (`export const unavailableChainStatus: NativeChainStatus`) |
@@ -52,9 +52,9 @@ From the receipt: schema, API host, repository, commit SHA, session id, Qor vers
 ## Outbound fields and egress
 
 Repository content: no `FailSafe/extension/src/integrations/shield-receipts/workspace-evidence-source.ts:4-7` (`Git reads go through createSafeGit`).
-Metadata: no network egress from this folder; a verified receipt would be handed to the github-checks publisher, which is unwired `FailSafe/extension/src/integrations/github-checks/shield-check-publish.ts:121-125` (`const res = await postCheckRun(d.payload, target, token, a.post, d.authority);`).
+Metadata: no network egress from this folder; a verified receipt would be handed to the github-checks publisher, which is unwired `FailSafe/extension/src/integrations/github-checks/shield-check-publish.ts:134-138` (`const res = await postCheckRun(d.payload, target, token, a.post, d.authority);`).
 Graph relationships: no (unverified: no graph code exists).
-Governance evidence: yes in principle, as the check-run payload built from a verified receipt; no on main, since nothing calls the publisher (B216) `FailSafe/extension/src/integrations/github-checks/shield-check-publish.ts:110` (`export async function publishVerifiedShieldCheck(`).
+Governance evidence: yes in principle, as the check-run payload built from a verified receipt; no on main, since nothing calls the publisher (B216) `FailSafe/extension/src/integrations/github-checks/shield-check-publish.ts:119` (`export async function publishVerifiedShieldCheck(`).
 
 ## Transformations
 
@@ -108,5 +108,5 @@ Owner decision 2026-10-18 (#538), accepting the recommendation: **COMPLETE**. Th
 
 ## Open defects
 
-[B216] the verified SHIELD check publisher, and so this verifier, has no production caller `FailSafe/extension/src/integrations/github-checks/shield-check-publish.ts:110` (`export async function publishVerifiedShieldCheck(`).
+[B216] the verified SHIELD check publisher, and so this verifier, has no production caller `FailSafe/extension/src/integrations/github-checks/shield-check-publish.ts:119` (`export async function publishVerifiedShieldCheck(`).
 The default chain status is UNAVAILABLE by design until a native ledger verifier exists `FailSafe/extension/src/integrations/shield-receipts/shield-receipt-verifier.ts:13-14` (`The default chain status is UNAVAILABLE`).

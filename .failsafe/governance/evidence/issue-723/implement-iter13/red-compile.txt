@@ -1,0 +1,17 @@
+
+> mythologiq-failsafe@6.0.13 compile
+> tsc -p ./ && node ./scripts/copy-ui-js.cjs
+
+src/test/extension/githubAdvisoryApproval.test.ts(7,10): error TS2305: Module '"../../extension/github-checks-command"' has no exported member 'approveAdvisory'.
+src/test/extension/githubAdvisoryApproval.test.ts(7,27): error TS2305: Module '"../../extension/github-checks-command"' has no exported member 'publishLinkageForHead'.
+src/test/extension/githubAdvisoryApproval.test.ts(7,50): error TS2305: Module '"../../extension/github-checks-command"' has no exported member 'reportAdvisory'.
+src/test/extension/governedCommitHeadBefore.test.ts(6,10): error TS2305: Module '"../../extension/governedCommit"' has no exported member 'headBeforeCommit'.
+src/test/integrations/credentials/credentialSnapshotSetting.test.ts(7,19): error TS2307: Cannot find module './consumerHarness' or its corresponding type declarations.
+src/test/integrations/github-checks/pr-linkage-issues.test.ts(6,10): error TS2305: Module '"../../../integrations/github-checks/pr-linkage-audit"' has no exported member 'linkageConclusion'.
+src/test/integrations/github-checks/pr-linkage-issues.test.ts(7,60): error TS2307: Cannot find module '../../../integrations/github-checks/pr-linkage-issues' or its corresponding type declarations.
+src/test/integrations/github-checks/pr-linkage-issues.test.ts(29,45): error TS7006: Parameter 'url' implicitly has an 'any' type.
+src/test/integrations/github-checks/pr-linkage-issues.test.ts(36,45): error TS7006: Parameter 'url' implicitly has an 'any' type.
+src/test/integrations/github-checks/pr-linkage-issues.test.ts(45,45): error TS7006: Parameter 'url' implicitly has an 'any' type.
+src/test/integrations/github-checks/pull-request-response.test.ts(6,46): error TS2307: Cannot find module '../../../integrations/github-checks/pull-request-response' or its corresponding type declarations.
+src/test/integrations/github-checks/shield-check-refusal.test.ts(5,10): error TS2305: Module '"../../../integrations/github-checks/shield-check-publish"' has no exported member 'refusalReason'.
+rc=2

@@ -1,0 +1,43 @@
+# F8 (g)/(h) red proof against the d7877bbc matcher, scratch copy outside the tree (never committed)
+# <scratch>/f8copy/out = compiled tree out/ (unchanged source, new tests); in out/test/shared/preConsentAllowlist.js only
+#   (1) the new prefix line ['config', '--type=bool', '--get', 'core.filemode'] was deleted and
+#   (2) "stripped === null || lacksFsmonitorGuard(entry.args, stripped) ||" was restored to "stripped === null ||",
+#   which is the d7877bbc preConsentViolations.
+# cd <scratch>/f8copy && NODE_PATH=<work>/FailSafe/extension/node_modules <work>/FailSafe/extension/node_modules/.bin/mocha --ui tdd --timeout 60000 --grep F8 out/test/extension/governedCommitPublication.flow.realGit.test.js
+# exit 1
+
+
+  #723 governed commit publication through the flow (real Git)
+    1) F8: the allowlist rejects program-running options and accepts the recorded F2 log
+
+
+  0 passing (434ms)
+  1 failing
+
+  1) #723 governed commit publication through the flow (real Git)
+       F8: the allowlist rejects program-running options and accepts the recorded F2 log:
+
+      AssertionError [ERR_ASSERTION]: g
+
+0 !== 1
+
+      + expected - actual
+
+      -0
+      +1
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.flow.realGit.test.js:180:29)
+      at process.processImmediate (node:internal/timers:534:21)
+
+
+
+
+# node <scratch>/scripts/f8direct.cjs <out>: preConsentViolations output per case (the config list call itself is allowed)
+# scratch (d7877bbc matcher)
+g []
+h []
+i ["--no-optional-locks -c core.fsmonitor=false config --type=bool --get core.filemode"]
+# tree (LD15 matcher)
+g ["ls-files --stage -z -- :(literal)a.md"]
+h ["-c filter.evil.clean= status --porcelain=v1 -z --untracked-files=all --ignore-submodules=all --"]
+i []

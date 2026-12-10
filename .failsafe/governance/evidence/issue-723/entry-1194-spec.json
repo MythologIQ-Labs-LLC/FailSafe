@@ -1,0 +1,15 @@
+{
+ "number": 1194,
+ "title": "PLAN - plan-723-publication-scope (iteration 14, line 3 plan-text correction)",
+ "fields": {
+  "Timestamp": "2026-12-10T20:07:43Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-10T0824-811214`",
+  "Risk Grade": "L3",
+  "Plan": "`.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 14, sha256 3be39ff47e78f532ecc4ecc0d91a00d2d406442134be0e7ec79247417833ee81; supersedes iteration 14 text a4ca6e149eaff1d9dc1005e6f790fd1e0bd6a33126c58f7bc173b80e5d55ae4c, ledger #1193, preserved in Git at 28ad20d7)",
+  "Answers": "Frozen qor-logic 0.176.1 plan_iteration_status_lint [draft-iteration] false positive on line 3 (token 'pre-audit')",
+  "Gate": "`.qor/gates/2026-12-10T0824-811214/plan.json` (plan-iter5.json)"
+ },
+ "body": "Plan-text correction of iteration 14 line 3 for the frozen draft-iteration lint: the lint's draft tokens are 'draft' and 'pre-audit', and line 3 contained '`npm test` in the pre-audit verification' (a false positive; the plan is not a draft). Line 3 now reads '`npm test` in the verification before audit'. Iteration number 14 and meaning unchanged. No other change: no other plan line, no candidate, measurement, design or scope change. Candidate patch unchanged: .failsafe/local/723-iter14/candidate.patch sha256 ac9e86282b110146a79fe2875da7307074b9954d1f1d69b50c94527be95f572c, patch id c9114339f64fd376d61be5a0ec28b71311404603 (re-verified). plan_iteration_status_lint rc 0; plan_text_consistency_lint --check rc 0. Supersedes plan sha a4ca6e14. Plan gate re-written by plan-iter14b-gate.py, human_oversight absent. Branch-local. Next: fresh independent /qor-audit."
+}

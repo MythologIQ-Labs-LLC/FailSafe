@@ -1,0 +1,21 @@
+# Summary of the full log (kept in the ignored folder .failsafe/local/723-iter14/full-logs/implement-iter14/gate-test-node.txt.clean, sha256 c59a86e095ab2e26ed1d0ae7281c405fd7f53b529affae4701059870a4a03bd1; ANSI colour codes stripped, host paths redacted)
+
+ℹ wall-clock, above-normal priority: worst turn held 42.4 ms (wall 42.4, main-thread CPU 47.0, run-queue wait 0.0) over 16 turns
+ℹ every call: wall-clock, above-normal priority: worst turn held 215.5 ms (wall 215.5, main-thread CPU 219.0, run-queue wait 0.0) over 12 turns
+ℹ call 1 of 5 only: wall-clock, above-normal priority: worst turn held 214.5 ms (wall 214.5, main-thread CPU 219.0, run-queue wait 0.0) over 14 turns
+ℹ call 3 of 5 only: wall-clock, above-normal priority: worst turn held 222.7 ms (wall 222.7, main-thread CPU 235.0, run-queue wait 0.0) over 14 turns
+ℹ 120 ms on every call: wall-clock, above-normal priority: worst turn held 139.7 ms (wall 139.7, main-thread CPU 141.0, run-queue wait 0.0) over 9 turns
+ℹ live Atomics.wait: wall-clock, above-normal priority: worst turn held 215.0 ms (wall 215.0, main-thread CPU 16.0, run-queue wait 0.0) over 9 turns
+ℹ live spawnSync: wall-clock, above-normal priority: worst turn held 386.8 ms (wall 386.8, main-thread CPU 16.0, run-queue wait 0.0) over 6 turns
+ℹ captured Atomics.wait: wall-clock, above-normal priority: worst turn held 204.0 ms (wall 204.0, main-thread CPU 0.0, run-queue wait 0.0) over 6 turns
+ℹ captured spawnSync: wall-clock, above-normal priority: worst turn held 356.3 ms (wall 356.3, main-thread CPU 0.0, run-queue wait 0.0) over 6 turns
+ℹ destructured execSync: wall-clock, above-normal priority: worst turn held 369.2 ms (wall 369.2, main-thread CPU 16.0, run-queue wait 0.0) over 5 turns
+ℹ tests 1616
+ℹ suites 110
+ℹ pass 1578
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 38
+ℹ todo 0
+ℹ duration_ms 143396.4689
+rc=0

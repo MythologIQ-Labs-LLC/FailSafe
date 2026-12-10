@@ -1,0 +1,67 @@
+
+## Failure Entry #337
+
+**Date**: 2026-12-03T16:54:23Z
+**Verdict ID**: RESEARCH research-brief-723-publication-scope (session 2026-12-03T1651-b6fe26; brief docs/research-brief-723-publication-scope-2026-12-03.md; ledger Entry #976, branch-local)
+**Failure Mode**: consent scope narrower than publication scope (approval binds the last commit; a branch-name push publishes the branch)
+
+### What Failed
+Draft PR #723 governed commit at 1ce100c4. Exact-file consent, staged-index ownership and #716 commit binding all held, yet `git push -u origin <branch>` published paths the operator never approved: an existing branch was reused on checkout fallback, and a fresh branch inherited unpublished local commits from HEAD. Reported by the owner on 2026-11-25 and reproduced on Git 2.55.0.windows.3 against a local bare remote.
+
+### Why It Failed
+- Every check bound the new commit to the HEAD read just before it, never that HEAD to the destination base.
+- The push named a mutable branch, not the immutable approved commit, and inherited push config (follow tags, submodule recursion).
+- The prompt named files and destination but not the base ref, base SHA or branch, so the operator could not see the published diff.
+
+### Pattern to Avoid
+- Bind consent to what leaves the machine: the base-relative published diff and the exact object pushed, not only the last local change.
+- Push an immutable SHA to a create-only ref; never push a branch name after a commit-level check.
+- A local remote-tracking ref is a claim, not proof of the remote; verify it against the remote after consent, before push and before the PR.
+
+### Remediation Attempted
+Native plan for PR #723 (exact-base, immutable-SHA, create-only publication guard inside commitPushOpenPr), pending /qor-audit.
+
+## Failure Entry #338
+
+**Date**: 2026-12-03T17:14:16Z
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 1 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter1.md; ledger Entry #978, branch-local)
+**Failure Mode**: COMPLEXITY_VIOLATION and unprovable evidence claims in a sound L3 design (test-failure, coverage-gap, infrastructure-mismatch, razor-overage)
+
+### What Failed
+The L3 plan for the #723 exact-base, immutable-SHA, create-only publication guard. The guard itself held under the Judge's real-Git attack matrix; the plan text did not.
+
+### Why It Failed
+- A red-first deliverable named "a stub returning ok: true" without defining it; under any reading at least one case (G8 zero tags, G14 positive control) contradicts the claim, so the implement report could not state it truthfully.
+- The no-egress-before-consent test was a denylist (fetch, ls-remote, push); network-capable commands outside it (remote show, remote set-head --auto, fetch-pack) would pass.
+- Affected Files was enumerated from tests that fake push, missing a test that asserts the prompt text and FX1003 contract anchors on moved lines; the reconciliation claim was measured before the cycle's own record commits created merge conflicts.
+- The Razor disclosure covered the headline file and function but not a second modified over-limit function or test-file sizes.
+
+### Pattern to Avoid
+- Define every red-first baseline concretely (per export, with expected red/green per case) and make each negative test also assert the positive effect it depends on.
+- Prove "nothing before consent" with an allowlist of permitted commands, not a denylist of known egress commands.
+- Enumerate affected files by every consumer of the changed behaviour (prompt text, contract anchors, direct callers), not by one mechanism; re-measure merge cleanliness at the head that will actually be merged.
+- Measure and disclose every changed function and every created or grown file against Section 4, not only the largest.
+
+### Remediation Attempted
+None by the Judge (no plan or source edits). Required: amend the plan for V1-V4 and re-run /qor-audit.
+
+## Failure Entry #339
+
+**Date**: 2026-12-03T17:27:11Z
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 2 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter2.md; ledger Entry #980, branch-local)
+**Failure Mode**: SECURITY_STUB risk by test seam, and an allowlist that strips unvalidated values (coverage-gap)
+
+### What Failed
+Iteration 2 of the #723 publication-scope plan. It closed every iteration-1 ground, but the remediation itself introduced two unproven boundaries.
+
+### Why It Failed
+- To make a red baseline runnable, the plan added an environment switch that swaps the L3 guard for the old branch-name push. It placed the switch in a test fixture, but stated no prohibition and no check that production code or the shipped bundle never reads it.
+- The no-egress allowlist normalised argv by stripping whole option families (-c core.fsmonitor=*, -c filter.<d>.*=*) instead of their exact safe values, so the normaliser could hide the very program execution the pre-consent options exist to suppress.
+
+### Pattern to Avoid
+- Any seam that can disable or replace a security guard must come with a stated scope (test-only paths) and a test that scans production source and the packaged artifact for it.
+- An allowlist normaliser may only strip exact, known-safe tokens. Stripping a key with any value turns the allowlist back into a denylist for that key.
+- When a remediation adds mechanism (switches, matchers), audit the mechanism against the same boundary it was added to prove.
+
+### Remediation Attempted
+None by the Judge (no plan or source edits). Required: amend the plan for V1-V2 and re-run /qor-audit.

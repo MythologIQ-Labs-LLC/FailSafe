@@ -1,0 +1,48 @@
+{
+  "phase": "substantiate",
+  "session_id": "2026-12-09T2337-54a5f8",
+  "ts": "2026-12-10T01:21:47Z",
+  "verdict": "PASS",
+  "sealed": true,
+  "merkle_seal": "f528dac052cb2449eb0bdafdcf214f52436045832e26b18f983f3d04f6305cbe",
+  "content_hash": "db0ca0f3b26f63851d2f8690699f922b7555ec141bd683fa48d1878502955080",
+  "previous_hash": "f9d8612cdefe97f3ec2211a3310757b140547f9f5ae0cd23925e4b9fd21c7fc6",
+  "ledger_entry": 1153,
+  "reality_check": {
+    "missing": [],
+    "unplanned": [],
+    "matches": 4
+  },
+  "intent_lock_state": "verified",
+  "boundary_scope": "structural",
+  "report_path": ".failsafe/governance/evidence/issue-723/SEAL-iter7.md",
+  "source_revision": "4668dc0fc28f39694dacd180225288c4b6aada7e",
+  "sealed_pr_head": "0c335c925a4d7d2ce418f9458a17d7e4e6a2e620",
+  "plan_sha256": "b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153",
+  "excluded_candidates": [
+    "d5dccdf4a862627564faa056a42c146067267899 (create-only receipt; separate candidate, exclusion is not rejection, implementation or resolution; O4)"
+  ],
+  "human_oversight_note": "override authorized by the repository owner for this gate only (OWNER-OVERRIDE-AUTHORIZATION.md, received 2026-12-10T00:47:29Z); independent AI adversarial Judge review (seal #1153); no human reviewed this gate; not a standing policy",
+  "owner_authorization": {
+    "path": ".failsafe/governance/evidence/issue-723/OWNER-OVERRIDE-AUTHORIZATION.md",
+    "sha256": "c10277187626a1fe01a400f7d8cf60f308d64fe13dfaa5b4e3ac49dbb4490ef4"
+  },
+  "pending": [
+    "O1",
+    "O2",
+    "O3",
+    "O4",
+    "#701/#723 re-chain (entries #1149-#1153 branch-local)",
+    "M5 native POSIX run (exact-head Linux CI)",
+    "Codex P2 4794400631 thread not resolved by this seal",
+    "second open review finding (governedCommit.ts, staging 87c18f73)"
+  ],
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "override",
+    "ts": "2026-12-10T01:21:47Z"
+  }
+}

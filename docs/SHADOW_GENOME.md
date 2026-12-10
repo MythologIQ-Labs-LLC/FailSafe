@@ -5059,3 +5059,195 @@ Iteration 2 closed all three #1144 grounds; the Judge reproduced each red result
 None by the Judge, who may not edit plans. Required: amend the plan for V1 and V2, then re-run /qor-audit as iteration 3.
 
 ---
+
+## Failure Entry #421
+
+**Date**: 2026-12-03T16:54:23Z
+**Verdict ID**: RESEARCH research-brief-723-publication-scope (session 2026-12-03T1651-b6fe26; brief docs/research-brief-723-publication-scope-2026-12-03.md; ledger Entry #1153, branch-local #976)
+**Failure Mode**: consent scope narrower than publication scope (approval binds the last commit; a branch-name push publishes the branch)
+
+### What Failed
+Draft PR #723 governed commit at 1ce100c4. Exact-file consent, staged-index ownership and #716 commit binding all held, yet `git push -u origin <branch>` published paths the operator never approved: an existing branch was reused on checkout fallback, and a fresh branch inherited unpublished local commits from HEAD. Reported by the owner on 2026-11-25 and reproduced on Git 2.55.0.windows.3 against a local bare remote.
+
+### Why It Failed
+- Every check bound the new commit to the HEAD read just before it, never that HEAD to the destination base.
+- The push named a mutable branch, not the immutable approved commit, and inherited push config (follow tags, submodule recursion).
+- The prompt named files and destination but not the base ref, base SHA or branch, so the operator could not see the published diff.
+
+### Pattern to Avoid
+- Bind consent to what leaves the machine: the base-relative published diff and the exact object pushed, not only the last local change.
+- Push an immutable SHA to a create-only ref; never push a branch name after a commit-level check.
+- A local remote-tracking ref is a claim, not proof of the remote; verify it against the remote after consent, before push and before the PR.
+
+### Remediation Attempted
+Native plan for PR #723 (exact-base, immutable-SHA, create-only publication guard inside commitPushOpenPr), pending /qor-audit.
+
+## Failure Entry #422
+
+**Date**: 2026-12-03T17:14:16Z
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 1 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter1.md; ledger Entry #1155, branch-local #978)
+**Failure Mode**: COMPLEXITY_VIOLATION and unprovable evidence claims in a sound L3 design (test-failure, coverage-gap, infrastructure-mismatch, razor-overage)
+
+### What Failed
+The L3 plan for the #723 exact-base, immutable-SHA, create-only publication guard. The guard itself held under the Judge's real-Git attack matrix; the plan text did not.
+
+### Why It Failed
+- A red-first deliverable named "a stub returning ok: true" without defining it; under any reading at least one case (G8 zero tags, G14 positive control) contradicts the claim, so the implement report could not state it truthfully.
+- The no-egress-before-consent test was a denylist (fetch, ls-remote, push); network-capable commands outside it (remote show, remote set-head --auto, fetch-pack) would pass.
+- Affected Files was enumerated from tests that fake push, missing a test that asserts the prompt text and FX1003 contract anchors on moved lines; the reconciliation claim was measured before the cycle's own record commits created merge conflicts.
+- The Razor disclosure covered the headline file and function but not a second modified over-limit function or test-file sizes.
+
+### Pattern to Avoid
+- Define every red-first baseline concretely (per export, with expected red/green per case) and make each negative test also assert the positive effect it depends on.
+- Prove "nothing before consent" with an allowlist of permitted commands, not a denylist of known egress commands.
+- Enumerate affected files by every consumer of the changed behaviour (prompt text, contract anchors, direct callers), not by one mechanism; re-measure merge cleanliness at the head that will actually be merged.
+- Measure and disclose every changed function and every created or grown file against Section 4, not only the largest.
+
+### Remediation Attempted
+None by the Judge (no plan or source edits). Required: amend the plan for V1-V4 and re-run /qor-audit.
+
+## Failure Entry #423
+
+**Date**: 2026-12-03T17:27:11Z
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 2 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter2.md; ledger Entry #1157, branch-local #980)
+**Failure Mode**: SECURITY_STUB risk by test seam, and an allowlist that strips unvalidated values (coverage-gap)
+
+### What Failed
+Iteration 2 of the #723 publication-scope plan. It closed every iteration-1 ground, but the remediation itself introduced two unproven boundaries.
+
+### Why It Failed
+- To make a red baseline runnable, the plan added an environment switch that swaps the L3 guard for the old branch-name push. It placed the switch in a test fixture, but stated no prohibition and no check that production code or the shipped bundle never reads it.
+- The no-egress allowlist normalised argv by stripping whole option families (-c core.fsmonitor=*, -c filter.<d>.*=*) instead of their exact safe values, so the normaliser could hide the very program execution the pre-consent options exist to suppress.
+
+### Pattern to Avoid
+- Any seam that can disable or replace a security guard must come with a stated scope (test-only paths) and a test that scans production source and the packaged artifact for it.
+- An allowlist normaliser may only strip exact, known-safe tokens. Stripping a key with any value turns the allowlist back into a denylist for that key.
+- When a remediation adds mechanism (switches, matchers), audit the mechanism against the same boundary it was added to prove.
+
+### Remediation Attempted
+None by the Judge (no plan or source edits). Required: amend the plan for V1-V2 and re-run /qor-audit.
+
+## Failure Entry #424
+
+**Date**: 2026-12-03T19:50:10Z
+**Verdict ID**: SUBSTANTIATE plan-723-publication-scope iteration 3 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/SEAL-VETO.md; ledger Entry #1161)
+**Failure Mode**: GHOST_PATH (publication-boundary claim asserted without the measurement it names): raw test-runner logs committed as evidence carry absolute local paths, and the boundary result was reported from a truncated lint listing
+
+### What Failed
+The session seal for #723 (draft PR #723). The code, tests, chain and merge all verified, but unpushed commit 11a57587 adds a red-run log whose Node stack frames name the implementer's absolute local worktree path (four lines). The record's boundary claim (added files 0 findings, repo-wide 698) did not match the measured 733 versus main's 698.
+
+### Why It Failed
+- Red/green evidence was captured by redirecting raw `node --test` and Mocha output into committed files; stack traces embed absolute paths.
+- `publication_boundary_lint` prints only the first 200 findings, so a listing-based comparison of HEAD and main can show no new findings while the totals differ.
+
+### Pattern to Avoid
+- Before committing captured test output, rewrite absolute paths to repository-relative ones (or capture with a reporter that omits stacks) and scan the added lines of `HEAD --not --remotes`.
+- Compare boundary findings by total and by file through `collect_findings`, never from the 200-line CLI listing.
+
+### Remediation Attempted
+None by the Judge (records only). Required: redact the four lines in the unpushed history, correct the boundary claim, then re-run /qor-substantiate.
+
+## Failure Entry #425
+
+**Date**: 2026-12-03T23:48:37Z
+**Verdict ID**: PLAN plan-723-publication-scope iteration 5 correction of record (session 2026-12-03T1651-b6fe26; Codex review comment 4793033550 on d7877bbc; ledger Entry #1167)
+**Failure Mode**: SECURITY_GAP (a pre-consent invocation dispositioned "keep" from a probe that tested only the hazard in focus)
+
+### What Failed
+Plan iteration 4 swept every pre-consent Git invocation for submodule entry and dispositioned the Windows cached-mode lookup `ls-files --stage -z -- :(literal)<path>` (governedCommitSelection.ts:216) as "index read; keep". Audit #1164 accepted the table. The lookup carries no `-c core.fsmonitor=false`, and on Git 2.55 Windows it runs a configured fsmonitor hook twice before consent (plan-iter5 probe row 07; compiled unit probe). Codex found it on the sealed head d7877bbc.
+
+### Why It Failed
+- The sweep asked one question (does this command enter a submodule?) and recorded the answer as a general safety disposition.
+- "Index read" was treated as inert, but loading the index with `core.fsmonitor` configured invokes the hook.
+- The only fsmonitor regression returned early on win32, and the POSIX path never runs this lookup, so no test ever executed it with a hook configured. The F2 allowlist checked only that any `-c` values were harmless, not that index readers carried the fsmonitor pair.
+
+### Pattern to Avoid
+- A pre-consent sweep probes every invocation against every program-running path (fsmonitor, filters, hooks via core.hooksPath, pager, external diff), with a live control, and counts child processes with GIT_TRACE.
+- Platform-gated code paths need a regression that executes them on some host; a test that returns early on the only platform where the path runs is no coverage.
+- An allowlist for pre-consent commands requires the protective options on index readers; it does not merely tolerate them.
+
+### Remediation Attempted
+Plan iteration 5: LD15 (guard on the lookup, allowlist requires the fsmonitor pair on status and ls-files), M1 red on d7877bbc, full re-verified invocation table with marker hooks and trace counts.
+
+## Failure Entry #426
+
+**Date**: 2026-12-04T00:00:07Z
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 5 VETO (session 2026-12-03T1651-b6fe26; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter5.md; ledger Entry #1168, branch-local)
+**Failure Mode**: SPECIFICATION_DRIFT (a platform-gated rule claimed to be Git's own rule on every setting; specification-drift, coverage-gap)
+
+### What Failed
+Plan iteration 5 LD16 answers Codex 4793033569 (approved mode differs from the staged mode under core.filemode=false) by using the cached index mode when Git reports filemode false, but keeps the cached mode unconditionally on win32. Git for Windows with core.filemode true or unset stages the stat mode, which never carries an executable bit, so a content edit of a tracked 100755 file is approved 100755, staged 100644 and refused after checkout -b and git add. The plan's claims "This is Git's own rule", "LD16 removes the reported false trigger" and DoD D1 "every core.filemode setting" are false on the primary host.
+
+### Why It Failed
+- The fix was derived from the reported POSIX case and the pre-existing win32 branch was declared "unchanged" without measuring what Git for Windows stages for each filemode value.
+- Every planned test fixed core.filemode=false on Windows (M2) or skipped win32 (M3), so no test could observe the win32 filemode=true path.
+
+### Pattern to Avoid
+- A rule that claims to mirror Git's behavior is measured against Git for every input value on every supported platform (matrix of config values x platform), not only on the reported case.
+- Platform-specific branches kept "unchanged" in a fix for the same class of bug are re-examined against the fix's invariant.
+
+### Remediation Attempted
+None by the Judge (records only). Required: plan iteration 6 applies LD16 on every platform (false -> cached index mode; true/unset -> observed bit, 100644 on win32), adds a native win32 M4 (filemode=true, approved and committed 100644, red on d7877bbc), runs M3 natively, updates F2, probe row 13, the limitation and D1; then re-run /qor-audit.
+
+## Failure Entry #427
+
+**Date**: 2026-12-10T05:10:00Z
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 8 VETO (session 2026-12-10T0440-c9c1ea; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter8.md; ledger Entry #1179, branch-local)
+**Failure Mode**: SPECIFICATION_DRIFT (a refactor's equivalence claimed from suites that cannot observe the moved behavior; test-failure, specification-drift)
+
+### What Failed
+Plan iteration 8 LD19 adopts the owner's Razor extraction 87c18f73 (governedCommit.ts 331 -> 188; new governedCommitStaging.ts 189) and asserts no refusal text, Git argv, call order or result changes, citing as native evidence identical results of nine unchanged governed-commit suites (125 passing, 1 pending). Judge mutation of the trial showed the suites still pass with the entire staged-manifest verifier removed, the raw re-hash removed, the manifest set check removed, the staged-mode check removed (win32), --ignore-submodules=none dropped from the initial-index argv, and a refusal text reworded; only call order, branch identity, scope prefix and switched-index checks are guarded. The baseline correction also called the commitPushOpenPr finding not pre-existing relative to main, where it is already 58 lines (limit 40).
+
+### Why It Failed
+- Suite identity before and after a move was treated as an equivalence proof without asking whether the suites can fail on the moved statements (SG-035 at refactor scope).
+- The only evidence covering the unguarded paths is the owner's off-repository scenario harness, recorded as not re-run.
+- The correction generalized the file finding (introduced by the PR) to the function finding (pre-existing on main, enlarged by the PR).
+
+### Pattern to Avoid
+- A behavior-preserving refactor names a native proof that would fail under a deliberate change to the moved code: result blob identity plus a statement-level normalized diff, or mutation-killed tests; unchanged-suite identity alone is reported as regression evidence, not equivalence.
+- Baseline corrections state each finding's main value separately.
+
+### Remediation Attempted
+None by the Judge (records only). Required: plan iteration 9 declares a non-vacuous native equivalence proof (blob identity 32c8deaf/bf62daf5 and a recorded normalized moved-line diff, or owner-approved tests killing the surviving mutants), restates Simplification Test items 4 and 7 and D4, discloses the coverage gap as a residual, and corrects the commitPushOpenPr baseline (58 on main, over the limit, grown to 171 nesting 4); then re-run /qor-audit.
+
+## Failure Entry #428
+
+**Date**: 2026-12-10T05:12:37Z
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 9 VETO (session 2026-12-10T0440-c9c1ea; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter9.md; ledger Entry #1181, branch-local)
+**Failure Mode**: SPECIFICATION_DRIFT (a remediation applied to one of two named sites, a deliverable not updated for the new change, and an acceptance criterion narrower than the known-correct result)
+
+### What Failed
+Plan iteration 9 closed audit #1179 V1 and V2 on substance (E1 blob identity with the owner-tested candidate 32c8deaf/bf62daf5; E2 literal and argv comparison reproduced by the Judge at 111/118/7; per-finding baseline). But the N1 fix changed the FX885 label only and stated "No other docs text changes", so governed-commit-pr.md keeps "unadmitted #723 staging refactor, not released" after admission, although #1179 N1 named both sites. D2 still requires docs exactly 3838517d, contradicting the new FX885 change. E2's line-diff criterion lists four wrapper kinds while the true diff also holds a type alias, a parameter substitution, imports, helper returns and the composition function, so read literally it stops the correct implementation.
+
+### Why It Failed
+- The note was answered at the site named first; the second site in the same source commit was not re-checked.
+- The deliverable list was not re-read against the Affected Files change of the same iteration.
+- The acceptance criterion was written from memory of the diff rather than enumerated from the prototype that the plan had already run.
+
+### Pattern to Avoid
+- When a finding names several sites, apply one decision to every site, or state per site why it differs.
+- Any iteration that changes Affected Files re-reads every DoD item that says "exactly".
+- A pass/fail criterion over a known artifact is enumerated from that artifact (or fixed byte-for-byte) and tested against the known-correct case before the plan is gated.
+
+### Remediation Attempted
+None by the Judge (records only). Required: plan iteration 10 applies one label decision to FX885 and governed-commit-pr.md line 9 and corrects the N1 disposition, restates D2 to permit exactly the label deviations, and enumerates E2's permitted difference kinds exhaustively (or fixes the expected normalized diff); then re-run /qor-audit.
+
+## Failure Entry #429
+
+**Date**: 2026-12-10T17:20:00Z
+**Verdict ID**: AUDIT plan-723-publication-scope iteration 12 VETO (session 2026-12-10T0824-811214; report .failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter12.md; ledger Entry #1190, branch-local)
+**Failure Mode**: SPECIFICATION_DRIFT (a Definition-of-Done item left naming an authorization the plan's own ledger entry says does not cover it)
+
+### What Failed
+Plan iteration 12 closed audit #1188 V1-V3 on substance (13 plain-Mocha files listed, re-run 127 passing and 1 pending; the owner's E2E token record cited by sha256; the item-4 closing sentence verbatim). But D6 still directs the audit and substantiate gates to cite OWNER-OVERRIDE-AUTHORIZATION-3.md, which by its own text covers only the vetoed iteration-11 gates, and still names the ledger sequence PLAN #1187 from #1186. Ledger #1189 and audit #1188 N10 both said authorization 3 does not extend to iteration 12. Read literally, D6 makes every iteration-12 override gate cite an authorization that does not cover it.
+
+### Why It Failed
+- The iteration was scoped to "changes only" the three VETO grounds and three notes; N10 was treated as outside scope although it bound a DoD line.
+- The author recorded the gap in the ledger body but did not carry it into the plan text that implement and seal execute.
+
+### Pattern to Avoid
+- When an iteration supersedes the one an authorization names, re-read every DoD line that cites an authorization, gate or ledger number, and restate it for the new iteration.
+- A fact stated in a ledger entry about the plan (an authorization does not cover a gate) must also be true of the plan text.
+
+### Remediation Attempted
+None by the Judge (records only). Required: the next plan iteration amends D6 only, so each override gate cites an owner authorization whose text names that gate (OWNER-OVERRIDE-AUTHORIZATION-4.md, sha256 1d95dd2b, names only the iteration-12 audit and substantiation gates; a plan numbered iteration 13 needs an authorization naming its gates, or truthful human_oversight), and corrects the ledger sequence; then re-run /qor-audit. Candidate and measurements carry forward unchanged.

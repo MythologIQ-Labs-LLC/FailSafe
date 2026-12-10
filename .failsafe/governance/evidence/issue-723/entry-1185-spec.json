@@ -1,0 +1,17 @@
+{
+ "number": 1185,
+ "title": "SESSION SEAL - plan-723-publication-scope (iteration 10, Phase 7 LD19 Section 4 Razor of governedCommit.ts)",
+ "fields": {
+  "Timestamp": "2026-12-10T06:18:53Z",
+  "Phase": "SUBSTANTIATE",
+  "Author": "Judge",
+  "Session": "`2026-12-10T0440-c9c1ea`",
+  "Risk Grade": "L3",
+  "Verdict": "PASS (Reality = Promise, with disclosures)",
+  "Plan": "`.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 10, sha256 d42f08c02c4a0e7eca21616d81d698ad2c6cac4a5b7e688a58b85efda0be489e; plan #1182, audit PASS #1183, implement #1184)",
+  "Target": "local `work/723-execbit` at 56c08c8da8ba153c72676eb630909f32607c5f64 (Phase 7 commits 979822ff, 176edc77, 71c9c75b; audited base 2df3e8fc)",
+  "Report": "`.failsafe/governance/evidence/issue-723/SEAL-iter10.md` (Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-10T0440-c9c1ea/substantiate.json` (verdict PASS; human_oversight override under OWNER-OVERRIDE-AUTHORIZATION-2.md, which names this gate; no human reviewed it)"
+ },
+ "body": "Independent fresh-context Judge. Reality = Promise: outside governance records 2df3e8fc..56c08c8d changes only governedCommit.ts and governedCommitStaging.ts (979822ff, blobs 32c8deaf and bf62daf5, equal to 87c18f73) and the two docs files; git diff 3838517d HEAD on the docs is exactly the FX885 row (label, M1-M6 x2) and the contract bullet label; grep -c unadmitted 0. No test, dependency, workflow or allowlist change. Judge-run: razor8-equivalence.py E1, E2a, E2b, E2c pass at HEAD (pinned diff ef2edcef); --self-test E1 8/8, E2 8/8; script sha256 aef6a9f6 unchanged. Razor by TypeScript compiler API: governedCommit.ts 188 (main 209), commitPushOpenPr 27 nesting 1 (main 58), governedCommitStaging.ts 189, longest verifyFile 35, nesting at most 2; eslint --max-warnings 0 rc 0. #715 consent order intact (initial-index check before checkout -b, symbolic-ref check, post-switch check before add, scope guard, manifest verification before commit); publishApprovedCommit call unchanged (LD1-LD6). Node 22.24.0: nine governed-commit suites 125 passing, 1 pending; FX1003 91/91; test:node 1476/1457, 4 environment failures (containmentMatrix read/write 0xC0000409, T13(g), LD20); npm test 6446 passing, 35 pending, 2 failing (host pip install-handler pair), census 607/607, architecture 19. #1184 recomputed; verify-ledger post-anchor clean; governance-health 8/8; intent lock VERIFIED; sidecars payload_ok/hmac_ok; publication boundary 754 = 754. Disclosures: pre-existing nested ternary governedCommit.ts:117 (on main since #532, outside Phase 7, bound by E1); commitPushOpenPr own nesting 1. human_oversight override covers only the oversight field; no human reviewed this gate. d5dccdf4 stays excluded; not rejected, implemented or resolved. Not merge-admissible: O1-O4, re-chain, exact-head CI including M5. Branch-local."
+}

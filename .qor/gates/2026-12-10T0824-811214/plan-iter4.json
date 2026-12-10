@@ -1,0 +1,176 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-10T0824-811214",
+  "ts": "2026-12-10T19:12:01Z",
+  "plan_path": ".failsafe/governance/plans/plan-723-publication-scope.md",
+  "phases": [
+    "Publication guard module and real-Git guard tests",
+    "Integration into commitPushOpenPr and the consent flow",
+    "Contract, inventory, reconciliation and qualification",
+    "submodule-inert pre-consent manifest (Codex P1 4791182643)",
+    "fsmonitor-safe mode lookup, core.filemode, Razor split (Codex 4793033550, 4793033562, 4793033569)",
+    "owner execute bit (Codex P2 4794400631)",
+    "Section 4 Razor of governedCommit.ts (Codex P1 4794400635)",
+    "Razor remediation across the PR range and the Section 4 interpretation"
+  ],
+  "open_questions": [],
+  "owner_items": [
+    "O1 held: single-parent publication policy accepted with boundaries (ledger #1186)",
+    "O2 open: owner GO, installed Windows VS Code/Dev Container acceptance (step 4 PENDING), #705 credential separation",
+    "O3 held: least-privilege consent A2 + B-B + C1 + D1 (ledger #1186)",
+    "O4 held: d5dccdf4 excluded from #723 release scope (not rejection, implementation or resolution)"
+  ],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "feature",
+  "risk_grade": "L3",
+  "required_gate_artifacts": [
+    "plan",
+    "audit",
+    "implement",
+    "substantiate"
+  ],
+  "originating_remediation": "FailSafe PR #723 owner comments 2026-11-25 (publication-scope falsifiers; remediation feasibility) and 2026-11-29 (exact-base, immutable-SHA, create-only candidate); issues #715, #476",
+  "boundaries": {
+    "limitations": [
+      "approved base can move between post-consent ls-remote and push; no Git/API atomicity",
+      "malicious pre-push hook, credential helper or same-principal process not contained",
+      "concurrent same-SHA branch creation reports up to date; no exclusive-creation claim",
+      "single-parent policy refuses local multi-commit workflows and existing branches; commits stay local",
+      "pre-consent base SHA is the local tracking ref, verified against the remote only after consent; no fetch",
+      "exact-selection consent, not content review",
+      "decoy refs ending in refs/heads/<base> can force refusal by exceeding the 4 KiB ls-remote cap; never wider publication",
+      "program-running transport config (remote.<name>.vcs, core.sshCommand, receivepack/uploadpack, credential helpers, hooks) is not contained",
+      "iteration 4: a moved, staged or dirty gitlink inside a selected directory is excluded from the pre-consent manifest instead of refusing; it is never committed or published; a submodule-only selection refuses",
+      "iteration 5-6: a post-consent staged-index refusal (genuine change, or branch-dependent configuration such as includeIf onbranch flipping core.filemode) happens after checkout -b and git add and leaves the new branch checked out with the selected files staged (LD10, no rollback); LD16 removes the core.filemode triggers on every platform"
+    ],
+    "non_goals": [
+      "automatic fetch or refresh of the tracking ref",
+      "publication of pre-existing local history, multi-parent commits or existing branches",
+      "deleting or rewriting remote branches or resetting local work after refusal",
+      "wiring the verified SHIELD publisher (#476)",
+      "version bump, CHANGELOG stamp, tag or release"
+    ],
+    "exclusions": [
+      ".github/workflows/**",
+      "owner archive failsafe-shield-publication.zip unavailable; guard re-derived from comment text",
+      "pre-existing Razor findings reduced not removed: governedCommit.ts 407->365 max, commitPushOpenPr 227->185 max; runGovernedCommitFlow 46->40 max",
+      "over-250 test files do not grow past their 1ce100c4 counts: governedCommitLink 455, governedCommitSelection 428, github-token-egress 425, credentialConsumers 351, governedCommit 285",
+      "iteration 5: Linux host unavailable; POSIX-path red proof by a one-process platform override under plain Mocha (scratch file, never committed), Linux CI runs it natively after the fix",
+      "receipt candidate d5dccdf4 excluded (owner direction 2026-12-09); separate candidate, not rejected, implemented or resolved (O4)",
+      "staging commits 87c18f73, 3b2eb15d, 1c3909cc, 3838517d, 504d9ecc not taken",
+      "iteration 8 takes 87c18f73 and 3838517d; 3b2eb15d, 1c3909cc, 504d9ecc remain not taken"
+    ]
+  },
+  "feature_inventory_touches": [
+    {
+      "entry_id": "FX885",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/extension/governedCommitPublication.guard.realGit.test.ts",
+      "test_descriptor": "an unpublished ancestor, extra path, existing or concurrently created remote branch or moved remote base refuses publication; the push sends the approved SHA (not a moved tip) and no tags"
+    },
+    {
+      "entry_id": "FX885",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/extension/governedCommitPublication.remote.realGit.test.ts",
+      "test_descriptor": "a replacement parent, invalid approvals, changed destination or missing exact base (decoy refs ignored) refuses; a clean single-parent commit on the remote base, including from a nested workspace, is accepted with exactly the approved paths"
+    },
+    {
+      "entry_id": "FX885",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/extension/governedCommitPublication.flow.realGit.test.ts",
+      "test_descriptor": "the prompt names repository, base ref and SHA, branch and per-file blob; every Git command before Yes is on the pre-consent allowlist, with only the exact blanking -c values for drivers the run named; local history off the base or a direct call without a scope commits locally and pushes nothing"
+    },
+    {
+      "entry_id": "FX885",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/shared/publicationBaselineIsolation.test.cjs",
+      "test_descriptor": "no production source file or the built bundle names the red-baseline switch, and the production modules import the guard statically; inserting the name into a temp copy of a production file or the bundle makes the scan report it"
+    },
+    {
+      "entry_id": "FX885",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/extension/governedCommitDiscovery.test.ts",
+      "test_descriptor": "(iteration 4) a selected directory containing an initialized submodule, or the submodule itself, never runs that submodule's own clean filter before consent; the gitlink is excluded and a submodule-only selection refuses"
+    },
+    {
+      "entry_id": "FX885",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/extension/governedCommitManifestMode.realGit.test.ts",
+      "test_descriptor": "(iterations 5-6) the pre-consent mode lookup never runs a configured fsmonitor hook; with core.filemode off a content-only edit of a tracked executable is approved and committed as 100755, and with it on the approved mode equals the committed mode (100644 on Windows); an unreadable core.filemode refuses before hashing; (iteration 7) the observed mode follows the owner execute bit only (M5 POSIX, M6 every platform)"
+    },
+    {
+      "entry_id": "FX1008",
+      "operation": "n/a-justified",
+      "test_path": "FailSafe/extension/src/test/extension/governedCommitLink.test.ts",
+      "test_descriptor": "the bound commit (parent, tree, message, tip) is still offered for linking after committed, pushed and pr"
+    }
+  ],
+  "ci_commands": [
+    "npm ci",
+    "npm run compile",
+    "npm run build:package",
+    "npm run lint",
+    "npm run test:node",
+    "node --test src/test/docs/integration-contracts.test.cjs",
+    "npm run test:citation-parity",
+    "npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitDiscovery.test.js out/test/extension/governedCommitPublication.flow.realGit.test.js",
+    "npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitManifestMode.realGit.test.js out/test/extension/governedCommitPublication.flow.realGit.test.js",
+    "npm test",
+    "npm run test:ui",
+    "npm run governance:ledger-fork",
+    "qor-logic verify-ledger --post-anchor --boundary 382",
+    "qor-logic governance-health --profile skill-entry",
+    "powershell -NoProfile -ExecutionPolicy Bypass -File tools/reliability/prepush-validate.ps1",
+    "npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitManifestMode.realGit.test.js"
+  ],
+  "iteration": 14,
+  "source_revision": "b32c621d9ad108cda96f038bc3ffd4bba299e4bd",
+  "main_revision": "9c70ad92",
+  "plan_sha256": "a4ca6e149eaff1d9dc1005e6f790fd1e0bd6a33126c58f7bc173b80e5d55ae4c",
+  "research_brief": "docs/research-brief-723-publication-scope-2026-12-03.md",
+  "supersedes_plan_sha256": "93060e20259851e46e61863db45102e16fc185098059470389e426e34ed26cf8",
+  "branch_head": "b32c621d",
+  "excluded_candidates": [
+    "d5dccdf4a862627564faa056a42c146067267899 (create-only receipt; separate candidate, exclusion is not rejection, implementation or resolution)"
+  ],
+  "carried_commits": [
+    "87c18f73 (governedCommitStaging extraction)",
+    "3838517d (contract anchors and FX885)"
+  ],
+  "owner_equivalence_evidence": "PR #723 review reply 4813335993 (69 actual-Git scenario pairs, 18/18 tests)",
+  "razor_baseline_correction": "file finding introduced by this PR (main 209 lines); commitPushOpenPr pre-existing on main (58 lines) and grown to 171",
+  "candidate_patch_sha256": "ac9e86282b110146a79fe2875da7307074b9954d1f1d69b50c94527be95f572c",
+  "candidate_patch_location": ".failsafe/local/723-iter14/candidate.patch (ignored; not committed)",
+  "candidate_patch_id": "c9114339f64fd376d61be5a0ec28b71311404603",
+  "x2_difference_set_sha256": "1dc201ca3bbbfe81c9126189c47d299d707ca229cd8e6d3338fd10db8684748e",
+  "evidence_scripts_sha256": {
+    "razor11-measure.cjs": "e1663567a1b2c927d6f361493d79682083256c8a40a8c250dc894b03080eb1e0",
+    "razor11-equivalence.cjs": "8a3dea665ebf7c8ff1b1a864c5fe34d91b7ce74204dcb1105831e3ba7e58341f",
+    "razor11-test-inventory.cjs": "d8bf1e2de80dc3ce95b9f5c8b6e0500349c6b9c003a4b855ee380802c595bdcd"
+  },
+  "architecture_plan_sha256": "97918e988c964b806b3666a8a489cf0a6f763891c34a96e1cf159b9c62f35ec5",
+  "answers_audit": "none: iteration 14 answers an implement finding, not an audit (audit #1192 PASS on iteration 13)",
+  "e2e_token_authorization": {
+    "path": ".failsafe/governance/evidence/issue-723/OWNER-E2E-TOKEN-AUTHORIZATION.md",
+    "sha256": "2ef061a4881186633e9ed30e55c53705146154df9f597d36e45af94a15bc91b8"
+  },
+  "answers_finding": "stopped iteration-13 implement (red c20792b5, green b32c621d; no implement gate or ledger entry): npm test default config failed the unchanged #474 C4 conformance check (capability-conformance.test.ts:83, github-checks-command.ts recorder after the withProgress anchor). Option A: the recorder returns to the publishAdvisory orchestrator; conformance row unchanged. Plan-text corrections: red-step prediction, npm test in pre-audit verification, D6 ledger sequence (PLAN #1193 from GATE #1192), intent lock re-capture, g4RepoIntegrity observation",
+  "stopped_implement_commits": [
+    "c20792b5 (red)",
+    "b32c621d (green, iteration-13 candidate, patch id e940afa14248e537851049ab4e21dc889cb6dc70)"
+  ],
+  "delta_patch_sha256": "4282c8f471f99f695d4529540ff08677e55e19bff7235d04adc65bc4027ff7db",
+  "delta_patch_id": "33451023e10d1b06dd222cf0992a911f8312da8b",
+  "delta_patch_location": ".failsafe/local/723-iter14/delta-from-b32c621d.patch (ignored; not committed)",
+  "supersedes_candidate_patch_sha256": "90575c410ded8081f67e3eba34ce8b21689bf2c08c09eeab01327108dae45e3c",
+  "supersedes_candidate_patch_id": "e940afa14248e537851049ab4e21dc889cb6dc70",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-10T19:12:01Z"
+  }
+}

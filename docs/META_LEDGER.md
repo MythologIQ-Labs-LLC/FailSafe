@@ -40490,3 +40490,916 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: SESSION SEAL REFRESH of #701 by a fresh-context independent AI Judge that authored none of the reviewed work; no human reviewed it. Owner direction (Option B, #1151): keep historical records, do not rewrite sealed evidence, refresh with the minimum native procedure. 38be32f5..aeb92c04 changes only OVERSIGHT-CORRECTION.md, entry-1151-spec.json, META_LEDGER (#1151) and one GOVERNANCE_INDEX line; nothing under tools/, FailSafe/ or .github/. The six tools/governance blobs (7d0c66a0, 72b84472, 9d84f171, 68016048, 036ecf76, 2577b732) and the six session 2026-12-09T2210-f2fdcc gate files are byte-identical; gate blob ids, SHA-256 and human_oversight values match the correction. #1151 recomputes (content 7e304eab, previous = #1150 chain 21cd9612, chain 2d416c1a); main's and 38be32f5's ledgers are byte prefixes. ledger_hash verify output equals main's apart from TAINTED lines for #1142-#1151; complete pre-existing findings (BREAK #340 and #382, gaps 158/298, duplicate numbers, 333 legacy hash-form FAIL lines, 13 skipped, TAINTED from #341) are listed in the report, which completes #1151's understated list without changing #1151. Correction claims verified: Judge authorship statements; tag census 71 remote = local, 69 vX.Y.Z, newest v6.0.13; origin main 17453f72. Targeted re-check from an archive of the head: #701 suite 43 run, 42 pass, 1 skip (leaf link, WinError 1314); #699 emitter 27/27; governance-health 8/8. Reused unchanged from #1150 (identical code, tests, plan, FailSafe tree): red run, probe, Razor, README prefix, SSDF PS.2.1, test:node 1610/1569/2 host-environmental/39. Owner Linux qualification at identical blobs (PR #747 comments 7569315068, 7569636134) closes the leaf and POSIX link conditions. Gate human_oversight override, authorized by the owner for this gate only (OWNER-OVERRIDE-AUTHORIZATION.md); not a human review and not a standing policy. Open admission: owner merge authorization. Not pushed, merged, released or tagged.
 
 ---
+
+### Entry #1153: RESEARCH BRIEF - #723 governed commit publication scope (exact-base, immutable-SHA, create-only)
+
+**Timestamp**: 2026-12-03T16:54:23Z
+**Phase**: RESEARCH
+**Author**: Analyst
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Target**: draft PR #723 `fix/719-preconsent-discovery` exact head 1ce100c4a361563c0fb66004eaa1434bf3dd02c6 (governedCommit.ts blob f59fc180, governedCommitFlow.ts blob b142d5e4); origin/main ad94b9dd
+**Report**: `docs/research-brief-723-publication-scope-2026-12-03.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/research.json`
+
+**Content Hash**: `753c38174b1eec261908596765774b095fa33fcbdbd56a2bfddaf8254913054f`
+**Previous Hash**: `ed09dffc5a2678e045fde86b0b3be9f4f0bffa00290c02bcebb03f51ca9f809c`
+**Chain Hash (Merkle seal)**: `0bdb9522c6abe74b30e187ed917495ae7c74540806b7ade1815f5a3d52bce0e4`
+
+**Decision**: The owner's 2026-11-25 publication-scope falsifier holds at the exact head: consent and #716 binding cover the last commit, while push -u origin <branch> (governedCommit.ts:287) publishes the branch, including a reused existing branch (142-148) and unpublished ancestors of HEAD. Reproduced on Git 2.55.0.windows.3 with a disposable local bare remote, no network. The 2026-11-29 candidate primitives reproduce: create-only empty lease rejects an existing branch and creates a new one; mirror config fails closed; --no-follow-tags overrides push.followTags; --no-replace-objects reads the real parent. The owner's archive was not available; nothing was imported from it. commitPushOpenPr is exported and approvedFiles optional, so the guard must live in it. Merge with origin/main is conflict-free; this cycle's branch-local entries re-chain after the merge per LEDGER-RECHAIN-R2.md. Scope: resolves the #715 publication-scope gap only; #476 stays open (verified SHIELD publisher unwired); #719 is a closed superseded PR. Shadow Genome Failure Entry #337 (branch-local). Advisory; no source change, push or GitHub write.
+
+---
+
+### Entry #1154: PLAN - plan-723-publication-scope (iteration 1)
+
+**Timestamp**: 2026-12-03T17:01:19Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 1, sha256 5386a2f5100ec21b7cc584963cfbf2199c417cd53f1871d207c1ffb3cd47a472)
+**Target**: draft PR #723 `fix/719-preconsent-discovery` exact head 1ce100c4a361563c0fb66004eaa1434bf3dd02c6; origin/main ad94b9dd5ee299eb05659f19a678dacb918e5ea9
+**Research**: Entry #976 (`docs/research-brief-723-publication-scope-2026-12-03.md`)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/plan.json` (plan-iter1.json)
+
+**Content Hash**: `5386a2f5100ec21b7cc584963cfbf2199c417cd53f1871d207c1ffb3cd47a472`
+**Previous Hash**: `0bdb9522c6abe74b30e187ed917495ae7c74540806b7ade1815f5a3d52bce0e4`
+**Chain Hash (Merkle seal)**: `15a350e0c0b2b2550076a6081db1a154d5bda5ae04a0e33e9b79b1ef65072fb3`
+
+**Decision**: Encode the owner's 2026-11-29 exact-base, immutable-SHA, create-only publication design inside commitPushOpenPr (new governedCommitPublication.ts), so no direct caller can push without an approved PublicationScope and file manifest. Consent names repository, base ref and full SHA (local tracking ref, verified by ls-remote only after consent; no fetch), new branch and per-file blob; nothing leaves the machine before Yes. Publish only a single-parent commit whose parent is the approved base and whose NUL-framed base-relative paths equal the approved set, read with --no-replace-objects, by SHA with an empty-lease create-only push, no tags, no submodules; destination verified before the remote read, before push and before the PR; checkout fallback removed; refusals keep work local. Tests: L0 leak reproduction plus G1-G15 real-Git guard cases and F1-F7 real-Git flow cases. Section 4: new module within limits; governedCommit.ts reduced 407 to at most 365, commitPushOpenPr 227 to at most 185 (pre-existing, disclosed). Reconciliation: merge origin/main after audit PASS, re-chain branch-local entries per LEDGER-RECHAIN-R2.md, local gate, one push, exact-head CI, codex review, seal. Owner items not inferred: O1 single-parent policy acceptance (merge admission), O2 pre-existing holds (owner GO, installed host, #705), O3 #715 closure. #476 stays open; #719 is a closed PR. Next: independent /qor-audit. No source edit, push or GitHub write.
+
+---
+
+### Entry #1155: GATE TRIBUNAL - plan-723-publication-scope (iteration 1) VETO
+
+**Timestamp**: 2026-12-03T17:14:16Z
+**Phase**: AUDIT
+**Author**: Judge
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Verdict**: VETO (test-failure, coverage-gap, infrastructure-mismatch, razor-overage)
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 1, sha256 5386a2f5100ec21b7cc584963cfbf2199c417cd53f1871d207c1ffb3cd47a472)
+**Target**: draft PR #723 `fix/719-preconsent-discovery` exact head 1ce100c4a361563c0fb66004eaa1434bf3dd02c6; plan records head 558ae51ee3fbee0a32d44df49ac2ef840b1ebab1; origin/main ad94b9dd5ee299eb05659f19a678dacb918e5ea9
+**Report**: `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter1.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/audit.json` (audit-iter1.json, human_oversight veto)
+
+**Content Hash**: `8deaa602471746f8ed3b22f0237d79fe68a0b79e450d29137434edb43f683a54`
+**Previous Hash**: `15a350e0c0b2b2550076a6081db1a154d5bda5ae04a0e33e9b79b1ef65072fb3`
+**Chain Hash (Merkle seal)**: `dff7ba66550e06a0121e6227923a20b9b9dc28b074b5558d29df08777da8b9c3`
+
+**Decision**: VETO by a fresh-context independent Judge (Option B; audit_risk_score option_b_required). The guard design stands: on Git 2.55.0.windows.3 with disposable local bare remotes and no network, the 1ce100c4 sequence leaks an unapproved path in both variants (fresh branch inheriting an unpublished commit; existing local branch reused by checkout fallback), and the raw single-parent check refuses both; the empty-lease create-only push refuses an existing remote branch and reports up to date without overwrite for a same-SHA creator. Replace refs, GIT_REPLACE_REF_BASE, grafts, shallow clones, mirror, push.followTags, push.default=matching, remote.origin.push globs, submodule.recurse, useForceIfIncludes, multiple URLs, pushInsteadOf, mode-only changes, renames, gitlinks under ignore=all, empty and two-parent commits all behave as LD2-LD6 require. Grounds (plan text): V1 test-failure, D4 red-first claim unsatisfiable (stub undefined; G8 asserts only zero tags and passes on a no-op push; G14 cannot pass on a no-op stub); V2 coverage-gap, F2 checks a fetch/ls-remote/push denylist and would miss remote show, set-head --auto or fetch-pack before consent, so it must assert an LD7 allowlist; V3 infrastructure-mismatch, Affected Files omits governedCommitDiscovery.test.ts:170 (end-anchored prompt regex broken by LD8) and the FX1003 anchors github-checks.md:12 (governedCommit.ts:309) and INTEGRATION_PORTFOLIO.md:197 (governedCommit.ts:293) that Phase 2 moves, and the merge at the branch head conflicts in .qor/session/current, GOVERNANCE_INDEX.md, META_LEDGER.md and SHADOW_GENOME.md, not conflict-free; V4 razor-overage, runGovernedCommitFlow (46 lines) gains logic with no target or exclusion, and new and over-limit test files carry no size bound (#703 precedent). The governedCommit.ts 407->365 and commitPushOpenPr 227->185 exclusion is accepted as a disclosed reduction. Notes: the cited 2026-12-03 owner directive is unrecorded (O1 stays open); issue closure is correctly fenced (#715 conditional, #476 open, #719 a closed PR, no closing keywords in the PR body); ls-remote suffix matching lets a remote writer block publication (fail-closed); transport config (remote.vcs, sshCommand, hooks, helpers) is the disclosed same-principal residual. Lints WARN-only as recorded; verify-ledger post-anchor clean; ledger-fork rc 0; FX1003 91/91. Shadow Genome Failure Entry #338 (branch-local). Next: Governor amends the plan and re-runs /qor-audit. No source or plan edit, push or GitHub write.
+
+---
+
+### Entry #1156: PLAN - plan-723-publication-scope (iteration 2)
+
+**Timestamp**: 2026-12-03T17:21:40Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 2, sha256 b16722aea2d10a0e9e26cfa7079bbae2ca285023ea5e5007913dcba72ec910b5; supersedes iteration 1 5386a2f5100ec21b7cc584963cfbf2199c417cd53f1871d207c1ffb3cd47a472, preserved at `.failsafe/governance/evidence/issue-723/plan-iter1.md`)
+**Answers**: Entry #978 GATE TRIBUNAL VETO (`.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter1.md`)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/plan.json` (plan-iter2.json)
+
+**Content Hash**: `b16722aea2d10a0e9e26cfa7079bbae2ca285023ea5e5007913dcba72ec910b5`
+**Previous Hash**: `dff7ba66550e06a0121e6227923a20b9b9dc28b074b5558d29df08777da8b9c3`
+**Chain Hash (Merkle seal)**: `9da363212d553dcd8905329fa91a7e42b8c1627556411951b77254deed8e45f5`
+
+**Decision**: Plan-text amendment; LD1-LD12 stand. V1: the red baseline is defined per export (four checks return ok with no Git command; pushCreateOnly is the 1ce100c4 branch-name push -u), selected by FAILSAFE_PUBLICATION_BASELINE=1 through guardUnderTest(), with an expected red/green row per case: red L0, G1-G8, G10, G11, G13, G15, G16; green G9, G12 (Git refuses --mirror with refspecs for both), G14. G8 also asserts the remote branch equals the SHA; G5 uses a base-SHA competitor so the baseline overwrite is observable (probe on Git 2.55.0.windows.3). V2: F2 is an allowlist of every pre-consent Git argv (named discovery and snapshot commands plus the LD7 commands), with the denylist kept for the No path. V3: governedCommitDiscovery.test.ts:170, governedCommitSelection.test.ts, github-checks.md:12 and INTEGRATION_PORTFOLIO.md:197 added with their updates; the conflict-free claim is replaced by the measured record conflicts at d0e1501e (.agent/staging/AUDIT_REPORT.md, .qor/session/current, GOVERNANCE_INDEX.md, META_LEDGER.md, SHADOW_GENOME.md) and a resolution rule each. V4: runGovernedCommitFlow 46 to at most 40; new test files at most 250 (guard suite split in two); over-250 test files 455, 428, 425, 351, 285 do not grow, or a named exception. N1: the 2026-12-03 directive is the owner's chat instruction to this session and does not answer O1, O2 or O3. N3: LD5 compares full ref names, decoys discarded, G16 added. N4-N6 dispositioned. Next: /qor-audit iteration 2. No source edit, push or GitHub write.
+
+---
+
+### Entry #1157: GATE TRIBUNAL - plan-723-publication-scope (iteration 2) VETO
+
+**Timestamp**: 2026-12-03T17:27:11Z
+**Phase**: AUDIT
+**Author**: Judge
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Verdict**: VETO (coverage-gap)
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 2, sha256 b16722aea2d10a0e9e26cfa7079bbae2ca285023ea5e5007913dcba72ec910b5; supersedes 5386a2f5)
+**Target**: draft PR #723 exact head 1ce100c4a361563c0fb66004eaa1434bf3dd02c6; plan records head eb7325e6; origin/main ad94b9dd5ee299eb05659f19a678dacb918e5ea9
+**Report**: `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter2.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/audit.json` (audit-iter2.json, human_oversight veto)
+
+**Content Hash**: `67b35f3e8fd3da9cbcfb7e8fbc104d752da6107daba836a1d3ce06d4d227f7fa`
+**Previous Hash**: `9da363212d553dcd8905329fa91a7e42b8c1627556411951b77254deed8e45f5`
+**Chain Hash (Merkle seal)**: `7dbd4901f59f0e7655ad6559b49575f6451751a8930e5cb1d5bb653b44565817`
+
+**Decision**: VETO by a fresh-context independent Judge (Option B). Iteration 2 closes #978 V1-V4 and the closures reproduce: real-Git re-probe of the 1ce100c4 push versus the LD4 push gives baseline red for G3 (moved tip published), G5 (competing base-SHA branch fast-forwarded) and G8 (annotated tag published), G12 fail-closed on both, module green on all four, matching the plan table; merge-tree at eb7325e6 conflicts in exactly the five record files the plan lists (main AUDIT_REPORT.md equals issue-682/AUDIT-PLAN-iter2.md); test sizes and runGovernedCommitFlow 46 re-measure; LD5 full-name compare matches observed ls-remote tail matching (G16); LD1-LD12 otherwise unchanged; O1-O3 fenced and the chat directive does not answer them. Grounds: V1 coverage-gap, the new FAILSAFE_PUBLICATION_BASELINE / guardUnderTest / baselineGuard switch, which replaces the guard with the old branch-name push, has no stated restriction to src/test and no test that production source or dist/extension/main.js never references it (structurally unreachable today: VSIX ships the esbuild bundle and excludes src and out); V2 coverage-gap, the F2 allowlist strips -c core.fsmonitor and filter.<driver>.(clean|process|required) with any value, so a pre-consent program-running value would pass; only the blanking values (fsmonitor=false, clean= and process= empty, required=false) for run-named drivers may be stripped; the blanking options themselves are acceptable before consent. Notes: G16(a) needs update-ref -d in the bare remote (receive.denyDeleteCurrent); name the process-local baseline command. Lints rc 0 (ci_coverage semgrep WARN); verify-ledger post-anchor clean. Shadow Genome Failure Entry #339 (branch-local). Next: Governor amends the plan and re-runs /qor-audit. No source or plan edit, push or GitHub write.
+
+---
+
+### Entry #1158: PLAN - plan-723-publication-scope (iteration 3)
+
+**Timestamp**: 2026-12-03T17:31:34Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 3, sha256 7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4; supersedes iteration 2 b16722aea2d10a0e9e26cfa7079bbae2ca285023ea5e5007913dcba72ec910b5, preserved at `.failsafe/governance/evidence/issue-723/plan-iter2.md`)
+**Answers**: Entry #980 GATE TRIBUNAL VETO (`.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter2.md`)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/plan.json` (plan-iter3.json)
+
+**Content Hash**: `7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4`
+**Previous Hash**: `7dbd4901f59f0e7655ad6559b49575f6451751a8930e5cb1d5bb653b44565817`
+**Chain Hash (Merkle seal)**: `bd22089fda8894657bc68bc8f37f2221e1f9c42c03781de89da113ea68402995`
+
+**Decision**: Plan-text amendment; LD1-LD12 and the #978 closures stand. V1: new LD13 - only src/test/** may define or read FAILSAFE_PUBLICATION_BASELINE, guardUnderTest or baselineGuard; governedCommit.ts and governedCommitFlow.ts import the guard statically; governedCommitPublication.ts reads no process.env. Enforced by publicationBaselineIsolation.test.cjs under test:node: I1 non-test src, I2 built dist/extension/main.js (missing bundle fails), I3 static wiring, with red proofs I4-I6 on temp copies (name inserted into a production file, into the bundle, dynamic require). Each guard suite asserts which implementation the selector returned. V2: F2 strips only core.fsmonitor=false and filter.<d>.clean=, process=, required=false for drivers named by the same run's config --get-regexp output; any other -c before consent is a violation; F8 proves the matcher rejects core.fsmonitor=<program>, filter clean commands, unnamed drivers, other -c keys and remote show. N1: G16(a) deletes the base with update-ref -d in the bare repository. N2: the baseline run is plain Mocha with a one-process VAR=value prefix, never vscode-test, no environment change. Boundary-regression table added. Next: /qor-audit iteration 3. No source edit, push or GitHub write.
+
+---
+
+### Entry #1159: GATE TRIBUNAL - plan-723-publication-scope (iteration 3) PASS
+
+**Timestamp**: 2026-12-03T17:37:50Z
+**Phase**: AUDIT
+**Author**: Judge
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 3, sha256 7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4; supersedes b16722ae)
+**Target**: draft PR #723 exact head 1ce100c4a361563c0fb66004eaa1434bf3dd02c6; plan records head c1f718bb; origin/main ad94b9dd5ee299eb05659f19a678dacb918e5ea9
+**Report**: `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter3.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/audit.json` (audit-iter3.json, human_oversight pass)
+
+**Content Hash**: `8555210b677456e77926b097f17ba24deb795c3c3aeb4c83839e251fe08badd8`
+**Previous Hash**: `bd22089fda8894657bc68bc8f37f2221e1f9c42c03781de89da113ea68402995`
+**Chain Hash (Merkle seal)**: `7c0be73c100cf8c8b53c339148034999e4556d46b266b03e3cc72dfa7532a584`
+
+**Decision**: PASS by a fresh-context independent Judge (Option B), verified against the plan text and the tree, not the author summary. #980 V1 closed: LD13 confines FAILSAFE_PUBLICATION_BASELINE, guardUnderTest and baselineGuard to src/test, requires static imports and no process.env in the guard module; publicationBaselineIsolation.test.cjs I1-I3 scan source and dist/extension/main.js (missing bundle fails, as bundleDeps.test.cjs:27) with red proofs I4-I6 on temp copies; I2 is not vacuous: bundle.cjs builds main.js without minify and a Judge esbuild probe with the repo toolchain kept all three names (collision rename keeps the substring; the env literal survives minification); run-node-tests collects src/test/**/*.test.cjs; selector check makes both runs non-vacuous. #980 V2 closed: the F2 matcher strips only core.fsmonitor=false and filter.<d>.clean=, process=, required=false for drivers named by the same run's config output, every other -c (other key, other value, unnamed driver, --config-env) is a violation, F8 (a)-(e) negative plus the F2 log positive. N1 (update-ref -d in the bare repo) and N2 (plain Mocha, one-process variable, no vscode-test; guard import chain has no vscode; mocha hoisted via @vscode/test-cli) closed. Each boundary row has a failing test. LD1-LD12 and #978 closures unchanged. Notes for implement and seal: F8 red claim misstated (key-only matcher accepts (a), (b), (c), rejects (d)); G15 alone does not isolate the scope comparison, which GRB-12/13/14 and githubPushBinding.security.test.ts:93 catch only if migrated with a scope; substring scans target accidental drift; record the mocha version. Owner items O1-O3 remain merge-admission conditions; this verdict grants none. Lints rc 0 (ci_coverage semgrep WARN); verify-ledger post-anchor clean. Next: /qor-implement per Phase 3 order. No source or plan edit, push or GitHub write.
+
+---
+
+### Entry #1160: IMPLEMENT - plan-723-publication-scope (iteration 3); not sealed
+
+**Timestamp**: 2026-12-03T19:31:01Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 3, sha256 7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4)
+**Report**: `.failsafe/governance/evidence/issue-723/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/implement.json`
+
+**Content Hash**: `e6a165b40d50a617476a05fd834caf14b3caa8aa280fbf7d80c2dfa85cf70e8f`
+**Previous Hash**: `7c0be73c100cf8c8b53c339148034999e4556d46b266b03e3cc72dfa7532a584`
+**Chain Hash (Merkle seal)**: `7eb4d1080078e0f2b4c5936cafdad6a8ebc2d97374fb28f2a0905cfeb47e6aac`
+
+**Decision**: IMPLEMENT record for the #723 governed commit publication scope (plan iteration 3, audit PASS #1062 on this branch). Commit fc71abc3 merges origin/main ad94b9dd and re-chains the branch entries as #1056-#1062 and Shadow Genome #383-#385 (LEDGER-RECHAIN.md); commit 11a57587 adds governedCommitPublication.ts (frozen scope read locally before consent; single-parent-equals-base and exact path set checks; destination verified twice and exact-ref ls-remote before a create-only SHA push with no tags or submodules; destination and branch rechecked before the PR; refusals keep the commit local), removes the existing-branch fallback, refuses publication without an approved scope and manifest, and shows per-file state, mode and blob in the prompt. Red first: plain Mocha 11.8.0 baseline 5 pass and 14 fail on exactly L0, G1-G8, G10, G11, G13, G15, G16; module 27/27 with F1-F8; I1-I6 red then green. N1: a scratch key-only matcher accepts F8 (a), (b), (c) and rejects (d), (e). N2: GRB-12/13/14 and githubPushBinding :93 migrated with a scope; dropping the scope comparison fails :93, GRB-12 and GRB-13. test:node and vscode-test failures are host pip availability, identical on a main-based tree, plus load timeouts that pass alone. GOVERNANCE_INDEX census re-counted (112/18). Committed locally; not pushed. Owner items O1-O3 open. Not a seal, merge or release.
+
+---
+
+### Entry #1161: SUBSTANTIATE - plan-723-publication-scope (iteration 3) VETO; not sealed
+
+**Timestamp**: 2026-12-03T19:50:10Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Entry ID**: `58eb37350abb`
+**Target**: local `pr723/fix-719-publication-scope` at 20212e6b (draft PR #723 head 1ce100c4a361563c0fb66004eaa1434bf3dd02c6; origin/main ad94b9dd), against `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 3, sha256 7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4; audit PASS L3 #1062; implement #1063)
+**Report**: `.failsafe/governance/evidence/issue-723/SEAL-VETO.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/substantiate.json` (verdict FAIL, sealed false)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1
+
+**Content Hash**: `bd325e2a722c8b2be64c291f1669f39ab52f6dc56a2496c942e0d14454f60eab`
+**Previous Hash**: `7eb4d1080078e0f2b4c5936cafdad6a8ebc2d97374fb28f2a0905cfeb47e6aac`
+**Chain Hash (Merkle seal)**: `496f496b2680244a18451af7053c4552c18d7335f06c7df89b1d8de0a6de3f98`
+
+**Decision**: SUBSTANTIATE VETO for #723 plan iteration 3 by a fresh-context independent Judge; the session is NOT sealed. Reality matches Promise for the code: plain Mocha 11.8.0 baseline exit 14 with red exactly L0, G1-G8, G10, G11, G13, G15, G16 (plan D4); module guard, remote and flow suites 27/27; I1-I6 6/6 on a freshly built bundle; Judge mutations on compiled out/ (restored by hash) caught: pre-consent ls-remote (F2, F4, F8), scope comparison dropped (githubPushBinding HTTPS-to-SSH, GRB-12, GRB-13; N2 confirmed), lease removed (G5), parent check disabled (L0, G11, F7); chain #1056-#1063 recomputed from main #1055 and the branch-local originals; merge conflicts confined to five records; Razor targets met (commitPushOpenPr 171, governedCommit.ts 331, publication module 250/22/2; pre-existing nested ternary in readBeforeCommit unchanged); test:node 1276/1289 with T13(g) and LD20 failing identically on main ad94b9dd; Bicameral pip pair 17/2 on both trees; FX1003 91/91; intent lock VERIFIED, verify-ledger post-anchor clean, ledger-fork rc 0, governance-health 8/8, strict doc_integrity PASS. Blocking S1: unpushed commit 11a57587 adds implement/red-phase1-isolation.txt whose lines 21, 47, 65, 83 carry the implementer's absolute local worktree path; the publication-boundary claim (added files 0, repo-wide 698) is inaccurate: 733 at HEAD vs 698 on main, +35 all in added or modified #723 files (4 local paths blocking; 31 fictional fixture slugs non-blocking). Deviations 1-11 ruled (10 corrected: the fake credential fixture came from PR commit ca293ecc, not main); Judge-found unplanned INTEGRATION_SCENARIOS.md anchor accepted; ARCHITECTURE_PLAN drift reported, not reconciled. Owner items O1-O3 open; #476 open; #719 closed PR. Required: redact the four lines, keep them out of published history (rewrite the unpushed commits; no force push needed), correct the claim, re-run /qor-substantiate. Shadow Genome #386. No push, comment, label, ready, merge or dispatch.
+
+---
+
+### Entry #1162: SESSION SEAL - plan-723-publication-scope (iteration 3)
+
+**Timestamp**: 2026-12-03T20:29:51Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Entry ID**: `ead3506cdf7b`
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 3, sha256 7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4; audit PASS L3 #1062; implement #1063; substantiate VETO #1064)
+**Target**: local `pr723/fix-719-publication-scope` at 47e38c9c (merge fc71abc3, implementation 47bee2e9, records 60955edf, VETO records and redaction 47e38c9c); draft PR #723 head 1ce100c4a361563c0fb66004eaa1434bf3dd02c6; origin/main ad94b9dd5ee299eb05659f19a678dacb918e5ea9
+**Report**: `.failsafe/governance/evidence/issue-723/SEAL.md` (Content Hash = SHA256, LF-normalized); merge admission `.failsafe/governance/evidence/issue-723/MERGE-ADMISSION.md`
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/substantiate.json` (verdict PASS)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1
+**Feature Inventory**: Total: 811 / verified: 771 / unverified: 0 / n/a: 40
+**Newly unverified**: none (feature_index_verify --snapshot 2026-12-02T0439-1cb474 rc 0)
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `730b056a9844ff3278bd8e062b3f5203a22b2721a7ff6244bbe75a93295e2875`
+**Previous Hash**: `496f496b2680244a18451af7053c4552c18d7335f06c7df89b1d8de0a6de3f98`
+**Chain Hash (Merkle seal)**: `492d29f90b515d181a29a93cb49a97b26c2b8aea78d7c8931013a601d1a7d821`
+
+**Decision**: SESSION SEAL for the #723 governed commit publication scope (plan iteration 3) by the independent Judge that issued VETO #1064, after the S1 redaction. S1 cleared: 11a57587 and 20212e6b are not ancestors of HEAD; 47bee2e9 differs from 11a57587 only in the four redacted lines of implement/red-phase1-isolation.txt (now repository-relative), 60955edf carries a byte-identical diff to 20212e6b, and 20212e6b..HEAD changes no source, test or contract file; the 10 commits not on origin/main carry no local path or owner identifier in added lines, merge resolution or messages; boundary 729 vs main 698, absolute paths 277 on both, +31 fictional fixture slugs. The #1064 code findings stand on the unchanged tree: red baseline exactly the plan rows, module 27/27, I1-I6 6/6, four Judge mutations caught (N2 confirmed), chain #1056-#1063 recomputed, conflicts confined to records, Razor targets met. At this head: vscode-test 6396 passing, 34 pending, 2 failing (Bicameral pip pair, identical on main) plus architecture 19/19; test:ui 264 passed, 4 skipped; test:node 1276/1289 (T13(g), LD20 identical on main); lint 0 errors; runner-coverage PASS; citation-parity rc 0; FX1003 91/91. Intent lock VERIFIED, verify-ledger post-anchor clean, ledger-fork rc 0, governance-health 8/8, strict doc_integrity PASS, governance-index enforce rc 0, feature_index_verify rc 0. Disclosed: a transient host exit in the first full run (suite passes alone and in the re-run); two pre-existing fake test credentials flagged by secret_scanner --files; seal_artifacts, seal_entry_check and gate_chain_completeness SKIP or vacuous as at the #682 seals; doc currency WARN README/CHANGELOG; version bump, stamp and tag SKIP (no release). Not merge-admissible: O1-O3, #701/#723 re-chain order, ARCHITECTURE_PLAN drift (reported, not reconciled), exact-head CI (MERGE-ADMISSION.md). #476 stays open; #719 is a closed PR. Branch-local ledger.
+
+---
+
+### Entry #1163: PLAN - plan-723-publication-scope (iteration 4)
+
+**Timestamp**: 2026-12-03T21:13:52Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 4, sha256 4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff; supersedes iteration 3 7f5c938d4a23ce3e644b5c40bff8634f1301e058bd9e4afdf9e39feb6b4649c4, preserved in Git as blob 3aa4948d592c98ee894f278982feaa9243fdea84 at 215f8dd9)
+**Answers**: Codex P1 review comment 4791182643 on exact head 215f8dd9 (`FailSafe/extension/src/extension/governedCommitSelection.ts:133`)
+**Evidence**: `.failsafe/governance/evidence/issue-723/plan-iter4/` (submodule-filter-repro.sh and .log, snapshot-unit-probe.cjs and .log)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/plan.json` (plan-iter4.json)
+
+**Content Hash**: `4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff`
+**Previous Hash**: `492d29f90b515d181a29a93cb49a97b26c2b8aea78d7c8931013a601d1a7d821`
+**Chain Hash (Merkle seal)**: `35df5497f31627b73eae6d2ff3ef0afeed24c4b68f5f9e6a637d8d37064485f3`
+
+**Decision**: Post-seal plan amendment; Phases 1-3 and LD1-LD13 stand and are not reopened. Finding verified, not assumed, on git 2.55.0.windows.3: with a clean driver defined only in an initialized submodule's own config, the 215f8dd9 pre-consent status (selector sub/ or a parent directory) starts `git status --porcelain=2` inside the submodule and runs the driver (GIT_TRACE, marker file); the compiled snapshotExactSelection reproduces it and returns ok for a parent directory. preConsentGitOptions enumerates only the superproject, and command-line -c reaches the child through GIT_CONFIG_PARAMETERS, so only submodule-only driver names escaped. New LD14: the snapshot status adds --ignore-submodules=all (as statusPaths already does); no child is started and no new -c is added; ignore=untracked is insufficient, ignore=dirty and -c diff.ignoreSubmodules/submodule.recurse rejected with evidence. Gitlinks are excluded (never hashed, staged or published; post-consent checks keep --ignore-submodules=none); a submodule-only selection refuses. Sweep of 12 pre-consent invocations (config, ls-files x2, rev-parse x2, status, hash-object --no-filters, statusPaths, remote get-url x2, check-ref-format, rev-parse --verify) found only the snapshot status entering submodules. Red-first: D6 (directory containing a submodule) and D7 (submodule selected, through the flow) in governedCommitDiscovery.test.ts with a non-vacuous precondition; F2 and new F8 (f) pin the flag in the pre-consent allowlist; protocol.file.allow=always command-scoped in the fixture only. Contract residual removed, FX885 updated. No dependency or workflow change; publication boundary 0 findings in added files. Branch-local ledger; the #701 lane's #1056-#1058 collision is re-chained at merge. Next: independent /qor-audit. No source edit, push or GitHub write.
+
+---
+
+### Entry #1164: GATE TRIBUNAL - plan-723-publication-scope (iteration 4) PASS
+
+**Timestamp**: 2026-12-03T21:23:56Z
+**Phase**: AUDIT
+**Author**: Judge
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 4, sha256 4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff; supersedes 7f5c938d)
+**Target**: local branch pr723/fix-719-publication-scope plan commit f123676a8c176e703dec086f1b2ef6ea232fd7c8 on pushed sealed head 215f8dd9fde0225d8a7d2fbf5e6b4a44629d6362; origin/main ad94b9dd5ee299eb05659f19a678dacb918e5ea9
+**Report**: `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter4.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/audit.json` (audit-iter4.json, human_oversight pass)
+
+**Content Hash**: `b141a607af01107ab57ea6eac6071107c4e890b218bb6410632478a301104378`
+**Previous Hash**: `35df5497f31627b73eae6d2ff3ef0afeed24c4b68f5f9e6a637d8d37064485f3`
+**Chain Hash (Merkle seal)**: `dad868686a0d62fb557000c39d7a8bce44cac00d89e2e366a4c0f9bc64a7355d`
+
+**Decision**: PASS by a fresh-context independent Judge that did not write the plan; every claim re-run on Judge fixtures. Codex P1 4791182643 reproduced on git 2.55.0.windows.3: the 215f8dd9 pre-consent snapshot status starts a child git status in each initialized submodule a selector reaches (dir, dir/, ./, ., submodule path; absorbed gitdir and old-style .git dir; recursing into a nested submodule) and runs the submodule-only clean filter (GIT_TRACE 6-20 children). With --ignore-submodules=all: 0 children and no marker for all 11 selector shapes, moved gitlinks, -c submodule.recurse/status.submoduleSummary/submodule.<n>.ignore=none and hostile .gitmodules ignore/update keys; submodule-local fsmonitor and post-index-change hook never fired (command-line -c and --no-optional-locks reach the child). Compiled-unit probe with a scratch copy patched only at the argv reproduces the D6/D7 red-on-215f8dd9 and green-after-LD14 outcomes and refusal texts. Independent pre-consent sweep equals the plan's 12 rows; only the snapshot status entered submodules (describeAffectedArchitecture and organize spawn nothing). Silent gitlink exclusion is safe under exact-file consent: a Yes run commits only the listed file with gitlinks unchanged; a staged gitlink refuses post-consent (--ignore-submodules=none); staging, outsideSelection, the 100644/100755 row regex and LD3 keep gitlinks out; fail-closed preserved. Tests are functionality tests, non-vacuous (D6 precondition), Windows-feasible; protocol.file.allow is command-scoped and does not persist. No guard weakened, no new -c, dependency or workflow change; Razor within caps (snapshotExactSelection 118 lines pre-existing, growth at most 1, disclosed). Boundary 729 = 729, added files 0, per-file counts unchanged (two line shifts in the plan); 0 local-path or identifier hits; #1066 chain recomputes (8a672c80); verify-ledger post-anchor clean; citation-parity rc 0; governance-health OK; gate provenance HMAC OK; verdict_reconcile 0 findings. Notes N1-N5 for the implement and seal Judges (D7 creates its own vendor/new.txt; contract :98 and :136 land with FX1003 anchors; test-file Razor margin; F8 (f) scratch red proof recorded; statusPaths argv outside F2 unchanged). Next: /qor-implement Phase 4. Branch-local; not pushed.
+
+---
+
+### Entry #1165: IMPLEMENT - plan-723-publication-scope (iteration 4, Phase 4); not sealed
+
+**Timestamp**: 2026-12-03T22:19:44Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 4, sha256 4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff)
+**Report**: `.failsafe/governance/evidence/issue-723/IMPLEMENTATION-iter4.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/implement.json`
+
+**Content Hash**: `f7dfeb08975b2dfe4232b24d75f61deb9a5ae768e5b28edd46127fe20ff3dcc7`
+**Previous Hash**: `dad868686a0d62fb557000c39d7a8bce44cac00d89e2e366a4c0f9bc64a7355d`
+**Chain Hash (Merkle seal)**: `721546814f7a219468b1f46f8bc9eb9b78f93c594bbf312e92b12e8b8fd591f9`
+
+**Decision**: IMPLEMENT record for #723 Phase 4 (plan iteration 4, LD14; audit PASS #1067). Commit 650e7c91 adds --ignore-submodules=all to the snapshotExactSelection pre-consent status (governedCommitSelection.ts:133; no -c added), so Git starts no child process in a submodule and runs no submodule-only filter driver before consent; a gitlink in a selected directory is excluded and a submodule-only selection refuses before the prompt. Red first on the unchanged source: D6, D7 (marker created), F2 (status lacks the flag) and F8 (positive control; plan predicted green, disclosed) red, 12 pass 4 fail; green 16/16 after the edit. F8 (f) red at label f against the 215f8dd9 allowlist prefix in a scratch copy. preConsentAllowlist status prefix requires the flag; governed-commit-pr.md :98 residual clause and :136 rewrite with FX1003 anchor (91/91); FX885 updated. test:node 1278/0 fail; vscode-test 6391 passing, 9 failing (tar PATH artifact and load timeouts; isolated re-run 83/0); test:ui 263/1 (FX589 passes alone). Boundary 728 = 728. Committed locally; not pushed. Owner items O1-O3 open. Not a seal, merge or release.
+
+---
+
+### Entry #1166: SESSION SEAL - plan-723-publication-scope (iteration 4, Phase 4 LD14), re-seal after the post-seal amendment
+
+**Timestamp**: 2026-12-03T23:17:12Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Entry ID**: `7987e2d34a9e`
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 4, sha256 4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff; plan #1080; audit PASS L3 #1081; implement #1082)
+**Target**: local `pr723/fix-719-publication-scope` at merge 442609c9 (parents c303fb41 and origin/main 33d3d2f6b332a1f57313c08a56dea21a1c7a14fa); draft PR #723 head 215f8dd9fde0225d8a7d2fbf5e6b4a44629d6362
+**Report**: `.failsafe/governance/evidence/issue-723/SEAL-iter4.md` (Content Hash = SHA256, LF-normalized); merge admission `.failsafe/governance/evidence/issue-723/MERGE-ADMISSION.md`
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/substantiate.json` (verdict PASS)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1
+**Feature Inventory**: Total: 813 / verified: 773 / unverified: 0 / n/a: 40
+**Newly unverified**: none (feature_index_verify --snapshot 2026-12-02T0439-1cb474 rc 0)
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `f290b9394bb3bd47ce4955cbfd6d669ee07fe08ca3dfbc2101665ee9d1b5f736`
+**Previous Hash**: `721546814f7a219468b1f46f8bc9eb9b78f93c594bbf312e92b12e8b8fd591f9`
+**Chain Hash (Merkle seal)**: `ffacadc65f5450eb8dcd4845659fe6c2e4e166bb6b561d50bd5a1f110df407be`
+
+**Decision**: SESSION SEAL for the #723 Phase 4 post-seal amendment (plan iteration 4, LD14) by an independent fresh-context Judge, on merge 442609c9. Merge verified: true two-parent merge (c303fb41, 33d3d2f6), 215f8dd9 ancestor, conflicts only in the five record files and the merge tree otherwise equal to the automatic merge; main's META_LEDGER and SHADOW_GENOME are byte prefixes of the merged files (#1056-#1069 and Failure #383-#386 verbatim); lane #1056-#1068 re-chained as #1070-#1082 with only number, Previous and Chain changed, all 13 round-2 rows recomputed and matching; Shadow Genome #387-#390 and Verdict ID mapping consistent; GOVERNANCE_INDEX and SYSTEM_STATE union drops nothing from main; plan 4f852d38 and audit b141a607 bytes unchanged. LD14 re-run at 442609c9: governedCommitSelection.ts at 215f8dd9 gives D6, D7, F2 (and F8 positive control) red, 12 pass 4 fail; restored 16/16. Independent GIT_TRACE fixture: old argv runs a child git status in the submodule and its filter; --ignore-submodules=all runs none. Tests: compile rc 0; test:node 1333/1346, 0 fail, 13 skipped; FX1003 91/91; citation-parity rc 0; vscode-test 6500 passing, 35 pending, 0 failing plus architecture 19; test:ui 264 passed, 4 skipped; no failure to adjudicate. verify-ledger post-anchor clean (boundary 382), ledger-fork rc 0, governance-health 8/8, intent lock VERIFIED, verdict_reconcile 0, feature_index_verify rc 0, secret_scanner rc 0. Boundary: main 698, merge 728, the 30 extra are fictional fixture slugs in six #723 files and main's files keep main's counts; unpushed lane commits carry no owner identifier or local path. Five implementer deviations accepted. Owner note: a gitlink inside a selected directory is excluded without mention in the consent prompt. Codex P1 4791182643 remediated in code; thread not resolved. Not merge-admissible: O1-O3, #701/#723 re-chain order, ARCHITECTURE_PLAN drift (reported), exact-head CI, two pre-existing fake test credentials (MERGE-ADMISSION.md). Branch-local ledger.
+
+---
+
+### Entry #1167: PLAN - plan-723-publication-scope (iteration 5)
+
+**Timestamp**: 2026-12-03T23:48:37Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 5, sha256 4b4a9a5ee10846c759f7a6129bb6672716c448490256c531b4af726dbedeea5e; supersedes iteration 4 4f852d3846effc3d9534465970a58b994b1099a2880308bd57cac8ec3893a7ff, preserved in Git as blob acd61fe85fab6db3d5995098f68cb084a7a48781 at d7877bbc)
+**Answers**: Codex review comments 4793033550 (P1), 4793033562 (P1), 4793033569 (P2) on exact head d7877bbc
+**Shadow Genome**: Failure Entry #391 (iteration-4 sweep miss)
+**Evidence**: `.failsafe/governance/evidence/issue-723/plan-iter5/` (preconsent-program-probe.sh and .log, unit-probe.cjs and .log)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/plan.json` (plan-iter5.json)
+
+**Content Hash**: `4b4a9a5ee10846c759f7a6129bb6672716c448490256c531b4af726dbedeea5e`
+**Previous Hash**: `ffacadc65f5450eb8dcd4845659fe6c2e4e166bb6b561d50bd5a1f110df407be`
+**Chain Hash (Merkle seal)**: `3ffd42ba808516b88f54ac6ea85dfebb6dafcac1bd5512d1270e786a0abef337`
+
+**Decision**: Post-seal plan amendment; Phases 1-4 and LD1-LD14 stand. All three findings verified on git 2.55.0.windows.3, not assumed. F1: the Windows cached-mode lookup `ls-files --stage` (selection:216) starts 4 children and runs a configured fsmonitor hook twice before consent; the compiled snapshot reproduces it on native win32. Re-verified table: 18 pre-consent invocations probed with fsmonitor, clean/smudge, pager, external diff and every hook name configured, GIT_TRACE child counts and live controls; only the lookup runs a program. Iteration 4 dispositioned it keep after a submodule-only probe: Shadow Genome #391. LD15 guards the lookup and makes the F2 allowlist require core.fsmonitor=false on every status and ls-files. F3: with core.filemode=false a content edit of a tracked 100755 file is approved as 100644 and refused after branch creation and staging; LD16 uses the cached index mode on win32 or when Git reports filemode false (read once under the guard; invalid booleans already fail every Git command). No rollback after a staged-index refusal (LD10); the false trigger is removed. F2: snapshotExactSelection is 119 lines; LD17 splits it into helpers of at most 40 lines plus a new governedCommitSelectionFiles.ts, with refusal texts and call order unchanged, passing the Simplification Test. Red first: M1 red on d7877bbc on every host, M2 and M3 red under a one-process platform override in plain Mocha (no Linux host), F8 (g)-(h); refactor-only step must keep every suite green and the red cases unchanged. No dependency or workflow change; boundary 728 kept, added files 0. Branch-local ledger. Next: independent /qor-audit. No source edit, push or GitHub write.
+
+---
+
+### Entry #1168: GATE TRIBUNAL - plan-723-publication-scope (iteration 5) VETO
+
+**Timestamp**: 2026-12-04T00:00:07Z
+**Phase**: AUDIT
+**Author**: Judge
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 5, sha256 4b4a9a5ee10846c759f7a6129bb6672716c448490256c531b4af726dbedeea5e; supersedes 4f852d38)
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (local branch pr723/fix-719-publication-scope plan commit f31df8f6 on pushed sealed head d7877bbc)
+**Report**: `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter5.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/audit.json` (audit-iter5.json, human_oversight veto)
+**Shadow Genome**: Failure Entry #392
+
+**Content Hash**: `96565b9c2436682fa2a0b946689c8c9ff59f6febd2e48158d15400e78c74a0a5`
+**Previous Hash**: `3ffd42ba808516b88f54ac6ea85dfebb6dafcac1bd5512d1270e786a0abef337`
+**Chain Hash (Merkle seal)**: `b1f85be5cb2668546a73302c1950736ddad03da00df9d24a2f6ca331e9401eaf`
+
+**Decision**: VETO by a fresh-context independent Judge that did not write the plan; every keep row re-probed. Hostile fixture on git 2.55.0.windows.3 (fsmonitor, clean/smudge/process filters, pager and pager.<cmd>, diff.external, textconv, hooksPath with every hook plus config-based hook.<name>.command, sshCommand, credential helper, gpg programs, askPass, editors, uploadpack/receivepack, alternateRefsCommand, aliases, gc/maintenance, include.path and includeIf gitdir/onbranch/hasconfig to an attacker config; plain and separate-gitdir layouts): all 18 plan rows plus git --version start 0 children except the d7877bbc ls-files --stage lookup (2 children, included fsmonitor ran); controls prove fsmonitor, filters and both hook kinds live. Compiled d7877bbc flow end-to-end (consent No) reproduces F1; with only the lookup rewritten to the LD15 argv the whole pre-consent sequence starts 0 children. LD15 correct and sufficient; LD17 behavior-preserving, anchors :43-58 resolve; M1 red on d7877bbc. V1 (specification-drift, coverage-gap): LD16 keeps the cached index mode on win32 regardless of core.filemode, but Git for Windows with core.filemode true or unset stages 100644 for a content edit of a tracked 100755 file; the compiled flow approves 100755, creates and checks out the branch, stages 100644 and refuses (staged executable mode differs), the Codex 4793033569 failure on the primary host, falsifying LD16 and D1. Remedy: apply LD16 on every platform (false -> cached; true/unset -> observed bit, always 100644 on win32), add native M4, run M3 natively, update F2, row 13, limitation and D1. Notes N1-N7 (onbranch include flips filemode after checkout -b, fail-closed; post-staging refusal accepted under LD10; read timing; Razor budget; symlink divergence; unreachable empty branch; UNC paths out of scope). Records: plan 4b4a9a5e verified, #1084 chain recomputed, verify-ledger post-anchor clean, ledger-fork rc 0, citation-parity rc 0, boundary 728 = 728 with added files 0. Shadow Genome #392. Next: plan iteration 6 and re-audit. Branch-local; not pushed.
+
+---
+
+### Entry #1169: PLAN - plan-723-publication-scope (iteration 6)
+
+**Timestamp**: 2026-12-04T00:10:37Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 6, sha256 0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37; supersedes iteration 5 4b4a9a5ee10846c759f7a6129bb6672716c448490256c531b4af726dbedeea5e, preserved in Git as blob 1796e4484296481ea4dd6808994e2aafe2390f86 at f31df8f6)
+**Answers**: Entry #1085 GATE TRIBUNAL VETO (`.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter5.md`, V1, N1-N7)
+**Evidence**: `.failsafe/governance/evidence/issue-723/plan-iter6/` (filemode-staging-probe.sh and .log)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/plan.json` (plan-iter6.json)
+
+**Content Hash**: `0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37`
+**Previous Hash**: `b1f85be5cb2668546a73302c1950736ddad03da00df9d24a2f6ca331e9401eaf`
+**Chain Hash (Merkle seal)**: `d4a2e006c4bd9db62f692b907d9998ebf986fed7ad433ab189b41b02e6056881`
+
+**Decision**: Plan-text amendment; LD1-LD15 and LD17 stand (LD15 and LD17 confirmed by #1085). V1 adopted after re-measurement on git 2.55 Windows: for a content edit of a tracked 100755 file Git stages 100644 with core.filemode true or unset and 100755 with false, and neither Git for Windows nor Node lstat reports an executable bit, so the d7877bbc cached-mode branch approves 100755 where Git stages 100644. LD16 now applies on every platform: read core.filemode once per snapshot under the guard, in captureApprovedFiles before the first lstat; false selects the cached index mode via the LD15 argv, true or unset the observed bit (always 100644 on Windows), anything else refuses. Default Windows init and clone write core.filemode=false, so default repositories keep the cached behavior. New native M4 (filemode true and unset: approved mode equals committed mode, 100644 on Windows; red natively on d7877bbc); M3 runs natively and asserts no hash-object precedes the read; F2 expects the read on every platform and ls-files --stage iff the fixture reports filemode false. N1 branch-dependent configuration and N2 checked-out branch with staged files after a staged-index refusal named in the limitation and the line-98 clause; N3 single read point; N4 budget measured at implement; N5-N7 recorded. Probe row 13, D1, D4 and the contract sentence updated. Next: independent /qor-audit. No source edit, push or GitHub write.
+
+---
+
+### Entry #1170: GATE TRIBUNAL - plan-723-publication-scope (iteration 6) PASS
+
+**Timestamp**: 2026-12-04T00:14:21Z
+**Phase**: AUDIT
+**Author**: Judge
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 6, sha256 0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37; supersedes 4b4a9a5e)
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (local branch pr723/fix-719-publication-scope plan commit c0431fa6 on audit commit ab309624; pushed sealed head d7877bbc)
+**Report**: `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter6.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/audit.json` (audit-iter6.json, human_oversight pass)
+
+**Content Hash**: `d48e9bfb1c004b4b8ab16d60816773b1b793a7e1fd5daa99891859298574fd76`
+**Previous Hash**: `d4a2e006c4bd9db62f692b907d9998ebf986fed7ad433ab189b41b02e6056881`
+**Chain Hash (Merkle seal)**: `7290ae62dee72419e99aaf6e7c32152c465687a3c1475c874744f872a3d5b83f`
+
+**Decision**: PASS by the fresh-context Judge that issued VETO #1085 (did not write the plan). Diff ab309624..c0431fa6 is exactly the claimed V1/N1-N3 changes; LD15, LD17, the Phase 5 helper list and the Simplification Test are unchanged; no source, test, contract or workflow file touched. V1 answered: the iteration-6 rule (core.filemode false -> cached mode via the LD15 argv; true/unset -> observed bit; else refuse) emulated with real git 2.55.0.windows.3 and Node matches git add's staged mode for 11 boolean spellings plus unset across tracked 100755, tracked 100644 and new files, 0 mismatches in 33; default Windows init writes core.filemode=false; invalid values still fail upstream; includeIf onbranch flip disclosed and fail-closed; the read starts no child on the #1085 hostile fixture. M4 red natively on d7877bbc (compiled flow with filemode true and unset: noop after branch creation, staged 100644 vs approved 100755), M3 red natively (no read at d7877bbc), both non-vacuous; mock suites fall through to the observed bit (100644). Records: plan 0172950f verified, #1086 chain recomputed (b3c62458), gate provenance OK, verify-ledger post-anchor clean, ledger-fork rc 0, citation-parity rc 0, boundary 728 = 728 with added files 0, ASCII, no identifiers. Notes N1-N4 for implement (M4 POSIX rationale depends on disk mode; readFileModePolicy eager before first lstat; F2 keys on actual filemode; Razor measurement). Next: /qor-implement Phase 5. Branch-local; not pushed.
+
+---
+
+### Entry #1171: IMPLEMENT - plan-723-publication-scope (iteration 6, Phase 5); not sealed
+
+**Timestamp**: 2026-12-04T01:06:02Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 6, sha256 0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37)
+**Report**: `.failsafe/governance/evidence/issue-723/IMPLEMENTATION-iter6.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/implement.json`
+
+**Content Hash**: `df5460a855e94ec68369e7eaa1fac31a4d995c43421df7b191548e1d5ae6ce4b`
+**Previous Hash**: `7290ae62dee72419e99aaf6e7c32152c465687a3c1475c874744f872a3d5b83f`
+**Chain Hash (Merkle seal)**: `d8d997540aa231c1c0ac8c8c6fd44a14004e174c5c5d11d561c5d91e0bd798d9`
+
+**Decision**: IMPLEMENT record for #723 Phase 5 (plan iteration 6, LD15-LD17; audit PASS #1087). Commits 3744a3ac (tests red first), 6c6243f1 (LD17 behavior-preserving split: snapshotExactSelection 119 -> 22 lines over named helpers, new governedCommitSelectionFiles.ts; lines 1-107 keep their positions, line 28 replaced in place, disclosed), 7ae8fcf9 (LD15: [guard] ls-files --stage cached-mode lookup; LD16: [guard] config --type=bool --get core.filemode read once before the first lstat on every platform, false -> cached mode, true/unset -> observed bit, else refuse) and 0bd36f2e (governed-commit-pr.md anchors :155, Files:146, Files:63 and the post-consent refusal residual; FX885). Red first: native win32 M1, M3, M4, F2 red (F8 via its F2 positive control, disclosed), M2 green; override M1, M2, M3 red, M4 green; F8 (g)/(h) red against the d7877bbc matcher in a scratch copy. Refactor-only step: preservation suites 133 + 47 unchanged and red output identical. Green 12/12 native, 4/4 override; no mock edit. test:node 1333/0 fail; npm test 6504 passing 0 failing; test:ui 264/0; FX1003 91/91; boundary 728 unchanged. governedCommitSelection.ts 198/200, governedCommitSelectionFiles.ts 155/160, every function at most 28 lines. Committed locally; not pushed. Owner items O1-O3 open. Not a seal, merge or release.
+
+---
+
+### Entry #1172: SESSION SEAL - plan-723-publication-scope (iteration 6, Phase 5 LD15-LD17), re-seal on merge f0afb80c
+
+**Timestamp**: 2026-12-04T02:20:58Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-03T1651-b6fe26`
+**Risk Grade**: L3
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Entry ID**: `419e2bb53ebc`
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 6, sha256 0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37; plan #1145; audit PASS L3 #1146; implement #1147, round-3 numbers)
+**Target**: local `pr723/fix-719-publication-scope` at merge f0afb80c (parents 0086e94d and origin/main 7312c2a93910d472d11bf2719186cb75670e36c8); draft PR #723 head d7877bbce0e00876aa88238377711167f052e7eb
+**Report**: `.failsafe/governance/evidence/issue-723/SEAL-iter6.md` (Content Hash = SHA256, LF-normalized); merge admission `.failsafe/governance/evidence/issue-723/MERGE-ADMISSION.md`
+**Gate**: `.qor/gates/2026-12-03T1651-b6fe26/substantiate.json` (verdict PASS)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, PW.7.2
+**Feature Inventory**: Total: 823 / verified: 783 / unverified: 0 / n/a: 40
+**Newly unverified**: none (feature_index_verify --snapshot 2026-12-02T0439-1cb474 rc 0)
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `ebb4a4611969c2aa52e4b47ff68c2f0aecfac7fe2cb9b38940b8fb5493eea98a`
+**Previous Hash**: `d8d997540aa231c1c0ac8c8c6fd44a14004e174c5c5d11d561c5d91e0bd798d9`
+**Chain Hash (Merkle seal)**: `57f733a45eadd67b09b2925f5fc722fb48b1f689f436e4352b8ebd62c1984c73`
+
+**Decision**: SESSION SEAL for #723 Phase 5 (plan iteration 6, LD15-LD17; Codex 4793033550, 4793033562, 4793033569) by an independent fresh-context Judge, on round-3 merge f0afb80c (parents 0086e94d, origin/main 7312c2a9 #742; d7877bbc ancestor). Phase 5 verified at 0086e94d and source unchanged by the merge: diff matches the plan's Affected Files; LD17 behavior-preserving (Judge harness, 14 real-Git fixtures with per-call fault injection: d7877bbc vs 6c6243f1 byte-identical, 243 native and 210 POSIX-override records; preservation suites 133 at every commit); LD15: hostile fixture (fsmonitor via include/includeIf, required filters, 17 hooks, pager, diff, credential, ssh) with the production runner and GIT_TRACE starts 0 children and no marker in 16 pre-consent runs (d7877bbc 4-16 children); LD16: 30 filemode cases through the flow, 25 committed with approved = committed, maybe refuses, two onbranch flips fail closed after staging (disclosed limitation). Red at 3744a3ac (native M1, M3, M4, F2, F8; Judge POSIX override M1-M3), identical at 6c6243f1, green at 7ae8fcf9. Six deviations accepted. Merge verified: tree equals the automatic merge outside conflicted records and contracts; main's META_LEDGER and SHADOW_GENOME byte prefixes; 19 rows re-chained #1129-#1147 to 78125a50 recomputed; SG #415-#420 with 7 in-entry remaps recounted; PROCESS_SHADOW_GENOME, GOVERNANCE_INDEX, SYSTEM_STATE drop nothing from main; contract anchors resolve. Tests at f0afb80c: compile and build rc 0; test:node 1578/1616, 0 fail, 38 skipped; preservation 133; M and flow 12/12; FX1003 91/91; citation-parity rc 0; strict doc_integrity PASS; vscode-test 6500 passing, 35 pending, 0 failing plus architecture 19; test:ui 264 passed, 4 skipped; no failure to adjudicate. verify-ledger post-anchor clean, ledger-fork rc 0, governance-health 8/8, intent lock VERIFIED, verdict_reconcile 0, feature_index_verify rc 0. Boundary main 724, merge 754 (30 accepted fixture slugs, main's files at main's counts); unpushed lane commits carry no owner identifier or local path. Record notes: github-checks.md keeps main.ts:266 (anchor 263, within window); round-3 text counts 9 index prefixes where 8 exist. Not merge-admissible: O1-O3, #701/#699/#723 re-chain order, ARCHITECTURE_PLAN drift, exact-head CI, two pre-existing fake credentials, gitlink note (MERGE-ADMISSION.md). Codex threads not resolved. Branch-local ledger.
+
+---
+
+### Entry #1173: PLAN - plan-723-publication-scope (iteration 7)
+
+**Timestamp**: 2026-12-09T23:39:26Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-09T2337-54a5f8`
+**Risk Grade**: L3
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 7, sha256 b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153; supersedes iteration 6 0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37, preserved in Git as blob 4e21f8eb456277ad2482c2d7233d278ac9c76600 at 0c335c92)
+**Answers**: Codex P2 review comment 4794400631 on exact head 0c335c92 (governedCommitSelectionFiles.ts:136, owner execute bit)
+**Gate**: `.qor/gates/2026-12-09T2337-54a5f8/plan.json`
+
+**Content Hash**: `b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153`
+**Previous Hash**: `57f733a45eadd67b09b2925f5fc722fb48b1f689f436e4352b8ebd62c1984c73`
+**Chain Hash (Merkle seal)**: `3936c8f32d706dc064b74c54140824e9ae9be87616bade5e410415758abe9a18`
+
+**Decision**: Post-seal amendment after #1148; LD1-LD17 and Phases 1-5 stand and are not reopened. LD18: when Git trusts the executable bit, the approved mode is 100755 exactly when the owner execute bit (0o100) is set; group and other bits are ignored, as Git does when staging. Phase 6 takes, by cherry-pick -x from the owner staging branch, only a1105538 (the one-expression fix 0o111 -> 0o100 in resolveApprovedMode) and 4023f132 (POSIX real-Git M5, unchanged), and adds a platform-independent M6 that injects the reported permission bits through fs.lstatSync so the defect is red on Windows. Evidence: owner Linux matrices 54/72 -> 72/72 (PR comment 7418875365) and M5 falsifying control 4 pass 1 fail at new-645 (7489203802); plan-time probe on this host, Node 22.24.0 and Git 2.55 Windows, M6 red at 645 on 0c335c92 and green with a1105538. Receipt candidate d5dccdf4 is excluded from this cycle by owner direction of 2026-12-09; the exclusion is not rejection, implementation or resolution, it stays a separate candidate, and whether it is required for release acceptance is owner item O4. Staging commits 87c18f73, 3b2eb15d and the docs commits describing them are not taken. Branch-local entry on work/723-execbit after #1148; its number collides with main and #701 and is re-chained after #701 merges. Next: independent /qor-audit. No push or GitHub write.
+
+---
+
+### Entry #1174: GATE TRIBUNAL - plan-723-publication-scope (iteration 7)
+
+**Timestamp**: 2026-12-09T23:59:00Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-09T2337-54a5f8`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 7, sha256 b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153)
+**Report**: `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter7.md` (copy at `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: not written: frozen qor-logic 0.176.1 rejects human_oversight=absent for audit, and no human reviewed this audit; `.qor/gates/2026-12-09T2337-54a5f8/audit.json` awaits the operator's oversight decision
+
+**Content Hash**: `abc0a6de2583d1634786a72a5f4276b4103bb8475c53a4ad3b36eb3a9654f518`
+**Previous Hash**: `3936c8f32d706dc064b74c54140824e9ae9be87616bade5e410415758abe9a18`
+**Chain Hash (Merkle seal)**: `89b01e0b6193eeaf8679e28c178df50ec04d6f1549ba4e8ac418a8bbd3bbdd28`
+
+**Decision**: Independent fresh-context Judge (solo; Option B required by audit_risk_score and satisfied by this independent review). Iteration 7 diff 0c335c92..e6f387a7 holds exactly the claimed hunks: LD18, Phase 6, O4, two exclusions, review dispositions, DoD and one CI line; LD1-LD17 and Phases 1-5 untouched; no source, test, contract or workflow file. Defect confirmed: governedCommitSelectionFiles.ts:136 at 0c335c92 tests 0o111, while Git stages S_IFREG | ce_permissions(mode), (mode & 0100) ? 0755 : 0644, so 0645, 0654 and 0655 under core.filemode true or unset are approved 100755 and staged 100644 (owner Linux oracle 54/72 -> 72/72, comment 7418875365; M5 falsifying control fails at new-645, comment 7489203802; Codex 4794400631). The result is a false refusal after staging, never a wider publication. Scope: a1105538 (parent 0c335c92, one expression to 0o100) and 4023f132 (M5 only; test file at its parent identical to 0c335c92) both apply cleanly; 87c18f73, 3b2eb15d, 1c3909cc, 3838517d and 504d9ecc are listed as not taken; doc touches governed-commit-pr.md:137 and the two FX885 M1-M4 references exist; FX1003 anchors :63 and :146 unchanged. M6 run by the Judge on Git 2.55 Windows and Node 22.24.0 as uncommitted changes, reverted afterwards: red at the 0c335c92 source (645 approved 100755, expected 100644), green with the a1105538 expression (M1-M4 and M6 pass, M5 pending on win32); non-vacuous because Windows lstat reports no execute bit. The d5dccdf4 exclusion is recorded in the plan, O4, the gate payload and #1149 as not rejection, implementation or resolution; the candidate was not judged. Records: plan blob hash and #1149 chain 2bbb6d20 recomputed; plan gate provenance ok; verify-ledger post-anchor clean; ledger-fork rc 0; boundary 754. Non-blocking notes N1-N3 (observed-bit docstrings, medium of the owner direction, M5 Linux CI proof). Branch-local entry on work/723-execbit; its number collides with main and #701 and it is re-chained after #701 merges. Next: operator records the audit gate, then /qor-implement Phase 6. No push or GitHub write.
+
+---
+
+### Entry #1175: CORRECTION - #723 gate human-oversight attribution
+
+**Timestamp**: 2026-12-10T00:37:23Z
+**Phase**: CORRECTION
+**Author**: Governor
+**Session**: `2026-12-09T2337-54a5f8`
+**Risk Grade**: L3
+**Report**: `.failsafe/governance/evidence/issue-723/OVERSIGHT-CORRECTION.md` (Content Hash = SHA256, LF-normalized)
+**Corrects**: gate files of session `2026-12-03T1651-b6fe26` that record human_oversight pass or veto (12 files)
+
+**Content Hash**: `b37c6e3c7488cd3cdce4470b9278338cb26b6b160712571da5791c129a944341`
+**Previous Hash**: `89b01e0b6193eeaf8679e28c178df50ec04d6f1549ba4e8ac418a8bbd3bbdd28`
+**Chain Hash (Merkle seal)**: `b97851a69dc526c72772537173d929bf106a40e5ade2198e5f6acab55b3bc709`
+
+**Decision**: Administrative correction under owner direction (Option B, chat, 2026-12-09). The twelve #723 audit and substantiate gate files of session 2026-12-03T1651-b6fe26 recorded the AI Judge verdict in ai_provenance.human_oversight (pass or veto) because frozen qor-logic 0.176.1 refuses absent for those phases. Each was an independent fresh-context AI adversarial Judge review; no human reviewed any of them. The verdicts stand (GATE TRIBUNAL #1131 VETO, #1133 VETO, #1135 PASS, #1140 PASS, #1144 VETO, #1146 PASS; SUBSTANTIATE #1137 VETO; SESSION SEAL #1138, #1142, #1148); only the oversight attribution is superseded. The gate files, reports and ledger entries #1131-#1150 stay byte-identical; the record lists each file's value, Git blob and SHA-256. From here on audit and substantiate gates of this lane record override with a note: no human review, owner direction to proceed. Receipt candidate d5dccdf4 stays excluded; not rejected, implemented or resolved. Branch-local entry on work/723-execbit; its number collides with main and #701 and is re-chained after #701 merges. No code, test or plan change.
+
+---
+
+### Entry #1176: IMPLEMENT - plan-723-publication-scope (iteration 7, Phase 6); not sealed
+
+**Timestamp**: 2026-12-10T00:51:30Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-09T2337-54a5f8`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 7, sha256 b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153)
+**Report**: `.failsafe/governance/evidence/issue-723/IMPLEMENTATION-iter7.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-09T2337-54a5f8/implement.json`
+
+**Content Hash**: `ffcceea2c2e51849106a6766abc4a8df7d2243f7709765c3dcc0dc64580fa5e8`
+**Previous Hash**: `b97851a69dc526c72772537173d929bf106a40e5ade2198e5f6acab55b3bc709`
+**Chain Hash (Merkle seal)**: `e751dccbb0975d4fdc7b27c7fed5c2d72121deec8a19825fdd93431b47371630`
+
+**Decision**: Phase 6 implemented red first after audit #1150 PASS; audit gate 3bf51170 records override under the owner's authorization for that gate only (OWNER-OVERRIDE-AUTHORIZATION.md); no human reviewed it. An earlier application (94ffa2db..e93f0053) on an unauthorized override gate is reverted (d1a6069f..414a2177); the four work commits were re-applied by cherry-pick -x with identical blobs: M5 (4023f132) d5493aeb, M6 1ea3e790, fix (a1105538, 0o111 -> 0o100) ed258038, docs 8ad30e41. Red at 1ea3e790 with source equal to 0c335c92: M6 fails at 645 (approved 100755); green at ed258038: M1-M4 and M6 pass, M5 pending on win32; governed-commit suites 64 passing, 0 failing. Node 22.24.0: compile, bundle rc 0; lint 0 errors; test:node 1476/1457 pass, 4 fail, identical on baseline 0c335c92 (containmentMatrix read/write crash 0xC0000409 on Node 22 win32; T13(g)/LD20 host pip shims); FX1003 91/91; citation-parity rc 0. Not run: extension host, test:ui; M5 native proof is owner Linux evidence and exact-head CI. Receipt candidate d5dccdf4 stays excluded; not rejected, implemented or resolved. Branch-local; re-chained after #701 merges. Next: independent /qor-substantiate.
+
+---
+
+### Entry #1177: SESSION SEAL - plan-723-publication-scope (iteration 7, Phase 6 LD18 owner execute bit)
+
+**Timestamp**: 2026-12-10T01:21:39Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-09T2337-54a5f8`
+**Risk Grade**: L3
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Entry ID**: `0be3828268f8`
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 7, sha256 b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153; plan #1149, audit PASS #1150, correction #1151, implement #1152)
+**Target**: local `work/723-execbit` at 4668dc0fc28f39694dacd180225288c4b6aada7e; sealed PR #723 head 0c335c925a4d7d2ce418f9458a17d7e4e6a2e620
+**Report**: `.failsafe/governance/evidence/issue-723/SEAL-iter7.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-09T2337-54a5f8/substantiate.json` (verdict PASS; human_oversight override under OWNER-OVERRIDE-AUTHORIZATION.md, this gate only; no human reviewed it)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1, RV.1.2
+**Feature Inventory**: Total: 823 / verified: 783 / unverified: 0 / n/a: 40
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `db0ca0f3b26f63851d2f8690699f922b7555ec141bd683fa48d1878502955080`
+**Previous Hash**: `e751dccbb0975d4fdc7b27c7fed5c2d72121deec8a19825fdd93431b47371630`
+**Chain Hash (Merkle seal)**: `a5203fe5a5dcff3958e9712a56bf8ced944847028440f66a9b049503358bbb75`
+
+**Decision**: Independent fresh-context Judge. Reality = Promise: outside governance records the diff 0c335c92..4668dc0f is exactly the line-136 expression 0o111 -> 0o100 in governedCommitSelectionFiles.ts, M5 (from 4023f132, unchanged) and M6 in governedCommitManifestMode.realGit.test.ts, and the two doc touches (contract line 137 'owner execute'; FX885 M1-M4 -> M1-M6). Re-applied blobs equal the reverted originals (62232cab, fe4f2924, 49ebc545, f1ffe420). Judge-run on Node 22.24.0 win32: M6 red at 645 with the expression reverted (source = 0c335c92), red at 744 under a 0o000 mutation, green at HEAD; governed-commit suites 64 passing, 1 pending (M5); npm test 6446 passing, 35 pending, 2 failing (bicameral install-handler, host pip not on a trusted path), architecture 19; test:node 1476/1457 pass, 4 fail (containmentMatrix read/write 0xC0000409 on Node 22, read passes on Node 24; T13(g)/LD20 host pip), all environmental and outside the change; test:ui 264 passed; FX1003 91/91; citation-parity rc 0. Ledger #1149-#1152 recomputed; verify-ledger post-anchor clean; ledger-fork rc 0; sidecars payload_ok/hmac_ok; intent lock VERIFIED; governance-health 8/8; publication boundary 754 = 754; ledger additions ASCII; no local paths or identifiers. human_oversight override is recorded under the owner's authorization for this gate only; it covers only the oversight field, not any technical finding; no human reviewed this gate. Receipt candidate d5dccdf4 stays excluded; not rejected, implemented or resolved (O4). M5 native proof pending exact-head Linux CI. Not merge-admissible: O1-O4, exact-head CI, second review finding (87c18f73). Branch-local entry on work/723-execbit: its number collides with main and #701, and it is re-chained after #701 merges.
+
+---
+
+### Entry #1178: PLAN - plan-723-publication-scope (iteration 8)
+
+**Timestamp**: 2026-12-10T04:41:19Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-10T0440-c9c1ea`
+**Risk Grade**: L3
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 8, sha256 74dd17d4199d8fe470355cdda157cfdd3aa5353a69c45a44525567cca992e1ab; supersedes iteration 7 b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153, preserved in Git at e6f387a7)
+**Answers**: Codex P1 review comment 4794400635 on exact head 0c335c92 (governedCommit.ts:170, Section 4 Razor)
+**Gate**: `.qor/gates/2026-12-10T0440-c9c1ea/plan.json`
+
+**Content Hash**: `74dd17d4199d8fe470355cdda157cfdd3aa5353a69c45a44525567cca992e1ab`
+**Previous Hash**: `a5203fe5a5dcff3958e9712a56bf8ced944847028440f66a9b049503358bbb75`
+**Chain Hash (Merkle seal)**: `d040d160ddb70ffba44ff1a6ca4ba8ca16a714cd49f167981915d56ccfd3800b`
+
+**Decision**: Post-seal amendment after #1177 and the merge of main 9c70ad92 (ff607167); LD1-LD18 and Phases 1-6 stand. LD19: governedCommit.ts at most 250 lines and every function at most 40 lines, nesting at most 3, relative to main, by adopting the owner's tested extraction 87c18f73 unchanged (new governedCommitStaging.ts) plus its anchor reconciliation 3838517d; behavior-preserving, no test or assertion change. Measured with the TypeScript compiler API: main 209 lines and commitPushOpenPr 58; now 331 and 171 (nesting 4); scratch trial 188 and 27, governedCommitStaging.ts 189 with longest function 35, nesting at most 2. Trial on Node 22.24.0: compile, bundle, eslint rc 0; governed-commit real-Git and mock suites 125 passing, 1 pending, 0 failing unchanged; FX1003 91/91 only with 3838517d; test:node had no other new failure. Owner equivalence evidence: review reply 4813335993 (69 actual-Git scenario pairs, 18/18 tests). Correction: the iteration-1 Razor rows called these findings pre-existing, measuring against 1ce100c4 on the PR branch, not main. Receipt candidate d5dccdf4 stays excluded; not rejected, implemented or resolved. Plan gate human_oversight absent. Branch-local entry after main's #1152. Next: independent /qor-audit. No push or GitHub write.
+
+---
+
+### Entry #1179: GATE TRIBUNAL - plan-723-publication-scope (iteration 8)
+
+**Timestamp**: 2026-12-10T05:10:00Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-10T0440-c9c1ea`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 8, sha256 74dd17d4199d8fe470355cdda157cfdd3aa5353a69c45a44525567cca992e1ab)
+**Report**: `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter8.md` (copy at `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: not written: the human_oversight value for this cycle is pending an owner decision; `.qor/gates/2026-12-10T0440-c9c1ea/audit.json` stays absent whatever the verdict
+
+**Content Hash**: `cd4d118553fa9b00c7a918b6bdbb68565a2380da4332db652c151f62ab24b09b`
+**Previous Hash**: `d040d160ddb70ffba44ff1a6ca4ba8ca16a714cd49f167981915d56ccfd3800b`
+**Chain Hash (Merkle seal)**: `d0d762fe5f25cd0a0b186009cd96fe881d6470dae2e97622c33d85fb49c84753`
+
+**Decision**: Independent fresh-context Judge (solo; Option B required by audit_risk_score and satisfied by this independent review). Diff ff607167..94dc47be holds exactly the claimed hunks; LD1-LD18 and Phases 1-6 untouched; no source, test, contract or workflow file. Defect confirmed (TypeScript compiler API and wc): governedCommit.ts 209 on main 9c70ad92, 331 at 0c335c92 and ff607167, 188 at 87c18f73; commitPushOpenPr 58 (lines 83-140), 171 nesting 4, 27; governedCommitStaging.ts 189, longest function 35, nesting 2; pre-image blob d494940f at 87c18f73^ and ff607167; results 32c8deaf and bf62daf5; 1ce100c4 is on the PR branch, not main. Scope: 87c18f73 applies cleanly; 3838517d conflicts only in the FX885 row (M1-M4 vs M1-M6, resolved with M1-M6) and the governed-commit-pr.md paragraph (3838517d a superset); resolved diff equals the plan's trial. Equivalence: Judge's normalized moved-line diff shows refusal texts, argv, conditions and order byte-identical; only helper wrappers change. Trial on Node 22.24.0 and Git 2.55 Windows: compile and eslint rc 0; nine suites 125 passing, 1 pending before and after with identical names; FX1003 91/91; boundary 754; reverted. VETO V1 (test-failure, SG-035 at refactor scope): mutation shows the cited suites survive removal of the whole staged-manifest verifier, the raw re-hash, the manifest set check, the staged-mode check (win32), --ignore-submodules=none on the initial-index argv and a reworded refusal text; LD19's no-change claim and Simplification items 4 and 7 and D4 rest on them and on owner evidence not re-run. Required: a non-vacuous native proof (result blob identity plus recorded normalized diff, or owner-approved mutation-killing tests), restated claims and a disclosed residual. VETO V2 (specification-drift): the correction calls the commitPushOpenPr finding not pre-existing and introduced by this PR, but it is 58 lines on main; restate per finding. Records verified: plan sha = gate plan_sha256 = #1178 content 74dd17d4; #1178 chain d040d160 from a5203fe5 recomputed; plan gate provenance ok; verify-ledger post-anchor clean. d5dccdf4 stays excluded, recorded as not rejected, implemented or resolved; not judged. Notes N1 (unadmitted label in 3838517d text), N2 (npm test and full test:node not run by the Judge). Shadow Genome #427. Audit gate not written: human_oversight pending owner decision. Next: plan iteration 9, then independent /qor-audit. No push or GitHub write.
+
+---
+
+### Entry #1180: PLAN - plan-723-publication-scope (iteration 9)
+
+**Timestamp**: 2026-12-10T05:06:44Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-10T0440-c9c1ea`
+**Risk Grade**: L3
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 9, sha256 ab52431c1e88bacb39a2e24d7aff83e62a5e4bee0fb5b9da2747dfde806d1782; supersedes iteration 8 74dd17d4199d8fe470355cdda157cfdd3aa5353a69c45a44525567cca992e1ab, preserved in Git at 94dc47be)
+**Answers**: Entry #1179 GATE TRIBUNAL VETO (`.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter8.md`, V1, V2, N1)
+**Gate**: `.qor/gates/2026-12-10T0440-c9c1ea/plan.json` (plan-iter2.json)
+
+**Content Hash**: `ab52431c1e88bacb39a2e24d7aff83e62a5e4bee0fb5b9da2747dfde806d1782`
+**Previous Hash**: `d0d762fe5f25cd0a0b186009cd96fe881d6470dae2e97622c33d85fb49c84753`
+**Chain Hash (Merkle seal)**: `ce87cfc45bd1b3665b7cb2cc0caef48ecba3d8bbe69cbc13607bb8199bdac18a`
+
+**Decision**: Native remediation of VETO #1179; LD19 scope and Phase 7 files unchanged. V1: suite identity is no longer the equivalence proof. New E1 (result blobs must be the owner-tested candidates 32c8deaf and bf62daf5), E2 (razor8-equivalence.py compares the multiset of string and template literals and the ordered git argv and refusal statements of the moved code; plan-time prototype: 111 literals removed, 118 added, the 7 extra are 3 import specifiers and 4 'step' keys) and E3 (self-test: E1 fails on every #1179 surviving mutant class, E2 on each that changes a literal or argv; undetected classes named). Simplification items 4 and 7 and D4 restated; the suite coverage gap is disclosed as a residual, and mutant-killing tests are left to the owner. V2: the file finding is introduced by this PR (main 209 lines), the commitPushOpenPr finding is pre-existing on main (58 lines) and grown to 171 (nesting 4); stated separately. N1: the FX885 label drops unadmitted. d5dccdf4 stays excluded; not rejected, implemented or resolved. Plan gate human_oversight absent. Branch-local. Next: fresh independent /qor-audit.
+
+---
+
+### Entry #1181: GATE TRIBUNAL - plan-723-publication-scope (iteration 9)
+
+**Timestamp**: 2026-12-10T05:12:37Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-10T0440-c9c1ea`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 9, sha256 ab52431c1e88bacb39a2e24d7aff83e62a5e4bee0fb5b9da2747dfde806d1782)
+**Report**: `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter9.md` (copy at `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: not written: the human_oversight value for this cycle is pending an owner decision; `.qor/gates/2026-12-10T0440-c9c1ea/audit.json` stays absent whatever the verdict
+
+**Content Hash**: `a6919ddbbd91115b8174df70a6f2a19bd8ed636168b32191f31f938921f21666`
+**Previous Hash**: `ce87cfc45bd1b3665b7cb2cc0caef48ecba3d8bbe69cbc13607bb8199bdac18a`
+**Chain Hash (Merkle seal)**: `0c459506f57828114bd394263f4c125103767d9cabe229f305b1849ea5f511c3`
+
+**Decision**: Independent fresh-context Judge (solo; Option B required by audit_risk_score and satisfied by this independent review), judging iterations 8 and 9 together. Diff eb173cb7..b16f9f41 holds only the claimed plan hunks, gate, spec, index and ledger records; LD1-LD18 and Phases 1-6 untouched. #1179 V1 closed: E1 binds the result to the owner-tested candidate blobs 32c8deaf and bf62daf5 (trial cherry-pick reproduced both; staging comment 7462614243 and reply 4813335993 read via API); Judge E2 prototype on d494940f, 32c8deaf and bf62daf5 reproduced 111 literals removed, 118 added, 7 extra (3 import specifiers, 4 'step'), ordered argv (12) and refusals (19) equal; Judge mutants on copies: E1 fails on all eight, E2 fails on D, H, I, J, K and passes A and two condition-only mutants, as the plan discloses; Judge normalized moved-line diff shows no condition, literal, argv, refusal or order change. #1179 V2 closed: file finding introduced (main 209), function finding pre-existing (main 58, nesting 1) and grown (171, nesting 4). Razor on result blobs 188/27/2 and 189/35/2. VETO on new plan-text defects: V1 (specification-drift) N1 half-applied: FX885 drops unadmitted but the plan forbids other docs changes, so governed-commit-pr.md line 9 keeps 'unadmitted #723 staging refactor, not released' after admission; V2 (specification-drift) D2 still requires docs exactly 3838517d, contradicting the FX885 label change; V3 (E2 feasibility) the line-diff criterion lists four wrapper kinds but the true diff also holds the StagedEntry alias, the approvedFiles parameter substitution, imports, helper returns and the prepareCommit composition, so read literally it stops a correct implementation. Records verified: plan sha = plan.json = plan-iter2.json plan_sha256 = #1180 content ab52431c; #1180 chain ce87cfc4 from #1179 chain d0d762fe recomputed; provenance ok; verify-ledger post-anchor clean; boundary 754. d5dccdf4 stays excluded, recorded as not rejected, implemented or resolved; not judged. Notes: #1179 timestamp 05:10:00Z is later than its commit and than #1180 (not rewritten); residual should name regex literals and conditions as E1-only; npm test and full test:node not run by the Judge. Shadow Genome #428. Audit gate not written: human_oversight pending owner decision. Next: plan iteration 10, then independent /qor-audit. No push or GitHub write.
+
+---
+
+### Entry #1182: PLAN - plan-723-publication-scope (iteration 10)
+
+**Timestamp**: 2026-12-10T05:18:22Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-10T0440-c9c1ea`
+**Risk Grade**: L3
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 10, sha256 d42f08c02c4a0e7eca21616d81d698ad2c6cac4a5b7e688a58b85efda0be489e; supersedes iteration 9 ab52431c1e88bacb39a2e24d7aff83e62a5e4bee0fb5b9da2747dfde806d1782, preserved in Git at b16f9f41)
+**Answers**: Entry #1181 GATE TRIBUNAL VETO (`.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter9.md`, V1, V2, V3, notes)
+**Gate**: `.qor/gates/2026-12-10T0440-c9c1ea/plan.json` (plan-iter3.json)
+
+**Content Hash**: `d42f08c02c4a0e7eca21616d81d698ad2c6cac4a5b7e688a58b85efda0be489e`
+**Previous Hash**: `0c459506f57828114bd394263f4c125103767d9cabe229f305b1849ea5f511c3`
+**Chain Hash (Merkle seal)**: `c93e162a074dce9f1b0fc7220303755d2a4e5bada0dba06519bbdb729cded2f6`
+
+**Decision**: Native remediation of VETO #1181 (final iteration allowed by the coordinator's 3-iteration limit); LD19 scope, Phase 7 production files and E1 unchanged. V1: both places 3838517d writes 'unadmitted #723 staging refactor' change (FX885 row; the contract's governedCommitStaging.ts bullet), exact before and after text stated; the #1179 N1 disposition is corrected. V2: D2 allows exactly 87c18f73 in production and, in docs, 3838517d with the stated conflict resolutions and exactly those two label changes. V3: razor8-equivalence.py is committed with this plan; E2a literal multiset with an exact surplus allow-list, E2b ordered git argv and refusal texts, E2c the SHA-256 of the complete normalized moved-code diff pinned at ef2edcef70495a48fea24d2ef414a606d576b5e986528fb2982dc6cb0fe6819c, with every allowed difference kind listed. Plan-time runs: --rev 87c18f73 passes E1, E2a, E2b and E2c; --self-test: E1 and E2 each detect 8/8 mutants, including the two condition-only mutants. Residual extended: E2a and E2b do not check conditions; E2c and E1 bind them; whitespace and comment changes are bound by E1 alone. Note: #1179's Timestamp (05:10:00Z) is later than its commit and than #1180; recorded, not rewritten. d5dccdf4 stays excluded; not rejected, implemented or resolved. Plan gate human_oversight absent. Branch-local. Next: fresh independent /qor-audit.
+
+---
+
+### Entry #1183: GATE TRIBUNAL - plan-723-publication-scope (iteration 10)
+
+**Timestamp**: 2026-12-10T05:25:18Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-10T0440-c9c1ea`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 10, sha256 d42f08c02c4a0e7eca21616d81d698ad2c6cac4a5b7e688a58b85efda0be489e)
+**Report**: `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter10.md` (copy at `.agent/staging/AUDIT_REPORT.md`)
+**Gate**: not written: the human_oversight value for this cycle is pending an owner decision; `.qor/gates/2026-12-10T0440-c9c1ea/audit.json` stays absent whatever the verdict
+
+**Content Hash**: `d7dc5dc6c7f8651cf56396b19f191153916f27db324a4215dee9b25fabf1dc7e`
+**Previous Hash**: `c93e162a074dce9f1b0fc7220303755d2a4e5bada0dba06519bbdb729cded2f6`
+**Chain Hash (Merkle seal)**: `a1421dbd13436510e20f94d3593714931f59156903d4060f0dea5c24ac99a334`
+
+**Decision**: Independent fresh-context Judge (solo; Option B required by audit_risk_score and satisfied by this independent review), judging iterations 8-10 together. Diff e7199ac5..2a4ced4f holds only the plan hunks, razor8-equivalence.py, plan-iter10-gate.py, entry-1182-spec.json, plan-iter3 gate and provenance, index and ledger records; LD1-LD18 and Phases 1-6 untouched. #1181 V1 closed: 3838517d writes 'unadmitted' in exactly two places (diff lines 16 and 28) and the plan's before strings match byte for byte; V2 closed: D2 names exactly the two label changes. Implement-path trial in a scratch worktree (removed): cherry-pick -x 87c18f73 clean, 3838517d conflicts in the FX885 row and one contract paragraph, resolved as stated; both label replacements hit once; grep -c unadmitted 0 on both files; word diff against 3838517d is only M1-M6 x2 and the two labels; FX1003 91/91; razor8-equivalence.py passes E1, E2a, E2b, E2c at the trial HEAD. #1181 V3 closed: script DIFF_SHA256 = plan E2c = ef2edcef; script sha256 aef6a9f6 = gate equivalence_script_sha256; --rev 87c18f73 pass; --self-test E1 8/8 and E2 8/8 (mutant targets unique in blob bf62daf5); default at HEAD reports E1 not applicable; --print-diff 66 diff lines plus the hash line. Judge mutants X1-X9: E1 fails 9/9, E2 fails 7/9 (regex, removed discriminator, reordered calls, type change, unmoved-region condition, trailing comment, return form); misses only whitespace inside a literal and a code line hidden behind a leading block comment, both caught by mandatory E1. Razor measured: main 209/58, ff607167 331/171 (nesting 4), after 87c18f73 188/27 (file nesting 2), staging 189, longest 35, nesting 2. Records: plan LF sha = plan.json = plan-iter3.json plan_sha256 = #1182 content d42f08c0; provenance ok; ai_provenance human_oversight absent; #1182 chain c93e162a recomputed from 0c459506; verify-ledger post-anchor clean. d5dccdf4 stays excluded, not rejected, implemented or resolved; not judged. Notes: N1 the listed difference kinds omit the readApprovedIndex call and its 'step' in index line in verifyManifest (hash is authoritative); N2 residual understates the two E2 blind spots; N3 commitPushOpenPr own nesting is 1 (plan cites file max 2); N4 npm test and full test:node not run by the Judge. Audit gate not written: human_oversight pending owner decision. Next: owner gate decision, then implement. No push or GitHub write.
+
+---
+
+### Entry #1184: IMPLEMENT - plan-723-publication-scope (iteration 10, Phase 7); not sealed
+
+**Timestamp**: 2026-12-10T05:55:37Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-10T0440-c9c1ea`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 10, sha256 d42f08c02c4a0e7eca21616d81d698ad2c6cac4a5b7e688a58b85efda0be489e)
+**Report**: `.failsafe/governance/evidence/issue-723/IMPLEMENTATION-iter10.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-10T0440-c9c1ea/implement.json`
+
+**Content Hash**: `def4f2b76ad1c0c63a8166229d184e186f5e825dbc7065b582f956a6d4357b8e`
+**Previous Hash**: `a1421dbd13436510e20f94d3593714931f59156903d4060f0dea5c24ac99a334`
+**Chain Hash (Merkle seal)**: `04b091469cf5dd4ac5dba6f458be8a1d39dc08ffad0f049f516f1f42c7d837f4`
+
+**Decision**: Phase 7 (LD19) implemented after audit #1183 PASS; audit gate 2df3e8fc records override under OWNER-OVERRIDE-AUTHORIZATION-2.md, which names that gate; no human reviewed it. Intent lock captured at 2df3e8fc. cherry-pick -x 87c18f73 (979822ff) and 3838517d (176edc77, conflicts resolved as planned, M1-M6 restored); both labels admitted (71c9c75b). E1 blobs 32c8deaf and bf62daf5 pass; E2a, E2b, E2c pass (pinned diff ef2edcef); E3 8/8. The two verifyManifest lines audit note 1 named are governedCommitStaging.ts:170-171. Razor: governedCommit.ts 188 (main 209, ff607167 331), commitPushOpenPr 27 (main 58, ff607167 171), governedCommitStaging.ts 189, longest 35, nesting at most 2. Node 22.24.0: nine governed-commit suites 125 passing, 1 pending before and after with identical names; compile and bundle rc 0; lint 0 errors; test:node 1476/1457, same 4 environment failures as ff607167; FX1003 91/91; npm test 6444 passing, 4 failing (host pip pair; two #707 voice tar tests failing only under Git Bash GNU tar, 12/12 with Windows tar). No test or assertion change. d5dccdf4 stays excluded; not rejected, implemented or resolved. Branch-local. Next: independent /qor-substantiate.
+
+---
+
+### Entry #1185: SESSION SEAL - plan-723-publication-scope (iteration 10, Phase 7 LD19 Section 4 Razor of governedCommit.ts)
+
+**Timestamp**: 2026-12-10T06:18:53Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-10T0440-c9c1ea`
+**Risk Grade**: L3
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 10, sha256 d42f08c02c4a0e7eca21616d81d698ad2c6cac4a5b7e688a58b85efda0be489e; plan #1182, audit PASS #1183, implement #1184)
+**Target**: local `work/723-execbit` at 56c08c8da8ba153c72676eb630909f32607c5f64 (Phase 7 commits 979822ff, 176edc77, 71c9c75b; audited base 2df3e8fc)
+**Report**: `.failsafe/governance/evidence/issue-723/SEAL-iter10.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-10T0440-c9c1ea/substantiate.json` (verdict PASS; human_oversight override under OWNER-OVERRIDE-AUTHORIZATION-2.md, which names this gate; no human reviewed it)
+
+**Content Hash**: `4262cc8e595e407ba919558dd8fcab6891d4c982d4ccb0589463b8ef6ac42a93`
+**Previous Hash**: `04b091469cf5dd4ac5dba6f458be8a1d39dc08ffad0f049f516f1f42c7d837f4`
+**Chain Hash (Merkle seal)**: `476819a78af0d27d7f2a5d02cc962415fa2761095f420636629cdcde220c8356`
+
+**Decision**: Independent fresh-context Judge. Reality = Promise: outside governance records 2df3e8fc..56c08c8d changes only governedCommit.ts and governedCommitStaging.ts (979822ff, blobs 32c8deaf and bf62daf5, equal to 87c18f73) and the two docs files; git diff 3838517d HEAD on the docs is exactly the FX885 row (label, M1-M6 x2) and the contract bullet label; grep -c unadmitted 0. No test, dependency, workflow or allowlist change. Judge-run: razor8-equivalence.py E1, E2a, E2b, E2c pass at HEAD (pinned diff ef2edcef); --self-test E1 8/8, E2 8/8; script sha256 aef6a9f6 unchanged. Razor by TypeScript compiler API: governedCommit.ts 188 (main 209), commitPushOpenPr 27 nesting 1 (main 58), governedCommitStaging.ts 189, longest verifyFile 35, nesting at most 2; eslint --max-warnings 0 rc 0. #715 consent order intact (initial-index check before checkout -b, symbolic-ref check, post-switch check before add, scope guard, manifest verification before commit); publishApprovedCommit call unchanged (LD1-LD6). Node 22.24.0: nine governed-commit suites 125 passing, 1 pending; FX1003 91/91; test:node 1476/1457, 4 environment failures (containmentMatrix read/write 0xC0000409, T13(g), LD20); npm test 6446 passing, 35 pending, 2 failing (host pip install-handler pair), census 607/607, architecture 19. #1184 recomputed; verify-ledger post-anchor clean; governance-health 8/8; intent lock VERIFIED; sidecars payload_ok/hmac_ok; publication boundary 754 = 754. Disclosures: pre-existing nested ternary governedCommit.ts:117 (on main since #532, outside Phase 7, bound by E1); commitPushOpenPr own nesting 1. human_oversight override covers only the oversight field; no human reviewed this gate. d5dccdf4 stays excluded; not rejected, implemented or resolved. Not merge-admissible: O1-O4, re-chain, exact-head CI including M5. Branch-local.
+
+---
+
+### Entry #1186: DECISION - #723 owner holds O1, O3 and O4
+
+**Timestamp**: 2026-12-10T07:17:11Z
+**Phase**: DECISION
+**Author**: Governor
+**Session**: `2026-12-10T0440-c9c1ea`
+**Risk Grade**: L3
+**Report**: `.failsafe/governance/evidence/issue-723/OWNER-DECISIONS-O1-O3-O4.md` (Content Hash = SHA256, LF-normalized)
+**Decided by**: repository owner, message of 2026-12-10 relayed verbatim in the operator session
+
+**Content Hash**: `88213f178eb2fb7d97566bb769312c9a330234002c05901826b1f820bdbdfdc3`
+**Previous Hash**: `476819a78af0d27d7f2a5d02cc962415fa2761095f420636629cdcde220c8356`
+**Chain Hash (Merkle seal)**: `72eac78826690fd3ac391158fc89cdc0c6b12b1a3f5b504ff493d10b3381fd65`
+
+**Decision**: Owner decisions recorded verbatim with their boundaries. O1 accepted: single-parent exact-base create-only publication (LD2) is the default, under invariants LD1-LD10 and the disclosed limitations; no automatic merge-commit publication or other publication strategy in this release scope. O3 accepted after a pre-recording check at df5c8021 found no material discrepancy: least-privilege consent A2 + B-B + C1 + D1; one modal Yes covers commit, create-only push to the stated destination and, only with a configured token whose API origin is shown, the PR; two non-material wording notes surfaced (headline names push and PR when publication is refused or no token is configured). Recorded in the governed-commit-pr contract (#715 checklist item 1). O4: d5dccdf4 excluded from the current release scope; a release-scope disposition, not a rejection, implementation or resolution; reopened only for a binding release requirement or demonstrated security defect. MERGE-ADMISSION updated (O4 row added). O2 stays open; no merge authorization. Branch-local.
+
+---
+
+### Entry #1187: PLAN - plan-723-publication-scope (iteration 11)
+
+**Timestamp**: 2026-12-10T08:36:56Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-10T0824-811214`
+**Risk Grade**: L3
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 11, sha256 3746d0b93e81563fb9d6491574691ff43c56a777791e5ac1a433e3ef6c878291; supersedes iteration 10 d42f08c02c4a0e7eca21616d81d698ad2c6cac4a5b7e688a58b85efda0be489e, preserved in Git at 61997b96)
+**Answers**: Owner direction 2026-12-10 Option 2 after the admission findings at df5c8021 (`.failsafe/governance/evidence/issue-723/ADMISSION-FINDINGS-df5c8021.md`)
+**Gate**: `.qor/gates/2026-12-10T0824-811214/plan.json` (plan-iter1.json)
+
+**Content Hash**: `3746d0b93e81563fb9d6491574691ff43c56a777791e5ac1a433e3ef6c878291`
+**Previous Hash**: `72eac78826690fd3ac391158fc89cdc0c6b12b1a3f5b504ff493d10b3381fd65`
+**Chain Hash (Merkle seal)**: `53a7ef3796896c4c8b1f3edee33acf1439628931350cd12c5223a8cf3e1b43ce`
+
+**Decision**: Adds LD20, LD21 and Phase 8; Phases 1-7 are sealed and not reopened. LD20: docs/ARCHITECTURE_PLAN.md Build and Verification Path item 4 keeps its limits (250 lines per touched file, 40 effective lines per function, nesting 3, no nested ternaries) and gains the owner's interpretation, one sentence per owner bullet plus 'This is not an exemption from the limits.'; applied in this plan commit for the Judge to rule on minimality and correctness. LD21: every unit this PR introduced over a limit or worsened is brought within the limits (publishAdvisory 61->10, runLinkageAudit 60->37, createPullRequest 43/3->31/1, createApprovalFixture 47->19, pr-linkage-audit.ts 266->233, the five oversized test files split with identical full titles, two over-limit tests reduced), all five nested ternaries removed, integration-contracts.test.cjs restored to its main length. Unchanged inherited violations (bootstrapServers.ts, sendGitHubRequest and its arrow, integration-contracts.test.cjs ternaries and functions) are disclosed and not refactored; the Judge is asked to rule on the 'zero nested ternaries across the full PR range' reading for the five inherited ternaries in integration-contracts.test.cjs. Candidate patch (kept in the ignored .failsafe/local/723-iter11/, not committed: it repeats the relocated fake credential) sha256 90575c410ded8081f67e3eba34ce8b21689bf2c08c09eeab01327108dae45e3c, patch id e940afa14248e537851049ab4e21dc889cb6dc70 (E1' binding). Plan-time on the candidate: 25 remaining violations, all equal to main; 0 nested ternaries on changed lines; X1 0 differences; X2 difference-set sha256 1dc201ca; static inventory 426/426 with one changed line (T5); runtime titles identical plus 17 new differential tests; governed-commit plain suites 127 passing 1 pending; extension host 52 passing; FX1003 91/91. Evidence scripts razor11-measure.cjs, razor11-equivalence.cjs, razor11-test-inventory.cjs and OWNER-OVERRIDE-AUTHORIZATION-3.md committed. Plan gate human_oversight absent. Branch-local. Next: fresh independent /qor-audit.
+
+---
+
+### Entry #1188: GATE TRIBUNAL - plan-723-publication-scope (iteration 11)
+
+**Timestamp**: 2026-12-10T08:51:51Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-10T0824-811214`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 11, sha256 3746d0b93e81563fb9d6491574691ff43c56a777791e5ac1a433e3ef6c878291, commit 553e4b55)
+**Report**: `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter11.md`
+**Gate**: `.qor/gates/2026-12-10T0824-811214/audit.json` (audit-iter1.json), verdict VETO, human_oversight override under `OWNER-OVERRIDE-AUTHORIZATION-3.md` (sha256 c1178dccaf236615b9c087c565d4a45e5b7842d262e1c114facb9cf8fea89513), which names the #723 iteration-11 audit gate; the gate records the independent Judge's VETO and no human reviewed it
+
+**Content Hash**: `f940efa67020f3751d5882aa04e033889e4947b90c1bb9ae0e2418c5943952c3`
+**Previous Hash**: `53a7ef3796896c4c8b1f3edee33acf1439628931350cd12c5223a8cf3e1b43ce`
+**Chain Hash (Merkle seal)**: `78282492fc0544795aea5d71eb7fbd8375116e6c89efca3717b57a68bfe173a4`
+
+**Decision**: Independent fresh-context Judge. VETO on three plan-text grounds; the candidate code held under every check run. V1 (test-failure): the iteration-11 plain-Mocha CI glob governedCommit*.test.js includes the host-only Link, IndexGuard and Scope suites and stops on a missing vscode module; list the 13 plain files. V2 (governance provenance, gate category coverage-gap): the bootstrapServers.ts no-e2e token cites no owner record; cite the owner's choice verbatim by path and sha256. V3 (specification-drift): the amendment's closing sentence is not the owner's verbatim line; use 'This is not a blanket exemption from architectural standards.' and correct the minimality claim. Rulings: R1 amendment minimal apart from V3; R2 the five inherited nested ternaries in integration-contracts.test.cjs are not a VETO ground if the seal discloses them by line; R3 classification table reproduced cell for cell (25 remaining violations, each equal to main); R4 behaviour preserved (X1 0 differences, X2 1dc201ca reproduced, inventory diff exactly T5, titles identical); R5 E1' patch id e940afa1 reproduced. Notes N1-N10 for implement and seal (N4: the host command gives 51 passing, not 52). Authorization 3 does not extend to iteration 12. Branch-local.
+
+---
+
+### Entry #1189: PLAN - plan-723-publication-scope (iteration 12)
+
+**Timestamp**: 2026-12-10T08:55:36Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-10T0824-811214`
+**Risk Grade**: L3
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 12, sha256 6c09d5fb98e7ad5b77d379e43a45435a078a909d232d4648c08a79b8e8be15ed; supersedes iteration 11 3746d0b93e81563fb9d6491574691ff43c56a777791e5ac1a433e3ef6c878291, preserved in Git at 553e4b55)
+**Answers**: Entry #1188 GATE TRIBUNAL VETO (`.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter11.md`, V1, V2, V3)
+**Gate**: `.qor/gates/2026-12-10T0824-811214/plan.json` (plan-iter2.json)
+
+**Content Hash**: `6c09d5fb98e7ad5b77d379e43a45435a078a909d232d4648c08a79b8e8be15ed`
+**Previous Hash**: `78282492fc0544795aea5d71eb7fbd8375116e6c89efca3717b57a68bfe173a4`
+**Chain Hash (Merkle seal)**: `588a11b22b0bbf782ba6ebc5d46ffe3fcc5cb9d2cd62d7848d4cd0736236ede8`
+
+**Decision**: Answers VETO #1188 only. V1: the plain-Mocha CI command lists the 13 governed-commit files explicitly (Link, IndexGuard and Scope stay in the extension-host command); plan time on the candidate 127 passing, 1 pending. V2: new record OWNER-E2E-TOKEN-AUTHORIZATION.md (sha256 2ef061a4881186633e9ed30e55c53705146154df9f597d36e45af94a15bc91b8) quotes the three owner messages authorizing the path-scoped bootstrapServers.ts token under B-B199-5, verbatim with provenance; the plan's E2E section and D5 cite it and bind its conditions (modal change only, re-verified PR-range change, installed-host step 4 PENDING until performed). V3: the docs/ARCHITECTURE_PLAN.md item-4 closing sentence and the plan's After text become exactly 'This is not a blanket exemption from architectural standards.'; the minimality claim is corrected. Factual corrections from notes: N3 (no-workspace refusal not covered by the advisory tests), N4 (host command 51 passing; titles-host.diff wrongly lists the plain snapshot test), N7 (snapshot test is a characterization test at the red step); the github-checks plus snapshot command re-measured at 160 passing. The candidate patch is unchanged (sha256 90575c41, patch id e940afa14248e537851049ab4e21dc889cb6dc70); LD20's clauses, LD21 and every measurement stand. Plan gate human_oversight absent. OWNER-OVERRIDE-AUTHORIZATION-3 does not cover iteration-12 gates. Branch-local. Next: owner oversight authorization for the iteration-12 gates, then a fresh independent /qor-audit.
+
+---
+
+### Entry #1190: GATE TRIBUNAL - plan-723-publication-scope (iteration 12)
+
+**Timestamp**: 2026-12-10T17:21:00Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-10T0824-811214`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 12, sha256 6c09d5fb98e7ad5b77d379e43a45435a078a909d232d4648c08a79b8e8be15ed, commit a0d9af01)
+**Report**: `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter12.md`
+**Gate**: `.qor/gates/2026-12-10T0824-811214/audit.json` (audit-iter2.json), verdict VETO, human_oversight override under `OWNER-OVERRIDE-AUTHORIZATION-4.md` (sha256 1d95dd2b38c5382655d7bc0c7d79a739f60013af1c1e9ff6e42364a1a92877c7), which names the #723 iteration-12 audit gate; the gate records the independent Judge's VETO and no human reviewed it
+
+**Content Hash**: `ab4160d1e1cecb16486af742c9852147cf0fdbc491193a11ed2915754c7f9ecb`
+**Previous Hash**: `588a11b22b0bbf782ba6ebc5d46ffe3fcc5cb9d2cd62d7848d4cd0736236ede8`
+**Chain Hash (Merkle seal)**: `23424bdffb5e5d294714fb979c2b7d070bcee095f7cd0fdefbd0625af7397d60`
+
+**Decision**: Independent fresh-context Judge. VETO on one plan-text ground; the candidate code passes every check run. #1188 V1-V3 closed: the 13 listed plain-Mocha files give 127 passing, 1 pending; github-checks plus snapshot 160 passing; the vscode-test command 51 passing (all equal the plan); OWNER-E2E-TOKEN-AUTHORIZATION.md cited and the bootstrapServers.ts range change is the single modal line; docs/ARCHITECTURE_PLAN.md:107 ends with the owner's verbatim line. Re-measured over the full range (62 files, plan script and an independent ESLint pass): no new, increased or non-remediated violation; 0 nested ternaries in TypeScript; remaining violations (bootstrapServers.ts, the sendGitHubRequest pair, integration-contracts.test.cjs) equal main. X1 0 differences, X2 1dc201ca reproduced, inventory diff exactly T5, candidate patch id e940afa1 unchanged. V1 (specification-drift, governance provenance): D6 still directs the audit and substantiate gates to cite OWNER-OVERRIDE-AUTHORIZATION-3.md, which covers only the vetoed iteration-11 gates, and names the stale ledger sequence #1187 from #1186; amend D6 only, so each override gate cites an authorization that names it (authorization 4 names only iteration-12 gates) or records human_oversight truthfully. Notes N1-N6. Shadow Genome Failure Entry #429. Branch-local.
+
+---
+
+### Entry #1191: PLAN - plan-723-publication-scope (iteration 13)
+
+**Timestamp**: 2026-12-10T17:23:47Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-10T0824-811214`
+**Risk Grade**: L3
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 13, sha256 93060e20259851e46e61863db45102e16fc185098059470389e426e34ed26cf8; supersedes iteration 12 6c09d5fb98e7ad5b77d379e43a45435a078a909d232d4648c08a79b8e8be15ed, preserved in Git at a0d9af01)
+**Answers**: Entry #1190 GATE TRIBUNAL VETO (`.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter12.md`, V1)
+**Gate**: `.qor/gates/2026-12-10T0824-811214/plan.json` (plan-iter3.json)
+
+**Content Hash**: `93060e20259851e46e61863db45102e16fc185098059470389e426e34ed26cf8`
+**Previous Hash**: `23424bdffb5e5d294714fb979c2b7d070bcee095f7cd0fdefbd0625af7397d60`
+**Chain Hash (Merkle seal)**: `dc414e21a2435910b653eaa7e3d3d3908b12b326da69850a55cb00eb5d23c082`
+
+**Decision**: Answers VETO #1190 only. V1: Phase 8 D6 no longer names a specific override authorization or iteration. Every gate records human_oversight as it truly is; a gate records override only if its owner_authorization cites, by path and sha256, an owner authorization record whose verbatim text names that specific gate by phase and plan iteration, and override means no human reviewed the gate. The existing override authorizations name only iteration-11 and iteration-12 gates and cover no gate of iteration 13 or later. Without such an authorization the gate records human_oversight truthfully; the frozen runtime refuses absent for audit and substantiate, so the work stops there for an owner decision. The stale ledger sequence (PLAN #1187 from #1186) is corrected to this PLAN #1191 chained from GATE #1190. Wording corrections from notes: N1 (no repository artifact defines installed-host acceptance step 4 yet; the planned checklist entry first defines it) and N3 (the committed host-title evidence is the diff regenerated at implement, replacing the stale titles-host.diff). Notes N2, N4, N5 and N6 need no plan-text correction and are left to implement, seal or the owner. The candidate patch is unchanged (sha256 90575c41, patch id e940afa14248e537851049ab4e21dc889cb6dc70); LD20, LD21, every measurement and the 160 count stand. Plan gate human_oversight absent. Branch-local. Next: an owner authorization naming the iteration-13 audit gate, or a truthfully recorded human audit, then a fresh independent /qor-audit.
+
+---
+
+### Entry #1192: GATE TRIBUNAL - plan-723-publication-scope (iteration 13)
+
+**Timestamp**: 2026-12-10T18:22:13Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-10T0824-811214`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 13, sha256 93060e20259851e46e61863db45102e16fc185098059470389e426e34ed26cf8, commit 9b134c2b)
+**Report**: `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter13.md`
+**Gate**: `.qor/gates/2026-12-10T0824-811214/audit.json` (audit-iter3.json), verdict PASS, human_oversight override under `OWNER-OVERRIDE-AUTHORIZATION-5.md` (sha256 5b0bd39689a70bd7ab89c9c87bf9b9482d6a2b5d4b2fb13de6090d2b2a70e887), which names the #723 plan iteration 13 audit gate; the gate records the independent Judge's PASS and no human reviewed it
+
+**Content Hash**: `d6c5638c690a7aa50fedda72f2194706ab17bb7100114a20e2f5822fdebef931`
+**Previous Hash**: `dc414e21a2435910b653eaa7e3d3d3908b12b326da69850a55cb00eb5d23c082`
+**Chain Hash (Merkle seal)**: `8763e067d32a53bdc345f91e795bb04ad952b4a61d6e8a85603749429ad57c7d`
+
+**Decision**: Independent fresh-context Judge. PASS. #1190 V1 closed: D6 names no specific authorization or iteration; a gate records override only when its owner_authorization cites, by path and sha256, an owner record naming that gate by phase and plan iteration, otherwise human_oversight is recorded truthfully; the claim that frozen qor-logic 0.176.1 refuses absent for audit and substantiate is verified in ai_provenance.py; ledger sequence PLAN #1191 from GATE #1190 verified. The plan diff a0d9af01..9b134c2b is exactly four lines (header, N3 clause, N1 clause, D6); nothing else drifted. Candidate byte-identical: sha256 90575c41, patch id e940afa1 reproduced, scratch worktree diff equal by patch id, applies cleanly at 9b134c2b. Qualification evidence re-run at this HEAD: 13 plain-Mocha governed-commit files 127 passing, 1 pending; github-checks plus snapshot 160 passing; vscode-test seven files 51 passing; full-range Razor table (62 files) byte-identical to the committed table (sha256 1ddf4191); X1 0 differences, X2 1dc201ca reproduced. Notes N1-N5 (authorization 5 postdates the D6 sentence on existing authorizations; implement gate not covered by authorization 5; O3 byte offset in the scratch diff; Node 24 vs 22; #1190 N2, N5, N6 carried). Branch-local.
+
+---
+
+### Entry #1193: PLAN - plan-723-publication-scope (iteration 14)
+
+**Timestamp**: 2026-12-10T19:12:05Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-10T0824-811214`
+**Risk Grade**: L3
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 14, sha256 a4ca6e149eaff1d9dc1005e6f790fd1e0bd6a33126c58f7bc173b80e5d55ae4c; supersedes iteration 13 93060e20259851e46e61863db45102e16fc185098059470389e426e34ed26cf8, preserved in Git at 9b134c2b)
+**Answers**: Regression found by the stopped iteration-13 implement (red c20792b5, green b32c621d; no implement gate or entry): `npm test` failed the unchanged #474 C4 conformance check
+**Gate**: `.qor/gates/2026-12-10T0824-811214/plan.json` (plan-iter4.json)
+
+**Content Hash**: `a4ca6e149eaff1d9dc1005e6f790fd1e0bd6a33126c58f7bc173b80e5d55ae4c`
+**Previous Hash**: `8763e067d32a53bdc345f91e795bb04ad952b4a61d6e8a85603749429ad57c7d`
+**Chain Hash (Merkle seal)**: `803dba13ef4fc9f58831cc0c9c591e27480c0e2be0a5eae03c1f8a62980bafaa`
+
+**Decision**: Iteration 13 implement stopped under E1' after audit PASS #1192: npm test (default config) at b32c621d failed capability-conformance.test.ts:83, because P2 moved recordIntegrationHealth('github-checks', ...) into reportAdvisory, above the withProgress anchor. Option A chosen: the recorder returns to the publishAdvisory orchestrator directly after withProgress (where df5c8021 has it); the conformance row is unchanged. Option B (editing the contract row) rejected because A meets the Razor: publishAdvisory 11/1, reportAdvisory 10/1, file 178 lines, no nested ternary, nothing moved or duplicated. Delta from b32c621d: 3 files (command, the reportAdvisory differential test without the health assertions, three FX1003 citations re-anchored), patch id 33451023e10d1b06dd222cf0992a911f8312da8b. New candidate sha256 ac9e86282b110146a79fe2875da7307074b9954d1f1d69b50c94527be95f572c, patch id c9114339f64fd376d61be5a0ec28b71311404603 (supersedes 90575c41 / e940afa1); E1' is two-part (from 51bdb75c and from this plan commit). Plan-time on the candidate: conformance 9 passing; 127 passing 1 pending; 160 passing; 51 passing; full-range Razor no new or increased violation (two cells differ from b32c621d); X1 0 differences; X2 hash 1dc201ca unchanged; inventory 426/426 unchanged; FX1003 91/91; npm test 6463 passing, 35 pending, 2 failing (known host tar failures only). Plan-text corrections: red-step prediction (consumerHarness TS2307 and three TS7006), npm test added to pre-audit verification, D6 ledger sequence PLAN #1193 from GATE #1192, no owner authorization names any iteration-14 gate, intent lock re-captured at the iteration-14 implement, g4RepoIntegrity ENOENT recorded as an observation. Plan gate human_oversight absent. Branch-local. Next: fresh independent /qor-audit.
+
+---
+
+### Entry #1194: PLAN - plan-723-publication-scope (iteration 14, line 3 plan-text correction)
+
+**Timestamp**: 2026-12-10T20:07:43Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-10T0824-811214`
+**Risk Grade**: L3
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 14, sha256 3be39ff47e78f532ecc4ecc0d91a00d2d406442134be0e7ec79247417833ee81; supersedes iteration 14 text a4ca6e149eaff1d9dc1005e6f790fd1e0bd6a33126c58f7bc173b80e5d55ae4c, ledger #1193, preserved in Git at 28ad20d7)
+**Answers**: Frozen qor-logic 0.176.1 plan_iteration_status_lint [draft-iteration] false positive on line 3 (token 'pre-audit')
+**Gate**: `.qor/gates/2026-12-10T0824-811214/plan.json` (plan-iter5.json)
+
+**Content Hash**: `3be39ff47e78f532ecc4ecc0d91a00d2d406442134be0e7ec79247417833ee81`
+**Previous Hash**: `803dba13ef4fc9f58831cc0c9c591e27480c0e2be0a5eae03c1f8a62980bafaa`
+**Chain Hash (Merkle seal)**: `63666baca1edb43114f7a000da9458b9e031e81759d58ffbf078a3aeca8bc085`
+
+**Decision**: Plan-text correction of iteration 14 line 3 for the frozen draft-iteration lint: the lint's draft tokens are 'draft' and 'pre-audit', and line 3 contained '`npm test` in the pre-audit verification' (a false positive; the plan is not a draft). Line 3 now reads '`npm test` in the verification before audit'. Iteration number 14 and meaning unchanged. No other change: no other plan line, no candidate, measurement, design or scope change. Candidate patch unchanged: .failsafe/local/723-iter14/candidate.patch sha256 ac9e86282b110146a79fe2875da7307074b9954d1f1d69b50c94527be95f572c, patch id c9114339f64fd376d61be5a0ec28b71311404603 (re-verified). plan_iteration_status_lint rc 0; plan_text_consistency_lint --check rc 0. Supersedes plan sha a4ca6e14. Plan gate re-written by plan-iter14b-gate.py, human_oversight absent. Branch-local. Next: fresh independent /qor-audit.
+
+---
+
+### Entry #1195: GATE TRIBUNAL - plan-723-publication-scope (iteration 14)
+
+**Timestamp**: 2026-12-10T20:47:08Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-10T0824-811214`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 14, sha256 3be39ff47e78f532ecc4ecc0d91a00d2d406442134be0e7ec79247417833ee81, commit ff66cca3)
+**Report**: `.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter14.md`
+**Gate**: `.qor/gates/2026-12-10T0824-811214/audit.json` (audit-iter4.json), verdict PASS, human_oversight override under `OWNER-OVERRIDE-AUTHORIZATION-6.md` (sha256 19662e26125ba43332e20dd973ad38be3214fe0e157b06cc6f0d6531bca5cae5) and `OWNER-OVERRIDE-AUTHORIZATION-6-EXTENSION.md` (sha256 d45bf8d1737933bcfcc3709720862754db9972787350f827fdf49d7319dc1ed7), which name the #723 plan iteration 14 audit gate at 28ad20d7 / #1193 and at ff66cca3 / #1194; the gate records the independent Judge's PASS and no human reviewed it
+
+**Content Hash**: `fe77d1f52ddf00476c011a61a9c026e09fc3335ab821cf760321614ca596b399`
+**Previous Hash**: `63666baca1edb43114f7a000da9458b9e031e81759d58ffbf078a3aeca8bc085`
+**Chain Hash (Merkle seal)**: `c24523497e943c20ae85cd381ea342f7de81c9a5aad70c2cff534d317194c577`
+
+**Decision**: Independent fresh-context Judge. PASS. A first run at 28ad20d7 aborted at Step 0.3 (draft-iteration lint matched 'pre-audit' in plan:3; no gate or entry); ff66cca3 changes only that phrase and the lint is rc 0. Candidate sha256 ac9e8628, patch id c9114339 and delta patch id 33451023 reproduced; scratch worktree equal byte for byte. Re-run on the candidate (Node 24.19.0): 127 passing 1 pending; 160 passing; 51 passing; #474 C4 conformance 9 passing; full-range Razor table byte-identical to the plan (sha256 3761810e), publishAdvisory 11/1, no new or increased violation; X1 0 differences, X2 1dc201ca; inventory 426/426, diff T5; FX1003 91/91; eslint rc 0; npm test 6463 passing, 35 pending, 2 failing (tar only), census 621/621. Owner check 1: no material assurance deficiency (C4 mutation test detects deletion, misplacement, wrong id or mapper, early return, commenting out; only conditional or throw edits escape; health values runtime-tested; iteration 13 had no orchestrator runtime test either). Owner check 2: both tar failures reproduce identically at 9c70ad92 (vendorVoiceSource.test.js:71, packageVoicePack.test.js:94), tests and scripts untouched in the PR range. Notes N1-N6 in the report. Branch-local.
+
+---
+
+### Entry #1196: IMPLEMENT - plan-723-publication-scope (iteration 14, Phase 8); not sealed
+
+**Timestamp**: 2026-12-10T21:15:48Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-10T0824-811214`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 14, sha256 3be39ff47e78f532ecc4ecc0d91a00d2d406442134be0e7ec79247417833ee81)
+**Report**: `.failsafe/governance/evidence/issue-723/IMPLEMENTATION-iter14.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-10T0824-811214/implement.json` (implement-iter1.json), human_oversight absent (accurate; no owner authorization covers the implement gate)
+
+**Content Hash**: `4c300a14c4f5b29c232cb14307d38399e08a7c81fc7c90f126ed0c4093507064`
+**Previous Hash**: `c24523497e943c20ae85cd381ea342f7de81c9a5aad70c2cff534d317194c577`
+**Chain Hash (Merkle seal)**: `e7a31e3ca6144f2a9f7e9904a4674504900e96ad249c4a4294e81bb823f6abe3`
+
+**Decision**: Phase 8 implemented after audit #1195 PASS. verdict_reconcile 0 findings; intent lock re-captured at cafb1b5b for plan 3be39ff4 (iteration-13 lock kept). Commits c20792b5 (red, iteration 13), b32c621d (green, iteration 13; that implement stopped at the #474 C4 regression with no gate or entry) and d9fc6dc7 (iteration-14 delta, one commit, scoped no-e2e token for bootstrapServers.ts repeated verbatim). E1': from 51bdb75c c9114339, from ff66cca3 33451023. Static #474 C4 check: 8 passing 1 failing at cafb1b5b, 9 passing at d9fc6dc7. Node v24.19.0 (Node 22 not installed): 127 passing 1 pending; 160 passing; 51 passing; npm test 6463 passing, 35 pending, 2 failing (vendorVoiceSource and packageVoicePack GNU tar host failures, reproduced on 9c70ad92), architecture-index 19; test:node 1616/1578, 0 fail; test:ui 264 passed, 4 skipped; FX1003 91/91; lint 0 errors; runner-coverage PASS 828; citation-parity rc 0. X1 0 differences, X2 1dc201ca; inventory 426/426, diff T5; plain titles identical, host titles 47 relocated plus 4; Razor table equal to the plan, 25 violations each equal to 9c70ad92, 0 new or worsened. Release-mode E2E gate AUDIT line and PASS; installed-host step 4 PENDING (INSTALLED-HOST-ACCEPTANCE-STEP4.md). Boundary 754 unchanged; full test logs kept local, summaries committed. Branch-local. Next: independent /qor-substantiate.
+
+---
+
+### Entry #1197: SESSION SEAL - plan-723-publication-scope (iteration 14, Phase 8 LD21 Razor remediation with the #474 C4 amendment)
+
+**Timestamp**: 2026-12-10T21:37:51Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-10T0824-811214`
+**Risk Grade**: L3
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 14, sha256 3be39ff47e78f532ecc4ecc0d91a00d2d406442134be0e7ec79247417833ee81; plan #1193, correction #1194, audit PASS #1195, implement #1196)
+**Target**: local `work/723-execbit` at f669c64b (implement source d9fc6dc746a99f8b132a3577fbc35d457e952e94 on c20792b5 and b32c621d; audited head cafb1b5b)
+**Report**: `.failsafe/governance/evidence/issue-723/SUBSTANTIATE-iter14.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-10T0824-811214/substantiate.json` (substantiate-iter1.json; verdict PASS; human_oversight override under OWNER-OVERRIDE-AUTHORIZATION-6.md sha256 19662e26 and OWNER-OVERRIDE-AUTHORIZATION-6-EXTENSION.md sha256 d45bf8d1, which name this seal gate; no human reviewed it)
+
+**Content Hash**: `096695dab4bdbb01160452a28ef7cd821fc4d43d9fd43947e996af276fc2e9bc`
+**Previous Hash**: `e7a31e3ca6144f2a9f7e9904a4674504900e96ad249c4a4294e81bb823f6abe3`
+**Chain Hash (Merkle seal)**: `4bc02d7e169976d33a9fef23c78f451b1bee718632f8f904e5fc0b4555d0aae4`
+
+**Decision**: Independent fresh-context Judge, system Node v24.19.0, out/ rebuilt. E1' re-run: from 51bdb75c c9114339 (diff sha256 ac9e8628 = candidate.patch), from ff66cca3 33451023 (delta sha256 4282c8f4); outside the candidate only governance records in 51bdb75c..HEAD; bootstrapServers.ts PR-range change is the one modal line; sendGitHubRequest byte-identical; no workflow, version, dependency or allowlist change. Static #474 C4 source-text check 9 passing (red at cafb1b5b from the implement log; tree-identical to ff66cca3). 13 plain-Mocha governed-commit files 127 passing 1 pending; github-checks plus snapshot 160 passing; extension host seven files 51 passing; npm test 6463 passing, 35 pending, 2 failing (vendorVoiceSource.test.js:71 and packageVoicePack.test.js:94, GNU tar, reproduced on baseline 9c70ad92 at audit #1195), census 621/621, architecture-index 19; test:node 1616/1578, 0 fail, 38 skipped; FX1003 91/91; eslint changed files rc 0; citation-parity rc 0; runner-coverage PASS 828. Razor full range table byte-identical to the implement table and to the plan apart from the label; no new or increased violation; publishAdvisory 11/1. X1 0 differences, X2 1dc201ca; inventory 426/426, diff T5. Release-mode E2E gate AUDIT line for bootstrapServers.ts then PASS. verify-ledger post-anchor clean; governance-health 8/8; ledger-fork rc 0; intent lock VERIFIED (plan 3be39ff4, audit fe77d1f5, captured at cafb1b5b before d9fc6dc7); sidecars payload_ok and hmac_ok; full-log sha256 equal to the committed summaries; lockfile unchanged since 9c70ad92, node_modules matches; publication boundary 754 = 754. Frozen seal_entry_check fails with no parseable latest entry here and on main (ledger dialect); gate_chain_completeness inspected 0 sessions. Owner authorization 6 term 1: no material assurance deficiency (concurs with #1195). Installed-host acceptance step 4 PENDING (owner; merge admission). Inherited violations disclosed; fake credential relocated, not allowlisted; d5dccdf4 excluded. human_oversight override covers only the oversight field; no human reviewed this gate. Not merge-admissible: step 4 and O2, VSIX, re-chain, exact-head hosted CI incl. M5. Branch-local.
+
+---

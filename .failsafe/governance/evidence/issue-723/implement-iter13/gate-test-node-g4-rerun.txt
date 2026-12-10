@@ -1,0 +1,11 @@
+✔ a forged commit-graph cannot hide a removed CRL (audit #962 V8) (4307.5395ms)
+✔ an object substituted under the same id is BLOCKED (audit #962 V9) (4415.0942ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8886.403
+rc=0

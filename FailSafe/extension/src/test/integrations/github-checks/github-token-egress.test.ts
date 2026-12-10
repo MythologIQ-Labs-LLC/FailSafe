@@ -6,66 +6,23 @@
 
 import { strict as assert } from 'assert';
 import * as fs from 'fs';
-import * as http from 'http';
 import * as path from 'path';
-import type { AddressInfo } from 'net';
 import {
   createPullRequest, defaultGitHubGet, defaultGitHubPost, githubRequestOptions, publishCheckRunPayload,
-  type GitHubGetFn, type GitHubPostFn, type GitContext,
 } from '../../../integrations/github-checks/github-checks-client';
 import { apiBaseFor, githubAuthHeaders } from '../../../integrations/github-checks/github-host-affinity';
 import { runLinkageAudit } from '../../../integrations/github-checks/pr-linkage-audit';
 import { publishLinkageCheck } from '../../../integrations/github-checks/pr-linkage-publish';
 import { buildManualAdvisoryPayload } from '../../../integrations/github-checks/github-checks-map';
-import { IntegrationCredentials } from '../../../integrations/credentials/IntegrationCredentials';
-import {
-  endpointRefusalMessage, governedCommitConnection, type EndpointReader, type EndpointScope,
-} from '../../../integrations/credentials/credentialGates';
-import { governedCommitPrStep, runGovernedCommitFlow } from '../../../extension/governedCommitFlow';
-import type { GitRunner } from '../../../extension/governedCommit';
-import { FakeInspector, FakeSecretStore, RecordingLogger } from '../credentials/fakes';
+import { githubCustomEndpointRefusalMessage, governedCommitConnection } from '../../../integrations/credentials/credentialGates';
 import { productionSources, SRC_ROOT } from './source-scan';
-
-const TOKEN = 'ghs_LANE_A_TOKEN';
-const GHE = 'https://ghe.example/api/v3';
-const CTX: GitContext = { remoteUrl: 'https://ghe.example/acme/widgets.git', headSha: 'abc123' };
-
-interface Sent { method: 'GET' | 'POST'; url: string; auth?: string }
-
-function recorder(prStatus = 200) {
-  const sent: Sent[] = [];
-  const get: GitHubGetFn = async (url, headers) => {
-    sent.push({ method: 'GET', url, auth: headers.Authorization });
-    if (/\/pulls\/\d+$/.test(url)) return { status: prStatus, body: prStatus === 200 ? JSON.stringify({ body: 'Closes #1' }) : '' };
-    return { status: 200, body: JSON.stringify([{ number: 1, state: 'open' }]) };
-  };
-  const post: GitHubPostFn = async (url, headers) => {
-    sent.push({ method: 'POST', url, auth: headers.Authorization });
-    return { status: 201, body: JSON.stringify({ id: 42, html_url: 'https://ghe.example/acme/widgets/pull/9', number: 9 }) };
-  };
-  return { sent, get, post };
-}
-
-interface LocalServer { port: number; hits: Array<{ method: string; url: string; auth?: string }>; close(): Promise<void> }
-
-function localServer(respond: (req: http.IncomingMessage, res: http.ServerResponse) => void = (_q, r) => { r.end('{}'); }): Promise<LocalServer> {
-  const hits: LocalServer['hits'] = [];
-  const server = http.createServer((req, res) => {
-    hits.push({ method: req.method ?? '', url: req.url ?? '', auth: req.headers.authorization });
-    req.resume();
-    req.on('end', () => respond(req, res));
-  });
-  return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve({
-    port: (server.address() as AddressInfo).port, hits,
-    close: () => new Promise<void>((done) => server.close(() => done())),
-  })));
-}
+import { credentials, CTX, GHE, localServer, recorder, TOKEN } from './egressHarness';
 
 suite('#538 GitHub token host affinity (B265, B279)', () => {
   test('G1 with a GHE base, the linkage check reads and publishes on the GHE origin only, token on each', async () => {
     const r = recorder();
     const res = await publishLinkageCheck({
-      ctx: CTX, opts: { enabled: true, token: TOKEN, apiBaseUrl: GHE }, owner: 'acme', repo: 'widgets', prNumber: 9, get: r.get, post: r.post,
+      ctx: CTX, opts: { enabled: true, token: TOKEN, apiBaseUrl: GHE }, owner: 'acme', repo: 'widgets', prNumber: 9, get: r.get, post: r.post, freshContext: async () => CTX,
     });
     assert.equal(res.ok, true);
     assert.deepEqual(r.sent.map((s) => `${s.method} ${new URL(s.url).origin}`), [
@@ -92,6 +49,7 @@ suite('#538 GitHub token host affinity (B265, B279)', () => {
     const res = await publishLinkageCheck({
       ctx: { remoteUrl: 'https://github.com/acme/widgets', headSha: 'abc123' },
       opts: { enabled: true, token: TOKEN }, owner: 'acme', repo: 'widgets', prNumber: 9, get: r.get, post: r.post,
+      freshContext: async () => ({ remoteUrl: 'https://github.com/acme/widgets', headSha: 'abc123' }),
     });
     assert.equal(res.ok, true);
     assert.deepEqual(r.sent.map((s) => `${s.method} ${new URL(s.url).origin}`), [
@@ -164,33 +122,6 @@ suite('#538 GitHub token host affinity (B265, B279)', () => {
     assert.equal(r.sent.length, 0);
   });
 });
-
-class FakeEndpoints implements EndpointReader {
-  readonly values = new Map<string, { value?: string; scope: EndpointScope }>();
-  endpoint(settingKey: string) { return this.values.get(settingKey) ?? { scope: 'default' as EndpointScope }; }
-}
-
-class RecordingUi {
-  readonly warnings: string[] = [];
-  warn(message: string): PromiseLike<string | undefined> { this.warnings.push(message); return Promise.resolve(undefined); }
-}
-
-async function credentials(token?: string, endpoint?: { value: string; scope: EndpointScope }) {
-  const creds = new IntegrationCredentials(new FakeSecretStore(), new FakeInspector(), new RecordingLogger());
-  await creds.init();
-  if (token) await creds.set('github.token', 'user', token);
-  const endpoints = new FakeEndpoints();
-  if (endpoint) endpoints.values.set('failsafe.integrations.github.apiBaseUrl', endpoint);
-  return { creds, endpoints, ui: new RecordingUi() };
-}
-
-const fakeGit: GitRunner = async (a) => {
-  if (a[0] === 'rev-parse' && a.includes('--is-inside-work-tree')) return { code: 0, stdout: 'true', stderr: '' };
-  if (a[0] === 'rev-parse') return { code: 0, stdout: 'abc1234', stderr: '' };
-  if (a[0] === 'status') return { code: 0, stdout: ' M .gitignore\n', stderr: '' };
-  if (a[0] === 'remote') return { code: 0, stdout: 'https://ghe.example/o/r.git', stderr: '' };
-  return { code: 0, stdout: '', stderr: '' };
-};
 
 suite('#538 GitHub token host affinity: new seams (B265, B279)', () => {
   test('G3b request options keep the port, strip IPv6 brackets, guard loopback http and refuse network http', () => {
@@ -275,13 +206,16 @@ suite('#538 GitHub token host affinity: new seams (B265, B279)', () => {
   test('G7 governedCommitConnection keeps the workspace-endpoint refusal and stays silent without a token', async () => {
     const refused = await credentials(TOKEN, { value: 'https://ghe.evil/api/v3', scope: 'workspace' });
     assert.equal(governedCommitConnection(refused.creds, refused.endpoints, refused.ui), undefined);
-    assert.deepEqual(refused.ui.warnings, [endpointRefusalMessage('GitHub')]);
+    assert.deepEqual(refused.ui.warnings, [githubCustomEndpointRefusalMessage()]);
 
     const none = await credentials();
     assert.equal(governedCommitConnection(none.creds, none.endpoints, none.ui), undefined);
     assert.deepEqual(none.ui.warnings, [], 'no token: no warning');
 
-    const paired = await credentials(TOKEN, { value: GHE, scope: 'user' });
+    const spoofed = await credentials(TOKEN, { value: GHE, scope: 'user' });
+    assert.equal(governedCommitConnection(spoofed.creds, spoofed.endpoints, spoofed.ui), undefined);
+    assert.deepEqual(spoofed.ui.warnings, [githubCustomEndpointRefusalMessage()]);
+    const paired = await credentials(TOKEN, { value: GHE, scope: 'user' }, 'workspace');
     assert.deepEqual(governedCommitConnection(paired.creds, paired.endpoints, paired.ui), { credential: TOKEN, endpoint: GHE });
   });
 
@@ -292,33 +226,5 @@ suite('#538 GitHub token host affinity: new seams (B265, B279)', () => {
       .filter((f) => /Authorization['"]?\s*:\s*`token \$\{/.test(fs.readFileSync(f, 'utf8')))
       .map((f) => path.relative(SRC_ROOT, f).split(path.sep).join('/'));
     assert.deepEqual(builders, ['integrations/github-checks/github-host-affinity.ts']);
-  });
-
-  test('G9 the production option helper sends the governed-commit PR to the endpoint paired with the token', async () => {
-    const run = async (endpoint?: { value: string; scope: EndpointScope }) => {
-      const x = await credentials(TOKEN, endpoint);
-      const r = recorder();
-      const result = await runGovernedCommitFlow('organize', ['.gitignore'], ['x'], {
-        workspaceRoot: '/ws', git: fakeGit, confirm: async () => true, recordDeclined: async () => {}, now: () => '2026-10-18T00:00:00Z',
-        ...governedCommitPrStep(governedCommitConnection(x.creds, x.endpoints, x.ui), r.post),
-      });
-      return { step: (result as { step: string }).step, sent: r.sent };
-    };
-    const ghe = await run({ value: GHE, scope: 'user' });
-    assert.equal(ghe.step, 'pr');
-    assert.deepEqual(ghe.sent.map((s) => [s.method, s.url, s.auth]), [['POST', `${GHE}/repos/o/r/pulls`, `token ${TOKEN}`]]);
-    const dflt = await run();
-    assert.deepEqual(dflt.sent.map((s) => s.url), ['https://api.github.com/repos/o/r/pulls']);
-  });
-
-  test('S9 a refused base is an error result, and the governed commit reports it as a pushed branch with that warning', async () => {
-    const r = recorder();
-    const result = await runGovernedCommitFlow('organize', ['.gitignore'], ['x'], {
-      workspaceRoot: '/ws', git: fakeGit, confirm: async () => true, recordDeclined: async () => {}, now: () => '2026-10-18T00:00:00Z',
-      post: r.post, token: TOKEN, apiBaseUrl: 'http://ghe.example/api/v3',
-    }) as { step: string; warning?: string };
-    assert.equal(r.sent.length, 0);
-    assert.equal(result.step, 'pushed');
-    assert.match(result.warning ?? '', /https:\/\//);
   });
 });

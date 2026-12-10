@@ -1,0 +1,16 @@
+{
+ "number": 1190,
+ "title": "GATE TRIBUNAL - plan-723-publication-scope (iteration 12)",
+ "fields": {
+  "Timestamp": "2026-12-10T17:21:00Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-10T0824-811214`",
+  "Risk Grade": "L3",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 12, sha256 6c09d5fb98e7ad5b77d379e43a45435a078a909d232d4648c08a79b8e8be15ed, commit a0d9af01)",
+  "Report": "`.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter12.md`",
+  "Gate": "`.qor/gates/2026-12-10T0824-811214/audit.json` (audit-iter2.json), verdict VETO, human_oversight override under `OWNER-OVERRIDE-AUTHORIZATION-4.md` (sha256 1d95dd2b38c5382655d7bc0c7d79a739f60013af1c1e9ff6e42364a1a92877c7), which names the #723 iteration-12 audit gate; the gate records the independent Judge's VETO and no human reviewed it"
+ },
+ "body": "Independent fresh-context Judge. VETO on one plan-text ground; the candidate code passes every check run. #1188 V1-V3 closed: the 13 listed plain-Mocha files give 127 passing, 1 pending; github-checks plus snapshot 160 passing; the vscode-test command 51 passing (all equal the plan); OWNER-E2E-TOKEN-AUTHORIZATION.md cited and the bootstrapServers.ts range change is the single modal line; docs/ARCHITECTURE_PLAN.md:107 ends with the owner's verbatim line. Re-measured over the full range (62 files, plan script and an independent ESLint pass): no new, increased or non-remediated violation; 0 nested ternaries in TypeScript; remaining violations (bootstrapServers.ts, the sendGitHubRequest pair, integration-contracts.test.cjs) equal main. X1 0 differences, X2 1dc201ca reproduced, inventory diff exactly T5, candidate patch id e940afa1 unchanged. V1 (specification-drift, governance provenance): D6 still directs the audit and substantiate gates to cite OWNER-OVERRIDE-AUTHORIZATION-3.md, which covers only the vetoed iteration-11 gates, and names the stale ledger sequence #1187 from #1186; amend D6 only, so each override gate cites an authorization that names it (authorization 4 names only iteration-12 gates) or records human_oversight truthfully. Notes N1-N6. Shadow Genome Failure Entry #429. Branch-local."
+}

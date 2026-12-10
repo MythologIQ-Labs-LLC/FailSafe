@@ -1,0 +1,37 @@
+
+> mythologiq-failsafe@6.0.13 build:package
+> npm run compile && npm run bundle && npm run package:voice-pack
+
+
+> mythologiq-failsafe@6.0.13 compile
+> tsc -p ./ && node ./scripts/copy-ui-js.cjs
+
+copy-ui-js: mirrored 130 .js file(s) src/ → out/
+copy-ui-js: emitted browser-ESM education/lessons.js → out/education-browser/
+copy-ui-js: emitted browser-ESM education/lessonTriggers.js → out/education-browser/
+
+> mythologiq-failsafe@6.0.13 bundle
+> node ./scripts/bundle.cjs
+
+
+  dist\extension\main.js  5.8mb
+
+Done in 217ms
+bundle: owner-approved Voice Pack publisher pin unavailable; installs fail closed
+  Sanitized bundle: replaced new Function patterns for socket.dev compliance
+  Sanitized better-sqlite3 package metadata for VSIX packaging
+bundle: emitted browser-ESM education/lessons.js → dist/education-browser/
+bundle: emitted browser-ESM education/lessonTriggers.js → dist/education-browser/
+
+  dist\acp-proxy.js  1.2mb
+
+Done in 53ms
+bundle: emitted self-contained ACP enforce-proxy → dist/acp-proxy.js
+  Bundled 0 skill(s), skipped 0, 0 error(s)
+
+> mythologiq-failsafe@6.0.13 package:voice-pack
+> node ./scripts/package-voice-pack.cjs
+
+[package-voice-pack] wrote FailSafe\extension\dist\failsafe-voice-pack-6.0.13.tar.gz
+[package-voice-pack] files: 6
+rc=0

@@ -21,8 +21,10 @@
 
 import { spawn } from 'child_process';
 import { trustedGitPath } from '../shared/git/trustedGit';
-import { parseRepoSlug } from '../integrations/github-checks/github-checks-map';
-import { createPullRequest, type GitHubPostFn } from '../integrations/github-checks/github-checks-client';
+import type { GitHubPostFn } from '../integrations/github-checks/github-checks-client';
+import { preConsentGitOptions, type ApprovedFile } from './governedCommitSelection';
+import { prepareCommit } from './governedCommitStaging';
+import { publishApprovedCommit, type PublicationScope } from './governedCommitPublication';
 
 export type GitRunner = (args: string[], cwd: string) => Promise<{ code: number; stdout: string; stderr: string }>;
 
@@ -35,6 +37,10 @@ export interface GovernedCommitRequest {
   base: string;     // PR base, e.g. "main"
   prTitle: string;
   prBody: string;
+  /** Operator-approved exact file/blob snapshot when directory consent was expanded. */
+  approvedFiles?: ApprovedFile[];
+  /** #723: the exact publication the operator approved; without it (and approvedFiles) nothing is pushed. */
+  approvedPublication?: PublicationScope;
 }
 
 export interface GovernedCommitDeps {
@@ -61,24 +67,7 @@ export interface GovernedCommitResult {
   warning?: string;
 }
 
-function compareUrl(remoteUrl: string, base: string, head: string): string | undefined {
-  const slug = parseRepoSlug(remoteUrl);
-  if (!slug) return undefined;
-  return `https://github.com/${slug.owner}/${slug.repo}/compare/${base}...${head}`;
-}
-
-/**
- * Strip http(s) userinfo (`https://user:pw@host` → `https://***@host`). `git remote
- * get-url` returns userinfo verbatim, and whether git redacts it in error text is
- * version-dependent — so redact at our own boundary rather than trusting the caller's
- * git. ssh URLs are left alone: `git@host` is a username, not a credential.
- */
-export function redactUrlCredentials(text: string): string {
-  // Greedy to the LAST `@` before the path/whitespace (#349): curl/git parse
-  // userinfo to the last `@`, so a raw `@` inside a password must not leave a
-  // tail exposed. Path `@` stays safe — `/` remains excluded from the run.
-  return text.replace(/(https?:\/\/)[^/\s]+@/gi, '$1***@');
-}
+export { redactUrlCredentials } from './governedCommitPublication';
 
 export async function commitPushOpenPr(
   req: GovernedCommitRequest,
@@ -90,14 +79,10 @@ export async function commitPushOpenPr(
   const isRepo = await git(['rev-parse', '--is-inside-work-tree'], cwd);
   if (isRepo.code !== 0 || isRepo.stdout.trim() !== 'true') return { step: 'not-a-repo' };
 
-  const status = await git(['status', '--porcelain', '--', ...req.paths], cwd);
-  if (status.code === 0 && status.stdout.trim() === '') return { step: 'noop' };
+  const prepared = await prepareCommit(git, cwd, req);
+  if ('step' in prepared) return prepared;
+  const { prefix } = prepared;
 
-  // Create the branch (fall back to switching to it if it already exists).
-  const branched = await git(['checkout', '-b', req.branch], cwd);
-  if (branched.code !== 0) await git(['checkout', req.branch], cwd);
-
-  await git(['add', '-A', '--', ...req.paths], cwd);
   const before = await readBeforeCommit(git, cwd);
   const committed = await git(['commit', '--cleanup=verbatim', '-m', req.message], cwd);
   if (committed.code !== 0) {
@@ -106,37 +91,10 @@ export async function commitPushOpenPr(
   const head = await git(['rev-parse', '--short', 'HEAD'], cwd);
   const commit = head.stdout.trim();
   const bound = await bindCommit(git, cwd, req, before);
-  const withBinding = <T extends GovernedCommitResult>(r: T): T => ('sha' in bound
-    ? { ...r, commitSha: bound.sha }
-    : { ...r, warning: [r.warning, `commit not bound to this run (${bound.reason}); it is not offered for linking`].filter(Boolean).join('\n') });
-
-  const remote = await git(['remote', 'get-url', 'origin'], cwd);
-  if (remote.code !== 0 || !remote.stdout.trim()) {
-    return withBinding({ step: 'committed', branch: req.branch, commit, warning: 'no `origin` remote — committed locally only' });
-  }
-  const remoteUrl = remote.stdout.trim();
-  // Redacted copy for anything that leaves this function; `remoteUrl` itself stays
-  // intact for slug parsing and the PR call.
-  const safeRemoteUrl = redactUrlCredentials(remoteUrl);
-
-  const pushed = await git(['push', '-u', 'origin', req.branch], cwd);
-  if (pushed.code !== 0) {
-    return withBinding({ step: 'committed', branch: req.branch, commit, remoteUrl: safeRemoteUrl, warning: `push failed: ${redactUrlCredentials(pushed.stderr.trim())}` });
-  }
-
-  const cmp = compareUrl(remoteUrl, req.base, req.branch);
-  if (!deps.post || !deps.token || !deps.token.trim()) {
-    return withBinding({ step: 'pushed', branch: req.branch, commit, remoteUrl: safeRemoteUrl, compareUrl: cmp, warning: 'no GitHub token — branch pushed; open the PR manually' });
-  }
-
-  const pr = await createPullRequest(
-    { token: deps.token, apiBaseUrl: deps.apiBaseUrl, remoteUrl, head: req.branch, base: req.base, title: req.prTitle, body: req.prBody },
-    deps.post,
-  );
-  if (pr.ok && pr.url) {
-    return withBinding({ step: 'pr', branch: req.branch, commit, remoteUrl: safeRemoteUrl, prUrl: pr.url, compareUrl: cmp });
-  }
-  return withBinding({ step: 'pushed', branch: req.branch, commit, remoteUrl: safeRemoteUrl, compareUrl: cmp, warning: pr.error || 'PR not created — open it manually' });
+  if (!('sha' in bound)) return { step: 'committed', branch: req.branch, commit, warning:
+    `commit not bound to this run (${bound.reason}); no push or PR attempted` };
+  // #723: publication is decided by the approved scope alone (LD1-LD6, LD10).
+  return publishApprovedCommit({ git, cwd, req, deps, sha: bound.sha, commit, prefix });
 }
 
 /** A full object name: SHA-1 (40 hex) or SHA-256 (64 hex). */
@@ -149,14 +107,20 @@ interface BeforeCommit {
   tree: string | undefined;
 }
 
+/** HEAD's full name; null for an unborn branch (a silent exit 1); undefined when git could not read it. */
+export function headBeforeCommit(pre: { code: number; stderr: string }, preName: string): string | null | undefined {
+  if (pre.code === 0 && FULL_NAME.test(preName)) return preName;
+  if (pre.code === 1 && !preName && !pre.stderr.trim()) return null;
+  return undefined;
+}
+
 /** #532 (plan-532c LD7a): HEAD (or unborn) and the index tree, read after staging and before the commit. */
 async function readBeforeCommit(git: GitRunner, cwd: string): Promise<BeforeCommit> {
   const pre = await git(['rev-parse', '--verify', '--quiet', 'HEAD'], cwd);
   const preName = pre.stdout.trim();
   // `--verify --quiet` exits 1 with no output on an unborn branch; a runner that could not start git
   // also answers code 1, but with an error message, so only a silent exit 1 is unborn.
-  const unborn = pre.code === 1 && !preName && !pre.stderr.trim();
-  const head = pre.code === 0 && FULL_NAME.test(preName) ? preName : unborn ? null : undefined;
+  const head = headBeforeCommit(pre, preName);
   const tree = await git(['write-tree'], cwd);
   const treeName = tree.stdout.trim();
   return { head, tree: tree.code === 0 && FULL_NAME.test(treeName) ? treeName : undefined };
@@ -200,10 +164,31 @@ export const defaultGitRunner: GitRunner = (args, cwd) =>
     child.on('close', (code) => resolve({ code: code ?? 1, stdout, stderr }));
   });
 
-/** Parse `git status --porcelain` → the set of changed paths (strips status flags + rename arrows + quotes). */
+/**
+ * Changed paths inside the workspace, relative to it, for the before/after diff
+ * that precedes the governed-commit offer. This runs before consent, so it uses
+ * the pre-consent options (no fsmonitor hook, no filter, no index write), NUL
+ * framing (no octal-quoted names) and a `.` pathspec, and strips the repository
+ * prefix so a nested workspace never names a same-named file elsewhere.
+ * Submodules are not inspected. Any failure yields [] (no offer).
+ */
 export async function statusPaths(git: GitRunner, cwd: string): Promise<string[]> {
-  const res = await git(['status', '--porcelain'], cwd);
-  if (res.code !== 0) return [];
-  return res.stdout.split(/\r?\n/).map((l) => l.replace(/\r$/, '')).filter((l) => l.trim().length > 0)
-    .map((l) => l.slice(3).replace(/^.*\s->\s/, '').replace(/^"|"$/g, '').trim());
+  const guard = await preConsentGitOptions(git, cwd);
+  if (!guard) return [];
+  const scope = await git([...guard, 'rev-parse', '--show-prefix'], cwd);
+  if (scope.code !== 0) return [];
+  const prefix = scope.stdout.replace(/\r?\n$/, '');
+  const res = await git([...guard, 'status', '--porcelain=v1', '-z', '--ignore-submodules=all', '--', '.'], cwd);
+  if (res.code !== 0 || res.stdout.length > 256 * 1024 ||
+    (res.stdout.length > 0 && !res.stdout.endsWith('\0'))) return [];
+  const records = res.stdout ? res.stdout.slice(0, -1).split('\0') : [];
+  const paths: string[] = [];
+  for (let i = 0; i < records.length; i++) {
+    const state = records[i].slice(0, 2);
+    const name = records[i].slice(3);
+    // In -z porcelain v1 a rename or copy is followed by its source path.
+    if (state.includes('R') || state.includes('C')) i++;
+    if (name.length > prefix.length && name.startsWith(prefix)) paths.push(name.slice(prefix.length));
+  }
+  return paths;
 }

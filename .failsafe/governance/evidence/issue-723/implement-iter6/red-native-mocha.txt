@@ -1,0 +1,111 @@
+# step 1 (red), native win32, git 2.55.0.windows.3, governedCommitSelection.ts byte-equal to d7877bbc (git diff --quiet -- src/extension/ true)
+# cwd <work>/FailSafe/extension: npm run compile && npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitManifestMode.realGit.test.js out/test/extension/governedCommitPublication.flow.realGit.test.js
+# exit 5
+
+
+  #723 approved mode before consent (real Git)
+    1) M1: with core.filemode false the cached-mode lookup runs under the guard and no fsmonitor hook runs
+    ✔ M2: with core.filemode false a content edit of a tracked executable is approved and committed as 100755 (960ms)
+    2) M3: an unverifiable core.filemode refuses before any file is hashed; a real invalid value refuses earlier
+    3) M4: with core.filemode true or unset the approved mode is the committed mode (100644 on Windows)
+
+  #723 governed commit publication through the flow (real Git)
+    ✔ F1: the prompt names what leaves the machine; Yes publishes the bound commit and opens the PR (1530ms)
+    4) F2: every Git command before consent is on the allowlist; No leaves the remote unchanged
+    ✔ F3: local history not on the base refuses publication; Yes commits locally only (845ms)
+    ✔ F4: a missing tracking ref refuses publication without fetching; the commit stays local (896ms)
+    ✔ F5: an existing local branch refuses publication and then refuses at checkout (508ms)
+    ✔ F6: a direct caller without a scope, or with a forged base, commits locally and pushes nothing (1258ms)
+    ✔ F7: the original leak through commitPushOpenPr commits locally and names the parent (953ms)
+    5) F8: the allowlist rejects program-running options and accepts the recorded F2 log
+
+
+  7 passing (12s)
+  5 failing
+
+  1) #723 approved mode before consent (real Git)
+       M1: with core.filemode false the cached-mode lookup runs under the guard and no fsmonitor hook runs:
+
+      AssertionError [ERR_ASSERTION]: the pre-consent snapshot ran the configured fsmonitor hook
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\extension\governedCommitManifestMode.realGit.test.js:103:25)
+
+  2) #723 approved mode before consent (real Git)
+       M3: an unverifiable core.filemode refuses before any file is hashed; a real invalid value refuses earlier:
+
+      AssertionError [ERR_ASSERTION]: 128: {"ok":true,"selection":{"files":[{"path":"a.txt","state":" M","blob":"6b6523f83d3cab1b1499f671266c2b13523feb74","mode":"100644"}]}}
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\extension\governedCommitManifestMode.realGit.test.js:132:29)
+
+  3) #723 approved mode before consent (real Git)
+       M4: with core.filemode true or unset the approved mode is the committed mode (100644 on Windows):
+
+      AssertionError [ERR_ASSERTION]: true: {"step":"noop","branch":"fix/organize-20261203120000","warning":"staged executable mode differs from approved file; no commit, push or PR attempted (inspect index)"}
++ actual - expected
+
++ 'noop'
+- 'committed'
+
+      + expected - actual
+
+      -noop
+      +committed
+      
+      at Context.<anonymous> (out\test\extension\governedCommitManifestMode.realGit.test.js:156:29)
+
+  4) #723 governed commit publication through the flow (real Git)
+       F2: every Git command before consent is on the allowlist; No leaves the remote unchanged:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'ls-files --stage -z -- :(literal)a.md'
++ ]
+- []
+
+      + expected - actual
+
+      -[
+      -  "ls-files --stage -z -- :(literal)a.md"
+      -]
+      +[]
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.flow.realGit.test.js:89:25)
+
+  5) #723 governed commit publication through the flow (real Git)
+       F8: the allowlist rejects program-running options and accepts the recorded F2 log:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'ls-files --stage -z -- :(literal)a.md'
++ ]
+- []
+
+      + expected - actual
+
+      -[
+      -  "ls-files --stage -z -- :(literal)a.md"
+      -]
+      +[]
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.flow.realGit.test.js:186:25)
+
+
+

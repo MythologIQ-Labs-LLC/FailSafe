@@ -1,0 +1,30 @@
+# Green run, plan-723 iteration 4 Phase 4 (after the LD14 source edit)
+# git version: git version 2.55.0.windows.3
+# cwd: <work>/FailSafe/extension; npm run compile, then:
+# npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitDiscovery.test.js out/test/extension/governedCommitPublication.flow.realGit.test.js
+# exit code: 0
+
+
+  #719 D1-D5 pre-consent discovery, real Git
+    ✔ D1: change discovery runs no fsmonitor hook, clean filter or process filter, and never rewrites the index (666ms)
+    ✔ D1: the directory manifest snapshot runs no filter and never rewrites the index (533ms)
+    ✔ D2: a non-ASCII top-level filename is reported unquoted and committed after approval (1508ms)
+    ✔ D3: a nested workspace reports workspace-relative paths and commits its own new file (1630ms)
+    ✔ D4: an action change outside a nested workspace never commits the operator's same-named file (453ms)
+    ✔ D5: a file-only selection still shows the exact files before consent (1562ms)
+    ✔ D6: a directory containing a submodule lists only its own new file and runs no submodule filter (2321ms)
+    ✔ D7: selecting the submodule refuses before the prompt; its parent directory offers only the new file (2541ms)
+
+  #723 governed commit publication through the flow (real Git)
+    ✔ F1: the prompt names what leaves the machine; Yes publishes the bound commit and opens the PR (1656ms)
+    ✔ F2: every Git command before consent is on the allowlist; No leaves the remote unchanged (400ms)
+    ✔ F3: local history not on the base refuses publication; Yes commits locally only (1110ms)
+    ✔ F4: a missing tracking ref refuses publication without fetching; the commit stays local (960ms)
+    ✔ F5: an existing local branch refuses publication and then refuses at checkout (707ms)
+    ✔ F6: a direct caller without a scope, or with a forged base, commits locally and pushes nothing (1632ms)
+    ✔ F7: the original leak through commitPushOpenPr commits locally and names the parent (1020ms)
+    ✔ F8: the allowlist rejects program-running options and accepts the recorded F2 log (350ms)
+
+
+  16 passing (26s)
+

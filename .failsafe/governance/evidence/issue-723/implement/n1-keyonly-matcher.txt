@@ -1,0 +1,10 @@
+N1 (audit iter3): plan:249 claims F8 is red against the iteration-2 key-only matcher accepting (a), (b) and (d).
+Not copied. Demonstrated with a scratch key-only matcher (strips -c <key>=<any value> when the key is core.fsmonitor or filter.<any>.{clean,process,required}), run against the shipped PRE_CONSENT_PREFIXES.
+Observed: the key-only matcher accepts (a), (b), (c) and rejects (d), (e); so F8 is red against it (three of five assertions fail). The plan's '(a), (b) and (d)' is wrong for (c)/(d); the auditor's '(a), (b), (c), not (d)' is confirmed.
+The shipped matcher rejects all five.
+
+case (a): key-only matcher ACCEPTS; shipped matcher REJECTS
+case (b): key-only matcher ACCEPTS; shipped matcher REJECTS
+case (c): key-only matcher ACCEPTS; shipped matcher REJECTS
+case (d): key-only matcher REJECTS; shipped matcher REJECTS
+case (e): key-only matcher REJECTS; shipped matcher REJECTS

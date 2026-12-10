@@ -1,0 +1,235 @@
+
+
+  #723 publication guard (real Git): leak, ancestry, paths, create-only, tags
+    ✔ selector: the guard under test matches this run mode
+    1) L0: the old branch push leaks an unpublished ancestor; the guard names the parent
+    2) G1: an unpublished ancestor refuses; no remote branch is created
+    3) G2: a single-parent commit on the base with an extra path refuses
+    4) G3: a moved local branch tip is not published; the approved SHA is
+    5) G4: an existing remote branch refuses; the remote branch is unchanged
+    6) G5: a branch created on the remote after the check makes the push refuse
+    7) G6: a remote base that moved after scope creation refuses
+    8) G7: base or branch drift after the push refuses the post-push check
+    9) G8: push.followTags and an annotated tag publish the SHA and no tag
+
+  #723 publication guard (real Git): scope, approvals, destination, ref names
+    ✔ selector: the guard under test matches this run mode
+    ✔ G9: a nested workspace maps a.md to docs/a.md and publishes exactly that path (2366ms)
+    10) G10: duplicate, empty and absent approved paths each refuse
+    11) G11: a replacement ref whose parent is the base does not hide the real parent
+    ✔ G12: remote.origin.mirror fails closed; nothing is published (908ms)
+    12) G13: a remote branch already at the approved SHA is refused before push and never overwritten
+    ✔ G14: a clean single-parent commit on the remote base is published by SHA (1049ms)
+    13) G15: a push URL changed after scope creation refuses before any ls-remote or push
+    14) G16: decoy refs ending in the requested names never count as the base or the branch
+
+
+  5 passing (38s)
+  14 failing
+
+  1) #723 publication guard (real Git): leak, ancestry, paths, create-only, tags
+       L0: the old branch push leaks an unpublished ancestor; the guard names the parent:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.guard.realGit.test.js:32:25)
+
+  2) #723 publication guard (real Git): leak, ancestry, paths, create-only, tags
+       G1: an unpublished ancestor refuses; no remote branch is created:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.guard.realGit.test.js:43:25)
+
+  3) #723 publication guard (real Git): leak, ancestry, paths, create-only, tags
+       G2: a single-parent commit on the base with an extra path refuses:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.guard.realGit.test.js:52:25)
+
+  4) #723 publication guard (real Git): leak, ancestry, paths, create-only, tags
+       G3: a moved local branch tip is not published; the approved SHA is:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '2283a473fa18983030e732c4780b38e6b756080b'
+- '7f48d8a79f810dbd67831584a6592f941de22658'
+
+      + expected - actual
+
+      -2283a473fa18983030e732c4780b38e6b756080b
+      +7f48d8a79f810dbd67831584a6592f941de22658
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.guard.realGit.test.js:61:25)
+
+  5) #723 publication guard (real Git): leak, ancestry, paths, create-only, tags
+       G4: an existing remote branch refuses; the remote branch is unchanged:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.guard.realGit.test.js:71:25)
+
+  6) #723 publication guard (real Git): leak, ancestry, paths, create-only, tags
+       G5: a branch created on the remote after the check makes the push refuse:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.guard.realGit.test.js:81:25)
+
+  7) #723 publication guard (real Git): leak, ancestry, paths, create-only, tags
+       G6: a remote base that moved after scope creation refuses:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.guard.realGit.test.js:88:25)
+
+  8) #723 publication guard (real Git): leak, ancestry, paths, create-only, tags
+       G7: base or branch drift after the push refuses the post-push check:
+
+      AssertionError [ERR_ASSERTION]: branch moved
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.guard.realGit.test.js:96:25)
+
+  9) #723 publication guard (real Git): leak, ancestry, paths, create-only, tags
+       G8: push.followTags and an annotated tag publish the SHA and no tag:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'refs/tags/v-local'
++ ]
+- []
+
+      + expected - actual
+
+      -[
+      -  "refs/tags/v-local"
+      -]
+      +[]
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.guard.realGit.test.js:109:25)
+
+  10) #723 publication guard (real Git): scope, approvals, destination, ref names
+       G10: duplicate, empty and absent approved paths each refuse:
+
+      AssertionError [ERR_ASSERTION]: ["approved.txt","approved.txt"]
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.remote.realGit.test.js:77:29)
+
+  11) #723 publication guard (real Git): scope, approvals, destination, ref names
+       G11: a replacement ref whose parent is the base does not hide the real parent:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.remote.realGit.test.js:88:25)
+
+  12) #723 publication guard (real Git): scope, approvals, destination, ref names
+       G13: a remote branch already at the approved SHA is refused before push and never overwritten:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.remote.realGit.test.js:104:25)
+
+  13) #723 publication guard (real Git): scope, approvals, destination, ref names
+       G15: a push URL changed after scope creation refuses before any ls-remote or push:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.remote.realGit.test.js:129:25)
+
+  14) #723 publication guard (real Git): scope, approvals, destination, ref names
+       G16: decoy refs ending in the requested names never count as the base or the branch:
+
+      AssertionError [ERR_ASSERTION]: (a) no exact base
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\extension\governedCommitPublication.remote.realGit.test.js:139:25)
+
+
+

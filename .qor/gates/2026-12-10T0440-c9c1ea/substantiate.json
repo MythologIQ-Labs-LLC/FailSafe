@@ -1,0 +1,53 @@
+{
+  "phase": "substantiate",
+  "session_id": "2026-12-10T0440-c9c1ea",
+  "ts": "2026-12-10T06:18:31Z",
+  "verdict": "PASS",
+  "sealed": true,
+  "merkle_seal": "476819a78af0d27d7f2a5d02cc962415fa2761095f420636629cdcde220c8356",
+  "content_hash": "4262cc8e595e407ba919558dd8fcab6891d4c982d4ccb0589463b8ef6ac42a93",
+  "previous_hash": "04b091469cf5dd4ac5dba6f458be8a1d39dc08ffad0f049f516f1f42c7d837f4",
+  "ledger_entry": 1185,
+  "reality_check": {
+    "missing": [],
+    "unplanned": [],
+    "matches": 4
+  },
+  "intent_lock_state": "verified",
+  "boundary_scope": "structural",
+  "report_path": ".failsafe/governance/evidence/issue-723/SEAL-iter10.md",
+  "report_content_hash": "4262cc8e595e407ba919558dd8fcab6891d4c982d4ccb0589463b8ef6ac42a93",
+  "source_revision": "56c08c8da8ba153c72676eb630909f32607c5f64",
+  "audited_source_revision": "2df3e8fc",
+  "plan_sha256": "d42f08c02c4a0e7eca21616d81d698ad2c6cac4a5b7e688a58b85efda0be489e",
+  "equivalence": "E1 blobs 32c8deaf/bf62daf5 pass; E2a/E2b/E2c pass (pinned diff ef2edcef); E3 self-test 8/8",
+  "razor": "governedCommit.ts 188 (main 209); commitPushOpenPr 27, nesting 1; governedCommitStaging.ts 189, longest 35, nesting <=2",
+  "disclosures": [
+    "pre-existing nested ternary governedCommit.ts:117 (on main since #532; outside Phase 7, bound by E1)"
+  ],
+  "excluded_candidates": [
+    "d5dccdf4 (create-only receipt; separate candidate, exclusion is not rejection, implementation or resolution; O4)"
+  ],
+  "human_oversight_note": "override authorized by the repository owner for this gate (OWNER-OVERRIDE-AUTHORIZATION-2.md, received 2026-12-10T05:32:30Z; #723 iteration-10 substantiation); independent AI adversarial Judge review (PASS #1185); no human reviewed this gate; not a standing policy",
+  "owner_authorization": {
+    "path": ".failsafe/governance/evidence/issue-723/OWNER-OVERRIDE-AUTHORIZATION-2.md",
+    "sha256": "98c0296ed8fa3bf2c8078f5d619c2fc955685ee76d62acf10164f568f210dfc0"
+  },
+  "pending": [
+    "O1",
+    "O2",
+    "O3",
+    "O4",
+    "re-chain of branch-local entries",
+    "M5 native POSIX run (exact-head Linux CI)",
+    "Codex P1 4794400635 thread not resolved by this seal"
+  ],
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "override",
+    "ts": "2026-12-10T06:18:31Z"
+  }
+}

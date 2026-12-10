@@ -9,21 +9,19 @@
 // outside HEAD's 50 most recent and an already-linked commit never open the dialog. After HEAD
 // moves on, the edge still names FailSafe's commit.
 
+
 import { strict as assert } from 'assert';
 import * as fs from 'fs';
 import * as path from 'path';
 import { spawnSync } from 'child_process';
 import { defaultGitRunner, type GitRunner } from '../../extension/governedCommit';
-import { runGovernedCommitFlow, type GovernedFlowDeps } from '../../extension/governedCommitFlow';
-import { governedCommitLinker, offerCommittedUnderLink } from '../../extension/governedCommitLink';
-import { DELIVERY_LINK_TITLES, type OperatorActionRequest, type OperatorConfirmation } from '../../extension/operatorConfirmation';
+import { governedCommitLinker } from '../../extension/governedCommitLink';
+import { runGovernedCommitFlow } from '../../extension/governedCommitFlow';
+import { DELIVERY_LINK_TITLES } from '../../extension/operatorConfirmation';
 import type { IntentService } from '../../governance/IntentService';
 import type { DeliveryContext } from '../../governance/delivery/deliveryService';
-import {
-  commitAll, deliveryWorkspace, git, importedIntent, intentService, type DeliveryWorkspace,
-} from '../governance/delivery/deliveryFixtures';
-
-interface Run { sha: string | undefined; warning: string | undefined; step: string }
+import { commitAll, git, importedIntent, type DeliveryWorkspace } from '../governance/delivery/deliveryFixtures';
+import { linkHelpers, linkWorkspace } from '../shared/governedCommitLinkFixture';
 
 suite('#532 governed commit link (B286)', () => {
   let ws: DeliveryWorkspace;
@@ -31,42 +29,11 @@ suite('#532 governed commit link (B286)', () => {
   let ctx: DeliveryContext;
 
   setup(() => {
-    ws = deliveryWorkspace('failsafe-governed-link-');
-    // The production runner honours repository config: give the temp repo an identity, no signing and no hooks.
-    const hooks = path.join(ws.root, '.failsafe', 'no-hooks');
-    fs.mkdirSync(hooks, { recursive: true });
-    git(ws.root, 'config', 'user.name', 'FailSafe-Test');
-    git(ws.root, 'config', 'user.email', 'test@failsafe.invalid');
-    git(ws.root, 'config', 'commit.gpgsign', 'false');
-    git(ws.root, 'config', 'core.hooksPath', hooks);
-    service = intentService(ws.root);
-    ctx = { workspaceRoot: ws.root, intents: service, ledger: null };
+    ({ ws, service, ctx } = linkWorkspace());
   });
   teardown(() => ws.cleanup());
 
-  const historyLines = (): string[] => {
-    const f = path.join(ws.root, '.failsafe', 'manifest', 'intent_history.jsonl');
-    return fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim().split('\n').filter(Boolean) : [];
-  };
-  function confirmer(result: OperatorConfirmation) {
-    const shown: OperatorActionRequest[] = [];
-    return { shown, confirm: async (r: OperatorActionRequest) => { shown.push(r); return result; } };
-  }
-
-  /** A governed commit of `docs/new.md` through the production runner (optionally wrapped). */
-  async function governedCommit(wrap?: (inner: GitRunner) => GitRunner, linkCommit?: GovernedFlowDeps["linkCommit"]): Promise<Run> {
-    fs.writeFileSync(path.join(ws.root, 'docs', 'new.md'), '# New\n');
-    const deps: GovernedFlowDeps = {
-      workspaceRoot: ws.root, git: wrap ? wrap(defaultGitRunner) : defaultGitRunner, confirm: async () => true,
-      recordDeclined: async () => {}, now: () => '2026-10-19T12:00:00.000Z', linkCommit,
-    };
-    const r = await runGovernedCommitFlow('organize', ['docs/new.md'], ['Add docs/new.md'], deps) as
-      { step: string; commitSha?: string; warning?: string };
-    return { sha: r.commitSha, warning: r.warning, step: r.step };
-  }
-
-  const offer = (sha: string | undefined, confirm: ReturnType<typeof confirmer>['confirm'] | undefined, paths = ['docs/new.md']) =>
-    offerCommittedUnderLink(ctx, confirm, { commitSha: sha, action: 'organize', requestedPaths: paths });
+  const { historyLines, confirmer, governedCommit, offer } = linkHelpers(() => ({ ws, service, ctx }));
 
   test('approved: one LINKED entry naming the commit, tree, branch, via governed-commit and the action; the dialog shows them', async () => {
     const intent = await importedIntent(service);
@@ -96,19 +63,6 @@ suite('#532 governed commit link (B286)', () => {
       assert.ok(c.shown[0].detail.includes(want), `dialog shows ${want}:\n${c.shown[0].detail}`);
     }
     assert.doesNotMatch(c.shown[0].detail, /already staged/);
-  });
-
-  test('a file staged before the run is included in the commit and the dialog says so', async () => {
-    await importedIntent(service);
-    fs.mkdirSync(path.join(ws.root, 'notes'), { recursive: true });
-    fs.writeFileSync(path.join(ws.root, 'notes', 'extra.txt'), 'staged earlier\n');
-    git(ws.root, 'add', '--', 'notes/extra.txt');
-    const run = await governedCommit();
-    assert.ok(run.sha, JSON.stringify(run));
-    const c = confirmer('approved');
-    assert.equal((await offer(run.sha, c.confirm)).outcome, 'linked');
-    assert.match(c.shown[0].detail, /Files in this commit: 2; within the paths FailSafe staged: 1/);
-    assert.match(c.shown[0].detail, /1 file\(s\) outside those paths were already staged before FailSafe committed and are included/);
   });
 
   test('a directory path counts the files under it as staged by FailSafe', async () => {

@@ -14,6 +14,7 @@
 
 import { apiBaseFor, githubAuthHeaders } from './github-host-affinity';
 import type { CheckConclusion, CheckRunPayload } from './github-checks-map';
+import { fetchIssueWindow, withTruncationDisclosure } from './pr-linkage-issues';
 
 /** The nine documented GitHub closing keywords (case-insensitive). */
 export const CLOSE_KEYWORDS = [
@@ -126,10 +127,14 @@ export function auditPrLinkage(input: LinkageAuditInput): LinkageAuditResult {
     }
   }
 
-  const hasFail = findings.some((f) => f.severity === 'fail');
-  const hasWarn = findings.some((f) => f.severity === 'warn');
-  const conclusion: CheckConclusion = hasFail ? 'failure' : hasWarn ? 'neutral' : 'success';
-  return { findings, conclusion };
+  return { findings, conclusion: linkageConclusion(findings) };
+}
+
+/** Any fail finding fails the check; otherwise any warn makes it neutral; none is success. */
+export function linkageConclusion(findings: LinkageFinding[]): CheckConclusion {
+  if (findings.some((f) => f.severity === 'fail')) return 'failure';
+  if (findings.some((f) => f.severity === 'warn')) return 'neutral';
+  return 'success';
 }
 
 const TITLE: Record<CheckConclusion, string> = {
@@ -209,51 +214,17 @@ export async function runLinkageAudit(opts: LinkageRunOptions): Promise<LinkageR
   try {
     const prRes = await get(`${base}/pulls/${opts.prNumber}`);
     if (failed(prRes.status)) return { ok: false, error: `GitHub PR fetch failed (HTTP ${prRes.status}).` };
-    const body = (JSON.parse(prRes.body || '{}') as { body?: string }).body ?? '';
-
-    // #241 Tranche C D-3 (FX914): paginate the issue set (per_page=100
-    // returned only page 1, producing FALSE 'already closed' findings for
-    // open issues past it). Capped at 10 pages; a full final page appends a
-    // truncation disclosure instead of silently asserting completeness.
-    //
-    // #241 F-7: fetch state=all (not just open) so `knownIssues` can be
-    // populated. Without it, `auditPrLinkage`'s fail-severity "closes a
-    // nonexistent issue" branch is unreachable — a closing reference to an
-    // issue number that never existed fell through to the same warn path as
-    // "already closed", understating severity and misstating the reason.
-    const openIssues: number[] = [];
-    const knownIssues: number[] = [];
-    // #374: keep the PR numbers the filter removes — a close-reference to a
-    // PR deserves an accurate detail, not "does not exist".
-    const knownPrs: number[] = [];
-    let truncated = false;
-    for (let page = 1; page <= 10; page++) {
-      const issRes = await get(`${base}/issues?state=all&per_page=100&page=${page}`);
-      if (failed(issRes.status)) return { ok: false, error: `GitHub issue fetch failed (HTTP ${issRes.status}).` };
-      const issues = JSON.parse(issRes.body || '[]') as Array<{ number: number; state?: string; pull_request?: unknown }>;
-      const realIssues = issues.filter((i) => !i.pull_request);
-      openIssues.push(...realIssues.filter((i) => i.state === 'open').map((i) => i.number));
-      knownIssues.push(...realIssues.map((i) => i.number));
-      knownPrs.push(...issues.filter((i) => i.pull_request).map((i) => i.number));
-      if (issues.length < 100) break;
-      if (page === 10) truncated = true;
+    const pr = JSON.parse(prRes.body || '{}') as { body?: string; head?: { sha?: string } };
+    if (typeof pr.head?.sha !== 'string' || pr.head.sha !== opts.headSha) {
+      return { ok: false, error: 'GitHub PR head does not match the authorized local HEAD' };
     }
+    const body = typeof pr.body === 'string' ? pr.body : '';
 
+    const issueWindow = await fetchIssueWindow(get, base, failed);
+    if (!issueWindow.ok) return { ok: false, error: issueWindow.error };
+    const { openIssues, knownIssues, knownPrs, truncated } = issueWindow;
     const result = auditPrLinkage({ body, openIssues, knownIssues, knownPrs, truncated, selfPr: opts.prNumber });
-    // #241C (FX914): a full 10th page means the issue set was truncated —
-    // DISCLOSE it in the findings instead of publishing false completeness.
-    const findings = truncated
-      ? [
-          ...result.findings,
-          {
-            kind: 'truncated-issue-list' as const,
-            issue: 0,
-            severity: 'warn' as const,
-            detail:
-              'Issue+PR set exceeds the 10-page fetch window (1000 items; PRs count toward it) — staleness/existence checks may be incomplete; unverifiable references are reported as warns, not fails.',
-          },
-        ]
-      : result.findings;
+    const findings = withTruncationDisclosure(result.findings, truncated);
     return { ok: true, conclusion: result.conclusion, findings, audit: { conclusion: result.conclusion, findings } };
   } catch {
     // Never surface raw error text (could echo a header/token); keep it generic.

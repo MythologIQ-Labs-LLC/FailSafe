@@ -1,0 +1,50 @@
+- Resolving version...
+✔ Validated version: 1.122.1
+✔ Found existing install in FailSafe\extension\.vscode-test\vscode-win32-x64-archive-1.122.1
+(node:19848) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[main 2026-12-10T20:49:19.109Z] StorageMainService: creating application shared storage
+[main 2026-12-10T20:49:19.147Z] [shared storage] Creating shared storage database at ':memory:' (wasCreated: true)
+[main 2026-12-10T20:49:19.147Z] [shared storage] Initializing fallback application storage (path: in-memory)
+[main 2026-12-10T20:49:19.151Z] Error: Error mutex already exists
+    at xs.installMutex (file:///FailSafe/extension/.vscode-test/vscode-win32-x64-archive-1.122.1/8761a5560c/resources/app/out/main.js:529:25857)
+[main 2026-12-10T20:49:19.165Z] [shared storage] Fallback application storage initialized with 3 items
+[main 2026-12-10T20:49:19.166Z] update#setState disabled
+[main 2026-12-10T20:49:19.166Z] update#ctor - updates are disabled by the environment
+Started local extension host with pid 32984.
+Loading development extension at FailSafe\extension
+[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
+Settings Sync: Account status changed from uninitialized to unavailable
+[0m[0m
+[0m  integration capability conformance (#474)[0m
+[main 2026-12-10T20:49:21.664Z] updateWindowsJumpList#setJumpList unexpected result: error
+[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
+  [32m  ✔[0m[90m C1 every catalog adapter passes every claimed contract; 25 pairs are checked[0m[31m (5428ms)[0m
+  [32m  ✔[0m[90m C2 a claim the adapter does not honour, a claim with no harness, a non-idempotent ingest and an unclaimed harness each fail[0m
+[0m  integration status-evidence wiring in other lanes' handlers (#474 C4, source)[0m
+  [32m  ✔[0m[90m sentry-command.ts [after const outcome = await vscode.window.with]: the recorder call sits before the first return[0m
+  [32m  ✔[0m[90m sarif-command.ts [after const result = importSarifText(]: the recorder call sits before the first return[0m
+  [32m  ✔[0m[90m sarif-command.ts [after text = fs.readFileSync(file]: the recorder call sits before the first return[0m
+  [31m  1) github-checks-command.ts [after const result = await vscode.window.withP]: the recorder call sits before the first return[0m
+  [32m  ✔[0m[90m agent-observe-command.ts [after const r = runMcpPolicyScan(]: the recorder call sits before the first return[0m
+  [32m  ✔[0m[90m agent-cli-command.ts: the recorder call is the first statement of handleOutcome[0m
+  [32m  ✔[0m[90m the check fails when a call sits below an early return (self-test)[0m
+[92m [0m[32m 8 passing[0m[90m (5s)[0m
+[31m  1 failing[0m
+[0m  1) integration status-evidence wiring in other lanes' handlers (#474 C4, source)
+       github-checks-command.ts [after const result = await vscode.window.withP]: the recorder call sits before the first return:
+[0m[31m     AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ "recorder call not found after the anchor: recordIntegrationHealth('github-checks', ...healthFromGitHubPublish(result));"
+- undefined
+[0m[90m
+  	at Context.<anonymous> (FailSafe\extension\out\test\integrations\conformance\capability-conformance.test.js:115:29)
+  	at process.processImmediate (node:internal/timers:484:21)
+[0m
+census[default]: executed 1/621 (missing 620)
+1 test failed.
+[main 2026-12-10T20:49:26.452Z] Extension host with pid 32984 exited with code: 0, signal: unknown.
+Exit code:   1
+rc=1

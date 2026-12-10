@@ -1,0 +1,16 @@
+{
+ "number": 1183,
+ "title": "GATE TRIBUNAL - plan-723-publication-scope (iteration 10)",
+ "fields": {
+  "Timestamp": "2026-12-10T05:25:18Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-10T0440-c9c1ea`",
+  "Risk Grade": "L3",
+  "Verdict": "PASS",
+  "Target": "`.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 10, sha256 d42f08c02c4a0e7eca21616d81d698ad2c6cac4a5b7e688a58b85efda0be489e)",
+  "Report": "`.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter10.md` (copy at `.agent/staging/AUDIT_REPORT.md`)",
+  "Gate": "not written: the human_oversight value for this cycle is pending an owner decision; `.qor/gates/2026-12-10T0440-c9c1ea/audit.json` stays absent whatever the verdict"
+ },
+ "body": "Independent fresh-context Judge (solo; Option B required by audit_risk_score and satisfied by this independent review), judging iterations 8-10 together. Diff e7199ac5..2a4ced4f holds only the plan hunks, razor8-equivalence.py, plan-iter10-gate.py, entry-1182-spec.json, plan-iter3 gate and provenance, index and ledger records; LD1-LD18 and Phases 1-6 untouched. #1181 V1 closed: 3838517d writes 'unadmitted' in exactly two places (diff lines 16 and 28) and the plan's before strings match byte for byte; V2 closed: D2 names exactly the two label changes. Implement-path trial in a scratch worktree (removed): cherry-pick -x 87c18f73 clean, 3838517d conflicts in the FX885 row and one contract paragraph, resolved as stated; both label replacements hit once; grep -c unadmitted 0 on both files; word diff against 3838517d is only M1-M6 x2 and the two labels; FX1003 91/91; razor8-equivalence.py passes E1, E2a, E2b, E2c at the trial HEAD. #1181 V3 closed: script DIFF_SHA256 = plan E2c = ef2edcef; script sha256 aef6a9f6 = gate equivalence_script_sha256; --rev 87c18f73 pass; --self-test E1 8/8 and E2 8/8 (mutant targets unique in blob bf62daf5); default at HEAD reports E1 not applicable; --print-diff 66 diff lines plus the hash line. Judge mutants X1-X9: E1 fails 9/9, E2 fails 7/9 (regex, removed discriminator, reordered calls, type change, unmoved-region condition, trailing comment, return form); misses only whitespace inside a literal and a code line hidden behind a leading block comment, both caught by mandatory E1. Razor measured: main 209/58, ff607167 331/171 (nesting 4), after 87c18f73 188/27 (file nesting 2), staging 189, longest 35, nesting 2. Records: plan LF sha = plan.json = plan-iter3.json plan_sha256 = #1182 content d42f08c0; provenance ok; ai_provenance human_oversight absent; #1182 chain c93e162a recomputed from 0c459506; verify-ledger post-anchor clean. d5dccdf4 stays excluded, not rejected, implemented or resolved; not judged. Notes: N1 the listed difference kinds omit the readApprovedIndex call and its 'step' in index line in verifyManifest (hash is authoritative); N2 residual understates the two E2 blind spots; N3 commitPushOpenPr own nesting is 1 (plan cites file max 2); N4 npm test and full test:node not run by the Judge. Audit gate not written: human_oversight pending owner decision. Next: owner gate decision, then implement. No push or GitHub write."
+}

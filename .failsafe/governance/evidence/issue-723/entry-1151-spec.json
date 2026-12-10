@@ -1,0 +1,14 @@
+{
+ "number": 1151,
+ "title": "CORRECTION - #723 gate human-oversight attribution",
+ "fields": {
+  "Timestamp": "2026-12-10T00:37:23Z",
+  "Phase": "CORRECTION",
+  "Author": "Governor",
+  "Session": "`2026-12-09T2337-54a5f8`",
+  "Risk Grade": "L3",
+  "Report": "`.failsafe/governance/evidence/issue-723/OVERSIGHT-CORRECTION.md` (Content Hash = SHA256, LF-normalized)",
+  "Corrects": "gate files of session `2026-12-03T1651-b6fe26` that record human_oversight pass or veto (12 files)"
+ },
+ "body": "Administrative correction under owner direction (Option B, chat, 2026-12-09). The twelve #723 audit and substantiate gate files of session 2026-12-03T1651-b6fe26 recorded the AI Judge verdict in ai_provenance.human_oversight (pass or veto) because frozen qor-logic 0.176.1 refuses absent for those phases. Each was an independent fresh-context AI adversarial Judge review; no human reviewed any of them. The verdicts stand (GATE TRIBUNAL #1131 VETO, #1133 VETO, #1135 PASS, #1140 PASS, #1144 VETO, #1146 PASS; SUBSTANTIATE #1137 VETO; SESSION SEAL #1138, #1142, #1148); only the oversight attribution is superseded. The gate files, reports and ledger entries #1131-#1150 stay byte-identical; the record lists each file's value, Git blob and SHA-256. From here on audit and substantiate gates of this lane record override with a note: no human review, owner direction to proceed. Receipt candidate d5dccdf4 stays excluded; not rejected, implemented or resolved. Branch-local entry on work/723-execbit; its number collides with main and #701 and is re-chained after #701 merges. No code, test or plan change."
+}

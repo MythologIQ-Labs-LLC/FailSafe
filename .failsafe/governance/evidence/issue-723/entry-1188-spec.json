@@ -1,0 +1,16 @@
+{
+ "number": 1188,
+ "title": "GATE TRIBUNAL - plan-723-publication-scope (iteration 11)",
+ "fields": {
+  "Timestamp": "2026-12-10T08:51:51Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-10T0824-811214`",
+  "Risk Grade": "L3",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 11, sha256 3746d0b93e81563fb9d6491574691ff43c56a777791e5ac1a433e3ef6c878291, commit 553e4b55)",
+  "Report": "`.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter11.md`",
+  "Gate": "`.qor/gates/2026-12-10T0824-811214/audit.json` (audit-iter1.json), verdict VETO, human_oversight override under `OWNER-OVERRIDE-AUTHORIZATION-3.md` (sha256 c1178dccaf236615b9c087c565d4a45e5b7842d262e1c114facb9cf8fea89513), which names the #723 iteration-11 audit gate; the gate records the independent Judge's VETO and no human reviewed it"
+ },
+ "body": "Independent fresh-context Judge. VETO on three plan-text grounds; the candidate code held under every check run. V1 (test-failure): the iteration-11 plain-Mocha CI glob governedCommit*.test.js includes the host-only Link, IndexGuard and Scope suites and stops on a missing vscode module; list the 13 plain files. V2 (governance provenance, gate category coverage-gap): the bootstrapServers.ts no-e2e token cites no owner record; cite the owner's choice verbatim by path and sha256. V3 (specification-drift): the amendment's closing sentence is not the owner's verbatim line; use 'This is not a blanket exemption from architectural standards.' and correct the minimality claim. Rulings: R1 amendment minimal apart from V3; R2 the five inherited nested ternaries in integration-contracts.test.cjs are not a VETO ground if the seal discloses them by line; R3 classification table reproduced cell for cell (25 remaining violations, each equal to main); R4 behaviour preserved (X1 0 differences, X2 1dc201ca reproduced, inventory diff exactly T5, titles identical); R5 E1' patch id e940afa1 reproduced. Notes N1-N10 for implement and seal (N4: the host command gives 51 passing, not 52). Authorization 3 does not extend to iteration 12. Branch-local."
+}

@@ -1,0 +1,212 @@
+
+
+  check-run-transport SHIELD guard (#476)
+    ✔ SHIELD success with no authority is refused before the POST
+    ✔ SHIELD failure is postable (it can only block)
+    ✔ SHIELD neutral is refused (it would pass a required check)
+    ✔ SHIELD skipped is refused (it would pass a required check)
+    ✔ a target whose apiHost differs from its baseUrl host is refused
+
+  check-run-transport wire copy and closed name set (#476 M2)
+    ✔ a payload whose toJSON serializes as a SHIELD success posts only the checked fields
+    ✔ getters that change between reads cannot smuggle a SHIELD success
+    ✔ a Proxy payload is read once per field and posts only the checked copy
+    ✔ a String object name is refused before the POST
+    ✔ a Greek Eta homoglyph (SΗIELD) is refused before the POST
+    ✔ an arbitrary name is refused before the POST
+    ✔ an arbitrary name with failure is refused before the POST
+    ✔ a String object conclusion is refused before the POST
+    ✔ an unknown conclusion on PR Linkage is refused before the POST
+    ✔ the wire copy has a null prototype at every level
+    ✔ a target whose fields change between reads posts to the checked repo or not at all
+    ✔ a non-string target field is refused
+    ✔ a thrown transport error never carries the token back
+    ✔ extra payload fields are never posted
+
+  check-run-transport verified authority (#476)
+    ✔ a real receipt for commit A with success on head_sha A -> 1 POST
+    ✔ a real receipt for commit A with head_sha B -> 0 POSTs
+    ✔ a JSON clone of the receipt as authority -> 0 POSTs
+    ✔ a real receipt posted to another repo or another API host -> 0 POSTs
+
+  check-run-transport importer pin (#476)
+    ✔ the matcher detects all four reference forms
+    ✔ the dynamic matcher flags concatenated, template and variable specifiers only
+    ✔ no production file uses a non-literal require( or import( (concatenation or template evasion) (60ms)
+    ✔ a .js-suffixed specifier still names the module
+    ✔ only github-checks-client.ts and shield-check-publish.ts reference the transport (64ms)
+    ✔ no production file except the transport names the check-runs endpoint
+
+  github-checks map (#96)
+    ✔ FX476 manual advisory is neutral and not the required SHIELD check
+    ✔ parseRepoSlug allows credential-free https / ssh and rejects token-bearing remotes
+    ✔ #476 export pin: the operator-verdict primitives and the raw transport are not exported
+
+  github-checks allowlist (#476)
+    ✔ success under "FailSafe SHIELD" is refused before the transport
+    ✔ success under " FailSafe SHIELD" is refused before the transport
+    ✔ success under "FailSafe: SHIELD" is refused before the transport
+    ✔ success under "FailSafe SHIELD" is refused before the transport
+    ✔ success under "FailSafe-SHIELD" is refused before the transport
+    ✔ success under "SHIELD" is refused before the transport
+    ✔ success under "FailSafe  SHIELD" is refused before the transport
+    ✔ success under "X" is refused before the transport
+    ✔ inherited key __proto__ is never publishable
+    ✔ inherited key constructor is never publishable
+    ✔ inherited key toString is never publishable
+    ✔ inherited key hasOwnProperty is never publishable
+    ✔ the allowlist runs before every other guard (refused, not a local-only no-op)
+    ✔ mutating the exported PUBLISHABLE_CHECKS view cannot widen publishing
+    ✔ neutral under the SHIELD name is refused (neutral passes required checks)
+    ✔ the manual advisory may be neutral only
+    ✔ PR Linkage may publish success
+    ✔ PR Linkage may publish neutral
+    ✔ PR Linkage may publish failure
+
+  github-checks strict responses (#476)
+    ✔ 201 non-JSON is not a confirmed publish
+    ✔ 201 string id is not a confirmed publish
+    ✔ 201 zero id is not a confirmed publish
+    ✔ 201 fractional id is not a confirmed publish
+    ✔ 200 numeric id is not a confirmed publish
+    ✔ 202 empty is not a confirmed publish
+    ✔ 404 is not a confirmed publish
+    ✔ 422 is not a confirmed publish
+    ✔ 500 is not a confirmed publish
+    ✔ 403 rate limit is not a confirmed publish
+    ✔ a throwing transport is a non-throwing failure
+    ✔ 201 with a positive integer id is published
+    ✔ a malformed apiBaseUrl fails closed without a POST
+
+  github-checks client guards (#96)
+    ✔ disabled / no token / fork / missing context -> local-only, NO network
+    ✔ happy path posts to the check-runs endpoint and returns the id
+    ✔ SECRET MASKING: token only in the Authorization header, never in the result
+    ✔ 401/403 -> auth error; 422 -> rejected (non-throwing)
+    ✔ custom apiBaseUrl is honored (GHES)
+
+  GRB security characterization: GitHub repository identity (#476)
+    ✔ GRB-01 accepted exact public GitHub and custom enterprise forms
+    ✔ GRB-02 file scheme, extra path, query and fragment do not parse as a GitHub repo
+    ✔ GRB-03 public GitHub API refuses an unrelated remote host before publishing an advisory
+    ✔ GRB-03b public GitHub API refuses a PR create from unrelated remote
+    ✔ GRB-04 explicit GHES host/API pair works, but foreign host cannot reuse its API token
+    ✔ GRB-05 generic advisory cannot be published for a different HEAD
+    ✔ GRB-07 PR linkage cannot audit a foreign repository and publish green on the current one
+    ✔ GRB-06 SHIELD context host cannot differ from evidence origin with same owner/repo
+    ✔ GRB-08 the fetched PR HEAD must match the authorized commit before issues GET or POST
+    ✔ GRB-09 malformed dot segments and missing GHES custom base never authorize egress
+    ✔ GRB-10 a Git HEAD move during the issue audit refuses the later POST
+    ✔ GRB-11 recheck failure never becomes an authorized linkage Check Run
+
+  #538 GitHub token host affinity: new seams (B265, B279)
+    ✔ G9 the production option helper sends the governed-commit PR to the endpoint paired with the token
+    ✔ GRB-12 GHES origin changed after the operator consent never becomes a push or PR
+    ✔ GRB-13 GHES origin changed during push blocks credential-backed PR
+    ✔ GRB-14 an alternate pushurl or multiple push targets cannot redirect an approved GHES push
+    ✔ S9 invalid untrusted GHES API base blocks both Git push and authenticated PR
+
+  #538 GitHub token host affinity (B265, B279)
+    ✔ G1 with a GHE base, the linkage check reads and publishes on the GHE origin only, token on each
+    ✔ G2 runLinkageAudit takes the API base
+    ✔ G2b with no base, the linkage check still uses api.github.com, token on each
+    ✔ G3 the default transports keep the base URL port
+    ✔ G4 a 3xx from GitHub fails the linkage audit and nothing further is requested
+    ✔ G4b the default GET transport returns a 3xx and never follows it
+    ✔ G5 an http base on a network host is refused before any send, with an https hint
+    ✔ G5b a base carrying a query string or fragment is refused before any send
+
+  #538 GitHub token host affinity: new seams (B265, B279)
+    ✔ G3b request options keep the port, strip IPv6 brackets, guard loopback http and refuse network http
+    ✔ G10 a connection reset mid-body settles the promise (rejects) and raises no unhandled error (59ms)
+    ✔ G13 the 8-second deadline covers the whole request: a server that keeps trickling bytes is cut off (8013ms)
+    ✔ G11 the transports never use a pooled agent
+    ✔ G12 a response over the cap is aborted
+    ✔ G6 the Authorization header is attached only for the base origin (host, scheme and port)
+    ✔ G7 governedCommitConnection keeps the workspace-endpoint refusal and stays silent without a token
+    ✔ G8 only github-host-affinity.ts builds a GitHub token Authorization header (tests excluded) (43ms)
+
+  github-checks PR↔issue linkage auditor (#154)
+    ✔ parsePrLinkage: a keyword applies to the FIRST number only — comma-listed rest are bare
+    ✔ parsePrLinkage: each number with its own keyword closes; case-insensitive; all 3 keyword families
+    ✔ multi-close-no-keyword: comma list of open issues → failure (the originating bug)
+    ✔ closes-stale-or-missing: closing a nonexistent issue → failure
+    ✔ referenced-not-closed: an open issue referenced without a keyword → advisory neutral
+    ✔ clean linkage → success, no findings
+    ✔ buildLinkageCheckRunPayload: deterministic Check Run body, no secrets/content
+    ✔ runLinkageAudit: off-by-default — no token ⇒ localOnly, injected GET never called
+    ✔ runLinkageAudit: with token ⇒ fetches PR body + issue set via injected GET, audits
+    ✔ runLinkageAudit: closing a NONEXISTENT issue ⇒ fail via live knownIssues, not silently downgraded to warn (F-7)
+    ✔ runLinkageAudit: closing an already-closed KNOWN issue ⇒ warn, distinct from nonexistent (F-7)
+
+  runLinkageAudit pagination (FX914/#241C)
+    ✔ T7: an open issue on page 2 is recognized (no false already-closed finding)
+    ✔ T8: ten full pages -> truncation disclosure finding appended
+
+  #374 linkage signal quality
+    ✔ unit: closing a PR number (in knownPrs) fails with the pull-request detail, not "does not exist"
+    ✔ unit: truncated window demotes missing-from-known to WARN (never fail on unverifiable existence)
+    ✔ unit: untruncated missing reference keeps fail with the three-cause detail
+    ✔ unit: known === null keeps the pure-caller contract (fail branch unreachable)
+    ✔ publish path: a pull_request page item populates knownPrs end-to-end
+    ✔ publish path: Closes #<selfPr> gets the accurate pull-request detail (audit F3 bonus pin)
+
+  #723 PR-linkage units split from runLinkageAudit and auditPrLinkage
+    ✔ linkageConclusion: fail wins over warn, warn gives neutral, nothing is success
+    ✔ fetchIssueWindow: stops on a short page, separates PRs and open issues, requests pages in order
+    ✔ fetchIssueWindow: ten full pages set truncated and stop; a full page before ten continues
+    ✔ fetchIssueWindow: a non-2xx page fails with its status and requests nothing further; a malformed page throws
+    ✔ withTruncationDisclosure: unchanged when not truncated; appends the disclosure warn when truncated
+    ✔ runLinkageAudit: a malformed issue page still reports the generic error, and a PR head mismatch fetches no issues
+
+  github-checks publishCheckRunPayload (generic publish, #154)
+    ✔ disabled / no token / fork ⇒ localOnly, POST never called
+    ✔ success ⇒ posts the payload to the check-runs endpoint, returns the check id
+    ✔ 401 ⇒ auth failure surfaced (token never echoed)
+
+  github-checks publishLinkageCheck (#154 live bridge)
+    ✔ disabled ⇒ localOnly, neither GET nor POST called
+    ✔ enabled ⇒ audits the PR + publishes the linkage Check Run (the footgun → failure)
+    ✔ clean PR ⇒ publishes a success Check Run
+    ✔ audit fetch failure ⇒ ok:false, no throw
+
+  #723 pull-request response mapping split from createPullRequest
+    ✔ 401 and 403 are auth failures; 422 is a rejection; other non-2xx (3xx included) report the status
+    ✔ a 2xx reads html_url and number when they have the right types and tolerates a malformed body
+    ✔ createPullRequest returns the mapped response and still maps a thrown transport error
+
+  shield-check-publish (#476)
+    ✔ Verified -> one SHIELD success POST for the receipt commit, with provenance in the summary
+    ✔ Rejected (not-seal-commit) -> one SHIELD failure POST naming the reason
+    ✔ Rejected (seal-reintroduced) -> one SHIELD failure naming the reason
+    ✔ Neutral (no receipt) -> nothing posted
+    ✔ Neutral (default chain status) -> nothing posted
+    ✔ HEAD moves between verification and the POST -> head-moved, nothing posted
+    ✔ ctx disagreeing with the evidence source -> context-mismatch, nothing posted
+    ✔ an injected verify returning a look-alike receipt is refused by the transport
+    ✔ a confirmed 201 echoing another head_sha is published with an echo mismatch flag (a retry would duplicate)
+    ✔ a confirmed 201 echoing another name is published with an echo mismatch flag (a retry would duplicate)
+    ✔ a confirmed 201 echoing another conclusion is published with an echo mismatch flag (a retry would duplicate)
+    ✔ 401 -> not published, nothing recorded
+    ✔ 403 -> not published, nothing recorded
+    ✔ 422 -> not published, nothing recorded
+    ✔ timeout -> not published, nothing recorded
+    ✔ a recordPublication failure after a confirmed POST still reports published (no duplicate on retry)
+    ✔ an unconfirmed 201 is labelled unconfirmed-response, not transport-refused
+    ✔ disabled, no token, fork or malformed apiBaseUrl -> nothing posted and no evidence read
+
+  shield-check-publish production importer pin (#476)
+    ✔ only the publisher and the transport reference the verifier (51ms)
+    ✔ only the verifier imports shield-evidence at runtime; others may import types only (48ms)
+    ✔ no production file references the publisher yet (F1 wires it) (45ms)
+
+  #723 SHIELD publish refusal reason
+    ✔ no status is transport-refused; 201 is unconfirmed-response; every other status is github-error
+
+  #723 credential snapshot of a plain setting
+    ✔ true -> true; non-blank string -> true; blank string, false and non-string values -> false
+
+
+  160 passing (9s)
+
+rc=0

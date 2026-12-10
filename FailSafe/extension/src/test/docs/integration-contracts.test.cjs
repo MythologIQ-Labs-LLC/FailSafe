@@ -66,7 +66,7 @@ const NAMED_HITS = {
   'scan-2': [
     `${SRC}/shared/gitBootstrap.ts`,
     `${SRC}/roadmap/services/MarketplaceInstaller.ts`, `${SRC}/roadmap/services/AdapterService.ts`,
-    `${SRC}/extension/governedCommit.ts`,
+    `${SRC}/extension/governedCommitPublication.ts`, // #723: the push moved here from governedCommit.ts.
   ],
   'scan-1': [
     `${SRC}/sentinel/utils/llmTransport.ts`,

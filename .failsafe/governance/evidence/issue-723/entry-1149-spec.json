@@ -1,0 +1,15 @@
+{
+ "number": 1149,
+ "title": "PLAN - plan-723-publication-scope (iteration 7)",
+ "fields": {
+  "Timestamp": "2026-12-09T23:39:26Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-09T2337-54a5f8`",
+  "Risk Grade": "L3",
+  "Plan": "`.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 7, sha256 b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153; supersedes iteration 6 0172950f169dafbc7add04ca5d624901dd42191c6a2de09809f90a12ff0d0b37, preserved in Git as blob 4e21f8eb456277ad2482c2d7233d278ac9c76600 at 0c335c92)",
+  "Answers": "Codex P2 review comment 4794400631 on exact head 0c335c92 (governedCommitSelectionFiles.ts:136, owner execute bit)",
+  "Gate": "`.qor/gates/2026-12-09T2337-54a5f8/plan.json`"
+ },
+ "body": "Post-seal amendment after #1148; LD1-LD17 and Phases 1-5 stand and are not reopened. LD18: when Git trusts the executable bit, the approved mode is 100755 exactly when the owner execute bit (0o100) is set; group and other bits are ignored, as Git does when staging. Phase 6 takes, by cherry-pick -x from the owner staging branch, only a1105538 (the one-expression fix 0o111 -> 0o100 in resolveApprovedMode) and 4023f132 (POSIX real-Git M5, unchanged), and adds a platform-independent M6 that injects the reported permission bits through fs.lstatSync so the defect is red on Windows. Evidence: owner Linux matrices 54/72 -> 72/72 (PR comment 7418875365) and M5 falsifying control 4 pass 1 fail at new-645 (7489203802); plan-time probe on this host, Node 22.24.0 and Git 2.55 Windows, M6 red at 645 on 0c335c92 and green with a1105538. Receipt candidate d5dccdf4 is excluded from this cycle by owner direction of 2026-12-09; the exclusion is not rejection, implementation or resolution, it stays a separate candidate, and whether it is required for release acceptance is owner item O4. Staging commits 87c18f73, 3b2eb15d and the docs commits describing them are not taken. Branch-local entry on work/723-execbit after #1148; its number collides with main and #701 and is re-chained after #701 merges. Next: independent /qor-audit. No push or GitHub write."
+}

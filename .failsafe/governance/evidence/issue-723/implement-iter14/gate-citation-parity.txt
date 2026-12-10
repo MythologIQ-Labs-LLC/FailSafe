@@ -1,0 +1,6 @@
+
+> mythologiq-failsafe@6.0.13 test:citation-parity
+> node ./scripts/check-plan-citation-parity.cjs --structure-only
+
+[citation-parity] structure: 61 tracked plan(s), 1 declare Locked Decisions, 0 with LDs the lint cannot see
+rc=0

@@ -1,0 +1,50 @@
+# Summary of the full log (kept in the ignored folder .failsafe/local/723-iter14/full-logs/implement-iter14/gate-npm-test.txt.clean, sha256 e8b1f31218ecde4941d06407d47c75f0aca6cccf96aadf68f1c11d28be1438c0; ANSI colour codes stripped, host paths redacted)
+
+  6463 passing (13m)
+  35 pending
+  2 failing
+  1) voice vendor source pins #707
+       tar extracts approved member bytes without writing arbitrary paths:
+
+      AssertionError [ERR_ASSERTION]: tar (child): Cannot connect to C: resolve failed
+tar: Child returned status 128
+tar: Error is not recoverable: exiting now
+
+
+2 !== 0
+
+      + expected - actual
+
+      -2
+      +0
+      
+  	at FailSafe\extension\out\test\scripts\vendorVoiceSource.test.js:71:25
+  	at temporary (FailSafe\extension\out\test\scripts\vendorVoiceTestSupport.js:47:9)
+  	at Context.<anonymous> (FailSafe\extension\out\test\scripts\vendorVoiceSource.test.js:64:125)
+  	at process.processImmediate (node:internal/timers:484:21)
+
+  2) package-voice-pack.cjs exact asset inventory #707
+       positive producer creates archive and sha256 with exactly six required assets:
+
+      AssertionError [ERR_ASSERTION]: tar: C\:\\Users\\<user>\\AppData\\Local\\Temp\failsafe-voice-verify-7sXali: Cannot open: No such file or directory
+tar: Error is not recoverable: exiting now
+
+
+2 !== 0
+
+      + expected - actual
+
+      -2
+      +0
+      
+  	at FailSafe\extension\out\test\scripts\packageVoicePack.test.js:94:29
+  	at fixture (FailSafe\extension\out\test\scripts\packageVoicePack.test.js:55:9)
+  	at Context.<anonymous> (FailSafe\extension\out\test\scripts\packageVoicePack.test.js:80:97)
+  	at process.processImmediate (node:internal/timers:484:21)
+
+census[default]: executed 621/621 (missing 0)
+Exit code:   1
+  19 passing (19s)
+census[architecture-index]: executed 5/5 (missing 0)
+Exit code:   0
+rc=1

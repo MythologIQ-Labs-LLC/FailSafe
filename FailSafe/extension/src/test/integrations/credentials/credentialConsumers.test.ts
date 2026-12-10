@@ -5,104 +5,17 @@
 
 import { strict as assert } from 'assert';
 import * as path from 'path';
-import { IntegrationCredentials, secretKey } from '../../../integrations/credentials/IntegrationCredentials';
+import { secretKey } from '../../../integrations/credentials/IntegrationCredentials';
 import {
-  buildCredentialSnapshot, endpointRefusalMessage, governedCommitConnection, moveMessage, MOVE_ACTION,
-  notifierConfig, notifyFailureText, optionalCredential, providerConnection, requireCredential,
-  unavailableMessage, type EndpointReader, type EndpointScope,
+  buildCredentialSnapshot, endpointRefusalMessage, githubCustomEndpointRefusalMessage, moveMessage, notifierConfig, notifyFailureText, optionalCredential,
 } from '../../../integrations/credentials/credentialGates';
-import { migrateCredentials, removalQuestion } from '../../../integrations/credentials/credentialMigration';
+import { removalQuestion } from '../../../integrations/credentials/credentialMigration';
 import { runLinearImport } from '../../../extension/linear-command';
 import { runJiraImport } from '../../../extension/jira-command';
 import { runGitHubAdvisory, type GitHubAdvisoryOptions } from '../../../extension/github-checks-command';
 import { resolveSentryOptions } from '../../../integrations/sentry/sentry-settings';
-import { governedCommitPrStep, runGovernedCommitFlow } from '../../../extension/governedCommitFlow';
-import type { GitRunner } from '../../../extension/governedCommit';
-import type { ImportUi } from '../../../integrations/credentials/importUi';
-import { FakeInspector, FakeSecretStore, RecordingLogger } from './fakes';
 import { findCredentialReads } from './credentialScan';
-
-const TOKEN = 'tok_SECRET_value_1234';
-const WS = 'file:///work/project';
-
-class RecordingUi implements ImportUi {
-  readonly warnings: string[] = [];
-  readonly errors: string[] = [];
-  readonly infos: string[] = [];
-  moved = 0;
-  constructor(private readonly answer?: string) {}
-  warn(message: string): PromiseLike<string | undefined> { this.warnings.push(message); return Promise.resolve(this.answer); }
-  moveToSecureStorage(): void { this.moved++; }
-  error(message: string): void { this.errors.push(message); }
-  info(message: string): void { this.infos.push(message); }
-  progress<T>(_title: string, task: () => Promise<T>): PromiseLike<T> { return task(); }
-}
-
-class FakeEndpoints implements EndpointReader {
-  readonly values = new Map<string, { value?: string; scope: EndpointScope }>();
-  endpoint(settingKey: string) { return this.values.get(settingKey) ?? { scope: 'default' as EndpointScope }; }
-}
-
-interface H { store: FakeSecretStore; config: FakeInspector; creds: IntegrationCredentials; endpoints: FakeEndpoints; ui: RecordingUi }
-
-async function h(answer?: string): Promise<H> {
-  const store = new FakeSecretStore();
-  const config = new FakeInspector();
-  const creds = new IntegrationCredentials(store, config, new RecordingLogger());
-  await creds.init();
-  return { store, config, creds, endpoints: new FakeEndpoints(), ui: new RecordingUi(answer) };
-}
-
-const flush = () => new Promise((r) => setImmediate(r));
-const migrate = (x: H) => migrateCredentials(x.creds, x.config, { staleChoice: async () => 'leave', confirmRemoval: async () => true }, new RecordingLogger());
-
-suite('requireCredential and providerConnection (FX965 #482)', () => {
-  test('value -> returned; plain text -> move message with the move action; unavailable -> unavailable message; none -> not-configured message', async () => {
-    const x = await h(MOVE_ACTION);
-    await x.creds.set('linear.apiKey', 'user', TOKEN);
-    assert.equal(requireCredential(x.creds, 'linear.apiKey', x.ui, 'not configured'), TOKEN);
-    assert.deepEqual(x.ui.warnings, []);
-
-    x.config.set('failsafe.integrations.jira.apiToken', 'user', TOKEN);
-    assert.equal(requireCredential(x.creds, 'jira.apiToken', x.ui, 'not configured'), undefined);
-    await flush();
-    assert.deepEqual(x.ui.warnings, [moveMessage('Jira')]);
-    assert.equal(x.ui.moved, 1, 'the move action runs the migration');
-
-    assert.equal(requireCredential(x.creds, 'sentry.token', x.ui, 'Sentry not configured'), undefined);
-    assert.equal(x.ui.warnings[1], 'Sentry not configured');
-
-    const down = await h();
-    down.store.failGet = true;
-    await down.creds.refresh();
-    assert.equal(requireCredential(down.creds, 'linear.apiKey', down.ui, 'x'), undefined);
-    assert.deepEqual(down.ui.warnings, [unavailableMessage('Linear')]);
-  });
-
-  test('precedence: a workspace plain-text copy over a stored user value -> refused with the move message', async () => {
-    const x = await h();
-    await x.creds.set('github.token', 'user', TOKEN);
-    x.config.set('failsafe.integrations.github.token', 'workspace', 'ws_plain_value_9999');
-    assert.equal(requireCredential(x.creds, 'github.token', x.ui, 'x'), undefined);
-    assert.deepEqual(x.ui.warnings, [moveMessage('GitHub')]);
-  });
-
-  for (const [endpointScope, credScope, allowed] of [
-    ['workspace', 'user', false],
-    ['workspace', 'workspace', true],
-    ['user', 'user', true],
-    ['default', 'user', true],
-  ] as const) {
-    test(`endpoint trust: endpoint from ${endpointScope} + ${credScope} credential -> ${allowed ? 'allowed' : 'refused'}`, async () => {
-      const x = await h();
-      await x.creds.set('github.token', credScope, TOKEN);
-      if (endpointScope !== 'default') x.endpoints.values.set('failsafe.integrations.github.apiBaseUrl', { value: 'https://ghe.example/api/v3', scope: endpointScope });
-      const conn = providerConnection(x.creds, x.endpoints, 'github', x.ui, 'x');
-      assert.equal(conn?.credential, allowed ? TOKEN : undefined);
-      assert.deepEqual(x.ui.warnings, allowed ? [] : [endpointRefusalMessage('GitHub')]);
-    });
-  }
-});
+import { h, migrate, TOKEN, WS } from './consumerHarness';
 
 suite('integration consumers (FX965 #482)', () => {
   test('runLinearImport: after migration the transport receives the migrated key; with only plain text it is never called', async () => {
@@ -171,7 +84,7 @@ suite('integration consumers (FX965 #482)', () => {
 
     await runGitHubAdvisory(deps);
     assert.deepEqual(published, []);
-    assert.deepEqual(x.ui.warnings, [endpointRefusalMessage('GitHub')]);
+    assert.deepEqual(x.ui.warnings, [githubCustomEndpointRefusalMessage()]);
 
     await x.creds.set('github.token', 'workspace', 'ws_gh_token_4321');
     await runGitHubAdvisory(deps);
@@ -253,43 +166,6 @@ suite('integration consumers (FX965 #482)', () => {
     const text = notifyFailureText('Slack', 'HTTP 404');
     assert.ok(text.includes('FailSafe: Set Integration Credential'));
     assert.ok(!/webhook in settings|failsafe\.integrations/.test(text));
-  });
-
-  test('governed commit: a stored token reaches the PR creator; plain text only -> PR step skipped, commit still made', async () => {
-    const git: GitRunner = async (a) => {
-      if (a[0] === 'rev-parse' && a.includes('--is-inside-work-tree')) return { code: 0, stdout: 'true', stderr: '' };
-      if (a[0] === 'rev-parse') return { code: 0, stdout: 'abc1234', stderr: '' };
-      if (a[0] === 'status') return { code: 0, stdout: ' M .gitignore\n', stderr: '' };
-      if (a[0] === 'remote') return { code: 0, stdout: 'https://github.com/o/r.git', stderr: '' };
-      return { code: 0, stdout: '', stderr: '' };
-    };
-    const run = async (x: H) => {
-      const auth: string[] = [];
-      const commits: string[][] = [];
-      const r = await runGovernedCommitFlow('organize', ['.gitignore'], ['x'], {
-        workspaceRoot: '/ws', confirm: async () => true, recordDeclined: async () => {}, now: () => '2026-10-15T00:00:00Z',
-        git: async (a, cwd) => { if (a[0] === 'commit') commits.push(a); return git(a, cwd); },
-        ...governedCommitPrStep(governedCommitConnection(x.creds, x.endpoints, x.ui), async (_u, headers) => {
-          auth.push(String(headers.Authorization));
-          return { status: 201, body: '{"html_url":"https://github.com/o/r/pull/1"}' };
-        }),
-      });
-      return { step: (r as { step: string }).step, auth, commits: commits.length };
-    };
-
-    const stored = await h();
-    await stored.creds.set('github.token', 'user', TOKEN);
-    const a = await run(stored);
-    assert.equal(a.step, 'pr');
-    assert.ok(a.auth[0].includes(TOKEN));
-
-    const plain = await h();
-    plain.config.set('failsafe.integrations.github.token', 'user', TOKEN);
-    const b = await run(plain);
-    assert.notEqual(b.step, 'pr');
-    assert.equal(b.commits, 1, 'the commit is still made');
-    assert.deepEqual(b.auth, []);
-    assert.deepEqual(plain.ui.warnings, [moveMessage('GitHub')]);
   });
 
   test('Continue: stored key -> used; plain text only -> refused; nothing -> runs without a key', async () => {

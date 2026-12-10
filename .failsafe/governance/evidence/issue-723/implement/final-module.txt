@@ -1,0 +1,38 @@
+
+
+  #723 publication guard (real Git): leak, ancestry, paths, create-only, tags
+    ✔ selector: the guard under test matches this run mode
+    ✔ L0: the old branch push leaks an unpublished ancestor; the guard names the parent (1380ms)
+    ✔ G1: an unpublished ancestor refuses; no remote branch is created (831ms)
+    ✔ G2: a single-parent commit on the base with an extra path refuses (875ms)
+    ✔ G3: a moved local branch tip is not published; the approved SHA is (1576ms)
+    ✔ G4: an existing remote branch refuses; the remote branch is unchanged (1308ms)
+    ✔ G5: a branch created on the remote after the check makes the push refuse (1086ms)
+    ✔ G6: a remote base that moved after scope creation refuses (840ms)
+    ✔ G7: base or branch drift after the push refuses the post-push check (9094ms)
+    ✔ G8: push.followTags and an annotated tag publish the SHA and no tag (2639ms)
+
+  #723 publication guard (real Git): scope, approvals, destination, ref names
+    ✔ selector: the guard under test matches this run mode
+    ✔ G9: a nested workspace maps a.md to docs/a.md and publishes exactly that path (3406ms)
+    ✔ G10: duplicate, empty and absent approved paths each refuse (1250ms)
+    ✔ G11: a replacement ref whose parent is the base does not hide the real parent (2226ms)
+    ✔ G12: remote.origin.mirror fails closed; nothing is published (1235ms)
+    ✔ G13: a remote branch already at the approved SHA is refused before push and never overwritten (3237ms)
+    ✔ G14: a clean single-parent commit on the remote base is published by SHA (3854ms)
+    ✔ G15: a push URL changed after scope creation refuses before any ls-remote or push (1771ms)
+    ✔ G16: decoy refs ending in the requested names never count as the base or the branch (2820ms)
+
+  #723 governed commit publication through the flow (real Git)
+    ✔ F1: the prompt names what leaves the machine; Yes publishes the bound commit and opens the PR (8919ms)
+    ✔ F2: every Git command before consent is on the allowlist; No leaves the remote unchanged (2427ms)
+    ✔ F3: local history not on the base refuses publication; Yes commits locally only (6162ms)
+    ✔ F4: a missing tracking ref refuses publication without fetching; the commit stays local (4540ms)
+    ✔ F5: an existing local branch refuses publication and then refuses at checkout (3005ms)
+    ✔ F6: a direct caller without a scope, or with a forged base, commits locally and pushes nothing (6658ms)
+    ✔ F7: the original leak through commitPushOpenPr commits locally and names the parent (4343ms)
+    ✔ F8: the allowlist rejects program-running options and accepts the recorded F2 log (1270ms)
+
+
+  27 passing (2m)
+

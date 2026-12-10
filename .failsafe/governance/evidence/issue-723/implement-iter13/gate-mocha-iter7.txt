@@ -1,0 +1,15 @@
+
+
+  #723 approved mode before consent (real Git)
+    ✔ M1: with core.filemode false the cached-mode lookup runs under the guard and no fsmonitor hook runs (425ms)
+    ✔ M2: with core.filemode false a content edit of a tracked executable is approved and committed as 100755 (1068ms)
+    ✔ M3: an unverifiable core.filemode refuses before any file is hashed; a real invalid value refuses earlier (364ms)
+    ✔ M4: with core.filemode true or unset the approved mode is the committed mode (100644 on Windows) (1800ms)
+    - M5: POSIX owner execute bit alone controls approved and committed modes for new and tracked files
+    ✔ M6: the approved mode follows the owner execute bit alone on every platform (reported permissions injected) (693ms)
+
+
+  5 passing (4s)
+  1 pending
+
+rc=0

@@ -1,0 +1,42 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-10T0440-c9c1ea",
+  "ts": "2026-12-10T05:55:37Z",
+  "files_touched": [
+    "FailSafe/extension/src/extension/governedCommit.ts",
+    "FailSafe/extension/src/extension/governedCommitStaging.ts",
+    "docs/architecture/integrations/governed-commit-pr.md",
+    "docs/FEATURE_INDEX.md"
+  ],
+  "commits": [
+    "979822ff",
+    "176edc77",
+    "71c9c75b"
+  ],
+  "equivalence": "E1 blobs 32c8deaf/bf62daf5 pass; E2a/E2b/E2c pass (diff sha256 ef2edcef); E3 8/8 mutants detected by E1 and E2",
+  "razor": "governedCommit.ts 188 (main 209, ff607167 331); commitPushOpenPr 27 (main 58, ff607167 171); governedCommitStaging.ts 189, longest 35, nesting <=2",
+  "test_summary": {
+    "suites": "nine governed-commit suites 125 passing, 1 pending, before and after, identical names",
+    "test_node": "Node 22.24.0: 1476 tests, 1457 pass, 4 fail, identical to ff607167 (containmentMatrix 0xC0000409; T13(g)/LD20 host pip)",
+    "npm_test": "6444 passing, 35 pending, 4 failing: host pip pair and two #707 voice tar tests failing only under Git Bash GNU tar (pass 12/12 with Windows tar)",
+    "other": "compile, build:package rc 0; lint 0 errors 148 warnings; FX1003 91/91",
+    "not_run": "test:ui; M5 native (POSIX; exact-head Linux CI)"
+  },
+  "source_revision": "71c9c75b301c12ad8e88e61ab2a91303fd339e9f",
+  "audited_source_revision": "2df3e8fc",
+  "plan_sha256": "d42f08c02c4a0e7eca21616d81d698ad2c6cac4a5b7e688a58b85efda0be489e",
+  "report_path": ".failsafe/governance/evidence/issue-723/IMPLEMENTATION-iter10.md",
+  "report_content_hash": "def4f2b76ad1c0c63a8166229d184e186f5e825dbc7065b582f956a6d4357b8e",
+  "excluded_candidates": [
+    "d5dccdf4 (receipt; separate candidate, exclusion is not rejection, implementation or resolution)"
+  ],
+  "delivery_status": "implemented on local branch work/723-execbit; not pushed, sealed, merged or released",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-10T05:55:37Z"
+  }
+}

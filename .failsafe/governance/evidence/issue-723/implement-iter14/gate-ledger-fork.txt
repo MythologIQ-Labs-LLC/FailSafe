@@ -1,0 +1,6 @@
+
+> mythologiq-failsafe@6.0.13 governance:ledger-fork
+> node ./scripts/check-ledger-fork.cjs --repo-root ../..
+
+check-ledger-fork: inspected 1213 entries; previous_hash labels 1194 (recovered 1127, sentinel 63, unclassified 4)
+rc=0

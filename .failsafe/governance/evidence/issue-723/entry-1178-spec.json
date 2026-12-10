@@ -1,0 +1,15 @@
+{
+ "number": 1178,
+ "title": "PLAN - plan-723-publication-scope (iteration 8)",
+ "fields": {
+  "Timestamp": "2026-12-10T04:41:19Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-10T0440-c9c1ea`",
+  "Risk Grade": "L3",
+  "Plan": "`.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 8, sha256 74dd17d4199d8fe470355cdda157cfdd3aa5353a69c45a44525567cca992e1ab; supersedes iteration 7 b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153, preserved in Git at e6f387a7)",
+  "Answers": "Codex P1 review comment 4794400635 on exact head 0c335c92 (governedCommit.ts:170, Section 4 Razor)",
+  "Gate": "`.qor/gates/2026-12-10T0440-c9c1ea/plan.json`"
+ },
+ "body": "Post-seal amendment after #1177 and the merge of main 9c70ad92 (ff607167); LD1-LD18 and Phases 1-6 stand. LD19: governedCommit.ts at most 250 lines and every function at most 40 lines, nesting at most 3, relative to main, by adopting the owner's tested extraction 87c18f73 unchanged (new governedCommitStaging.ts) plus its anchor reconciliation 3838517d; behavior-preserving, no test or assertion change. Measured with the TypeScript compiler API: main 209 lines and commitPushOpenPr 58; now 331 and 171 (nesting 4); scratch trial 188 and 27, governedCommitStaging.ts 189 with longest function 35, nesting at most 2. Trial on Node 22.24.0: compile, bundle, eslint rc 0; governed-commit real-Git and mock suites 125 passing, 1 pending, 0 failing unchanged; FX1003 91/91 only with 3838517d; test:node had no other new failure. Owner equivalence evidence: review reply 4813335993 (69 actual-Git scenario pairs, 18/18 tests). Correction: the iteration-1 Razor rows called these findings pre-existing, measuring against 1ce100c4 on the PR branch, not main. Receipt candidate d5dccdf4 stays excluded; not rejected, implemented or resolved. Plan gate human_oversight absent. Branch-local entry after main's #1152. Next: independent /qor-audit. No push or GitHub write."
+}
