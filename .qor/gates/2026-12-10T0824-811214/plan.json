@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-10T0824-811214",
-  "ts": "2026-12-10T08:55:22Z",
+  "ts": "2026-12-10T17:23:34Z",
   "plan_path": ".failsafe/governance/plans/plan-723-publication-scope.md",
   "phases": [
     "Publication guard module and real-Git guard tests",
@@ -124,13 +124,13 @@
     "powershell -NoProfile -ExecutionPolicy Bypass -File tools/reliability/prepush-validate.ps1",
     "npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitManifestMode.realGit.test.js"
   ],
-  "iteration": 12,
-  "source_revision": "ea4d16221ae537c4c3d477046536ea48cbce8909",
+  "iteration": 13,
+  "source_revision": "dfc82e6e88bef6776dc5400933436f98890d966c",
   "main_revision": "9c70ad92",
-  "plan_sha256": "6c09d5fb98e7ad5b77d379e43a45435a078a909d232d4648c08a79b8e8be15ed",
+  "plan_sha256": "93060e20259851e46e61863db45102e16fc185098059470389e426e34ed26cf8",
   "research_brief": "docs/research-brief-723-publication-scope-2026-12-03.md",
-  "supersedes_plan_sha256": "3746d0b93e81563fb9d6491574691ff43c56a777791e5ac1a433e3ef6c878291",
-  "branch_head": "ea4d1622",
+  "supersedes_plan_sha256": "6c09d5fb98e7ad5b77d379e43a45435a078a909d232d4648c08a79b8e8be15ed",
+  "branch_head": "dfc82e6e",
   "excluded_candidates": [
     "d5dccdf4a862627564faa056a42c146067267899 (create-only receipt; separate candidate, exclusion is not rejection, implementation or resolution)"
   ],
@@ -150,7 +150,7 @@
     "razor11-test-inventory.cjs": "d8bf1e2de80dc3ce95b9f5c8b6e0500349c6b9c003a4b855ee380802c595bdcd"
   },
   "architecture_plan_sha256": "97918e988c964b806b3666a8a489cf0a6f763891c34a96e1cf159b9c62f35ec5",
-  "answers_audit": "#1188 VETO V1 (13 plain-Mocha files listed), V2 (OWNER-E2E-TOKEN-AUTHORIZATION.md cited by sha256), V3 (amendment closing sentence verbatim owner line); notes N3, N4, N7 as factual corrections; candidate patch unchanged",
+  "answers_audit": "#1190 VETO V1 (D6: no specific override authorization or iteration named; each override gate must cite an owner authorization whose verbatim text names that gate, else human_oversight recorded truthfully; ledger sequence corrected); notes N1, N3 as wording corrections; candidate patch unchanged",
   "e2e_token_authorization": {
     "path": ".failsafe/governance/evidence/issue-723/OWNER-E2E-TOKEN-AUTHORIZATION.md",
     "sha256": "2ef061a4881186633e9ed30e55c53705146154df9f597d36e45af94a15bc91b8"
@@ -161,6 +161,6 @@
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-10T08:55:22Z"
+    "ts": "2026-12-10T17:23:34Z"
   }
 }

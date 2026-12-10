@@ -41266,3 +41266,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Independent fresh-context Judge. VETO on one plan-text ground; the candidate code passes every check run. #1188 V1-V3 closed: the 13 listed plain-Mocha files give 127 passing, 1 pending; github-checks plus snapshot 160 passing; the vscode-test command 51 passing (all equal the plan); OWNER-E2E-TOKEN-AUTHORIZATION.md cited and the bootstrapServers.ts range change is the single modal line; docs/ARCHITECTURE_PLAN.md:107 ends with the owner's verbatim line. Re-measured over the full range (62 files, plan script and an independent ESLint pass): no new, increased or non-remediated violation; 0 nested ternaries in TypeScript; remaining violations (bootstrapServers.ts, the sendGitHubRequest pair, integration-contracts.test.cjs) equal main. X1 0 differences, X2 1dc201ca reproduced, inventory diff exactly T5, candidate patch id e940afa1 unchanged. V1 (specification-drift, governance provenance): D6 still directs the audit and substantiate gates to cite OWNER-OVERRIDE-AUTHORIZATION-3.md, which covers only the vetoed iteration-11 gates, and names the stale ledger sequence #1187 from #1186; amend D6 only, so each override gate cites an authorization that names it (authorization 4 names only iteration-12 gates) or records human_oversight truthfully. Notes N1-N6. Shadow Genome Failure Entry #429. Branch-local.
 
 ---
+
+### Entry #1191: PLAN - plan-723-publication-scope (iteration 13)
+
+**Timestamp**: 2026-12-10T17:23:47Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-10T0824-811214`
+**Risk Grade**: L3
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 13, sha256 93060e20259851e46e61863db45102e16fc185098059470389e426e34ed26cf8; supersedes iteration 12 6c09d5fb98e7ad5b77d379e43a45435a078a909d232d4648c08a79b8e8be15ed, preserved in Git at a0d9af01)
+**Answers**: Entry #1190 GATE TRIBUNAL VETO (`.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter12.md`, V1)
+**Gate**: `.qor/gates/2026-12-10T0824-811214/plan.json` (plan-iter3.json)
+
+**Content Hash**: `93060e20259851e46e61863db45102e16fc185098059470389e426e34ed26cf8`
+**Previous Hash**: `23424bdffb5e5d294714fb979c2b7d070bcee095f7cd0fdefbd0625af7397d60`
+**Chain Hash (Merkle seal)**: `dc414e21a2435910b653eaa7e3d3d3908b12b326da69850a55cb00eb5d23c082`
+
+**Decision**: Answers VETO #1190 only. V1: Phase 8 D6 no longer names a specific override authorization or iteration. Every gate records human_oversight as it truly is; a gate records override only if its owner_authorization cites, by path and sha256, an owner authorization record whose verbatim text names that specific gate by phase and plan iteration, and override means no human reviewed the gate. The existing override authorizations name only iteration-11 and iteration-12 gates and cover no gate of iteration 13 or later. Without such an authorization the gate records human_oversight truthfully; the frozen runtime refuses absent for audit and substantiate, so the work stops there for an owner decision. The stale ledger sequence (PLAN #1187 from #1186) is corrected to this PLAN #1191 chained from GATE #1190. Wording corrections from notes: N1 (no repository artifact defines installed-host acceptance step 4 yet; the planned checklist entry first defines it) and N3 (the committed host-title evidence is the diff regenerated at implement, replacing the stale titles-host.diff). Notes N2, N4, N5 and N6 need no plan-text correction and are left to implement, seal or the owner. The candidate patch is unchanged (sha256 90575c41, patch id e940afa14248e537851049ab4e21dc889cb6dc70); LD20, LD21, every measurement and the 160 count stand. Plan gate human_oversight absent. Branch-local. Next: an owner authorization naming the iteration-13 audit gate, or a truthfully recorded human audit, then a fresh independent /qor-audit.
+
+---

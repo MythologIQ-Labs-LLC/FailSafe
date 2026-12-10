@@ -1,0 +1,15 @@
+{
+ "number": 1191,
+ "title": "PLAN - plan-723-publication-scope (iteration 13)",
+ "fields": {
+  "Timestamp": "2026-12-10T17:23:47Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-10T0824-811214`",
+  "Risk Grade": "L3",
+  "Plan": "`.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 13, sha256 93060e20259851e46e61863db45102e16fc185098059470389e426e34ed26cf8; supersedes iteration 12 6c09d5fb98e7ad5b77d379e43a45435a078a909d232d4648c08a79b8e8be15ed, preserved in Git at a0d9af01)",
+  "Answers": "Entry #1190 GATE TRIBUNAL VETO (`.failsafe/governance/evidence/issue-723/AUDIT-PLAN-iter12.md`, V1)",
+  "Gate": "`.qor/gates/2026-12-10T0824-811214/plan.json` (plan-iter3.json)"
+ },
+ "body": "Answers VETO #1190 only. V1: Phase 8 D6 no longer names a specific override authorization or iteration. Every gate records human_oversight as it truly is; a gate records override only if its owner_authorization cites, by path and sha256, an owner authorization record whose verbatim text names that specific gate by phase and plan iteration, and override means no human reviewed the gate. The existing override authorizations name only iteration-11 and iteration-12 gates and cover no gate of iteration 13 or later. Without such an authorization the gate records human_oversight truthfully; the frozen runtime refuses absent for audit and substantiate, so the work stops there for an owner decision. The stale ledger sequence (PLAN #1187 from #1186) is corrected to this PLAN #1191 chained from GATE #1190. Wording corrections from notes: N1 (no repository artifact defines installed-host acceptance step 4 yet; the planned checklist entry first defines it) and N3 (the committed host-title evidence is the diff regenerated at implement, replacing the stale titles-host.diff). Notes N2, N4, N5 and N6 need no plan-text correction and are left to implement, seal or the owner. The candidate patch is unchanged (sha256 90575c41, patch id e940afa14248e537851049ab4e21dc889cb6dc70); LD20, LD21, every measurement and the 160 count stand. Plan gate human_oversight absent. Branch-local. Next: an owner authorization naming the iteration-13 audit gate, or a truthfully recorded human audit, then a fresh independent /qor-audit."
+}
