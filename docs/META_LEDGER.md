@@ -40508,3 +40508,28 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Phase 6 implemented red first after audit #1150 PASS; audit gate 3bf51170 records override under the owner's authorization for that gate only (OWNER-OVERRIDE-AUTHORIZATION.md); no human reviewed it. An earlier application (94ffa2db..e93f0053) on an unauthorized override gate is reverted (d1a6069f..414a2177); the four work commits were re-applied by cherry-pick -x with identical blobs: M5 (4023f132) d5493aeb, M6 1ea3e790, fix (a1105538, 0o111 -> 0o100) ed258038, docs 8ad30e41. Red at 1ea3e790 with source equal to 0c335c92: M6 fails at 645 (approved 100755); green at ed258038: M1-M4 and M6 pass, M5 pending on win32; governed-commit suites 64 passing, 0 failing. Node 22.24.0: compile, bundle rc 0; lint 0 errors; test:node 1476/1457 pass, 4 fail, identical on baseline 0c335c92 (containmentMatrix read/write crash 0xC0000409 on Node 22 win32; T13(g)/LD20 host pip shims); FX1003 91/91; citation-parity rc 0. Not run: extension host, test:ui; M5 native proof is owner Linux evidence and exact-head CI. Receipt candidate d5dccdf4 stays excluded; not rejected, implemented or resolved. Branch-local; re-chained after #701 merges. Next: independent /qor-substantiate.
 
 ---
+
+### Entry #1153: SESSION SEAL - plan-723-publication-scope (iteration 7, Phase 6 LD18 owner execute bit)
+
+**Timestamp**: 2026-12-10T01:21:39Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-09T2337-54a5f8`
+**Risk Grade**: L3
+**Verdict**: PASS (Reality = Promise, with disclosures)
+**Entry ID**: `0be3828268f8`
+**Plan**: `.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 7, sha256 b58ddd635dbc3f005ce09bae8afb6a49ad069fbded480c2797cd9747dd856153; plan #1149, audit PASS #1150, correction #1151, implement #1152)
+**Target**: local `work/723-execbit` at 4668dc0fc28f39694dacd180225288c4b6aada7e; sealed PR #723 head 0c335c925a4d7d2ce418f9458a17d7e4e6a2e620
+**Report**: `.failsafe/governance/evidence/issue-723/SEAL-iter7.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-09T2337-54a5f8/substantiate.json` (verdict PASS; human_oversight override under OWNER-OVERRIDE-AUTHORIZATION.md, this gate only; no human reviewed it)
+**SSDF Practices**: PO.1.4, PS.2.1, PW.1.1, RV.1.1, RV.1.2
+**Feature Inventory**: Total: 823 / verified: 783 / unverified: 0 / n/a: 40
+**Spec Corpus Hash**: none (spec_fold: no deltas declared)
+
+**Content Hash**: `db0ca0f3b26f63851d2f8690699f922b7555ec141bd683fa48d1878502955080`
+**Previous Hash**: `f9d8612cdefe97f3ec2211a3310757b140547f9f5ae0cd23925e4b9fd21c7fc6`
+**Chain Hash (Merkle seal)**: `f528dac052cb2449eb0bdafdcf214f52436045832e26b18f983f3d04f6305cbe`
+
+**Decision**: Independent fresh-context Judge. Reality = Promise: outside governance records the diff 0c335c92..4668dc0f is exactly the line-136 expression 0o111 -> 0o100 in governedCommitSelectionFiles.ts, M5 (from 4023f132, unchanged) and M6 in governedCommitManifestMode.realGit.test.ts, and the two doc touches (contract line 137 'owner execute'; FX885 M1-M4 -> M1-M6). Re-applied blobs equal the reverted originals (62232cab, fe4f2924, 49ebc545, f1ffe420). Judge-run on Node 22.24.0 win32: M6 red at 645 with the expression reverted (source = 0c335c92), red at 744 under a 0o000 mutation, green at HEAD; governed-commit suites 64 passing, 1 pending (M5); npm test 6446 passing, 35 pending, 2 failing (bicameral install-handler, host pip not on a trusted path), architecture 19; test:node 1476/1457 pass, 4 fail (containmentMatrix read/write 0xC0000409 on Node 22, read passes on Node 24; T13(g)/LD20 host pip), all environmental and outside the change; test:ui 264 passed; FX1003 91/91; citation-parity rc 0. Ledger #1149-#1152 recomputed; verify-ledger post-anchor clean; ledger-fork rc 0; sidecars payload_ok/hmac_ok; intent lock VERIFIED; governance-health 8/8; publication boundary 754 = 754; ledger additions ASCII; no local paths or identifiers. human_oversight override is recorded under the owner's authorization for this gate only; it covers only the oversight field, not any technical finding; no human reviewed this gate. Receipt candidate d5dccdf4 stays excluded; not rejected, implemented or resolved (O4). M5 native proof pending exact-head Linux CI. Not merge-admissible: O1-O4, exact-head CI, second review finding (87c18f73). Branch-local entry on work/723-execbit: its number collides with main and #701, and it is re-chained after #701 merges.
+
+---
