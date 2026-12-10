@@ -1,0 +1,113 @@
+X1 T1: 160 inputs, 0 differences
+X1 T2: 17 inputs, 0 differences
+X1 T3: 85 inputs, 0 differences
+X1 T4: 17 inputs, 0 differences
+X2 files: 8 changed, 0 added; code lines removed 80, added 128; only removed 29, only added 77
+X2 difference-set sha256: 1dc201ca3bbbfe81c9126189c47d299d707ca229cd8e6d3338fd10db8684748e
+- () => publishCheckRunPayload(buildManualAdvisoryPayload(ctx.headSha!), ctx, opts, defaultGitHubPost),
+- ...result.findings,
+- : result.findings;
+- ? [
+- ]
+- const approved = readGitContext(root);
+- const conclusion: CheckConclusion = hasFail ? 'failure' : hasWarn ? 'neutral' : 'success';
+- const ctx = readGitContext(root);
+- const error = (e: string | undefined): string => providerMessage(e ?? 'unknown error', creds);
+- const findings = truncated
+- const fresh = readGitContext(root);
+- const hasFail = findings.some((f) => f.severity === 'fail');
+- const hasWarn = findings.some((f) => f.severity === 'warn');
+- const head = pre.code === 0 && FULL_NAME.test(preName) ? preName : unborn ? null : undefined;
+- const reason = res.status === undefined ? 'transport-refused' : res.status === 201 ? 'unconfirmed-response' : 'github-error';
+- const unborn = pre.code === 1 && !preName && !pre.stderr.trim();
+- freshContext: async () => readGitContext(root),
+- if (!root) { vscode.window.showWarningMessage('No workspace folder open.'); return; }
+- if (consent !== 'Publish advisory') return;
+- if (slug && prNumber) {
+- import { publishCheckRunPayload, defaultGitHubPost, defaultGitHubGet, resolveApiBase, type GitContext } from '../integrations/github-checks/github-checks-client';
+- return notPublished(reason, res.error, res.status);
+- return { findings, conclusion };
+- return;
+- return;
+- return;
+- snapshot[key] = value === true ? true : typeof value === 'string' ? value.trim().length > 0 : false;
+- vscode.window.showErrorMessage(`GitHub advisory publish failed: ${error(result.error)}`);
+- vscode.window.showWarningMessage(`PR-linkage check skipped: ${error(linkage.error)}.`);
++ () => publishCheckRunPayload(buildManualAdvisoryPayload(approved.ctx.headSha!), approved.ctx, opts, defaultGitHubPost),
++ ): Promise<ApprovedAdvisory | undefined> {
++ ): Promise<IssueWindowResult> {
++ ): Promise<void> {
++ ...findings,
++ ];
++ approved: ApprovedAdvisory, opts: GitHubAdvisoryOptions, creds: IntegrationCredentials,
++ await publishLinkageForHead(approved, opts, creds);
++ const approved = await approveAdvisory(opts);
++ const approved = readContext(root);
++ const ctx = readContext(root);
++ const findings = withTruncationDisclosure(result.findings, truncated);
++ const fresh = readContext(root);
++ const head = headBeforeCommit(pre, preName);
++ const issueWindow = await fetchIssueWindow(get, base, failed);
++ const { openIssues, knownIssues, knownPrs, truncated } = issueWindow;
++ const { root, ctx } = approved;
++ export async function approveAdvisory(
++ export async function fetchIssueWindow(
++ export async function publishLinkageForHead(
++ export function headBeforeCommit(pre: { code: number; stderr: string }, preName: string): string | null | undefined {
++ export function interpretPullRequestResponse(res: { status: number; body: string }): CreatePullRequestResult {
++ export function linkageConclusion(findings: LinkageFinding[]): CheckConclusion {
++ export function refusalReason(status: number | undefined): string {
++ export function reportAdvisory(result: PublishCheckResult, creds: IntegrationCredentials): void {
++ export function withTruncationDisclosure(findings: LinkageFinding[], truncated: boolean): LinkageFinding[] {
++ export type IssueWindowResult =
++ freshContext: async () => readContext(root),
++ get: IssueGet, base: string, failed: (status: number) => boolean,
++ if (!approved) return;
++ if (!issueWindow.ok) return { ok: false, error: issueWindow.error };
++ if (!root) { vscode.window.showWarningMessage('No workspace folder open.'); return undefined; }
++ if (!slug || !prNumber) return;
++ if (!truncated) return findings;
++ if (consent !== 'Publish advisory') return undefined;
++ if (findings.some((f) => f.severity === 'fail')) return 'failure';
++ if (findings.some((f) => f.severity === 'warn')) return 'neutral';
++ if (pre.code === 0 && FULL_NAME.test(preName)) return preName;
++ if (pre.code === 1 && !preName && !pre.stderr.trim()) return null;
++ if (status === 201) return 'unconfirmed-response';
++ if (status === undefined) return 'transport-refused';
++ import type { CreatePullRequestResult } from './github-checks-client';
++ import type { LinkageFinding } from './pr-linkage-audit';
++ import { fetchIssueWindow, withTruncationDisclosure } from './pr-linkage-issues';
++ import { interpretPullRequestResponse } from './pull-request-response';
++ import { publishCheckRunPayload, defaultGitHubPost, defaultGitHubGet, resolveApiBase, type GitContext, type PublishCheckResult } from '../integrations/github-checks/github-checks-client';
++ interface ApprovedAdvisory { root: string; ctx: GitContext }
++ opts: GitHubAdvisoryOptions, readContext: ReadContext = readGitContext,
++ readContext: ReadContext = readGitContext,
++ reportAdvisory(result, creds);
++ return 'github-error';
++ return 'success';
++ return [
++ return interpretPullRequestResponse(res);
++ return notPublished(refusalReason(res.status), res.error, res.status);
++ return undefined;
++ return undefined;
++ return undefined;
++ return undefined;
++ return { findings, conclusion: linkageConclusion(findings) };
++ return { ok: true, openIssues, knownIssues, knownPrs, truncated };
++ return { root, ctx };
++ snapshot[key] = value === true || (typeof value === 'string' && value.trim().length > 0);
++ type IssueGet = (url: string) => Promise<{ status: number; body: string }>;
++ type ReadContext = (cwd: string) => GitContext;
++ vscode.window.showErrorMessage(`GitHub advisory publish failed: ${providerMessage(result.error ?? 'unknown error', creds)}`);
++ vscode.window.showWarningMessage(`PR-linkage check skipped: ${providerMessage(linkage.error ?? 'unknown error', creds)}.`);
++ | { ok: false; error: string };
++ | { ok: true; openIssues: number[]; knownIssues: number[]; knownPrs: number[]; truncated: boolean }
++ }
++ }
++ }
++ }
++ }
++ }
++ }
++ }
+X1 and X2: pass (X2 difference set printed with --print; compare its hash with the plan)

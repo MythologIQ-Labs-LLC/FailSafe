@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-10T0824-811214",
-  "ts": "2026-12-10T17:23:34Z",
+  "ts": "2026-12-10T19:12:01Z",
   "plan_path": ".failsafe/governance/plans/plan-723-publication-scope.md",
   "phases": [
     "Publication guard module and real-Git guard tests",
@@ -124,13 +124,13 @@
     "powershell -NoProfile -ExecutionPolicy Bypass -File tools/reliability/prepush-validate.ps1",
     "npx mocha --ui tdd --timeout 60000 out/test/extension/governedCommitManifestMode.realGit.test.js"
   ],
-  "iteration": 13,
-  "source_revision": "dfc82e6e88bef6776dc5400933436f98890d966c",
+  "iteration": 14,
+  "source_revision": "b32c621d9ad108cda96f038bc3ffd4bba299e4bd",
   "main_revision": "9c70ad92",
-  "plan_sha256": "93060e20259851e46e61863db45102e16fc185098059470389e426e34ed26cf8",
+  "plan_sha256": "a4ca6e149eaff1d9dc1005e6f790fd1e0bd6a33126c58f7bc173b80e5d55ae4c",
   "research_brief": "docs/research-brief-723-publication-scope-2026-12-03.md",
-  "supersedes_plan_sha256": "6c09d5fb98e7ad5b77d379e43a45435a078a909d232d4648c08a79b8e8be15ed",
-  "branch_head": "dfc82e6e",
+  "supersedes_plan_sha256": "93060e20259851e46e61863db45102e16fc185098059470389e426e34ed26cf8",
+  "branch_head": "b32c621d",
   "excluded_candidates": [
     "d5dccdf4a862627564faa056a42c146067267899 (create-only receipt; separate candidate, exclusion is not rejection, implementation or resolution)"
   ],
@@ -140,9 +140,9 @@
   ],
   "owner_equivalence_evidence": "PR #723 review reply 4813335993 (69 actual-Git scenario pairs, 18/18 tests)",
   "razor_baseline_correction": "file finding introduced by this PR (main 209 lines); commitPushOpenPr pre-existing on main (58 lines) and grown to 171",
-  "candidate_patch_sha256": "90575c410ded8081f67e3eba34ce8b21689bf2c08c09eeab01327108dae45e3c",
-  "candidate_patch_location": ".failsafe/local/723-iter11/candidate.patch (ignored; not committed)",
-  "candidate_patch_id": "e940afa14248e537851049ab4e21dc889cb6dc70",
+  "candidate_patch_sha256": "ac9e86282b110146a79fe2875da7307074b9954d1f1d69b50c94527be95f572c",
+  "candidate_patch_location": ".failsafe/local/723-iter14/candidate.patch (ignored; not committed)",
+  "candidate_patch_id": "c9114339f64fd376d61be5a0ec28b71311404603",
   "x2_difference_set_sha256": "1dc201ca3bbbfe81c9126189c47d299d707ca229cd8e6d3338fd10db8684748e",
   "evidence_scripts_sha256": {
     "razor11-measure.cjs": "e1663567a1b2c927d6f361493d79682083256c8a40a8c250dc894b03080eb1e0",
@@ -150,17 +150,27 @@
     "razor11-test-inventory.cjs": "d8bf1e2de80dc3ce95b9f5c8b6e0500349c6b9c003a4b855ee380802c595bdcd"
   },
   "architecture_plan_sha256": "97918e988c964b806b3666a8a489cf0a6f763891c34a96e1cf159b9c62f35ec5",
-  "answers_audit": "#1190 VETO V1 (D6: no specific override authorization or iteration named; each override gate must cite an owner authorization whose verbatim text names that gate, else human_oversight recorded truthfully; ledger sequence corrected); notes N1, N3 as wording corrections; candidate patch unchanged",
+  "answers_audit": "none: iteration 14 answers an implement finding, not an audit (audit #1192 PASS on iteration 13)",
   "e2e_token_authorization": {
     "path": ".failsafe/governance/evidence/issue-723/OWNER-E2E-TOKEN-AUTHORIZATION.md",
     "sha256": "2ef061a4881186633e9ed30e55c53705146154df9f597d36e45af94a15bc91b8"
   },
+  "answers_finding": "stopped iteration-13 implement (red c20792b5, green b32c621d; no implement gate or ledger entry): npm test default config failed the unchanged #474 C4 conformance check (capability-conformance.test.ts:83, github-checks-command.ts recorder after the withProgress anchor). Option A: the recorder returns to the publishAdvisory orchestrator; conformance row unchanged. Plan-text corrections: red-step prediction, npm test in pre-audit verification, D6 ledger sequence (PLAN #1193 from GATE #1192), intent lock re-capture, g4RepoIntegrity observation",
+  "stopped_implement_commits": [
+    "c20792b5 (red)",
+    "b32c621d (green, iteration-13 candidate, patch id e940afa14248e537851049ab4e21dc889cb6dc70)"
+  ],
+  "delta_patch_sha256": "4282c8f471f99f695d4529540ff08677e55e19bff7235d04adc65bc4027ff7db",
+  "delta_patch_id": "33451023e10d1b06dd222cf0992a911f8312da8b",
+  "delta_patch_location": ".failsafe/local/723-iter14/delta-from-b32c621d.patch (ignored; not committed)",
+  "supersedes_candidate_patch_sha256": "90575c410ded8081f67e3eba34ce8b21689bf2c08c09eeab01327108dae45e3c",
+  "supersedes_candidate_patch_id": "e940afa14248e537851049ab4e21dc889cb6dc70",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-10T17:23:34Z"
+    "ts": "2026-12-10T19:12:01Z"
   }
 }

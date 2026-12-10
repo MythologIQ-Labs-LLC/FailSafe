@@ -1,0 +1,15 @@
+{
+ "number": 1193,
+ "title": "PLAN - plan-723-publication-scope (iteration 14)",
+ "fields": {
+  "Timestamp": "2026-12-10T19:12:05Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-10T0824-811214`",
+  "Risk Grade": "L3",
+  "Plan": "`.failsafe/governance/plans/plan-723-publication-scope.md` (iteration 14, sha256 a4ca6e149eaff1d9dc1005e6f790fd1e0bd6a33126c58f7bc173b80e5d55ae4c; supersedes iteration 13 93060e20259851e46e61863db45102e16fc185098059470389e426e34ed26cf8, preserved in Git at 9b134c2b)",
+  "Answers": "Regression found by the stopped iteration-13 implement (red c20792b5, green b32c621d; no implement gate or entry): `npm test` failed the unchanged #474 C4 conformance check",
+  "Gate": "`.qor/gates/2026-12-10T0824-811214/plan.json` (plan-iter4.json)"
+ },
+ "body": "Iteration 13 implement stopped under E1' after audit PASS #1192: npm test (default config) at b32c621d failed capability-conformance.test.ts:83, because P2 moved recordIntegrationHealth('github-checks', ...) into reportAdvisory, above the withProgress anchor. Option A chosen: the recorder returns to the publishAdvisory orchestrator directly after withProgress (where df5c8021 has it); the conformance row is unchanged. Option B (editing the contract row) rejected because A meets the Razor: publishAdvisory 11/1, reportAdvisory 10/1, file 178 lines, no nested ternary, nothing moved or duplicated. Delta from b32c621d: 3 files (command, the reportAdvisory differential test without the health assertions, three FX1003 citations re-anchored), patch id 33451023e10d1b06dd222cf0992a911f8312da8b. New candidate sha256 ac9e86282b110146a79fe2875da7307074b9954d1f1d69b50c94527be95f572c, patch id c9114339f64fd376d61be5a0ec28b71311404603 (supersedes 90575c41 / e940afa1); E1' is two-part (from 51bdb75c and from this plan commit). Plan-time on the candidate: conformance 9 passing; 127 passing 1 pending; 160 passing; 51 passing; full-range Razor no new or increased violation (two cells differ from b32c621d); X1 0 differences; X2 hash 1dc201ca unchanged; inventory 426/426 unchanged; FX1003 91/91; npm test 6463 passing, 35 pending, 2 failing (known host tar failures only). Plan-text corrections: red-step prediction (consumerHarness TS2307 and three TS7006), npm test added to pre-audit verification, D6 ledger sequence PLAN #1193 from GATE #1192, no owner authorization names any iteration-14 gate, intent lock re-captured at the iteration-14 implement, g4RepoIntegrity ENOENT recorded as an observation. Plan gate human_oversight absent. Branch-local. Next: fresh independent /qor-audit."
+}
