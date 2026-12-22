@@ -41681,3 +41681,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Amends IMPLEMENT #1203. CodeQL reported one alert on 82f7db59 (js/incomplete-sanitization, high) for a test helper in CommitGuard.states.test.ts that inserts a line after the first line break with a string replace. The replace was meant to touch only the first one, so the alert was a false positive. The helper now splits and joins the lines (e7a13a00). No alert was dismissed and no scan setting changed. It is the only source change since 6f21aa4f; no product code changed. A fresh-context AI subagent that wrote none of it compared both forms on 33,228 scripts with no difference, saw the states suite pass 17 of 17 and fail 4 of 17 with the refused narrow rule put back, and found that PASS #1202 still stands. The hosted Full Test Suite passed on 82f7db59. No person reviewed this. Not sealed; the merge waits for the hosted checks on the new head.
 
 ---
+
+### Entry #1211: IMPLEMENT (merge of main a5cbf1a9) - plan-759-commit-hook-original-checks (iteration 4); not sealed
+
+**Timestamp**: 2026-12-22T23:39:57Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-22T1950-9541a3`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (iteration 4, sha256 f820b871268daae75777ee40b60c01b59789c2e6c1e6a6675082173e79f9c13c), audited PASS #1208 (written as #1202); source now e7a13a00
+**Report**: `.failsafe/governance/evidence/issue-759/LEDGER-RECHAIN.md` (Content Hash = SHA256)
+**Gate**: none new; `.qor/gates/2026-12-22T1950-9541a3/audit.json` and `implement.json` keep naming source 6f21aa4f
+
+**Content Hash**: `61f5fd2633378768c36a2e49d5a1eb9439cb1c066e5184a119b9465cf98130f9`
+**Previous Hash**: `e79d1f0a12f9e75261de74d420449809b11bb1da57513fb921cdd4dd20d69306`
+**Chain Hash (Merkle seal)**: `7be574ab61916e079cca02a4d21bc83d5d228346cc650ec0dbf400494ed0e3e2`
+
+**Decision**: Merge of main a5cbf1a9 (#755) into the lane of PR #759 with git merge --no-ff; 5cc9e732 stays an ancestor. Main's META_LEDGER through #1199 is kept byte for byte and this lane's #1194-#1204 are re-chained as #1200-#1210 (+6); older text keeps the numbers of its time, mapped in the report. Conflicts were five records; no FailSafe or .github path conflicted and the audited source is unchanged, so PASS #1208 still applies. On the merged tree: tsc clean, 84 of 84 CommitGuard tests, 117 of 117 script tests, verify-ledger post-anchor clean. All hosted checks passed on 5cc9e732 before the merge. Linux only. No person reviewed this. Not sealed; the merge into main waits for the hosted checks on this head.
+
+---
