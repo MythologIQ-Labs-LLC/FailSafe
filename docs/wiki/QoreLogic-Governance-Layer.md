@@ -1,6 +1,6 @@
 # QoreLogic Governance Layer
 
-QoreLogic is the deterministic governance engine at the heart of FailSafe. It enforces safety policies at the editor boundary using code, not prompts.
+QoreLogic is the deterministic governance engine at the heart of FailSafe. It decides safety policy with code, not prompts, and applies it where FailSafe controls the action. Editor saves are observed, not prevented by FailSafe.
 
 ## Philosophy: Deterministic vs. Prompt-Based
 

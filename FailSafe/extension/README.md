@@ -173,7 +173,7 @@ Under the hood this is a governance-integrity release. Five checks were found re
 - **Integration hardening + a 69% smaller package.** MCP installs can no longer destroy an unparseable `.mcp.json`; SARIF/Sentry imports are malformed-proof and never silently drop findings; the PR-linkage check paginates (no more false findings); build intermediates and governance scan outputs can never ship in the VSIX.
 - **Enforce is now the default governance mode.** New and never-configured installs use Enforce policy checks by default, including L3 approvals on supported paths. Editor saves are observed, not prevented by FailSafe. Observe and Assist are unchanged and one command away (`FailSafe: Set Governance Mode`); a one-time notice on upgrade offers the mode picker. Unresolvable mode values and a missing ACP mode mirror now fail closed to enforce.
 - **Enforcement works on every tier.** Editor-save policy evaluation no longer consults any feature gate; it does not prevent the save.
-- **Enforce-mode Create Intent flow.** Creating an intent in enforce mode first selects the plan it serves, with an explicit switch-mode escape; the writes-blocked dialog offers `Set Governance Mode`.
+- **Enforce-mode Create Intent flow.** Creating an intent in enforce mode first selects the plan it serves, with an explicit switch-mode escape; the dialog for a denied write offers `Set Governance Mode`.
 - **Cleaner product surface.** The observe-mode advisory banner and settings hint are removed, and `/api/v1/status` now reports the true governance mode.
 - **Agent Skills marketplace category.** Install the MIT-licensed [mattpocock/skills](https://github.com/mattpocock/skills) packs (Wayfinder decision-ticket planning + engineering/productivity companions) as governed, risk-scored marketplace entries.
 - **Mind Map view prefs survive reload on any machine.** Fixed a view-preferences identity race caught by the release gate.
@@ -212,7 +212,7 @@ The full release-by-release history (v5.x and earlier) lives in [CHANGELOG.md](.
 
 ## QorLogic: The Governance Layer
 
-QorLogic is the deterministic governance engine that enforces safety policies at the editor boundary. It operates on a fundamental principle: **governance decisions are made by code, not by asking an LLM to follow rules.**
+QorLogic is the deterministic governance engine that decides safety policy and applies it where FailSafe controls the action. Editor saves are observed, not prevented by FailSafe. It operates on a fundamental principle: **governance decisions are made by code, not by asking an LLM to follow rules.**
 
 ### Prompt Guidelines vs. Deterministic Governance
 
@@ -285,7 +285,7 @@ Switch modes via:
 - Command: `FailSafe: Set Governance Mode`
 - Settings: `failsafe.governance.mode`
 
-### 2. Save-Time Governance Gate
+### 2. Save-Time Policy Check
 
 FailSafe evaluates save operations against the active Intent and reports a policy denial when no active Intent exists or when a file is out of scope. VS Code does not let an extension cancel an editor save, so the denial is observed, not prevented: the file may still be written.
 

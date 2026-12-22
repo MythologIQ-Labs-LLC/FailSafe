@@ -123,8 +123,8 @@ export const GLOSSARY_LESSONS_B: Lesson[] = [
         "halts the action on supported paths. " +
         "Editor saves are observed, not prevented by FailSafe.",
       advanced:
-        "Enforcement Engine = applies the verdict. Advice->barrier; " +
-        "mode-gated effect.",
+        "Enforcement Engine = applies the verdict on supported paths. Advice->barrier; " +
+        "mode-gated effect. Editor saves are observed, not prevented by FailSafe.",
     },
   },
   {

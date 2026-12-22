@@ -70,13 +70,13 @@ Fixed in v4.6.2/v4.6.3. If you're on an older version, update. The fix adds `dot
 
 ### Governance
 
-#### "Editor-save policy denial in Enforce mode"
+#### "Editor-save policy denial"
 
-In Enforce mode, policy can deny an editor-save operation. Editor saves are observed, not prevented by FailSafe. The file may still reach disk:
+Policy can deny an editor save in any mode, for example when no intent is active. Editor saves are observed, not prevented by FailSafe. The file may still reach disk:
 
-1. Check your governance mode: `FailSafe: Set Governance Mode`
-2. If testing, switch to `observe` or `assist` mode
-3. For L3 blocks, check the L3 approval queue in the Command Center
+1. Create or activate an intent that covers the file, with the button on the message or `@failsafe /intent` in chat
+2. Check your governance mode: `FailSafe: Set Governance Mode`. Switching it does not stop this message
+3. For actions waiting on an L3 approval, check the L3 approval queue in the Command Center
 
 #### "L3 approval queue not processing"
 

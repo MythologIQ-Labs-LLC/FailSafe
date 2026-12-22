@@ -188,6 +188,12 @@ suite("Education lessons registry (FX591)", () => {
     }
   });
 
+  test("#505 every level of the Enforcement Engine term, and the first level of the risk tiers, disclose the editor-save boundary", () => {
+    const texts = PROFICIENCY_LEVELS.map((level) => getLesson("glossary.enforcement-engine", level));
+    texts.push(getLesson("glossary.risk-tiers", "beginner"));
+    for (const text of texts) assert.match(String(text), /Editor saves are observed, not prevented by FailSafe\./);
+  });
+
   test("FX591 getLesson falls back when the requested level is absent", () => {
     // Synthetic lesson with only an intermediate body — exercises the
     // documented fallback chain without depending on registry gaps.

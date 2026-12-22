@@ -7,7 +7,7 @@ FailSafe supports three governance modes to match your workflow needs. Mode dete
 | Mode | Blocking | Friction | Best For |
 |------|----------|----------|----------|
 | **Observe** | Never | Zero | New users, exploration, learning |
-| **Assist** | On warnings | Low | Most development workflows (recommended) |
+| **Assist** | Never; warns | Low | Most development workflows (recommended) |
 | **Enforce** | Policy gates on supported paths; editor saves are observational | High | Governed development |
 
 ## Switching Modes
@@ -77,7 +77,7 @@ FailSafe: Set Governance Mode
 **Behavior**: Policy checks and L3 approvals on supported paths. Editor saves are observed, not prevented by FailSafe.
 
 - **Editor-save policy checks**: A denial is reported; VS Code may still persist the edit
-- **L3 mandatory approval**: Human must approve all L3 changes
+- **L3 approval**: A human must approve L3 changes on supported paths. An L3 file saved in the editor is not held back
 - **No auto-approve**: Even L1 changes are logged with full context
 - **Break-glass available**: Emergency override with time limit and audit trail
 - **Optional commit check**: `FailSafe: Install Commit Hook` adds a pre-commit check that needs an active intent. It lets the commit through when VS Code is closed

@@ -69,7 +69,8 @@ export const GLOSSARY_LESSONS_A: Lesson[] = [
         "FailSafe sorts actions by how risky they are. L1 is low risk and " +
         "routine, L2 is moderate, and L3 is high risk — something that could " +
         "do real damage. L3 actions need your explicit approval before they " +
-        "run.",
+        "run, wherever FailSafe controls the action. " +
+        "Editor saves are observed, not prevented by FailSafe.",
       intermediate:
         "Risk tiers grade each action so governance can be proportionate: " +
         "L1/L2 typically proceed with a record, while L3 triggers an " +

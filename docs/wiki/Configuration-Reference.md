@@ -10,7 +10,7 @@ Access via: File → Preferences → Settings → Search "failsafe"
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
-| `failsafe.governance.mode` | `enum` | `"observe"` | Governance mode: `observe`, `assist`, or `enforce` |
+| `failsafe.governance.mode` | `enum` | `"enforce"` | Governance mode: `observe`, `assist`, or `enforce` |
 | `failsafe.governance.overseerId` | `string` | `"did:myth:overseer:local"` | DID identity for the governance overseer |
 
 ### Sentinel
@@ -28,7 +28,7 @@ Access via: File → Preferences → Settings → Search "failsafe"
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
 | `failsafe.qorlogic.ledgerPath` | `string` | `".failsafe/ledger/soa_ledger.db"` | Path to SOA Ledger database |
-| `failsafe.qorlogic.strictMode` | `boolean` | `false` | Block on all warnings |
+| `failsafe.qorlogic.strictMode` | `boolean` | `false` | Reserved: no check reads it yet, so it changes nothing |
 | `failsafe.qorlogic.l3SLA` | `number` | `120` | L3 first response SLA in seconds |
 | `failsafe.qorlogic.pythonPath` | `string` | `""` | Deprecated: ignored for governance; read only to detect an existing external Qor-logic install |
 

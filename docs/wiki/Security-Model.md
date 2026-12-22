@@ -51,7 +51,7 @@ This enables verification that file contents haven't changed since the governanc
 
 FailSafe evaluates editor-save events through its governance router. Editor saves are observed, not prevented by FailSafe.
 
-1. **Governance mode check** — Observe records, Assist warns, Enforce evaluates denial policy on supported paths
+1. **Governance mode check** — Observe records, Assist warns, Enforce evaluates denial policy on supported paths. A denied editor save is reported in every mode
 2. **Risk classification** — L1/L2/L3 determines enforcement level
 3. **Policy evaluation** — Deterministic rules applied
 4. **Verdict** — PASS/WARN/BLOCK/ESCALATE/QUARANTINE
