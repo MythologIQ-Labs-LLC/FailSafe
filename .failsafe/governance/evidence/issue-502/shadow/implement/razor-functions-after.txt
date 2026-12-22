@@ -1,0 +1,201 @@
+# function lengths, before = 17bde872 (baseline source), after = working tree
+## SchemaVersionManager.applyMigration
+before   35 applyMigration
+after    33 applyMigration
+## src/qorelogic/shadow/ShadowGenomeMigration130.ts (all bodies, suites excluded per LD7)
+   1 COLUMN_DEFINITIONS.map ([name]) => name
+   1 COLUMN_DEFINITIONS.map ([name, definition]) => `${name} ${definition}`
+  20 rebuildShadowGenome
+  16 reportMigrations
+   7 results.forEach result => {
+            if (result.success) {
+              
+   1 results.find result => !result.success
+## src/qorelogic/shadow/ledgerReference.ts (all bodies, suites excluded per LD7)
+   7 <anon>
+  15 assertLedgerReference
+## src/test/qorelogic/ShadowGenomeLedgerRef.test.ts (all bodies, suites excluded per LD7)
+  12 configFor
+   1 <anon>
+   1 <anon>
+   1 <anon>
+   1 <anon>
+   1 <anon>
+   1 <anon>
+   1 <anon>
+   1 <anon>
+   8 verdict
+  10 start
+   1 quiet () => ledger.initialize()
+   1 quiet () => genome.initialize()
+   3 stop
+   4 setup () => {
+    root = fs.mkdtempSync(path.join(os.tmpdir(), 'fs
+   4 teardown () => {
+    stop();
+    try { fs.rmSync(root, { recursive: t
+   7 test 'both managers are available and use separate database files
+   6 test 'archiveFailure without a ledger reference persists a row'
+   8 test 'archiveFailure with a real ledger reference persists the re
+   1 rows.map (r) => r.ledgerRef
+  19 test 'write, close, reopen, write again and read both rows from t
+   7 test 'an unknown ledger reference is refused and nothing is writt
+   8 test 'a reference cannot be verified while the ledger is unavaila
+   8 test 'invalid references are refused'
+   6 refusedAs
+   4 <anon>
+## src/test/qorelogic/ShadowGenomeMigration130.test.ts (all bodies, suites excluded per LD7)
+   4 read
+   1 versions
+   1 db.prepare('SELECT version FROM schema_version ORDER BY id').all().map (r) => (r as { version: string }).version
+   1 foreignKeys
+   1 sequence
+   2 indexes
+   1 (db.pragma('index_list(shadow_genome)') as Array<{ name: string }>)
+  .map (i) => [i.name, (db.pragma(`index_info(${i.name})`) as Array
+   1 (db.pragma(`index_info(${i.name})`) as Array<{ name: string }>).map (c) => c.name
+   1 image
+   7 schemaDigest
+   1 objects.map (o) => `-- ${o.type} ${o.name}\n${o.sql};`
+   8 setTableSql
+  11 insertRows
+  19 build120
+   1 MIGRATIONS.filter (x) => x.version <= '1.2.0'
+   9 openGenome
+   1 <anon>
+   1 quiet () => genome.initialize()
+   5 setup () => {
+    root = fs.mkdtempSync(path.join(os.tmpdir(), 'fs
+   4 teardown () => {
+    for (const m of open.splice(0)) { m.close(); }
+ 
+  12 test 'an existing 1.2.0 database migrates to 1.3.0 keeping rows, 
+   7 test 'a fresh install reaches 1.3.0 with no foreign key and forei
+  19 test 'a failure mid-migration leaves the 1.2.0 database intact'
+   4 get
+   1 <anon>
+   1 quiet () => new SchemaVersionManager(failing).migrate()
+   1 results.map (r) => [r.version, r.success]
+   1 read file
+  14 test 'a failed migration makes the manager unavailable instead of
+  12 test 'repeated initialization is idempotent'
+  20 test 'rollback to 1.2.0 keeps the 1.2.0 columns, rows and sequenc
+   1 quiet () => svm.rollback('1.2.0')
+   1 read reference
+   1 quiet () => svm.migrate()
+  20 test 'a second connection with a stale pending list applies nothi
+   1 quiet () => new SchemaVersionManager(a).migrate()
+   1 applyStale
+   1 stale.map (m) => svmB.applyMigration(m)
+   1 applyStale().map (r) => [r.version, r.success]
+   1 ALL_VERSIONS.map (v) => [v, true]
+   1 applyStale().every (r) => r.success
+   5 test 'the 1.3.0 checksum pins its DDL'
+## src/test/qorelogic/ShadowGenomeVerdictPath.test.ts (all bodies, suites excluded per LD7)
+  12 configFor
+   1 <anon>
+   1 <anon>
+   1 <anon>
+   1 <anon>
+   1 <anon>
+   1 <anon>
+   1 <anon>
+   1 <anon>
+  14 runVerdict
+   1 quiet () => ledger.initialize()
+   1 quiet () => genome.initialize()
+   1 <anon>
+   1 <anon>
+   1 <anon>
+   1 <anon>
+   1 quiet () => engine.generateVerdict(event as unknown as SentinelEve
+   4 archivedRows
+   1 archiveAction
+   1 verdict.actions.find (a) => a.type === 'SHADOW_ARCHIVE'
+   4 setup () => {
+    root = fs.mkdtempSync(path.join(os.tmpdir(), 'fs
+   4 teardown () => {
+    for (const m of open.splice(0)) { m.close(); }
+ 
+  10 test 'a Sentinel failure with a stub-mode ledger is archived with
+   1 <anon>
+  10 test 'a Sentinel failure with a live ledger is archived with its 
+## src/test/qorelogic/SchemaVersionManager.test.ts (all bodies, suites excluded per LD7)
+   3 makeDb
+   1 setup () => { db = makeDb(); }
+   1 teardown () => { db.close(); }
+   6 test 'FX331 initialize — creates schema_version table'
+   5 test 'FX331 getCurrentVersion — empty table returns null'
+   5 test 'FX331 getAppliedMigrations — empty table returns empty arra
+   8 test 'FX331 getPendingMigrations — fresh DB returns all migration
+   1 pending.every p => p.version && p.checksum && typeof p.up === 'function'
+  10 test 'FX331 migrate — applies all pending migrations and records 
+   1 results.every r => r.success && r.direction === 'up'
+   9 test 'FX331 migrate — getCurrentVersion returns latest after migr
+   7 test 'FX331 verifyMigrationIntegrity — clean migration set passes
+   9 test 'FX331 verifyMigrationIntegrity — tampered checksum fails'
+  13 test 'FX331 getStatus — reports currentVersion, latestVersion, pe
+   5 test 'FX331 validateOnInit — fresh install (no migrations) return
+   1 assert.doesNotThrow () => m.validateOnInit()
+   8 test 'FX331 validateOnInit — corrupted checksum throws'
+   1 assert.throws () => m.validateOnInit()
+  26 test 'FX331/FailSafe#414 validateOnInit — forward-written (newer-
+   1 assert.throws () => m.validateOnInit()
+   8 assert.throws () => m.validateOnInit()
+  24 test 'FX331/FailSafe#414 validateOnInit — forward version is diag
+  14 test 'FX331 rollback — to "0.0.0" reverts all applied migrations'
+   1 results.map r => [r.version, r.direction, r.success]
+   1 ['1.3.0', '1.2.0', '1.1.0', '1.0.0'].map v => [v, 'down', true]
+   8 test 'FX331 computeChecksum — deterministic 12-char hex'
+   3 test 'FX331 SCHEMA_VERSION_DDL — parses as valid SQL'
+   1 assert.doesNotThrow () => db.exec(SCHEMA_VERSION_DDL)
+## src/test/qorelogic/ShadowGenomeManager.test.ts (all bodies, suites excluded per LD7)
+  11 makeConfigProvider
+   1 <anon>
+   1 <anon>
+   1 <anon>
+   1 <anon>
+   1 <anon>
+   1 <anon>
+   1 <anon>
+   1 <anon>
+  18 buildVerdict
+   9 newManager
+   4 setup () => {
+    tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fs
+   9 teardown () => {
+    // Windows holds SQLite file locks until close(
+  11 test 'FX405 archiveFailure — persists row and returns assigned id
+  11 test 'FX329 getUnresolvedEntries — returns all unresolved, ordere
+   1 got.map (e) => e.id
+   8 test 'FX329 getUnresolvedEntries — limit parameter caps result si
+   7 test 'FX329 updateRemediationStatus — flipping to RESOLVED sets r
+   8 test 'FX329 updateRemediationStatus — IN_PROGRESS does not mark r
+  12 test 'FX329 analyzeFailurePatterns — groups UNRESOLVED entries by
+   1 patterns.reduce (sum, p) => sum + p.count
+  10 test 'FX329 analyzeFailurePatterns — excludes RESOLVED entries'
+   1 patterns.reduce (sum, p) => sum + p.count
+  12 test 'FX329 analyzeAllPatterns — includes both UNRESOLVED and RES
+   1 all.map (p) => p.remediationStatus
+   1 all.reduce (sum, p) => sum + p.count
+   5 test 'FX329 getUnresolvedEntries — empty database returns []'
+   5 test 'FX329 analyzeFailurePatterns — empty database returns []'
+   4 setup () => {
+    tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sg
+   6 teardown () => {
+    for (const m of activeManagers) {
+      try { 
+  15 test 'first initialize() creates shadow_genome with security colu
+   1 cols.map c => c.name
+   9 test 'supported current schema: getAvailability() reports availab
+   4 setup () => {
+    tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sg
+   6 teardown () => {
+    for (const m of activeManagers) {
+      try { 
+  21 writeForwardVersion
+  18 test 'reproduces: forward schema fails visibly, not as clean/empt
+  18 test 'unsupported schema cannot be confused with a genuinely empt
+  13 test 'remains fail-closed and non-destructive: true stub mode, no
+  21 test 'non-destructive: the on-disk future schema_version row is u
+  22 test 'restart/re-entry: a fresh manager instance re-derives the s

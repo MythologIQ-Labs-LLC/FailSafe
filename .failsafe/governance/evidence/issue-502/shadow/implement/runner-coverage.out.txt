@@ -1,0 +1,5 @@
+
+> mythologiq-failsafe@6.0.13 test:runner-coverage
+> node ./scripts/check-test-runner-coverage.cjs
+
+[test-runner-coverage] PASS — 807 test files, all claimed: 140 node --test (test:node), 600 vscode-test, 6 vscode-test (architecture-index configuration), 61 playwright.

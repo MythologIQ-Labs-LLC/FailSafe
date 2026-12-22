@@ -37,6 +37,8 @@ import {
     MigrationResult,
     UnsupportedShadowGenomeSchemaError
 } from './SchemaVersionManager';
+import { reportMigrations } from './ShadowGenomeMigration130';
+import { assertLedgerReference } from './ledgerReference';
 import type { EventBus } from '../../shared/EventBus';
 
 /**
@@ -151,17 +153,7 @@ export class ShadowGenomeManager {
             this.schemaVersionManager.validateOnInit();
 
             // Apply pending migrations
-            const migrationResults = this.schemaVersionManager.migrate();
-            if (migrationResults.length > 0) {
-                console.log(`Shadow Genome: Applied ${migrationResults.length} migration(s)`);
-                migrationResults.forEach(result => {
-                    if (result.success) {
-                        console.log(`  - ${result.version}: ${result.direction}`);
-                    } else {
-                        console.error(`  - ${result.version} failed: ${result.error}`);
-                    }
-                });
-            }
+            reportMigrations(this.schemaVersionManager.migrate());
             
             // Log schema status
             const status = this.schemaVersionManager.getStatus();
@@ -236,7 +228,7 @@ export class ShadowGenomeManager {
             }
         }
 
-        // Determine failure mode from verdict patterns
+        await assertLedgerReference(this.ledgerManager, verdict.ledgerEntryId);
         const failureMode = this.classifyFailureMode(verdict);
 
         // Generate negative constraint from failure analysis

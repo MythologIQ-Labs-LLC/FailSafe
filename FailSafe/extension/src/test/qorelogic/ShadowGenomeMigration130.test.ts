@@ -10,8 +10,9 @@ import * as path from 'path';
 import Database from 'better-sqlite3';
 import { ShadowGenomeManager } from '../../qorelogic/shadow/ShadowGenomeManager';
 import {
-  MIGRATIONS, SCHEMA_VERSION_DDL, SHADOW_GENOME_V1_DDL, SchemaVersionManager,
+  MIGRATIONS, SCHEMA_VERSION_DDL, SHADOW_GENOME_V1_DDL, SchemaVersionManager, computeChecksum,
 } from '../../qorelogic/shadow/SchemaVersionManager';
+import { MIGRATION_1_3_0, SHADOW_GENOME_V1_3_DDL } from '../../qorelogic/shadow/ShadowGenomeMigration130';
 import type { Migration, MigrationResult } from '../../qorelogic/shadow/SchemaVersionManager';
 import { quiet } from './ledgerTestKit';
 import type { IConfigProvider } from '../../core/interfaces';
@@ -226,5 +227,11 @@ suite('ShadowGenome migration 1.3.0 (FailSafe#502 unit B)', () => {
     assert.ok(applyStale().every((r) => r.success));
     assert.deepEqual(b.prepare('SELECT * FROM shadow_genome').all(), rows);
     assert.deepEqual(versions(b), ALL_VERSIONS);
+  });
+
+  test('the 1.3.0 checksum pins its DDL', () => {
+    assert.match(MIGRATION_1_3_0.checksum, /^[0-9a-f]{12}$/);
+    assert.equal(MIGRATION_1_3_0.checksum, computeChecksum(SHADOW_GENOME_V1_3_DDL));
+    assert.equal(MIGRATIONS[MIGRATIONS.length - 1], MIGRATION_1_3_0);
   });
 });
