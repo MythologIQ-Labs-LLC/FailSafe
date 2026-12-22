@@ -1,7 +1,8 @@
 # AUDIT REPORT
 
 **Tribunal Date**: 2026-12-22T01:38:22Z
-**Target**: `.failsafe/governance/plans/plan-minimatch-11-0-10-lockfile.md`, iteration 1, sha256 `8b54fe920ae84678cda62aa251e363ee040444bff273a8e6bd1f996a7a4bdeae` (verified)
+**Target**: `.failsafe/governance/plans/plan-minimatch-11-0-10-lockfile.md` (iteration 1, sha256 8b54fe920ae84678cda62aa251e363ee040444bff273a8e6bd1f996a7a4bdeae, verified)
+**Reissue**: formatting-only reissue r1 of the iteration-1 report recorded in ledger #1154, `AUDIT-PLAN-iter1.md` sha256 02c3962d4bbc32ab3d79d34df816a403ee57558f41a38d52143dbc02d813b413, which stays unchanged. Only the Target line changed (a comma followed the closing backtick, which frozen qor-logic 0.176.1 `verdict_dialect.TARGET_RE` cannot parse), and this Reissue line was added. Verdict, findings, reproduction results and audit date are unchanged. No new review was performed.
 **Branch / head**: `fix/minimatch-11.0.8-lockfile` at `97a69434` (plan commit); candidate `2910872b`; baseline protected main `d06c666b10ce622ed25868aa3f9b84aa025233fc` (equal to origin/main at audit time)
 **Session**: `2026-12-22T0127-bae2c3`; PLAN ledger #1153, chain `6b95ae63844a4b79a51f8e99769173e711b011503046dbaffd7aa384cc0717a1`
 **Risk Grade**: L2
