@@ -41536,3 +41536,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for PR #759. The code was written before its audit, as the plan states. Source 6f21aa4f is unchanged since PASS #1202. 84 CommitGuard tests pass; 450 stress commits clean; lint 0 errors; runner coverage PASS; integration-contracts 91 pass; test:node has one failure, T8, which needs PowerShell. Linux only: Windows, macOS and the real pre-commit framework were not run. Known gaps N1 to N9 are in the report, N2 first. No person reviewed this. Not sealed; the merge waits for the hosted Full Test Suite on the final head.
 
 ---
+
+### Entry #1204: IMPLEMENT (amended) - plan-759-commit-hook-original-checks (iteration 4), one test line; not sealed
+
+**Timestamp**: 2026-12-22T22:52:58Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-22T1950-9541a3`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (iteration 4, sha256 f820b871268daae75777ee40b60c01b59789c2e6c1e6a6675082173e79f9c13c), audited PASS #1202; source now e7a13a00
+**Report**: `.failsafe/governance/evidence/issue-759/AUDIT-DELTA-iter4.md` (check of the change by an independent AI subagent, verdict PASS; Content Hash = SHA256)
+**Gate**: none new; `.qor/gates/2026-12-22T1950-9541a3/audit.json` and `implement.json` keep naming source 6f21aa4f
+
+**Content Hash**: `a7cbada0bd3d4a22acb84a655b7860f3532152726af6cf34feea56f06d613191`
+**Previous Hash**: `3327b55d281faec75e5ff1c431eb6d3805b397a0a1f5aec5910895198f5687a2`
+**Chain Hash (Merkle seal)**: `cf2a63dc03848006cfdea14517f0b43b79369f567b3368a5ee373fdc2fd276ea`
+
+**Decision**: Amends IMPLEMENT #1203. CodeQL reported one alert on 82f7db59 (js/incomplete-sanitization, high) for a test helper in CommitGuard.states.test.ts that inserts a line after the first line break with a string replace. The replace was meant to touch only the first one, so the alert was a false positive. The helper now splits and joins the lines (e7a13a00). No alert was dismissed and no scan setting changed. It is the only source change since 6f21aa4f; no product code changed. A fresh-context AI subagent that wrote none of it compared both forms on 33,228 scripts with no difference, saw the states suite pass 17 of 17 and fail 4 of 17 with the refused narrow rule put back, and found that PASS #1202 still stands. The hosted Full Test Suite passed on 82f7db59. No person reviewed this. Not sealed; the merge waits for the hosted checks on the new head.
+
+---
