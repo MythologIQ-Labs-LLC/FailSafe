@@ -1,0 +1,60 @@
+{
+  "phase": "substantiate",
+  "session_id": "2026-12-22T0026-e7c5e0",
+  "ts": "2026-12-22T03:21:43Z",
+  "verdict": "PASS",
+  "merkle_seal": "10beb96e0bccd48dc67b02169b2c1d55b4c7af4eff6d11f260964862fe65d08f",
+  "content_hash": "1d12a4555ac5a28dd193a6b5f3b69032947ec4edb1e7ab64b27d3a60582ccdee",
+  "previous_hash": "1a99c1758967f96f9b1ba8feeb8eb111cf7a45034180c11c3f0c87398ee8739c",
+  "ledger_entry": 1166,
+  "entry_id": "6a83210ca2ee",
+  "reality_check": {
+    "missing": [],
+    "matches": 10,
+    "unplanned": [
+      "main d06c666b merge 345ba640 (plan non_goal; declared deviation; clean merge, no content beyond main)",
+      "main 12666aee merge bac6ec53 (plan non_goal; declared deviation; governance-record conflicts only; no content beyond main and the Dependabot pin lines)"
+    ]
+  },
+  "intent_lock_state": "verified",
+  "boundary_scope": "structural",
+  "skill_corpus": {
+    "scope": "auto",
+    "drift_count": 0
+  },
+  "report_path": ".failsafe/governance/evidence/issue-748/SUBSTANTIATE-merge-12666aee.md",
+  "plan_sha256": "37394f33d5d19d43f44a2f8b75293eb7c901e861726eb8f019340e552d7fd638",
+  "source_revision": "1666fecace7c50d7059cc8ffb31da766ead9f387",
+  "merged_main": "12666aee1b56a3500bb7e522634a91546420b132",
+  "candidate": "d16627498f4b2e341c2a37e8c1851c25ce6a74b4",
+  "ssdf_practices": "PS.2.1, RV.1.1, RV.1.2",
+  "ssdf_source": "tools/governance/ssdf_governance_emit.py; equals frozen compute_tags('governance') over 54 files",
+  "test_summary": {
+    "test_node": "1627 tests, 1615 pass, 0 fail, 0 cancelled, 12 skipped (rc 0)",
+    "actionlint": "1.7.12 (exe sha256 54ca21be re-verified) exit 0 on all 11 workflows",
+    "pro_retirement": "passed in the test:node run",
+    "npm_test": "not run: host VS Code update mutex; hosted CI at the pushed head (D4)",
+    "host": "Windows 11; Node v24.19.0; npm 11.17.0; Python 3.11.9"
+  },
+  "open_admission_conditions": [
+    "exact-head CI at the pushed head (D4), standing in for npm test",
+    "PR head unchanged and push-identity approval rule at merge",
+    "owner merge GO"
+  ],
+  "version_bump": "not applicable (governance)",
+  "tag": "none",
+  "sealed": true,
+  "human_oversight_authorization": {
+    "path": ".failsafe/governance/evidence/issue-748/OWNER-OVERRIDE-AUTHORIZATION-8.md",
+    "sha256": "0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855"
+  },
+  "human_oversight_note": "override authorized by the repository owner under owner authorization 8 for the #748 independent audit and seal gates only; no human reviewed this gate; the verdict is the independent AI Judge's; the override does not set aside technical findings, VETOs, tests or evidence; re-seal after the merge of main 12666aee; not a standing policy",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "override",
+    "ts": "2026-12-22T03:21:43Z"
+  }
+}
