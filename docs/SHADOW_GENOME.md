@@ -5059,3 +5059,28 @@ Iteration 2 closed all three #1144 grounds; the Judge reproduced each red result
 None by the Judge, who may not edit plans. Required: amend the plan for V1 and V2, then re-run /qor-audit as iteration 3.
 
 ---
+
+## Failure Entry #421
+
+**Date**: 2026-12-22T03:12:00Z
+**Verdict ID**: GATE TRIBUNAL plan-695-ws-8-23-2-lockfile iteration 2 VETO (session 2026-12-22T0245-195c06; report .failsafe/governance/evidence/issue-695-ws/AUDIT-PLAN-iter2.md; ledger Entry #1160, branch-local)
+**Failure Mode**: coverage-gap (the owner-required "relevant Console/WebSocket tests" were defined by a hand-picked suite list that omits the real-ws handshake-refusal suite)
+
+### What Failed
+The plan qualifies a ws library bump (ws 8.21.0 -> 8.23.4, inlined into the shipped bundle, websocket-server.js and receiver.js sections changed) with six mocha suites, 49 tests. It states that they cover origin and host refusal against the real ws library. It omits:
+- src/test/roadmap/WebSocketDuplicateHost.test.ts, the only suite that sends a raw two-Host handshake through WebSocketManager into the real ws server and asserts 403 before the connection callback.
+- The FX458 WebSocketManager suite in src/test/roadmap/IdeActivityTracker.test.ts, although the plan cites FX458.
+- The Chromium spec src/test/ui/websocket-origin.spec.ts.
+test:node does not run any of them. npm test would run the first two, but the plan marks it as non-blocking, so seal could proceed without them.
+
+### Why It Failed
+The relevant set was carried forward from iteration 1 as a named list, not derived from the code. No search was made for every test that imports ws, WebSocketManager or WebSocketServer or opens a WebSocket.
+
+### Pattern to Avoid
+- When a dependency bump changes shipped code, derive the "relevant tests" set by a stated, repeatable search over the test tree (every importer of the changed library and of its wrapper), not by hand. For each match, either gate it in the DoD or exclude it with a reason.
+- Do not let the only suite that exercises a security refusal path depend on a step that is marked non-blocking.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: add WebSocketDuplicateHost and IdeActivityTracker to Phase 2 step 3 and restate the count from a run (78 on the audit host); run or justify excluding websocket-origin.spec.ts; state the derivation; correct the FX458 row; then re-run /qor-audit as iteration 3.
+
+---
