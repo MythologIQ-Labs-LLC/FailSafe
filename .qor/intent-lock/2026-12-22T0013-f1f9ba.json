@@ -1,0 +1,9 @@
+{
+  "session": "2026-12-22T0013-f1f9ba",
+  "plan_path": ".failsafe/governance/plans/plan-502-package-target-binding.md",
+  "plan_hash": "43064f2624df582bee84ada35988d203eeaf47f980333f26c0336de53e154f0a",
+  "audit_path": ".agent/staging/AUDIT_REPORT.md",
+  "audit_hash": "b4b698de606eb06bff0f6e644be396526bfb37addd2f2d0205c749557d8855a2",
+  "head_commit": "cfbf318077318aab245185206e41106b645c4f8f",
+  "captured_ts": "2026-12-22T00:57:54.215269Z"
+}

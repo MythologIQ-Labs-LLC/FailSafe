@@ -1,7 +1,7 @@
 const { spawnSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
-const { checkNativeBinary, findNativeAddons } = require("./native-targets.cjs");
+const { parseValidateArgs, checkPackagedTarget } = require("./vsix-target-binding.cjs");
 const { requirePublisherPinForRelease } = require("./voice-publisher-release-gate.cjs");
 const { validateRuntimeIfPresent } = require("./embedded-runtime/validate-runtime.cjs");
 
@@ -150,8 +150,7 @@ function createArchiveReader(vsixPath) {
 
 function main() {
   const args = process.argv.slice(2);
-  const sourceOnly = args.includes("--source-only");
-  const explicitVsix = args.find((arg) => !arg.startsWith("-"));
+  const { sourceOnly, explicitVsix, expectedTarget } = parseValidateArgs(args, fail);
 
   const sourcePkg = readJson(path.join(root, "package.json"));
   const sourceReadme = fs.readFileSync(path.join(root, "README.md"), "utf8");
@@ -235,16 +234,10 @@ function main() {
   assertIncludes(packagedCommands, `"failsafe.removeCommitHook"`, "Packaged command");
 
   // #502 (FX950): SQLite needs the platform's own N-API prebuild in a targeted VSIX.
-  const targetMatch = archive.read("extension.vsixmanifest").match(/TargetPlatform="([a-z0-9-]+)"/);
-  const nativeError = checkNativeBinary({
-    target: targetMatch ? targetMatch[1] : null,
-    // FailSafe declares better-sqlite3 as an optional dependency (stub mode when absent).
-    dependsOnSqlite: Boolean(packagedPkg.dependencies?.["better-sqlite3"] || packagedPkg.optionalDependencies?.["better-sqlite3"]),
-    addons: findNativeAddons(list),
-    readEntry: (entry) => archive.readBuffer(entry),
-  });
-  if (nativeError) fail(nativeError);
-  console.log(`[PASS] Native SQLite binary matches target ${targetMatch ? targetMatch[1] : "(none required)"}`);
+  const native = checkPackagedTarget({ expectedTarget, manifestXml: archive.read("extension.vsixmanifest"),
+    sourcePkg, packagedPkg, list, readEntry: (entry) => archive.readBuffer(entry) });
+  if (native.error) fail(native.error);
+  console.log(`[PASS] Native SQLite binary matches target ${native.target ?? "(none required)"}`);
 
   const manifest = archive.read("extension.vsixmanifest");
   assertIncludes(manifest, `Version="${sourcePkg.version}"`, "VSIX manifest version");

@@ -40491,7 +40491,164 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 
 ---
 
-### Entry #1153: PLAN - plan-748-setup-node-7-2-0 (iteration 1)
+### Entry #1153: PLAN - plan-502-package-target-binding (iteration 1)
+
+**Timestamp**: 2026-12-22T00:14:00Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-22T0013-f1f9ba`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-502-package-target-binding.md` (iteration 1, sha256 c7869c3a0c5e2f1654631d4f976fda9b3212e2425cd49ea0835ef171908d591e)
+**Gate**: `.qor/gates/2026-12-22T0013-f1f9ba/plan-iter1.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `c7869c3a0c5e2f1654631d4f976fda9b3212e2425cd49ea0835ef171908d591e`
+**Previous Hash**: `ed09dffc5a2678e045fde86b0b3be9f4f0bffa00290c02bcebb03f51ca9f809c`
+**Chain Hash (Merkle seal)**: `cda7080b7d38f2b5e6802cb6f3488e43ba5b9d5630d1b1e2e279fcbfd03c6c67`
+
+**Decision**: PLAN iteration 1 for #502 unit A (packaging target binding) on protected main 9c70ad92, change_class hotfix, doc_tier standard, L3. Branch-local numbering: main's tail is #1152; this entry and later ones on fix/502-package-target-binding re-chain at merge. Independent reproduction before planning: harness .failsafe/governance/evidence/issue-502/repro-502-target-binding.cjs runs the real package-all-targets.cjs with its real createDefaults validator (child validate-vsix.cjs --require-runtime) on blob-verified copies of the ten modules, real source metadata and real better-sqlite3 13.0.3 prebuilds; only packageOne is injected. Node 24.19.0: 6 tests, 1 pass (eight-target control), 5 red: win32-arm64 admitted as win32-x64 and alpine-x64 as linux-x64 with targets.json and SHA256SUMS naming the requested target; a package dropping the source better-sqlite3 declaration validates; a Property TargetPlatform ahead of Identity decides the validated target; a stale namesake from an earlier run is checksummed as fresh output. release-artifacts verify-set does refuse the exchange later (probe recorded). Preimages: all ten blobs cited at 17453f72 match 9c70ad92; the November patch preimages (driver 81f64bd2, validator 4dcf6885) do not, and that patch is not applied. Design: LD1 createDefaults passes --expected-target; LD2 produceTarget removes any namesake first and any refused, partial or throwing output; LD3 new vsix-target-binding.cjs (parseValidateArgs, manifestTarget requiring one Identity TargetPlatform, targetBindingError with the SQLite declaration rule); LD4 validate-vsix.cjs call-site edits only, +3 lines on a 304-line file (#463 PR-1 LD12 precedent, Q1); LD5 validate-runtime.cjs and native-targets.cjs unchanged and bound through LD3; LD6 standalone and source-only callers unchanged, no workflow edit. Tests: two new .test.cjs suites on the real driver and validator (B2-B7, V1-V4 red on 9c70ad92; 64-pair target matrix), T1.22 call shape updated. #592 has no file overlap. plan_iteration_status_lint rc 0; plan_text_consistency_lint rc 0; plan_grep_lint 8 citations truth-checked, 0 warnings. Next: independent /qor-audit. No source edit, push or PR.
+
+---
+
+### Entry #1154: GATE TRIBUNAL - plan-502-package-target-binding (iteration 1) VETO
+
+**Timestamp**: 2026-12-22T00:27:38Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-22T0013-f1f9ba`
+**Risk Grade**: L3
+**Verdict**: VETO (razor-overage, specification-drift, coverage-gap)
+**Target**: `.failsafe/governance/plans/plan-502-package-target-binding.md` (iteration 1, sha256 c7869c3a0c5e2f1654631d4f976fda9b3212e2425cd49ea0835ef171908d591e)
+**Report**: `.failsafe/governance/evidence/issue-502/AUDIT-PLAN-iter1.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0013-f1f9ba/audit-iter1.json` (singleton audit.json is identical; ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/issue-502/OWNER-OVERRIDE-AUTHORIZATION-7.md` sha256 41705dbd99c38ff5dde0ffb712b613d2bf91601b9f444a9a311a264f6ea93819; no human reviewed this gate)
+
+**Content Hash**: `29d423ba93343e863035be0ccef99130fef5c9567df570e08919b4797fb28e12`
+**Previous Hash**: `cda7080b7d38f2b5e6802cb6f3488e43ba5b9d5630d1b1e2e279fcbfd03c6c67`
+**Chain Hash (Merkle seal)**: `7145fea09b9c38cb721210c4b36746b47facb9ea144ec4fc51815059c610100f`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL (Option B; audit_risk_score option_b_required true, high-citation-surface) of #502 unit A plan iteration 1 on protected main 9c70ad92; the Judge authored none of the plan. Reproduced: the harness on Node 24.19.0 gives 6 tests, 1 pass, 5 red on the real driver and real createDefaults validator over blob-verified script copies (win32-arm64 admitted and checksummed as win32-x64, sha 06ae8c8a; alpine-x64 as linux-x64, sha 582da67e; dropped SQLite declaration exit 0; Property TargetPlatform ahead of Identity exit 0; stale namesake admitted). Verified: ten December preimage blobs at 9c70ad92; November preimages differ and that patch is obsolete (defaultValidateOne, no --require-runtime); every LD citation; vsce 3.9.2 package.js 1123 and publish.js 75; 14 real vsce VSIXs on this host (6.0.11 eight-target set, six #723 exports) carry one TargetPlatform in one Identity and keep better-sqlite3 in optionalDependencies; v6.0.13 assets not obtained. Manifest and checksum contracts byte-compatible; eight targets, source-only and --require-runtime unchanged. Grounds: V1 razor-overage, LD4 grows over-limit validate-vsix.cjs 304 to 307 lines and its over-40 main(); ARCHITECTURE_PLAN.md line 107 binds touched files and the owner's Option 2 interpretation forbids an increased violation, so the #463 PR-1 LD12 +3 precedent is not admissible and Q1 is blocking. V2 specification-drift, LD3 states no Identity cardinality rule, so a second Identity can bind a target that vsce publish and release-artifacts read as universal; no test. V3 coverage-gap, no real package-target.cjs output must pass the new path before seal (Q2 required). Rulings: Q3 acceptable; Q5 fail-closed prebuild requirement acceptable (test:node runs on ubuntu Node 22; the 13.0.3 tarball ships all eight prebuilds). Records: repro-red-output.txt holds 13 absolute local temp paths; normalise before push. human_oversight override per owner authorization 7 for this gate, recorded as AI review; it does not alter the VETO. Main moved to 0b33a832 (#749 glob, package.json and lockfile only); no finding changes. Shadow Genome Failure Entry #421 (branch-local). Next: Governor amends V1-V3, fresh-context /qor-audit iteration 2. Not implemented, pushed or merged.
+
+---
+
+### Entry #1155: PLAN - plan-502-package-target-binding (iteration 2)
+
+**Timestamp**: 2026-12-22T00:34:45Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-22T0013-f1f9ba`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-502-package-target-binding.md` (iteration 2, sha256 c9968365c6784f68d284dac35be791a7cb1cec3c5e60f7c4981b8e73bd3ff92d; supersedes iteration 1 c7869c3a)
+**Gate**: `.qor/gates/2026-12-22T0013-f1f9ba/plan-iter2.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `c9968365c6784f68d284dac35be791a7cb1cec3c5e60f7c4981b8e73bd3ff92d`
+**Previous Hash**: `7145fea09b9c38cb721210c4b36746b47facb9ea144ec4fc51815059c610100f`
+**Chain Hash (Merkle seal)**: `3dee9e344f3353fda101cb085ca3f24a32640a82175c69c5f2827b4aae67b824`
+
+**Decision**: PLAN iteration 2 for #502 unit A (packaging target binding) on main 9c70ad92, change_class hotfix, doc_tier standard, L3; answers GATE TRIBUNAL VETO #1154 and adds nothing else. Branch-local numbering (main's tail #1152 at branch point; main is now 0b33a832, no overlap). V1 razor-overage: the +3 precedent is withdrawn. LD4 moves the native-binary step and the binding into checkPackagedTarget in new vsix-target-binding.cjs and swaps the native-targets import for the binding import, so validate-vsix.cjs shrinks 304 -> 297 lines and its main 109 -> 103 effective lines (span 134 -> 127); no unit grows. LD7 pins before/after measurements for every touched function (createDefaults 7/7, packageAllTargets 27 -> 26, new produceTarget 10, parseValidateArgs 17, manifestTarget 11, checkPackagedTarget 11, all nesting <= 2; package-all-targets.cjs 121 -> 133, vsix-target-binding.cjs 70), measured with razor-measure.cjs on 9c70ad92 and on an uncommitted scratch prototype of LD1-LD4 that passed the reproduction harness 6/6 plus the new cases. V2 specification-drift: LD3 requires exactly one <Identity> element and no TargetPlatform outside it, reading the target from that Identity as vsce publish (out/publish.js line 75) and release-artifacts.cjs line 53 do; new V8 covers a second Identity with and without TargetPlatform, each with and without --expected-target. V3 coverage-gap: LD8 requires before seal a live run on this Windows host of package-target.cjs win32-x64 and win32-arm64 with --with-runtime (or without it, reason recorded), each passing --expected-target for its own target and failing for the other, and live-swap.cjs proving the real driver refuses the exchanged pair; in Phase 3, D4 and CI Commands. Minor: LD2 cleanup failure never replaces the original error (stderr WARN, original rethrown), new B9. Records R1: repro-red-output.txt local paths redacted to <tmp> and <repo> by a forward commit, sha256 b3289089; publication_boundary_lint has no issue-502 finding. Iteration 1 preserved at evidence/issue-502/plan-iter1.md. plan_iteration_status_lint rc 0; plan_text_consistency_lint rc 0; plan_grep_lint 9 citations truth-checked, 0 warnings. Next: independent /qor-audit iteration 2. No source edit, push or PR.
+
+---
+
+### Entry #1156: GATE TRIBUNAL - plan-502-package-target-binding (iteration 2) VETO
+
+**Timestamp**: 2026-12-22T00:44:37Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-22T0013-f1f9ba`
+**Risk Grade**: L3
+**Verdict**: VETO (infrastructure-mismatch, specification-drift)
+**Target**: `.failsafe/governance/plans/plan-502-package-target-binding.md` (iteration 2, sha256 c9968365c6784f68d284dac35be791a7cb1cec3c5e60f7c4981b8e73bd3ff92d)
+**Report**: `.failsafe/governance/evidence/issue-502/AUDIT-PLAN-iter2.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0013-f1f9ba/audit-iter2.json` (singleton audit.json is identical; ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/issue-502/OWNER-OVERRIDE-AUTHORIZATION-7.md` sha256 41705dbd99c38ff5dde0ffb712b613d2bf91601b9f444a9a311a264f6ea93819; no human reviewed this gate)
+
+**Content Hash**: `9338db90e6bb1018f9fc483e464d2b2e3d57a5d74485035b464020a73ca112ea`
+**Previous Hash**: `3dee9e344f3353fda101cb085ca3f24a32640a82175c69c5f2827b4aae67b824`
+**Chain Hash (Merkle seal)**: `ccefc32814ff7e4af0989953aae3167f361ef5862cb7b3bfa6af21f5cc58333b`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL (Option B; audit_risk_score option_b_required true, high-citation-surface) of #502 unit A plan iteration 2 at fb8df717 (scripts identical to 9c70ad92 and main 0b33a832); the Judge authored none of the plan and did not audit iteration 1. Re-run: harness 6 tests, 1 pass, 5 red (win32-arm64 checksummed as win32-x64, sha 06ae8c8a; alpine-x64 as linux-x64, sha 582da67e; dropped SQLite declaration, Property TargetPlatform ahead of Identity and stale namesake admitted); razor-measure at base equals LD7 Before (304 lines; main 134/109/1; packageAllTargets 28/27/2). The Judge's own prototype of LD1-LD4 measured validate-vsix.cjs 297 lines and main 127/103/1 exactly as LD7, all new units within limits, and passed an adapted harness 6/6 plus the B6 and B9 cleanup cases; 15 real vsce VSIXs on this host (6.0.11 eight-target set, six #723 exports, #564 candidate) are admitted for their own target and refused with VSIX target mismatch for the sibling; vsce 3.9.2 writes one Identity. Iteration 1 V1 Razor, V2 Identity cardinality, the cleanup minor and R1 redaction are closed; V3 is closed on its primary path. No-flag native SQLite validation, source-only, require-runtime, runtime validation, eight targets and manifest/checksum contracts unchanged for well-formed packages. Grounds: V1 infrastructure-mismatch, D4, Phase 2 and CI Commands require the committed repro harness green 6/6 at the head, but its fixed SCRIPTS list omits the NEW vsix-target-binding.cjs that validate-vsix.cjs requires (Cannot find module; control red) and the needed harness edit is declared nowhere. V2 specification-drift, the LD8 no-runtime branch is permitted while D4 still requires live-swap.cjs exit 0, but step 3 fixes the real createDefaults() whose validateOne always passes --require-runtime. Observations: LD6 omits prepush-validate.ps1 and npm run validate:vsix (compatible). human_oversight override per owner authorization 7, recorded as AI review; it does not alter the VETO. Shadow Genome Failure Entry #422 (branch-local). Next: Governor amends V1 and V2, fresh-context /qor-audit iteration 3. Not implemented, pushed or merged.
+
+---
+
+### Entry #1157: PLAN - plan-502-package-target-binding (iteration 3)
+
+**Timestamp**: 2026-12-22T00:48:30Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-22T0013-f1f9ba`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-502-package-target-binding.md` (iteration 3, sha256 43064f2624df582bee84ada35988d203eeaf47f980333f26c0336de53e154f0a; supersedes iteration 2 c9968365)
+**Gate**: `.qor/gates/2026-12-22T0013-f1f9ba/plan-iter3.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `43064f2624df582bee84ada35988d203eeaf47f980333f26c0336de53e154f0a`
+**Previous Hash**: `ccefc32814ff7e4af0989953aae3167f361ef5862cb7b3bfa6af21f5cc58333b`
+**Chain Hash (Merkle seal)**: `8b68d5607b2e2c1777cc47048592121e780575bede3f9cc3acdf33a1f73943a5`
+
+**Decision**: PLAN iteration 3 for #502 unit A (packaging target binding) on main 9c70ad92, change_class hotfix, doc_tier standard, L3; answers GATE TRIBUNAL VETO #1156 (two plan-text grounds) and adds nothing else. Branch-local numbering. V1 infrastructure-mismatch: new LD9 declares the harness edit in Phase 1 Affected Files: repro-502-target-binding.cjs gains OPTIONAL_SCRIPTS [vsix-target-binding.cjs], copied with the same HEAD-blob assertion exactly when the module exists at HEAD, skipped when absent at HEAD and in the working tree, and refused loudly when present in the working tree but not committed; so it stays red (1 pass, 5 fail) at 9c70ad92 and on the Phase 1 commit and passes 6 of 6 at the head. D4, Phase 2 and the CI Commands name the edited harness; LD7's 6 of 6 claim is corrected to the scratch harness variant it actually used. V2 specification-drift: the LD8 no-runtime fallback is removed. Probe runtime-build-probe.cjs ran the real buildRuntime on this host: win32-x64 manifest dda0dcc4 and win32-arm64 manifest 98ecea0e, each equal to its runtime-lock.json pin, interpreter not executed. LD8 requires --with-runtime; a build failure at implement returns the cycle to /qor-plan; D4 and CI Commands updated. Notes: LD6 adds tools/reliability/prepush-validate.ps1 (line 96 --source-only, line 142 prepush-host.vsix) and npm run validate:vsix as unchanged no-flag callers; the stale native-targets.cjs header comment is recorded, file unchanged (LD5). Iteration 2 preserved at evidence/issue-502/plan-iter2.md. plan_iteration_status_lint rc 0; plan_text_consistency_lint rc 0; plan_grep_lint 9 citations truth-checked, 0 warnings; publication_boundary_lint no issue-502 finding. Next: independent /qor-audit iteration 3. No source edit, push or PR.
+
+---
+
+### Entry #1158: GATE TRIBUNAL - plan-502-package-target-binding (iteration 3) PASS
+
+**Timestamp**: 2026-12-22T00:56:05Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-22T0013-f1f9ba`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-502-package-target-binding.md` (iteration 3, sha256 43064f2624df582bee84ada35988d203eeaf47f980333f26c0336de53e154f0a)
+**Report**: `.failsafe/governance/evidence/issue-502/AUDIT-PLAN-iter3.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0013-f1f9ba/audit-iter3.json` (singleton audit.json is identical; ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/issue-502/OWNER-OVERRIDE-AUTHORIZATION-7.md` sha256 41705dbd99c38ff5dde0ffb712b613d2bf91601b9f444a9a311a264f6ea93819; no human reviewed this gate)
+
+**Content Hash**: `b4b698de606eb06bff0f6e644be396526bfb37addd2f2d0205c749557d8855a2`
+**Previous Hash**: `8b68d5607b2e2c1777cc47048592121e780575bede3f9cc3acdf33a1f73943a5`
+**Chain Hash (Merkle seal)**: `3f1bcd570ca01eae84c4373ca8386dc4969e10b1a632ec60e86a6800b9032432`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL (Option B; audit_risk_score option_b_required true, high-citation-surface) of #502 unit A plan iteration 3 at 313957ed (scripts identical to 9c70ad92; main 0b33a832 differs only in the two glob package files). The Judge authored none of the plan and audited no earlier iteration. Ledger #1150-#1157 recomputed intact. V1 answer (LD9) prototyped from the plan text in a scratch shared clone and run in five states: base scripts 1 pass, 5 fail (row sha 06ae8c8a = win32-arm64, 582da67e = alpine-x64; dropped SQLite, Property TargetPlatform and stale namesake admitted); module present but uncommitted 0/6 (exists but is not committed); Judge LD1-LD4 prototype committed 6/6, each refusal on its specific cause; module modified after commit 0/6 (blob assertion); validator requiring an absent module 4 pass, 2 fail with the control red. No vacuous green is possible. V2 answer: LD8 requires --with-runtime with no fallback, D4 and CI Commands agree; runtime-build-probe re-run reproduced win32-x64 dda0dcc4 and win32-arm64 98ecea0e equal to their lock pins (interpreter not executed; scratch output deleted). Prototype razor-measure: validate-vsix.cjs 297 lines, main 127/103/1 exactly LD7; all new units within limits; source-only exit 0; V4 argument refusals reproduced. Citations, DoD, CI Commands and LD6 callers re-verified; owner requirements (require-runtime, embedded runtime and native SQLite validation, source-only, eight targets, manifest and checksum contracts) preserved; November patch not applied; Razor Option 2 no new or increased violation. Observation O1 (advisory): assert the [FAIL] prefix so a variant-specific crash cannot satisfy a substring. Lints: governance-health 8/8; plan lints rc 0; plan_grep_lint 9 truth-checked; sg_closure_lint frozen-runtime crash (WARN, pre-existing). human_oversight override per owner authorization 7, recorded as AI review; no human reviewed it and it overrides no technical finding, test, release control or merge authorization. Next: implementation per Phases 1-3 including the LD8 live run before seal. Not implemented, pushed or merged.
+
+---
+
+### Entry #1159: IMPLEMENT - plan-502-package-target-binding (iteration 3); not sealed
+
+**Timestamp**: 2026-12-22T01:28:37Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-22T0013-f1f9ba`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-502-package-target-binding.md` (iteration 3, sha256 43064f2624df582bee84ada35988d203eeaf47f980333f26c0336de53e154f0a; audit PASS #1158)
+**Report**: `.failsafe/governance/evidence/issue-502/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0013-f1f9ba/implement.json` (identical to implement-iter1.json; ai_provenance implement / claude / absent; AI Specialist implementation, no human reviewed it)
+
+**Content Hash**: `7d8db39dec6e317ca46e8f27b39997ce636553e2ffa9e26065a8d435fcc45ff1`
+**Previous Hash**: `3f1bcd570ca01eae84c4373ca8386dc4969e10b1a632ec60e86a6800b9032432`
+**Chain Hash (Merkle seal)**: `c984daf00c7800b35b2d8ccffd3027724c16219cb4c351e071f9225631da4517`
+
+**Decision**: IMPLEMENT record for #502 unit A packaging target binding (plan iteration 3, audit PASS #1158). verdict_reconcile 0 findings; intent lock captured before any source change (.qor/intent-lock/2026-12-22T0013-f1f9ba.json). Commit 9fca4b28 (Phase 1 red): fixture helper, B1-B9 and V1-V8, T1.22 expectation, LD9 harness edit; with audit O1 adopted ([FAIL] line-prefix assertions in V1-V4, V6-V8 and harness R3/R4). Against the 9c70ad92 scripts: 17 tests, 5 pass (guards B1, B8, V5-V7), 12 fail on behaviour (B2-B7, B9, V1-V4, V8); harness 1 pass, 5 fail on 9fca4b28 and in a scratch worktree at 9c70ad92 (row sha 06ae8c8a = win32-arm64, 582da67e = alpine-x64). Commit 5e5f20fd (Phase 2): LD1 validateOne passes --expected-target; LD2 produceTarget (no stale, refused, partial or throwing file survives; a failing cleanup is a [WARN] and never replaces the error); LD3 new vsix-target-binding.cjs; LD4 validate-vsix.cjs call sites. Head: 17/17; harness 6/6 with the module blob-verified. Razor re-measured: validate-vsix.cjs 297, main 127/103/1; package-all-targets.cjs 133; createDefaults 7/7/0; packageAllTargets 27/26/2; produceTarget 10/10/2; vsix-target-binding.cjs 65; parseValidateArgs 17/17/1; manifestTarget 11/11/1; checkPackagedTarget 11/11/1; each equal to or better than LD7. LD8 live run on this Windows host with --with-runtime: win32-x64 VSIX d6dae1d2 (runtime dda0dcc4 = lock pin) and win32-arm64 VSIX 855b4743 (runtime 98ecea0e = lock pin); each passes --expected-target for its own target and exits 1 with VSIX target mismatch for the other; live-swap.cjs exit 0 (exchanged pair refused as validation failed for win32-x64 with no manifest and no file; own slots both validated, stopped at the eight-target set check). npm ci ok; test:node 1627 tests, 0 failures on the re-run (run 1 had one intermittent G4 fixture ENOENT, not reproduced at head or base, no G4 file changed); runner-coverage PASS; lint 0 errors, 148 warnings equal to base; source-only exit 0; governance-health 8/8; publication_boundary_lint no issue-502 finding. npm test NOT completed: three attempts, pretest build passed, VS Code refused to launch because an operator-host updater holds the vscode-updating mutex; open for substantiation (supplementary direct mocha run of packageAllTargets, packageAllTargetsRuntime and validateVsixSize: 19 passing). FEATURE_INDEX FX950 and ARCHITECTURE_PLAN build path item 6 updated. Main 0b33a832 not merged; it touches only package.json and package-lock.json, which this branch does not. Branch-local ledger; re-chain after main per Q4. Next: independent /qor-substantiate. Not sealed, pushed or merged.
+
+---
+
+### Entry #1160: SESSION SEAL - plan-502-package-target-binding (iteration 3); sealed head 92328589
+
+**Timestamp**: 2026-12-22T01:55:59Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-22T0013-f1f9ba`
+**Risk Grade**: L3
+**Verdict**: PASS (Reality = Promise; npm test unmet locally, admission condition A1)
+**Entry ID**: `ae1945c088b9`
+**Target**: `.failsafe/governance/plans/plan-502-package-target-binding.md` (iteration 3, sha256 43064f2624df582bee84ada35988d203eeaf47f980333f26c0336de53e154f0a; GATE TRIBUNAL PASS #1158; IMPLEMENT #1159)
+**Sealed head**: 9232858988f7099913a65852c84c51f2b3be0149 (pre-seal head; base 9c70ad9281997b853aa7f2d074ee887a7f0f8b53)
+**Report**: `.failsafe/governance/evidence/issue-502/SUBSTANTIATE.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0013-f1f9ba/substantiate.json` (identical to substantiate-iter1.json; ai_provenance substantiate / claude / override; owner authorization `.failsafe/governance/evidence/issue-502/OWNER-OVERRIDE-AUTHORIZATION-7.md`; no human reviewed this gate)
+**SSDF Practices**: PS.2.1, RV.2.1
+**Spec Corpus Hash**: none (no spec deltas declared)
+
+**Content Hash**: `d1a8f651d616c54869d17f8af3ebb344fa955c901a72243adba1f01cb6cd1c4c`
+**Previous Hash**: `c984daf00c7800b35b2d8ccffd3027724c16219cb4c351e071f9225631da4517`
+**Chain Hash (Merkle seal)**: `cd60bfcae2bb24f01e833be9b1ed93f6e3aed28d72f4f25ca9eb3e01f17d310c`
+
+**Decision**: SESSION SEAL of #502 unit A (packaging target binding, plan iteration 3) by a fresh-context independent AI Judge that authored none of the plan, audits, code, tests or implementation records; no human reviewed it. Reality = Promise for LD1-LD9 and D1-D3; D4 reproduced except npm test, which is an unmet local check (VS Code 1.122.1: checkInnoSetupMutex vscode-updating still held, Code is currently being updated; installer not ours, untouched; pretest tsc 0 errors) and is held as admission condition A1 (hosted Full Test Suite on the exact head), not claimed. Plan sha 43064f26 recomputed; ledger #1150-#1159 links and chains recompute, #1158/#1159 content hashes equal their reports; AUDIT_REPORT equals AUDIT-PLAN-iter3; verdict_reconcile 0; intent lock VERIFIED. Code: LD1 argv exact; LD2 produceTarget (namesake removed first, refused/partial/throwing file removed, cleanup failure [WARN] and original error rethrown); LD3 vsix-target-binding.cjs 65 lines; LD4 call sites only; FailSafe diff limited to 3 scripts and 4 test files; no workflow change. Razor at head equal to or better than every LD7 pin (validate-vsix 297, main 127/103/1; produceTarget 10/10/2; binding 65; parseValidateArgs 17/17/1; manifestTarget 11/11/1; checkPackagedTarget 11/11/1); no nested ternary, console.log or stub. Head 92328589: focused 17/17; harness 6/6. Red in a Judge scratch worktree at 9fca4b28 (removed afterwards): 17 tests, 5 pass (B1, B8, V5-V7), 12 fail on behaviour (B2-B7, B9, V1-V4, V8), no module-load crash; harness 1 pass 5 fail (rows 06ae8c8a = win32-arm64, 582da67e = alpine-x64). No added test is presence-only. LD8 re-checked: VSIX hashes d6dae1d2 and 855b4743 equal the record; runtime manifests equal the lock pins dda0dcc4 and 98ecea0e; one Identity and own TargetPlatform and prebuild each; own target exit 0, other target exit 1 VSIX target mismatch, both ways; live-swap exit 0. test:node 1627 tests, 1614 pass, 1 fail, 12 skipped: T7 resolvePrNumber (real gh probe hit the 5000 ms timeout under host load; passes 3/3 on re-run; code path untouched; passed at base); implementer's G4 failure did not recur (2/2 standalone, no G4 path changed). Direct mocha on the only three vscode-test suites that load changed code: 19 passing incl. T1.22, T1.24. lint 0 errors 148 warnings; runner-coverage PASS; source-only exit 0. Deviations accepted: O1 [FAIL] assertions (strengthen, red unchanged); B8/V2 pre-red corrections; fail-closed details; ARCHITECTURE_PLAN item 6 sentence UNPLANNED (accurate, warning); stale native-targets.cjs comment left per LD5. Gates: governance-health 8/8; skill_admission ADMITTED; gate_skill_matrix 0 broken; secret_scanner, procedural_fidelity, dod_check, merge_velocity rc 0; skill_size WARN only; data_api_acl SKIP no migrations; install_drift OK; strict doc_integrity PASS; doc currency none; feature_index 823/783/0/40 with snapshot rc 0 (FX922 surface-tag WARN event appended to PROCESS_SHADOW_GENOME); verify-ledger post-anchor clean; ledger-fork rc 0; citation-parity rc 0; substantiate_gates crashes in this consumer layout (rows run individually). Boundary structural: 60 added files 0 findings, modified files at base counts, repository-wide 724; identifiers and paths 0. SKIP: version_applicability (needs pyproject.toml) and Step 7.5/7.6/9.5.5 (no root version manifest; hotfix, plan non_goals forbid any bump, tag or release; package.json 6.0.13 equals tag v6.0.13); seal_artifacts, dist_compile, spec fold not applicable. origin/main moved to d06c666b (Dependabot package.json and package-lock.json only; ledger tail #1152), not merged. Open admission: A1 npm test or hosted Full Test Suite on the exact head; A2 merge-result CI with main's dependency bumps; A3 eight-target packaging and installed-host SQLite not claimed, #502 stays open; A4 CI Node 22 vs local Node 24.19.0. human_oversight override per owner authorization 7 (sha256 41705dbd99c38ff5dde0ffb712b613d2bf91601b9f444a9a311a264f6ea93819), recorded as AI review; it overrides no technical finding, failed test, release control or merge authorization. Not pushed, merged, released or tagged; no version bump.
+
+---
+
+### Entry #1161: PLAN - plan-748-setup-node-7-2-0 (iteration 1)
 
 **Timestamp**: 2026-12-22T00:28:35Z
 **Phase**: PLAN
@@ -40502,14 +40659,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Gate**: `.qor/gates/2026-12-22T0026-e7c5e0/plan-iter1.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)
 
 **Content Hash**: `37394f33d5d19d43f44a2f8b75293eb7c901e861726eb8f019340e552d7fd638`
-**Previous Hash**: `ed09dffc5a2678e045fde86b0b3be9f4f0bffa00290c02bcebb03f51ca9f809c`
-**Chain Hash (Merkle seal)**: `a6d62b3e3f6b9f5e6421f48ac1c8cb05fde04379c87dfcf491cc6a515088299a`
+**Previous Hash**: `cd60bfcae2bb24f01e833be9b1ed93f6e3aed28d72f4f25ca9eb3e01f17d310c`
+**Chain Hash (Merkle seal)**: `574921f34df56a2e78b50980ac9afd7c7e3f2a1ca2bbb8bb1dc25937d528a6e6`
 
 **Decision**: PLAN iteration 1 for Dependabot PR #748 (actions/setup-node v7.1.0 949feb24 -> v7.2.0 8fccf151), change_class governance, doc_tier minimal, following the PR #739 precedent: records on the Dependabot branch dependabot/github_actions/actions/setup-node-7.2.0, the Dependabot commit d1662749 (parent 9c70ad92) is the only source change, main is not merged in. Divergence from #739, declared: a PLAN entry is recorded, as in #699 and #701. Risk graded L2, above #739's L1, because the pin reaches release.yml and the action's Node download path changes. LD1 9c70ad92..d1662749 is 7 files +10/-10, every changed line a setup-node uses: pin, no trigger, permission, concurrency, timeout, matrix, if or with change, no v7.1.0 pin left. LD2 tag v7.2.0 -> 8fccf151 (lightweight), release immutable published 2026-12-02T02:48:31Z, commit verified valid. LD3 compare 6 ahead, 0 behind, 13 files; action.yml adds only allow-alpha (default false); FailSafe passes node-version 22, cache and cache-dependency-path, no mirror, mirror-token, allow-alpha, registry-url or check-latest; source changes are alpha opt-in, a raw.githubusercontent manifest fallback after HTTP 403/429 that still fails closed on an invalid manifest, and auth instead of mirror-token to GitHub endpoints (no effect without a mirror). LD4 actionlint 1.7.12 (exe 54ca21be...) exit 0 on the seven files at head and base. LD5 seven PR workflows success at d1662749, logs show 8fccf151 downloaded. Limitations: dist bundles not reviewed line by line; five uses: sites (release.yml, native-vsix-qualification.yml, voice-pack signing job) are not exercised by PR CI. Main is now 0b33a832 (#749, FailSafe/extension package files only); #748 is one behind, and required checks are not strict. plan_iteration_status_lint rc 0; plan_text_consistency_lint rc 0; plan_grep_lint 10 citations truth-checked, 0 warnings. Ledger numbering is branch-local. Next: independent /qor-audit, whose gate needs an owner human_oversight decision. No source edit, push or merge.
 
 ---
 
-### Entry #1154: GATE TRIBUNAL - plan-748-setup-node-7-2-0 (iteration 1) PASS
+### Entry #1162: GATE TRIBUNAL - plan-748-setup-node-7-2-0 (iteration 1) PASS
 
 **Timestamp**: 2026-12-22T01:15:41Z
 **Phase**: GATE
@@ -40522,14 +40679,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Gate**: `.qor/gates/2026-12-22T0026-e7c5e0/audit-iter1.json` (singleton audit.json is identical; ai_provenance audit / claude / override)
 
 **Content Hash**: `b03d0dd2d0f312d7e150bf7e8034d010f7dc15343828fbc9f6fd88218d9852ee`
-**Previous Hash**: `a6d62b3e3f6b9f5e6421f48ac1c8cb05fde04379c87dfcf491cc6a515088299a`
-**Chain Hash (Merkle seal)**: `2682a044ca0984939e27c3d9bc41c632368106adee027bd09a2130ed567ff4cb`
+**Previous Hash**: `574921f34df56a2e78b50980ac9afd7c7e3f2a1ca2bbb8bb1dc25937d528a6e6`
+**Chain Hash (Merkle seal)**: `c2aff8c0fd5078fff3890de874b672599f0bce9bd4ee2f9d4ee124a7a6cb77c0`
 
 **Decision**: Independent fresh-context GATE TRIBUNAL of plan-748 iteration 1 (Dependabot PR #748, actions/setup-node v7.1.0 949feb24 -> v7.2.0 8fccf151, candidate d1662749 on base 9c70ad92). The Judge is an AI subagent under frozen qor-logic 0.176.1 that wrote none of the plan or records; no human reviewed this audit. Passes: P1 diff identity 7 files +10/-10, every changed line a setup-node uses: pin; P2 tag v7.2.0 -> 8fccf151 (lightweight), immutable release 2026-12-02T02:48:31Z, commit verified valid and on upstream main; P3 action.yml adds only allow-alpha (default false), official_builds.ts reviewed hunk by hunk, unlisted hunks inert for FailSafe's inputs; P4 actionlint 1.7.12 (exe 54ca21be...) exit 0 at head and base, seven files and all 11 workflows; P5 seven PR workflows green at d1662749; the five unexercised sites resolve Node 22 from the hosted tool cache in historical runs, disclosed and acceptable. Protected-workflow rule compliant; ledger #1153 recomputes. Findings: none. Merge-time conditions listed in the report (exact-head CI at the pushed head, push identity approval rule, owner oversight decision, main merge needs a re-check under the seal). Gate human_oversight override under owner authorization 8 (`.failsafe/governance/evidence/issue-748/OWNER-OVERRIDE-AUTHORIZATION-8.md`, sha256 0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855), which covers the #748 independent audit and seal gates only and does not override technical findings, VETOs, tests or evidence. No human reviewed this gate; the verdict is the AI Judge's and the PASS authorizes nothing beyond this gate. Not the #739 labelling (pass/veto); not a standing policy. Next: /qor-implement. No source edit, push or merge.
 
 ---
 
-### Entry #1155: IMPLEMENT - plan-748-setup-node-7-2-0 (iteration 1), merge of main d06c666b; not sealed
+### Entry #1163: IMPLEMENT - plan-748-setup-node-7-2-0 (iteration 1), merge of main d06c666b; not sealed
 
 **Timestamp**: 2026-12-22T01:44:19Z
 **Phase**: IMPLEMENT
@@ -40541,14 +40698,14 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Gate**: `.qor/gates/2026-12-22T0026-e7c5e0/implement-iter1.json` (singleton implement.json is identical; ai_provenance implement / claude / absent)
 
 **Content Hash**: `70ce5f7952a72ddbf9401d142c72997330e7723592014f2671ede14a0bc2d8eb`
-**Previous Hash**: `2682a044ca0984939e27c3d9bc41c632368106adee027bd09a2130ed567ff4cb`
-**Chain Hash (Merkle seal)**: `5d2965689918547bb14e4f46628d7d80651f7dc1d6c02e5cead1c0bcdb09f803`
+**Previous Hash**: `c2aff8c0fd5078fff3890de874b672599f0bce9bd4ee2f9d4ee124a7a6cb77c0`
+**Chain Hash (Merkle seal)**: `6f6b5ccb0079e96831d6b4cfd090fcbb08789fe8bee4514e1b809bffe975a6c5`
 
 **Decision**: IMPLEMENT for PR #748 after GATE TRIBUNAL PASS #1154, by an AI Specialist subagent; no human reviewed this record. governance-health 8/8; check_prior_artifact valid; verdict_reconcile 0 findings; intent lock captured at bfe342d6 and VERIFIED after the merge. No new source commit: the candidate is Dependabot d1662749, ten setup-node pin lines in seven workflows (949feb24 v7.1.0 -> 8fccf151 v7.2.0); no .github file edited. origin/main d06c666b (#749, #751, #752; FailSafe/extension package.json and package-lock.json only) integrated by merge commit 345ba640, no rebase, no conflict. Declared deviation: the plan non_goals list merging onto current main; the merge was made on the coordinator's instruction and must be re-checked under the seal (audit merge-time condition 4). After the merge the only non-governance diff against main is the seven workflows, byte-identical to 9c70ad92..d1662749; FailSafe/ equals main. gh api live: tag v7.2.0 -> commit 8fccf151 (lightweight), v7.1.0 -> 949feb24, release immutable published 2026-12-02T02:48:31Z, commit verified valid, on upstream main (behind_by 0); PR #748 head unchanged, CLEAN. actionlint 1.7.12 (exe 54ca21be...) exit 0 on the seven files and all 11 workflows; git diff --stat 9c70ad92 HEAD -- .github 7 files +10/-10. Host Node v24.19.0, npm 11.17.0. npm ci, compile and build:package rc 0; test:node 1610 tests, 1597 pass, 1 fail, 12 skipped: trustedExecutable.adversarial T7 real-gh probe exceeds PROBE_TIMEOUT_MS 5000 (gh --version 7.4-9.6 s on this host), host-environmental, planted-gh assertions pass. pro-retirement 4/4. Exact-head CI reused from d1662749 (seven workflows success); D4 exact-head CI at the pushed records head remains open. Not sealed, pushed or merged.
 
 ---
 
-### Entry #1156: SESSION SEAL - plan-748-setup-node-7-2-0 (iteration 1); sealed head 4126686e
+### Entry #1164: SESSION SEAL - plan-748-setup-node-7-2-0 (iteration 1); sealed head 4126686e
 
 **Timestamp**: 2026-12-22T01:59:29Z
 **Phase**: SUBSTANTIATE
@@ -40567,8 +40724,8 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Feature Inventory**: Total: 823 / verified: 783 / unverified: 0 / n/a: 40
 
 **Content Hash**: `7893c1faabafe4fc223af0c2488862c303ca91bed3089ce8f38c74b2668dc65e`
-**Previous Hash**: `5d2965689918547bb14e4f46628d7d80651f7dc1d6c02e5cead1c0bcdb09f803`
-**Chain Hash (Merkle seal)**: `961f68fa46367bce91f8dbdceab1e19b3b8802c60bbadd8601788a0d583fc02b`
+**Previous Hash**: `6f6b5ccb0079e96831d6b4cfd090fcbb08789fe8bee4514e1b809bffe975a6c5`
+**Chain Hash (Merkle seal)**: `b4c4a391c5bc3cb0a8c60b23ac618b83864188bbf237a8149a1b4d19c220118a`
 
 **Decision**: SESSION SEAL of PR #748 (Dependabot actions/setup-node v7.1.0 949feb24 -> v7.2.0 8fccf151) by a fresh-context independent AI Judge that authored none of the plan, audit or implementation records; no human reviewed it. Declared deviation ruled acceptable and recorded UNPLANNED: plan non_goals exclude merging onto main, yet main d06c666b was merged as 345ba640 on the coordinator's instruction. Seal re-check (audit merge-time condition 4): 345ba640's tree equals git merge-tree of bfe342d6 and d06c666b (fdad0ca5, clean, no added content); the only non-governance files changed against main are the seven workflows, 7 files +10/-10; git diff d06c666b HEAD -- .github is byte-identical to git diff 9c70ad92 d1662749 -- .github (sha256 45161557); every changed line is a setup-node pin line and no other pin remains; FailSafe/ tree 4458727e equals main; intent lock VERIFIED; plan sha256 37394f33 and audit b03d0dd2 unchanged. P1-P5 and LD1-LD5 hold; MISSING none. gh api read-only: tag v7.2.0 -> commit 8fccf151 (lightweight), v7.1.0 -> 949feb24, release immutable published 2026-12-02T02:48:31Z, commit verified valid, on upstream main behind_by 0; PR #748 head d1662749 unchanged, CLEAN; heads/main d06c666b. actionlint 1.7.12 (archive 6e7241b5 = release checksum, exe 54ca21be) -shellcheck= -pyflakes= exit 0 on the seven files and all 11 workflows. Host Windows 11, Node v24.19.0, npm 11.17.0 (workflows use node-version 22; local qualification not on Node 22): npm ci and build:package rc 0; test:node 1610 tests, 1598 pass, 0 fail, 12 skipped. trustedExecutable.adversarial T7 passed here (2927 ms); gh --version timed at 4557, 2750 and 475 ms, so the implementer's single T7 failure (probe over PROBE_TIMEOUT_MS 5000) is host latency, on a FailSafe tree byte-identical to main. pro-retirement 4/4. Ladder: governance-health 8/8; check_prior_artifact valid; substantiate_gates 10 parsed (explicit --skill path); skill_admission ADMITTED; gate_skill_matrix 0 broken; secret_scanner --staged rc 0; procedural_fidelity rc 0; dod_check rc 0; merge_velocity healthy; skill_size_budget WARN only; data_api_acl SKIP (event 17f5cb2f, permanent skip); install_drift OK; publication_boundary rc 1 pre-existing 725 findings, 0 in the 37 files changed against main; doc_integrity strict PASS; governance-index enforce rc 0; doc currency no warnings; feature index 823/783/0/40, regression check rc 0, FX922 surface WARN (event 3f45032c). Ledger #1154 and #1155 recompute; verify-ledger post-anchor clean. Gate human_oversight override under owner authorization 8 (sha256 0142f98e, #748 audit and seal gates only; does not override technical findings, VETOs, tests or evidence); no human reviewed this gate; not the #739 pass/veto labelling; not a standing policy. Open, not claimed: D4 exact-head CI at the pushed records head; PR head and push-identity approval rule at merge; owner merge GO. Governance class: no version bump, CHANGELOG stamp or tag. Not pushed, merged, released or tagged.
 

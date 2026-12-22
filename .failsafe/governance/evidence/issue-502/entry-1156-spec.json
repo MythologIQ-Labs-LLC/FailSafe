@@ -1,0 +1,16 @@
+{
+ "number": 1156,
+ "title": "GATE TRIBUNAL - plan-502-package-target-binding (iteration 2) VETO",
+ "fields": {
+  "Timestamp": "2026-12-22T00:44:37Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-22T0013-f1f9ba`",
+  "Risk Grade": "L3",
+  "Verdict": "VETO (infrastructure-mismatch, specification-drift)",
+  "Target": "`.failsafe/governance/plans/plan-502-package-target-binding.md` (iteration 2, sha256 c9968365c6784f68d284dac35be791a7cb1cec3c5e60f7c4981b8e73bd3ff92d)",
+  "Report": "`.failsafe/governance/evidence/issue-502/AUDIT-PLAN-iter2.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-22T0013-f1f9ba/audit-iter2.json` (singleton audit.json is identical; ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/issue-502/OWNER-OVERRIDE-AUTHORIZATION-7.md` sha256 41705dbd99c38ff5dde0ffb712b613d2bf91601b9f444a9a311a264f6ea93819; no human reviewed this gate)"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL (Option B; audit_risk_score option_b_required true, high-citation-surface) of #502 unit A plan iteration 2 at fb8df717 (scripts identical to 9c70ad92 and main 0b33a832); the Judge authored none of the plan and did not audit iteration 1. Re-run: harness 6 tests, 1 pass, 5 red (win32-arm64 checksummed as win32-x64, sha 06ae8c8a; alpine-x64 as linux-x64, sha 582da67e; dropped SQLite declaration, Property TargetPlatform ahead of Identity and stale namesake admitted); razor-measure at base equals LD7 Before (304 lines; main 134/109/1; packageAllTargets 28/27/2). The Judge's own prototype of LD1-LD4 measured validate-vsix.cjs 297 lines and main 127/103/1 exactly as LD7, all new units within limits, and passed an adapted harness 6/6 plus the B6 and B9 cleanup cases; 15 real vsce VSIXs on this host (6.0.11 eight-target set, six #723 exports, #564 candidate) are admitted for their own target and refused with VSIX target mismatch for the sibling; vsce 3.9.2 writes one Identity. Iteration 1 V1 Razor, V2 Identity cardinality, the cleanup minor and R1 redaction are closed; V3 is closed on its primary path. No-flag native SQLite validation, source-only, require-runtime, runtime validation, eight targets and manifest/checksum contracts unchanged for well-formed packages. Grounds: V1 infrastructure-mismatch, D4, Phase 2 and CI Commands require the committed repro harness green 6/6 at the head, but its fixed SCRIPTS list omits the NEW vsix-target-binding.cjs that validate-vsix.cjs requires (Cannot find module; control red) and the needed harness edit is declared nowhere. V2 specification-drift, the LD8 no-runtime branch is permitted while D4 still requires live-swap.cjs exit 0, but step 3 fixes the real createDefaults() whose validateOne always passes --require-runtime. Observations: LD6 omits prepush-validate.ps1 and npm run validate:vsix (compatible). human_oversight override per owner authorization 7, recorded as AI review; it does not alter the VETO. Shadow Genome Failure Entry #422 (branch-local). Next: Governor amends V1 and V2, fresh-context /qor-audit iteration 3. Not implemented, pushed or merged."
+}

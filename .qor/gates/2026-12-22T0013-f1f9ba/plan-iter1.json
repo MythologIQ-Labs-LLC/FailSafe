@@ -1,0 +1,89 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-22T0013-f1f9ba",
+  "ts": "2026-12-22T00:13:30Z",
+  "plan_path": ".failsafe/governance/plans/plan-502-package-target-binding.md",
+  "phases": [
+    "Red regression tests",
+    "Bind the target",
+    "Records"
+  ],
+  "open_questions": [
+    "Q1 Razor on an oversize touched file (disclosed, non-blocking)",
+    "Q2 Live packaging evidence (disclosed, non-blocking)",
+    "Q3 Earlier valid targets after a failure (disclosed, non-blocking)",
+    "Q4 Ledger numbering (disclosed, non-blocking)",
+    "Q5 Coordination with #592 (disclosed, non-blocking)"
+  ],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "hotfix",
+  "originating_remediation": "FailSafe #502 unit A: package-all-targets createDefaults discards the requested target; validate-vsix derives the target from the archive",
+  "boundaries": {
+    "limitations": [
+      "the regression tests run the real driver and the real validator as byte-identical copies of the extension's `scripts/` tree in a temporary extension root, because the committed `runtime-lock.json` pins real runtimes that this host cannot build for every target",
+      "fixture archives carry the real source `package.json`, `README.md`, `CHANGELOG.md` and icons and the real better-sqlite3 13.0.3 prebuilds from `node_modules` (so `npm ci` is a precondition and a missing prebuild fails the suite, never skips it), but the embedded runtime in them is a consistent fixture written by the real `createManifest` and `createSbom`, not a built CPython",
+      "native binaries are read, never loaded",
+      "the vsixmanifest check is a textual rule over the archive's `extension.vsixmanifest` (exactly one `TargetPlatform` attribute, inside the one `<Identity>` element), not a full XML parser",
+      "earlier targets' valid VSIX files from a run that later fails stay in the output directory without any manifest (Q3)",
+      "live eight-target packaging and installed-host SQLite persistence are not run by this unit (Q2)"
+    ],
+    "non_goals": [
+      "closing #502 (its platform-acceptance matrix stays open)",
+      "the #502 persistence unit",
+      "Node toolchain policy and `.nvmrc` (#592)",
+      "`release-artifacts.cjs` (it already compares each file's `<Identity>` `TargetPlatform` with its slot)",
+      "`validate-runtime.cjs` and `native-targets.cjs` (unchanged; LD5)",
+      "full source-to-package manifest parity beyond the SQLite declaration",
+      "refactoring `validate-vsix.cjs` below 250 lines (Q1)",
+      "applying the November 2026 unified patch unchanged",
+      "any version bump, tag, CHANGELOG stamp, release or publication"
+    ],
+    "exclusions": [
+      "any change under `.github/workflows/`, signing, credentials, publication configuration, new dependencies, `package.json` scripts"
+    ]
+  },
+  "feature_inventory_touches": [
+    {
+      "entry_id": "FX950",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/scripts/packageTargetBinding.test.cjs",
+      "test_descriptor": "the driver refuses a foreign-target archive, writes no manifest and leaves no file under the requested name"
+    },
+    {
+      "entry_id": "FX950",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/scripts/validateVsixTargetBinding.test.cjs",
+      "test_descriptor": "`validate-vsix.cjs --expected-target T` exits 0 only for archives whose single Identity TargetPlatform is T"
+    },
+    {
+      "entry_id": "FX911",
+      "operation": "n/a-justified",
+      "test_path": "FailSafe/extension/src/test/scripts/validateVsixRuntime.test.cjs",
+      "test_descriptor": "`validate-vsix.cjs` is touched at call sites only; the hygiene and runtime checks are unchanged"
+    }
+  ],
+  "ci_commands": [
+    "`npm --prefix FailSafe/extension ci` - installs the real better-sqlite3 prebuilds the fixtures read",
+    "`node --test FailSafe/extension/src/test/scripts/packageTargetBinding.test.cjs FailSafe/extension/src/test/scripts/validateVsixTargetBinding.test.cjs` - focused regression on the real driver and validator",
+    "`node --test .failsafe/governance/evidence/issue-502/repro-502-target-binding.cjs` - independent reproduction harness, red on 9c70ad92 and green at the head",
+    "`npm --prefix FailSafe/extension run test:node` - Node suites, including the two new files and the existing release-artifact and runtime suites",
+    "`npm --prefix FailSafe/extension test` - extension-host suites, including `packageAllTargets.test.ts` and `packageAllTargetsRuntime.test.ts`",
+    "`npm --prefix FailSafe/extension run test:runner-coverage` - every new test file has a runner",
+    "`npm --prefix FailSafe/extension run lint` - lint",
+    "`node FailSafe/extension/scripts/validate-vsix.cjs --source-only` - source-only validation unchanged",
+    "`qor-logic governance-health --profile skill-entry` - governance artifacts healthy"
+  ],
+  "iteration": 1,
+  "source_revision": "9c70ad9281997b853aa7f2d074ee887a7f0f8b53",
+  "plan_sha256": "c7869c3a0c5e2f1654631d4f976fda9b3212e2425cd49ea0835ef171908d591e",
+  "provenance_note": "fresh cycle on main 9c70ad92; the November 2026 unified patch (comment 7183675282) is not applied; December comments 7421085927/7421602603 are design input only",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-22T00:13:30Z"
+  }
+}
