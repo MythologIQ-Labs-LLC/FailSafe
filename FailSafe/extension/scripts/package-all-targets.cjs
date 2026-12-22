@@ -51,12 +51,25 @@ function defaultReadRuntimeManifest(file) {
 function createDefaults(run = runNode, readRuntimeManifest = defaultReadRuntimeManifest) {
   return {
     packageOne: (target, file) => run("package-target.cjs", [target, "--with-runtime", "--out", file]),
-    validateOne: (file) => run("validate-vsix.cjs", [file, "--require-runtime"]),
+    validateOne: (file, target) => run("validate-vsix.cjs", [file, "--require-runtime", "--expected-target", target]),
     readRuntimeManifest,
   };
 }
 
 const DEFAULTS = createDefaults();
+
+/** #502 unit A: package and validate one target; a refused, partial or throwing target leaves no file under
+ *  its name, and a failing cleanup is reported on stderr without replacing the original error. */
+function produceTarget(target, file, packageOne, validateOne) {
+  fs.rmSync(file, { force: true });
+  try {
+    if (!packageOne(target, file) || !fs.existsSync(file)) throw new Error(`packaging failed for ${target}`);
+    if (!validateOne(file, target)) throw new Error(`validation failed for ${target}`);
+  } catch (err) {
+    try { fs.rmSync(file, { force: true }); } catch (cleanupErr) { console.error(`[WARN] could not remove ${file}: ${cleanupErr.message}`); }
+    throw err;
+  }
+}
 
 function runtimeRecord(readRuntimeManifest, file) {
   const runtime = readRuntimeManifest(file);
@@ -83,8 +96,7 @@ function packageAllTargets({ version, outDir, targets = Object.keys(NATIVE_TARGE
     const spec = NATIVE_TARGETS[target];
     if (!spec) throw new Error(`unknown target ${target}`);
     const file = path.join(outDir, vsixName(version, target));
-    if (!packageOne(target, file) || !fs.existsSync(file)) throw new Error(`packaging failed for ${target}`);
-    if (!validateOne(file, target)) throw new Error(`validation failed for ${target}`);
+    produceTarget(target, file, packageOne, validateOne);
     const bytes = fs.readFileSync(file);
     manifest.push({
       target, file: path.basename(file), sha256: crypto.createHash("sha256").update(bytes).digest("hex"),
