@@ -1,0 +1,49 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-22T0245-195c06",
+  "ts": "2026-12-22T15:55:13Z",
+  "target": ".failsafe/governance/plans/plan-695-ws-8-23-2-lockfile.md",
+  "plan_sha256": "fcbf2d848f38a9c01cef49b78196372d47892f1432f595d41e20c9a2e53edbf2",
+  "audit_report": {
+    "path": ".agent/staging/AUDIT_REPORT.md",
+    "sha256": "dbab8ee4b38e8b41e85715f4ae9ad36906fb6e1b853814ff27699696bd57f291"
+  },
+  "files_touched": [
+    "FailSafe/extension/package-lock.json"
+  ],
+  "commits": [
+    "240c9e43",
+    "666332ef",
+    "be306431"
+  ],
+  "test_summary": {
+    "command": "plan-695 Q4: Phase 1 checks 3-5 and Phase 2 steps 1-7 on the merged tree",
+    "passed": 1719,
+    "failed": 0,
+    "skipped": 12,
+    "full_gate": "Q4 rerun on merged tree be306431: npm ci rc 0, lock unchanged, ws@8.23.4 root + deduped under jsdom; compile rc 0; lint 0 errors 148 warnings; dependencyFloor 7/7; test:node 1627 tests, 1615 pass, 0 fail, 12 skipped; mocha ten LD10 suites 85 passing 0 failing (--exit); Playwright websocket-origin 3 + ws-broadcasts 16 = 19 passed on cached browsers, nothing installed; npm audit --omit=dev 0, full 21 (no ws; glob and minimatch listed); npm test (extension host) NOT RUN: 'Code is currently being updated' (VS Code update mutex held), one attempt"
+  },
+  "toolchain": {
+    "node": "v24.19.0",
+    "npm": "11.17.0",
+    "os": "Windows 11 Pro 10.0.26300"
+  },
+  "lock_blob": "3393021f7b57b18570419eb6acf38df91f9ef3ea",
+  "package_json_blob": "58dbcd373e02a414c2bd15554ef13f10a0d736a9",
+  "shipped_bundle": "main.js main df785c35 5fc773b2 -> merged 4564c3f8, only dist file of 151 to differ; sectiondiff 6 sections, all node_modules/ws/lib; maxPendingAutoPongs lines 0 -> 5; VSIX step not repeated (same lock bytes)",
+  "minimatch": "owner authorization 12: minimatch 11.0.10 retained provisionally; shipped minimatch (11.0.5 inlined via glob 14.0.6) NOT remediated; bundled glob/minimatch exposure tracked in the #695 glob lane",
+  "source_revision": "be306431c8f52edd989cb09f7be03037d97adcca",
+  "merged_main": "df785c35847bd9d5db3cbdd978fb09722068a414",
+  "report_path": ".failsafe/governance/evidence/issue-695-ws/IMPLEMENTATION-merge-df785c35.md",
+  "report_content_hash": "7c4add841b037ec3172eb65fa1468805d8b88d719e3d03b8a622a5f8af8a8d5d",
+  "deviations": "none new: the round-2 merge of main df785c35 is plan Phase 1 step 3 / Q4 and owner authorization 12; lane ledger #1161-#1173 re-chained as #1179-#1191, Failure Entry #423 as #425; VSIX package/validate and Phase 1 lock checks not repeated (lock and package.json blobs unchanged)",
+  "delivery_status": "implemented (round-2 merge and Q4 rerun); seal #1191 does not carry over; not sealed, pushed or merged",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-22T15:55:13Z"
+  }
+}
