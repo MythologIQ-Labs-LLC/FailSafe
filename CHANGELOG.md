@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - The status bar, FailSafe menu, `@failsafe /intent` and `/status`, mode picker, mode settings card, VETO dialog, governance lessons, README and wiki no longer say that Enforce mode blocks editor saves. Editor saves are observed, not prevented by FailSafe (#505).
+- The commit hook no longer switches off the pre-commit hook a repository already had. When VS Code was closed, had been restarted since the hook was installed, or could not be reached, FailSafe's hook ended before running the original one, so its checks were skipped without a message. The original hook now runs on every commit FailSafe does not block. A hook installed by an earlier release is repaired when VS Code starts, unless it was edited by hand.
+- Installing the commit hook twice no longer saves FailSafe's own script as the original, and installing or removing it no longer overwrites a hook that replaced FailSafe's.
 
 ## [6.0.13] - 2026-11-13
 

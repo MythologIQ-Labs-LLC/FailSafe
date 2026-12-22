@@ -186,6 +186,8 @@ export async function bootstrapGovernance(
   const commitGuard = new CommitGuard(core.workspaceRoot, () =>
     commitGuardPortSource.current(),
   );
+  // A hook from an earlier release could skip the repository's own pre-commit hook.
+  void commitGuard.repairInstalledHook().catch((err) => logger.warn("Commit hook repair failed", err));
   const provenanceRegistry = new SystemRegistry(core.workspaceRoot);
   const provenanceTracker = new ProvenanceTracker(
     null as unknown as import('../qorelogic/ledger/LedgerManager').LedgerManager,
