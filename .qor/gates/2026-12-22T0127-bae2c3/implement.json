@@ -1,0 +1,44 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-22T0127-bae2c3",
+  "ts": "2026-12-22T01:59:00Z",
+  "target": ".failsafe/governance/plans/plan-minimatch-11-0-10-lockfile.md",
+  "plan_sha256": "8b54fe920ae84678cda62aa251e363ee040444bff273a8e6bd1f996a7a4bdeae",
+  "audit_report": {
+    "path": ".failsafe/governance/evidence/minimatch-11.0.10/AUDIT-PLAN-iter1-r1.md",
+    "sha256": "6b2c4279607000a00afb828430304838b44dd9c651ac6120d97c370bd3256081"
+  },
+  "files_touched": [
+    "FailSafe/extension/package-lock.json"
+  ],
+  "commits": [
+    "8a883710",
+    "63f345e2"
+  ],
+  "test_summary": {
+    "command": "npm run test:node; node --test src/test/scripts/dependencyFloor.test.cjs",
+    "passed": 1598,
+    "failed": 0,
+    "skipped": 12,
+    "full_gate": "test:node 1610 tests, 1598 pass, 0 fail, 12 skipped; dependencyFloor 7/7; compile rc 0; lint 0 errors 148 warnings; npm ci rc 0; validate-vsix PASS; npm test (extension host) NOT RUN: 'Code is currently being updated' (VS Code installer held the update mutex)"
+  },
+  "toolchain": {
+    "node": "v24.19.0",
+    "npm": "11.17.0",
+    "os": "Windows 11 Pro 10.0.26300"
+  },
+  "lock_blob": "c3deba54a289d5b15d82b3377fa31cc1a78d3db3",
+  "shipped_bundle": "main.js 2908666c and acp-proxy.js af22740b byte-equal to a main d06c666b reference; shipped code unchanged (glob 14.0.6 inlines minimatch 11.0.5); the shipped extension is not remediated",
+  "source_revision": "63f345e2f9ea78a89475c7832c3b709d14017e18",
+  "report_path": ".failsafe/governance/evidence/minimatch-11.0.10/IMPLEMENTATION.md",
+  "report_content_hash": "7071a80b98851a1afa83d2b8084cd28cd277b4f66bb82199935640eb13034a65",
+  "delivery_status": "implemented; not sealed, pushed or merged",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-22T01:59:00Z"
+  }
+}

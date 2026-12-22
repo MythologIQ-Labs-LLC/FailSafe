@@ -1,0 +1,45 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-22T0026-e7c5e0",
+  "ts": "2026-12-22T00:28:35Z",
+  "plan_path": ".failsafe/governance/plans/plan-748-setup-node-7-2-0.md",
+  "phases": [
+    "the Dependabot change (no edits)"
+  ],
+  "open_questions": [],
+  "doc_tier": "minimal",
+  "terms": [],
+  "change_class": "governance",
+  "originating_remediation": "FailSafe PR #748",
+  "boundaries": {
+    "limitations": [
+      "the action's executed bundles `dist/setup/index.js` (+237/-66) and `dist/cache-save/index.js` (+134/-30) are not reviewed line by line, only the `src/` changes are (LD3b)",
+      "trust in the bundles rests on the GitHub-verified commit signature, the immutable release, the exact-SHA pin and the green exact-head runs",
+      "five of the ten changed `uses:` sites (`release.yml` lines 76 and 295, `native-vsix-qualification.yml` lines 49 and 156, `voice-pack-candidate.yml` line 182) run only on tag push, `release/v*-rc*` push or `workflow_dispatch` (or a job skipped on pull requests), so exact-head CI does not exercise them",
+      "actionlint ran without shellcheck and pyflakes"
+    ],
+    "non_goals": [
+      "any other workflow content",
+      "other action pins",
+      "the Node version (`node-version` stays `22`)",
+      "merging or rebasing onto current main"
+    ],
+    "exclusions": []
+  },
+  "feature_inventory_touches": [],
+  "ci_commands": [
+    "`actionlint -shellcheck= -pyflakes= .github/workflows/cross-platform-compile.yml .github/workflows/native-vsix-qualification.yml .github/workflows/pr-full-test.yml .github/workflows/release.yml .github/workflows/repo-standards-enforcement.yml .github/workflows/voice-pack-candidate.yml .github/workflows/vsix-proprietary-guardrails.yml` (scratchpad binary, v1.7.12)",
+    "`git diff --stat 9c70ad9281997b853aa7f2d074ee887a7f0f8b53 HEAD -- .github`"
+  ],
+  "iteration": 1,
+  "source_revision": "d16627498f4b2e341c2a37e8c1851c25ce6a74b4",
+  "plan_sha256": "37394f33d5d19d43f44a2f8b75293eb7c901e861726eb8f019340e552d7fd638",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-22T00:28:35Z"
+  }
+}

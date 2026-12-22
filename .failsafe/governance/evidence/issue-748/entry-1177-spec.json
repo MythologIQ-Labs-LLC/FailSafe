@@ -1,0 +1,16 @@
+{
+ "number": 1177,
+ "title": "IMPLEMENT (merge of main ca910543) - plan-748-setup-node-7-2-0 (iteration 1); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-22T14:39:11Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-22T0026-e7c5e0`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-748-setup-node-7-2-0.md` (iteration 1, sha256 37394f33d5d19d43f44a2f8b75293eb7c901e861726eb8f019340e552d7fd638; GATE TRIBUNAL PASS #1172)",
+  "Merge": "438b1c663f6b768cca78b5c5725fac208b504e20 (first parent 5bc8c338; main ca910543e0c106d2fbe520f567fcd53589352e57 = new pinned base; merge base 12666aee)",
+  "Report": "`.failsafe/governance/evidence/issue-748/IMPLEMENTATION-merge-ca910543.md` (Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-22T0026-e7c5e0/implement-iter3.json` (singleton implement.json is identical; ai_provenance implement / claude / absent)"
+ },
+ "body": "IMPLEMENT record for the third main merge into PR #748, by an AI Specialist subagent; no human reviewed this record. Main ca910543 (#754, #502 unit B) merged with --no-ff as 438b1c66, no rebase, on owner authorization 12; declared as a further deviation from the plan non_goals (merging onto current main), recorded as UNPLANNED like 345ba640 and bac6ec53, to be re-checked by the re-seal. Conflicts were governance records only (AUDIT_REPORT.md, session pointer, GOVERNANCE_INDEX, META_LEDGER, PROCESS_SHADOW_GENOME, SYSTEM_STATE); no .github or FailSafe conflict. AUDIT_REPORT.md and .qor/session/current keep the lane bytes; intent lock for the session VERIFIED (plan 37394f33 and audit b03d0dd2 LF hashes match, bfe342d6 ancestor), not re-captured. Lane #1161-#1166 re-chained as #1171-#1176 (LEDGER-RECHAIN-R2.md); verify-ledger --post-anchor --boundary 382 clean. git diff origin/main HEAD -- .github sha256 45161557 (7 files +10/-10), equal to 9c70ad92..d1662749; HEAD:FailSafe = origin/main:FailSafe = b2c4d5e7. governance-health 8/8; check_prior_artifact valid; verdict_reconcile 0 findings. actionlint 1.7.12 (exe sha256 54ca21be re-verified) clean on 11 workflows. After npm run compile, test:node on the merged tree: 142 suites, 1627 tests, 1615 pass, 0 fail, 12 skipped, rc 0; safeGitTimeout T9 (d), a known load-timing flake, passed in the full run. npm test not run. The #1176 seal does not carry over. No exact-head CI; not sealed, pushed or merged."
+}

@@ -1,0 +1,14 @@
+{
+ "number": 1155,
+ "title": "PLAN - plan-502-package-target-binding (iteration 2)",
+ "fields": {
+  "Timestamp": "2026-12-22T00:34:45Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-22T0013-f1f9ba`",
+  "Risk Grade": "L3",
+  "Target": "`.failsafe/governance/plans/plan-502-package-target-binding.md` (iteration 2, sha256 c9968365c6784f68d284dac35be791a7cb1cec3c5e60f7c4981b8e73bd3ff92d; supersedes iteration 1 c7869c3a)",
+  "Gate": "`.qor/gates/2026-12-22T0013-f1f9ba/plan-iter2.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "PLAN iteration 2 for #502 unit A (packaging target binding) on main 9c70ad92, change_class hotfix, doc_tier standard, L3; answers GATE TRIBUNAL VETO #1154 and adds nothing else. Branch-local numbering (main's tail #1152 at branch point; main is now 0b33a832, no overlap). V1 razor-overage: the +3 precedent is withdrawn. LD4 moves the native-binary step and the binding into checkPackagedTarget in new vsix-target-binding.cjs and swaps the native-targets import for the binding import, so validate-vsix.cjs shrinks 304 -> 297 lines and its main 109 -> 103 effective lines (span 134 -> 127); no unit grows. LD7 pins before/after measurements for every touched function (createDefaults 7/7, packageAllTargets 27 -> 26, new produceTarget 10, parseValidateArgs 17, manifestTarget 11, checkPackagedTarget 11, all nesting <= 2; package-all-targets.cjs 121 -> 133, vsix-target-binding.cjs 70), measured with razor-measure.cjs on 9c70ad92 and on an uncommitted scratch prototype of LD1-LD4 that passed the reproduction harness 6/6 plus the new cases. V2 specification-drift: LD3 requires exactly one <Identity> element and no TargetPlatform outside it, reading the target from that Identity as vsce publish (out/publish.js line 75) and release-artifacts.cjs line 53 do; new V8 covers a second Identity with and without TargetPlatform, each with and without --expected-target. V3 coverage-gap: LD8 requires before seal a live run on this Windows host of package-target.cjs win32-x64 and win32-arm64 with --with-runtime (or without it, reason recorded), each passing --expected-target for its own target and failing for the other, and live-swap.cjs proving the real driver refuses the exchanged pair; in Phase 3, D4 and CI Commands. Minor: LD2 cleanup failure never replaces the original error (stderr WARN, original rethrown), new B9. Records R1: repro-red-output.txt local paths redacted to <tmp> and <repo> by a forward commit, sha256 b3289089; publication_boundary_lint has no issue-502 finding. Iteration 1 preserved at evidence/issue-502/plan-iter1.md. plan_iteration_status_lint rc 0; plan_text_consistency_lint rc 0; plan_grep_lint 9 citations truth-checked, 0 warnings. Next: independent /qor-audit iteration 2. No source edit, push or PR."
+}

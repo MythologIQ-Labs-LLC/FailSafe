@@ -1,0 +1,554 @@
+
+
+  ShadowGenome ledger reference (FailSafe#502 unit B)
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ both managers are available and use separate database files (209ms)
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ archiveFailure without a ledger reference persists a row (39ms)
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ archiveFailure with a real ledger reference persists the reference
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+Shadow Genome: Schema version 1.3.0 validated
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ write, close, reopen, write again and read both rows from the file (49ms)
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ an unknown ledger reference is refused and nothing is written
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ a reference cannot be verified while the ledger is unavailable
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ invalid references are refused
+
+  ShadowGenome migration 1.3.0 (FailSafe#502 unit B)
+Shadow Genome: Schema version 1.2.0 validated
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 1 migration(s)
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ an existing 1.2.0 database migrates to 1.3.0 keeping rows, ids, audit fields, indexes and sequence (52ms)
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ a fresh install reaches 1.3.0 with no foreign key and foreign keys still enforced
+    ✔ a failure mid-migration leaves the 1.2.0 database intact (51ms)
+Shadow Genome: Schema version 1.2.0 validated
+Shadow Genome: Applied 1 migration(s)
+    ✔ a failed migration makes the manager unavailable instead of claiming success (55ms)
+Shadow Genome: Schema version 1.2.0 validated
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 1 migration(s)
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+Shadow Genome: Schema version 1.3.0 validated
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+Shadow Genome: Schema version 1.3.0 validated
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ repeated initialization is idempotent (73ms)
+Shadow Genome: Schema version 1.2.0 validated
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 1 migration(s)
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+Migration rolled back: 1.3.0
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+    ✔ rollback to 1.2.0 keeps the 1.2.0 columns, rows and sequence without the foreign key (82ms)
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+    ✔ a second connection with a stale pending list applies nothing twice
+    ✔ the 1.3.0 checksum pins its DDL
+
+  ShadowGenome Sentinel verdict path (FailSafe#502 unit B)
+FailSafe: the ledger secret could not be read or stored (keychain locked); running the ledger in stub mode.
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ a Sentinel failure with a stub-mode ledger is archived without a ledger reference (277ms)
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ a Sentinel failure with a live ledger is archived with its AUDIT_FAIL reference (39ms)
+
+  ShadowGenomeManager (FX329, FX405)
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ FX405 archiveFailure — persists row and returns assigned id
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ FX329 getUnresolvedEntries — returns all unresolved, ordered by created_at ASC
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ FX329 getUnresolvedEntries — limit parameter caps result size
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ FX329 updateRemediationStatus — flipping to RESOLVED sets resolved_at + resolved_by
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ FX329 updateRemediationStatus — IN_PROGRESS does not mark resolved
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ FX329 analyzeFailurePatterns — groups UNRESOLVED entries by failure_mode + counts
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ FX329 analyzeFailurePatterns — excludes RESOLVED entries
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ FX329 analyzeAllPatterns — includes both UNRESOLVED and RESOLVED with status discriminator
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ FX329 getUnresolvedEntries — empty database returns []
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ FX329 analyzeFailurePatterns — empty database returns []
+
+  init order (B200)
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ first initialize() creates shadow_genome with security columns
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ supported current schema: getAvailability() reports available:true
+
+  forward-written schema (FailSafe#414)
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+Failed to initialize ShadowGenome DB - running in stub mode: UnsupportedShadowGenomeSchemaError: Shadow Genome schema version 9.9.9 is newer than supported version 1.3.0. Please upgrade FailSafe extension.
+    at SchemaVersionManager.validateOnInit (<worktree>\FailSafe\extension\out\qorelogic\shadow\SchemaVersionManager.js:445:19)
+    at ShadowGenomeManager.initialize (<worktree>\FailSafe\extension\out\qorelogic\shadow\ShadowGenomeManager.js:109:39)
+    at Context.<anonymous> (<worktree>\FailSafe\extension\out\test\qorelogic\ShadowGenomeManager.test.js:288:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  currentVersion: '9.9.9',
+  latestVersion: '1.3.0'
+}
+    ✔ reproduces: forward schema fails visibly, not as clean/empty success
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+Failed to initialize ShadowGenome DB - running in stub mode: UnsupportedShadowGenomeSchemaError: Shadow Genome schema version 9.9.9 is newer than supported version 1.3.0. Please upgrade FailSafe extension.
+    at SchemaVersionManager.validateOnInit (<worktree>\FailSafe\extension\out\qorelogic\shadow\SchemaVersionManager.js:445:19)
+    at ShadowGenomeManager.initialize (<worktree>\FailSafe\extension\out\qorelogic\shadow\ShadowGenomeManager.js:109:39)
+    at Context.<anonymous> (<worktree>\FailSafe\extension\out\test\qorelogic\ShadowGenomeManager.test.js:303:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  currentVersion: '9.9.9',
+  latestVersion: '1.3.0'
+}
+    ✔ unsupported schema cannot be confused with a genuinely empty archive
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+Failed to initialize ShadowGenome DB - running in stub mode: UnsupportedShadowGenomeSchemaError: Shadow Genome schema version 9.9.9 is newer than supported version 1.3.0. Please upgrade FailSafe extension.
+    at SchemaVersionManager.validateOnInit (<worktree>\FailSafe\extension\out\qorelogic\shadow\SchemaVersionManager.js:445:19)
+    at ShadowGenomeManager.initialize (<worktree>\FailSafe\extension\out\qorelogic\shadow\ShadowGenomeManager.js:109:39)
+    at Context.<anonymous> (<worktree>\FailSafe\extension\out\test\qorelogic\ShadowGenomeManager.test.js:319:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  currentVersion: '9.9.9',
+  latestVersion: '1.3.0'
+}
+    ✔ remains fail-closed and non-destructive: true stub mode, no live db handle retained
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+Failed to initialize ShadowGenome DB - running in stub mode: UnsupportedShadowGenomeSchemaError: Shadow Genome schema version 9.9.9 is newer than supported version 1.3.0. Please upgrade FailSafe extension.
+    at SchemaVersionManager.validateOnInit (<worktree>\FailSafe\extension\out\qorelogic\shadow\SchemaVersionManager.js:445:19)
+    at ShadowGenomeManager.initialize (<worktree>\FailSafe\extension\out\qorelogic\shadow\ShadowGenomeManager.js:109:39)
+    at Context.<anonymous> (<worktree>\FailSafe\extension\out\test\qorelogic\ShadowGenomeManager.test.js:330:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  currentVersion: '9.9.9',
+  latestVersion: '1.3.0'
+}
+    ✔ non-destructive: the on-disk future schema_version row is untouched
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+Failed to initialize ShadowGenome DB - running in stub mode: UnsupportedShadowGenomeSchemaError: Shadow Genome schema version 9.9.9 is newer than supported version 1.3.0. Please upgrade FailSafe extension.
+    at SchemaVersionManager.validateOnInit (<worktree>\FailSafe\extension\out\qorelogic\shadow\SchemaVersionManager.js:445:19)
+    at ShadowGenomeManager.initialize (<worktree>\FailSafe\extension\out\qorelogic\shadow\ShadowGenomeManager.js:109:39)
+    at Context.<anonymous> (<worktree>\FailSafe\extension\out\test\qorelogic\ShadowGenomeManager.test.js:348:21)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  currentVersion: '9.9.9',
+  latestVersion: '1.3.0'
+}
+Failed to initialize ShadowGenome DB - running in stub mode: UnsupportedShadowGenomeSchemaError: Shadow Genome schema version 9.9.9 is newer than supported version 1.3.0. Please upgrade FailSafe extension.
+    at SchemaVersionManager.validateOnInit (<worktree>\FailSafe\extension\out\qorelogic\shadow\SchemaVersionManager.js:445:19)
+    at ShadowGenomeManager.initialize (<worktree>\FailSafe\extension\out\qorelogic\shadow\ShadowGenomeManager.js:109:39)
+    at Context.<anonymous> (<worktree>\FailSafe\extension\out\test\qorelogic\ShadowGenomeManager.test.js:355:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  currentVersion: '9.9.9',
+  latestVersion: '1.3.0'
+}
+    ✔ restart/re-entry: a fresh manager instance re-derives the same honest unsupported state
+
+  SchemaVersionManager (FX331)
+    ✔ FX331 initialize — creates schema_version table
+    ✔ FX331 getCurrentVersion — empty table returns null
+    ✔ FX331 getAppliedMigrations — empty table returns empty array
+    ✔ FX331 getPendingMigrations — fresh DB returns all migrations
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+    ✔ FX331 migrate — applies all pending migrations and records each
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+    ✔ FX331 migrate — getCurrentVersion returns latest after migration
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+    ✔ FX331 verifyMigrationIntegrity — clean migration set passes
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Checksum mismatch for 1.0.0: expected a1b2c3d4e5f6, got tampered
+    ✔ FX331 verifyMigrationIntegrity — tampered checksum fails
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+    ✔ FX331 getStatus — reports currentVersion, latestVersion, pending, integrity
+Shadow Genome: Fresh installation detected
+    ✔ FX331 validateOnInit — fresh install (no migrations) returns silently
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Checksum mismatch for 1.0.0: expected a1b2c3d4e5f6, got corrupt
+    ✔ FX331 validateOnInit — corrupted checksum throws
+    ✔ FX331/FailSafe#414 validateOnInit — forward-written (newer-than-supported) version throws UnsupportedShadowGenomeSchemaError, not a generic corruption error
+Migration 9.9.9 not found in registry
+    ✔ FX331/FailSafe#414 validateOnInit — forward version is diagnosed before the integrity/checksum sweep runs (order matters: integrity would otherwise mis-report an honest forward-written schema as "may be corrupted")
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Migration rolled back: 1.3.0
+Migration rolled back: 1.2.0
+Migration rolled back: 1.1.0
+Migration rolled back: 1.0.0
+    ✔ FX331 rollback — to "0.0.0" reverts all applied migrations
+    ✔ FX331 computeChecksum — deterministic 12-char hex
+    ✔ FX331 SCHEMA_VERSION_DDL — parses as valid SQL
+
+  Shadow RetentionPolicy (FX330)
+    ✔ FX330 pruneOldEntries — old RESOLVED entries pruned at 90-day cutoff
+    ✔ FX330 pruneOldEntries — old UNRESOLVED entries pruned at 180-day cutoff
+    ✔ FX330 pruneOldEntries — WONT_FIX and SUPERSEDED treated as resolved
+    ✔ FX330 pruneOldEntries — custom retention config respected
+Shadow Genome Retention: Archived 2 entries to <tmp>\shadow-arch-LjMqJk\archive.json
+    ✔ FX330 archiveEntries — writes JSON file with archive metadata
+Shadow Genome Retention: No entries to archive
+    ✔ FX330 archiveEntries — no entries → returns 0, no file written
+    ✔ FX330 getRetentionStats — totals + resolved/unresolved counts
+    ✔ FX330 getRetentionStats — entriesOver90Days + entriesOver180Days
+    ✔ FX330 getRetentionStats — estimatedPruneCount = old resolved + very old unresolved
+Shadow Genome Retention: Archived 1 entries to <tmp>\shadow-mtn-BtCiGb\archive_2026-12-22T01-16-52-327Z.json
+    ✔ FX330 executeRetentionMaintenance — archive + prune in single pass
+
+  ExistenceEngine (FX345)
+    ✔ FX345 validateClaim — no workspace root → EXS000 medium severity
+    ✔ FX345 validateClaim — existing file produces no result
+    ✔ FX345 validateClaim — missing file → EXS001 critical severity
+    ✔ FX345 validateClaim — path-traversal attempt → EXS002 critical
+    ✔ FX345 validateClaim — mixed result for multiple artifacts
+
+  PatternLoader (FX347)
+    ✔ FX347 — getPatterns returns DEFAULT_PATTERNS without workspace
+    ✔ FX347 — getPattern by id returns matching pattern or undefined
+    ✔ FX347 compilePattern — valid pattern → RegExp
+Pattern X rejected: potential ReDoS vulnerability
+    ✔ FX347 compilePattern — ReDoS-prone (a+)+ rejected
+Pattern X rejected: potential ReDoS vulnerability
+    ✔ FX347 compilePattern — excessive bound rejected
+Failed to compile regex for pattern X: [unclosed SyntaxError: Invalid regular expression: /[unclosed/gim: Unterminated character class
+    at new RegExp (<anonymous>)
+    at PatternLoader.compilePattern (<worktree>\FailSafe\extension\out\sentinel\PatternLoader.js:137:20)
+    at Context.<anonymous> (<worktree>\FailSafe\extension\out\test\sentinel\Engines.test.js:129:21)
+    at callFn (<worktree>\FailSafe\extension\node_modules\mocha\lib\runnable.js:366:21)
+    at Runnable.run (<worktree>\FailSafe\extension\node_modules\mocha\lib\runnable.js:354:5)
+    at Runner.runTest (<worktree>\FailSafe\extension\node_modules\mocha\lib\runner.js:809:10)
+    at <worktree>\FailSafe\extension\node_modules\mocha\lib\runner.js:959:12
+    at next (<worktree>\FailSafe\extension\node_modules\mocha\lib\runner.js:724:14)
+    at <worktree>\FailSafe\extension\node_modules\mocha\lib\runner.js:734:7
+    at next (<worktree>\FailSafe\extension\node_modules\mocha\lib\runner.js:595:14)
+    at Immediate._onImmediate (<worktree>\FailSafe\extension\node_modules\mocha\lib\runner.js:702:5)
+    at process.processImmediate (node:internal/timers:534:21)
+    ✔ FX347 compilePattern — invalid regex returns null
+Pattern X rejected: potential ReDoS vulnerability
+    ✔ FX347 compilePattern — pattern over 500 chars rejected
+
+  HeuristicEngine (FX343)
+    ✔ FX343 analyze — no content returns empty results
+[2026-12-22T01:16:52.339Z] [WARN ] [HeuristicEngine] Content too large for heuristic analysis | {"filePath":"big.ts","size":2097152,"limit":1048576}
+    ✔ FX343 analyze — content over MAX_CONTENT_SIZE skipped
+    ✔ FX343 analyze — runs over default patterns and returns matched/unmatched results
+    ✔ FX343 analyze — high cyclomatic complexity flagged as CMP001
+    ✔ FX343 analyze — low complexity does NOT emit CMP001
+
+  VerdictRouter (FX342)
+    ✔ FX342 route — emits sentinel.verdict event
+[2026-12-22T01:16:52.341Z] [INFO ] [VerdictRouter] Escalating verdict to L3 | {"filePath":"src/auth.ts"}
+    ✔ FX342 route — ESCALATE decision triggers queueL3Approval
+[2026-12-22T01:16:52.342Z] [INFO ] [VerdictRouter] Escalating verdict to L3 | {"filePath":"src/auth.ts"}
+    ✔ FX342/#367 route — ESCALATE forwards verdict.ledgerEntryId as sourceLedgerEntryId
+[2026-12-22T01:16:52.342Z] [INFO ] [VerdictRouter] Escalating verdict to L3 | {"filePath":"src/auth.ts"}
+    ✔ FX342/#367 route — ESCALATE with no ledgerEntryId forwards undefined, not a fabricated id
+    ✔ FX342 route — non-ESCALATE decision does NOT call queueL3Approval
+[2026-12-22T01:16:52.345Z] [INFO ] [VerdictRouter] Escalating verdict to L3 | {"filePath":"x"}
+[2026-12-22T01:16:52.345Z] [ERROR] [VerdictRouter] Failed to queue L3 approval | {"filePath":"x","error":"queue down"}
+    ✔ FX342 route — queueL3Approval failure emits sentinel.escalation_failed event
+[2026-12-22T01:16:52.345Z] [INFO ] [VerdictRouter] Escalating verdict to L3 | {}
+    ✔ FX342 route — missing artifactPath defaults to "unknown"
+
+  VerdictEngine -> VerdictRouter integration (FailSafe#367)
+[2026-12-22T01:16:52.346Z] [INFO ] [VerdictRouter] Escalating verdict to L3 | {"filePath":"src/a.ts"}
+    ✔ an ESCALATE verdict's real ledger entry id reaches queueL3Approval as sourceLedgerEntryId
+
+
+  85 passing (2s)
+

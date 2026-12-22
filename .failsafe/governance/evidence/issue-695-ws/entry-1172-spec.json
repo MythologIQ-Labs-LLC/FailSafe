@@ -1,0 +1,16 @@
+{
+ "number": 1172,
+ "title": "IMPLEMENT (merge of main 12666aee, Q4 rerun) - plan-695-ws-8-23-2-lockfile (iteration 3, ws 8.23.4); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-22T03:53:00Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-22T0245-195c06`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-695-ws-8-23-2-lockfile.md` (iteration 3, sha256 fcbf2d848f38a9c01cef49b78196372d47892f1432f595d41e20c9a2e53edbf2), audited PASS #1170 (branch-local #1162)",
+  "Merge": "666332ef977b5c2ceecc38531777ad6fb8d9b12a (first parent 0c961460; main 12666aee1b56a3500bb7e522634a91546420b132 = new pinned base; merge base d06c666b)",
+  "Report": "`.failsafe/governance/evidence/issue-695-ws/IMPLEMENTATION-merge-12666aee.md` (Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-22T0245-195c06/implement-iter2.json` (singleton implement.json is identical; ai_provenance implement / claude / human_oversight absent; no human reviewed it)"
+ },
+ "body": "IMPLEMENT record for the merge of main 12666aee into the #695 ws lane and the plan Q4 rerun, by an AI Specialist subagent; no human reviewed it. Plan Phase 1 step 3 ('if origin/main moved, merge it first') was not executed by IMPLEMENT #1171 (branch-local #1163) and was disclosed there; it is executed now: git merge --no-ff of 12666aee (#753, #502 unit A) as 666332ef, no rebase. Conflicts were governance records only (AUDIT_REPORT.md, session pointer, GOVERNANCE_INDEX, META_LEDGER, SHADOW_GENOME, PROCESS_SHADOW_GENOME, SYSTEM_STATE); no FailSafe, .github or package file conflicted. AUDIT_REPORT.md (ws iter-3 PASS, dbab8ee4) and .qor/session/current keep the lane bytes; intent lock VERIFIED, not re-captured. Main's META_LEDGER through #1160 and Shadow Genome through #422 are byte prefixes; lane #1153-#1163 (minimatch and ws cycles) re-chained as #1161-#1171 and Failure Entry #421 as #423 (LEDGER-RECHAIN.md, rechain695.py); verify-ledger post-anchor clean. governance-health 8/8; check_prior_artifact valid; verdict_reconcile 0 findings. Q4 Phase 1: setws-8.23.4.cjs and npm install --package-lock-only leave lock blob 3393021f byte-identical; lockdiff from 76e7d708 changed 1 (ws), from 0c961460 changed 0, from main 12666aee changed 2 (minimatch, ws); package.json 58dbcd37. Q4 Phase 2 on Node v24.19.0 / npm 11.17.0: npm ci rc 0, lock unchanged, ws@8.23.4 root and deduped under jsdom; compile rc 0; lint 0 errors 148 warnings; dependencyFloor 7/7; test:node 1627 tests, 1615 pass, 0 fail, 12 skipped (safeGitTimeout T9 (d) passed in the full run); the ten LD10 mocha suites with --exit 85 passing, 0 failing; Playwright websocket-origin 3 and ws-broadcasts 16, 19 passed on the cached chromium_headless_shell-1208, nothing installed; npm audit --omit=dev rc 0, 0 records; full 21, no ws. Bundle: of 151 dist files only main.js differs from main, 2908666c -> 6360d781 (equal to the pre-merge build); sectiondiff 6 sections, all node_modules/ws/lib; host VSIX validates, no node_modules/ws, 143 dist files equal the build. npm test NOT RUN: one attempt, VS Code update mutex held, updater not touched. The minimatch seal (#1165) does not carry over and the ws cycle is unsealed. Not sealed, pushed or merged; next: independent /qor-substantiate pinned to main 12666aee."
+}

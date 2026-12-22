@@ -10,6 +10,7 @@
 
 import Database from 'better-sqlite3';
 import * as crypto from 'crypto';
+import { MIGRATION_1_3_0 } from './ShadowGenomeMigration130';
 
 // =============================================================================
 // TYPES
@@ -235,7 +236,8 @@ export const MIGRATIONS: Migration[] = [
             `);
         },
         checksum: 'c3d4e5f6a1b2' // Placeholder
-    }
+    },
+    MIGRATION_1_3_0
 ];
 
 // =============================================================================
@@ -334,12 +336,10 @@ export class SchemaVersionManager {
      */
     private applyMigration(migration: Migration): MigrationResult {
         try {
-            // Start transaction
+            // IMMEDIATE takes the write lock before reading, so a version another host applied is seen and skipped (#502)
             const transaction = this.db.transaction(() => {
-                // Apply migration
+                if (this.db.prepare('SELECT 1 FROM schema_version WHERE version = ?').get(migration.version)) { return; }
                 migration.up(this.db);
-                
-                // Record migration
                 this.db.prepare(`
                     INSERT INTO schema_version (version, checksum, description)
                     VALUES (@version, @checksum, @description)
@@ -350,7 +350,7 @@ export class SchemaVersionManager {
                 });
             });
             
-            transaction();
+            transaction.immediate();
             
             return {
                 success: true,

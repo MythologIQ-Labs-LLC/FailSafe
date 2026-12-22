@@ -1,0 +1,5 @@
+secret: decision=ESCALATE agentDid=did:myth:system:watcher SHADOW_ARCHIVE=failed Failed to archive: Error: Persona validation failed: Invalid DID format: did:myth:system:watcher
+eval: decision=PASS agentDid=did:myth:system:watcher SHADOW_ARCHIVE=none
+todo: decision=PASS agentDid=did:myth:system:watcher SHADOW_ARCHIVE=none
+hardening default: true
+rows: 0

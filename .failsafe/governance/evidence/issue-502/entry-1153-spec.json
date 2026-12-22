@@ -1,0 +1,14 @@
+{
+ "number": 1153,
+ "title": "PLAN - plan-502-package-target-binding (iteration 1)",
+ "fields": {
+  "Timestamp": "2026-12-22T00:14:00Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-22T0013-f1f9ba`",
+  "Risk Grade": "L3",
+  "Target": "`.failsafe/governance/plans/plan-502-package-target-binding.md` (iteration 1, sha256 c7869c3a0c5e2f1654631d4f976fda9b3212e2425cd49ea0835ef171908d591e)",
+  "Gate": "`.qor/gates/2026-12-22T0013-f1f9ba/plan-iter1.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "PLAN iteration 1 for #502 unit A (packaging target binding) on protected main 9c70ad92, change_class hotfix, doc_tier standard, L3. Branch-local numbering: main's tail is #1152; this entry and later ones on fix/502-package-target-binding re-chain at merge. Independent reproduction before planning: harness .failsafe/governance/evidence/issue-502/repro-502-target-binding.cjs runs the real package-all-targets.cjs with its real createDefaults validator (child validate-vsix.cjs --require-runtime) on blob-verified copies of the ten modules, real source metadata and real better-sqlite3 13.0.3 prebuilds; only packageOne is injected. Node 24.19.0: 6 tests, 1 pass (eight-target control), 5 red: win32-arm64 admitted as win32-x64 and alpine-x64 as linux-x64 with targets.json and SHA256SUMS naming the requested target; a package dropping the source better-sqlite3 declaration validates; a Property TargetPlatform ahead of Identity decides the validated target; a stale namesake from an earlier run is checksummed as fresh output. release-artifacts verify-set does refuse the exchange later (probe recorded). Preimages: all ten blobs cited at 17453f72 match 9c70ad92; the November patch preimages (driver 81f64bd2, validator 4dcf6885) do not, and that patch is not applied. Design: LD1 createDefaults passes --expected-target; LD2 produceTarget removes any namesake first and any refused, partial or throwing output; LD3 new vsix-target-binding.cjs (parseValidateArgs, manifestTarget requiring one Identity TargetPlatform, targetBindingError with the SQLite declaration rule); LD4 validate-vsix.cjs call-site edits only, +3 lines on a 304-line file (#463 PR-1 LD12 precedent, Q1); LD5 validate-runtime.cjs and native-targets.cjs unchanged and bound through LD3; LD6 standalone and source-only callers unchanged, no workflow edit. Tests: two new .test.cjs suites on the real driver and validator (B2-B7, V1-V4 red on 9c70ad92; 64-pair target matrix), T1.22 call shape updated. #592 has no file overlap. plan_iteration_status_lint rc 0; plan_text_consistency_lint rc 0; plan_grep_lint 8 citations truth-checked, 0 warnings. Next: independent /qor-audit. No source edit, push or PR."
+}

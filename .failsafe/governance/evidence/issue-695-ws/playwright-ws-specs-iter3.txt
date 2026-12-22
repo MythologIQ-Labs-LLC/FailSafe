@@ -1,0 +1,24 @@
+
+Running 19 tests using 1 worker
+
+  ok  1 src\test\ui\websocket-origin.spec.ts:49:7 › #564 Console origin policy in a real browser › a page at the Console origin opens the socket and receives a message (463ms)
+  ok  2 src\test\ui\websocket-origin.spec.ts:58:7 › #564 Console origin policy in a real browser › a page from another local origin cannot open the Console socket (77ms)
+  ok  3 src\test\ui\websocket-origin.spec.ts:71:7 › #564 Console origin policy in a real browser › a DNS-rebinding origin gets 403 on /api/hub and a late route, and cannot open the socket (85ms)
+  ok  4 src\test\ui\ws-broadcasts.spec.ts:49:7 › FX524 broadcast type "hub.refresh" — page survives delivery without runtime error (1.3s)
+  ok  5 src\test\ui\ws-broadcasts.spec.ts:49:7 › FX524 broadcast type "event" — page survives delivery without runtime error (663ms)
+  ok  6 src\test\ui\ws-broadcasts.spec.ts:49:7 › FX524 broadcast type "verdict" — page survives delivery without runtime error (623ms)
+  ok  7 src\test\ui\ws-broadcasts.spec.ts:49:7 › FX524 broadcast type "transparency" — page survives delivery without runtime error (626ms)
+  ok  8 src\test\ui\ws-broadcasts.spec.ts:49:7 › FX524 broadcast type "agentRun" — page survives delivery without runtime error (598ms)
+  ok  9 src\test\ui\ws-broadcasts.spec.ts:49:7 › FX524 broadcast type "bicameral.connected" — page survives delivery without runtime error (609ms)
+  ok 10 src\test\ui\ws-broadcasts.spec.ts:49:7 › FX524 broadcast type "bicameral.disconnected" — page survives delivery without runtime error (598ms)
+  ok 11 src\test\ui\ws-broadcasts.spec.ts:49:7 › FX524 broadcast type "brainstorm.reset" — page survives delivery without runtime error (597ms)
+  ok 12 src\test\ui\ws-broadcasts.spec.ts:49:7 › FX524 broadcast type "risk.created" — page survives delivery without runtime error (595ms)
+  ok 13 src\test\ui\ws-broadcasts.spec.ts:49:7 › FX524 broadcast type "risk.updated" — page survives delivery without runtime error (621ms)
+  ok 14 src\test\ui\ws-broadcasts.spec.ts:49:7 › FX524 broadcast type "risk.deleted" — page survives delivery without runtime error (612ms)
+  ok 15 src\test\ui\ws-broadcasts.spec.ts:49:7 › FX524 broadcast type "skills.install.progress" — page survives delivery without runtime error (610ms)
+  ok 16 src\test\ui\ws-broadcasts.spec.ts:49:7 › FX524 broadcast type "skills.install.complete" — page survives delivery without runtime error (583ms)
+  ok 17 src\test\ui\ws-broadcasts.spec.ts:49:7 › FX524 broadcast type "voicePack.install.complete" — page survives delivery without runtime error (582ms)
+  ok 18 src\test\ui\ws-broadcasts.spec.ts:49:7 › FX524 broadcast type "voicePack.install.error" — page survives delivery without runtime error (584ms)
+  ok 19 src\test\ui\ws-broadcasts.spec.ts:49:7 › FX524 broadcast type "voicePack.uninstalled" — page survives delivery without runtime error (580ms)
+
+  19 passed (15.4s)

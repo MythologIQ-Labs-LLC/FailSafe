@@ -1,0 +1,9 @@
+{
+  "session": "2026-12-22T0127-bae2c3",
+  "plan_path": ".failsafe/governance/plans/plan-minimatch-11-0-10-lockfile.md",
+  "plan_hash": "8b54fe920ae84678cda62aa251e363ee040444bff273a8e6bd1f996a7a4bdeae",
+  "audit_path": ".agent/staging/AUDIT_REPORT.md",
+  "audit_hash": "6b2c4279607000a00afb828430304838b44dd9c651ac6120d97c370bd3256081",
+  "head_commit": "dc37cc28a890d6de3ea0f3ab70d1ad8759e4a4a2",
+  "captured_ts": "2026-12-22T01:45:00.609689Z"
+}

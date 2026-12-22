@@ -1,0 +1,29 @@
+{
+  "phase": "audit",
+  "session_id": "2026-12-22T0013-f1f9ba",
+  "ts": "2026-12-22T00:56:05Z",
+  "target": ".failsafe/governance/plans/plan-502-package-target-binding.md",
+  "verdict": "PASS",
+  "report_path": ".failsafe/governance/evidence/issue-502/AUDIT-PLAN-iter3.md",
+  "report_sha256": "b4b698de606eb06bff0f6e644be396526bfb37addd2f2d0205c749557d8855a2",
+  "risk_grade": "L3",
+  "findings_categories": [],
+  "violations": [],
+  "target_content_hash": "43064f2624df582bee84ada35988d203eeaf47f980333f26c0336de53e154f0a",
+  "iteration": 3,
+  "source_revision": "313957ed034914375e86034c76662584252f2d2c",
+  "reviewer": "fresh-context independent AI Judge (Claude); did not author the plan",
+  "human_oversight_note": "independent AI adversarial Judge review; no human reviewed this gate. human_oversight value 'override' supplied by the caller, authorized by the repository owner for the #502 audit and substantiation gates where permitted by the frozen governance contract; it does not override technical findings, independent review, VETO decisions, failed tests, release controls or merge authorization",
+  "owner_authorization": {
+    "path": ".failsafe/governance/evidence/issue-502/OWNER-OVERRIDE-AUTHORIZATION-7.md",
+    "sha256": "41705dbd99c38ff5dde0ffb712b613d2bf91601b9f444a9a311a264f6ea93819"
+  },
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "override",
+    "ts": "2026-12-22T00:56:05Z"
+  }
+}

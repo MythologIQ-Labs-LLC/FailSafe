@@ -1,0 +1,168 @@
+
+
+  ShadowGenome ledger reference (FailSafe#502 unit B)
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ both managers are available and use separate database files
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ archiveFailure without a ledger reference persists a row
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ archiveFailure with a real ledger reference persists the reference
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+Shadow Genome: Schema version 1.3.0 validated
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ write, close, reopen, write again and read both rows from the file (48ms)
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ an unknown ledger reference is refused and nothing is written
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ a reference cannot be verified while the ledger is unavailable
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ invalid references are refused
+
+  ShadowGenome migration 1.3.0 (FailSafe#502 unit B)
+Shadow Genome: Schema version 1.2.0 validated
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 1 migration(s)
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ an existing 1.2.0 database migrates to 1.3.0 keeping rows, ids, audit fields, indexes and sequence (47ms)
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ a fresh install reaches 1.3.0 with no foreign key and foreign keys still enforced
+    ✔ a failure mid-migration leaves the 1.2.0 database intact (45ms)
+Shadow Genome: Schema version 1.2.0 validated
+Shadow Genome: Applied 1 migration(s)
+    ✔ a failed migration makes the manager unavailable instead of claiming success (59ms)
+Shadow Genome: Schema version 1.2.0 validated
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 1 migration(s)
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+Shadow Genome: Schema version 1.3.0 validated
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+Shadow Genome: Schema version 1.3.0 validated
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ repeated initialization is idempotent (64ms)
+Shadow Genome: Schema version 1.2.0 validated
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 1 migration(s)
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+Migration rolled back: 1.3.0
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+    ✔ rollback to 1.2.0 keeps the 1.2.0 columns, rows and sequence without the foreign key (76ms)
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+    ✔ a second connection with a stale pending list applies nothing twice
+    ✔ the 1.3.0 checksum pins its DDL
+
+  ShadowGenome Sentinel verdict path (FailSafe#502 unit B)
+FailSafe: the ledger secret could not be read or stored (keychain locked); running the ledger in stub mode.
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ a Sentinel failure with a stub-mode ledger is archived without a ledger reference
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Migration applied: 1.3.0 - Remove cross-database soa_ledger foreign key from shadow_genome (#502)
+Shadow Genome: Applied 4 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+  - 1.3.0: up
+Shadow Genome: Schema status - Version: 1.3.0, Latest: 1.3.0, Pending: 0, Integrity: valid
+    ✔ a Sentinel failure with a live ledger is archived with its AUDIT_FAIL reference (38ms)
+
+
+  17 passing (684ms)
+

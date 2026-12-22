@@ -1,0 +1,16 @@
+D1 fk before: 1
+D1 up: ["1.3.0",true]
+D1 after up: fk / rows equal / seq / idx equal / fkpragma: [0,true,6,true,1]
+D1 xinfo equal after up: true
+D1 insert after up (ledger_ref 99999) id: 7
+D1 down: "ok"
+D1 after down: tip / fk / rows equal / seq / xinfo equal / idx equal: ["1.2.0",0,true,7,true,true]
+D1 baseline manager on rolled-back file: availability / archive id: [{"available":true},8]
+D2 B stale list applied: [["1.0.0",true],["1.1.0",true],["1.2.0",true],["1.3.0",true]]
+D2 rows / fk: [["1.0.0","1.1.0","1.2.0","1.3.0"],0]
+D2 contrast baseline (no skip, deferred): [["1.0.0",false,"UNIQUE constraint failed: schema_version.version"],["1.1.0",false,"UNIQUE constraint failed: schema_version.version"],["1.2.0",false,"duplicate column name: created_by"],["1.3.0",false,"UNIQUE constraint failed: schema_version.version"]]
+D2 apply nested in outer transaction: "ok"
+D2 real failure reported: ["1.3.0",false,"SQLITE_ERROR"]
+D2 after failure fk still present / tip: [1,"1.2.0"]
+D3 existing 20 rounds x2: {"ok":40,"final 1.0.0,1.1.0,1.2.0,1.3.0 fk0":20}
+D3 new 20 rounds x2: {"ok":36,"final 1.0.0,1.1.0,1.2.0,1.3.0 fk0":20,"throw:wal:SQLITE_BUSY":4}

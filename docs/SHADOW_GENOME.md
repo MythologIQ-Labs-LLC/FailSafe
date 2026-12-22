@@ -5059,3 +5059,130 @@ Iteration 2 closed all three #1144 grounds; the Judge reproduced each red result
 None by the Judge, who may not edit plans. Required: amend the plan for V1 and V2, then re-run /qor-audit as iteration 3.
 
 ---
+
+## Failure Entry #421
+
+**Date**: 2026-12-22T00:27:38Z
+**Verdict ID**: GATE TRIBUNAL plan-502-package-target-binding iteration 1 VETO (session 2026-12-22T0013-f1f9ba; report .failsafe/governance/evidence/issue-502/AUDIT-PLAN-iter1.md; ledger Entry #1154, branch-local)
+**Failure Mode**: razor-overage, specification-drift and coverage-gap (a plan-local Razor exemption carried forward, an under-specified manifest rule, and fixture-only proof of a release-path refusal rule)
+
+### What Failed
+The #502 unit A defect is real and was independently reproduced (5 red on the real driver and validator). Three plan problems:
+- LD4 adds 3 lines to validate-vsix.cjs (304 lines, main() about 130 lines), citing #463 PR-1 LD12. ARCHITECTURE_PLAN.md line 107 binds every touched file, and the owner's Option 2 interpretation forbids increasing an existing violation (V1).
+- LD3 requires one TargetPlatform "inside the single Identity" but never counts Identity elements. A second Identity can carry the only TargetPlatform while vsce publish and release-artifacts read the first, universal one (V2).
+- Every planned test feeds the new rules fixture manifests. No real vsce output was required to pass the new --expected-target path before seal (V3).
+
+### Why It Failed
+- An earlier plan's scoped exemption was treated as standing doctrine, without checking the later owner interpretation.
+- The rule was written for the attack it reproduced (a Property ahead of Identity), not for every structural way the consumers' reading can diverge.
+- Live packaging was left as "state whether or why not" instead of a seal condition.
+
+### Pattern to Avoid
+- Do not cite a plan-local Razor exemption. Touching an over-limit file must not increase it; remediate any worsened unit to compliance.
+- When binding a value to what a consumer reads, state the cardinality of every enclosing element the consumer indexes, and add a test for each.
+- At L3 on a release path, require real-output evidence through the new refusal rule before seal.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V1, V2 and V3 (and normalise local paths in repro-red-output.txt), then re-run /qor-audit as iteration 2.
+
+---
+
+## Failure Entry #422
+
+**Date**: 2026-12-22T00:44:37Z
+**Verdict ID**: GATE TRIBUNAL plan-502-package-target-binding iteration 2 VETO (session 2026-12-22T0013-f1f9ba; report .failsafe/governance/evidence/issue-502/AUDIT-PLAN-iter2.md; ledger Entry #1156, branch-local)
+**Failure Mode**: infrastructure-mismatch and specification-drift (a Definition of Done that names an evidence tool the plan's own change breaks, and a permitted fallback branch that contradicts a seal condition)
+
+### What Failed
+Iteration 2 closed all four iteration-1 items (Razor, Identity cardinality, live run, cleanup) and the design is sound; the Judge's own prototype reproduced the LD7 numbers and passed an adapted harness 6/6. Two plan-text defects remain:
+- D4, Phase 2 and the CI Commands require the committed reproduction harness to pass 6 of 6 at the head, but the harness copies a fixed list of ten modules that omits the NEW vsix-target-binding.cjs which validate-vsix.cjs will require. Unchanged, it fails at the head with Cannot find module (control red; four RED cases pass only because the validator crashes). The needed harness edit appears in no Affected Files list (V1).
+- LD8 permits a no-runtime branch and D4 still requires live-swap.cjs to exit 0, but LD8 step 3 fixes the real createDefaults(), whose validateOne always passes --require-runtime; in that branch the own-slot run must fail (V2).
+
+### Why It Failed
+- The prototype was checked with a locally adapted harness, and the adaptation was not carried back into the plan's Affected Files and Definition of Done.
+- The fallback wording ("the steps below drop --require-runtime") was written for the CLI step and not re-checked against the step whose validator is fixed by construction.
+
+### Pattern to Avoid
+- When a plan adds a module to a copied-tree harness or fixture, declare the harness edit in Affected Files and state how it stays red at the base.
+- For every permitted fallback branch, re-walk each Definition-of-Done clause it reaches; a fixed default component cannot drop a flag.
+- A harness whose RED cases assert only a non-zero exit is satisfied by a crash; keep a passing control in the same run.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V1 and V2, then re-run /qor-audit as iteration 3.
+
+---
+
+## Failure Entry #423
+
+**Date**: 2026-12-22T00:25:54Z
+**Verdict ID**: GATE TRIBUNAL plan-502-shadow-genome-ledger-ref iteration 1 VETO (session 2026-12-22T0013-6a76de; report .failsafe/governance/evidence/issue-502/shadow/AUDIT-PLAN-iter1.md; ledger Entry #1162, branch-local)
+**Failure Mode**: specification-drift, test-failure and coverage-gap (an infeasible rollback, a missed producer of a sentinel value, and an undisclosed concurrency failure)
+
+### What Failed
+The diagnosis and the forward migration held up under independent probes. Three grounds remained:
+- V1: the 1.3.0 down step rebuilds the table with the cross-database foreign key and then inserts into it. With foreign keys on (and PRAGMA foreign_keys is a no-op inside a transaction), that insert always fails with "no such table: main.soa_ledger", so the rollback limitation text and the rollback test were false.
+- V2: the plan refused ledger reference 0 as invalid. It missed that LedgerManager.appendEntry returns id 0 in stub mode and that VerdictEngine assigns it. Every archive would then be refused whenever the ledger is degraded.
+- V3: making a failed migration fatal (LD4) also makes a concurrent first initialization fatal: stale pending state, then SQLITE_BUSY_SNAPSHOT or a duplicate schema_version row. That window's Shadow Genome would be unavailable all session on a healthy file.
+
+### Why It Failed
+- The scratch prototype exercised up and an injected failure, but never down. The plan's own R3 finding (an insert into a table with this FK fails whatever the value) was not applied to the reverse direction.
+- The caller enumeration covered consumers of the reference but not producers of its value. Stub-mode return values were not traced.
+- Turning a logged failure into a fatal one changed the meaning of every existing failure path. Benign concurrent failures were not separated from real ones.
+
+### Pattern to Avoid
+- Prototype every direction of a migration (up, down, re-run) under the same pragmas production uses before planning tests against it.
+- When a validation rejects a value, trace every producer of that value, especially stub and degraded-mode returns.
+- When converting a logged failure into a hard failure, enumerate the failure sources that are benign: concurrent winners, idempotent re-runs.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V1, V2 and V3, plus the Q2 evidence and notes N1-N3, then re-run /qor-audit as iteration 2.
+
+---
+
+## Failure Entry #424
+
+**Date**: 2026-12-22T00:48:32Z
+**Verdict ID**: GATE TRIBUNAL plan-502-shadow-genome-ledger-ref iteration 2 VETO (session 2026-12-22T0013-6a76de; report .failsafe/governance/evidence/issue-502/shadow/AUDIT-PLAN-iter2.md; ledger Entry #1164, branch-local)
+**Failure Mode**: specification-drift and coverage-gap (an evidence enumeration claimed complete that missed the most reachable caller)
+
+### What Failed
+Iteration 2 closed V1, V2, V3 and N1-N3 of #1154, and the Judge's own probes confirmed each remedy. One ground remained:
+- G1: LD8 says it enumerates every archive path reachable from the activated extension. It traced callers of VerdictArbiter.evaluateEvent and stopped at SentinelDaemon.processSingleEvent, treating that method as fed only by the file-watcher queue. SentinelDaemon.auditFile calls processSingleEvent directly with a MANUAL_AUDIT event. It is reached from the Audit Current File command, the chat participant, the MCP server, GenesisManager and CheckpointReconciler. The conclusion still holds, because those events carry only a path and get did:myth:system:watcher, which the persona check refuses. The locked evidence is still false as written.
+
+### Why It Failed
+- The grep list named the entry points already known (validateClaim, archiveFailedVerdict, evaluateEvent). It did not walk every caller of every intermediate method on the chain.
+- A queue-fed private method was assumed to have no other caller.
+
+### Pattern to Avoid
+- When claiming a complete reachability enumeration, walk the call graph upward from the sink, and grep for each method's callers at every hop, private methods included.
+- Separate "no reachable path with property P" (the conclusion) from "these are all the reachable paths" (the evidence). State and verify both.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend LD8 and the iteration-history and Q2 text to enumerate SentinelDaemon.auditFile and its non-test callers, with citations; add processSingleEvent( or auditFile( to the grep list; map the activation test in Feature Inventory Touches (A1). Then re-run /qor-audit as iteration 3.
+
+---
+
+## Failure Entry #425
+
+**Date**: 2026-12-22T03:12:00Z
+**Verdict ID**: GATE TRIBUNAL plan-695-ws-8-23-2-lockfile iteration 2 VETO (session 2026-12-22T0245-195c06; report .failsafe/governance/evidence/issue-695-ws/AUDIT-PLAN-iter2.md; ledger Entry #1186, branch-local)
+**Failure Mode**: coverage-gap (the owner-required "relevant Console/WebSocket tests" were defined by a hand-picked suite list that omits the real-ws handshake-refusal suite)
+
+### What Failed
+The plan qualifies a ws library bump (ws 8.21.0 -> 8.23.4, inlined into the shipped bundle, websocket-server.js and receiver.js sections changed) with six mocha suites, 49 tests. It states that they cover origin and host refusal against the real ws library. It omits:
+- src/test/roadmap/WebSocketDuplicateHost.test.ts, the only suite that sends a raw two-Host handshake through WebSocketManager into the real ws server and asserts 403 before the connection callback.
+- The FX458 WebSocketManager suite in src/test/roadmap/IdeActivityTracker.test.ts, although the plan cites FX458.
+- The Chromium spec src/test/ui/websocket-origin.spec.ts.
+test:node does not run any of them. npm test would run the first two, but the plan marks it as non-blocking, so seal could proceed without them.
+
+### Why It Failed
+The relevant set was carried forward from iteration 1 as a named list, not derived from the code. No search was made for every test that imports ws, WebSocketManager or WebSocketServer or opens a WebSocket.
+
+### Pattern to Avoid
+- When a dependency bump changes shipped code, derive the "relevant tests" set by a stated, repeatable search over the test tree (every importer of the changed library and of its wrapper), not by hand. For each match, either gate it in the DoD or exclude it with a reason.
+- Do not let the only suite that exercises a security refusal path depend on a step that is marked non-blocking.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: add WebSocketDuplicateHost and IdeActivityTracker to Phase 2 step 3 and restate the count from a run (78 on the audit host); run or justify excluding websocket-origin.spec.ts; state the derivation; correct the FX458 row; then re-run /qor-audit as iteration 3.
+
+---

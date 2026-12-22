@@ -1,0 +1,3 @@
+seq rows after copy [{"name":"t","seq":5},{"name":"r","seq":0}]
+seq rows after drop/rename [{"name":"t","seq":0}]
+read seq 5 update changes 1
