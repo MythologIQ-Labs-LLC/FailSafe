@@ -41440,3 +41440,60 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: PLAN iteration 3 for PR #759, candidate 7a0fd513. As before, the code was written before the plan was audited. B1: a saved hook is passed over when its bytes equal those of a newer saved hook, so each hook runs once; tests commit after every single install. B2: the claim that the chain always ends is withdrawn and the cleared-environment case is a stated limitation; a marker file was considered and not chosen, because an interrupted commit could then make the next one skip the repository's own hook without a message. A nested call is tied to the checkout's git folder, so a commit in a linked worktree is checked (N6). A repository hook that only mentions FailSafe is saved as the repository's own (N2). Only saved names .1 to .999 are read (N5). 67 CommitGuard tests pass; 5 fail against 3d9e8deb. 900 commits over random install sequences: none blocked, no hook left out, none ran twice. Lint 0 errors, integration-contracts 91 pass, Section 4 within limits for all new code. Linux only. Plan lints rc 0. No human reviewed this plan. Next: independent /qor-audit of iteration 3, whose gate needs an owner human_oversight decision. Not sealed or merged.
 
 ---
+
+### Entry #1199: GATE TRIBUNAL - plan-759-commit-hook-original-checks (iteration 3) VETO
+
+**Timestamp**: 2026-12-22T20:56:19Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-22T1950-9541a3`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (iteration 3, sha256 54b897db0295a101e946de1932bceacd8cf088d187ce63a64738872261377829, copy at `.failsafe/governance/evidence/issue-759/PLAN-iter3.md`; candidate 7a0fd513)
+**Report**: `.failsafe/governance/evidence/issue-759/AUDIT-PLAN-iter3.md` (copy at `.agent/staging/AUDIT_REPORT.md` when recorded; Content Hash = SHA256)
+**Gate**: none written: frozen qor-logic 0.176.1 refuses human_oversight absent for the audit phase, and the owner has not decided a value
+
+**Content Hash**: `caea2f200cf8270377047e15e5eedb5529334294e609a6c3ef7ce9ce708f6e33`
+**Previous Hash**: `6d54dbddcc86eba0cd3eec27eb8f5213fa3b8a04f499da48f08b4250879b7724`
+**Chain Hash (Merkle seal)**: `db32ebee5c18831d850b0b55f2d9e279c0728d06bafcd144c97c8782f5b141a9`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL of plan-759 iteration 3 by an AI subagent that wrote none of the change, plan or records; no human reviewed this audit. B1 of VETO #1197 is resolved and B2 is accepted as a stated limitation. One binding finding, C1 (medium: high harm, low likelihood): a FailSafe hook edited in its first two lines is taken for the repository's own hook, so Remove puts it back and reports success, and the repository's own hook can stay switched off. It came from the answer to a note in the audit before. N1 to N6 are in the report. Shadow Genome Failure Entry #428. PR #759 must not merge at 7a0fd513. The Judge points to /qor-remediate, because this is the third specification-drift VETO in a row.
+
+---
+
+### Entry #1200: REMEDIATE - plan-759 audit loop (three VETOs in a row)
+
+**Timestamp**: 2026-12-22T21:04:47Z
+**Phase**: REMEDIATE
+**Author**: Governor
+**Session**: `2026-12-22T1950-9541a3`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (VETO #1195, #1197 and #1199)
+**Report**: `.failsafe/governance/evidence/issue-759/REMEDIATE-759.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-22T1950-9541a3/remediate-iter1.json` (singleton remediate.json is identical; ai_provenance remediate / claude; human_oversight absent)
+
+**Content Hash**: `7d2b65be1955cbe4c879b0a86a29ff47402dbe66f514ad947de9b460ce605abf`
+**Previous Hash**: `db32ebee5c18831d850b0b55f2d9e279c0728d06bafcd144c97c8782f5b141a9`
+**Chain Hash (Merkle seal)**: `bc48e2a5eb44eac564406c7c18b0a3405d04df73f4903989a8d9a52118164562`
+
+**Decision**: Native /qor-remediate, started by hand because the automatic escalator reads audit gates and none exist. Pattern: each answer was checked on its own case and not on the neighbouring states; two of three VETOs came from the answer before. Countermeasure, binding on iteration 4 and its audit: one table of states and actions in CommitGuard.states.test.ts, one function that decides what counts as FailSafe's hook, and an auditor who looks for a missing state or action first. Process shadow event c38ce792 marked addressed_pending; it closes only on a PASS audit. No human reviewed this.
+
+---
+
+### Entry #1201: PLAN - plan-759-commit-hook-original-checks (iteration 4, answers VETO #1199)
+
+**Timestamp**: 2026-12-22T21:04:47Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-22T1950-9541a3`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (iteration 4, sha256 f820b871268daae75777ee40b60c01b59789c2e6c1e6a6675082173e79f9c13c; supersedes iteration 3 54b897db)
+**Gate**: `.qor/gates/2026-12-22T1950-9541a3/plan-iter4.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `f820b871268daae75777ee40b60c01b59789c2e6c1e6a6675082173e79f9c13c`
+**Previous Hash**: `bc48e2a5eb44eac564406c7c18b0a3405d04df73f4903989a8d9a52118164562`
+**Chain Hash (Merkle seal)**: `b33b8173a18f14d87ba9e70e806804b1cb6e37c28ae103916966936b7ef69aef`
+
+**Decision**: PLAN iteration 4 for PR #759, candidate 6f21aa4f. As before, the code was written before the plan was audited. C1: isFailSafeHook alone decides what counts as FailSafe's hook, for install, remove and isInstalled, wherever the script was edited; an edited FailSafe hook that an earlier release saved as the original is set aside too. The new states test runs every state against every action with FailSafe allowing and closed. N1 to N4 are stated limitations and N6 is in the extension README. 84 CommitGuard tests pass; five states tests fail against 7a0fd513. 450 stress commits: none blocked, no hook left out, none ran twice. Lint 0 errors, runner coverage PASS, integration-contracts 91 pass, Section 4 within limits for all new code. Linux only. Plan lints rc 0. No human reviewed this plan. Next: independent /qor-audit of iteration 4, whose gate needs an owner human_oversight decision. Not sealed or merged.
+
+---

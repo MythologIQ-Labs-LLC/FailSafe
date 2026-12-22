@@ -5229,3 +5229,24 @@ The test for repeated installs committed only after the other tool's install, th
 None by the Judge. Iteration 3 (PLAN #1198) skips identical older copies, tests every step, and states the environment condition as a limitation with the reason for not closing it.
 
 ---
+
+## Failure Entry #428
+
+**Date**: 2026-12-22T20:56:19Z
+**Verdict ID**: GATE TRIBUNAL plan-759-commit-hook-original-checks iteration 3 VETO (session 2026-12-22T1950-9541a3; report .failsafe/governance/evidence/issue-759/AUDIT-PLAN-iter3.md; ledger Entry #1199)
+**Failure Mode**: specification-drift (Remove reported success while FailSafe's hook, edited at its top, stayed in place)
+
+### What Failed
+One function recognised FailSafe's hook by its marker anywhere, another by its first two lines. For a hook edited in those lines they disagreed: Remove went ahead, saved the hook as the repository's own, and put it back.
+
+### Why It Failed
+The narrower rule answered a non-binding note of the audit before. Its effect on edited hooks was tested only with an edit at the end of the script.
+
+### Pattern to Avoid
+- Decide one question in one function.
+- When a rule is narrowed, rerun every state the wider rule covered, not only the case that asked for the change.
+
+### Remediation Attempted
+None by the Judge. REMEDIATE #1200 and iteration 4 (PLAN #1201): one shared rule and a table of all states and actions.
+
+---

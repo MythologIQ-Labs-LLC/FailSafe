@@ -1,0 +1,15 @@
+{
+ "number": 1200,
+ "title": "REMEDIATE - plan-759 audit loop (three VETOs in a row)",
+ "fields": {
+  "Timestamp": "2026-12-22T21:04:47Z",
+  "Phase": "REMEDIATE",
+  "Author": "Governor",
+  "Session": "`2026-12-22T1950-9541a3`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (VETO #1195, #1197 and #1199)",
+  "Report": "`.failsafe/governance/evidence/issue-759/REMEDIATE-759.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-22T1950-9541a3/remediate-iter1.json` (singleton remediate.json is identical; ai_provenance remediate / claude; human_oversight absent)"
+ },
+ "body": "Native /qor-remediate, started by hand because the automatic escalator reads audit gates and none exist. Pattern: each answer was checked on its own case and not on the neighbouring states; two of three VETOs came from the answer before. Countermeasure, binding on iteration 4 and its audit: one table of states and actions in CommitGuard.states.test.ts, one function that decides what counts as FailSafe's hook, and an auditor who looks for a missing state or action first. Process shadow event c38ce792 marked addressed_pending; it closes only on a PASS audit. No human reviewed this."
+}
