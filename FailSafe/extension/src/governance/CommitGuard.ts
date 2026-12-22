@@ -218,3 +218,17 @@ export class CommitGuard {
     fs.writeFileSync(this.tokenPath, token, { mode: 0o600 });
   }
 }
+
+/**
+ * The guard FailSafe runs with. Starting it also repairs a hook from an earlier
+ * release, which could skip the repository's own pre-commit hook.
+ */
+export function startCommitGuard(
+  workspaceRoot: string,
+  apiPort: () => number,
+  onRepairFailed: (error: unknown) => void,
+): CommitGuard {
+  const guard = new CommitGuard(workspaceRoot, apiPort);
+  void guard.repairInstalledHook().catch(onRepairFailed);
+  return guard;
+}

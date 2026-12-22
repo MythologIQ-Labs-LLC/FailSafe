@@ -1,8 +1,7 @@
 import { describe, it } from "mocha";
 import { strict as assert } from "assert";
 import * as fs from "fs";
-import * as path from "path";
-import { CommitGuard } from "../../governance/CommitGuard";
+import { CommitGuard, startCommitGuard } from "../../governance/CommitGuard";
 import { releasedHook, useHookRepo } from "./commitHookFixture";
 
 describe("CommitGuard: repairing a hook from an earlier release", function () {
@@ -107,8 +106,22 @@ describe("CommitGuard: failure and startup", function () {
     assert.equal(fs.existsSync(`${t.hook}.failsafe-original`), false);
   });
 
-  it("is repaired when the governance layer starts", () => {
-    const source = fs.readFileSync(path.resolve(__dirname, "../../../src/extension/bootstrapGovernance.ts"), "utf8");
-    assert.match(source, /^\s*void commitGuard\.repairInstalledHook\(\)/m);
+  it("starting the guard repairs the installed hook", () => {
+    const failures: unknown[] = [];
+    fs.writeFileSync(t.hook, releasedHook(9412, null), { mode: 0o755 });
+    startCommitGuard(t.repo, () => 7777, (e) => failures.push(e));
+    assert.match(fs.readFileSync(t.hook, "utf8"), /run_original_hook/);
+    assert.deepEqual(failures, []);
+  });
+
+  it("starting the guard reports a repair that could not be written", async () => {
+    const failures: unknown[] = [];
+    const released = releasedHook(9412, null);
+    fs.writeFileSync(t.hook, released, { mode: 0o755 });
+    fs.mkdirSync(`${t.hook}.failsafe-${process.pid}.tmp`); // the write now fails, as on a full disk
+    startCommitGuard(t.repo, () => 7777, (e) => failures.push(e));
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(failures.length, 1);
+    assert.equal(fs.readFileSync(t.hook, "utf8"), released);
   });
 });
