@@ -867,7 +867,7 @@
     "@typescript-eslint/parser": "^6.0.0",
     "@vscode/test-cli": "^0.0.11",
     "@vscode/test-electron": "^2.3.8",
-    "@vscode/vsce": "^3.9.2",
+    "@vscode/vsce": "^4.1.1",
     "ajv": "^8.17.1",
     "esbuild": "^0.28.1",
     "eslint": "^8.50.0",
