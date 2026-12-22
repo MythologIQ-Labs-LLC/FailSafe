@@ -6,7 +6,7 @@ Thank you for contributing to FailSafe! This guide covers the development setup,
 
 ### Prerequisites
 
-- Node.js 18+ (v20.18.1 recommended, see `.nvmrc`)
+- Node.js 22 (see `.nvmrc`; the native SQLite dependency needs Node 22 or later)
 - VS Code 1.90.0+
 - Git
 - Python 3.8+ (for qor-logic development)

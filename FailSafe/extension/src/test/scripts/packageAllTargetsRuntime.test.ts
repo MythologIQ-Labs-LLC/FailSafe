@@ -34,7 +34,7 @@ suite('package-all-targets with the embedded runtime (#463 PR-1, FX950)', () => 
       for (const target of Object.keys(NATIVE_TARGETS)) {
         const file = path.join(dir, `mythologiq-failsafe-9.9.9-${target}.vsix`);
         assert.ok(calls.some((c) => c.join(' ') === `package-target.cjs ${target} --with-runtime --out ${file}`), target);
-        assert.ok(calls.some((c) => c.join(' ') === `validate-vsix.cjs ${file} --require-runtime`), target);
+        assert.ok(calls.some((c) => c.join(' ') === `validate-vsix.cjs ${file} --require-runtime --expected-target ${target}`), target);
       }
       const json = JSON.parse(fs.readFileSync(path.join(dir, 'targets.json'), 'utf8'));
       for (const t of json.targets) assert.deepEqual(t.runtime, { manifestSha256: 'f'.repeat(64), files: 2, bytes: 7 });

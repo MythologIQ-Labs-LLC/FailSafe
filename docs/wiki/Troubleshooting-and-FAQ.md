@@ -14,14 +14,13 @@ FailSafe uses targeted activation events (not startup-wide). Trigger activation 
 
 #### "Node.js version mismatch / native module errors"
 
-FailSafe requires Node.js 18+. The extension uses `better-sqlite3` which requires matching Node ABI versions:
+FailSafe development requires Node.js 22 or later. The extension uses `better-sqlite3`, which requires matching Node ABI versions:
 
 ```bash
 # Check your Node version
 node --version
 
-# Required: v18+
-# Recommended: v20.18.1 (see .nvmrc)
+# Required: v22 (see .nvmrc)
 ```
 
 If using VS Code with a different Node version, the extension will attempt to download pre-built binaries automatically.
@@ -71,9 +70,9 @@ Fixed in v4.6.2/v4.6.3. If you're on an older version, update. The fix adds `dot
 
 ### Governance
 
-#### "Saves blocked unexpectedly in Enforce mode"
+#### "Editor-save policy denial in Enforce mode"
 
-In Enforce mode, all L2+ changes require explicit intent:
+In Enforce mode, policy can deny an editor-save operation. Editor saves are observed, not prevented by FailSafe. The file may still reach disk:
 
 1. Check your governance mode: `FailSafe: Set Governance Mode`
 2. If testing, switch to `observe` or `assist` mode
@@ -132,7 +131,7 @@ A: Yes. FailSafe's Multi-Agent Governance Fabric detects and governs Claude, Cop
 ### Governance
 
 **Q: What happens if I skip the SHIELD lifecycle?**
-A: In `observe` mode, nothing blocks you. In `assist` and `enforce` modes, the EnforcementEngine will warn or block saves that don't comply with governance requirements.
+A: In `observe` mode, nothing blocks you. In `assist` and `enforce` modes, policy evaluation can warn or deny noncompliant actions. Editor-save denials do not prevent disk writes.
 
 **Q: Can I disable governance entirely?**
 A: You can set governance mode to `observe` for zero-friction visibility, or uninstall the extension. The `observe` mode gives you logging without any blocking.

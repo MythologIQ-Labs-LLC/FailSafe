@@ -1,0 +1,9 @@
+{
+  "session": "2026-12-22T0110-5220fd",
+  "plan_path": ".failsafe/governance/plans/plan-592-node22-toolchain.md",
+  "plan_hash": "e32c46edaaabfde5e8c973a45f30fb72a715f416a53e9f7e5dcd205df2023201",
+  "audit_path": ".agent/staging/AUDIT_REPORT.md",
+  "audit_hash": "b61ad823a7db32f75d5c97105a54d7664d24eb16c2bf2863a393fa3f1d834a78",
+  "head_commit": "a5e771941c327914b48db93ea243972f92537c3a",
+  "captured_ts": "2026-12-22T01:22:58.023216Z"
+}

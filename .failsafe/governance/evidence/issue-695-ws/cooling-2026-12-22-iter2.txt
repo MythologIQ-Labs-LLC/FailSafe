@@ -1,0 +1,7 @@
+now 2026-12-22T02:54:25.153Z DEFAULT_THRESHOLD_DAYS 14
+lint view of this change (package.json diff): bumps []
+ws@8.23.0 published 2026-11-12T21:39:13.861Z ageDays 39 14d:clean 7d:clean 14d-clean-from 2026-11-26T21:39:13.861Z
+ws@8.23.1 published 2026-11-27T18:19:04.388Z ageDays 24 14d:clean 7d:clean 14d-clean-from 2026-12-11T18:19:04.388Z
+ws@8.23.2 published 2026-12-09T20:45:29.909Z ageDays 12 14d:violation 7d:clean 14d-clean-from 2026-12-23T20:45:29.909Z
+ws@8.23.3 published 2026-12-16T10:50:58.443Z ageDays 5 14d:violation 7d:violation 14d-clean-from 2026-12-30T10:50:58.443Z
+ws@8.23.4 published 2026-12-18T17:26:21.695Z ageDays 3 14d:violation 7d:violation 14d-clean-from 2027-01-01T17:26:21.695Z

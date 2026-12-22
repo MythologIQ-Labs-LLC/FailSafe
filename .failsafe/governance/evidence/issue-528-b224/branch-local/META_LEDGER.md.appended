@@ -1,0 +1,179 @@
+
+### Entry #1153: PLAN - plan-528-b224-stale-lock-recovery (iteration 1)
+
+**Timestamp**: 2026-12-22T02:38:00Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-22T0233-5953d6`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md` (iteration 1, sha256 41558ecffea6278b9e7ac18bd121bdbd33436324798cc33be12d72fb9743babc)
+**Gate**: `.qor/gates/2026-12-22T0233-5953d6/plan-iter1.json` (singleton plan.json is identical; ai_provenance plan / claude / human_oversight absent)
+
+**Content Hash**: `41558ecffea6278b9e7ac18bd121bdbd33436324798cc33be12d72fb9743babc`
+**Previous Hash**: `ed09dffc5a2678e045fde86b0b3be9f4f0bffa00290c02bcebb03f51ca9f809c`
+**Chain Hash (Merkle seal)**: `9016c41df6dc0c31c1d720c1967e4499b2821fe8f65fbb30e8caa19397b3a02d`
+
+**Decision**: PLAN iteration 1 for #528 residual B224 (owner authorization 9 section 4) on protected main d06c666b, change_class hotfix, doc_tier standard. Independent native reproduction on Windows 11 x64, Node v24.19.0, compiled main (lock and store sources byte-identical to tag v6.0.13; the v6.0.13 linux-x64 VSIX bundles RiskStore and was not run; no Linux host): free-running 1900 rounds, 3800 attempts, 3798 acknowledged, 2 LOCK_LOST, 1 acknowledged update missing (24 busy CPU loops, round 234); forced interleaving with fs-level gates in the children only, no product change: identity variant 120 rounds, 240 acknowledged, 120 missing; window variant 120 rounds, 239 acknowledged, 1 LOCK_LOST, 119 missing. Quinn's Linux report (300 rounds, 600 attempts, 587 acknowledged, 13 LOCK_LOST, 1 missing) is recorded, not re-run. Root cause: proper-lockfile 4.1.2 removes a stale lock by path with no ownership check, so a second recoverer removes the first recoverer's fresh lock and both lockSync calls return; RiskStore's ownership check, byte compare and rename are separate steps, so two holders both pass the compare and the second rename replaces the first acknowledged update. Registered under #528 (issue comment 7934482945); no new issue. Plan: Phase 1 red two-process test that stages the race through fs gates (5 rounds per variant; every acknowledged id must be on disk, at least one acknowledgement, staging proven); Phase 2 an ownership marker inside the lock directory (exclusive wx create, sole-entry check, identity after claim), proper-lockfile's stale removal refused and replaced by a verified reap that removes only an empty stale directory or exactly-named stale markers, ownership checked by identity plus marker; consumers and the FileLock interface unchanged; Razor kept by moving identity and release helpers to a new lockOwnership.ts; Phase 3 Windows qualification and records. Open: Q1 Linux evidence (hosted Linux job plus owner or Quinn re-run), Q2 mixed-version behaviour, Q3 no research gate in this session. plan_grep_lint 18 citations truth-checked, 0 warnings; plan_iteration_status_lint rc 0; plan_text_consistency_lint rc 0. Next: independent /qor-audit. No source edit, push, PR or merge.
+
+---
+
+### Entry #1154: GATE TRIBUNAL - plan-528-b224-stale-lock-recovery (iteration 1) VETO
+
+**Timestamp**: 2026-12-22T17:37:01Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-22T0233-5953d6`
+**Risk Grade**: L2
+**Verdict**: VETO (specification-drift, infrastructure-mismatch)
+**Target**: `.failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md` (iteration 1, sha256 41558ecffea6278b9e7ac18bd121bdbd33436324798cc33be12d72fb9743babc)
+**Report**: `.failsafe/governance/evidence/issue-528-b224/AUDIT-PLAN-iter1.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0233-5953d6/audit-iter1.json` (singleton audit.json is identical; ai_provenance audit / claude / human_oversight override, owner authorization 11 for the #528 B224 audit and seal gates only; override means no human reviewed this gate)
+**Owner Authorization**: `.failsafe/governance/evidence/issue-528-b224/OWNER-OVERRIDE-AUTHORIZATION-11.md` (sha256 df32043f086e7e928a71a5be316014bdc3e5d7d1973ec4171cbf4e3321de527c)
+
+**Content Hash**: `bfac0641e98f29a47d392ed11fe0e256edee74f6518ab67958865ca6ed7ef2c5`
+**Previous Hash**: `9016c41df6dc0c31c1d720c1967e4499b2821fe8f65fbb30e8caa19397b3a02d`
+**Chain Hash (Merkle seal)**: `24843a09f1d807ee2ff0f31c6e5f058a5d67559ccccc6cfd087df2e7880c12b5`
+
+**Decision**: GATE TRIBUNAL iteration 1 for #528 B224. Under owner authorization 14 (sha256 4461ee2e...), a fresh-context independent AI Judge that did not write the plan re-ran the audit with sanitized host paths. No human reviewed it. The verdict is the AI Judge's, and the override authorizes nothing beyond this gate's attribution. The Judge formed its own verdict before reading the original iteration-1 report (dd85e468). Its verdict equals the original's (VETO, L2), and the report records the finding-level comparison. Root cause LD1-LD3 is confirmed against proper-lockfile 4.1.2 and baseline d06c666b, with every cited line re-verified. The sole-marker claim is sound among fixed builds. VETO on five grounds: V1, LD6 ownership requires the marker and LD7 unlinks it before the stillOurs-guarded rmdir loop, so a literal release leaves the lock (probe) and the unchanged T21 (e)(i) and T1 rows cannot pass, and the post-unlink guard is undefined; V2, the marker write changes the directory mtime, so proper-lockfile's refresh timer fires onCompromised and clearLibraryState then gets ENOTACQUIRED (probe), which the OpenHands import's await-spanning hold reaches, and none of it is analysed in LD8; V3, EPERM, EACCES and EBUSY are unspecified in reapStale and the release unlink; V4, D4 omits M5; V5, the LD9 250-line claim is false for RiskStore.test.ts (608 lines). The original's further grounds (Windows ENOTEMPTY with an open marker handle, junction handling, the Q2 mixed-version claim, margin shrink, and empty-stale-directory two-process coverage) were not raised by this re-run. They are listed in the comparison section of the report, not adopted. verdict_reconcile rc 1, only verdict-not-pass. Shadow Genome #421. Next: Governor amends the plan as iteration 2 and re-runs /qor-audit. No source edit, push, PR or merge.
+
+---
+
+### Entry #1155: PLAN - plan-528-b224-stale-lock-recovery (iteration 2)
+
+**Timestamp**: 2026-12-22T03:32:02Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-22T0233-5953d6`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md` (iteration 2, sha256 63b2b93d8e2ceb5db651729ca47e0389f01fdc788eecbb343a9e534ef6aed870; supersedes iteration 1 sha256 41558ecffea6278b9e7ac18bd121bdbd33436324798cc33be12d72fb9743babc, VETO #1154)
+**Gate**: `.qor/gates/2026-12-22T0233-5953d6/plan-iter2.json` (singleton plan.json is identical; supersedes_plan_sha256 41558ecf; ai_provenance plan / claude / human_oversight absent)
+**Evidence**: `.failsafe/governance/evidence/issue-528-b224/iter2-probes/` (probe scripts and results.txt)
+
+**Content Hash**: `63b2b93d8e2ceb5db651729ca47e0389f01fdc788eecbb343a9e534ef6aed870`
+**Previous Hash**: `24843a09f1d807ee2ff0f31c6e5f058a5d67559ccccc6cfd087df2e7880c12b5`
+**Chain Hash (Merkle seal)**: `8b0678861a70e8b0a4de59f8e56c9a0ec3d88b70c1b2ba2b53364a910a1d81c9`
+
+**Decision**: PLAN iteration 2 for #528 B224, amending iteration 1 for VETO #1154 (V1-V6) and the Judge's two non-ground corrections; core design kept (sole-marker claim, rmdir only on an empty directory). Primary evidence on this host (Windows 11 x64, NTFS only, Node v24.19.0; no Linux): the Judge's winsem probe gives rmdir ENOTEMPTY only because it re-creates the marker name before rmdir; without that step unlink then rmdir succeeds with the handle still open (POSIX delete semantics); a second process holding the marker without delete sharing makes unlink and rename EBUSY; readdir follows a junction and rename through it moves the target's file; new-file mtime minus the prior Date.now() is -0.51 to +3.21 ms over 3000 creates; baseline directory mtime lead over acquiredAt 30 to 1004 ms (80 random-phase samples). Resolutions: V1 the post-unlink rmdir guard is budget plus directory identity (dev, ino, birthtime), T21 (e)(i)-(iii) walked, D4 lists M1-M11; V2 release retries EPERM/EACCES/EBUSY on the marker unlink and ENOTEMPTY only while its own marker name is the sole leftover, every reapStale error mapped (ENOENT retry, EPERM/EACCES/EBUSY contention, any other code typed LOCK_BLOCKED), nonce-store effect stated (LOCK_TIMEOUT for up to about 5 s, fail-closed), U11/U13/U15; V3 reapStale refuses ENOTDIR unless lstat shows a real directory, re-checks identity before each removal, accepts the one-call TOCTOU explicitly, claim writes no marker through a link, U3/U14/U16; V4 Q2 corrected and D1 plus all closure records scoped to workspaces where every process runs a fixed build, residual mixed-version risk recorded (LD11), no mixed-version claim; V5 budget origin read before the marker create, margin stated as 1000 ms plus the measured timestamp offset against baseline 1000 ms plus 5-1005 ms, U12; V6 two-process forced test on empty (identity and window staging) and marked stale directories, queue disabled in the children, assertion 4 proves B's rmdir removed A's fresh directory, M1 and M2 fail assertion 1 in the empty cells. Corrections: library state is cleared as soon as lockSync returns, so proper-lockfile's exit hook and refresh timer never see the lock and the OpenHands lock-compromised warning cannot fire. Razor: lockOwnership.ts, staleLockReap.ts, crossProcessLock.ts and three U-test files, each within limits. plan_iteration_status_lint rc 0; plan_text_consistency_lint rc 0; plan_grep_lint 36 citations truth-checked, rc 0; plan_test_lint, plan_enumeration_lint, plan_feature_tdd_lint, plan_data_round_trip_lint, plan_signature_widening_caller_lint rc 0; cycle_count_escalator check and session total: none. Next: independent /qor-audit of iteration 2. No source edit, push, PR or merge.
+
+---
+
+### Entry #1156: GATE TRIBUNAL - plan-528-b224-stale-lock-recovery (iteration 2) VETO
+
+**Timestamp**: 2026-12-22T18:03:31Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-22T0233-5953d6`
+**Risk Grade**: L2
+**Verdict**: VETO (specification-drift)
+**Target**: `.failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md` (iteration 2, sha256 63b2b93d8e2ceb5db651729ca47e0389f01fdc788eecbb343a9e534ef6aed870)
+**Report**: `.failsafe/governance/evidence/issue-528-b224/AUDIT-PLAN-iter2.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0233-5953d6/audit-iter2.json` (singleton audit.json is identical; ai_provenance audit / claude / human_oversight override, owner authorization 11 for the #528 B224 audit and seal gates only; override means no human reviewed this gate)
+**Owner Authorization**: `.failsafe/governance/evidence/issue-528-b224/OWNER-OVERRIDE-AUTHORIZATION-11.md` (sha256 df32043f086e7e928a71a5be316014bdc3e5d7d1973ec4171cbf4e3321de527c)
+
+**Content Hash**: `8cf5e26b974c8b7d664a9062aaab0b577c4f517e95f074fe8594276d8e2ecf08`
+**Previous Hash**: `8b0678861a70e8b0a4de59f8e56c9a0ec3d88b70c1b2ba2b53364a910a1d81c9`
+**Chain Hash (Merkle seal)**: `f0af9bd7e51e636ebcac5e3f2879a797dc3f1150afe4f903ece05e4d70ccdbec`
+
+**Decision**: GATE TRIBUNAL iteration 2 for #528 B224. Under owner authorization 14 (sha256 4461ee2e...), a fresh-context independent AI Judge that did not write the plan re-ran the audit with sanitized host paths. No human reviewed it. The verdict is the AI Judge's, and the override authorizes nothing beyond this gate's attribution. The Judge formed its own verdict before reading the original iteration-2 report (9723334c). Its verdict equals the original's (VETO, L2), and the report records the finding-level comparison. Every iteration-1 ground on record (#1154 V1-V5) is resolved, and so are the original iteration-1 grounds that the on-record comparison preserves. Every grep citation was re-verified at d06c666b and in proper-lockfile 4.1.2. P1 was reproduced independently: unlink, then rmdir, succeeds with a Node handle open on the marker. The claim, reap and release protocol, the Phase 1 staging and the regression rows held under an adversarial walk. VETO on one ground: V1, mutation M8 (statSync in place of lstatSync in reapStale step 1) is specified to fail U14 because the outside file is removed. The LD5 identity re-check uses readIdentity, which refuses links, so the mutant returns ELOCKED and removes nothing (probe). D4's requirement that every M fail the named test at the named assertion therefore cannot be met for M8. The original's grounds (V7: identity without mtime under same-tick inode reuse, with U16 predicted red on Linux; V8: the claim-side link gap stated as absolute; V9: freshRemoved also set by B's release rmdir) were not raised by this re-run. They are listed in the comparison section of the report, not adopted. verdict_reconcile rc 1, only verdict-not-pass. Shadow Genome #422. Next: Governor amends the plan as iteration 3 and re-runs /qor-audit. No source edit, push, PR or merge.
+
+---
+
+### Entry #1157: PLAN - plan-528-b224-stale-lock-recovery (iteration 3)
+
+**Timestamp**: 2026-12-22T04:12:30Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-22T0233-5953d6`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md` (iteration 3, sha256 06ba62f694ae59b2168337a2edcac4e71a0525022189caa5ab7c192805060d42; supersedes iteration 2 sha256 63b2b93d8e2ceb5db651729ca47e0389f01fdc788eecbb343a9e534ef6aed870, VETO #1156)
+**Gate**: `.qor/gates/2026-12-22T0233-5953d6/plan-iter3.json` (singleton plan.json is identical; supersedes_plan_sha256 63b2b93d; ai_provenance plan / claude / human_oversight absent)
+**Evidence**: `.failsafe/governance/evidence/issue-528-b224/iter3-probes/` (probe scripts and results.txt)
+
+**Content Hash**: `06ba62f694ae59b2168337a2edcac4e71a0525022189caa5ab7c192805060d42`
+**Previous Hash**: `f0af9bd7e51e636ebcac5e3f2879a797dc3f1150afe4f903ece05e4d70ccdbec`
+**Chain Hash (Merkle seal)**: `53a8bce2d4f78b540545e451e79f861375072ff1c032bc673e2b42d2910bfc7a`
+
+**Decision**: PLAN iteration 3 for #528 B224, amending iteration 2 for VETO #1156 (V7-V9), the V4 title note and the Judge's red-cell observation; sole-marker claim and rmdir-only-when-empty kept, iteration 2 closures of V1-V6 carried. New primary evidence on this host (Windows 11 NTFS, Node v24.19.0; no Linux): immediate re-creation gave ino equal 0/200 but birthtimeNs equal 140-150/200 (empty) and 54-68/200 (marked), old marker found 0/200, so P3 is corrected; a directory rename to a per-claim tombstone frees the lock path, but any open handle on the marker (same process, or another process with or without delete sharing) makes it EPERM, while unlink then one rmdir still succeeds with a delete-sharing handle; 0 first-attempt failures in 500 cycles per shape with 0, 2 and 4 stat/lstat pollers; swap primitives confirm a claimed replacement survives (unlink ENOENT, rmdir ENOTEMPTY), a link swap is caught by the real-directory re-check, and the V8 claim gap writes then discards the marker through the link; the Phase 1 gates as specified, run on the baseline build, failed assertion 1 first in 255/255 empty-fresh and 250/250 empty-held rounds and assertion 2 in 100/100 marked rounds. Resolutions: V7 no guard uses directory identity (LockIdentity, readIdentity, sameIdentity deleted); ownership is the exact unique marker in a real directory; release renames the held directory with its marker to <lock>.<marker> under a guard re-run before every attempt, cleans the private tombstone, and only when a handle refuses every rename falls back to unlink plus exactly one rmdir; reap safety rests on unique names and rmdir refusing non-empty, with a real-directory re-check before each removal; LD13 maps nine windows to their checks; U16 re-specified as a claimed-replacement and a link swap; T21 (e)(i)-(iii) seam moved from rmdirSync to renameSync with assertions unchanged, (e)(ii) decided by the marker name; B243 rows walked (the tombstone is inside the risks folder); M1-M12. V8 the claim-side one-call link gap is stated and accepted with its bound (U3 (ii)). V9 freshRemoved/removalRefused are set only by B's first rmdir of the lock path at or after its G1 gate; B's removal now waits for A's progress signal (A-ready after lockSync, A-at-rename after assertHeld), removing the staging race behind iteration 1's LOCK_LOST round. Title scoped to fixed-build workspaces. Nothing claimed for Linux (Q1). Lints: plan_iteration_status, plan_text_consistency, plan_test, plan_enumeration, plan_feature_tdd, plan_data_round_trip, plan_signature_widening_caller rc 0; plan_grep_lint 40 citations truth-checked, rc 0; governance-health skill-entry OK; cycle_count_escalator check and session total: none. Next: independent /qor-audit of iteration 3. No source edit, push, PR or merge.
+
+---
+
+### Entry #1158: GATE TRIBUNAL - plan-528-b224-stale-lock-recovery (iteration 3) VETO
+
+**Timestamp**: 2026-12-22T18:23:47Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-22T0233-5953d6`
+**Risk Grade**: L2
+**Verdict**: VETO (specification-drift)
+**Target**: `.failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md` (iteration 3, sha256 06ba62f694ae59b2168337a2edcac4e71a0525022189caa5ab7c192805060d42)
+**Report**: `.failsafe/governance/evidence/issue-528-b224/AUDIT-PLAN-iter3.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0233-5953d6/audit-iter3.json` (singleton audit.json is identical; ai_provenance audit / claude / human_oversight override, owner authorization 11 for the #528 B224 audit and seal gates only; override means no human reviewed this gate)
+**Owner Authorization**: `.failsafe/governance/evidence/issue-528-b224/OWNER-OVERRIDE-AUTHORIZATION-11.md` (sha256 df32043f086e7e928a71a5be316014bdc3e5d7d1973ec4171cbf4e3321de527c)
+
+**Content Hash**: `447b207d763d2acf6f32a8753754a180fc08b33b21a355705a78ea3d5e4772c3`
+**Previous Hash**: `53a8bce2d4f78b540545e451e79f861375072ff1c032bc673e2b42d2910bfc7a`
+**Chain Hash (Merkle seal)**: `146bea6df49aeae89dd316ca0926bbdea6a981ee86447e0e885698d3854cf2bc`
+
+**Decision**: GATE TRIBUNAL iteration 3 for #528 B224. Under owner authorization 14 (sha256 4461ee2e...), a fresh-context independent AI Judge that did not write the plan re-ran the audit with sanitized host paths. No human reviewed it. The verdict is the AI Judge's, and the override authorizes nothing beyond this gate's attribution. The Judge formed its own verdict before reading the original iteration-3 report (a39d409d). Its verdict equals the original's (VETO, L2), and the report records the finding-level comparison. The original iteration-2 grounds V7-V9 and both iteration-2 observations are resolved: no guard uses directory identity, the claim-side link gap is bounded and accepted, and freshRemoved and removalRefused are each set by one call. The iteration-1 resolutions still hold. Grep citations were re-verified at d06c666b and in proper-lockfile 4.1.2. The protocol, the Phase 1 staging in all three cells and the regression rows held under an adversarial walk. VETO on two grounds. V1: the iteration-2 ground on record (#1156 V1) is unresolved. M8 is unchanged, and under the iteration-3 isRealDir re-check the mutant returns ENOTDIR like the unmutated reap, so U14 passes in full and M8 survives (probe). V2: M12 routes a failed guard into the fallback, but LD7 step 2 runs the guard again first, so T21 (e)(iii) and U9 both pass under M12 (probe). D4's named-test-at-named-assertion requirement therefore cannot be met for M8 or M12. The original's V11 (a fixed-build claimer's marker can be stranded in a tombstone; LD11 omits the fallback rmdir) was not raised by this re-run. It is listed in the comparison section, not adopted. verdict_reconcile rc 1, only verdict-not-pass. Shadow Genome #423. Next: Governor amends the plan as iteration 4 and re-runs /qor-audit. No source edit, push, PR or merge.
+
+---
+
+### Entry #1159: PLAN - plan-528-b224-stale-lock-recovery (iteration 4)
+
+**Timestamp**: 2026-12-22T04:41:30Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-22T0233-5953d6`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md` (iteration 4, sha256 c3d0c688f3be8a8d857a2ef5b011229e911213b344d94165968ba6008744a04d; supersedes iteration 3 sha256 06ba62f694ae59b2168337a2edcac4e71a0525022189caa5ab7c192805060d42, VETO #1158)
+**Gate**: `.qor/gates/2026-12-22T0233-5953d6/plan-iter4.json` (singleton plan.json is identical; supersedes_plan_sha256 06ba62f6; ai_provenance plan / claude / human_oversight absent)
+**Evidence**: `.failsafe/governance/evidence/issue-528-b224/iter4-probes/` (model.cjs, tombstone.cjs, results.txt)
+
+**Content Hash**: `c3d0c688f3be8a8d857a2ef5b011229e911213b344d94165968ba6008744a04d`
+**Previous Hash**: `146bea6df49aeae89dd316ca0926bbdea6a981ee86447e0e885698d3854cf2bc`
+**Chain Hash (Merkle seal)**: `3ad5dd0ee9be35d746f2a9d181f0bca72f320a19496657ac5a80cb092334c5d9`
+
+**Decision**: PLAN iteration 4 for #528 B224, amending iteration 3 for VETO #1158 (V10, V11) and the Judge's observations; the iteration 3 protocol is kept (V1-V9 closed, no fixed-build double hold found). V10: LD7's release loop now runs its one guard at a single site, before each of the RELEASE_ATTEMPTS rename attempts and before the fallback in a final slot, and a failed guard at any slot ends the release (same behaviour as iteration 3's step 1 guard plus fallback guard), so M12 (failed guard leads into the fallback) reaches an unguarded fallback and fails T21 (e)(iii), T21 (e)(ii) and U9's budget case; the fallback-slot guard gets its own mutant M13 and discriminating row U13 (vi). M8 is now reap step 1 statSync only, killed by U14 (i) (nothing behind a link listed) and new U14 (ii) (fresh link target returns ENOTDIR, not ELOCKED). Every two-layer guard is split into one-layer mutants with their own tests: M14/M15 claim steps 2/5 (U3 (i) outside-mtime assertion, U3 (ii)), M16 isOwned real-directory part (U8 link), M17 reap step 5 re-check (new U16 (c), Windows). D4 names M1-M17. New primary evidence on this host (Windows 11 NTFS, Node v24.19.0, single-process scripts, no child processes): a real-fs transcription of LD4-LD7 with the named rows passes all 26 rows on the correct build, and each of 14 modelled mutants (M2-M4, M6, M8-M17) fails every row named for it; M1, M5, M7 walked. V11: a claimer's marker created in a held directory before the holder's rename, or a killed claimer's marker, is stranded in the tombstone (tombstone rmdir ENOTEMPTY x3, 100/100 in each shape); LD7 step 3, the tombstone sentence, the boundaries and LD13 rows 1 and 6 now say so; Phase 3 counts every leftover tombstone through a new qual/harness-qual.cjs (the committed repro harness deletes workspaces unlisted) and fails only on non-marker content. LD11 (d) adds the fallback's single rmdir as a mixed-version removal path (reproduced). Observations: a directory at the tombstone name gives EPERM on Windows (retried, then fallback) and a file there is silently replaced (both reproduced); U11 asserts outcome only; swaps inside patches use real captured functions and never fs.rmSync. Nothing claimed for Linux (Q1). Lints: plan_iteration_status, plan_text_consistency, plan_test, plan_enumeration, plan_feature_tdd, plan_data_round_trip, plan_signature_widening_caller, delivery_branch rc 0; plan_grep_lint 40 citations truth-checked, rc 0; prompt_injection_canaries rc 0; governance-health skill-entry OK; cycle_count_escalator check and session total: none. Next: independent /qor-audit of iteration 4. No source edit, push, PR or merge.
+
+---
+
+### Entry #1160: GATE TRIBUNAL - plan-528-b224-stale-lock-recovery (iteration 4) PASS
+
+**Timestamp**: 2026-12-22T18:44:37Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-22T0233-5953d6`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md` (iteration 4, sha256 c3d0c688f3be8a8d857a2ef5b011229e911213b344d94165968ba6008744a04d)
+**Report**: `.failsafe/governance/evidence/issue-528-b224/AUDIT-PLAN-iter4.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0233-5953d6/audit-iter4.json` (singleton audit.json is identical; ai_provenance audit / claude / human_oversight override, owner authorization 11 for the #528 B224 audit and seal gates only; override means no human reviewed this gate)
+**Owner Authorization**: `.failsafe/governance/evidence/issue-528-b224/OWNER-OVERRIDE-AUTHORIZATION-11.md` (sha256 df32043f086e7e928a71a5be316014bdc3e5d7d1973ec4171cbf4e3321de527c)
+
+**Content Hash**: `baa047a42f451185abfb1842fbf7a8c94cd00e70999590591847041234aaeffd`
+**Previous Hash**: `3ad5dd0ee9be35d746f2a9d181f0bca72f320a19496657ac5a80cb092334c5d9`
+**Chain Hash (Merkle seal)**: `28dad05acbafdce8e83fd61a2df0423931321e91f8916e975dc86c52a473d704`
+
+**Decision**: GATE TRIBUNAL iteration 4 for #528 B224. Under owner authorization 14 (sha256 4461ee2e...), a fresh-context independent AI Judge that did not write the plan re-ran the audit with sanitized host paths. No human reviewed it. The verdict is the AI Judge's, and the override authorizes nothing beyond this gate's attribution. The Judge formed its own verdict before reading the original iteration-4 report (949755a9). Its verdict equals the original's (PASS, L2), and the report records the finding-level comparison. Both grounds of the iteration-3 report on record are resolved. V1 (M8 survives U14, carrying forward #1156 V1): M8 is now reap step 1 only and fails U14 (i) (readdirSync of the lock path called) and the new U14 (ii) (ELOCKED, not ENOTDIR). V2 (M12 cannot be killed): LD7 now has one guard site per slot, so M12 reaches an unguarded fallback and fails T21 (e)(ii), T21 (e)(iii) and U9's budget case; M13 and U13 (vi) cover the fallback slot's guard. The original iteration-3 grounds V11.1 (stranded claimer markers in tombstones, now disclosed and counted in Phase 3 with tombstonesForeign 0) and V11.2 (LD11 (d), fallback rmdir) are resolved. The Judge's own transcription on this host passed every named row and killed M4, M6, M8 and M11-M17 at every row named for them; the planner's model re-ran with exit 0 (26 rows, 14 mutants); M1, M5 and M7 hold by walk. D4 is achievable. No violation. Non-blocking: the resolution map cites the original #1158 numbering rather than the on-record V1/V2 and #1156 V1. verdict_reconcile rc 0, 0 findings. No Shadow Genome entry (PASS). Next: /qor-implement (Phase 1 red run on baseline first). No source edit, push, PR or merge.
+
+---
+
+### Entry #1161: IMPLEMENTATION - plan-528-b224-stale-lock-recovery (iteration 4)
+
+**Timestamp**: 2026-12-22T19:24:40Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-22T0233-5953d6`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md` (iteration 4, sha256 c3d0c688f3be8a8d857a2ef5b011229e911213b344d94165968ba6008744a04d; audit PASS #1160)
+**Report**: `.failsafe/governance/evidence/issue-528-b224/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0233-5953d6/implement-iter1.json` (singleton implement.json is identical; ai_provenance implement / claude / human_oversight absent, qor-logic 0.176.1)
+**Commits**: 6e5cdae9 (Phase 1 red, test files only), 002957a3 (fix); records commit follows
+
+**Content Hash**: `c55dde9f67cba254fb84748df3631b00a746d4466be6b3701f23e9cdd1d405bf`
+**Previous Hash**: `28dad05acbafdce8e83fd61a2df0423931321e91f8916e975dc86c52a473d704`
+**Chain Hash (Merkle seal)**: `34d8040791ef0e0913726b12bf721ec023822225afc1af0dd42dbff2817864f5`
+
+**Decision**: IMPLEMENT for #528 B224 by an AI Specialist (Claude); no human reviewed it. verdict_reconcile 0 findings; intent lock captured at ac588290 before any change. Red first (6e5cdae9, product source equal to d06c666b): RiskStore.staleRecovery.test.ts 0 passing, 3 failing (empty-fresh and empty-held assertion 1, marked assertion 2), as P9 predicted. Fix (002957a3): lockOwnership.ts (LD4 sole-marker claim, LD6 marker-in-real-directory ownership, LD7 tombstone release with one guard before every rename attempt and before the fallback unlink plus single rmdir), staleLockReap.ts (LD5 verified reap; refuseRemoval), crossProcessLock.ts without LockIdentity/readIdentity/sameIdentity/removeOwnLockDir; acquireFileLock and FileLock unchanged; RiskStore.test.ts 14 in-place line edits (T18 cleanups, T21 (e) seam to renameSync with captured real functions). Green on Windows 11 NTFS, Node v24.19.0: plan mocha command 30/30 (Phase 1 3 cells x 5 rounds, assertion 4 each; U1-U16); regression set 131 pass, 1 pending, 1 fail = RiskStore T19 (b), which fails identically at 6e5cdae9 (pre-existing, not lock-related). M1-M17 applied one at a time to the real source, each killed at every named test (24/24), tree restored clean after each. P10 model re-run exit 0. Qualification qual/harness-qual.cjs: 4x300 idle and 300 under busy.cjs 24, 3000/3000 acknowledged, 0 acknowledged-but-missing, no leftover lock path or tombstone, tombstonesForeign 0; no process left. npm ci, compile, lint (0 errors) pass; test:node 1610 tests 1598 pass 0 fail 12 skipped after build:package (first run before the bundle: 3 bundleDeps failures and the T7 host-load flake, T7 alone 9/9 pass, disclosed); prepush-validate.ps1 exit 1 because npm test was blocked by the VS Code update mutex (one attempt, updater untouched); remainder test:ui 264 pass 4 skipped, VSIX package and validate PASS. Razor: no new or increased violation (new files 93-186 lines, functions at most 40, nesting at most 3; pre-existing waitForLock nesting 4, riskStoreChild main 81, RiskStore.test.ts 608 unchanged; suite callbacks exempt by precedent). FEATURE_INDEX FX972/FX983 updated, CHANGELOG [Unreleased] Fixed (LD11 scope); BACKLOG B224 left for seal. Nothing claimed for Linux (Q1). origin/main 12666aee not merged; re-chain pending. Not sealed, pushed or merged.
+
+---

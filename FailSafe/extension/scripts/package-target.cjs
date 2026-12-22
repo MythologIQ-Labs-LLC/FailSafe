@@ -18,6 +18,13 @@
 
 "use strict";
 
+// #592: better-sqlite3 13 and the packaging toolchain need Node >=22 (see .nvmrc).
+// Refuse an older Node before loading anything, so it never reaches a package-ready result.
+const nodeMajor = Number(process.versions.node.split(".")[0]);
+if (!Number.isInteger(nodeMajor) || nodeMajor < 22) {
+  console.error(`[FAIL] unsupported-packaging-node: ${process.versions.node}; use Node 22 (see .nvmrc) and run npm ci.`);
+  process.exit(1);
+}
 const fs = require("fs");
 const os = require("os");
 const path = require("path");

@@ -1,0 +1,69 @@
+{
+  "phase": "substantiate",
+  "session_id": "2026-12-22T0013-6a76de",
+  "ts": "2026-12-22T03:27:37Z",
+  "verdict": "PASS",
+  "merkle_seal": "2093c4846435fa656baf0a4dbab7f8e443f729f4f54f1d953181f0b2eaac8fc3",
+  "content_hash": "50361d23634217b05600ef02729a6b1fb55240f472d6941068ae271e47ac43e3",
+  "previous_hash": "880fc2e03f175009ea2a9fcd7b30aec03edc453fdb0cbc85a64c14f344ec4afe",
+  "ledger_entry": 1170,
+  "entry_id": "5da43125ebcf",
+  "reality_check": {
+    "missing": [],
+    "unplanned": [],
+    "matches": 11
+  },
+  "intent_lock_state": "verified",
+  "boundary_scope": "structural",
+  "report_path": ".failsafe/governance/evidence/issue-502/shadow/SUBSTANTIATE-merge.md",
+  "source_revision": "e30fcfc156afbb93ddbf3b831b14373cabf6ca5f",
+  "base": "12666aee1b56a3500bb7e522634a91546420b132 (main, #753 unit A; merged at 3d1a2fbd per plan Q1)",
+  "implementation_commits": [
+    "3d1a2fbd",
+    "fcb80e80",
+    "e30fcfc1"
+  ],
+  "plan_sha256": "88239e1b3d7a2373599469748754753a9a3738ea10ca1eba5166b6d5ed080271",
+  "ssdf_practices": "PS.2.1, RV.1.1, RV.1.2, RV.2.1",
+  "test_summary": {
+    "red": "Judge-reproduced from bbe5fd57 in scratch: 16 tests, 1 pass (guard), 15 fail on behaviour, 0 module errors",
+    "phase1_head": "17/17",
+    "focused": "85 passing, 0 failing (seven CI-Commands files)",
+    "bundle_probe": "schema 1.3.0; 4 of 4 archives ok; byte-identical to implement record",
+    "test_node": "1627 tests, 1615 pass, 0 fail, 12 skipped",
+    "lint": "0 errors, 148 warnings",
+    "runner_coverage": "PASS, 809 files",
+    "npm_test": "NOT COMPLETED: VS Code updater mutex held (Code is currently being updated), both configurations; not a pass; admission condition A1"
+  },
+  "rulings": {
+    "bare_1154_in_failure_entry_424": "accepted, non-blocking: precedent leaves bare #N; it means unit B iteration 1 VETO, now #1162 (collides with main's unit A #1154); recorded in #1170",
+    "merge_file_count_erratum": "#1169 says 11 merged FailSafe files; true count 7; byte-identity claim holds",
+    "publication_boundary": "rc 1 repo-wide (main 725, head 807); delta is own-repo issue refs and the disclosed redacted path line; no identity leak",
+    "secret_scanner": "1 synthetic fixture credential in the audit Judge's J1 probe; not a secret"
+  },
+  "owner_reported_unverified": [
+    "previous #754 hosted CI at 703c69d0 passed including both #502 Shadow Genome activation tests",
+    "Quinn verified archive write and restart persistence with the migration against the historical failing fixture"
+  ],
+  "open_admission_conditions": [
+    "A1 hosted Full Test Suite (test:all) or local npm test on the exact pushed head, with both #502 Shadow Genome activation tests observed passing",
+    "A3 CI Node 22 vs local Node 24.19.0 / npm 11.17.0",
+    "A4 native platform and installed-host qualification; #502 stays open"
+  ],
+  "version_bump": "not performed (hotfix; plan exclusions forbid bump, tag, CHANGELOG stamp)",
+  "tag": "none",
+  "sealed": true,
+  "owner_authorization": {
+    "path": ".failsafe/governance/evidence/issue-502/shadow/OWNER-OVERRIDE-AUTHORIZATION-7.md",
+    "sha256": "41705dbd99c38ff5dde0ffb712b613d2bf91601b9f444a9a311a264f6ea93819"
+  },
+  "human_oversight_note": "independent AI Judge review; no human reviewed this gate. human_oversight override authorized by the repository owner (authorization 7) for the #502 audit and substantiation gates; it does not override technical findings, independent review, VETO decisions, failed tests, release controls or merge authorization",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "override",
+    "ts": "2026-12-22T03:29:41Z"
+  }
+}

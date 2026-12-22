@@ -4,6 +4,7 @@ import { strict as assert } from 'assert';
 import Database from 'better-sqlite3';
 import {
   SchemaVersionManager,
+  MIGRATIONS,
   SCHEMA_VERSION_DDL,
   SHADOW_GENOME_V1_DDL,
   computeChecksum,
@@ -136,7 +137,8 @@ suite('SchemaVersionManager (FX331)', () => {
         assert.ok(err instanceof UnsupportedShadowGenomeSchemaError,
           `expected UnsupportedShadowGenomeSchemaError, got ${err instanceof Error ? err.constructor.name : typeof err}`);
         assert.equal((err as UnsupportedShadowGenomeSchemaError).currentVersion, '9.9.9');
-        assert.equal((err as UnsupportedShadowGenomeSchemaError).latestVersion, '1.2.0');
+        assert.equal((err as UnsupportedShadowGenomeSchemaError).latestVersion, MIGRATIONS[MIGRATIONS.length - 1].version);
+        assert.equal((err as UnsupportedShadowGenomeSchemaError).latestVersion, '1.3.0');
         return true;
       }
     );
@@ -177,9 +179,11 @@ suite('SchemaVersionManager (FX331)', () => {
     const beforeCount = m.getAppliedMigrations().length;
     assert.ok(beforeCount > 0);
     const results = m.rollback('0.0.0');
-    assert.ok(results.length > 0);
-    // All applied migrations should be reverted (or at least attempted)
-    assert.ok(results.every(r => r.direction === 'down'));
+    assert.deepEqual(results.map(r => [r.version, r.direction, r.success]),
+      ['1.3.0', '1.2.0', '1.1.0', '1.0.0'].map(v => [v, 'down', true]));
+    assert.deepEqual(m.getAppliedMigrations(), []);
+    const tables = db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name").all();
+    assert.deepEqual(tables, [{ name: 'schema_version' }, { name: 'sqlite_sequence' }]);
   });
 
   test('FX331 computeChecksum — deterministic 12-char hex', () => {

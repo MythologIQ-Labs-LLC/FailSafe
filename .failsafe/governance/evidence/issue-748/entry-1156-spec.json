@@ -1,0 +1,22 @@
+{
+ "number": 1156,
+ "title": "SESSION SEAL - plan-748-setup-node-7-2-0 (iteration 1); sealed head 4126686e",
+ "fields": {
+  "Timestamp": "2026-12-22T01:59:29Z",
+  "Phase": "SUBSTANTIATE",
+  "Author": "Judge",
+  "Session": "`2026-12-22T0026-e7c5e0`",
+  "Risk Grade": "L2",
+  "Verdict": "PASS (Reality = Promise; declared main-merge deviation accepted as UNPLANNED)",
+  "Entry ID": "`2a5835450faf`",
+  "Target": "`.failsafe/governance/plans/plan-748-setup-node-7-2-0.md` (iteration 1, sha256 37394f33d5d19d43f44a2f8b75293eb7c901e861726eb8f019340e552d7fd638; GATE TRIBUNAL PASS #1154; IMPLEMENT #1155)",
+  "Sealed head": "4126686e8fb363705362e4f8fb18f6756822629f (pre-seal head; merged main d06c666b10ce622ed25868aa3f9b84aa025233fc via 345ba640; candidate d16627498f4b2e341c2a37e8c1851c25ce6a74b4)",
+  "Report": "`.failsafe/governance/evidence/issue-748/SUBSTANTIATE.md` (Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-22T0026-e7c5e0/substantiate-iter1.json` (singleton substantiate.json is identical; ai_provenance substantiate / claude / override)",
+  "Owner Authorization": "`.failsafe/governance/evidence/issue-748/OWNER-OVERRIDE-AUTHORIZATION-8.md` (sha256 0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855)",
+  "SSDF Practices": "PS.2.1 (tools/governance/ssdf_governance_emit.py at 4126686e against d06c666b; equals frozen compute_tags over 37 files)",
+  "Spec Corpus Hash": "none (no spec deltas declared)",
+  "Feature Inventory": "Total: 823 / verified: 783 / unverified: 0 / n/a: 40"
+ },
+ "body": "SESSION SEAL of PR #748 (Dependabot actions/setup-node v7.1.0 949feb24 -> v7.2.0 8fccf151) by a fresh-context independent AI Judge that authored none of the plan, audit or implementation records; no human reviewed it. Declared deviation ruled acceptable and recorded UNPLANNED: plan non_goals exclude merging onto main, yet main d06c666b was merged as 345ba640 on the coordinator's instruction. Seal re-check (audit merge-time condition 4): 345ba640's tree equals git merge-tree of bfe342d6 and d06c666b (fdad0ca5, clean, no added content); the only non-governance files changed against main are the seven workflows, 7 files +10/-10; git diff d06c666b HEAD -- .github is byte-identical to git diff 9c70ad92 d1662749 -- .github (sha256 45161557); every changed line is a setup-node pin line and no other pin remains; FailSafe/ tree 4458727e equals main; intent lock VERIFIED; plan sha256 37394f33 and audit b03d0dd2 unchanged. P1-P5 and LD1-LD5 hold; MISSING none. gh api read-only: tag v7.2.0 -> commit 8fccf151 (lightweight), v7.1.0 -> 949feb24, release immutable published 2026-12-02T02:48:31Z, commit verified valid, on upstream main behind_by 0; PR #748 head d1662749 unchanged, CLEAN; heads/main d06c666b. actionlint 1.7.12 (archive 6e7241b5 = release checksum, exe 54ca21be) -shellcheck= -pyflakes= exit 0 on the seven files and all 11 workflows. Host Windows 11, Node v24.19.0, npm 11.17.0 (workflows use node-version 22; local qualification not on Node 22): npm ci and build:package rc 0; test:node 1610 tests, 1598 pass, 0 fail, 12 skipped. trustedExecutable.adversarial T7 passed here (2927 ms); gh --version timed at 4557, 2750 and 475 ms, so the implementer's single T7 failure (probe over PROBE_TIMEOUT_MS 5000) is host latency, on a FailSafe tree byte-identical to main. pro-retirement 4/4. Ladder: governance-health 8/8; check_prior_artifact valid; substantiate_gates 10 parsed (explicit --skill path); skill_admission ADMITTED; gate_skill_matrix 0 broken; secret_scanner --staged rc 0; procedural_fidelity rc 0; dod_check rc 0; merge_velocity healthy; skill_size_budget WARN only; data_api_acl SKIP (event 17f5cb2f, permanent skip); install_drift OK; publication_boundary rc 1 pre-existing 725 findings, 0 in the 37 files changed against main; doc_integrity strict PASS; governance-index enforce rc 0; doc currency no warnings; feature index 823/783/0/40, regression check rc 0, FX922 surface WARN (event 3f45032c). Ledger #1154 and #1155 recompute; verify-ledger post-anchor clean. Gate human_oversight override under owner authorization 8 (sha256 0142f98e, #748 audit and seal gates only; does not override technical findings, VETOs, tests or evidence); no human reviewed this gate; not the #739 pass/veto labelling; not a standing policy. Open, not claimed: D4 exact-head CI at the pushed records head; PR head and push-identity approval rule at merge; owner merge GO. Governance class: no version bump, CHANGELOG stamp or tag. Not pushed, merged, released or tagged."
+}

@@ -79,7 +79,7 @@ export class FailSafeChatParticipant {
 
     if (!active) {
       stream.markdown('**No Active Intent**\n\n');
-      stream.markdown('All file writes are currently **BLOCKED**.\n\n');
+      stream.markdown('No active intent is available. Policy may deny actions on supported governance paths. Editor saves are observed, not prevented by FailSafe.\n\n');
       stream.button({
         command: 'failsafe.createIntent',
         title: 'Create Intent'
@@ -186,7 +186,7 @@ export class FailSafeChatParticipant {
       stream.markdown(`- **Status**: ${active.status}\n`);
       stream.markdown(`- **Risk Grade**: ${active.scope.riskGrade}\n`);
     } else {
-      stream.markdown(`- **Active Intent**: None (writes blocked)\n`);
+      stream.markdown(`- **Active Intent**: None. Policy may deny actions on supported governance paths. Editor saves are observed, not prevented by FailSafe.\n`);
     }
 
     return { metadata: { command: 'status' } };

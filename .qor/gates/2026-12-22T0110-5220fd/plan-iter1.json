@@ -1,0 +1,81 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-22T0110-5220fd",
+  "ts": "2026-12-22T01:10:23Z",
+  "plan_path": ".failsafe/governance/plans/plan-592-node22-toolchain.md",
+  "phases": [
+    "Red tests",
+    "Declarations, guard and prose",
+    "Qualification and records"
+  ],
+  "open_questions": [
+    "Q1 Major-only versus exact patch (disclosed, non-blocking)",
+    "Q2 Ledger numbering (disclosed, non-blocking)",
+    "Q3 #502 unit A coordination note (disclosed, non-blocking)"
+  ],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "hotfix",
+  "originating_remediation": "FailSafe #592: both .nvmrc files pin Node 20.18.1 while every workflow installs Node 22 and better-sqlite3 13 needs Node >=22; nothing in the packaging path refuses an older Node",
+  "boundaries": {
+    "limitations": [
+      "the `.nvmrc` value is a major version, so the exact Node a contributor gets depends on the version manager and the day",
+      "each qualification records the exact `node --version`, `npm --version` and installer checksum instead",
+      "the packaging guard checks the major only (Node 22.0-22.11 pass it although the release-verification tools need 22.13; `.nvmrc` resolution and CI select a current 22.x)",
+      "the guard covers every packaging path that goes through `package-target.cjs` (`npm run package`, `package:target`, `package:all-targets`, `release.yml` and `native-vsix-qualification.yml` through `package-all-targets.cjs`, the three single-target CI workflows, and the pre-push gate), not a direct `npx @vscode/vsce package`, whose universal VSIX `validate-vsix.cjs` already refuses (F4)",
+      "the engine counts in F3 are a static application of npm's own checker to the lockfile, not an observed `npm ci` under Node 20",
+      "Node 22 reaches end of life on 2027-04-30, and moving to Node 24 needs its own plan with native package qualification",
+      "the eight-target packaging and installed-host SQLite acceptance items are met by reusing #502 evidence under LD9's conditions, not by this cycle's runs"
+    ],
+    "non_goals": [
+      "closing #592 before the LD9 reuse conditions hold",
+      "`engines.vscode` or any `engines.node` / `devEngines` field",
+      "an `.npmrc` `engine-strict` setting",
+      "switching workflows to `node-version-file`",
+      "Node 24",
+      "any #502, #748 or #750 change (including `dependencyFloor.test.cjs`)",
+      "changing `trustedExecutable.ts`, `gitBootstrap.ts` or the T10c test",
+      "rewriting historical records that cite 20.18.1 (CHANGELOG, ledger, Shadow Genome, prior plans, audit reports, `SYSTEM_STATE.md` qualification history)"
+    ],
+    "exclusions": [
+      "any change under `.github/workflows/`",
+      "`package.json` or `package-lock.json` changes",
+      "new dependencies",
+      "version bump, tag, CHANGELOG stamp, release, signing or publication",
+      "uninstalling, installing or reconfiguring anything system-wide on the qualification host",
+      "workflow dispatch or the `ci:full` label"
+    ]
+  },
+  "feature_inventory_touches": [
+    {
+      "entry_id": "FX950",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/scripts/packageTargetNodeGuard.test.cjs",
+      "test_descriptor": "`package-target.cjs` under a Node major below 22 exits 1 with unsupported-packaging-node before loading any local module"
+    }
+  ],
+  "ci_commands": [
+    "`node FailSafe/extension/scripts/package-target.cjs no-such-target` - under Node 22.24.0 exits 1 with `usage:` (guard transparent); qualification shell sanity check",
+    "`npm --prefix FailSafe/extension ci` - clean install under Node 22.24.0",
+    "`npm --prefix FailSafe/extension run compile` - TypeScript compile",
+    "`npm --prefix FailSafe/extension run lint` - lint",
+    "`node --test FailSafe/extension/src/test/scripts/nodeToolchainParity.test.cjs FailSafe/extension/src/test/scripts/packageTargetNodeGuard.test.cjs` - focused red-then-green suites",
+    "`cd FailSafe/extension && node --test src/test/shared/exec/trustedExecutable.adversarial.test.cjs` - LD8 T10c on Windows with Chocolatey absent",
+    "`npm --prefix FailSafe/extension run test:all` - lint, runner coverage, citation parity, extension host, test:node, Playwright",
+    "`<n20>\\node.exe FailSafe/extension/scripts/package-target.cjs --host --out <tmp>\\n20.vsix` - real Node 20.18.1 negative case: exit 1, guard message, no file",
+    "`cd FailSafe/extension && node scripts/package-target.cjs --host --out <tmp>\\n22-host.vsix && node scripts/validate-vsix.cjs <tmp>\\n22-host.vsix` - Node 22 host package validates",
+    "`qor-logic governance-health --profile skill-entry` - governance artifacts healthy"
+  ],
+  "iteration": 1,
+  "source_revision": "d06c666b10ce622ed25868aa3f9b84aa025233fc",
+  "plan_sha256": "e32c46edaaabfde5e8c973a45f30fb72a715f416a53e9f7e5dcd205df2023201",
+  "provenance_note": "fresh native cycle on main d06c666b; the 2026-12-04 issue candidate (guard text, major-22 policy) is design input only, not carried as evidence",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-22T01:10:23Z"
+  }
+}

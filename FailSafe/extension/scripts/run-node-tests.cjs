@@ -6,8 +6,8 @@
  * `node --test $(find src/test -name '*.test.cjs')` runs zero tests on Windows
  * (cmd.exe does not perform `$(…)` substitution, so argv arrives literally and
  * node fails on a path called "src/test"), and the glob form
- * `node --test "src/test/**\/*.test.cjs"` is not honoured by Node 20, which CI
- * pins. Discovering the files in JS and passing them explicitly works on both.
+ * `node --test "src/test/**\/*.test.cjs"` is not honoured by Node 20, the former .nvmrc
+ * pin. Discovering the files in JS and passing them explicitly works on both.
  */
 const { spawnSync } = require("child_process");
 const path = require("path");

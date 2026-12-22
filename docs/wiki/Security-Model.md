@@ -47,15 +47,15 @@ This enables verification that file contents haven't changed since the governanc
 
 ## Enforcement Layers
 
-### Save-Time Enforcement
+### Editor-Save Policy Evaluation
 
-The `EnforcementEngine` evaluates every file save:
+FailSafe evaluates editor-save events through its governance router. Editor saves are observed, not prevented by FailSafe.
 
-1. **Governance mode check** — Observe never blocks, Assist warns, Enforce blocks
+1. **Governance mode check** — Observe records, Assist warns, Enforce evaluates denial policy on supported paths
 2. **Risk classification** — L1/L2/L3 determines enforcement level
 3. **Policy evaluation** — Deterministic rules applied
 4. **Verdict** — PASS/WARN/BLOCK/ESCALATE/QUARANTINE
-5. **Action** — Allow, warn, block, or escalate
+5. **Action** — A policy outcome is reported for editor saves; actual blocking requires a supported enforcement boundary
 
 ### Pre-Commit Guard
 

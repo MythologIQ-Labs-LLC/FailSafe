@@ -52,17 +52,19 @@ const LESSON_LIST: Lesson[] = [
         "Governance mode decides how strict FailSafe is with AI agents. " +
         "Observe just watches and records what an agent does. Assist warns " +
         "you before something risky happens but still lets it through. " +
-        "Enforce stops risky actions until you approve them. Enforce is the " +
-        "default — pick the mode that matches your risk posture.",
+        "Enforce applies approval gates on supported governed actions. " +
+        "Editor saves are observed, not prevented by FailSafe. " +
+        "Enforce is the default; pick the mode that matches your risk posture.",
       intermediate:
         "The three modes trade safety against momentum. Observe keeps a " +
         "full record with zero friction — best while you build trust. " +
         "Assist surfaces warnings so you can intervene without being " +
-        "blocked. Enforce adds an approval gate: safer, but it interrupts " +
-        "the agent. Match the mode to how much you currently trust the work.",
+        "blocked. Enforce adds approval gates where FailSafe controls the action. " +
+        "Editor saves are observed, not prevented by FailSafe. " +
+        "Match the mode to the risk and the actual control boundary.",
       advanced:
         "Observe = record-only. Assist = warn, non-blocking. Enforce = " +
-        "block-until-approved. Raise the mode as trust drops.",
+        "policy gates on supported paths. Editor saves are observed, not prevented by FailSafe.",
     },
   },
   // The three v1 SHIELD-phase lesson literals (`shield.plan`, `shield.audit`,

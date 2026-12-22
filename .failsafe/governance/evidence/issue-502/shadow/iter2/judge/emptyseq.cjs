@@ -1,0 +1,14 @@
+'use strict';const path=require('path');const EXT=process.argv[2];
+const Database=require(path.join(EXT,'node_modules/better-sqlite3'));
+const db=new Database(':memory:');
+db.exec("CREATE TABLE t(id INTEGER PRIMARY KEY AUTOINCREMENT, v TEXT)");
+for(let i=0;i<5;i++)db.prepare("INSERT INTO t(v) VALUES('x')").run();
+db.exec("DELETE FROM t");
+const seq=db.prepare("SELECT seq FROM sqlite_sequence WHERE name='t'").get();
+db.exec("CREATE TABLE r(id INTEGER PRIMARY KEY AUTOINCREMENT, v TEXT)");
+db.exec("INSERT INTO r(id,v) SELECT id,v FROM t");
+console.log('seq rows after copy', JSON.stringify(db.prepare('SELECT * FROM sqlite_sequence').all()));
+db.exec("DROP TABLE t"); db.exec("ALTER TABLE r RENAME TO t");
+console.log('seq rows after drop/rename', JSON.stringify(db.prepare('SELECT * FROM sqlite_sequence').all()));
+const r=db.prepare("UPDATE sqlite_sequence SET seq=? WHERE name='t'").run(seq.seq);
+console.log('read seq', seq.seq, 'update changes', r.changes);

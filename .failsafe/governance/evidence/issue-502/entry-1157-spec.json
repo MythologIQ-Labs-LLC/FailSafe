@@ -1,0 +1,14 @@
+{
+ "number": 1157,
+ "title": "PLAN - plan-502-package-target-binding (iteration 3)",
+ "fields": {
+  "Timestamp": "2026-12-22T00:48:30Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-22T0013-f1f9ba`",
+  "Risk Grade": "L3",
+  "Target": "`.failsafe/governance/plans/plan-502-package-target-binding.md` (iteration 3, sha256 43064f2624df582bee84ada35988d203eeaf47f980333f26c0336de53e154f0a; supersedes iteration 2 c9968365)",
+  "Gate": "`.qor/gates/2026-12-22T0013-f1f9ba/plan-iter3.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "PLAN iteration 3 for #502 unit A (packaging target binding) on main 9c70ad92, change_class hotfix, doc_tier standard, L3; answers GATE TRIBUNAL VETO #1156 (two plan-text grounds) and adds nothing else. Branch-local numbering. V1 infrastructure-mismatch: new LD9 declares the harness edit in Phase 1 Affected Files: repro-502-target-binding.cjs gains OPTIONAL_SCRIPTS [vsix-target-binding.cjs], copied with the same HEAD-blob assertion exactly when the module exists at HEAD, skipped when absent at HEAD and in the working tree, and refused loudly when present in the working tree but not committed; so it stays red (1 pass, 5 fail) at 9c70ad92 and on the Phase 1 commit and passes 6 of 6 at the head. D4, Phase 2 and the CI Commands name the edited harness; LD7's 6 of 6 claim is corrected to the scratch harness variant it actually used. V2 specification-drift: the LD8 no-runtime fallback is removed. Probe runtime-build-probe.cjs ran the real buildRuntime on this host: win32-x64 manifest dda0dcc4 and win32-arm64 manifest 98ecea0e, each equal to its runtime-lock.json pin, interpreter not executed. LD8 requires --with-runtime; a build failure at implement returns the cycle to /qor-plan; D4 and CI Commands updated. Notes: LD6 adds tools/reliability/prepush-validate.ps1 (line 96 --source-only, line 142 prepush-host.vsix) and npm run validate:vsix as unchanged no-flag callers; the stale native-targets.cjs header comment is recorded, file unchanged (LD5). Iteration 2 preserved at evidence/issue-502/plan-iter2.md. plan_iteration_status_lint rc 0; plan_text_consistency_lint rc 0; plan_grep_lint 9 citations truth-checked, 0 warnings; publication_boundary_lint no issue-502 finding. Next: independent /qor-audit iteration 3. No source edit, push or PR."
+}

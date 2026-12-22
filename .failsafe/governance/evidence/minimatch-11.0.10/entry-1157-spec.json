@@ -1,0 +1,21 @@
+{
+ "number": 1157,
+ "title": "SESSION SEAL - plan-minimatch-11-0-10-lockfile (iteration 1); sealed head 2c8b8a7f",
+ "fields": {
+  "Timestamp": "2026-12-22T02:21:00Z",
+  "Phase": "SUBSTANTIATE",
+  "Author": "Judge",
+  "Session": "`2026-12-22T0127-bae2c3`",
+  "Risk Grade": "L2",
+  "Verdict": "PASS (Reality = Promise; npm test unmet locally, admission condition A1)",
+  "Entry ID": "`a8222163cdf2`",
+  "Target": "`.failsafe/governance/plans/plan-minimatch-11-0-10-lockfile.md` (iteration 1, sha256 8b54fe920ae84678cda62aa251e363ee040444bff273a8e6bd1f996a7a4bdeae; GATE TRIBUNAL PASS #1154, reissue #1155; IMPLEMENT #1156)",
+  "Sealed head": "2c8b8a7f0cbebc14631fd7a3b7e0039f4cf49e46 (pre-seal head; base main d06c666b10ce622ed25868aa3f9b84aa025233fc)",
+  "Report": "`.failsafe/governance/evidence/minimatch-11.0.10/SUBSTANTIATE.md` (Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-22T0127-bae2c3/substantiate.json` (ai_provenance substantiate / claude / override; owner authorization `.failsafe/governance/evidence/minimatch-11.0.10/OWNER-OVERRIDE-AUTHORIZATION-8.md` sha256 0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855; no human reviewed this gate)",
+  "SSDF Practices": "PS.2.1, RV.2.1",
+  "Spec Corpus Hash": "none (no spec deltas declared)",
+  "Feature Inventory": "Total: 823 / verified: 783 / unverified: 0 / n/a: 40 (no touch)"
+ },
+ "body": "SESSION SEAL of the minimatch 11.0.10 lockfile update by a fresh-context independent AI Judge that authored none of the plan, audit, lock change or implementation records; no human reviewed it. Qualification toolchain: Windows 11 Pro, Node v24.19.0, npm 11.17.0 (npm 10.9.4 for one lock check). Intent lock VERIFIED; the explicit plan path (current_phase_plan_path refuses a non-phase branch) is ACCEPTED because it equals audit.json target and the lock pins the plan and audit bytes. Reproduced: lock blob c3deba54; diff from main d06c666b is only node_modules/minimatch 11.0.5 -> 11.0.10 version, resolved and integrity; package.json blob 58dbcd37 unchanged, no overrides; npm install --package-lock-only byte-identical under npm 11.17.0 and npm 10.9.4; registry integrity equal; npm ci rc 0 installs 11.0.10, dev copies unchanged; compile rc 0; lint 0 errors 148 warnings; dependencyFloor 7/7; test:node 1610 tests, 1596 pass, 2 fail (g4 TSA 8 s signer window and T7 gh probe timeout, host timing; both files pass standalone 14/14 and 9/9; neither loads glob or minimatch), 12 skipped. npm audit --omit=dev 2 -> 1 (ws); full 22 -> 22 with minimatch reduced to 4 dev nodes via GHSA-g3hv and GHSA-c859; every other record identical; GHSA-cf2h, GHSA-hqmv and GHSA-3924 absent after (GHSA-3924 present on the 11.0.8 candidate as a control). Alerts #193, #192, #196, #183 open now; #193 and #192 expected to close after merge, #196 and #183 to stay on dev copies. Host VSIX validates; all 143 dist files byte-equal to a main reference bundle built by the Judge. The shipped extension is NOT remediated: glob 14.0.6 inlines minimatch 11.0.5 source (inlined.cjs EQUAL to 11.0.5 tarball) and never loads the minimatch package (Q1, owner decision). npm test NOT RUN: VS Code updater mutex held by a host installer (PIDs 42456, 40816, not touched). Open admission conditions: A1 hosted Full Test Suite (test:all) pass on the exact head; A2 shipped code unremediated; A3 alert closure observed after merge; A4 Node 22 by CI only, .nvmrc stays 20.18.1 (#592 scope); A5 re-merge and re-seal if another lock change lands first. Disclosed: seal_entry_check rc 1 identically on main's ledger (non-phase plan name), substituted by chain recomputation #1000-#1157 and ledger-fork rc 0; three publication-boundary absolute-local-path findings in hash-bound records of this cycle (plan, IMPLEMENTATION.md, plan snapshot), none added by this seal. Governance class: no version bump, CHANGELOG stamp or tag. Not pushed, merged, released or tagged."
+}

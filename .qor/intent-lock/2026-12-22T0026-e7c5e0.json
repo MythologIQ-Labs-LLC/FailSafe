@@ -1,0 +1,9 @@
+{
+  "session": "2026-12-22T0026-e7c5e0",
+  "plan_path": ".failsafe/governance/plans/plan-748-setup-node-7-2-0.md",
+  "plan_hash": "37394f33d5d19d43f44a2f8b75293eb7c901e861726eb8f019340e552d7fd638",
+  "audit_path": ".agent/staging/AUDIT_REPORT.md",
+  "audit_hash": "b03d0dd2d0f312d7e150bf7e8034d010f7dc15343828fbc9f6fd88218d9852ee",
+  "head_commit": "bfe342d6d1b563b21165428db8c9a5a29c615880",
+  "captured_ts": "2026-12-22T01:17:26.093505Z"
+}

@@ -1,0 +1,81 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-22T0245-195c06",
+  "ts": "2026-12-22T03:19:26Z",
+  "plan_path": ".failsafe/governance/plans/plan-695-ws-8-23-2-lockfile.md",
+  "phases": [
+    "Lock ws 8.23.4",
+    "Qualification",
+    "Records"
+  ],
+  "open_questions": [
+    "Q1 minimatch 11.0.10 has newer maintainer advisories (disclosed, see plan)",
+    "Q2 npm audit or a new advisory may move before seal (disclosed, see plan)",
+    "Q3 extension-host tests (disclosed, see plan)",
+    "Q4 second-lander re-merge (disclosed, see plan)"
+  ],
+  "doc_tier": "minimal",
+  "terms": [],
+  "change_class": "governance",
+  "originating_remediation": "Dependabot alert #197 (GHSA-37g9-w4hg-h9qr, high) on node_modules/ws 8.21.0 and ws maintainer advisories GHSA-rx28, GHSA-w7p6, GHSA-8862, GHSA-25qv; lock ws 8.23.4 alongside minimatch 11.0.10 (owner authorizations 9 and 10; program #695); iteration 3 answers GATE TRIBUNAL VETO #1160 V1 coverage-gap",
+  "boundaries": {
+    "limitations": [
+      "the change moves the one locked ws copy, which esbuild inlines into `dist/extension/main.js`, so it changes shipped JavaScript (LD6)",
+      "ws 8.23.4 is admitted 3 days after publication under the owner's one-time exception to the seven-day rule (LD4)",
+      "the exposure reasoning for the Console server is from source, not measured (LD7)",
+      "local qualification runs on system Node v24.19.0 / npm 11.17.0 while CI runs Node 22 (#592)",
+      "packaging is checked for the host target win32-x64 only"
+    ],
+    "non_goals": [
+      "ws versions other than 8.23.4",
+      "minimatch, already sealed at #1157 (its maintainer advisories are reported as Q1, not changed here)",
+      "@vscode/vsce 4.1.1 (#750)",
+      "the Node 22 `.nvmrc` change (#592)",
+      "#502 package-target binding",
+      "every other npm audit record",
+      "the earlier minimatch records' absolute-path findings (N6 of #1157)",
+      "the release version"
+    ],
+    "exclusions": [
+      "any change to `FailSafe/extension/package.json`, including `overrides`",
+      "any source, test or script change under `FailSafe/`",
+      "any change under `.github/workflows/`",
+      "any dependency-admission exception other than ws@8.23.4",
+      "rebase, force-push or history rewrite",
+      "push, PR or merge",
+      "edits to the frozen qor-logic 0.176.1 runtime or other worktrees"
+    ]
+  },
+  "feature_inventory_touches": [],
+  "ci_commands": [
+    "`npm ci` - clean install from the lock (in `FailSafe/extension`)",
+    "`npm install --package-lock-only --ignore-scripts` - npm accepts the lock unchanged",
+    "`npm ls ws --all` - installed ws copies",
+    "`npm run compile` - TypeScript build",
+    "`npm run lint` - lint",
+    "`node --test src/test/scripts/dependencyFloor.test.cjs` - dependency floors",
+    "`npm run test:node` - node --test suites",
+    "`npx mocha --exit --ui tdd --timeout 15000 --require src/test/testHomeGuard.cjs out/test/roadmap/WebSocketManager.test.js out/test/roadmap/WebSocketOriginPolicy.test.js out/test/extension/lifecycle-console-server.test.js out/test/roadmap/connection.test.js out/test/roadmap/install-skills-modal-origin.test.js out/test/scripts/serveConsoleServerUI.test.js out/test/roadmap/WebSocketDuplicateHost.test.js out/test/roadmap/IdeActivityTracker.test.js out/test/roadmap/ConsoleHostGuard.test.js out/test/ui/helpers/serveConsoleServerUI-hub-override.test.js` - the ten LD10 Console/WebSocket mocha suites against the installed ws",
+    "`npx playwright test src/test/ui/websocket-origin.spec.ts src/test/ui/ws-broadcasts.spec.ts --workers=1 --reporter=list` - the two LD10 Console/WebSocket Chromium specs against the installed ws",
+    "`npm test` - extension-host suites, when the VS Code update mutex clears",
+    "`npm audit --omit=dev --json` - production advisories (must report 0)",
+    "`npm audit --json` - full advisory records, before and after",
+    "`node scripts/bundle.cjs` - reference bundle for the section diff",
+    "`node scripts/package-target.cjs --host --out <scratch>/failsafe-ws-host.vsix` - host package",
+    "`node scripts/validate-vsix.cjs <scratch>/failsafe-ws-host.vsix` - package, README and native SQLite validation",
+    "`node ../../.failsafe/governance/evidence/minimatch-11.0.10/lock-tools/lockdiff.cjs <head-lock> package-lock.json` - entry-level lock diff",
+    "`git diff --stat origin/main HEAD` - branch diff from main"
+  ],
+  "iteration": 3,
+  "source_revision": "cd67d7d8c103a49c336e501127ecf3cd5722d85f",
+  "plan_sha256": "fcbf2d848f38a9c01cef49b78196372d47892f1432f595d41e20c9a2e53edbf2",
+  "supersedes_plan_sha256": "4a95777c426091c2cb1c02be4f757ab44ecc4b081cb1d87a3e63a58f9411f49e",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-22T03:19:26Z"
+  }
+}

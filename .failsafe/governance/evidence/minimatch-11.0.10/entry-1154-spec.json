@@ -1,0 +1,16 @@
+{
+ "number": 1154,
+ "title": "GATE TRIBUNAL - plan-minimatch-11-0-10-lockfile (iteration 1) PASS",
+ "fields": {
+  "Timestamp": "2026-12-22T01:39:35Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-22T0127-bae2c3`",
+  "Risk Grade": "L2",
+  "Verdict": "PASS",
+  "Target": "`.failsafe/governance/plans/plan-minimatch-11-0-10-lockfile.md` (iteration 1, sha256 8b54fe920ae84678cda62aa251e363ee040444bff273a8e6bd1f996a7a4bdeae)",
+  "Report": "`.failsafe/governance/evidence/minimatch-11.0.10/AUDIT-PLAN-iter1.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-22T0127-bae2c3/audit-iter1.json` (singleton audit.json is identical; ai_provenance audit / claude / override under owner authorization 8, `.failsafe/governance/evidence/minimatch-11.0.10/OWNER-OVERRIDE-AUTHORIZATION-8.md` sha256 0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855; no human reviewed this gate)"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL of the minimatch 11.0.10 lockfile plan, iteration 1 (plan commit 97a69434 on candidate 2910872b, baseline main d06c666b = origin/main), by an AI Judge that authored none of the reviewed work; no human reviewed it. Reproduced in scratch on Windows 11, Node v24.19.0, npm 11.17.0: alerts #193 GHSA-cf2h, #192 GHSA-hqmv, #196 GHSA-c859, #183 GHSA-g3hv and advisory GHSA-3924 re-read with gh api, ranges and scopes equal to the plan; git merge-tree 2910872b d06c666b clean (lock blob c082614e); setmm.cjs gives lock blob c3deba54, one entry changed in three fields; npm install --package-lock-only leaves it byte-identical under npm 11.17.0 and npm 10.9.4; npm ci installs 11.0.10 with matching integrity (npm pack sha512 equal); no aliased or bundled minimatch copy; npm audit full 22 -> 22 (minimatch record high -> moderate, four dev 9.0.9/10.2.5 nodes, g3hv and c859 only), --omit=dev 2 -> 1 (ws), every other record unchanged. glob 14.0.6 ESM and CJS min bundles inline minimatch 11.0.5 source (glob 14.0.8 inlines 11.0.10); bundle.cjs from main's lock and the prototype lock gives an identical dist tree (main.js 2908666c, acp-proxy.js af22740b), so shipped JavaScript and its exposure are unchanged; the plan states this in boundaries, Q1, Not claimed and P6 and does not claim the shipped extension is fixed. Dev 9.x/10.x copies stay (no patched 9.x/10.x; cross-major override excluded by the owner). Q2 accepted (precedent #751, #752; floors 7/7 on the prototype). #750 head 0b690f67 three-way merge clean (11.0.10 with vsce 10.2.6); #592 and #502 do not touch the lock and keep the Phase 3 commands working. Evidence folder minimatch-11.0.10 is outside the literal Tier 4 issue-<N> pattern, same artifact class, six unregistered precedents; pre-existing index drift, seal-time registration duty, not a violation. Security, Ghost UI, Razor, Dependency, Orphan, Macro and Repository governance passes PASS. Human oversight: override recorded under owner authorization 8 for this item's audit and seal gates only; no human reviewed it; the verdict is the Judge's and authorizes nothing beyond this gate. Q1 (glob 14.0.8 for the shipped code) remains an owner decision. Next: /qor-implement. No push, merge, release or tag."
+}

@@ -1,0 +1,989 @@
+#502 unit A implement: red run (Node 24.19.0, Windows 11, 2026-12-22).
+Local paths redacted: <repo> this worktree, <base> a scratch worktree at 9c70ad92, <tmp> the user temporary directory.
+
+=== 1. Phase 1 suites against the 9c70ad92 scripts (commit 9fca4b28; scripts identical to 9c70ad92)
+$ node --test FailSafe/extension/src/test/scripts/packageTargetBinding.test.cjs FailSafe/extension/src/test/scripts/validateVsixTargetBinding.test.cjs
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-dOiLfj\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-dOiLfj\dist-vsix\mythologiq-failsafe-6.0.13-win32-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-dOiLfj\dist-vsix\mythologiq-failsafe-6.0.13-linux-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-dOiLfj\dist-vsix\mythologiq-failsafe-6.0.13-linux-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-dOiLfj\dist-vsix\mythologiq-failsafe-6.0.13-alpine-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-dOiLfj\dist-vsix\mythologiq-failsafe-6.0.13-alpine-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-dOiLfj\dist-vsix\mythologiq-failsafe-6.0.13-darwin-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-dOiLfj\dist-vsix\mythologiq-failsafe-6.0.13-darwin-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-441bV3\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-441bV3\dist-vsix\mythologiq-failsafe-6.0.13-win32-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-441bV3\dist-vsix\mythologiq-failsafe-6.0.13-linux-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-441bV3\dist-vsix\mythologiq-failsafe-6.0.13-linux-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-441bV3\dist-vsix\mythologiq-failsafe-6.0.13-alpine-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-441bV3\dist-vsix\mythologiq-failsafe-6.0.13-alpine-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-441bV3\dist-vsix\mythologiq-failsafe-6.0.13-darwin-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-441bV3\dist-vsix\mythologiq-failsafe-6.0.13-darwin-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-kFvVIZ\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-kFvVIZ\dist-vsix\mythologiq-failsafe-6.0.13-win32-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-kFvVIZ\dist-vsix\mythologiq-failsafe-6.0.13-linux-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-kFvVIZ\dist-vsix\mythologiq-failsafe-6.0.13-linux-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-kFvVIZ\dist-vsix\mythologiq-failsafe-6.0.13-alpine-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-kFvVIZ\dist-vsix\mythologiq-failsafe-6.0.13-alpine-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-kFvVIZ\dist-vsix\mythologiq-failsafe-6.0.13-darwin-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-kFvVIZ\dist-vsix\mythologiq-failsafe-6.0.13-darwin-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-6wYj1K\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-6wYj1K\dist-vsix\mythologiq-failsafe-6.0.13-win32-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-6wYj1K\dist-vsix\mythologiq-failsafe-6.0.13-linux-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-6wYj1K\dist-vsix\mythologiq-failsafe-6.0.13-linux-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-6wYj1K\dist-vsix\mythologiq-failsafe-6.0.13-alpine-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-6wYj1K\dist-vsix\mythologiq-failsafe-6.0.13-alpine-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-6wYj1K\dist-vsix\mythologiq-failsafe-6.0.13-darwin-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-6wYj1K\dist-vsix\mythologiq-failsafe-6.0.13-darwin-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-OMAtrC\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-OMAtrC\dist-vsix\mythologiq-failsafe-6.0.13-win32-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-OMAtrC\dist-vsix\mythologiq-failsafe-6.0.13-linux-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-OMAtrC\dist-vsix\mythologiq-failsafe-6.0.13-linux-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-OMAtrC\dist-vsix\mythologiq-failsafe-6.0.13-alpine-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-OMAtrC\dist-vsix\mythologiq-failsafe-6.0.13-alpine-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-OMAtrC\dist-vsix\mythologiq-failsafe-6.0.13-darwin-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-OMAtrC\dist-vsix\mythologiq-failsafe-6.0.13-darwin-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-G8xCxK\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-G8xCxK\dist-vsix\mythologiq-failsafe-6.0.13-win32-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[FAIL] Embedded runtime (#463): embedded-runtime-target-mismatch:win32-arm64, embedded-runtime-manifest-lock-mismatch, embedded-runtime-binary-mismatch:python.exe:PE/arm64
+[ok] B1 eight matching archives pass and each manifest row names its own bytes (3580.1716ms)
+[x] B2 the win32-arm64 archive delivered for win32-x64 is refused, with no manifest and no file (2107.0748ms)
+[x] B3 the alpine-x64 archive delivered for linux-x64 is refused, with no manifest and no file (3013.7895ms)
+[x] B4 the darwin-arm64 archive delivered for darwin-x64 is refused, with no manifest and no file (1873.0543ms)
+[x] B5 a stale namesake and a packager that writes nothing for win32-x64 are refused (1887.9147ms)
+[x] B6 a packager that writes a partial file and throws leaves no file under the target's name (566.1311ms)
+[x] B7 the default validator passes the requested target to validate-vsix.cjs (137.5823ms)
+[ok] B8 a win32-x64 archive carrying the win32-arm64 runtime is refused (349.9514ms)
+[x] B9 a failing cleanup delete never replaces the original refusal (141.7323ms)
+[x] V1 each archive passes --expected-target for its own target and fails for the seven others (1997.4057ms)
+[x] V2 a TargetPlatform outside <Identity>, or a second TargetPlatform, is refused with and without the flag (399.3948ms)
+[x] V3 a package whose packaged package.json drops the source's better-sqlite3 is refused with and without the flag (392.7759ms)
+[x] V4 malformed --expected-target arguments are refused (424.2046ms)
+[ok] V5 calls without the flag behave as before (777.1034ms)
+[ok] V6 a runtime-less archive is still refused under --require-runtime (401.3459ms)
+[ok] V7 a foreign native binary under the right name keeps the existing native message (298.788ms)
+[x] V8 a second <Identity> element is refused with and without the flag (383.1721ms)
+[i] tests 17
+[i] suites 0
+[i] pass 5
+[i] fail 12
+[i] cancelled 0
+[i] skipped 0
+[i] todo 0
+[i] duration_ms 13751.7814
+
+[x] failing tests:
+
+test at FailSafe\extension\src\test\scripts\packageTargetBinding.test.cjs:62:3
+[x] B2 the win32-arm64 archive delivered for win32-x64 is refused, with no manifest and no file (2107.0748ms)
+  AssertionError [ERR_ASSERTION]: the driver admitted a foreign package for win32-x64
+      at assertRefusedWithoutOutput (<repo>\FailSafe\extension\src\test\scripts\packageTargetBinding.test.cjs:39:10)
+      at TestContext.<anonymous> (<repo>\FailSafe\extension\src\test\scripts\packageTargetBinding.test.cjs:65:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at FailSafe\extension\src\test\scripts\packageTargetBinding.test.cjs:62:3
+[x] B3 the alpine-x64 archive delivered for linux-x64 is refused, with no manifest and no file (3013.7895ms)
+  AssertionError [ERR_ASSERTION]: the driver admitted a foreign package for linux-x64
+      at assertRefusedWithoutOutput (<repo>\FailSafe\extension\src\test\scripts\packageTargetBinding.test.cjs:39:10)
+      at TestContext.<anonymous> (<repo>\FailSafe\extension\src\test\scripts\packageTargetBinding.test.cjs:65:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at FailSafe\extension\src\test\scripts\packageTargetBinding.test.cjs:62:3
+[x] B4 the darwin-arm64 archive delivered for darwin-x64 is refused, with no manifest and no file (1873.0543ms)
+  AssertionError [ERR_ASSERTION]: the driver admitted a foreign package for darwin-x64
+      at assertRefusedWithoutOutput (<repo>\FailSafe\extension\src\test\scripts\packageTargetBinding.test.cjs:39:10)
+      at TestContext.<anonymous> (<repo>\FailSafe\extension\src\test\scripts\packageTargetBinding.test.cjs:65:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at FailSafe\extension\src\test\scripts\packageTargetBinding.test.cjs:69:1
+[x] B5 a stale namesake and a packager that writes nothing for win32-x64 are refused (1887.9147ms)
+  AssertionError [ERR_ASSERTION]: the driver admitted a foreign package for win32-x64
+      at assertRefusedWithoutOutput (<repo>\FailSafe\extension\src\test\scripts\packageTargetBinding.test.cjs:39:10)
+      at TestContext.<anonymous> (<repo>\FailSafe\extension\src\test\scripts\packageTargetBinding.test.cjs:78:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at FailSafe\extension\src\test\scripts\packageTargetBinding.test.cjs:81:1
+[x] B6 a packager that writes a partial file and throws leaves no file under the target's name (566.1311ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (<repo>\FailSafe\extension\src\test\scripts\packageTargetBinding.test.cjs:92:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at FailSafe\extension\src\test\scripts\packageTargetBinding.test.cjs:95:1
+[x] B7 the default validator passes the requested target to validate-vsix.cjs (137.5823ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+        'validate-vsix.cjs',
+        [
+          'x.vsix',
+          '--require-runtime',
+  -       '--expected-target',
+  -       'linux-arm64'
+        ]
+      ]
+    ]
+  
+      at TestContext.<anonymous> (<repo>\FailSafe\extension\src\test\scripts\packageTargetBinding.test.cjs:102:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'validate-vsix.cjs', [Array] ] ],
+    expected: [ [ 'validate-vsix.cjs', [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at FailSafe\extension\src\test\scripts\packageTargetBinding.test.cjs:118:1
+[x] B9 a failing cleanup delete never replaces the original refusal (141.7323ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /\[WARN\] could not remove .*mythologiq-failsafe-.*-win32-x64\.vsix: /. Input:
+  
+  ''
+  
+      at TestContext.<anonymous> (<repo>\FailSafe\extension\src\test\scripts\packageTargetBinding.test.cjs:137:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /\[WARN\] could not remove .*mythologiq-failsafe-.*-win32-x64\.vsix: /,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at FailSafe\extension\src\test\scripts\validateVsixTargetBinding.test.cjs:23:1
+[x] V1 each archive passes --expected-target for its own target and fails for the seven others (1997.4057ms)
+  AssertionError [ERR_ASSERTION]: win32-x64 archive, --expected-target win32-arm64: expected exit 1, got 0
+  [PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+  [PASS] Native SQLite binary matches target win32-x64
+  [PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+  [PASS] VSIX validated: <tmp>\fs-502-bind-C8uWqK\win32-x64.vsix
+  
+  
+  0 !== 1
+  
+      at assertRefused (<repo>\FailSafe\extension\src\test\scripts\validateVsixTargetBinding.test.cjs:15:10)
+      at TestContext.<anonymous> (<repo>\FailSafe\extension\src\test\scripts\validateVsixTargetBinding.test.cjs:31:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at FailSafe\extension\src\test\scripts\validateVsixTargetBinding.test.cjs:36:1
+[x] V2 a TargetPlatform outside <Identity>, or a second TargetPlatform, is refused with and without the flag (399.3948ms)
+  AssertionError [ERR_ASSERTION]: property-first without the flag: expected exit 1, got 0
+  [PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+  [PASS] Native SQLite binary matches target linux-x64
+  [PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+  [PASS] VSIX validated: <tmp>\fs-502-bind-9xCPhr\property-first.vsix
+  
+  
+  0 !== 1
+  
+      at assertRefused (<repo>\FailSafe\extension\src\test\scripts\validateVsixTargetBinding.test.cjs:15:10)
+      at TestContext.<anonymous> (<repo>\FailSafe\extension\src\test\scripts\validateVsixTargetBinding.test.cjs:45:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at FailSafe\extension\src\test\scripts\validateVsixTargetBinding.test.cjs:51:1
+[x] V3 a package whose packaged package.json drops the source's better-sqlite3 is refused with and without the flag (392.7759ms)
+  AssertionError [ERR_ASSERTION]: without the flag: expected exit 1, got 0
+  [PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+  [PASS] Native SQLite binary matches target linux-x64
+  [PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+  [PASS] VSIX validated: <tmp>\fs-502-bind-E09IQH\dropped.vsix
+  
+  
+  0 !== 1
+  
+      at assertRefused (<repo>\FailSafe\extension\src\test\scripts\validateVsixTargetBinding.test.cjs:15:10)
+      at TestContext.<anonymous> (<repo>\FailSafe\extension\src\test\scripts\validateVsixTargetBinding.test.cjs:54:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at FailSafe\extension\src\test\scripts\validateVsixTargetBinding.test.cjs:59:1
+[x] V4 malformed --expected-target arguments are refused (424.2046ms)
+  AssertionError [ERR_ASSERTION]: missing value: expected exit 1, got 0
+  [PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+  [PASS] Native SQLite binary matches target linux-x64
+  [PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+  [PASS] VSIX validated: <tmp>\fs-502-bind-YnoiLQ\linux-x64.vsix
+  
+  
+  0 !== 1
+  
+      at assertRefused (<repo>\FailSafe\extension\src\test\scripts\validateVsixTargetBinding.test.cjs:15:10)
+      at TestContext.<anonymous> (<repo>\FailSafe\extension\src\test\scripts\validateVsixTargetBinding.test.cjs:74:44)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at FailSafe\extension\src\test\scripts\validateVsixTargetBinding.test.cjs:99:1
+[x] V8 a second <Identity> element is refused with and without the flag (383.1721ms)
+  AssertionError [ERR_ASSERTION]: second without TargetPlatform, no flag: expected exit 1, got 0
+  [PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+  [PASS] Native SQLite binary matches target linux-x64
+  [PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+  [PASS] VSIX validated: <tmp>\fs-502-bind-bMnPEq\second-without-TargetPlatform.vsix
+  
+  
+  0 !== 1
+  
+      at assertRefused (<repo>\FailSafe\extension\src\test\scripts\validateVsixTargetBinding.test.cjs:15:10)
+      at TestContext.<anonymous> (<repo>\FailSafe\extension\src\test\scripts\validateVsixTargetBinding.test.cjs:107:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+=== 2. Edited harness (LD9) on the Phase 1 commit 9fca4b28
+$ node --test .failsafe/governance/evidence/issue-502/repro-502-target-binding.cjs
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-JPCCO3\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-JPCCO3\dist-vsix\mythologiq-failsafe-6.0.13-win32-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-JPCCO3\dist-vsix\mythologiq-failsafe-6.0.13-linux-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-JPCCO3\dist-vsix\mythologiq-failsafe-6.0.13-linux-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-JPCCO3\dist-vsix\mythologiq-failsafe-6.0.13-alpine-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-JPCCO3\dist-vsix\mythologiq-failsafe-6.0.13-alpine-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-JPCCO3\dist-vsix\mythologiq-failsafe-6.0.13-darwin-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-JPCCO3\dist-vsix\mythologiq-failsafe-6.0.13-darwin-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-ztEx8C\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-ztEx8C\dist-vsix\mythologiq-failsafe-6.0.13-win32-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-ztEx8C\dist-vsix\mythologiq-failsafe-6.0.13-linux-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-ztEx8C\dist-vsix\mythologiq-failsafe-6.0.13-linux-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-ztEx8C\dist-vsix\mythologiq-failsafe-6.0.13-alpine-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-ztEx8C\dist-vsix\mythologiq-failsafe-6.0.13-alpine-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-ztEx8C\dist-vsix\mythologiq-failsafe-6.0.13-darwin-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-ztEx8C\dist-vsix\mythologiq-failsafe-6.0.13-darwin-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-ghshPR\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-ghshPR\dist-vsix\mythologiq-failsafe-6.0.13-win32-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-ghshPR\dist-vsix\mythologiq-failsafe-6.0.13-linux-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-ghshPR\dist-vsix\mythologiq-failsafe-6.0.13-linux-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-ghshPR\dist-vsix\mythologiq-failsafe-6.0.13-alpine-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-ghshPR\dist-vsix\mythologiq-failsafe-6.0.13-alpine-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-ghshPR\dist-vsix\mythologiq-failsafe-6.0.13-darwin-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-ghshPR\dist-vsix\mythologiq-failsafe-6.0.13-darwin-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-T2muga\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-T2muga\dist-vsix\mythologiq-failsafe-6.0.13-win32-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-T2muga\dist-vsix\mythologiq-failsafe-6.0.13-linux-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-T2muga\dist-vsix\mythologiq-failsafe-6.0.13-linux-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-T2muga\dist-vsix\mythologiq-failsafe-6.0.13-alpine-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-T2muga\dist-vsix\mythologiq-failsafe-6.0.13-alpine-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-T2muga\dist-vsix\mythologiq-failsafe-6.0.13-darwin-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-T2muga\dist-vsix\mythologiq-failsafe-6.0.13-darwin-arm64.vsix
+[ok] control: eight matching fixture archives pass the real default validator (2309.9869ms)
+[x] RED: the driver must refuse a win32-arm64 archive packaged as win32-x64 (2341.9336ms)
+[i] targets.json exists after run: true
+[i] SHA256SUMS.txt exists after run: true
+[i] targets.json row: target=win32-x64 file=mythologiq-failsafe-6.0.13-win32-x64.vsix sha256=06ae8c8ac107faee90ef81cd657f60a2bba810750e4b1244abe34119bd8675c0
+[i] row sha256 equals the win32-arm64 archive: true
+[i] SHA256SUMS line: 06ae8c8ac107faee90ef81cd657f60a2bba810750e4b1244abe34119bd8675c0  mythologiq-failsafe-6.0.13-win32-x64.vsix
+[x] RED: the driver must refuse a alpine-x64 archive packaged as linux-x64 (2433.1585ms)
+[i] targets.json exists after run: true
+[i] SHA256SUMS.txt exists after run: true
+[i] targets.json row: target=linux-x64 file=mythologiq-failsafe-6.0.13-linux-x64.vsix sha256=582da67e28bcebfb0ebf53e3c411a894d55a4bab720ef36ddb2eb34366e007a7
+[i] row sha256 equals the alpine-x64 archive: true
+[i] SHA256SUMS line: 582da67e28bcebfb0ebf53e3c411a894d55a4bab720ef36ddb2eb34366e007a7  mythologiq-failsafe-6.0.13-linux-x64.vsix
+[x] RED: the validator must refuse a package whose packaged package.json drops the source's better-sqlite3 (782.7528ms)
+[i] validate-vsix exit 0: [PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries | [PASS] VSIX validated: <tmp>\fs-502-repro-NuoD96\probe.vsix
+[x] RED: the validator must refuse a manifest whose first TargetPlatform is not the Identity's (746.6266ms)
+[i] validate-vsix exit 0: [PASS] Native SQLite binary matches target linux-x64 | [PASS] VSIX validated: <tmp>\fs-502-repro-uqkdIH\probe.vsix
+[x] RED: the driver must not admit a stale namesake left by an earlier run (2599.1556ms)
+[i] targets.json exists after run: true
+[i] SHA256SUMS.txt exists after run: true
+[i] tests 6
+[i] suites 0
+[i] pass 1
+[i] fail 5
+[i] cancelled 0
+[i] skipped 0
+[i] todo 0
+[i] duration_ms 11301.9629
+
+[x] failing tests:
+
+test at .failsafe\governance\evidence\issue-502\repro-502-target-binding.cjs:157:3
+[x] RED: the driver must refuse a win32-arm64 archive packaged as win32-x64 (2341.9336ms)
+  AssertionError [ERR_ASSERTION]: driver admitted the win32-arm64 archive under win32-x64 and wrote both manifests
+      at TestContext.<anonymous> (<repo>\.failsafe\governance\evidence\issue-502\repro-502-target-binding.cjs:171:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at .failsafe\governance\evidence\issue-502\repro-502-target-binding.cjs:157:3
+[x] RED: the driver must refuse a alpine-x64 archive packaged as linux-x64 (2433.1585ms)
+  AssertionError [ERR_ASSERTION]: driver admitted the alpine-x64 archive under linux-x64 and wrote both manifests
+      at TestContext.<anonymous> (<repo>\.failsafe\governance\evidence\issue-502\repro-502-target-binding.cjs:171:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at .failsafe\governance\evidence\issue-502\repro-502-target-binding.cjs:178:1
+[x] RED: the validator must refuse a package whose packaged package.json drops the source's better-sqlite3 (782.7528ms)
+  AssertionError [ERR_ASSERTION]: a linux-x64 package with no SQLite declaration and no native binary validated
+      at TestContext.<anonymous> (<repo>\.failsafe\governance\evidence\issue-502\repro-502-target-binding.cjs:183:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at .failsafe\governance\evidence\issue-502\repro-502-target-binding.cjs:187:1
+[x] RED: the validator must refuse a manifest whose first TargetPlatform is not the Identity's (746.6266ms)
+  AssertionError [ERR_ASSERTION]: validator took linux-x64 from a Property while <Identity> declares win32-x64
+      at TestContext.<anonymous> (<repo>\.failsafe\governance\evidence\issue-502\repro-502-target-binding.cjs:194:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at .failsafe\governance\evidence\issue-502\repro-502-target-binding.cjs:198:1
+[x] RED: the driver must not admit a stale namesake left by an earlier run (2599.1556ms)
+  AssertionError [ERR_ASSERTION]: packager wrote nothing for win32-x64, yet the earlier file was validated and checksummed
+      at TestContext.<anonymous> (<repo>\.failsafe\governance\evidence\issue-502\repro-502-target-binding.cjs:208:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+=== 3. Edited harness (LD9) in a scratch worktree at 9c70ad92 (harness file copied in; module absent at HEAD and in the tree)
+$ node --test .failsafe/governance/evidence/issue-502/repro-502-target-binding.cjs
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-MnCJpx\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-MnCJpx\dist-vsix\mythologiq-failsafe-6.0.13-win32-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-MnCJpx\dist-vsix\mythologiq-failsafe-6.0.13-linux-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-MnCJpx\dist-vsix\mythologiq-failsafe-6.0.13-linux-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-MnCJpx\dist-vsix\mythologiq-failsafe-6.0.13-alpine-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-MnCJpx\dist-vsix\mythologiq-failsafe-6.0.13-alpine-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-MnCJpx\dist-vsix\mythologiq-failsafe-6.0.13-darwin-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-MnCJpx\dist-vsix\mythologiq-failsafe-6.0.13-darwin-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-2zXuGQ\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-2zXuGQ\dist-vsix\mythologiq-failsafe-6.0.13-win32-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-2zXuGQ\dist-vsix\mythologiq-failsafe-6.0.13-linux-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-2zXuGQ\dist-vsix\mythologiq-failsafe-6.0.13-linux-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-2zXuGQ\dist-vsix\mythologiq-failsafe-6.0.13-alpine-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-2zXuGQ\dist-vsix\mythologiq-failsafe-6.0.13-alpine-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-2zXuGQ\dist-vsix\mythologiq-failsafe-6.0.13-darwin-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-2zXuGQ\dist-vsix\mythologiq-failsafe-6.0.13-darwin-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-VZrmF8\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-VZrmF8\dist-vsix\mythologiq-failsafe-6.0.13-win32-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-VZrmF8\dist-vsix\mythologiq-failsafe-6.0.13-linux-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-VZrmF8\dist-vsix\mythologiq-failsafe-6.0.13-linux-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-VZrmF8\dist-vsix\mythologiq-failsafe-6.0.13-alpine-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-VZrmF8\dist-vsix\mythologiq-failsafe-6.0.13-alpine-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-VZrmF8\dist-vsix\mythologiq-failsafe-6.0.13-darwin-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-VZrmF8\dist-vsix\mythologiq-failsafe-6.0.13-darwin-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-npb47i\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-npb47i\dist-vsix\mythologiq-failsafe-6.0.13-win32-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-npb47i\dist-vsix\mythologiq-failsafe-6.0.13-linux-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-npb47i\dist-vsix\mythologiq-failsafe-6.0.13-linux-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-npb47i\dist-vsix\mythologiq-failsafe-6.0.13-alpine-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-npb47i\dist-vsix\mythologiq-failsafe-6.0.13-alpine-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-npb47i\dist-vsix\mythologiq-failsafe-6.0.13-darwin-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-npb47i\dist-vsix\mythologiq-failsafe-6.0.13-darwin-arm64.vsix
+[ok] control: eight matching fixture archives pass the real default validator (6582.8079ms)
+[x] RED: the driver must refuse a win32-arm64 archive packaged as win32-x64 (2847.1953ms)
+[i] targets.json exists after run: true
+[i] SHA256SUMS.txt exists after run: true
+[i] targets.json row: target=win32-x64 file=mythologiq-failsafe-6.0.13-win32-x64.vsix sha256=06ae8c8ac107faee90ef81cd657f60a2bba810750e4b1244abe34119bd8675c0
+[i] row sha256 equals the win32-arm64 archive: true
+[i] SHA256SUMS line: 06ae8c8ac107faee90ef81cd657f60a2bba810750e4b1244abe34119bd8675c0  mythologiq-failsafe-6.0.13-win32-x64.vsix
+[x] RED: the driver must refuse a alpine-x64 archive packaged as linux-x64 (4042.358ms)
+[i] targets.json exists after run: true
+[i] SHA256SUMS.txt exists after run: true
+[i] targets.json row: target=linux-x64 file=mythologiq-failsafe-6.0.13-linux-x64.vsix sha256=582da67e28bcebfb0ebf53e3c411a894d55a4bab720ef36ddb2eb34366e007a7
+[i] row sha256 equals the alpine-x64 archive: true
+[i] SHA256SUMS line: 582da67e28bcebfb0ebf53e3c411a894d55a4bab720ef36ddb2eb34366e007a7  mythologiq-failsafe-6.0.13-linux-x64.vsix
+[x] RED: the validator must refuse a package whose packaged package.json drops the source's better-sqlite3 (1129.648ms)
+[i] validate-vsix exit 0: [PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries | [PASS] VSIX validated: <tmp>\fs-502-repro-FiTQ0N\probe.vsix
+[x] RED: the validator must refuse a manifest whose first TargetPlatform is not the Identity's (2076.3285ms)
+[i] validate-vsix exit 0: [PASS] Native SQLite binary matches target linux-x64 | [PASS] VSIX validated: <tmp>\fs-502-repro-j29dIv\probe.vsix
+[x] RED: the driver must not admit a stale namesake left by an earlier run (5820.0355ms)
+[i] targets.json exists after run: true
+[i] SHA256SUMS.txt exists after run: true
+[i] tests 6
+[i] suites 0
+[i] pass 1
+[i] fail 5
+[i] cancelled 0
+[i] skipped 0
+[i] todo 0
+[i] duration_ms 22605.7684
+
+[x] failing tests:
+
+test at .failsafe\governance\evidence\issue-502\repro-502-target-binding.cjs:157:3
+[x] RED: the driver must refuse a win32-arm64 archive packaged as win32-x64 (2847.1953ms)
+  AssertionError [ERR_ASSERTION]: driver admitted the win32-arm64 archive under win32-x64 and wrote both manifests
+      at TestContext.<anonymous> (<base>\.failsafe\governance\evidence\issue-502\repro-502-target-binding.cjs:171:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at .failsafe\governance\evidence\issue-502\repro-502-target-binding.cjs:157:3
+[x] RED: the driver must refuse a alpine-x64 archive packaged as linux-x64 (4042.358ms)
+  AssertionError [ERR_ASSERTION]: driver admitted the alpine-x64 archive under linux-x64 and wrote both manifests
+      at TestContext.<anonymous> (<base>\.failsafe\governance\evidence\issue-502\repro-502-target-binding.cjs:171:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at .failsafe\governance\evidence\issue-502\repro-502-target-binding.cjs:178:1
+[x] RED: the validator must refuse a package whose packaged package.json drops the source's better-sqlite3 (1129.648ms)
+  AssertionError [ERR_ASSERTION]: a linux-x64 package with no SQLite declaration and no native binary validated
+      at TestContext.<anonymous> (<base>\.failsafe\governance\evidence\issue-502\repro-502-target-binding.cjs:183:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at .failsafe\governance\evidence\issue-502\repro-502-target-binding.cjs:187:1
+[x] RED: the validator must refuse a manifest whose first TargetPlatform is not the Identity's (2076.3285ms)
+  AssertionError [ERR_ASSERTION]: validator took linux-x64 from a Property while <Identity> declares win32-x64
+      at TestContext.<anonymous> (<base>\.failsafe\governance\evidence\issue-502\repro-502-target-binding.cjs:194:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at .failsafe\governance\evidence\issue-502\repro-502-target-binding.cjs:198:1
+[x] RED: the driver must not admit a stale namesake left by an earlier run (5820.0355ms)
+  AssertionError [ERR_ASSERTION]: packager wrote nothing for win32-x64, yet the earlier file was validated and checksummed
+      at TestContext.<anonymous> (<base>\.failsafe\governance\evidence\issue-502\repro-502-target-binding.cjs:208:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
