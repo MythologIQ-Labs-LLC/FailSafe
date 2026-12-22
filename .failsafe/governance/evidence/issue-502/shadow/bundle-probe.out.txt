@@ -1,0 +1,6 @@
+STATUS session1: ledgerAvailable=true genome={"available":true} schema={"currentVersion":"1.2.0","latestVersion":"1.2.0","pendingMigrations":0,"integrityValid":true}
+RESULT session1-with-ref-2: SqliteError: no such table: main.soa_ledger [code SQLITE_ERROR]
+RESULT session1-without-ref: SqliteError: no such table: main.soa_ledger [code SQLITE_ERROR]
+STATUS session2: ledgerAvailable=true genome={"available":true} schema={"currentVersion":"1.2.0","latestVersion":"1.2.0","pendingMigrations":0,"integrityValid":true}
+RESULT session2-with-ref-3: SqliteError: no such table: main.soa_ledger [code SQLITE_ERROR]
+RESULT session2-without-ref: SqliteError: no such table: main.soa_ledger [code SQLITE_ERROR]

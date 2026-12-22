@@ -1,0 +1,58 @@
+{
+  "phase": "substantiate",
+  "session_id": "2026-12-22T0026-e7c5e0",
+  "ts": "2026-12-22T01:59:58Z",
+  "verdict": "PASS",
+  "merkle_seal": "961f68fa46367bce91f8dbdceab1e19b3b8802c60bbadd8601788a0d583fc02b",
+  "content_hash": "7893c1faabafe4fc223af0c2488862c303ca91bed3089ce8f38c74b2668dc65e",
+  "previous_hash": "5d2965689918547bb14e4f46628d7d80651f7dc1d6c02e5cead1c0bcdb09f803",
+  "ledger_entry": 1156,
+  "entry_id": "2a5835450faf",
+  "reality_check": {
+    "missing": [],
+    "matches": 10,
+    "unplanned": [
+      "main d06c666b merge 345ba640 (plan non_goal; declared deviation; clean merge, no content beyond main)"
+    ]
+  },
+  "intent_lock_state": "verified",
+  "boundary_scope": "structural",
+  "skill_corpus": {
+    "scope": "auto",
+    "drift_count": 0
+  },
+  "report_path": ".failsafe/governance/evidence/issue-748/SUBSTANTIATE.md",
+  "plan_sha256": "37394f33d5d19d43f44a2f8b75293eb7c901e861726eb8f019340e552d7fd638",
+  "source_revision": "4126686e8fb363705362e4f8fb18f6756822629f",
+  "merged_main": "d06c666b10ce622ed25868aa3f9b84aa025233fc",
+  "candidate": "d16627498f4b2e341c2a37e8c1851c25ce6a74b4",
+  "ssdf_practices": "PS.2.1",
+  "ssdf_source": "tools/governance/ssdf_governance_emit.py; equals frozen compute_tags('governance') over 37 files",
+  "test_summary": {
+    "test_node": "1610 tests, 1598 pass, 0 fail, 12 skipped",
+    "actionlint": "1.7.12 exit 0 on the seven files and all 11 workflows",
+    "pro_retirement": "4/4",
+    "host": "Windows 11; Node v24.19.0; npm 11.17.0; Python 3.11.9"
+  },
+  "open_admission_conditions": [
+    "exact-head CI at the pushed records head (D4)",
+    "PR head unchanged and push-identity approval rule at merge",
+    "owner merge GO"
+  ],
+  "version_bump": "not applicable (governance)",
+  "tag": "none",
+  "sealed": true,
+  "human_oversight_authorization": {
+    "path": ".failsafe/governance/evidence/issue-748/OWNER-OVERRIDE-AUTHORIZATION-8.md",
+    "sha256": "0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855"
+  },
+  "human_oversight_note": "override authorized by the repository owner under owner authorization 8 for the #748 independent audit and seal gates only; no human reviewed this gate; the verdict is the independent AI Judge's; the override does not set aside technical findings, VETOs, tests or evidence; not the #739 pass/veto labelling",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "override",
+    "ts": "2026-12-22T01:59:58Z"
+  }
+}

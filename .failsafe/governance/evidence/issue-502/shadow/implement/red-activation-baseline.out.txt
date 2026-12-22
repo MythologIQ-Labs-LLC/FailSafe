@@ -1,0 +1,15 @@
+- Resolving version...
+✔ Validated version: 1.122.1
+- Found at https://update.code.visualstudio.com/1.122.1/win32-x64-archive/stable?released=true
+✔ Found at https://update.code.visualstudio.com/1.122.1/win32-x64-archive/stable?released=true
+- Downloading (242.87 MB)
+✔ Downloaded VS Code into <worktree>\FailSafe\extension\.vscode-test\vscode-win32-x64-archive-1.122.1
+(node:49940) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[main 2026-12-22T01:20:19.659Z] checkInnoSetupMutex: vscode-updating is held, waiting up to 30s for setup to finish...
+[main 2026-12-22T01:20:51.031Z] checkInnoSetupMutex: vscode-updating still held after 31371ms, giving up
+[main 2026-12-22T01:20:51.033Z] Error: Code is currently being updated. Please wait for the update to complete before launching.
+    at file:///<worktree>/FailSafe/extension/.vscode-test/vscode-win32-x64-archive-1.122.1/8761a5560c/resources/app/out/main.js:560:48759
+    at async Eb.startup (file:///<worktree>/FailSafe/extension/.vscode-test/vscode-win32-x64-archive-1.122.1/8761a5560c/resources/app/out/main.js:560:48161)
+Exit code:   1

@@ -1,0 +1,65 @@
+
+> mythologiq-failsafe@6.0.13 pretest
+> npm run build:package
+
+
+> mythologiq-failsafe@6.0.13 build:package
+> npm run compile && npm run bundle && npm run package:voice-pack
+
+
+> mythologiq-failsafe@6.0.13 compile
+> tsc -p ./ && node ./scripts/copy-ui-js.cjs
+
+copy-ui-js: mirrored 130 .js file(s) src/ → out/
+copy-ui-js: emitted browser-ESM education/lessons.js → out/education-browser/
+copy-ui-js: emitted browser-ESM education/lessonTriggers.js → out/education-browser/
+
+> mythologiq-failsafe@6.0.13 bundle
+> node ./scripts/bundle.cjs
+
+
+  dist\extension\main.js  5.7mb
+
+Done in 2478ms
+bundle: owner-approved Voice Pack publisher pin unavailable; installs fail closed
+  Sanitized bundle: replaced new Function patterns for socket.dev compliance
+bundle: emitted browser-ESM education/lessons.js → dist/education-browser/
+bundle: emitted browser-ESM education/lessonTriggers.js → dist/education-browser/
+
+  dist\acp-proxy.js  1.2mb
+
+Done in 469ms
+bundle: emitted self-contained ACP enforce-proxy → dist/acp-proxy.js
+  Bundled 0 skill(s), skipped 0, 0 error(s)
+
+> mythologiq-failsafe@6.0.13 package:voice-pack
+> node ./scripts/package-voice-pack.cjs
+
+[package-voice-pack] wrote <worktree>\FailSafe\extension\dist\failsafe-voice-pack-6.0.13.tar.gz
+[package-voice-pack] files: 6
+
+> mythologiq-failsafe@6.0.13 test
+> vscode-test --extensionDevelopmentPath . --extensionTestsPath ./out/test/suite/index .
+
+- Resolving version...
+✔ Validated version: 1.122.1
+✔ Found existing install in <worktree>\FailSafe\extension\.vscode-test\vscode-win32-x64-archive-1.122.1
+(node:46392) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[main 2026-12-22T01:30:12.959Z] checkInnoSetupMutex: vscode-updating is held, waiting up to 30s for setup to finish...
+[main 2026-12-22T01:30:44.367Z] checkInnoSetupMutex: vscode-updating still held after 31406ms, giving up
+[main 2026-12-22T01:30:44.369Z] Error: Code is currently being updated. Please wait for the update to complete before launching.
+    at file:///<worktree>/FailSafe/extension/.vscode-test/vscode-win32-x64-archive-1.122.1/8761a5560c/resources/app/out/main.js:560:48759
+    at async Eb.startup (file:///<worktree>/FailSafe/extension/.vscode-test/vscode-win32-x64-archive-1.122.1/8761a5560c/resources/app/out/main.js:560:48161)
+Exit code:   1
+- Resolving version...
+✔ Validated version: 1.122.1
+✔ Found existing install in <worktree>\FailSafe\extension\.vscode-test\vscode-win32-x64-archive-1.122.1
+
+[main 2026-12-22T01:30:55.118Z] checkInnoSetupMutex: vscode-updating is held, waiting up to 30s for setup to finish...
+[main 2026-12-22T01:31:26.795Z] checkInnoSetupMutex: vscode-updating still held after 31675ms, giving up
+[main 2026-12-22T01:31:26.797Z] Error: Code is currently being updated. Please wait for the update to complete before launching.
+    at file:///<worktree>/FailSafe/extension/.vscode-test/vscode-win32-x64-archive-1.122.1/8761a5560c/resources/app/out/main.js:560:48759
+    at async Eb.startup (file:///<worktree>/FailSafe/extension/.vscode-test/vscode-win32-x64-archive-1.122.1/8761a5560c/resources/app/out/main.js:560:48161)
+Exit code:   1

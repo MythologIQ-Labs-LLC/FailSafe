@@ -1,0 +1,101 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-22T0013-6a76de",
+  "ts": "2026-12-22T00:36:09Z",
+  "plan_path": ".failsafe/governance/plans/plan-502-shadow-genome-ledger-ref.md",
+  "phases": [
+    "Red tests first",
+    "Correction",
+    "Production activation and records"
+  ],
+  "open_questions": [
+    "Q1 Merge order with other lanes (disclosed, non-blocking)",
+    "Q2 Persona policy for system verdicts (disclosed, non-blocking)",
+    "Q3 Null return after a logged error (disclosed, non-blocking)",
+    "Q4 Older down steps (disclosed, non-blocking)",
+    "Q5 LOG action text in stub mode (disclosed, non-blocking)"
+  ],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "hotfix",
+  "originating_remediation": "FailSafe #502 unit B: ShadowGenomeManager.archiveFailure always throws SqliteError no such table: main.soa_ledger (cross-database foreign key)",
+  "boundaries": {
+    "limitations": [
+      "the ledger reference is checked once, at archive time, against the SOA ledger file through the already injected `LedgerManager`",
+      "the two files share no transaction, so a later ledger rotation (`startNewLedger`, which moves rows into a retired file) can leave a stored `ledger_ref` that no longer resolves in the live ledger, exactly as a reference into a retired ledger behaves today for every other consumer",
+      "legacy non-null `ledger_ref` values already in a 1.2.0 table are copied by the 1.3.0 rebuild without validation (in practice none exist, because every production insert has failed since 1.0.0 with foreign keys on)",
+      "a downgraded FailSafe that knows only schema 1.2.0 reports the 1.3.0 database as `unsupported-schema` (the existing #414 behaviour) and does not open it",
+      "`SchemaVersionManager.rollback('1.2.0')` restores the 1.2.0 columns, `CHECK` constraints, defaults, indexes, rows and sequence, and the restored table differs from a 1.2.0 install only by the missing `soa_ledger` foreign key, so a 1.2.0 runtime opens it (0 pending, integrity valid) and can insert, and the defect does not return",
+      "while the ledger runs in stub mode, Sentinel failure archives are written without a ledger reference (there is no ledger entry to reference), and an ESCALATE verdict's `sourceLedgerEntryId` is undefined rather than 0",
+      "two hosts creating a brand-new `shadow_genome.db` at the same moment can still get `SQLITE_BUSY` at `PRAGMA journal_mode = WAL`, before any migration, which the existing initialization catch reports as `initialization-error` for that session, unchanged from baseline (an existing file is already in WAL mode and is not affected)",
+      "the extension-host activation test runs the bundled `dist/extension/main.js` in the pinned VS Code host on this Windows host only, and other platforms are covered by the owner's native qualification workflow",
+      "no archive path reachable from the activated extension carries a persona-valid DID (LD8), so the activation test proves the migrated schema and the separate files, `bundle-probe.cjs` proves the bundled archive path, and the Node-host tests prove write, close, reopen and read"
+    ],
+    "non_goals": [
+      "changing the persona or DID policy (Q2)",
+      "changing `LedgerManager`, `LedgerWriter`, the ledger schema or ledger rotation",
+      "making `QorLogicManager.archiveFailedVerdict` stop returning null after logging an error (pre-existing, Q3)",
+      "fixing the 1.1.0 and 1.2.0 `down` steps that rebuild with `CREATE TABLE AS` and drop constraints (pre-existing, rollback-only, Q4)",
+      "the `VerdictEngine` LOG action text \"Logged to ledger entry #0\" in stub mode (pre-existing, Q5)",
+      "the brand-new-file `journal_mode` race (pre-existing, outside the migration)",
+      "replacing placeholder checksums of 1.0.0-1.2.0",
+      "wiring `RetentionPolicy.executeRetentionMaintenance` into activation",
+      "packaging, target binding or anything in unit A"
+    ],
+    "exclusions": [
+      "disabling `PRAGMA foreign_keys` anywhere (globally or per connection)",
+      "creating any `soa_ledger` table, view or stub in `shadow_genome.db`",
+      "`ATTACH`ing the ledger database",
+      "mapping a ledger id of 0 to NULL inside `ShadowGenomeManager`",
+      "swallowing, downgrading or retrying the archive error",
+      "any change under `.github/workflows/`",
+      "version bump, tag, CHANGELOG stamp, publication configuration or credential change",
+      "any new dependency"
+    ]
+  },
+  "feature_inventory_touches": [
+    {
+      "entry_id": "FX329",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/qorelogic/ShadowGenomeLedgerRef.test.ts",
+      "test_descriptor": "added alongside `qorelogic/ShadowGenomeManager.test.ts`: archiveFailure persists with and without a real ledger reference and across close and reopen, refuses unknown, unverifiable and invalid references, with no soa_ledger stub"
+    },
+    {
+      "entry_id": "FX405",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/qorelogic/ShadowGenomeVerdictPath.test.ts",
+      "test_descriptor": "added alongside `qorelogic/ShadowGenomeManager.test.ts`: a Sentinel failure verdict is archived through the real VerdictEngine with a live ledger reference, and without one when the ledger is in stub mode"
+    },
+    {
+      "entry_id": "FX331",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/qorelogic/ShadowGenomeMigration130.test.ts",
+      "test_descriptor": "added alongside `qorelogic/SchemaVersionManager.test.ts`: migration 1.3.0 removes the cross-database foreign key, preserves data, rolls back on failure, is idempotent and safe against a stale second connection, and rollback to 1.2.0 succeeds"
+    }
+  ],
+  "ci_commands": [
+    "`npm --prefix FailSafe/extension ci` - install pinned dependencies in the worktree",
+    "`cd FailSafe/extension && npx tsc -p ./` - compile sources and tests",
+    "`cd FailSafe/extension && npx mocha --ui tdd out/test/qorelogic/ShadowGenomeLedgerRef.test.js out/test/qorelogic/ShadowGenomeMigration130.test.js out/test/qorelogic/ShadowGenomeVerdictPath.test.js out/test/qorelogic/ShadowGenomeManager.test.js out/test/qorelogic/SchemaVersionManager.test.js out/test/qorelogic/ShadowRetentionPolicy.test.js out/test/sentinel/Engines.test.js` - focused Node-host regression",
+    "`cd FailSafe/extension && npm run bundle && node ../../.failsafe/governance/evidence/issue-502/shadow/bundle-probe.cjs` - bundled-form archive across two sessions",
+    "`npm --prefix FailSafe/extension test` - full vscode-test run, both configurations, including the extension-host activation test",
+    "`npm --prefix FailSafe/extension run lint` - ESLint over src",
+    "`npm --prefix FailSafe/extension run test:node` - repository node guard suites",
+    "`npm --prefix FailSafe/extension run test:runner-coverage` - every test file is claimed by a runner",
+    "`node .failsafe/governance/evidence/issue-736/razor736.cjs FailSafe/extension <changed src files>` - Section 4 measurement (LD7)",
+    "`qor-logic governance-health --profile skill-entry` - governance artifacts healthy"
+  ],
+  "iteration": 2,
+  "source_revision": "708e2ef854a49d24aefec3bc8264caac8f85f194",
+  "plan_sha256": "387ae223e247fc49da110f81bee24ec4291f8f9b7213d7b9127d33106aafa85e",
+  "provenance_note": "fresh cycle on main 9c70ad92 (main now 0b33a832, glob-only change, no cited file differs); iteration 2 answers VETO #1154",
+  "supersedes_plan_sha256": "1f0c8e77a5b50df5006cd083561bc538af0d5d324cd7532d4c48ac73084a93cc",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-22T00:36:09Z"
+  }
+}

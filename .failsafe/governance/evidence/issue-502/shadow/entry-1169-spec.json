@@ -1,0 +1,16 @@
+{
+ "number": 1169,
+ "title": "IMPLEMENT (merge of main 12666aee) - plan-502-shadow-genome-ledger-ref (iteration 3); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-22T03:15:59Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-22T0013-6a76de`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-502-shadow-genome-ledger-ref.md` (iteration 3, sha256 88239e1b3d7a2373599469748754753a9a3738ea10ca1eba5166b6d5ed080271; GATE TRIBUNAL PASS #1166, formerly branch-local #1158; plan Q1, seal admission condition A2)",
+  "Merge": "3d1a2fbdc748d6458afb1180412e3ce47915e48e (first parent 703c69d0; main 12666aee1b56a3500bb7e522634a91546420b132 = new pinned base)",
+  "Report": "`.failsafe/governance/evidence/issue-502/shadow/IMPLEMENTATION-merge.md` (Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-22T0013-6a76de/implement-iter2.json` (singleton implement.json is identical; ai_provenance implement / claude; human_oversight absent; gate script `implement-merge-gate.py`)"
+ },
+ "body": "IMPLEMENT record for the merge of main 12666aee (#753, #502 unit A, sealed on main at #1160) into the #502 unit B branch, per plan Q1 and seal admission condition A2. Merge 3d1a2fbd keeps 703c69d0 as first parent. Of the eight overlapping governance files, seven conflicted and FEATURE_INDEX merged without an id collision; no source, test, workflow or package file conflicted, and the merge brings exactly main's 11 FailSafe changes. Ledger re-chained by the #699 precedent: main's META_LEDGER and SHADOW_GENOME are byte prefixes with unit A's #1153-#1160 and Failure Entries #421-#422 unchanged; this branch's entries #1153-#1160 are now #1161-#1168 from main's #1160 seal, and its Failure Entries #421-#422 are now #423-#424 (LEDGER-RECHAIN.md, rechain502b.py). PROCESS_SHADOW_GENOME keeps main's line, then the branch's. AUDIT_REPORT.md and the session pointer hold this cycle's values. Unit B source, tests and plan are byte-identical to 703c69d0. Intent lock re-captured at 3d1a2fbd (plan and audit hashes unchanged), committed in fcb80e80, VERIFIED. Re-runs on the merged tree (Node 24.19.0, npm 11.17.0): npm ci 0, tsc 0, focused regression 85 passing 0 failing, Phase 1 17 passing, lint 0 errors 148 warnings, bundle-probe 4 of 4 at schema 1.3.0, test:node 1627 tests 1615 pass 0 fail 12 skipped, runner coverage PASS 809 files; verify-ledger post-anchor clean, ledger-fork rc 0, governance-health 8/8, verdict_reconcile 0, citation-parity rc 0. npm test not completed: VS Code updater mutex held on the host; no process touched. Owner-reported and not verified here: hosted run 50955330661 on 703c69d0 passed both #502 Shadow Genome activation tests, and Quinn verified archive write and restart persistence against the historical failing fixture. A1, A3 and A4 stay open; #502 stays open. Human oversight absent: no human reviewed this implementation; it authorizes no merge or release. The seal #1168 does not carry over. Next: independent /qor-substantiate with a new pre-seal head and pinned base 12666aee. Not a seal, push or merge."
+}

@@ -1,0 +1,16 @@
+{
+ "number": 1154,
+ "title": "GATE TRIBUNAL - plan-502-shadow-genome-ledger-ref (iteration 1) VETO",
+ "fields": {
+  "Timestamp": "2026-12-22T00:25:54Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-22T0013-6a76de`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO (specification-drift, test-failure, coverage-gap)",
+  "Target": "`.failsafe/governance/plans/plan-502-shadow-genome-ledger-ref.md` (iteration 1, sha256 1f0c8e77a5b50df5006cd083561bc538af0d5d324cd7532d4c48ac73084a93cc)",
+  "Report": "`.failsafe/governance/evidence/issue-502/shadow/AUDIT-PLAN-iter1.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-22T0013-6a76de/audit-iter1.json` (singleton audit.json is identical; ai_provenance audit / claude / override under owner authorization 7, `.failsafe/governance/evidence/issue-502/shadow/OWNER-OVERRIDE-AUTHORIZATION-7.md` sha256 41705dbd99c38ff5dde0ffb712b613d2bf91601b9f444a9a311a264f6ea93819; no human reviewed this gate)"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL (Option B; audit_risk_score option_b_required true, high-citation-surface) of plan-502 unit B iteration 1 at branch head 0001d125 on protected main 9c70ad92, by an AI Judge that authored none of the research, plan, red test or probes. Reproduced: the uncommitted red test (byte-identical to the evidence copy) after npx tsc -p ./ gives 1 passing, 3 failing, each SqliteError no such table: main.soa_ledger from Database.prepare in ShadowGenomeManager.archiveFailure. All 24 plan citations hold at 9c70ad92; razor counts 724/566/375 confirmed. Probes: the LD2 up rebuild works with foreign keys on (empty and populated, seq and next id kept, FK gone, Proxy fault injection rolls back). VETO grounds, all plan text: V1 the 1.3.0 down rebuild recreates REFERENCES soa_ledger and its INSERT fails with foreign keys on whatever the rows (PRAGMA foreign_keys is a no-op inside the transaction), so the rollback limitation and rollback test are false and D4 is unattainable, and the existing FX331 rollback-to-0.0.0 test masks it; V2 LedgerManager.appendEntry returns a stub entry with id 0 and VerdictEngine.ts:313 assigns it, so LD3's refusal of 0 as invalid refuses every archive in ledger stub mode, a producer LD6 does not enumerate and no test covers; V3 LD4 makes a concurrent first initialization (stale pending, SQLITE_BUSY_SNAPSHOT or duplicate schema_version, reproduced) a session-long initialization-error on a healthy file, undisclosed. Rulings: Razor exceptions E1-E3 legitimate under the #736 native precedent (named, caused, bounded), owner authority not required; Q2 correctly out of scope, but the next iteration must enumerate host-reachable archive paths as evidence. Lints: governance-health 8/8 OK; plan_iteration_status_lint rc 0; plan_grep_lint 21 truth-checked, 0 warnings; other Step 0.6 lints clean or repository-wide advisory. Human oversight: override recorded under owner authorization 7 for this gate only; no human reviewed it; the verdict is the Judge's and is unchanged by the override. Shadow Genome Failure Entry #421. Next: /qor-plan iteration 2. No source edit, push or merge."
+}
