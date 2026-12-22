@@ -1,0 +1,61 @@
+-- index idx_schema_version_applied
+CREATE INDEX idx_schema_version_applied ON schema_version(applied_at);
+-- index idx_shadow_agent
+CREATE INDEX idx_shadow_agent ON shadow_genome(agent_did);
+-- index idx_shadow_created
+CREATE INDEX idx_shadow_created ON shadow_genome(created_at);
+-- index idx_shadow_did_hash
+CREATE INDEX idx_shadow_did_hash ON shadow_genome(did_hash);
+-- index idx_shadow_failure_mode
+CREATE INDEX idx_shadow_failure_mode ON shadow_genome(failure_mode);
+-- index idx_shadow_status
+CREATE INDEX idx_shadow_status ON shadow_genome(remediation_status);
+-- table schema_version
+CREATE TABLE schema_version (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    version TEXT NOT NULL UNIQUE,
+    applied_at TEXT NOT NULL DEFAULT (datetime('now')),
+    checksum TEXT NOT NULL,
+    description TEXT NOT NULL
+);
+-- table shadow_genome
+CREATE TABLE shadow_genome (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT,
+    ledger_ref INTEGER,
+    agent_did TEXT NOT NULL,
+    input_vector TEXT NOT NULL,
+    decision_rationale TEXT,
+    environment_context TEXT,
+    failure_mode TEXT NOT NULL CHECK (failure_mode IN (
+        'HALLUCINATION',
+        'INJECTION_VULNERABILITY',
+        'LOGIC_ERROR',
+        'SPEC_VIOLATION',
+        'HIGH_COMPLEXITY',
+        'SECRET_EXPOSURE',
+        'PII_LEAK',
+        'DEPENDENCY_CONFLICT',
+        'TRUST_VIOLATION',
+        'OTHER'
+    )),
+    causal_vector TEXT,
+    negative_constraint TEXT,
+    remediation_status TEXT NOT NULL DEFAULT 'UNRESOLVED' CHECK (remediation_status IN (
+        'UNRESOLVED',
+        'IN_PROGRESS',
+        'RESOLVED',
+        'WONT_FIX',
+        'SUPERSEDED'
+    )),
+    remediation_notes TEXT,
+    resolved_at TEXT,
+    resolved_by TEXT, did_hash TEXT, signature TEXT, signature_timestamp TEXT, created_by TEXT, updated_by TEXT,
+    
+    FOREIGN KEY (ledger_ref) REFERENCES soa_ledger(id)
+);
+-- table sqlite_sequence
+CREATE TABLE sqlite_sequence(name,seq);
+-- schema_version [{"version":"1.0.0","checksum":"a1b2c3d4e5f6"},{"version":"1.1.0","checksum":"b2c3d4e5f6a1"},{"version":"1.2.0","checksum":"c3d4e5f6a1b2"}]
+-- foreign_key_list(shadow_genome) [{"id":0,"seq":0,"table":"soa_ledger","from":"ledger_ref","to":"id","on_update":"NO ACTION","on_delete":"NO ACTION","match":"NONE"}]

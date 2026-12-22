@@ -1,0 +1,71 @@
+
+
+  ShadowGenome ledger reference (FailSafe#502 unit B)
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Shadow Genome: Applied 3 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+Shadow Genome: Schema status - Version: 1.2.0, Latest: 1.2.0, Pending: 0, Integrity: valid
+    ✔ both managers are available and use separate database files
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Shadow Genome: Applied 3 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+Shadow Genome: Schema status - Version: 1.2.0, Latest: 1.2.0, Pending: 0, Integrity: valid
+    1) archiveFailure without a ledger reference persists a row
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Shadow Genome: Applied 3 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+Shadow Genome: Schema status - Version: 1.2.0, Latest: 1.2.0, Pending: 0, Integrity: valid
+    2) archiveFailure with a real ledger reference persists the reference
+Shadow Genome: Fresh installation detected
+Migration applied: 1.0.0 - Initial schema - base shadow_genome table
+Migration applied: 1.1.0 - Add security fields (did_hash, signature, signature_timestamp)
+Migration applied: 1.2.0 - Add audit trail columns (created_by, updated_by)
+Shadow Genome: Applied 3 migration(s)
+  - 1.0.0: up
+  - 1.1.0: up
+  - 1.2.0: up
+Shadow Genome: Schema status - Version: 1.2.0, Latest: 1.2.0, Pending: 0, Integrity: valid
+    3) write, close, reopen, write again and read both rows from the file
+
+
+  1 passing (134ms)
+  3 failing
+
+  1) ShadowGenome ledger reference (FailSafe#502 unit B)
+       archiveFailure without a ledger reference persists a row:
+     SqliteError: no such table: main.soa_ledger
+      at Database.prepare (node_modules\better-sqlite3\lib\methods\wrappers.js:5:21)
+      at ShadowGenomeManager.archiveFailure (out\qorelogic\shadow\ShadowGenomeManager.js:228:30)
+      at Context.<anonymous> (out\test\qorelogic\ShadowGenomeLedgerRef.test.js:110:36)
+
+  2) ShadowGenome ledger reference (FailSafe#502 unit B)
+       archiveFailure with a real ledger reference persists the reference:
+     SqliteError: no such table: main.soa_ledger
+      at Database.prepare (node_modules\better-sqlite3\lib\methods\wrappers.js:5:21)
+      at ShadowGenomeManager.archiveFailure (out\qorelogic\shadow\ShadowGenomeManager.js:228:30)
+      at Context.<anonymous> (out\test\qorelogic\ShadowGenomeLedgerRef.test.js:117:36)
+
+  3) ShadowGenome ledger reference (FailSafe#502 unit B)
+       write, close, reopen, write again and read both rows from the file:
+     SqliteError: no such table: main.soa_ledger
+      at Database.prepare (node_modules\better-sqlite3\lib\methods\wrappers.js:5:21)
+      at ShadowGenomeManager.archiveFailure (out\qorelogic\shadow\ShadowGenomeManager.js:228:30)
+      at Context.<anonymous> (out\test\qorelogic\ShadowGenomeLedgerRef.test.js:125:38)
+
+
+
