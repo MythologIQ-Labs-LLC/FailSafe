@@ -1,97 +1,112 @@
-# AUDIT REPORT - plan-695-glob-bundled-minimatch, iteration 1
+# AUDIT REPORT - plan-695-glob-bundled-minimatch, iteration 2
 
-**Date**: 2026-12-22T17:45:00Z
+**Date**: 2026-12-22T17:56:33Z
 **Phase**: GATE (native /qor-audit, frozen qor-logic 0.176.1)
-**Target**: `.failsafe/governance/plans/plan-695-glob-bundled-minimatch.md` (iteration 1, sha256 `f02267682646654586c4121dc1b8dc528fa35a54009be847d5a95c936afa7bee`, verified)
-**Session**: `2026-12-22T1444-1f6723` (plan gate `plan-iter1.json`)
-**Branch / head**: `fix/695-glob-bundled-minimatch` at `6bc2561a` (isolated worktree `failsafe-695-glob`), base protected main `ca910543`; `origin/main` is now `63bbd5cf` (#756 merged)
+**Target**: `.failsafe/governance/plans/plan-695-glob-bundled-minimatch.md` (iteration 2, sha256 `3657bb424a981e02c0c3d9edc215dc74cd39c6b4ae9972f4ed805aca201eab0d`, verified)
+**Session**: `2026-12-22T1444-1f6723` (plan gate `plan-iter2.json`)
+**Branch / head**: `fix/695-glob-bundled-minimatch` at `ab7effb1` (isolated worktree `failsafe-695-glob`; FailSafe/ identical to main `ca910543`); `origin/main` is `63bbd5cf` (`git ls-remote`, re-checked)
 **Risk Grade**: L3
-**Judge**: fresh-context independent AI Judge (Claude). The Judge did not write this plan. No human reviewed this audit.
-**Human oversight**: `override` under owner authorization 13 (`.failsafe/governance/evidence/issue-695/glob/OWNER-OVERRIDE-AUTHORIZATION-13.md`, source sha256 `94ae39ea...7a4` verified). Override means no human reviewed this gate. It does not change any technical finding or this VETO.
+**Judge**: fresh-context independent AI Judge (Claude). The Judge did not write this plan and did not perform the iteration 1 audit. No human reviewed this audit.
+**Human oversight**: `override` under owner authorization 13 (`.failsafe/governance/evidence/issue-695/glob/OWNER-OVERRIDE-AUTHORIZATION-13.md`, recorded file sha256 `caa8a4d6...cdf`; source `<TEMP>/OWNER-AUTHORIZATION-13.md` sha256 `94ae39ea1113ce98fc551700b83df034f98830a2b66b483a460cfaf920c527a4`, re-verified). Override means that no human reviewed this gate. The verdict below is purely technical; a VETO would have stood regardless of the override.
+**Host**: Windows 11 Pro, Node v24.19.0, npm 11.17.0, esbuild 0.28.1, gh 2.101.0, qor-logic 0.176.1. Paths: `<WT>` = the worktree, `<TEMP>` = the session scratch directory.
 
-## Verdict: VETO
+## Verdict: PASS
 
-Three grounds: V1 `coverage-gap` (the advisory guard that replaces `npm audit` leaves out the globally published advisories that cover the inlined copy, including the HIGH GHSA-cf2h that the shipped minimatch 11.0.5 is inside) and V2 `specification-drift` (Q1, Q2 and the Phase 2 gate still offer a cooling exception and treat oversight as open, after owner authorization 13 settled both) and V3 `coverage-gap` (LD5 keeps the shipped-bundle assertion out of the test suite on a premise that the repository's own `bundleDeps.test.cjs` contradicts, so CI never re-checks the shipped bundle). The technical direction is sound. glob 15.0.7, the census, the lock command and the claim boundary all reproduce.
+All three iteration 1 grounds are closed, and every load-bearing claim reproduced when the Judge re-ran it. V1: the ADVISORIES table is the full union of the global database and the maintainer repositories for every inlined package. Its range math agrees with `semver` on all 474 published versions, with 0 mismatches. V2: the plan has no cooling-exception path, and Phase 2 is fixed at 2026-12-31T17:46:32Z. V3: the shipped-bundle assertions are `node:test` cases that `test:node` discovers and that CI runs after `npm test` builds the bundle. Nothing is claimed remediated before the Phase 3 built-bundle verification. Three non-material citation observations are listed below. They are not grounds.
 
 ## Step 0 / preflight
 
 | Check | Result |
 |---|---|
-| Plan sha256 | `f0226768...7bee`, equal to the recorded value and to ledger #1171's Content Hash |
-| Ledger #1171 | `chain_hash(f0226768..., 2093c484...8fc3)` = `fa9693664d3d504f21d1f7008153eaca9005c5cbe34502929a1223d102fba774`, matching the recorded value; #1171 is the tail |
-| `qor-logic verify-ledger --post-anchor --boundary 382` | post-anchor clean (pre-anchor residuals #235, #236, #340, #382 disclosed) |
+| Plan sha256 | `3657bb42...ab0d`, equal to the recorded value and to ledger #1173's Content Hash |
+| Ledger #1173 | tail entry; Previous `8e1c45d1...` (#1172), Chain `432b670c089df9aecb251f63eaf97df9b879abe2551d93ed40dcb6ab1db9665f` |
+| `qor-logic verify-ledger --ledger docs/META_LEDGER.md --post-anchor --boundary 382` | post-anchor clean (pre-anchor residuals #232-#236, #340, #382 disclosed) |
 | `governance_health --profile skill-entry` | 8/8 OK |
-| Plan gate | `.qor/gates/2026-12-22T1444-1f6723/plan-iter1.json` present (singleton `plan.json`) |
-| `plan_iteration_status_lint`, `plan_test_lint`, `plan_feature_tdd_lint`, `plan_enumeration_lint`, `plan_text_consistency_lint` | no findings |
+| `plan_iteration_status_lint`, `plan_test_lint`, `plan_feature_tdd_lint`, `plan_enumeration_lint`, `plan_text_consistency_lint --check` | rc 0, no findings |
 | `plan_grep_lint` | 1 citation truth-checked, rc 0 |
-| Owner authorization 13 | source sha256 `94ae39ea1113ce98fc551700b83df034f98830a2b66b483a460cfaf920c527a4` verified; recorded as `OWNER-OVERRIDE-AUTHORIZATION-13.md` |
-| Worktree | clean at `6bc2561a` before this audit; no earlier audit entry, gate or report for this plan exists |
-| `npm run test:node` (after `npm ci --ignore-scripts` and `npm run compile`, no `dist/`) | 1627 tests, 1612 pass, 3 fail, 12 skipped. The 3 failures are all `bundleDeps.test.cjs` ("no bundle at .../dist/extension/main.js: run npm run bundle first"; one also needs the voice-pack copy). They come from this host having no bundle, not from the plan (no source change). After `npm run bundle`, `node --test src/test/scripts/bundleDeps.test.cjs` passes 3 of 3. They are evidence for V3 |
+| Owner authorizations | 12 source sha256 `e1766174...0be8` and 13 source sha256 `94ae39ea...7a4` both re-verified |
+| Worktree | clean at `ab7effb1` before this audit |
 
-## Reproduction (independent, Windows 11, Node v24.19.0, npm 11.17.0, gh 2.101.0)
+## Reproduction (independent)
 
-1. **Registry publish times** (`npm view <pkg> time`): glob 14.0.6 2026-11-12T12:02:26Z; 15.0.6 2026-12-17T17:34:28Z; **15.0.7 2026-12-17T17:46:31.444Z**; 15.0.8 2026-12-17T23:23:28Z; minimatch 11.0.5 2026-11-05; 11.0.10 2026-11-30; 11.0.14 2026-12-17T17:22:48Z; **11.0.15 2026-12-17T17:42:49.107Z**; 11.0.16 22:59:20Z; @isaacs/nonrecursive-glob-match 1.1.4 2026-12-17T17:37:26Z; brace-expansion 5.1.2 2026-11-30, 5.1.6 2026-12-17T09:29:18Z; path-scurry 4.1.2 2026-12-13T21:19:29Z. All match Q1. glob 15.0.7 declares `minimatch ^11.0.15`, `path-scurry ^4.1.2`, engines `node: 20 || >=22`; minimatch 11.0.15 the same engines.
-2. **Pinned bytes** (`npm pack`): glob 15.0.7 `dist/esm/index.min.js` sha256 `e3493811...b3a8` and `dist/commonjs/index.min.js` `2a860ac1...6305` equal LD3; glob 14.0.6 esm `a5989630...0ee4` equals F1/LD5.
-3. **Census**: the plan's `inline-census.cjs`, run on freshly packed tarballs, gives glob 14.0.6 (esm and commonjs): minimatch EQUAL ["11.0.5"], nonrecursive 1.1.0, brace-expansion 5.0.12, balanced-match 4.0.4, path-scurry 3.0.0, plus lru-cache and minipass. glob 15.0.7: minimatch EQUAL ["11.0.14","11.0.15","11.0.16"], nonrecursive 1.1.4, brace-expansion 5.1.2, balanced-match 4.0.4, path-scurry 4.1.2; path-scurry is inlined from `src/index.ts`, so 15.0.7 carries no lru-cache or minipass. F2 holds.
-4. **Bundling path**: `scripts/bundle.cjs` lines 99-108 bundle `src/extension/main.ts` with esbuild, `format: "cjs"`, `platform: "node"`, `target: "node20"`, externals `vscode` and `better-sqlite3` only. glob is imported with `import`, so esbuild resolves the `exports["."].import` condition, `./dist/esm/index.min.js` (glob 15.0.7 `exports`). The Judge rebuilt the bundle in the worktree at `6bc2561a`, which has no `FailSafe/` change from `ca910543` (`npm ci --ignore-scripts`, `npm run compile`, `npm run bundle`, rc 0). `dist/extension/main.js` sha256 `5fc773b2eba0b8dab4ec99ad2302fd2a520f35b130d24a5f9ee52885e3c9d511`; exactly one `// node_modules/glob/dist/esm/index.min.js` marker (line 90174); no minimatch, path-scurry, brace-expansion, balanced-match, @isaacs, minipass or lru-cache marker. `dist/acp-proxy.js` sha256 `af22740bfb757f264d1e1b41b68cd8d28429c8250adf70ae79f91a6aa45f7e30` has no glob marker. The installed `node_modules/glob/dist/esm/index.min.js` is `a5989630...0ee4` (packed 14.0.6). F1 reproduces byte for byte: the shipped code today is glob 14.0.6's inlined minimatch 11.0.5. The F8 head-prototype bundle (`937983f2`) was not rebuilt by the Judge; Phase 3 must re-establish it (LD7).
-5. **Lock command (LD2)**: run on copies of `ca910543` and of `origin/main 63bbd5cf` files. rc 0 for both; `package.json` changes only line 884 to `"glob": "^15.0.7"`; `lockdiff.cjs` reports exactly 8 entries on both (minimatch 11.0.5 -> 11.0.15 on ca910543, 11.0.10 -> 11.0.15 on 63bbd5cf). F6 and the Q3 prediction hold.
-6. **Advisories** (`gh api repos/<owner>/<repo>/security-advisories`, `gh api advisories/<id>`), full repository lists:
-   - minimatch: x3pc >= 11.0.8 < 11.0.14; 49wm >= 11.0.3 <= 11.0.11; 2mvf >= 11.0.6 <= 11.0.10 (these three return 404 globally); **3924** >= 11.0.6 <= 11.0.9 (global, low); **cf2h** >= 11.0.0 <= 11.0.6 (global, **high**); **c859** >= 7.4.0 <= 11.0.7 (global, medium); **hqmv** >= 11.0.3 <= 11.0.7 (global, medium); **g3hv** global >= 7.0.0 < 11.0.1 (medium; the repository record's range field reads only "10.2.6"); plus 10.x and older (23c5, 7r86, 3ppc).
-   - glob: ph72 >= 10.4.0 <= 15.0.4; c2rc 14.0.0-< 14.0.9 and 15.0.0-< 15.0.3; hp5p 14.0.6-< 14.0.8 and 15.0.0-< 15.0.1; **c6wh** >= 14.0.0 < 14.0.6 (global); **qxr8** >= 13.0.5 <= 14.0.5 (global); **3g3m** 9.0.0-14.0.1; **5j98** 10.2.0-< 10.5.0, 11.0.x.
-   - brace-expansion: 6jwq (< 5.0.13, 404 globally) and eight older records (q2hr < 5.0.12, qhr7 < 5.0.11, 6j4f < 5.0.10, rgw5 < 5.0.9, mh99 <= 5.0.7, 3jxr < 5.0.7, jxxr 5.0.0-< 5.0.6, f886 5.0.0-< 5.0.5).
-   - path-scurry: 86h8 <= 3.0.1. @isaacs/nonrecursive-glob-match: 5r2g < 1.1.4. lru-cache and minipass repositories: none.
-   - Result: the glob 15.0.7 census versions (minimatch 11.0.14-11.0.16, brace-expansion 5.1.2, nonrecursive 1.1.4, path-scurry 4.1.2, glob 15.0.7) are outside **every** listed range. The shipped glob 14.0.6 copy, minimatch 11.0.5, is inside 49wm, **cf2h (high)**, c859 and hqmv. It is not inside g3hv (global range < 11.0.1), so the coordinator brief's "exposed to GHSA-g3hv-75wg-m249" did not reproduce.
+1. **Advisories, global database**: `gh api -X GET advisories -f ecosystem=npm -f affects=<pkg> -f per_page=100 --paginate` for glob, minimatch, @isaacs/nonrecursive-glob-match, brace-expansion, balanced-match, path-scurry, lru-cache and minipass. The results equal `advisories-iter2-output.txt` record for record: glob 4 records; minimatch 10; brace-expansion 10; none for the other five. The Judge also queried `@isaacs/brace-expansion`, which has one record, GHSA-7h2j (<= 5.0.0), and `@isaacs/balanced-match`, which has none. Neither package is inlined by glob 14.0.6 or 15.0.7: every `node_modules` source in the four source maps resolves to `brace-expansion` and `balanced-match` (see item 4), so GHSA-7h2j does not apply.
+2. **Advisories, repositories**: `gh api repos/<repo>/security-advisories?per_page=100 --paginate` for isaacs/node-glob (7), isaacs/minimatch (11), isaacs/nonrecursive-glob-match (1), juliangruber/brace-expansion (9), isaacs/path-scurry (1), juliangruber/balanced-match, isaacs/node-lru-cache and isaacs/minipass (0 each). `npm view <pkg> repository.url` confirms the mapping. The results are identical to the evidence. All nine repository-only ids return 404 from `gh api advisories/<id>`.
+3. **Range math**: the plan's prototype table (`tools/advisory-ranges.cjs`, 33 rows) was compared with an independent `semver.satisfies` evaluation of the raw global ranges together with the hand-transcribed repository ranges, for every published non-prerelease version of glob, minimatch, brace-expansion, path-scurry and @isaacs/nonrecursive-glob-match (474 versions). The id sets are equal (no missing or extra advisory) and there are **0 mismatches**. Specific results:
+   - **g3hv boundary**: the global range is `>= 7.0.0, < 11.0.1`, and the repository field reads only `10.2.6`. Version 11.0.0 maps to exactly {g3hv, cf2h, c859} and 11.0.1 to exactly {cf2h, c859}, so 11.0.5 is outside g3hv.
+   - **cf2h severity**: high in the global database and medium in the repository. The table carries high.
+   - **Shipped and target versions**: minimatch 11.0.5 maps to exactly {cf2h, c859, hqmv, 49wm}, and 11.0.10 to {2mvf, 49wm, x3pc}. glob 14.0.6 maps to {ph72, c2rc, hp5p} and brace-expansion 5.0.12 to {6jwq}. brace-expansion 5.1.6, glob 15.0.7 and minimatch 11.0.15 map to none.
+   - The G6 probes are therefore correct as written.
+4. **Registry and pins**: the publish time of glob 15.0.7 is `2026-12-17T17:46:31.444Z`, and glob 15.0.7 declares `minimatch ^11.0.15`, `path-scurry ^4.1.2` and engines `20 || >=22`. Its `exports["."].import.default` is `./dist/esm/index.min.js`, which B1 relies on. Freshly packed tarballs give sha256 `e3493811...b3a8` for 15.0.7 esm, `2a860ac1...6305` for 15.0.7 commonjs and `a5989630...0ee4` for 14.0.6 esm, matching LD3 and F1.
+5. **Census**: the Judge packed every 11.x minimatch, 5.x brace-expansion, 3.x/4.x path-scurry, every nonrecursive-glob-match and 4.x balanced-match release, 67 tarballs in all, each into its own directory. Running `tools/inline-census.cjs` on them gives:
+   - **glob 14.0.6**, esm and commonjs: minimatch EQUAL ["11.0.5"], nonrecursive ["1.1.0"], brace-expansion ["5.0.12"], path-scurry ["3.0.0"], plus lru-cache and minipass.
+   - **glob 15.0.7**, esm and commonjs: minimatch EQUAL ["11.0.14","11.0.15","11.0.16"], nonrecursive ["1.1.4"], brace-expansion ["5.1.2"], path-scurry ["4.1.2"], and no lru-cache or minipass.
+   - Every inlined source sits under `node_modules/<pkg>/src/`, and there are no non-`src` node_modules sources, so G4's prefix rule captures the whole inlined set.
+6. **Cooling arithmetic**: `Math.floor((t - 2026-12-17T17:46:31.444Z) / 86400000)` evaluates as follows.
 
-## Cooling determination (Judge ruling)
+   | Time | Age (days) | Effect |
+   |---|---|---|
+   | 2026-12-24T17:46:31Z | 6 | |
+   | 2026-12-24T17:46:32Z | 7 | R-7 met |
+   | 2026-12-31T17:46:31Z | 13 | |
+   | 2026-12-31T17:46:32Z | 14 | R-14 `clean` |
 
-Two repository rules apply to this change, because it changes a direct production dependency across a major version (`"glob": "^14.0.6"` -> `"^15.0.7"`):
-
-- **R-7**: `docs/security/SUPPLY_CHAIN_BASELINE.md` line 25, "New direct dependencies (and major bumps) should age >= 7 days on the registry before adoption". glob@15.0.7 is eligible at **2026-12-24T17:46:31Z**.
-- **R-14**: the shipped dependency-admission lint, `DEFAULT_THRESHOLD_DAYS = 14` (`dependency-admission-core.ts` line 172), `status = 'clean'` only when `floor(age days) >= 14` (lines 156-158). It covers this change: `concreteVersion("^15.0.7")` gives `15.0.7` (caret accepted, lines 61-69), and `diffDeps` emits the bump. It auto-runs on every new SESSION SEAL (`substrate-command.ts` lines 108-136). On 2026-12-24 it reports `within-cooling-window` for glob@15.0.7 (age 7), and its only remedy other than waiting is a `**Dependency admission override**` ledger line (`DependencyAdmissionLintModule.ts` lines 207-212), which is a cooling exception.
-
-The #756 precedent (main ledger, ws 8.23.4) relied on R-14 being inapplicable to a lockfile-only change. Here R-14 applies. Owner authorization 13 forbids any cooling exception, so this change can only satisfy R-14 by waiting. **Eligible: 2026-12-31T17:46:31Z** (14 days after glob 15.0.7's publish at 2026-12-17T17:46:31.444Z; `floor` reaches 14 at that instant). The December 24 target is not available. Every other admitted package was published earlier than glob 15.0.7 (minimatch 11.0.15 at 17:42:49Z the same day; R-7 2026-12-24T17:42:49Z, R-14 2026-12-31T17:42:49Z) and is eligible first. minimatch is a transitive, lockfile-only change, so R-14 does not lint it and R-7 does not strictly name it. Its own dates still fall before glob's, so glob's date governs.
+   The cited source lines hold: `dependency-admission-core.ts` line 61 `concreteVersion` (the caret form is accepted), line 101 `diffDeps`, line 156 `Math.floor`, line 172 `DEFAULT_THRESHOLD_DAYS = 14`; `DependencyAdmissionLintModule.ts` line 211 (the override remedy); `substrate-command.ts` lines 134-135 (the seal auto-hook); `SUPPLY_CHAIN_BASELINE.md` line 25 (>= 7 days). The plan's 17:46:32Z is the first whole second at which the lint is `clean`. Iteration 1's 17:46:31Z is 0.444 s early at whole-second precision. The plan's date is the conservative one.
+7. **Bundle path and CI order**:
+   - `bundle.cjs` line 100 is the entry `src/extension/main.ts`, built as esbuild `cjs`/`node20` with externals `vscode` and `better-sqlite3`.
+   - `pr-full-test.yml` runs on `pull_request` to `main` (ubuntu-24.04). Line 48 runs `npm run test:all`.
+   - `package.json` line 833 defines `test:all` as `... && npm test && npm run test:node && ...`. `pretest` (line 828) runs `build:package` (line 823: `compile && bundle && package:voice-pack`), and `test:node` (line 848) is `run-node-tests.cjs`, which runs every `src/test/**/*.test.cjs`.
+   - `test-file-discovery.cjs` line 30 maps `.test.cjs` to `test:node`.
+   - The Judge rebuilt the bundle at `ab7effb1` with `npm run bundle` (rc 0). `dist/extension/main.js` is sha256 `5fc773b2eba0b8dab4ec99ad2302fd2a520f35b130d24a5f9ee52885e3c9d511` and `dist/acp-proxy.js` is `af22740b...7e30`, byte-identical to F1.
+   - A B1-B4 prototype run on this build gives: B1 PASS (exactly one glob marker, `node_modules/glob/dist/esm/index.min.js`, equal to the `exports` path), B2 PASS (no separate minimatch, path-scurry, brace-expansion, balanced-match, nonrecursive, minipass or lru-cache marker at any depth), B3 PASS (no glob in acp-proxy), and B4 FAIL as planned (installed 14.0.6 `a5989630` has no row). This matches the plan's red and green split.
+8. **Phase 2 lock delta against origin/main 63bbd5cf**:
+   - Running LD2 on copies of `63bbd5cf`'s `package.json` and `package-lock.json` (npm 11.17.0) gives rc 0. `package.json` changes only at line 884 (`"glob": "^15.0.7"`).
+   - `lockdiff.cjs` reports exactly the 8 Q3 entries: root, nonrecursive 1.1.0 -> 1.1.4, glob 14.0.6 -> 15.0.7, minimatch 11.0.10 -> 11.0.15, nested brace-expansion 5.0.12 -> 5.1.6, minipass -> dev, path-scurry 3.0.0 -> 4.1.2, and nested lru-cache removed.
+   - ws stays 8.23.4. `npm audit --package-lock-only --omit=dev` is 0 before and after.
+   - `git diff ca910543 63bbd5cf -- FailSafe/` touches only `package-lock.json`, so no test arriving with the Q3 merge pins glob or minimatch.
+9. **G5 simulation**: `affectedBy` was applied to every non-dev lock entry whose name is in QUERIED.
+   - On `63bbd5cf` the red set is exactly the plan's list: glob -> ph72, c2rc, hp5p; minimatch 11.0.10 -> 2mvf, 49wm, x3pc; nonrecursive 1.1.0 -> 5r2g; nested brace-expansion 5.0.12 -> 6jwq; path-scurry 3.0.0 -> 86h8.
+   - On the Q3 lock, every production entry maps to none. There are no `devOptional` or `optional` entries for these names.
+   - `dependencyFloor.test.cjs` has no glob or minimatch floor.
 
 ## Findings
 
-### V1 coverage-gap: the advisory guard leaves out the global advisories that cover the inlined copy
+### V1 (iteration 1) closed: advisory coverage
 
-LD3 and LD4 build `VERIFIED_GLOB` and `ADVISORIES` because `npm audit` cannot see inlined code (F7). LD4 and Q5 limit `ADVISORIES` to "the nine maintainer advisories", selected because they are absent from the global database. That criterion is wrong. `npm audit` reads the lockfile, so it cannot see any advisory, global or maintainer-only, against the copy that glob inlines into `dist/extension/main.js`. Reproduced: on #756 (now main 63bbd5cf) the lock holds minimatch 11.0.10, which is outside cf2h, c859 and hqmv, so `npm audit --omit=dev` is 0. The bundle still ships 11.0.5, which is inside **GHSA-cf2h (high)**, GHSA-c859 and GHSA-hqmv. None of these is in the plan's table.
+LD4 now states a selection rule that covers both sources, every severity and every major line, for glob and for each package inlined by the shipped glob or by any VERIFIED_GLOB row. The table equals the live union (items 1-3). `originating_remediation`, F3, F7, Q5 and D1 name the 10 records that cover the shipped code, including GHSA-cf2h (high) and the global c859 and hqmv. G6(c) probes global advisories with exact result sets, and G6(b) forces any newly inlined package into QUERIED.
 
-Consequences:
-- G5 and G6 cannot reject a future `VERIFIED_GLOB` row whose census records, for example, minimatch 11.0.7 (inside c859 and hqmv) or 11.0.6 (inside cf2h). G6's stated purpose ("a future row cannot record an affected version") is true only for the nine.
-- The plan's exposure record (title, D1, `originating_remediation`, F3's parenthetical "reviewed") names the shipped exposure as maintainer-only advisories, and leaves out the one high-severity advisory that covers the shipped code. LD7 requires that records be accurate.
+### V2 (iteration 1) closed: cooling
 
-The selected target is not affected. glob 15.0.7's census is outside every range listed in Reproduction 6.
+Q1 and Q2 are recorded as DECIDED by authorization 13. R-14 is named as binding, and Phase 2 is gated on 2026-12-31T17:46:32Z with "there is no override path". The plan writes no `**Dependency admission override**` line for any package; the exclusions, Q1, the Phase 2 preconditions and D3 all say so. At the seal, the lint must report glob@15.0.7 `clean`. A search of the plan for `override`, `exception`, `waive`, `unless` and `December 24` finds no admission path other than waiting. December 24 appears only as the owner's quoted target, which Q1 rules unavailable.
 
-### V2 specification-drift: Q1, Q2 and the Phase 2 gate contradict owner authorization 13
+### V3 (iteration 1) closed: shipped bundle in CI
 
-Q1 offers option (b), an owner-authorized admission override for glob@15.0.7. The Phase 2 gate still accepts "or an owner-authorized admission override for glob@15.0.7 exists in the ledger". Owner authorization 13 says "No cooling exception", so that path is no longer admissible. Q1 also leaves the choice between R-7 and R-14 to the owner. The owner returned it as "the applicable cooling requirements", so the plan itself must name the binding rule and date. Q2 still reads OWNER DECISION, but authorization 13 grants `override` for the audit and seal gates of this cycle. The plan therefore gates Phase 2 on an exception path the owner has excluded and records two settled decisions as open.
+LD5 moves B1-B4 into `globBundle.test.cjs`, a `bundleDeps.test.cjs`-style test that fails rather than skips when `dist/` is missing. F9's corrected premise reproduces (item 7).
 
-### V3 coverage-gap: the shipped-bundle assertion is kept out of CI on a false premise
+### Tests invoke real behaviour and fail when they should
 
-LD5 says "`test:node` does not build `dist/`, so the bundle assertion is a separate evidence tool" and runs it once, in Phase 3. The repository already asserts shipped-bundle contents inside the suite: `FailSafe/extension/src/test/scripts/bundleDeps.test.cjs` (C2 T5, last changed `3ba3373b`) reads `dist/extension/main.js`, collects its `// node_modules/...` markers, and states "A missing bundle fails, it does not skip" and "CI's pretest builds it". In CI, `pr-full-test.yml` runs `npm run test:all` (package.json line 833: `... && npm test && npm run test:node && ...`). `npm test`'s `pretest` runs `build:package` (`compile && bundle && package:voice-pack`, lines 823 and 828), so the bundle exists when `test:node` runs. The Judge's own `test:node` run (above) shows the suite does reach that file.
+- G1-G5 read the real manifest, lock, installed package and source maps.
+- G3 hashes the installed minified bundles, and B4 ties the bundled marker to a hash-pinned installed file, which CI builds in the same job.
+- G5 and G6 run the real range function over real lock data and over probe rows with exact sets.
+- The predicted red and green states reproduce for G5 (item 9) and for B1-B4 (item 7). G1-G4 are red on main by construction, since 14.0.6 has no row and `^14.0.6` is below the floor.
+- No assertion merely checks that something exists.
 
-As planned, nothing in CI checks the claim LD7 and D1 depend on: exactly one glob section in `main.js`, no separately bundled minimatch, path-scurry, brace-expansion, nonrecursive-glob-match, lru-cache or minipass copy, and no glob in `acp-proxy.js`. G2/G3 pin only `node_modules/glob` and its nested folder. They do not catch a different production dependency that later brings its own minimatch 11.0.5 into the bundle, or a hoisting change that makes esbuild resolve another glob copy. The one-time Phase 3 run cannot see these regressions after the seal.
+### Claim boundary
 
-### Confirmations (not grounds)
+LD7, D1-D4 and the boundaries claim nothing remediated until Phase 3 has rebuilt the bundle on the exact head and G1-G6 and B1-B4 pass there, and they never claim it for a released or published copy. The word "remediated" appears only in negations (lines 12, 18, 52) and in the `originating_remediation` field name.
 
-- The claim boundary holds. LD7 and D1-D4 claim nothing remediated until Phase 3 has rebuilt the bundle on the exact head and `bundle-inline-check.cjs` passes. No released or published copy is claimed to change. The owner's "Verify the actual shipped minimatch dependency and advisory resolution" is met by Phase 3 as written.
-- Tests exercise real behaviour (subject to V3). G3 hashes the installed minified bundles; G4 parses the installed source maps; G5/G6 run the range function on real lock data and on a vulnerable probe row. `bundle-inline-check.cjs` inspects the real built `main.js` and `acp-proxy.js`. FX344 and `glob-parity.cjs` run the real `globSync` calls. G1 and G2 are manifest and lock checks, appropriate for a dependency gate. No assertion only checks that something exists.
-- Section 4 Razor: the new test is bounded to under 150 lines and the bundle check to under 80, functions <= 40 lines, nesting <= 3. `scripts/bundle.cjs` (300 lines) is excluded and unchanged. Existing evidence tools are 16-71 lines. No ternary chains are specified.
-- No hallucinated dependency: glob 15.0.7, minimatch 11.0.15, path-scurry 4.1.2, nonrecursive-glob-match 1.1.4, brace-expansion 5.1.6 exist with the cited integrity and dates. No new package is introduced; `overrides` are excluded.
-- Engines and #592: glob 15 drops Node 18 (`18 || 20 || >=22` -> `20 || >=22`); minimatch 11.0.5 already required `20 || >=22`, so no supported runtime is lost. `.nvmrc` 20.18.1, CI `node-version: "22"` (pr-full-test.yml line 35 and 9 other legs), esbuild `target: "node20"`. #592's "supported Node runtime" work stays separately governed (SYSTEM_STATE.md line 185). VS Code ^1.101's embedded Node is reported as unchecked (F5); not a ground.
-- API: the only runtime caller is `ArchitectureEngine` `globSync`. The removed glob 15 APIs are not used (grep). F8 parity and `tsc --noEmit` are reported in the evidence. Phase 2/3 re-run them.
-- Q3 is now live: #756 merged into main as 63bbd5cf. The plan's Q3 procedure (merge main, regenerate the lock with LD2, re-chain) applies. Reproduction 5 confirms the result on 63bbd5cf. This is not a ground, but iteration 2 should state that the branch is active.
-- Q6 (nested brace-expansion 5.1.6, unloaded) and Q7 (re-run the advisory census at implement and seal) are acceptable.
+### Section 4 Razor
 
-## Required actions (iteration 2)
+- Three new files, each bounded under 250 lines (targets about 130 and about 120). Functions are under 40 lines and nesting is 3 or less, with no nested ternaries. `affectedBy` and `bundleMarkers` are pure.
+- `bundle.cjs` (300 lines) is excluded and unchanged.
+- The prototype of the 33-row table and its range function is 94 lines, so the 130-line target is realistic.
+- No hallucinated dependency: every cited package, version, hash and date exists, and no new package or `overrides` entry is introduced.
 
-1. **V1**: Make `ADVISORIES` the complete set for each package in any `VERIFIED_GLOB` row's inlined set and for glob itself. Include every advisory in that package's repository advisory list and every global-database advisory for the package, whatever its global status. State the selection rule and the date in the plan, and re-run it at implement and seal (Q7). At minimum add minimatch cf2h, c859, hqmv, 3924, g3hv (global range); glob c6wh, qxr8, 3g3m, 5j98; and the brace-expansion records whose ranges reach 5.x. Extend the G6 probe to a globally published advisory, for example minimatch 11.0.5 reported inside cf2h, c859, hqmv and 49wm. Correct the exposure statements (title or summary, D1, `originating_remediation`, F3, Q5, F7) to say the shipped 11.0.5 is inside GHSA-49wm, GHSA-cf2h (high), GHSA-c859 and GHSA-hqmv, and that `npm audit` cannot see any advisory against inlined code.
-2. **V2**: Record owner authorization 13 in Q1 and Q2. In Q1, name both rules (R-7, R-14), state that R-14 applies to this direct-dependency change, and fix the earliest Phase 2 time at 2026-12-31T17:46:31Z. Delete option (b) and the override alternative from the Phase 2 gate. State that no `Dependency admission override` line is written for any package in this cycle. In Q2, cite authorization 13 (`override` for the audit and seal gates; no human review; vetoes preserved).
-3. **V3**: Put the shipped-bundle assertions of LD5 into the suite as a `bundleDeps.test.cjs`-style test (a new `*.test.cjs`, or new cases in `bundleDeps.test.cjs` if that stays within the Razor). The test reads `dist/extension/main.js` and `dist/acp-proxy.js`, fails rather than skips when the bundle is missing, and asserts: exactly one `node_modules/glob/dist/esm/index.min.js` marker; no `node_modules/minimatch/`, `path-scurry/`, `brace-expansion/`, `balanced-match/`, `@isaacs/nonrecursive-glob-match/`, `minipass/` or `lru-cache/` marker; no glob marker in `acp-proxy.js`; and the bundled glob section's bytes match the `VERIFIED_GLOB` row, or the installed `index.min.js` matches it. Record red on a main build and green on the head build. `bundle-inline-check.cjs` may remain an evidence wrapper. Correct LD5's premise.
-4. Update Q3 to say that #756 has merged (main 63bbd5cf) and that the merge-and-regenerate branch is the active path before Phase 2.
-5. Then run a fresh-context `/qor-audit` iteration 2.
+### Observations (not grounds; correct at implement)
+
+- O1: the Phase 2 table row for `package-lock.json` cites `d06c666b` as "main 63bbd5cf's file after the Q3 merge". The command result is true at HEAD, but `d06c666b` is the branch's current (ca910543-based) lock commit. `63bbd5cf`'s lock was last changed at `240c9e43` (#756). The expected delta itself is stated correctly against 63bbd5cf in Q3 and LD2.
+- O2: the Phase 3 citation `git log -1 -- docs/META_LEDGER.md -> 8e2836d5` was true when written. It is now `ab7effb1`, the plan commit itself.
+- O3: glob 15.0.7's inlined balanced-match file is byte-equal to 4.0.2, 4.0.3 and 4.0.4, not only to 4.0.4. No advisory exists for balanced-match in either source, so this has no effect. The VERIFIED_GLOB row should record all equal versions, as it does for minimatch 11.0.14-11.0.16, so that G6(a) covers them if an advisory appears later.
 
 ## Disposition
 
-VETO. The Governor amends V1, V2 and V3 (plan iteration 2). Phase 1 (red test) may not start until a PASS. Phase 2 may not start before 2026-12-31T17:46:31Z under any verdict. Shadow Genome failure entry recorded. Nothing implemented, pushed or merged.
+PASS. Phase 1 (red tests: `globVerified.cjs`, `globInlinedMatcher.test.cjs`, `globBundle.test.cjs`) may start. **Phase 2 may not start before 2026-12-31T17:46:32Z** and only after its other preconditions are met: the Q3 merge of main with the re-chain, and fresh LD4 queries with no new advisory covering a census or locked version. There is no cooling exception. Nothing has been implemented, pushed or merged. `package.json` and `package-lock.json` are unchanged.
