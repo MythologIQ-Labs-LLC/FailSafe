@@ -5086,3 +5086,25 @@ The root cause (proper-lockfile 4.1.2 blind stale removal) was right, and the so
 None by the Judge, who may not edit plans. Required: amend the plan for V1-V5, then re-run /qor-audit as iteration 2.
 
 ---
+
+## Failure Entry #422
+
+**Date**: 2026-12-22T18:03:31Z
+**Verdict ID**: GATE TRIBUNAL plan-528-b224-stale-lock-recovery iteration 2 VETO (session 2026-12-22T0233-5953d6; report .failsafe/governance/evidence/issue-528-b224/AUDIT-PLAN-iter2.md; ledger Entry #1156, branch-local; independent re-run under owner authorization 14)
+**Failure Mode**: specification-drift (a mutation-check acceptance criterion whose named kill cannot occur under the plan's own specification)
+
+### What Failed
+Iteration 2 resolved every iteration-1 ground on record, and the claim, reap and release protocol held under an adversarial walk. The VETO ground:
+- Mutation M8 (reapStale uses statSync in place of lstatSync on the lock directory) is specified to fail U14 because "the outside file is removed". LD5 re-checks the directory identity with readIdentity, which refuses links, before every unlink and before rmdir. So the M8 mutant returns ELOCKED and removes nothing (probe). U14 fails only on its return-code assertion, and D4's requirement that every M fail the named test at the named assertion cannot be met for M8 (V1).
+
+### Why It Failed
+- Defense in depth was added (an identity re-check that also refuses links), but the mutation that was meant to show the value of one layer was not re-derived against the other layer.
+
+### Pattern to Avoid
+- When a mutation check names the assertion that kills it, trace the mutant through every remaining guard on the path, not only the guard it removes.
+- When two layers defend against the same hazard, either mutate both or name the assertion that the remaining layer still lets fail.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V1, then re-run /qor-audit as iteration 3.
+
+---
