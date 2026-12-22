@@ -1,0 +1,16 @@
+{
+ "number": 1192,
+ "title": "IMPLEMENT (merge of main df785c35, round 2, Q4 rerun) - plan-695-ws-8-23-2-lockfile (iteration 3, ws 8.23.4) with minimatch 11.0.10; not sealed",
+ "fields": {
+  "Timestamp": "2026-12-22T15:55:40Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-22T0245-195c06`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-695-ws-8-23-2-lockfile.md` (iteration 3, sha256 fcbf2d848f38a9c01cef49b78196372d47892f1432f595d41e20c9a2e53edbf2), audited PASS #1188 (round-1 #1170, branch-local #1162)",
+  "Merge": "be306431c8f52edd989cb09f7be03037d97adcca (first parent 84ebab54; main df785c35847bd9d5db3cbdd978fb09722068a414 = new pinned base; merge base 12666aee)",
+  "Report": "`.failsafe/governance/evidence/issue-695-ws/IMPLEMENTATION-merge-df785c35.md` (Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-22T0245-195c06/implement-iter3.json` (singleton implement.json is identical; ai_provenance implement / claude / human_oversight absent; no human reviewed it)"
+ },
+ "body": "IMPLEMENT record for the round-2 merge of main df785c35 (#754 #502 unit B at ca910543, then #748) into the #695 ws lane and the plan Q4 rerun, by an AI Specialist subagent; no human reviewed it. Authority: plan Phase 1 step 3 and Q4, and owner authorization 12 (same ledger reconciliation discipline for #756). git merge --no-ff as be306431, no rebase; the pushed seal head 84ebab54 stays an ancestor. Conflicts were the seven governance records only; no FailSafe, .github or package file conflicted, and main did not change package.json or package-lock.json after 12666aee. AUDIT_REPORT.md (dbab8ee4) and .qor/session/current keep the lane bytes; intent lock VERIFIED, not re-captured. Main's META_LEDGER through #1178 and Shadow Genome through #424 are byte prefixes; lane #1161-#1173 re-chained as #1179-#1191 (+18) and Failure Entry #423 as #425 (+2, one Entry citation remapped) (LEDGER-RECHAIN-R2.md, rechain695-r2.py, branch-local-r2/); verify-ledger post-anchor clean. governance-health 8/8; check_prior_artifact valid; verdict_reconcile 0 findings. Diff from main outside governance records: FailSafe/extension/package-lock.json only (minimatch 11.0.5 -> 11.0.10, ws 8.21.0 -> 8.23.4; blob 3393021f; package.json 58dbcd37). Q4 on Node v24.19.0 / npm 11.17.0: npm ci rc 0, lock unchanged, ws@8.23.4 root and deduped; compile rc 0; lint 0 errors 148 warnings; dependencyFloor 7/7; test:node 1627 tests, 1615 pass, 0 fail, 12 skipped; the ten LD10 mocha suites with --exit 85 passing, 0 failing; Playwright websocket-origin 3 and ws-broadcasts 16, 19 passed on cached browsers, nothing installed; npm audit --omit=dev 0; full 21, no ws. Bundle: of 151 dist files only main.js differs from main df785c35, 5fc773b2 -> 4564c3f8; sectiondiff 6 sections, all node_modules/ws/lib. npm test NOT RUN: one attempt, VS Code update mutex held, updater not touched. Owner decision recorded: minimatch 11.0.10 retained provisionally; the shipped minimatch (11.0.5 inlined via glob 14.0.6) is NOT remediated, and the bundled glob/minimatch exposure is tracked separately in the #695 glob lane. The seal #1191 does not carry over. Not sealed, pushed or merged; next: independent /qor-substantiate pinned to main df785c35."
+}

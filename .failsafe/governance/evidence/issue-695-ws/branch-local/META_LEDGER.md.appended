@@ -1,0 +1,225 @@
+
+### Entry #1153: PLAN - plan-minimatch-11-0-10-lockfile (iteration 1)
+
+**Timestamp**: 2026-12-22T01:27:30Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-22T0127-bae2c3`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-minimatch-11-0-10-lockfile.md` (iteration 1, sha256 8b54fe920ae84678cda62aa251e363ee040444bff273a8e6bd1f996a7a4bdeae)
+**Candidate**: branch fix/minimatch-11.0.8-lockfile at 2910872b7359a2895c09e41e99abaa4a5f7faab2 (lock-only minimatch 11.0.5 -> 11.0.8); baseline main d06c666b10ce622ed25868aa3f9b84aa025233fc; owner authorization 8 (sha256 0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855)
+**Evidence**: `.failsafe/governance/evidence/minimatch-11.0.10/PLAN-EVIDENCE.md`
+**Gate**: `.qor/gates/2026-12-22T0127-bae2c3/plan-iter1.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `8b54fe920ae84678cda62aa251e363ee040444bff273a8e6bd1f996a7a4bdeae`
+**Previous Hash**: `ed09dffc5a2678e045fde86b0b3be9f4f0bffa00290c02bcebb03f51ca9f809c`
+**Chain Hash (Merkle seal)**: `6b95ae63844a4b79a51f8e99769173e711b011503046dbaffd7aa384cc0717a1`
+
+**Decision**: PLAN iteration 1 for the bounded minimatch update by the Governor (AI); no human reviewed it. Owner authorization 8 directs minimatch 11.0.10, lockfile-only, no unrelated dependency change and no incompatible override. Main d06c666b locks ten minimatch copies: production node_modules/minimatch 11.0.5 (glob 14.0.6 ^11.0.5); dev 9.0.9 under typescript-estree, test-cli and mocha; dev 10.2.5 under vsce; dev 3.1.5 under five tools. Alerts read with gh api: #193 GHSA-cf2h (high, 11.0.0-11.0.6), #192 GHSA-hqmv (11.0.3-11.0.7), #196 GHSA-c859 (7.4.0-11.0.7), #183 GHSA-g3hv (7.0.0-<11.0.1, dev); GHSA-3924 (low, 11.0.6-11.0.9) covers this branch's 11.0.8. minimatch 11.0.10 (engines 20 || >=22, same dependencies, integrity checked by npm pack) is outside all five, so it clears #193, #192, the production part of #196 and GHSA-3924; the dev 9.x/10.x copies stay because no 9.x or 10.x release is patched and an override across majors is incompatible, so #183 and the dev part of #196 remain. Prototype on Node v24.19.0 / npm 11.17.0: git merge-tree of 2910872b and d06c666b is conflict-free; setmm.cjs rewrites only version, resolved and integrity; the lock differs from main in one entry (lock blob c3deba54); npm install --package-lock-only and npm ci leave it unchanged; npm audit --omit=dev drops the minimatch record (2 -> 1, ws remains). Finding: glob 14.0.6 inlines minimatch 11.0.5 source into the index.min.js the extension bundles, so shipped JavaScript is byte-identical (main.js sha256 2908666c) and its exposure is unchanged; glob 14.0.8 inlines 11.0.10 (owner question Q1, not planned). No floor test added (Q2). Plan: merge main by merge commit, lock 11.0.10, then npm ci, compile, lint, dependency floors, test:node, audit before and after, one host VSIX with validate-vsix and bundle equality. A three-way merge with #750's lock is conflict-free; the second to land re-merges (Q3). plan_iteration_status_lint rc 0; plan_text_consistency_lint rc 0; plan_grep_lint 4 citations rc 0. Next: independent /qor-audit. No implementation, push or merge.
+
+---
+
+### Entry #1154: GATE TRIBUNAL - plan-minimatch-11-0-10-lockfile (iteration 1) PASS
+
+**Timestamp**: 2026-12-22T01:39:35Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-22T0127-bae2c3`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-minimatch-11-0-10-lockfile.md` (iteration 1, sha256 8b54fe920ae84678cda62aa251e363ee040444bff273a8e6bd1f996a7a4bdeae)
+**Report**: `.failsafe/governance/evidence/minimatch-11.0.10/AUDIT-PLAN-iter1.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0127-bae2c3/audit-iter1.json` (singleton audit.json is identical; ai_provenance audit / claude / override under owner authorization 8, `.failsafe/governance/evidence/minimatch-11.0.10/OWNER-OVERRIDE-AUTHORIZATION-8.md` sha256 0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855; no human reviewed this gate)
+
+**Content Hash**: `02c3962d4bbc32ab3d79d34df816a403ee57558f41a38d52143dbc02d813b413`
+**Previous Hash**: `6b95ae63844a4b79a51f8e99769173e711b011503046dbaffd7aa384cc0717a1`
+**Chain Hash (Merkle seal)**: `85d339665cd72d48b42b8fd6adafeebe1d1b9d14653aeb7440b5fb6427f41462`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL of the minimatch 11.0.10 lockfile plan, iteration 1 (plan commit 97a69434 on candidate 2910872b, baseline main d06c666b = origin/main), by an AI Judge that authored none of the reviewed work; no human reviewed it. Reproduced in scratch on Windows 11, Node v24.19.0, npm 11.17.0: alerts #193 GHSA-cf2h, #192 GHSA-hqmv, #196 GHSA-c859, #183 GHSA-g3hv and advisory GHSA-3924 re-read with gh api, ranges and scopes equal to the plan; git merge-tree 2910872b d06c666b clean (lock blob c082614e); setmm.cjs gives lock blob c3deba54, one entry changed in three fields; npm install --package-lock-only leaves it byte-identical under npm 11.17.0 and npm 10.9.4; npm ci installs 11.0.10 with matching integrity (npm pack sha512 equal); no aliased or bundled minimatch copy; npm audit full 22 -> 22 (minimatch record high -> moderate, four dev 9.0.9/10.2.5 nodes, g3hv and c859 only), --omit=dev 2 -> 1 (ws), every other record unchanged. glob 14.0.6 ESM and CJS min bundles inline minimatch 11.0.5 source (glob 14.0.8 inlines 11.0.10); bundle.cjs from main's lock and the prototype lock gives an identical dist tree (main.js 2908666c, acp-proxy.js af22740b), so shipped JavaScript and its exposure are unchanged; the plan states this in boundaries, Q1, Not claimed and P6 and does not claim the shipped extension is fixed. Dev 9.x/10.x copies stay (no patched 9.x/10.x; cross-major override excluded by the owner). Q2 accepted (precedent #751, #752; floors 7/7 on the prototype). #750 head 0b690f67 three-way merge clean (11.0.10 with vsce 10.2.6); #592 and #502 do not touch the lock and keep the Phase 3 commands working. Evidence folder minimatch-11.0.10 is outside the literal Tier 4 issue-<N> pattern, same artifact class, six unregistered precedents; pre-existing index drift, seal-time registration duty, not a violation. Security, Ghost UI, Razor, Dependency, Orphan, Macro and Repository governance passes PASS. Human oversight: override recorded under owner authorization 8 for this item's audit and seal gates only; no human reviewed it; the verdict is the Judge's and authorizes nothing beyond this gate. Q1 (glob 14.0.8 for the shipped code) remains an owner decision. Next: /qor-implement. No push, merge, release or tag.
+
+---
+
+### Entry #1155: GATE TRIBUNAL REISSUE - plan-minimatch-11-0-10-lockfile (iteration 1) PASS, format only
+
+**Timestamp**: 2026-12-22T01:43:41Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-22T0127-bae2c3`
+**Risk Grade**: L2
+**Verdict**: PASS (unchanged from #1154; format-only reissue)
+**Target**: `.failsafe/governance/plans/plan-minimatch-11-0-10-lockfile.md` (iteration 1, sha256 8b54fe920ae84678cda62aa251e363ee040444bff273a8e6bd1f996a7a4bdeae)
+**Report**: `.failsafe/governance/evidence/minimatch-11.0.10/AUDIT-PLAN-iter1-r1.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized); reissues `AUDIT-PLAN-iter1.md` sha256 02c3962d4bbc32ab3d79d34df816a403ee57558f41a38d52143dbc02d813b413 (#1154), kept unchanged
+**Gate**: `.qor/gates/2026-12-22T0127-bae2c3/audit-iter2.json` (the frozen writer's next iteration name; payload reissue_of names audit-iter1.json and plan iteration 1; singleton audit.json is identical; ai_provenance audit / claude / override under owner authorization 8, sha256 0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855; no human reviewed this gate)
+
+**Content Hash**: `6b2c4279607000a00afb828430304838b44dd9c651ac6120d97c370bd3256081`
+**Previous Hash**: `85d339665cd72d48b42b8fd6adafeebe1d1b9d14653aeb7440b5fb6427f41462`
+**Chain Hash (Merkle seal)**: `06d209238dcfd4ba7e8a23425cedeb41f9aa5371573c210980b4a30aac8f018a`
+
+**Decision**: Format-only reissue of the iteration-1 GATE TRIBUNAL report recorded in #1154. The original's Target line puts a comma straight after the closing backtick, and frozen qor-logic 0.176.1 verdict_dialect.TARGET_RE allows only whitespace or end of line there, so verdict_reconcile reported report-unreadable at /qor-implement. The reissue AUDIT-PLAN-iter1-r1.md differs from AUDIT-PLAN-iter1.md in two lines only: the Target line, rewritten to parse with the same path, plan iteration and plan sha256, and an added Reissue line naming the original sha. The verdict (PASS L2), findings, reproduction results and audit date are unchanged, and no new review was performed. The original report, audit-iter1.json and #1154 are kept byte-identical. verdict_reconcile on the reissue against audit-iter2.json with --plan-digest 8b54fe92: 0 findings, rc 0; on the original: report-unreadable, rc 1. The frozen gate writer cannot retarget an existing iteration, so the reissue gate is audit-iter2.json, not audit-iter1-r1.json. Human oversight: override recorded under owner authorization 8 for this item's audit and seal gates only; this is the same authorized gate reissued for format; no human reviewed it; the verdict is the independent AI Judge's and authorizes nothing beyond this gate. Next: /qor-implement. No push, merge, release or tag.
+
+---
+
+### Entry #1156: IMPLEMENT - plan-minimatch-11-0-10-lockfile (iteration 1); not sealed
+
+**Timestamp**: 2026-12-22T01:59:00Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-22T0127-bae2c3`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-minimatch-11-0-10-lockfile.md` (iteration 1, sha256 8b54fe920ae84678cda62aa251e363ee040444bff273a8e6bd1f996a7a4bdeae), audited PASS #1154, reissued #1155
+**Report**: `.failsafe/governance/evidence/minimatch-11.0.10/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0127-bae2c3/implement-iter1.json` (singleton implement.json is identical; ai_provenance implement / claude / human_oversight absent; no human reviewed it)
+
+**Content Hash**: `7071a80b98851a1afa83d2b8084cd28cd277b4f66bb82199935640eb13034a65`
+**Previous Hash**: `06d209238dcfd4ba7e8a23425cedeb41f9aa5371573c210980b4a30aac8f018a`
+**Chain Hash (Merkle seal)**: `0aa3ea5aaeb13b52dcea8ee5d4618ff0067dd8e4e0b87a69f1d2e7621e21538c`
+
+**Decision**: IMPLEMENT for the minimatch 11.0.10 lockfile update after GATE TRIBUNAL PASS #1154 and its format-only reissue #1155. verdict_reconcile 0 findings; intent lock captured at dc37cc28 (plan path passed explicitly; current_phase_plan_path refuses a non-phase branch). Phase 1: origin/main still d06c666b; merge commit 8a883710, no rebase, lock blob c082614e. Phase 2: setmm.cjs gives lock blob c3deba54 (LF sha256 b2a3356d); npm install --package-lock-only leaves it byte-identical; lockdiff from main: one entry, node_modules/minimatch 11.0.5 -> 11.0.10 in version, resolved and integrity; package.json blob 58dbcd37 unchanged, no overrides; commit 63f345e2. Phase 3 on Node v24.19.0 / npm 11.17.0: npm ci rc 0, lock unchanged, glob 14.0.6 -> minimatch 11.0.10, dev copies unchanged; compile rc 0; lint 0 errors 148 warnings; dependencyFloor 7/7; test:node 1610 tests, 1598 pass, 0 fail, 12 skipped (POSIX and symlink rows). npm test (extension host) NOT RUN: VS Code refused to launch with 'Code is currently being updated' while a CodeSetup installer held the update mutex; no host result is claimed. npm audit full 22 (9 high, 13 moderate) -> 22 (8 high, 14 moderate), minimatch record now 4 dev nodes via GHSA-c859 and GHSA-g3hv; --omit=dev 2 -> 1 (ws); every other record unchanged; no GHSA-cf2h, GHSA-hqmv or GHSA-3924. Host VSIX validates; no minimatch entry; all 143 dist files, including main.js 2908666c and acp-proxy.js af22740b, are byte-equal to a bundle built from main d06c666b. The shipped extension is not remediated: glob 14.0.6 inlines minimatch 11.0.5 (Q1, owner decision). Branch name still says 11.0.8 (not renamed). Not sealed, pushed or merged.
+
+---
+
+### Entry #1157: SESSION SEAL - plan-minimatch-11-0-10-lockfile (iteration 1); sealed head 2c8b8a7f
+
+**Timestamp**: 2026-12-22T02:21:00Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-22T0127-bae2c3`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise; npm test unmet locally, admission condition A1)
+**Entry ID**: `a8222163cdf2`
+**Target**: `.failsafe/governance/plans/plan-minimatch-11-0-10-lockfile.md` (iteration 1, sha256 8b54fe920ae84678cda62aa251e363ee040444bff273a8e6bd1f996a7a4bdeae; GATE TRIBUNAL PASS #1154, reissue #1155; IMPLEMENT #1156)
+**Sealed head**: 2c8b8a7f0cbebc14631fd7a3b7e0039f4cf49e46 (pre-seal head; base main d06c666b10ce622ed25868aa3f9b84aa025233fc)
+**Report**: `.failsafe/governance/evidence/minimatch-11.0.10/SUBSTANTIATE.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0127-bae2c3/substantiate.json` (ai_provenance substantiate / claude / override; owner authorization `.failsafe/governance/evidence/minimatch-11.0.10/OWNER-OVERRIDE-AUTHORIZATION-8.md` sha256 0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855; no human reviewed this gate)
+**SSDF Practices**: PS.2.1, RV.2.1
+**Spec Corpus Hash**: none (no spec deltas declared)
+**Feature Inventory**: Total: 823 / verified: 783 / unverified: 0 / n/a: 40 (no touch)
+
+**Content Hash**: `b21e7680ff972b344a320bdc0a326706fb9e10332a340b192324ee108d90c849`
+**Previous Hash**: `0aa3ea5aaeb13b52dcea8ee5d4618ff0067dd8e4e0b87a69f1d2e7621e21538c`
+**Chain Hash (Merkle seal)**: `140ea4df5fb0a9eaa64102c58427b807739dd1c547e7f56c93f2a7bed7598347`
+
+**Decision**: SESSION SEAL of the minimatch 11.0.10 lockfile update by a fresh-context independent AI Judge that authored none of the plan, audit, lock change or implementation records; no human reviewed it. Qualification toolchain: Windows 11 Pro, Node v24.19.0, npm 11.17.0 (npm 10.9.4 for one lock check). Intent lock VERIFIED; the explicit plan path (current_phase_plan_path refuses a non-phase branch) is ACCEPTED because it equals audit.json target and the lock pins the plan and audit bytes. Reproduced: lock blob c3deba54; diff from main d06c666b is only node_modules/minimatch 11.0.5 -> 11.0.10 version, resolved and integrity; package.json blob 58dbcd37 unchanged, no overrides; npm install --package-lock-only byte-identical under npm 11.17.0 and npm 10.9.4; registry integrity equal; npm ci rc 0 installs 11.0.10, dev copies unchanged; compile rc 0; lint 0 errors 148 warnings; dependencyFloor 7/7; test:node 1610 tests, 1596 pass, 2 fail (g4 TSA 8 s signer window and T7 gh probe timeout, host timing; both files pass standalone 14/14 and 9/9; neither loads glob or minimatch), 12 skipped. npm audit --omit=dev 2 -> 1 (ws); full 22 -> 22 with minimatch reduced to 4 dev nodes via GHSA-g3hv and GHSA-c859; every other record identical; GHSA-cf2h, GHSA-hqmv and GHSA-3924 absent after (GHSA-3924 present on the 11.0.8 candidate as a control). Alerts #193, #192, #196, #183 open now; #193 and #192 expected to close after merge, #196 and #183 to stay on dev copies. Host VSIX validates; all 143 dist files byte-equal to a main reference bundle built by the Judge. The shipped extension is NOT remediated: glob 14.0.6 inlines minimatch 11.0.5 source (inlined.cjs EQUAL to 11.0.5 tarball) and never loads the minimatch package (Q1, owner decision). npm test NOT RUN: VS Code updater mutex held by a host installer (PIDs 42456, 40816, not touched). Open admission conditions: A1 hosted Full Test Suite (test:all) pass on the exact head; A2 shipped code unremediated; A3 alert closure observed after merge; A4 Node 22 by CI only, .nvmrc stays 20.18.1 (#592 scope); A5 re-merge and re-seal if another lock change lands first. Disclosed: seal_entry_check rc 1 identically on main's ledger (non-phase plan name), substituted by chain recomputation #1000-#1157 and ledger-fork rc 0; three publication-boundary absolute-local-path findings in hash-bound records of this cycle (plan, IMPLEMENTATION.md, plan snapshot), none added by this seal. Governance class: no version bump, CHANGELOG stamp or tag. Not pushed, merged, released or tagged.
+
+---
+
+### Entry #1158: PLAN - plan-695-ws-8-23-2-lockfile (iteration 1)
+
+**Timestamp**: 2026-12-22T02:45:25Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-22T0245-195c06`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-695-ws-8-23-2-lockfile.md` (iteration 1, sha256 8c123ec0cf642ab710405eec2b234806924e6bfcc0875727a8247b18192d7d79)
+**Candidate**: branch fix/minimatch-11.0.8-lockfile at eec938efe1bbd941adaa8e06f3b73673b48dec2f (sealed minimatch 11.0.10, #1157); baseline main d06c666b10ce622ed25868aa3f9b84aa025233fc; owner authorization 9 (sha256 710221e3c8810dc32c06f8821287fdcf67e7960ba8bb1253d01fe09f0be95437)
+**Evidence**: `.failsafe/governance/evidence/issue-695-ws/PLAN-EVIDENCE.md`
+**Gate**: `.qor/gates/2026-12-22T0245-195c06/plan-iter1.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `8c123ec0cf642ab710405eec2b234806924e6bfcc0875727a8247b18192d7d79`
+**Previous Hash**: `140ea4df5fb0a9eaa64102c58427b807739dd1c547e7f56c93f2a7bed7598347`
+**Chain Hash (Merkle seal)**: `5b9c887e248b1fd55d2b5b9b2a4a0fa9616a5e07991397fc5507ba7c3ad7176d`
+
+**Decision**: PLAN iteration 1 for the ws part of #695 by the Governor (AI); no human reviewed it. Owner authorization 9 section 1 adds ws to the bounded lockfile-only minimatch 11.0.10 update and prefers ws 8.23.2 if compatible, policy-eligible and sufficient for the current advisory. The lock has one ws copy, node_modules/ws 8.21.0, production, required by the root dependencies ^8.21.0 and dev jsdom ^8.18.3; no override. Alert #197 GHSA-37g9 (high, >= 8.0.0 < 8.23.0) is the only ws alert and npm audit record. The ws maintainers also published GHSA-rx28 and GHSA-w7p6 (fixed 8.23.2) and GHSA-8862 and GHSA-25qv (fixed 8.23.4); all four return 404 from the global advisory database. Cooling: SUPPLY_CHAIN_BASELINE documents >= 7 days; the repository admission lint defaults to 14 days. With the repository's own evaluateBumps, 8.23.2 (published 2026-12-09T20:45:29Z) is clean under 7 days now and under 14 days from 2026-12-23T20:45:29.909Z, so Phase 1 is time-gated; 8.23.4 fails both (Q1). ws 8.23.2 satisfies both ranges (engines node >=10.0.0, integrity checked by npm pack). Prototype on Node v24.19.0 / npm 11.17.0: setws.cjs rewrites only version, resolved and integrity; lock blob 10094b32; npm install --package-lock-only leaves it unchanged; one entry differs from the head, two from main; npm ci passes; npm audit --omit=dev 1 -> 0, full 22 -> 21 (ws record only). Finding: esbuild inlines ws into dist/extension/main.js, so unlike minimatch the shipped JavaScript changes (2908666c -> 92d5e682), only in six ws module sections, and gains the GHSA-37g9 fix. Console/WebSocket suites under plain mocha pass 49 of 49 on both locks. #750 lock merge is conflict-free. New records use repository-relative paths; publication_boundary scan_text 0 findings. plan_iteration_status_lint, plan_text_consistency_lint, plan_grep_lint (6 citations), plan_test_lint and plan_feature_tdd_lint rc 0. Next: independent /qor-audit. No lock change, push or merge.
+
+---
+
+### Entry #1159: PLAN - plan-695-ws-8-23-2-lockfile (iteration 2, ws 8.23.4)
+
+**Timestamp**: 2026-12-22T02:57:29Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-22T0245-195c06`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-695-ws-8-23-2-lockfile.md` (iteration 2, sha256 4a95777c426091c2cb1c02be4f757ab44ecc4b081cb1d87a3e63a58f9411f49e; supersedes iteration 1 sha256 8c123ec0cf642ab710405eec2b234806924e6bfcc0875727a8247b18192d7d79, preserved as `.failsafe/governance/evidence/issue-695-ws/plan-iter1.md`)
+**Candidate**: branch fix/minimatch-11.0.8-lockfile at 8f914d9add3fb814d3d5afe066e93dc4a2d7a631 (iteration 1 plan record on sealed minimatch 11.0.10 eec938ef); baseline main d06c666b10ce622ed25868aa3f9b84aa025233fc; owner authorization 10 (sha256 09c8ffa7fc7f2ba13fb4badce8c93be663f857414d61e372308b574d14c8f698)
+**Evidence**: `.failsafe/governance/evidence/issue-695-ws/PLAN-EVIDENCE-iter2.md`
+**Gate**: `.qor/gates/2026-12-22T0245-195c06/plan-iter2.json` (singleton plan.json is identical; supersedes_plan_sha256 8c123ec0; ai_provenance plan / claude; human_oversight absent)
+**Dependency admission override**: ws@8.23.4; upload_age_days=3; justification=owner authorization 10 (sha256 09c8ffa7fc7f2ba13fb4badce8c93be663f857414d61e372308b574d14c8f698) grants a one-time exception to the seven-day cooling period (docs/security/SUPPLY_CHAIN_BASELINE.md line 25) for ws 8.23.4 only; the 14-day threshold (dependency-admission-core.ts line 172) is WARN-only, does not fire on this lock-only change because package.json is unchanged, and was not waived by name; integrity, independent audit, regression and substantiation requirements are unchanged
+
+**Content Hash**: `4a95777c426091c2cb1c02be4f757ab44ecc4b081cb1d87a3e63a58f9411f49e`
+**Previous Hash**: `5b9c887e248b1fd55d2b5b9b2a4a0fa9616a5e07991397fc5507ba7c3ad7176d`
+**Chain Hash (Merkle seal)**: `78f39b99dbab50906a4e7ffc19be8e13bc65c339fc995c07cdbd88743463e0f1`
+
+**Decision**: PLAN iteration 2 for the ws part of #695 by the Governor (AI); no human reviewed it. Owner authorization 10 decides iteration 1's Q1 and Q2: ws 8.23.4 with a one-time exception to the seven-day cooling period, for ws 8.23.4 only, keeping integrity, independent audit, regression and substantiation requirements. ws 8.23.4 was published 2026-12-18T17:26:21Z (3 days old); it is latest; engines node >=10.0.0, no dependencies, the same optional peers; npm pack integrity sha512-fCvBW950...DeDv3DMw== equals the registry; it satisfies ^8.21.0 and jsdom ^8.18.3. Every published websockets/ws advisory ends below 8.23.4, including GHSA-37g9 (alert #197), GHSA-rx28, GHSA-w7p6, GHSA-8862 and GHSA-25qv. Exception scope: the owner named the seven-day rule (SUPPLY_CHAIN_BASELINE.md line 25); the repository's 14-day threshold (dependency-admission-core.ts line 172) is WARN-only and does not fire because package.json does not change; it is not claimed as waived. The override field above uses the repository's convention; parseOverrideEntries reads ws@8.23.4 and evaluateBumps rates the bump override. Prototype on Node v24.19.0 / npm 11.17.0: setws-8.23.4.cjs rewrites only version, resolved and integrity; lock blob 3393021f; npm install --package-lock-only leaves it unchanged; one entry differs from the head, two from main; npm ci passes; npm audit --omit=dev 0 (rc 0), full 22 -> 21 (ws only). Bundle: only dist/extension/main.js changes (6360d781), in six ws sections; against 8.23.2 four ws sections differ including permessage-deflate and receiver. Console/WebSocket suites with --exit: 49 passing, no process left afterwards. The Phase 1 date gate is removed; the stop condition is any new advisory affecting 8.23.4. minimatch re-check: no global advisory covers 11.0.10, but three isaacs/minimatch repository advisories do (GHSA-2mvf, GHSA-49wm low; GHSA-x3pc medium, fixed 11.0.14), not in npm audit; the locked copy does not ship; reconsideration is the owner's decision (Q1). Lints rc 0. Next: independent /qor-audit. No lock change, push or merge.
+
+---
+
+### Entry #1160: GATE TRIBUNAL - plan-695-ws-8-23-2-lockfile (iteration 2, ws 8.23.4) VETO
+
+**Timestamp**: 2026-12-22T03:12:00Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-22T0245-195c06`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-695-ws-8-23-2-lockfile.md` (iteration 2, sha256 4a95777c426091c2cb1c02be4f757ab44ecc4b081cb1d87a3e63a58f9411f49e)
+**Report**: `.failsafe/governance/evidence/issue-695-ws/AUDIT-PLAN-iter2.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0245-195c06/audit-iter1.json` (singleton audit.json is identical; findings_categories coverage-gap; ai_provenance audit / claude / override under owner authorization 8, sha256 0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855, extended by owner authorization 9 section 1, sha256 710221e3c8810dc32c06f8821287fdcf67e7960ba8bb1253d01fe09f0be95437; no human reviewed this gate; verdict_reconcile rc 1, the single finding verdict-not-pass)
+
+**Content Hash**: `416d1388dcf47a2fe986dacb97dc15ea4d489fa67c57fbe7e565cf2a150b609a`
+**Previous Hash**: `78f39b99dbab50906a4e7ffc19be8e13bc65c339fc995c07cdbd88743463e0f1`
+**Chain Hash (Merkle seal)**: `4873b29112aa5faa48257ba20edbbf72a993b3c247086debc17819b80b316dde`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL of the #695 ws plan, iteration 2 (plan commit 23cb7bae on the sealed minimatch 11.0.10 branch; baseline main d06c666b, origin/main now 12666aee with the same lock blob 1a4727fc), by an AI Judge that authored none of the reviewed work; no human reviewed it. Reproduced in scratch on Windows 11, Node v24.19.0, npm 11.17.0. Confirmed: ws Dependabot alert #197 GHSA-37g9 is the only ws alert; all 9 websockets/ws repository advisories and all 8 global ws advisories end below 8.23.4 (GHSA-8862, GHSA-25qv, GHSA-w7p6, GHSA-rx28 are repository-only, 404 globally); ws 8.23.4 published 2026-12-18T17:26:21.695Z, latest, no dependencies or install script, npm pack and local sha512 integrity equal the registry (fCvBW950...DeDv3DMw==). The override field of #1159 parses as the ledger's only key ws@8.23.4; evaluateBumps rates ws@8.23.4 override and the ws@8.23.3 control violation at 14 and 7 days; the lint is WARN-only and diffDeps head vs main is empty, so the 14-day rule does not fire and is not claimed as waived. setws-8.23.4.cjs gives lock blob 3393021f, three lines of one entry; npm install --package-lock-only and npm ci leave it byte-identical; one entry differs from the head and two from main. npm audit --omit=dev 0 (head 1, ws); full 22 -> 21, ws only. Bundle: only dist/extension/main.js differs (6360d781), 6 ws sections, maxPendingAutoPongs 0 -> 5. The six planned suites pass 49/49 with --exit and no process left. minimatch Q1 verified: isaacs/minimatch GHSA-2mvf, GHSA-49wm and GHSA-x3pc include 11.0.10, are 404 globally, and the locked copy does not ship; the plan leaves the decision to the owner without changing scope. VETO V1 coverage-gap: authorization 9 requires the relevant Console/WebSocket tests, but the plan's set omits WebSocketDuplicateHost.test.ts (raw two-Host handshake through WebSocketManager and the real ws server, 403 before the connection callback), the FX458 WebSocketManager suite in IdeActivityTracker.test.ts and the Chromium spec src/test/ui/websocket-origin.spec.ts, with no stated exclusion; test:node runs none of them and npm test is non-blocking (Q3), so seal could proceed without the handshake-refusal test while websocket-server.js changes. Both mocha suites pass on 8.23.4 here (29 passing). Remediation: add the two suites to Phase 2 step 3 and restate the count (49 + 29 = 78 on this host), run or justify excluding the Playwright spec, state how the set is derived, correct the FX458 row, then re-audit as iteration 3. Security, Ghost UI, Razor, Dependency, Orphan, Macro and Repository governance passes PASS. Shadow Genome Failure Entry #421. Human oversight: override under owner authorizations 8 and 9 for this gate only; no human reviewed it; the verdict is the Judge's and authorizes nothing beyond this gate. No lock change, push or merge.
+
+---
+
+### Entry #1161: PLAN - plan-695-ws-8-23-2-lockfile (iteration 3, ws 8.23.4, answers VETO #1160)
+
+**Timestamp**: 2026-12-22T03:19:52Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-22T0245-195c06`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-695-ws-8-23-2-lockfile.md` (iteration 3, sha256 fcbf2d848f38a9c01cef49b78196372d47892f1432f595d41e20c9a2e53edbf2; supersedes iteration 2 sha256 4a95777c426091c2cb1c02be4f757ab44ecc4b081cb1d87a3e63a58f9411f49e, preserved as `.failsafe/governance/evidence/issue-695-ws/plan-iter2.md`)
+**Candidate**: branch fix/minimatch-11.0.8-lockfile at cd67d7d8c103a49c336e501127ecf3cd5722d85f (iteration 2 audit record on sealed minimatch 11.0.10 eec938ef); baseline main d06c666b10ce622ed25868aa3f9b84aa025233fc
+**Remediates**: GATE TRIBUNAL #1160 VETO V1 coverage-gap (`.failsafe/governance/evidence/issue-695-ws/AUDIT-PLAN-iter2.md`)
+**Evidence**: `.failsafe/governance/evidence/issue-695-ws/PLAN-EVIDENCE-iter3.md`, `test-derivation-iter3.txt`, `playwright-ws-specs-iter3.txt`
+**Gate**: `.qor/gates/2026-12-22T0245-195c06/plan-iter3.json` (singleton plan.json is identical; supersedes_plan_sha256 4a95777c; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `fcbf2d848f38a9c01cef49b78196372d47892f1432f595d41e20c9a2e53edbf2`
+**Previous Hash**: `4873b29112aa5faa48257ba20edbbf72a993b3c247086debc17819b80b316dde`
+**Chain Hash (Merkle seal)**: `e47af64ca817371043046bc0cda0d7b8e412766c3c4adf21777db084e8b77f34`
+
+**Decision**: PLAN iteration 3 for the ws part of #695 by the Governor (AI); no human reviewed it. It answers GATE TRIBUNAL VETO #1160 finding V1 (coverage-gap) only; the lock edit (blob 3393021f), the ws 8.23.4 target, the #1159 Dependency admission override for ws@8.23.4 and every other decision are unchanged. LD10 now derives the relevant Console/WebSocket test set by three commands from FailSafe/extension: Rule A git grep for ws imports, WebSocketManager, WebSocketServer and new WebSocket( under src/test (9 files); Rule B git grep for mocha suites that boot the real Console server through the serveConsoleServerUI harness, which calls wsm.setup (3 files); Rule C Playwright specs named for the WebSocket (websocket-origin.spec.ts, ws-broadcasts.spec.ts). Phase 2 step 3 (gating) runs ten mocha suites with --exit: the six iteration 2 suites plus WebSocketDuplicateHost, IdeActivityTracker (suite WebSocketManager (FX458)), ConsoleHostGuard and serveConsoleServerUI-hub-override. On a scratch tree with ws 8.23.4 (npm ci, compile) on Node v24.19.0 / npm 11.17.0: 85 passing (49 + 4 + 25 + 4 + 3; the eight suites named by the Judge gave 78). Phase 2 step 4 (gating) runs the two Rule C specs in Playwright 1.58.1 headless Chromium from the existing per-user browser cache (revision 1208), with nothing installed and no setting changed: 19 passed (websocket-origin 3, ws-broadcasts 16); if the browser is absent at implementation, the implementer stops. No node or browser process remained after any run. Exclusions with reasons: integration-contracts.test.cjs is a static scan run by test:node (gating); the two UI helpers are not tests; the other 59 of 61 Playwright specs are UI renderer suites run only in pr-full-test.yml job full-test and release.yml (test:all includes test:ui), not on this host and not claimed; consoleServer, CommitCheckRoute and securityHardening never call setup or start; the ConsoleLifecycleService suites use a stub wsManager. P5, D4 and the CI Commands restate 85 mocha and 19 Playwright tests; the FX458 Feature Inventory row names IdeActivityTracker.test.ts suite WebSocketManager (FX458) with WebSocketOriginPolicy and WebSocketDuplicateHost. Q1 now states in the plan body that the shipped inlined minimatch 11.0.5 falls within GHSA-49wm's range (>= 11.0.3 <= 11.0.11); the minimatch decision stays with the owner. cycle_count_escalator: check None (count 1, signature d3d29c40b9855932), session total None. plan_text_consistency_lint, plan_iteration_status_lint, plan_grep_lint (6 citations), plan_test_lint and plan_feature_tdd_lint rc 0; publication_boundary scan_text 0 findings on each new record. Next: independent /qor-audit iteration 3. No lock change, push or merge.
+
+---
+
+### Entry #1162: GATE TRIBUNAL - plan-695-ws-8-23-2-lockfile (iteration 3, ws 8.23.4) PASS
+
+**Timestamp**: 2026-12-22T03:28:23Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-22T0245-195c06`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-695-ws-8-23-2-lockfile.md` (iteration 3, sha256 fcbf2d848f38a9c01cef49b78196372d47892f1432f595d41e20c9a2e53edbf2)
+**Report**: `.failsafe/governance/evidence/issue-695-ws/AUDIT-PLAN-iter3.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0245-195c06/audit-iter2.json` (singleton audit.json is identical; findings_categories empty; ai_provenance audit / claude / override under owner authorization 8, sha256 0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855, extended by owner authorization 9 section 1, sha256 710221e3c8810dc32c06f8821287fdcf67e7960ba8bb1253d01fe09f0be95437; owner authorization 10, sha256 09c8ffa7fc7f2ba13fb4badce8c93be663f857414d61e372308b574d14c8f698, checked as the ws@8.23.4 cooling exception; no human reviewed this gate; verdict_reconcile 0 findings)
+
+**Content Hash**: `dbab8ee4b38e8b41e85715f4ae9ad36906fb6e1b853814ff27699696bd57f291`
+**Previous Hash**: `e47af64ca817371043046bc0cda0d7b8e412766c3c4adf21777db084e8b77f34`
+**Chain Hash (Merkle seal)**: `d8bf6609f3a28b9193e0b3b950203867f2017da89cc3e8e4cadccdecef953eb1`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL of the #695 ws plan, iteration 3 (plan commit 167d135f on the sealed minimatch 11.0.10 branch; baseline main d06c666b, origin/main 12666aee with the same lock blob 1a4727fc), by an AI Judge that authored none of the reviewed work and did not use the planner's evidence files as proof; no human reviewed it. Reproduced on a scratch git archive on Windows 11, Node v24.19.0, npm 11.17.0. V1 of #1160 (coverage-gap) is closed: the LD10 Rule A, B and C commands return the plan's 9, 3 and 2 files (61 Playwright specs in all); the ten gating mocha suites, run with the plan's exact command and --exit against installed ws 8.23.4, give 85 passing, 0 failing (WebSocketManager 4, WebSocketOriginPolicy 14, lifecycle-console-server 4, connection 17, install-skills-modal-origin 3, serveConsoleServerUI 7, WebSocketDuplicateHost 4, IdeActivityTracker 25 with WebSocketManager (FX458) 4, ConsoleHostGuard 4, serveConsoleServerUI-hub-override 3); the two gating Playwright specs give 19 passed (websocket-origin 3, ws-broadcasts 16) on the preinstalled chromium_headless_shell-1208 with nothing installed and no setting changed; no process of either run remained. A completeness probe found no other mocha suite that builds a ws server (the rest construct ConsoleServer without setup or start, pass a stub wsManager, or use the HTTP-only RouteHarness); the 59 excluded Playwright specs run in pr-full-test.yml on every PR to main, and the ws-side reconnect behaviour of monitor and monitor-theme-inheritance is covered by gating serveConsoleServerUI case 5 and WebSocketOriginPolicy reconnect. No regression: scope ws 8.23.4 only; lock blob 3393021f (three fields of node_modules/ws), package.json blob 58dbcd37; npm ci rc 0 with the lock byte-identical and ws@8.23.4 root plus deduped under jsdom; integrity fCvBW950...DeDv3DMw== equals the registry; every websockets/ws repository advisory (9) and global ws advisory (8) ends below 8.23.4, ws alert #197 only; npm audit --omit=dev 0; parseOverrideEntries yields only ws@8.23.4, evaluateBumps rates it override and the ws@8.23.3 and minimatch controls violation; main.js 6360d781 as audited at #1160. FX458 row matches docs/FEATURE_INDEX.md line 978 and the suite source. Minimatch Q1 verified: isaacs/minimatch GHSA-2mvf (>= 11.0.6 <= 11.0.10), GHSA-49wm (>= 11.0.3 <= 11.0.11) and GHSA-x3pc (>= 11.0.8 < 11.0.14) are 404 globally; glob 14.0.6's ESM and CommonJS source maps embed minimatch index.ts equal to 11.0.5 only (not 11.0.4, 11.0.6 or 11.0.7), so the shipped copy is 11.0.5, inside GHSA-49wm and outside the other two, as stated; the decision stays with the owner. Branch-local chain #1100 to #1161 re-verified; the full-ledger duplicate numbers and #340 and #382 breaks also exist on origin/main. Security, Ghost UI, Razor, Dependency, Orphan, Macro and Repository governance passes PASS. Human oversight: override under owner authorizations 8 and 9 for this gate only; no human reviewed it; the verdict is the Judge's and authorizes nothing beyond this gate. Next: /qor-implement per plan Phase 1 to 3, with the Q2 and browser-absence stop conditions. No lock change, push or merge.
+
+---
+
+### Entry #1163: IMPLEMENT - plan-695-ws-8-23-2-lockfile (iteration 3, ws 8.23.4); not sealed
+
+**Timestamp**: 2026-12-22T03:39:28Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-22T0245-195c06`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-695-ws-8-23-2-lockfile.md` (iteration 3, sha256 fcbf2d848f38a9c01cef49b78196372d47892f1432f595d41e20c9a2e53edbf2), audited PASS #1162
+**Report**: `.failsafe/governance/evidence/issue-695-ws/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0245-195c06/implement-iter1.json` (singleton implement.json is identical; ai_provenance implement / claude / human_oversight absent; no human reviewed it)
+
+**Content Hash**: `77590388b66926f19081579b28740b18b7ab41015d45e5325c1bafb8b9dbdb0b`
+**Previous Hash**: `d8bf6609f3a28b9193e0b3b950203867f2017da89cc3e8e4cadccdecef953eb1`
+**Chain Hash (Merkle seal)**: `25cbdf642993cde9c9c7b3f7ea448ee05afd495d63f957a865d2cb0de1905209`
+
+**Decision**: IMPLEMENT for the #695 ws lockfile update after GATE TRIBUNAL PASS #1162 (plan iteration 3, sha256 fcbf2d84). verdict_reconcile 0 findings; intent lock captured at 76e7d708 (plan path passed explicitly; current_phase_plan_path refuses a non-phase branch). Red first, committed as 94ce4887 before the lock edit: on 76e7d708 (ws 8.21.0) npm audit --omit=dev rc 1 with the ws high record (GHSA-37g9), full audit 22 records, head main.js 2908666c without maxPendingAutoPongs. Phase 1: advisory recheck found no range including 8.23.4 (global 8, websockets/ws repository 9, Dependabot #197 only), Q2 did not fire; npm view integrity fCvBW950...DeDv3DMw== equals the plan. origin/main moved to 12666aee (#753, #502 package-target binding) with the same lock blob 1a4727fc; it was NOT merged in this pass because git merge-tree reports conflicts in META_LEDGER, GOVERNANCE_INDEX, SYSTEM_STATE, both shadow genomes, the staged audit report and the session pointer, and resolving them re-chains the ledger (D3 assigns that to merge time); the Q4 rerun of Phase 1 checks 3 to 5 and Phase 2 is owed after that merge. setws-8.23.4.cjs gives lock blob 3393021f; npm install --package-lock-only leaves it byte-identical; lockdiff from the head: one entry, node_modules/ws 8.21.0 -> 8.23.4 in version, resolved and integrity; from main d06c666b: minimatch and ws; package.json blob 58dbcd37 unchanged; commit 240c9e43. Phase 2 on Node v24.19.0 / npm 11.17.0: npm ci rc 0, lock unchanged, ws@8.23.4 at the root and deduped under jsdom; compile rc 0; lint 0 errors 148 warnings; dependencyFloor 7/7; test:node 1610 tests, 1598 pass, 0 fail, 12 skipped; the ten LD10 mocha suites with --exit 85 passing, 0 failing; Playwright websocket-origin 3 and ws-broadcasts 16, 19 passed on the preinstalled chromium_headless_shell-1208, nothing installed; PID census identical before and after each run. npm test (extension host) NOT RUN: VS Code refused to launch, 'Code is currently being updated', a CodeSetup installer held the update mutex and was not touched. npm audit --omit=dev rc 0, 0 records; full 22 -> 21, ws removed only, the other records equal. Bundle from scratch archives: of 151 dist files only main.js differs, 2908666c -> 6360d781 (the audited prototype); sectiondiff 6 sections, all node_modules/ws/lib; maxPendingAutoPongs 0 -> 5. Host VSIX 195 files validates; no node_modules/ws entry; its 143 dist files equal the scratch build. FX458 n/a-justified, FEATURE_INDEX not edited; its suites pass against ws 8.23.4. No source, test or script change, so no Razor finding. publication_boundary scan_text 0 findings on each new record. minimatch 11.0.10 unchanged (Q1, owner decision). Implement gate human_oversight absent; no human reviewed it. Not sealed, pushed or merged; next: independent /qor-substantiate.
+
+---

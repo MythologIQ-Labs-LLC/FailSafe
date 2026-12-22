@@ -1,0 +1,87 @@
+{
+  "phase": "substantiate",
+  "session_id": "2026-12-22T0245-195c06",
+  "ts": "2026-12-22T04:10:00Z",
+  "verdict": "PASS",
+  "merkle_seal": "3f8535443187df03d1e000570a045a453fa7cfaf418d06306a633195f6f7091d",
+  "content_hash": "1af9eb44b63b8bb2e6d6100fce57bfd8b91b007b077c9cb69450d537674d6e60",
+  "previous_hash": "52469334f20fb2dcb69c347f02d9955759df0401e18d75e6452700403c8f75d5",
+  "ledger_entry": 1173,
+  "entry_id": "04907f502765",
+  "reality_check": {
+    "missing": [],
+    "unplanned": [
+      "docs/PROCESS_SHADOW_GENOME.md.lock (0-byte runtime sidecar added by merge 666332ef; removed from the index by the seal commit)",
+      "evidence-folder governance tooling and .qor records (no build-path file)"
+    ],
+    "matches": 10
+  },
+  "intent_lock_state": "verified",
+  "boundary_scope": "structural",
+  "report_path": ".failsafe/governance/evidence/issue-695-ws/SUBSTANTIATE.md",
+  "source_revision": "4491c83b819808fe861f78216d68a3ef1da7103b",
+  "base": "12666aee1b56a3500bb7e522634a91546420b132",
+  "implementation_commits": [
+    "240c9e43",
+    "666332ef",
+    "4491c83b"
+  ],
+  "plan_sha256": "fcbf2d848f38a9c01cef49b78196372d47892f1432f595d41e20c9a2e53edbf2",
+  "lock_blob": "3393021f7b57b18570419eb6acf38df91f9ef3ea",
+  "package_json_blob": "58dbcd373e02a414c2bd15554ef13f10a0d736a9",
+  "ssdf_practices": "PS.2.1, RV.1.1, RV.1.2, RV.2.1",
+  "toolchain": {
+    "os": "Windows 11 Pro 10.0.26300",
+    "node": "v24.19.0",
+    "npm": "11.17.0",
+    "python": "3.11.9",
+    "qor_logic": "0.176.1"
+  },
+  "ledger_rechain": "main #1160 cd60bfca through #1172 52469334 recomputed with chain_hash; main META_LEDGER and SHADOW_GENOME are byte prefixes; masked diff equal (33 and 2 unmasked lines); verify-ledger post-anchor clean (boundary 382)",
+  "test_summary": {
+    "dependency_floor": "7/7",
+    "test_node": "1627 tests, 1615 pass, 0 fail, 12 skipped",
+    "ld10_mocha": "85 passing, 0 failing (--exit)",
+    "ld10_playwright": "19 passed (websocket-origin 3, ws-broadcasts 16; cached chromium_headless_shell-1208)",
+    "npm_test": "NOT RUN: VS Code update mutex held (Code is currently being updated); one attempt; admission condition A1",
+    "npm_audit_omit_dev": "0 records",
+    "npm_audit_full": "21 records, no ws; minimatch record covers 4 dev nested copies only",
+    "bundle": "main.js 2908666c (main 12666aee) -> 6360d781; only differing dist file of 151; 6 sections, all node_modules/ws/lib",
+    "vsix": "not re-run by the Judge; implementer record"
+  },
+  "advisory_recheck": "no ws advisory range includes 8.23.4 (global database, websockets/ws repository, Dependabot); registry and tarball integrity equal the lock; Q2 stop condition not fired",
+  "shipped_remediation": "minimatch NOT remediated in shipped code: glob 14.0.6 inlines minimatch 11.0.5 (inside GHSA-49wm-jrhm-7jr8); ws 8.23.4 ships in main.js",
+  "open_admission_conditions": [
+    "A1 npm test or hosted Full Test Suite on the exact head",
+    "A2 owner decision on minimatch maintainer advisories GHSA-2mvf-44v5-7m6v, GHSA-49wm-jrhm-7jr8, GHSA-x3pc-7mcg-p4r2 (shipped inlined 11.0.5 inside GHSA-49wm); not resolved here",
+    "A3 alert closure (#197 ws, #193 and #192 minimatch) observable only after merge; #196, #183 stay (dev)",
+    "A4 Node 22 by CI only",
+    "A5 re-merge, re-chain and re-seal if another lock change lands on main first"
+  ],
+  "version_bump": "not performed (change_class governance; plan forbids version change and tag)",
+  "tag": "none",
+  "sealed": true,
+  "owner_authorization": [
+    {
+      "path": ".failsafe/governance/evidence/minimatch-11.0.10/OWNER-OVERRIDE-AUTHORIZATION-8.md",
+      "sha256": "0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855"
+    },
+    {
+      "path": ".failsafe/governance/evidence/issue-695-ws/OWNER-AUTHORIZATION-9.md",
+      "sha256": "710221e3c8810dc32c06f8821287fdcf67e7960ba8bb1253d01fe09f0be95437"
+    },
+    {
+      "path": ".failsafe/governance/evidence/issue-695-ws/OWNER-AUTHORIZATION-10.md",
+      "sha256": "09c8ffa7fc7f2ba13fb4badce8c93be663f857414d61e372308b574d14c8f698"
+    }
+  ],
+  "human_oversight_note": "independent AI Judge review; no human reviewed this gate. human_oversight override authorized by the repository owner (authorizations 8, 9 and 10) for the minimatch/ws audit and seal gates; it does not override technical findings, independent review, VETO decisions, required tests or evidence requirements",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "override",
+    "ts": "2026-12-22T04:04:13Z"
+  }
+}

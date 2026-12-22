@@ -1,0 +1,72 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-22T0127-bae2c3",
+  "ts": "2026-12-22T01:27:20Z",
+  "plan_path": ".failsafe/governance/plans/plan-minimatch-11-0-10-lockfile.md",
+  "phases": [
+    "Absorb main",
+    "Lock 11.0.10",
+    "Verification and records"
+  ],
+  "open_questions": [
+    "Q1 shipped code keeps minimatch 11.0.5 logic (disclosed, non-blocking)",
+    "Q2 no new floor test (disclosed, non-blocking)",
+    "Q3 second-lander re-merge (disclosed, non-blocking)"
+  ],
+  "doc_tier": "minimal",
+  "terms": [],
+  "change_class": "governance",
+  "originating_remediation": "Dependabot alerts #193 #192 #196 on node_modules/minimatch 11.0.5 and GHSA-3924-r96c-gp9w introduced by 11.0.8; lock minimatch 11.0.10 (owner authorization 8; program #695)",
+  "boundaries": {
+    "limitations": [
+      "the change moves the locked and installed production minimatch only",
+      "the shipped extension bundle takes glob 14.0.6's self-contained `index.min.js`, which inlines minimatch 11.0.5 source, so shipped JavaScript is byte-identical before and after and its exposure to GHSA-cf2h, GHSA-hqmv and GHSA-c859 is unchanged (LD6, Q1)",
+      "local qualification runs on system Node v24.19.0 / npm 11.17.0, while CI runs Node 22 (#592)",
+      "packaging is checked for the host target win32-x64 only"
+    ],
+    "non_goals": [
+      "a glob update (Q1)",
+      "the dev 9.0.9 and 10.2.5 copies (#183, the dev part of #196)",
+      "@vscode/vsce 4.1.1 (#750)",
+      "the Node 22 `.nvmrc` change (#592)",
+      "#502 package-target binding",
+      "every other npm audit record (ws, parse5, cheerio, css-what, semver, @azure, @typescript-eslint, glob, mocha)",
+      "the release version"
+    ],
+    "exclusions": [
+      "any change to `FailSafe/extension/package.json`, including `overrides`",
+      "any test or script change",
+      "any change under `.github/workflows/`",
+      "rebase, force-push or history rewrite",
+      "push, PR or merge",
+      "edits to the frozen qor-logic 0.176.1 runtime or other worktrees"
+    ]
+  },
+  "feature_inventory_touches": [],
+  "ci_commands": [
+    "`npm ci` - clean install from the lock (in `FailSafe/extension`)",
+    "`npm install --package-lock-only --ignore-scripts` - npm accepts the lock unchanged",
+    "`npm ls minimatch --all` - installed minimatch copies",
+    "`npm run compile` - TypeScript build",
+    "`npm run lint` - lint",
+    "`node --test src/test/scripts/dependencyFloor.test.cjs` - dependency floors",
+    "`npm run test:node` - node --test suites",
+    "`npm audit --json` - full advisory records, before and after",
+    "`npm audit --omit=dev --json` - production advisory records, before and after",
+    "`node scripts/package-target.cjs --host --out <scratch>/failsafe-minimatch-host.vsix` - host package",
+    "`node scripts/validate-vsix.cjs <scratch>/failsafe-minimatch-host.vsix` - package, README and native SQLite validation",
+    "`node ../../.failsafe/governance/evidence/minimatch-11.0.10/lock-tools/lockdiff.cjs <main-lock> package-lock.json` - entry-level lock diff from main",
+    "`git diff --stat origin/main HEAD` - branch diff from main"
+  ],
+  "iteration": 1,
+  "source_revision": "2910872b7359a2895c09e41e99abaa4a5f7faab2",
+  "plan_sha256": "8b54fe920ae84678cda62aa251e363ee040444bff273a8e6bd1f996a7a4bdeae",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-22T01:27:20Z"
+  }
+}
