@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-22T0245-195c06",
-  "ts": "2026-12-22T02:57:29Z",
+  "ts": "2026-12-22T03:19:26Z",
   "plan_path": ".failsafe/governance/plans/plan-695-ws-8-23-2-lockfile.md",
   "phases": [
     "Lock ws 8.23.4",
@@ -17,7 +17,7 @@
   "doc_tier": "minimal",
   "terms": [],
   "change_class": "governance",
-  "originating_remediation": "Dependabot alert #197 (GHSA-37g9-w4hg-h9qr, high) on node_modules/ws 8.21.0 and ws maintainer advisories GHSA-rx28, GHSA-w7p6, GHSA-8862, GHSA-25qv; lock ws 8.23.4 alongside minimatch 11.0.10 (owner authorizations 9 and 10; program #695)",
+  "originating_remediation": "Dependabot alert #197 (GHSA-37g9-w4hg-h9qr, high) on node_modules/ws 8.21.0 and ws maintainer advisories GHSA-rx28, GHSA-w7p6, GHSA-8862, GHSA-25qv; lock ws 8.23.4 alongside minimatch 11.0.10 (owner authorizations 9 and 10; program #695); iteration 3 answers GATE TRIBUNAL VETO #1160 V1 coverage-gap",
   "boundaries": {
     "limitations": [
       "the change moves the one locked ws copy, which esbuild inlines into `dist/extension/main.js`, so it changes shipped JavaScript (LD6)",
@@ -55,7 +55,8 @@
     "`npm run lint` - lint",
     "`node --test src/test/scripts/dependencyFloor.test.cjs` - dependency floors",
     "`npm run test:node` - node --test suites",
-    "`npx mocha --exit --ui tdd --timeout 15000 --require src/test/testHomeGuard.cjs out/test/roadmap/WebSocketManager.test.js out/test/roadmap/WebSocketOriginPolicy.test.js out/test/extension/lifecycle-console-server.test.js out/test/roadmap/connection.test.js out/test/roadmap/install-skills-modal-origin.test.js out/test/scripts/serveConsoleServerUI.test.js` - Console/WebSocket suites against the installed ws",
+    "`npx mocha --exit --ui tdd --timeout 15000 --require src/test/testHomeGuard.cjs out/test/roadmap/WebSocketManager.test.js out/test/roadmap/WebSocketOriginPolicy.test.js out/test/extension/lifecycle-console-server.test.js out/test/roadmap/connection.test.js out/test/roadmap/install-skills-modal-origin.test.js out/test/scripts/serveConsoleServerUI.test.js out/test/roadmap/WebSocketDuplicateHost.test.js out/test/roadmap/IdeActivityTracker.test.js out/test/roadmap/ConsoleHostGuard.test.js out/test/ui/helpers/serveConsoleServerUI-hub-override.test.js` - the ten LD10 Console/WebSocket mocha suites against the installed ws",
+    "`npx playwright test src/test/ui/websocket-origin.spec.ts src/test/ui/ws-broadcasts.spec.ts --workers=1 --reporter=list` - the two LD10 Console/WebSocket Chromium specs against the installed ws",
     "`npm test` - extension-host suites, when the VS Code update mutex clears",
     "`npm audit --omit=dev --json` - production advisories (must report 0)",
     "`npm audit --json` - full advisory records, before and after",
@@ -65,16 +66,16 @@
     "`node ../../.failsafe/governance/evidence/minimatch-11.0.10/lock-tools/lockdiff.cjs <head-lock> package-lock.json` - entry-level lock diff",
     "`git diff --stat origin/main HEAD` - branch diff from main"
   ],
-  "iteration": 2,
-  "source_revision": "8f914d9add3fb814d3d5afe066e93dc4a2d7a631",
-  "plan_sha256": "4a95777c426091c2cb1c02be4f757ab44ecc4b081cb1d87a3e63a58f9411f49e",
-  "supersedes_plan_sha256": "8c123ec0cf642ab710405eec2b234806924e6bfcc0875727a8247b18192d7d79",
+  "iteration": 3,
+  "source_revision": "cd67d7d8c103a49c336e501127ecf3cd5722d85f",
+  "plan_sha256": "fcbf2d848f38a9c01cef49b78196372d47892f1432f595d41e20c9a2e53edbf2",
+  "supersedes_plan_sha256": "4a95777c426091c2cb1c02be4f757ab44ecc4b081cb1d87a3e63a58f9411f49e",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-22T02:57:29Z"
+    "ts": "2026-12-22T03:19:26Z"
   }
 }
