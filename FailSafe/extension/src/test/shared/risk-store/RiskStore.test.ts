@@ -247,7 +247,7 @@ suite('RiskStore (#517 FX972)', () => {
     const before = fs.readFileSync(risksFile(), 'utf8');
     let replacementIno = 0n;
     const code = codeOf(() => store({ staleMs: 5000 }).mutate((doc) => {
-      fs.rmdirSync(lockDir());
+      fs.rmSync(lockDir(), { recursive: true, force: true });
       fs.mkdirSync(lockDir());
       replacementIno = fs.lstatSync(lockDir(), { bigint: true }).ino;
       doc.risks.push({ id: 'P' });
@@ -255,7 +255,7 @@ suite('RiskStore (#517 FX972)', () => {
     assert.equal(code, 'LOCK_LOST');
     assert.equal(fs.readFileSync(risksFile(), 'utf8'), before);
     assert.equal(fs.lstatSync(lockDir(), { bigint: true }).ino, replacementIno, 'the replacement lock survives');
-    fs.rmdirSync(lockDir());
+    fs.rmSync(lockDir(), { recursive: true, force: true });
   });
 
   for (const withFile of [true, false]) {
@@ -268,7 +268,7 @@ suite('RiskStore (#517 FX972)', () => {
       else assert.equal(fs.existsSync(risksFile()), false);
       assert.ok(fs.existsSync(lockDir()), 'the no-rmdir release leaves the directory to stale recovery');
       assert.deepEqual(Object.keys(getLocks()).filter((k) => k.startsWith(path.resolve(ws))), []);
-      fs.rmdirSync(lockDir());
+      fs.rmSync(lockDir(), { recursive: true, force: true });
     });
   }
 
@@ -441,11 +441,11 @@ suite('RiskStore (#517 FX972)', () => {
 
       test('(i) one EPERM: the retry removes the lock and the next acquire is immediate', () => {
         seed(JSON.stringify({ risks: [] }));
-        const realRmdir = fs.rmdirSync;
+        const realRename = fs.renameSync;
         let failed = false;
-        cleanups.push(patch('rmdirSync', (p: fs.PathLike) => {
+        cleanups.push(patch('renameSync', (p: fs.PathLike, q: fs.PathLike) => {
           if (String(p) === lockDir() && !failed) { failed = true; throw eperm(); }
-          realRmdir(p);
+          realRename(p, q);
         }));
         store().mutate(add('a'));
         assert.equal(fs.existsSync(lockDir()), false);
@@ -456,19 +456,19 @@ suite('RiskStore (#517 FX972)', () => {
 
       test('(ii) the retry never removes a lock directory that is not this holder\'s', () => {
         seed(JSON.stringify({ risks: [] }));
-        const realRmdir = fs.rmdirSync;
+        const realRename = fs.renameSync, realUnlink = fs.unlinkSync, realRmdir = fs.rmdirSync;
         let calls = 0;
         let freshIno = 0n;
-        cleanups.push(patch('rmdirSync', (p: fs.PathLike) => {
-          if (String(p) !== lockDir()) return realRmdir(p);
+        cleanups.push(patch('renameSync', (p: fs.PathLike, q: fs.PathLike) => {
+          if (String(p) !== lockDir()) return realRename(p, q);
           calls++;
           if (calls === 1) {
-            realRmdir(p);
+            for (const n of fs.readdirSync(p)) realUnlink(path.join(String(p), n)); realRmdir(p);
             fs.mkdirSync(lockDir());
             freshIno = fs.lstatSync(lockDir(), { bigint: true }).ino;
             throw eperm();
           }
-          realRmdir(p);
+          realRename(p, q);
         }));
         store().mutate(add('a'));
         assert.equal(calls, 1);
@@ -477,11 +477,11 @@ suite('RiskStore (#517 FX972)', () => {
 
       test('(iii) the retry stops once the lock budget has run out', () => {
         seed(JSON.stringify({ risks: [] }));
-        const realRmdir = fs.rmdirSync;
+        const realRename = fs.renameSync;
         let calls = 0;
         let late = false;
-        cleanups.push(patch('rmdirSync', (p: fs.PathLike) => {
-          if (String(p) !== lockDir()) return realRmdir(p);
+        cleanups.push(patch('renameSync', (p: fs.PathLike, q: fs.PathLike) => {
+          if (String(p) !== lockDir()) return realRename(p, q);
           calls++;
           late = true;
           throw eperm();
