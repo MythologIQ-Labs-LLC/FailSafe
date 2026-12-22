@@ -1,0 +1,110 @@
+{
+ "lockfileVersion": 3,
+ "results": {
+  "20.18.1": {
+   "count": 10,
+   "packages": [
+    {
+     "loc": "node_modules/@azure/core-process",
+     "version": "1.0.0",
+     "node": ">=22.0.0",
+     "dev": true,
+     "optional": false,
+     "devOptional": false
+    },
+    {
+     "loc": "node_modules/@azure/identity",
+     "version": "4.14.1",
+     "node": ">=22.0.0",
+     "dev": true,
+     "optional": false,
+     "devOptional": false
+    },
+    {
+     "loc": "node_modules/@csstools/color-helpers",
+     "version": "6.0.2",
+     "node": ">=20.19.0",
+     "dev": true,
+     "optional": false,
+     "devOptional": false
+    },
+    {
+     "loc": "node_modules/@csstools/css-calc",
+     "version": "3.1.1",
+     "node": ">=20.19.0",
+     "dev": true,
+     "optional": false,
+     "devOptional": false
+    },
+    {
+     "loc": "node_modules/@csstools/css-color-parser",
+     "version": "4.0.2",
+     "node": ">=20.19.0",
+     "dev": true,
+     "optional": false,
+     "devOptional": false
+    },
+    {
+     "loc": "node_modules/@csstools/css-parser-algorithms",
+     "version": "4.0.0",
+     "node": ">=20.19.0",
+     "dev": true,
+     "optional": false,
+     "devOptional": false
+    },
+    {
+     "loc": "node_modules/@csstools/css-tokenizer",
+     "version": "4.0.0",
+     "node": ">=20.19.0",
+     "dev": true,
+     "optional": false,
+     "devOptional": false
+    },
+    {
+     "loc": "node_modules/@vscode/vsce",
+     "version": "4.1.1",
+     "node": ">= 22",
+     "dev": true,
+     "optional": false,
+     "devOptional": false
+    },
+    {
+     "loc": "node_modules/better-sqlite3",
+     "version": "13.0.3",
+     "node": ">=22",
+     "dev": false,
+     "optional": true,
+     "devOptional": false
+    },
+    {
+     "loc": "node_modules/entities",
+     "version": "9.0.0",
+     "node": ">=20.19.0",
+     "dev": true,
+     "optional": false,
+     "devOptional": false
+    }
+   ]
+  },
+  "22.0.0": {
+   "count": 0,
+   "packages": []
+  },
+  "22.12.0": {
+   "count": 0,
+   "packages": []
+  },
+  "22.23.5": {
+   "count": 0,
+   "packages": []
+  },
+  "22.24.0": {
+   "count": 0,
+   "packages": []
+  },
+  "24.19.0": {
+   "count": 0,
+   "packages": []
+  }
+ }
+}

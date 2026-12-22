@@ -14,14 +14,13 @@ FailSafe uses targeted activation events (not startup-wide). Trigger activation 
 
 #### "Node.js version mismatch / native module errors"
 
-FailSafe requires Node.js 18+. The extension uses `better-sqlite3` which requires matching Node ABI versions:
+FailSafe development requires Node.js 22 or later. The extension uses `better-sqlite3`, which requires matching Node ABI versions:
 
 ```bash
 # Check your Node version
 node --version
 
-# Required: v18+
-# Recommended: v20.18.1 (see .nvmrc)
+# Required: v22 (see .nvmrc)
 ```
 
 If using VS Code with a different Node version, the extension will attempt to download pre-built binaries automatically.

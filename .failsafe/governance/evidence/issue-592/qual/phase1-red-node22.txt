@@ -1,0 +1,202 @@
+TAP version 13
+# Subtest: \#592 Node toolchain parity
+    # Subtest: N1: both .nvmrc files are equal and declare a major version only
+    not ok 1 - N1: both .nvmrc files are equal and declare a major version only
+      ---
+      duration_ms: 2.1278
+      type: 'test'
+      location: 'C:\\dev\\mythologiq\\failsafe-592\\FailSafe\\extension\\src\\test\\scripts\\nodeToolchainParity.test.cjs:55:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /^\d+$/. Input:
+        
+        '20.18.1'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: '20.18.1'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (C:\dev\mythologiq\failsafe-592\FailSafe\extension\src\test\scripts\nodeToolchainParity.test.cjs:59:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: N2: every workflow Node declaration equals the .nvmrc major
+    not ok 2 - N2: every workflow Node declaration equals the .nvmrc major
+      ---
+      duration_ms: 14.2036
+      type: 'test'
+      location: 'C:\\dev\\mythologiq\\failsafe-592\\FailSafe\\extension\\src\\test\\scripts\\nodeToolchainParity.test.cjs:62:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        cross-platform-compile.yml declares Node 22; .nvmrc declares 20.18.1
+        
+        '22' !== '20.18.1'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '20.18.1'
+      actual: '22'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (C:\dev\mythologiq\failsafe-592\FailSafe\extension\src\test\scripts\nodeToolchainParity.test.cjs:67:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: N3: package-target.cjs accepts the .nvmrc major and refuses the major below it
+    not ok 3 - N3: package-target.cjs accepts the .nvmrc major and refuses the major below it
+      ---
+      duration_ms: 193.5285
+      type: 'test'
+      location: 'C:\\dev\\mythologiq\\failsafe-592\\FailSafe\\extension\\src\\test\\scripts\\nodeToolchainParity.test.cjs:71:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        [preload] loaded ./native-targets.cjs
+        [preload] loaded ./embedded-runtime/build-runtime.cjs
+        [preload] loaded ./zip-read.cjs
+        [preload] loaded ./runtime-manifest.cjs
+        [preload] loaded ./guardrail-paths.cjs
+        [preload] loaded ./license-reconcile.cjs
+        [preload] loaded ./launchers.cjs
+        [preload] loaded ./sbom.cjs
+        [FAIL] usage: package-target.cjs <target>|--host [--out file.vsix] [--with-runtime]; got no-such-target; target is one of win32-x64, win32-arm64, linux-x64, linux-arm64, alpine-x64, alpine-arm64, darwin-x64, darwin-arm64
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (C:\dev\mythologiq\failsafe-592\FailSafe\extension\src\test\scripts\nodeToolchainParity.test.cjs:80:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 1 - \#592 Node toolchain parity
+  ---
+  duration_ms: 210.9689
+  type: 'suite'
+  location: 'C:\\dev\\mythologiq\\failsafe-592\\FailSafe\\extension\\src\\test\\scripts\\nodeToolchainParity.test.cjs:54:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: \#592 package-target.cjs Node guard
+    # Subtest: G1: Node 18, 20 and 21 are refused before argument parsing and any local module load
+    not ok 1 - G1: Node 18, 20 and 21 are refused before argument parsing and any local module load
+      ---
+      duration_ms: 98.2423
+      type: 'test'
+      location: 'C:\\dev\\mythologiq\\failsafe-592\\FailSafe\\extension\\src\\test\\scripts\\packageTargetNodeGuard.test.cjs:40:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        18.20.8: [preload] loaded ./native-targets.cjs
+        [preload] loaded ./embedded-runtime/build-runtime.cjs
+        [preload] loaded ./zip-read.cjs
+        [preload] loaded ./runtime-manifest.cjs
+        [preload] loaded ./guardrail-paths.cjs
+        [preload] loaded ./license-reconcile.cjs
+        [preload] loaded ./launchers.cjs
+        [preload] loaded ./sbom.cjs
+        [FAIL] usage: package-target.cjs <target>|--host [--out file.vsix] [--with-runtime]; got no-such-target; target is one of win32-x64, win32-arm64, linux-x64, linux-arm64, alpine-x64, alpine-arm64, darwin-x64, darwin-arm64
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (C:\dev\mythologiq\failsafe-592\FailSafe\extension\src\test\scripts\packageTargetNodeGuard.test.cjs:44:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: G2: an unreadable version is refused
+    not ok 2 - G2: an unreadable version is refused
+      ---
+      duration_ms: 96.9414
+      type: 'test'
+      location: 'C:\\dev\\mythologiq\\failsafe-592\\FailSafe\\extension\\src\\test\\scripts\\packageTargetNodeGuard.test.cjs:53:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        "": [preload] loaded ./native-targets.cjs
+        [preload] loaded ./embedded-runtime/build-runtime.cjs
+        [preload] loaded ./zip-read.cjs
+        [preload] loaded ./runtime-manifest.cjs
+        [preload] loaded ./guardrail-paths.cjs
+        [preload] loaded ./license-reconcile.cjs
+        [preload] loaded ./launchers.cjs
+        [preload] loaded ./sbom.cjs
+        [FAIL] usage: package-target.cjs <target>|--host [--out file.vsix] [--with-runtime]; got no-such-target; target is one of win32-x64, win32-arm64, linux-x64, linux-arm64, alpine-x64, alpine-arm64, darwin-x64, darwin-arm64
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (C:\dev\mythologiq\failsafe-592\FailSafe\extension\src\test\scripts\packageTargetNodeGuard.test.cjs:57:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: G3: Node 22 and later reach the normal path unchanged
+    ok 3 - G3: Node 22 and later reach the normal path unchanged
+      ---
+      duration_ms: 357.8127
+      type: 'test'
+      ...
+    # Subtest: G4: the real runtime (Node 22 or later in every supported run) reaches the normal path
+    ok 4 - G4: the real runtime (Node 22 or later in every supported run) reaches the normal path
+      ---
+      duration_ms: 96.1935
+      type: 'test'
+      ...
+    1..4
+not ok 2 - \#592 package-target.cjs Node guard
+  ---
+  duration_ms: 650.5549
+  type: 'suite'
+  location: 'C:\\dev\\mythologiq\\failsafe-592\\FailSafe\\extension\\src\\test\\scripts\\packageTargetNodeGuard.test.cjs:39:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 7
+# suites 2
+# pass 2
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 784.3777

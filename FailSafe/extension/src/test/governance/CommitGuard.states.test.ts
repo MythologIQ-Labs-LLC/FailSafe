@@ -14,7 +14,10 @@ import { releasedHook, useHookRepo } from "./commitHookFixture";
 type Edit = [string, (script: string) => string];
 const EDITS: Edit[] = [
   ["unedited", (s) => s],
-  ["with a line under the first", (s) => s.replace("\n", "\nexport PATH=\"$PATH\"\n")],
+  ["with a line under the first", (s) => {
+    const [first, ...rest] = s.split("\n");
+    return [first, 'export PATH="$PATH"', ...rest].join("\n");
+  }],
   ["with another first line", (s) => s.replace("#!/bin/sh", "#!/usr/bin/env sh")],
   ["with a line in the middle", (s) => s.replace("\nif [ !", "\n# my note\nif [ !")],
   ["with a line at the end", (s) => s + "# my note\n"],
