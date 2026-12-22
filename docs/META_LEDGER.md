@@ -40528,3 +40528,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Independent fresh-context GATE TRIBUNAL of plan-748 iteration 1 (Dependabot PR #748, actions/setup-node v7.1.0 949feb24 -> v7.2.0 8fccf151, candidate d1662749 on base 9c70ad92). The Judge is an AI subagent under frozen qor-logic 0.176.1 that wrote none of the plan or records; no human reviewed this audit. Passes: P1 diff identity 7 files +10/-10, every changed line a setup-node uses: pin; P2 tag v7.2.0 -> 8fccf151 (lightweight), immutable release 2026-12-02T02:48:31Z, commit verified valid and on upstream main; P3 action.yml adds only allow-alpha (default false), official_builds.ts reviewed hunk by hunk, unlisted hunks inert for FailSafe's inputs; P4 actionlint 1.7.12 (exe 54ca21be...) exit 0 at head and base, seven files and all 11 workflows; P5 seven PR workflows green at d1662749; the five unexercised sites resolve Node 22 from the hosted tool cache in historical runs, disclosed and acceptable. Protected-workflow rule compliant; ledger #1153 recomputes. Findings: none. Merge-time conditions listed in the report (exact-head CI at the pushed head, push identity approval rule, owner oversight decision, main merge needs a re-check under the seal). Gate human_oversight override under owner authorization 8 (`.failsafe/governance/evidence/issue-748/OWNER-OVERRIDE-AUTHORIZATION-8.md`, sha256 0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855), which covers the #748 independent audit and seal gates only and does not override technical findings, VETOs, tests or evidence. No human reviewed this gate; the verdict is the AI Judge's and the PASS authorizes nothing beyond this gate. Not the #739 labelling (pass/veto); not a standing policy. Next: /qor-implement. No source edit, push or merge.
 
 ---
+
+### Entry #1155: IMPLEMENT - plan-748-setup-node-7-2-0 (iteration 1), merge of main d06c666b; not sealed
+
+**Timestamp**: 2026-12-22T01:44:19Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-22T0026-e7c5e0`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-748-setup-node-7-2-0.md` (iteration 1, sha256 37394f33d5d19d43f44a2f8b75293eb7c901e861726eb8f019340e552d7fd638), audited at 48615380 (PASS #1154)
+**Report**: `.failsafe/governance/evidence/issue-748/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0026-e7c5e0/implement-iter1.json` (singleton implement.json is identical; ai_provenance implement / claude / absent)
+
+**Content Hash**: `70ce5f7952a72ddbf9401d142c72997330e7723592014f2671ede14a0bc2d8eb`
+**Previous Hash**: `2682a044ca0984939e27c3d9bc41c632368106adee027bd09a2130ed567ff4cb`
+**Chain Hash (Merkle seal)**: `5d2965689918547bb14e4f46628d7d80651f7dc1d6c02e5cead1c0bcdb09f803`
+
+**Decision**: IMPLEMENT for PR #748 after GATE TRIBUNAL PASS #1154, by an AI Specialist subagent; no human reviewed this record. governance-health 8/8; check_prior_artifact valid; verdict_reconcile 0 findings; intent lock captured at bfe342d6 and VERIFIED after the merge. No new source commit: the candidate is Dependabot d1662749, ten setup-node pin lines in seven workflows (949feb24 v7.1.0 -> 8fccf151 v7.2.0); no .github file edited. origin/main d06c666b (#749, #751, #752; FailSafe/extension package.json and package-lock.json only) integrated by merge commit 345ba640, no rebase, no conflict. Declared deviation: the plan non_goals list merging onto current main; the merge was made on the coordinator's instruction and must be re-checked under the seal (audit merge-time condition 4). After the merge the only non-governance diff against main is the seven workflows, byte-identical to 9c70ad92..d1662749; FailSafe/ equals main. gh api live: tag v7.2.0 -> commit 8fccf151 (lightweight), v7.1.0 -> 949feb24, release immutable published 2026-12-02T02:48:31Z, commit verified valid, on upstream main (behind_by 0); PR #748 head unchanged, CLEAN. actionlint 1.7.12 (exe 54ca21be...) exit 0 on the seven files and all 11 workflows; git diff --stat 9c70ad92 HEAD -- .github 7 files +10/-10. Host Node v24.19.0, npm 11.17.0. npm ci, compile and build:package rc 0; test:node 1610 tests, 1597 pass, 1 fail, 12 skipped: trustedExecutable.adversarial T7 real-gh probe exceeds PROBE_TIMEOUT_MS 5000 (gh --version 7.4-9.6 s on this host), host-environmental, planted-gh assertions pass. pro-retirement 4/4. Exact-head CI reused from d1662749 (seven workflows success); D4 exact-head CI at the pushed records head remains open. Not sealed, pushed or merged.
+
+---
