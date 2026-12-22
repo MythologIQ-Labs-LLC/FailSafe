@@ -1,53 +1,58 @@
 {
   "phase": "substantiate",
   "session_id": "2026-12-22T0110-5220fd",
-  "ts": "2026-12-22T02:50:00Z",
+  "ts": "2026-12-22T19:30:00Z",
   "verdict": "PASS",
-  "merkle_seal": "29c852cc113de6bae0e576256d5e6540a90bb421450df36402cfeac7479402cf",
-  "content_hash": "8f9dca43d6a8597e791911945f3ba5346eba3ebe4e6cc30b5fbcecb2d13c47f7",
-  "previous_hash": "723817835ff73377d3efbb6e6ca5cc8872eb3499056d8931d33fa7ebfd1bd73a",
-  "ledger_entry": 1156,
-  "entry_id": "f45752e3a1dc",
+  "merkle_seal": "d4bb966fad97f38c4d519cee94edef93a6f4079cc056eb0ee849835b37e06ff0",
+  "content_hash": "2899d4fcad98013fcdd3485d6a3a0c071c39bce012d3972a2b940df73a1d4e58",
+  "previous_hash": "5b10eaf6ead758213ffd4a4edb6234ef277bf15338efa60eb3f6c804c78cb87a",
+  "ledger_entry": 1199,
+  "entry_id": "788f98902144",
   "reality_check": {
     "missing": [],
     "unplanned": [
-      "docs/PROCESS_SHADOW_GENOME.md FX922 surface-lint WARN event (tool output; pre-existing WARN)"
+      "docs/PROCESS_SHADOW_GENOME.md FX922 surface-lint WARN event 888bd316 (tool output; pre-existing WARN)"
     ],
     "matches": 12
   },
   "intent_lock_state": "verified",
   "boundary_scope": "structural",
-  "report_path": ".failsafe/governance/evidence/issue-592/SUBSTANTIATE.md",
-  "source_revision": "bd0d28a8b1a324e9aeb64902c33c711355f01b11",
-  "base": "d06c666b10ce622ed25868aa3f9b84aa025233fc",
+  "report_path": ".failsafe/governance/evidence/issue-592/SUBSTANTIATE-merge-63bbd5cf.md",
+  "source_revision": "0ced2263d3843022b38ec66e1d35806e53c176e8",
+  "merge_commit": "99a0371090ceebd6fc32541876d1fa65e69489ca",
+  "base": "63bbd5cf6addd0bd3dd7eb98a520fb44707f0e0d",
+  "pre_merge_head": "d3d7c1ce4af3d262292e06266c2d1e162394587e",
   "implementation_commits": [
     "737f878a",
     "f585f0c0",
-    "bd0d28a8"
+    "bd0d28a8",
+    "99a03710",
+    "0ced2263"
   ],
   "plan_sha256": "e32c46edaaabfde5e8c973a45f30fb72a715f416a53e9f7e5dcd205df2023201",
-  "ssdf_practices": "PS.2.1, RV.2.1",
-  "toolchain": "Node v22.24.0, npm 10.9.9 (zip sha256 4263b6f7...3366, signature verified); negative case Node v20.18.1 (56e5aacd...ca03)",
+  "ssdf_practices": "PS.2.1, RV.1.1, RV.1.2, RV.2.1",
+  "toolchain": "Node v22.24.0, npm 10.9.9 (zip 4263b6f7...3366, signature verified); negative case Node v20.18.1 (56e5aacd...ca03); system Node v24.19.0",
+  "rechain": "main 63bbd5cf ledger is a byte prefix; lane #1153-#1156 -> #1194-#1197, 12 changed lines (headers, Previous, Chain) only; #1150-#1198 recompute; verify-ledger post-anchor clean (boundary 382)",
   "test_summary": {
-    "focused": "7/7 at head; red at 737f878a (git archive): 2 pass (G3, G4), 5 fail on behaviour",
-    "node20_negative": "exit 1, [FAIL] unsupported-packaging-node: 20.18.1, no VSIX, no runtime directory",
-    "host_vsix": "package-target.cjs --host exit 0, validate-vsix exit 0",
-    "t10c": "9/9, Chocolatey absent, assert.rejects branch, marker empty",
-    "test_node": "head 1477/1462 pass/3 fail/12 skipped; baseline d06c666b 1470/1454/4/12; containmentMatrix 0xC0000409 at both (pre-existing); g4KeyTransition 8 s expiry race at head (19/19 standalone); safeGitTimeout T9 (d) timing at baseline (7/7 standalone)",
-    "test_ui": "264 passed, 4 skipped, 0 failed at head and baseline",
-    "npm_test": "NOT RUN: VS Code updater mutex held by a host installer (Code is currently being updated); unmet, admission condition A1",
-    "test_all": "one attempt, exit 1 at npm test; lint, runner coverage, citation parity and pretest build passed"
+    "focused": "#592 parity and guard tests 7/7 on Node 22.24.0 and on Node 24.19.0",
+    "node20_negative": "real Node 20.18.1: exit 1, [FAIL] unsupported-packaging-node: 20.18.1, no VSIX, no runtime directory",
+    "test_node_22_windows_tar": "1494/1473 pass/9 fail/12 skipped: containmentMatrix x2 0xC0000409 (pre-existing); g4TokenTime (14/14 alone twice); verifyVoiceReleaseCandidate x6 (Windows bsdtar CRLF listing; 14 pass with GNU tar; files identical at base, main, HEAD)",
+    "test_node_22_gnu_tar": "1494/1480 pass/2 fail/12 skipped: containmentMatrix x2 (pre-existing)",
+    "test_node_24": "1634/1620 pass/2 fail/12 skipped: safeGitTimeout T9 (d) x2 (7/7 alone twice)",
+    "npm_test": "ran once (no updater lock): 6311 passing, 29 pending, 20 failing (19 #532 15 s timeouts at 100% host CPU, RiskStore T19 (b) #528); architecture-index 21 passing; #502 Shadow Genome activation 2/2; no #707 failure. Isolated: 4 of 5 timeout files pass; deliveryReview timeouts persist (8, then 6, varying tests); T19 (b) fails (#528). Not attributable to this lane; not passed"
   },
   "open_admission_conditions": [
-    "A1 hosted Full Test Suite (test:all) or local npm test on the exact head",
+    "A1 hosted Full Test Suite (test:all) on the exact pushed head; local npm test did not pass",
     "A2 LD9 eight-target packaging under Node 22 and installed-host SQLite persistence by #502 evidence; #592 stays open",
-    "A3 re-chain at merge (branch-local #1153-#1156 collide with the #502 branches)"
+    "#750 Node 22.12.0 packaging minimum not applied (open)",
+    "#528 RiskStore T19 (b) open; not disabled"
   ],
   "version_bump": "not performed (hotfix; plan exclusions forbid bump, tag, CHANGELOG stamp)",
   "tag": "none",
   "sealed": true,
   "owner_authorization": {
     "path": ".failsafe/governance/evidence/issue-592/OWNER-OVERRIDE-AUTHORIZATION-8.md",
+    "original_path": "<TEMP>/.../OWNER-OVERRIDE-AUTHORIZATION-8.md",
     "sha256": "0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855"
   },
   "human_oversight_note": "independent AI Judge review; no human reviewed this gate. human_oversight override authorized by the repository owner (authorization 8) for the #592 audit and substantiation/seal gates; it does not override technical findings, independent review, VETO decisions, required tests or evidence requirements",
@@ -57,6 +62,6 @@
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "override",
-    "ts": "2026-12-22T02:51:29Z"
+    "ts": "2026-12-22T19:25:06Z"
   }
 }
