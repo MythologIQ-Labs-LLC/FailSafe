@@ -1,0 +1,6 @@
+Command (repository root FailSafe/extension at fb8df717, scripts identical to 9c70ad92; <scratch> an empty directory outside the repository; Node 24.19.0, Windows 11, 2026-12-22):
+node .failsafe/governance/evidence/issue-502/runtime-build-probe.cjs <repo>/FailSafe/extension <scratch>
+Output:
+[PASS] win32-x64 manifest dda0dcc4577afed6b75f08c23b17047bfe2b98626d8182d1b9d3c9378eef7cad lockPin dda0dcc4577afed6b75f08c23b17047bfe2b98626d8182d1b9d3c9378eef7cad equal=true bytes 22720508 8.2s
+[PASS] win32-arm64 manifest 98ecea0e42a89cf5c0a4db55a79d9ad80287105329e48a2fed788d09caee458e lockPin 98ecea0e42a89cf5c0a4db55a79d9ad80287105329e48a2fed788d09caee458e equal=true bytes 22824985 3.9s
+Download cache 52M; runtimes written under <scratch> only, then deleted. The target interpreter was not executed.
