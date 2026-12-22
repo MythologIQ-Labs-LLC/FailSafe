@@ -1,0 +1,88 @@
+# iteration 2 probes, 2026-12-22T03:20:07Z, Windows 11 x64 NTFS (C:), node v24.19.0
+## winsem-judge.cjs (Judge's probe, unmodified)
+{"unlink":"ok","listAfterUnlink":[],"lstat":"ENOENT","recreate":"ok","rmdir":"ENOTEMPTY","junctionReaddir":["owner-2-aaaaaaaaaaaaaaaa"],"junctionLstat":{"isDir":false,"isLink":true},"dirMtimeBumpOnCreate":60001.74658203125}
+## winsem-norecreate.cjs (same probe without the re-create step)
+{"unlink":"ok","listAfterUnlink":[],"lstat":"ENOENT","rmdir":"ok","junctionReaddir":["owner-2-aaaaaaaaaaaaaaaa"],"junctionLstat":{"isDir":false,"isLink":true},"dirMtimeBumpOnCreate":60000.718994140625}
+## sem.cjs
+{
+ "unlink": "ok",
+ "unlinkReaddir": [],
+ "unlinkRmdir": "ok",
+ "unlinkRmdirAfterClose": "ENOENT",
+ "renameOut": "ok",
+ "renameReaddir": [],
+ "renameRmdir": "ok",
+ "tombUnlink": "ok",
+ "parentAfterTombUnlinkWithHandle": [],
+ "parentAfterClose": [],
+ "dirGone": true,
+ "recreate": "ok",
+ "mtime": {
+  "probeFutureMs": 586,
+  "afterCreateChanged": true,
+  "afterCreateMinusNowMs": -31,
+  "afterRenameOutChanged": true,
+  "birthStable": true,
+  "inoStable": true,
+  "birthNonZero": true,
+  "recreatedSameIno": false,
+  "recreatedSameBirth": false
+ },
+ "junction": {
+  "lstatIsDir": false,
+  "lstatIsLink": true,
+  "readdir": [
+   "owner-4-0123456789abcdef"
+  ],
+  "statIsDir": true,
+  "renameThroughLink": "ok",
+  "outsideAfter": [],
+  "rmdirLink": "ok",
+  "targetSurvives": true
+ },
+ "lag": {
+  "fileMtimeMinusNowBefore_min": -0.48291015625,
+  "max": 2.1279296875,
+  "dirMtimeMinusNowBefore_min": -0.48291015625
+ },
+ "cycles": 3000
+}
+## xproc.cjs (second process holds the marker open via PowerShell [IO.File]::Open with the given FileShare)
+{
+ "ReadWrite, Delete|unlink": {
+  "op": "ok",
+  "list": [],
+  "rmdir": "ok",
+  "parent": []
+ },
+ "ReadWrite, Delete|renameOut": {
+  "op": "ok",
+  "tombUnlink": "ok",
+  "list": [],
+  "rmdir": "ok",
+  "parent": []
+ },
+ "ReadWrite|unlink": {
+  "op": "EBUSY",
+  "list": [
+   "owner-1-0123456789abcdef"
+  ],
+  "rmdir": "ENOTEMPTY",
+  "parent": [
+   "x.lock"
+  ]
+ },
+ "ReadWrite|renameOut": {
+  "op": "EBUSY",
+  "tombUnlink": "ENOENT",
+  "list": [
+   "owner-1-0123456789abcdef"
+  ],
+  "rmdir": "ENOTEMPTY",
+  "parent": [
+   "x.lock"
+  ]
+ }
+}
+## margin.cjs (80 samples, random 0-999 ms phase)
+{"node":"v24.19.0","n":80,"baselineDirMtimeLeadOverAcquiredAtMs":{"min":30,"max":1004,"mean":482.887},"iter2MarkerMtimeMinusOriginMs":{"min":-0.066,"max":2.047,"mean":1.124}}
