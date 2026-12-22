@@ -1,32 +1,42 @@
 # AUDIT REPORT
 
-**Tribunal Date**: 2026-12-22T18:23:01Z
-**Target**: `.failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md` (iteration 3)
-**Plan sha256**: `06ba62f694ae59b2168337a2edcac4e71a0525022189caa5ab7c192805060d42` (committed LF blob at `4ed11f2e`; working copy checked equal before hashing)
-**Supersedes**: iteration 2, sha256 `63b2b93d8e2ceb5db651729ca47e0389f01fdc788eecbb343a9e534ef6aed870` (VETO, ledger #1156)
+**Tribunal Date**: 2026-12-22T18:42:43Z
+**Target**: `.failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md` (iteration 4)
+**Plan sha256**: `c3d0c688f3be8a8d857a2ef5b011229e911213b344d94165968ba6008744a04d` (committed LF blob at `20510ae1`; working copy checked equal before hashing)
+**Supersedes**: iteration 3, sha256 `06ba62f694ae59b2168337a2edcac4e71a0525022189caa5ab7c192805060d42` (VETO, ledger #1158)
 **Session**: `2026-12-22T0233-5953d6`
 **Risk Grade**: L2
 **Auditor**: The QoreLogic Judge (fresh-context independent AI re-run under owner authorization 14; no human reviewed this gate)
-**Host**: Windows 11 x64, Node v24.19.0, worktree `<WT>` at `fix/528-b224-stale-lock-recovery` HEAD `4ed11f2e`; probes in `<TEMP>/claude/s/.../scratchpad/r528/rerun-iter3/`
+**Host**: Windows 11 x64, Node v24.19.0, worktree `<WT>` at `fix/528-b224-stale-lock-recovery` HEAD `20510ae1`; probes in `<TEMP>/claude/s/.../scratchpad/r528/rerun-iter4/`
 
 ---
 
-## VERDICT: VETO
+## VERDICT: PASS
 
 ---
 
 ### Executive Summary
 
-Iteration 3 removes directory identity from every guard. Ownership is now "this claim's unique marker, by exact name, is a regular file in a real directory at the lock path". Release renames the held directory to a per-claim tombstone under a guard that runs before every attempt, and falls back to an unlink plus one `rmdir` when a handle refuses the rename. The reap rests on unique names and on `rmdir` refusing a non-empty directory. The protocol held up under an adversarial walk, and so did the re-specified Phase 1 staging (assertion 4 now discriminates) and the regression rows. The original iteration-2 grounds that the plan cites (V7-V9) are resolved.
+Iteration 4 keeps iteration 3's protocol: unique marker ownership, a reap that rests on names and on `rmdir` refusing a non-empty directory, and release by tombstone rename with a fallback. The one protocol edit is LD7's release loop. It now has a single guard site that runs before each of the three rename attempts and before the fallback, and a failed guard ends the release at any slot. The behaviour is the same as iteration 3's. Only the place where a mutant acts changes.
 
-The plan does not resolve the single ground of the iteration-2 report on record (#1156 V1): mutation M8's named kill cannot occur. M8 is unchanged word for word ("`reapStale` uses `statSync` in place of `lstatSync` on the lock directory. U14 fails (the outside file is removed)"), and the resolution map does not mention it. Under iteration 3 the outcome is worse than under iteration 2. The LD5 step-4 and step-5 re-check is now `isRealDir`, which uses `lstat` and refuses links. Under M8 that re-check returns `ENOTDIR`, the same code as the unmutated reap. So U14 passes in full and M8 survives (probe). The new mutation M12 has the same defect: LD7 step 2 runs the guard once more before the fallback removes anything, so a mutant that routes a failed guard into the fallback still removes nothing, and T21 (e)(iii) and U9 both pass (probe). D4 requires "M1-M12 each failing the named test at the named assertion". As written, that cannot be met for M8 or M12. An acceptance criterion that cannot be met as written mandates VETO. This is the same class as the iteration-2 ground on record.
+Both grounds of the iteration-3 report on record are resolved.
+
+- **V1 (M8 survives U14; carries forward #1156 V1)**: M8 now removes only the step-1 `lstat`. U14 (i) asserts that `readdirSync` of the lock path is never called, and the new U14 (ii) uses a link to a fresh directory and expects `ENOTDIR`. Both fail under M8 (probe).
+- **V2 (M12 cannot be killed)**: with one guard site, M12 reaches an unguarded fallback. T21 (e)(ii), T21 (e)(iii) and U9's budget case all fail under it (probe). The fallback slot's guard is split out as M13, which U13 (vi) kills.
+
+The original iteration-3 grounds kept in that report's comparison section are also addressed:
+
+- V11.1 (stranded claimer markers in tombstones) is disclosed in LD7 step 3, LD13 rows 1 and 6 and the boundaries. Phase 3 now counts and lists leftover tombstones with `qual/harness-qual.cjs` and requires `tombstonesForeign` 0.
+- V11.2 is resolved: LD11 (d) adds the fallback's single `rmdir` as a mixed-version path.
+
+My own transcription of LD4-LD7 confirmed that the correct design passes every named row. Each of the ten mutants I probed (M4, M6, M8, M11-M17) fails every row named for it. The planner's model (`iter4-probes/model.cjs`) also re-ran with exit 0. D4's "named test at the named assertion" can be met for M1-M17 (M1, M5 and M7 by walk). No violation was found.
 
 ### Audit Results
 
 #### Security Pass
 
 **Result**: PASS
-No auth paths, credentials, placeholder logic or disabled checks. No `TODO`, `NotImplemented` or hardcoded allow/deny in the proposed design. Link handling is explicit (LD4 steps 2 and 5, LD5 steps 1, 4 and 5, U3, U14, U16 (b)). The two remaining one-call link gaps (claim side, LD4 V8; reap side, LD5) are stated, bounded and accepted. Each requires an actor that can already write the store folder.
+The design has no auth paths, credentials, placeholder logic or disabled checks. It has no `TODO`, `NotImplemented` or hardcoded allow/deny. Link handling is explicit in LD4 steps 2 and 5, LD5 steps 1, 4 and 5, LD6, U3, U8, U14 and U16 (b)/(c). The two one-call link gaps are stated, bounded and accepted: LD4 V8 on the claim side and LD5 on the reap side. Each needs an actor that can already write the store folder.
 
 #### Ghost UI Pass
 
@@ -39,226 +49,340 @@ No UI surface.
 
 | Check | Limit | Blueprint Proposes | Status |
 | --- | --- | --- | --- |
-| Max function lines | 40 | `waitForLock` 37 at baseline (verified, lines 137-173), changed in place; new functions specified at <= 40, with LD7 split into `renameAway`, `fallbackRemove`, `removeTombstone` and a shared `retryTransient` | OK |
-| Max file lines | 250 | `lockOwnership.ts`, `staleLockReap.ts`, `crossProcessLock.ts` (232 at baseline, verified), each <= 250; `riskStoreChild.ts` 157 (verified) + about 25; over-limit test files `RiskStore.test.ts` 608 and `lockQueue.test.ts` 274 (verified) are named and edited only in place | OK |
+| Max function lines | 40 | `waitForLock` is 37 lines at baseline (verified, lines 137-173) and is changed in place. New functions are specified at <= 40. LD7 is split into `renameAway`, `fallbackRemove`, `removeTombstone` and a shared `retryTransient` | OK |
+| Max file lines | 250 | `lockOwnership.ts`, `staleLockReap.ts` and `crossProcessLock.ts` (232 at baseline, verified) are each <= 250. `riskStoreChild.ts` is 157 (verified) + about 25. The over-limit test files `RiskStore.test.ts` (608) and `lockQueue.test.ts` (274) are named and edited only in place | OK |
 | Max nesting depth | 3 | stated <= 3 | OK |
 | Nested ternaries | 0 | 0 | OK |
 
 #### Dependency Pass
 
 **Result**: PASS
-No new dependency. proper-lockfile 4.1.2 is in the baseline lockfile, and the installed copy matches every cited line.
+No new dependency. proper-lockfile 4.1.2 is in the baseline lockfile, and the installed copy matches the cited lines (lockfile.js 37, 56, 73, 90, 129, 219, 220, 335; adapter.js 6).
 
 #### Orphan Pass
 
 **Result**: PASS
-`lockOwnership.ts` and `staleLockReap.ts` are imported by `crossProcessLock.ts`. `staleRecoveryGates.ts` is imported by `riskStoreChild.ts`. The extension-host glob `**/*.test.js` (`src/test/suite/index.ts` line 20) picks up the new test files.
+`crossProcessLock.ts` imports `lockOwnership.ts` and `staleLockReap.ts`. `riskStoreChild.ts` imports `staleRecoveryGates.ts`. The extension-host glob `**/*.test.js` (`src/test/suite/index.ts` line 20) picks up the new test files. `qual/harness-qual.cjs` is an evidence script that a Phase 3 CI command runs.
 
 #### Macro-Level Architecture Pass
 
-**Result**: FAIL (acceptance specification only; see V1 and V2). The protocol design passes. See "Adversarial walk".
+**Result**: PASS
+The protocol is unchanged from iteration 3, whose adversarial walk found no fixed-build double hold. The single-guard-site loop keeps iteration 3's behaviour. Mixed-version exposure is scoped out and recorded in LD11 (a)-(d), and D1 is scoped to match.
 
 ### Evidence verified
 
-- Grep citations reproduce exactly at `d06c666b`, in the worktree, or in the installed proper-lockfile: crossProcessLock.ts 56, 57, 58, 60, 86, 89, 91, 126, 128, 151, 157, 183, 186, 206, 220; RiskStore.test.ts 19, 187, 250, 258, 271, 398, 444/459/480, 446/462/483; riskStoreChild.ts 23; lockQueue.ts 157, 162; suite/index.ts 20; RiskStore.multiprocess.test.ts 162; BACKLOG.md 580; FEATURE_INDEX.md 717, 728; lockfile.js 37, 90, 129, 219, 335; adapter.js 6. The last-commit shas (`144b13f6`, `aa1c0c80`, `20f04f37`, `80a77700`) match. Every NEW path has no history and does not exist. The iteration-3 probe results file (`iter3-probes/results.txt`) shows the P5 and P6 values the plan quotes.
-- T21 (e)(i)-(iii) read at RiskStore.test.ts 442-492. The seam move to `renameSync` keeps every assertion meaningful under LD7. (ii) is decided by the marker lookup in the replacement (ENOENT), so `calls === 1` and the replacement keeps its `ino`. (iii) has the step-1 guard fail before attempt 2 on budget (4500 >= 4000), so `calls === 1` and the directory stays.
+- Plan bytes: the working copy sha256 equals the `20510ae1` blob, `c3d0c688...`.
+- Grep citations reproduce at `d06c666b` or in the installed proper-lockfile. Spot-checked again this iteration: crossProcessLock.ts 58, 60, 150-151, 220; RiskStore.test.ts 250, 258, 271, 398, 444/459/480, 446/462/483; lockfile.js 219, 335. `crossProcessLock.ts` has 232 lines and `riskStoreChild.ts` 157. T21 (e)(i)-(iii) were read at RiskStore.test.ts 442-492. The in-place seam edit maps line for line: the pass-throughs at 448, 463, 471 and 484, and the first-call removal at 466.
+- T21 (e)(iii) patches every `rmdirSync` (after the edit, every `renameSync`) of the lock path to throw EPERM. Under M6, that gives three rename calls and then an unguarded fallback, so the plan's "`calls` is 3" holds. Under M12, the first slot-2 guard fails on budget (4500 >= 4000) and the fallback removes the directory, while `calls` stays 1. The `existsSync` assertion then fails, as the plan says.
+- `lockQueue.test.ts` has no stale lock-directory fixture: line 78 ages a queue ticket, not the lock. That supports the plan's claim that no marker can be stranded in a tombstone in R1-R9 and A4.
+- Planner's model, re-run (`node iter4-probes/model.cjs`): exit 0. All 26 rows pass on the correct transcription, and `everyNamedFails` is true for all 14 modelled mutants.
+- Independent probe `probe-iter4.cjs` (appendix). It is my own transcription of LD4, LD5, LD6 and LD7 (iteration 4) on real NTFS, with swaps made through captured real functions. The as-specified build passes all 13 rows probed. Each mutant fails every row named for it:
+
+  | Mutant | Row | Result |
+  | --- | --- | --- |
+  | M4 | U8 (marker unlinked) | owned true |
+  | M4 | T21 (e)(ii) | calls 2, replacement gone |
+  | M6 | T21 (e)(ii) | calls 2 |
+  | M6 | T21 (e)(iii) | calls 3, directory gone |
+  | M8 | U14 (i) | `readdirSync` of the lock path called once |
+  | M8 | U14 (ii) | `ELOCKED` |
+  | M11 | U16 (b) | outside file removed |
+  | M12 | T21 (e)(ii) | replacement removed |
+  | M12 | T21 (e)(iii) | directory removed |
+  | M12 | U9 budget case | directory and marker removed |
+  | M13 | U13 (vi) | `rmdirSync` called once, directory and marker removed |
+  | M14 | U3 (i) link case | outside mtime changed |
+  | M15 | U3 (ii) | claim non-null |
+  | M16 | U8 link case | owned true |
+  | M17 | U16 (c) | `ELOCKED`, link removed |
+
+  U9's foreign-marker case is not named for M12 and correctly is not: the fallback's `rmdir` meets the foreign marker and gets ENOTEMPTY.
 
 ### Adversarial walk (no violation)
 
-- **LD4 claim exclusivity**: write-then-list with unique names and a complete `readdir` means two fixed-build claimants cannot both list themselves alone in one directory. A held directory is never empty, so an `rmdir` of an empty directory displaces no fixed-build holder. This carries LD7 row 7 and LD13 rows 1 and 8.
-- **LD6 without identity**: a replacement directory never holds this claim's marker name (P5, P8 (d)), so the check does not depend on inode reuse or timestamps. That resolves the original V7 on every platform by construction.
-- **LD7 tombstone release**: the guard before every rename attempt and the private tombstone name hold. A guard failure ends the release with no fallback, and the fallback makes exactly one `rmdir`.
-- **Phase 1 on the fixed design, all three cells**: traced through G0-G6 with the LD4/LD5 call order. `empty-fresh`: A's first post-`lockSync` `lstat` is LD4 step 2 (proper-lockfile's `mtimePrecision` probe uses `stat` and `utimes`, and `clearLibraryState` routes `rmdir` to a no-op, so neither trips G3). B's flagged `rmdir` removes A's unmarked D1 (`freshRemoved`), A's marker lands in B's D2 and A lists alone before B's G5 releases, so B discards and waits. `empty-held` and `marked`: B's flagged `rmdir` meets A's marker (ENOTEMPTY, `removalRefused`). B's release renames, so no later call can set the flags (original V9 resolved). Under M1 and M2 both children hold D2, and G4 stages the double rename, so assertion 1 fails in `empty-fresh` as claimed. Under M1 in `marked`, the blind `rmdir` gets ENOTEMPTY and both end LOCK_BLOCKED (assertion 2).
-- **Mutations M1-M7, M9-M11**: each was walked against its named row and fails where the plan says it does. M11 (no re-check) is killed by U16 (b), because the link appears after step 1.
-- **Regression rows**: T18 (iii)/(iv) with the planned `rmSync` edits; T21 (a), (b), (d), (e)(i)-(iii); B243 (a)-(c) as walked in LD7; T2; T18 (i)/(ii) steal; RiskManager T22; B231 OpenHands rows. None needs an assertion change.
+- **LD7 single guard site**: there are slots 1-3 (guard, then rename) and slot 4 (guard, then fallback), and a failed guard at any slot ends the release. This is the same as iteration 3's "step-1 guard plus fallback guard". M12 ("failed guard leads into the fallback", with the fallback action itself unguarded) is now a real mutation, distinct from M13 (the slot-4 guard removed) and from M6 (guards removed after slot 1). U13 (vi) gives every rename a passing guard, then spends the budget on the third attempt, so it decides the slot-4 guard alone.
+- **Guard-layer split**: each two-layer guard is split so that each layer has its own decisive row:
+  - LD4 steps 2 and 5: M14 is decided by U3 (i) via the outside mtime, and M15 by U3 (ii).
+  - LD6 real directory and marker: M16 is decided by U8's link case, and M4 by U8's unlinked case.
+  - LD5 steps 1, 4 and 5: M8 is decided by U14 (i)/(ii), M11 by U16 (b), and M17 by U16 (c).
+
+  U16 (c) discriminates M17 only on Windows. On POSIX, `rmdir` of a symlink fails with ENOTDIR, which step 5 returns as is. The plan states this, and D4's mutation evidence is Windows.
+- **Walked mutants**:
+  - M1 (two-layer, `marked` kills `refuseRemoval` alone): closed at #1158.
+  - M5: without `clearLibraryState`, `locks[file]` persists, because nothing calls `unlockSync` any more. U10 asserts that no `getLocks()` entry remains.
+  - M7: an origin read after the marker gives an elapsed time of 600 < 4000 in U12, so `lost()` is not thrown.
+
+  All three walks hold.
+- **Tombstone content (original V11.1)**: a fixed-build claimer's marker reaches a held directory only after that claimer's own fresh directory was removed. Without stale recovery, the only removers are a holder's guarded rename of its own directory and the single fallback `rmdir` of its own emptied directory, so a stranded marker needs a reap somewhere in the chain. The disclosure (LD7 step 3) and the Phase 3 acceptance (leftover tombstones counted, `tombstonesForeign` 0) match that.
+- **Phase 1 staging, LD10 margin, LD12, regression rows**: unchanged from iteration 3, and still sound.
 
 ### Violations Found
 
-Category uses the audit gate schema's closed enum.
-
-| ID | Category | Location | Description |
-| --- | --- | --- | --- |
-| V1 | specification-drift (unattainable acceptance criterion; iteration-2 ground #1156 V1 unresolved) | Plan Phase 2 "Mutation checks" M8, U14, LD13 row 9, D4, resolution map | M8 reads "`reapStale` uses `statSync` in place of `lstatSync` on the lock directory. U14 fails (the outside file is removed)", unchanged from iteration 2. The iteration-2 report on record vetoed exactly this kill as one that cannot occur, and the iteration-3 resolution map does not list that ground. Under iteration 3's LD5, steps 4 and 5 re-check `isRealDir(lockDir)` (`lstat`, refusing links) before every unlink and before `rmdir`, and return `ENOTDIR` when the path exists. On the U14 fixture under M8, step 1's `statSync` follows the junction and sees a stale directory, steps 2 and 3 pass on the outside stale marker-named file, and step 4's re-check returns `ENOTDIR`. Probe `probe-reap3.cjs`: as specified, `ENOTDIR` with the outside file and the link intact; M8, `ENOTDIR` with the outside file and the link intact. Through `acquireFileLock`, `ENOTDIR` is not contention, so both end LOCK_BLOCKED. Every U14 assertion holds under M8, so M8 survives U14 entirely. U16 (b) cannot kill it either, because the lock path is a real directory at step 1. M8 is killable only on fixtures that U14 does not have: a link to a fresh outside directory gives `ELOCKED` under M8, and a link to a stale outside directory holding a non-marker name gives `ENOTEMPTY` (probe). LD13 row 9 also lists M8 against the re-check, which M8 does not touch. D4's "M1-M12 each failing the named test at the named assertion" cannot be met for M8. |
-| V2 | specification-drift (unattainable acceptance criterion) | Plan Phase 2 "Mutation checks" M12, LD7 step 2, U9, T21 (e)(iii), D4 | M12 reads "a failed guard leads into the fallback instead of ending the release. T21 (e)(iii) fails (the directory is removed), and U9 fails." LD7 step 2 specifies that the fallback "Run[s] the guard once more, and end[s] with a warning if it fails" before it unlinks or removes anything. A failed step-1 guard (budget spent in T21 (e)(iii) and U9; marker replaced in U9) fails that fallback guard too, so the M12 mutant ends the release with the directory and marker in place, and `renameSync` of the lock path is not called again. Probe `probe-release3.cjs` (LD7 as specified versus M12): T21 (e)(iii) gives `renameCalls` 1 and the directory stays under both. The U9 foreign-marker and budget-spent fixtures give `renameCalls` 0, with the directory and marker left, under both. M12 survives both named tests. Its named kill could occur only if the mutant also skipped the fallback's own guard, and the plan does not say so. |
+None.
 
 ### Non-blocking observations
 
-- LD9 still says the `waitForLock` loop "changes only" the line-151 outcome check. Line 150 must also change from `tryLock(file, opts)` to `attempt(file, lockDir, opts, now)` (iteration-2 observation on record, not taken up). This does not affect the Razor.
-- A claim that fails with no marker written (for example a non-ENOENT error from the marker `openSync`, or step 2 refusing) leaves the claimant's own empty directory with proper-lockfile's future-dated mtime (P4: up to about 1005 ms ahead). It becomes reapable only up to about `staleMs` + 1 s later. That can exceed the RiskStore's 6000 ms timeout. The result is a fail-closed refusal, never a loss. The boundaries name the two-marker back-off case but not this one, and no U-row covers the `claimOwnership` error path (iteration-2 observation on record, not taken up).
-- U9's first refusal says it "leaves the directory and both markers when the claim's marker has been replaced by a foreign one". After a replacement only the foreign marker exists. The wording should say what the fixture holds.
-- In the green Phase 1 walk, A's G4 wait times out in every round of every cell (`gateTimeouts` is non-empty by design), so a green round costs at least 1 s. The assertions do not use `gateTimeouts`. That is consistent, but the implement record should not read gate timeouts as a staging failure.
-- Q1 (Linux evidence), Q2/LD11 (mixed versions) and Q3 (no research gate; the independent reproduction is sufficient grounding) are properly disclosed and do not block. The LD10 offset and the P6 rename behaviour are NTFS-only, as Q1 says.
+- **Traceability**: the iteration-4 resolution map cites the original #1158 numbering (V10, V11). It does not name the on-record iteration-3 grounds (V1, V2) or the carried-forward #1156 V1. The substance of each is resolved (V10's M8 row = on-record V1 and #1156 V1; V10's M12 row = on-record V2). The on-record iteration-3 remediation item 1 asked for #1156 V1 to be addressed "explicitly in the resolution map". The plan was written before the re-run reports existed. The implement record should carry an explicit mapping.
+- The resolution map refers to a "Guard layers" table. No table has that title. The mutation table's column "Guard layer removed (only this one)" serves that role.
+- **Carried from the on-record iteration-3 report, still not taken up**:
+  - LD9 says the `waitForLock` loop "changes only" the line-151 check, but line 150 (`tryLock(file, opts)` to `attempt(...)`) also changes.
+  - A claim that fails before writing a marker leaves a future-dated empty directory. It can block for up to about `staleMs` + 1 s, which is a fail-closed refusal.
+  - U9's fixture says "both markers", where only the foreign marker remains.
+  - `gateTimeouts` is non-empty by design in green Phase 1 rounds.
+- The U3 (i) mtime assertion and U16 (c) are file-system-behaviour rows. NTFS behaviour was confirmed by the probe. U3 (i) also holds on POSIX by directory-mtime semantics. U16 (c) is Windows-only, as stated.
+- Q1 (Linux), Q2/LD11 (mixed versions) and Q3 (no research gate) are properly disclosed and do not block.
 
-### Iteration-2 grounds
+### Iteration-3 grounds (on record, #1158) and carried grounds
 
-| Ground | Status in iteration 3 |
+| Ground | Status in iteration 4 |
 | --- | --- |
-| On record #1156 V1: M8's named kill cannot occur (the re-check refuses links) | **Not resolved.** M8 is unchanged, and the resolution map omits the ground. Under the new `isRealDir` re-check, M8 now survives U14 entirely (V1 above) |
-| Original V7 (preserved in the on-record comparison): identity cannot tell a same-tick re-created directory apart on inode-reusing file systems | Resolved: no guard uses directory identity (LD6, LD13); T21 (e)(ii) and U16 are decided by marker names |
-| Original V8: claim-side link gap stated as absolute | Resolved: stated, bounded and accepted (LD4, LD13 row 2, U3 (ii), P8 (c)) |
-| Original V9: `freshRemoved` vacuous | Resolved: both flags are set by one call only, and B's release renames (Phase 1) |
-| Original observations: title scope; red cell may fail at assertion 4 | Resolved: title scoped; staging released by A's progress; P9 on baseline 255/255, 250/250, 100/100 |
-| Iteration-1 grounds on record (#1154 V1-V5) and the original iteration-1 grounds preserved there | Still hold under iteration 3: release removes the lock (tombstone rename or fallback); LD12 clears library state; LD5/LD7 map every error; D4 lists M1-M12; LD9 names the over-limit test files |
+| On record V1: M8 survives U14 (carries forward #1156 V1) | **Resolved.** M8 is now step 1 only. U14 (i) adds the no-`readdirSync` assertion and U14 (ii) the fresh-link fixture. LD13 row 9 lists the step-1 `lstat`. Probe: M8 fails both rows |
+| On record V2: M12 cannot be killed | **Resolved.** The single guard site makes M12's fallback unguarded. T21 (e)(ii), T21 (e)(iii) and U9's budget case fail under it. M13 and U13 (vi) cover the fallback slot's guard. Probe confirmed |
+| Original V11.1 (kept in the on-record comparison): stranded claimer marker in a tombstone | **Resolved.** Disclosed in LD7 step 3, LD13 rows 1 and 6 and the boundaries (P11). Phase 3 counts leftovers through `qual/harness-qual.cjs` and requires `tombstonesForeign` 0 |
+| Original V11.2: LD11 omits the fallback `rmdir` | **Resolved.** LD11 (d) adds it (P11 four-call sequence) |
+| Original observations: taken tombstone name; U11 on Linux; swaps inside patches | **Resolved.** LD7 step 1 states the Windows EPERM and file-replacement behaviour. U11 asserts the outcome only. A test-construction rule is added |
+| Iteration-2 grounds (original V7-V9) and iteration-1 grounds | Still hold. The protocol is unchanged from iteration 3 |
 
 ### Required Remediation
 
-1. V1: Make M8's named kill attainable. Either (a) give U14 (or a new row) a fixture that only the step-1 `lstat` decides, such as a link to a fresh outside directory, where the expected code is `ENOTDIR` and M8 gives `ELOCKED`, and name that assertion, or (b) redefine M8 as a mutant whose stated effect can occur (for example, `isRealDir` replaced by a `stat`-based check in both step 1 and the re-checks), and correct LD13 row 9. In either case, address #1156 V1 explicitly in the resolution map.
-2. V2: Make M12 consistent with LD7 step 2. Either define it as "a failed guard leads into the fallback's removal steps" (skipping the fallback guard as well), or name a test and assertion that the mutant as written actually fails. If the step-1 "end at once" is meant only as defence in depth behind the fallback guard, say so and drop M12 or re-scope it.
-3. Keep D4's "named test at the named assertion" true for every listed M.
+None. Implementation may proceed, subject to D4's implement-time evidence. Every kill must be repeated on the real code.
 
-## Comparison with original iteration-3 audit (a39d409d)
+## Comparison with original iteration-4 audit (949755a9)
 
-This section was written after this report's verdict and findings were drafted. Until then the original report was not read. The findings above were not changed to match it.
+This section was written after this report's verdict and findings were drafted (draft kept at `<TEMP>/claude/s/.../scratchpad/r528/rerun-iter4/DRAFT-AUDIT-PLAN-iter4.md`). Until then the original report was not read. The findings above were not changed to match it.
 
-- **Original verdict**: VETO, L2 (two grounds, V10 and V11; categories test-failure and specification-drift).
-- **This re-run's verdict**: VETO, L2 (two grounds, V1 and V2 above; category specification-drift).
+- **Original verdict**: PASS, L2, no violations.
+- **This re-run's verdict**: PASS, L2, no violations.
 - **Verdicts equal**: yes. **Risk grade equal**: yes (L2).
 
 Findings in both:
-- M12 is an equivalent mutant under LD7 as written. The fallback's own guard ends the release, so T21 (e)(iii) and both U9 refusals pass under M12 (original V10; this re-run's V2). Both reports confirmed this with a literal transcription.
-- M8 survives U14. Step 4's `isRealDir` re-check refuses the link and returns `ENOTDIR`, so every U14 assertion holds (original V10; this re-run's V1). Both require M8 to be redefined or given a fixture that only step 1 decides. D4's "named test at the named assertion" cannot be met.
-- The original iteration-2 grounds V7, V8 and V9 and the iteration-2 observations (title scope; red cell may fail assertion 4) are closed. No guard uses directory identity.
-- The protocol held under an adversarial walk. No fixed-build double hold or live-lock removal was found.
-- The Phase 1 staging was traced on the fixed design in all three cells. B's flagged `rmdir` removes A's unmarked D1 in `empty-fresh` and meets A's marker in `empty-held` and `marked`. A's G4 times out by design. M1 and M2 fail assertion 1 in `empty-fresh`, and M1 fails assertion 2 in `marked`.
-- T21 (e)(i)-(iii) were walked on the moved `renameSync` seam. M1-M7 and M9-M11 are killed by their named rows. The regression rows need no assertion change.
-- Security, Ghost UI, Dependency, Orphan and Razor passes. Grade L2. The grep citations reproduce.
-- Q1 (Linux) is properly left open.
+- The LD7 single-guard-site loop runs the same guards, in the same order, as iteration 3. Only the place where M12 and M13 act changes. Neither audit found a fixed-build double hold or a live-lock removal.
+- M8 is killed by U14 (i), where `readdirSync` of the lock path is called, and by U14 (ii), which returns `ELOCKED`.
+- M12 is killed by T21 (e)(ii), T21 (e)(iii) and U9's budget case.
+- M13 is killed by U13 (vi).
+- M14, M15, M16 and M17 are killed by U3 (i) (outside mtime), U3 (ii), U8's link case and U16 (c), the last on Windows.
+- M4, M6 and M11 are killed at their named rows.
+- The correct transcription passes every named row. The planner's `model.cjs` re-runs with exit 0.
+- M1 holds by walk.
+- D4 is achievable as written.
+- V11 is resolved: the tombstone disclosures (LD7 step 3, LD13 rows 1 and 6, the boundaries), the Phase 3 `tombstonesForeign` criterion with `qual/harness-qual.cjs`, and LD11 (d).
+- Linux is not claimed as observed.
+- The Razor is feasible. Security, Ghost UI, Dependency and Orphan pass.
+- Observations: the "Guard layers" table the resolution map refers to does not exist under that title. U9's "both markers" wording is inaccurate.
 
 Findings only in the original:
-- V11.1: a fixed-build claimer's marker, or a killed claimer's marker, can be stranded in another holder's tombstone. The tombstone `rmdir` then gets ENOTEMPTY. That contradicts LD7 step 3 ("only an outside actor can cause that"), the tombstone-privacy sentence and the boundaries ("one empty file"). It can also fail the Phase 3 "no tombstone left" requirement on a correct implementation. This re-run did not walk a late claimer's marker into a renamed directory.
-- V11.2: LD11 omits the fallback's single `rmdir` as a mixed-version path that can remove an old build's held (empty) lock. This re-run did not raise it.
-- Observations: LD7 step 1 cites a taken tombstone name as "any other code", but on Windows it gives EPERM, and a file at that name is silently replaced. P7 did not exercise Defender or indexer handles. On Linux, U11 takes the rename path. A swap inside a patched `fs` function may bind patched functions if `rmSync` is the JS rimraf. The original also had a preflight lint table, the J6 to J9 reproductions (including the baseline red table 263/263, 263/263, 42/42), the B243 (a)-(c) walk and a Razor line estimate.
+- Step 0 / preflight: the qor-logic plan lints (rc 0), `audit_risk_score` (`option_b_required`, `high-citation-surface`), `governance_health`, the prompt-injection canaries and a check that no `max-len` or `one-var` ESLint rule blocks the in-place edits at lines 459 and 466. This re-run did not run the lints.
+- The original modelled M5 (with the real proper-lockfile `getLocks()`), M7 (with the seam clock), M3, M9, M10 and U10/U12 in its own model. It also reproduced P11 (f0, f1, f2, the taken names and LD11 (d)). This re-run walked M5 and M7, relied on the planner's model for M2, M3, M9 and M10, and did not re-run P11.
+- The original wrote Razor line estimates for `claimOwnership`, `releaseOwnership` and the reap steps.
+- The original made a ledger-chain check at audit start.
+- Observations:
+  - Three POSIX statements (U11, U16 (c) and the U11 resolution-map row) lack an "inference" label.
+  - The boundaries' stall residual also covers a stall between a release slot's guard and its rename.
+- It included a process-pattern advisory.
 
 Findings only in this re-run:
-- This re-run names #1156 V1 explicitly as the on-record iteration-2 ground that the resolution map omits and that remains unresolved, with M8 unchanged word for word. The original treats M8 as part of a new ground, V10, and does not tie it to the on-record #1156 V1 report, which did not yet exist in that form.
-- M8's killable shapes, shown by probe: a link to a fresh outside directory gives `ELOCKED`, and a link to a stale outside directory holding a non-marker name gives `ENOTEMPTY`. LD13 row 9 lists M8 against the re-check, which M8 does not touch.
-- Observations: the LD9 "changes only" wording omits the line-150 `tryLock` to `attempt` change. The no-marker claim failure leaves a future-dated empty directory, and its blocking time can exceed the RiskStore timeout. U9's fixture wording says "both markers". `gateTimeouts` is non-empty by design in green rounds.
+- The traceability observation. The iteration-4 resolution map cites the original #1158 numbering (V10, V11). It does not name the on-record iteration-3 grounds (V1, V2) or the carried-forward #1156 V1, which the on-record remediation item 1 asked for. Each is substantively resolved.
+- This re-run carries forward the on-record iteration-3 observations that were not taken up:
+  - the LD9 line-150 wording;
+  - a no-marker claim failure leaves a future-dated empty directory;
+  - `gateTimeouts` is non-empty in green rounds.
+- This re-run checked `lockQueue.test.ts` for stale lock fixtures (none) in support of the plan's "no marker stranded" claim for R1-R9 and A4.
+- U9's foreign-marker case is correctly not named for M12: the fallback `rmdir` gets ENOTEMPTY.
 
 ## Oversight
 
-This report is a fresh-context independent AI Judge re-run, ordered by owner authorization 14 (`<TEMP>/.../OWNER-AUTHORIZATION-14.md`, sha256 `4461ee2ed09fb973f8e68d425cc74b766a206e57af3e8dcf97042a3a09470dde`). That authorization directs the re-run with sanitized host paths and forbids fabricating or altering audit outcomes. The audit gate records `human_oversight: override` under owner authorization 11 (`.failsafe/governance/evidence/issue-528-b224/OWNER-OVERRIDE-AUTHORIZATION-11.md`, sha256 `df32043f086e7e928a71a5be316014bdc3e5d7d1973ec4171cbf4e3321de527c`), scoped to the #528 B224 audit and seal gates only. "Override" means no human reviewed this gate. The verdict is the AI Judge's. The override records attribution only and softens no finding.
+This report is a fresh-context independent AI Judge re-run, ordered by owner authorization 14 (`<TEMP>/.../OWNER-AUTHORIZATION-14.md`, sha256 `4461ee2ed09fb973f8e68d425cc74b766a206e57af3e8dcf97042a3a09470dde`). That authorization directs the re-run with sanitized host paths and forbids fabricating or altering audit outcomes.
 
-## Appendix: probes (run from `<TEMP>/claude/s/.../scratchpad/r528/rerun-iter3/`)
+The audit gate records `human_oversight: override` under owner authorization 11 (`.failsafe/governance/evidence/issue-528-b224/OWNER-OVERRIDE-AUTHORIZATION-11.md`, sha256 `df32043f086e7e928a71a5be316014bdc3e5d7d1973ec4171cbf4e3321de527c`), scoped to the #528 B224 audit and seal gates only. "Override" means no human reviewed this gate. The verdict is the AI Judge's. The override records attribution only and softens no finding.
 
-`probe-reap3.cjs` (no arguments): LD5 `reapStale` as specified in iteration 3, and mutation M8, on the U14 fixture and on two shapes that only step 1 decides.
+## Appendix: probe (run from `<TEMP>/claude/s/.../scratchpad/r528/rerun-iter4/`)
+
+`probe-iter4.cjs` (no arguments; exit 0):
 
 ```js
-// Probe: plan iteration 3 LD5 reapStale as specified (step 1 lstat; isRealDir re-check before each
-// unlink (step 4) and before rmdir (step 5)), and mutation M8 (statSync in place of lstatSync on the
-// lock directory, step 1 only). Fixture: U14 (junction at the lock path to an outside directory dated
-// 60 s back holding a stale file named owner-1-0123456789abcdef). Also the M8-only kill shapes.
+// Independent probe (re-run Judge, plan iteration 4). Own transcription of LD4 (claim), LD5 (reap),
+// LD6 (isOwned) and LD7 (release, one guard site) as written in plan sha c3d0c688..., with mutants
+// M4, M6, M8, M11, M12, M13, M14, M15, M16, M17 applied one at a time, on the fixtures the plan names.
+// Real NTFS operations; swaps use captured real functions only. Prints one JSON line per (row, variant).
+"use strict";
 const fs = require("fs"), os = require("os"), path = require("path");
+const R = { lstat: fs.lstatSync, stat: fs.statSync, readdir: fs.readdirSync, unlink: fs.unlinkSync, rmdir: fs.rmdirSync,
+  rename: fs.renameSync, mkdir: fs.mkdirSync, open: fs.openSync, close: fs.closeSync, symlink: fs.symlinkSync };
 const MARKER = /^owner-\d+-[0-9a-f]{16}$/;
-const code = (e) => (e && e.code) || "UNKNOWN";
-function isRealDir(p) { try { const s = fs.lstatSync(p); return s.isDirectory() && !s.isSymbolicLink(); } catch { return false; } }
-const exists = (p) => { try { fs.lstatSync(p); return true; } catch { return false; } };
-function reapStale(lockDir, staleMs, m8) {
-  let st; try { st = m8 ? fs.statSync(lockDir) : fs.lstatSync(lockDir); } catch (e) { return code(e) === "ENOENT" ? "ELOCKED" : code(e); }
-  if (st.isSymbolicLink() || !st.isDirectory()) return "ENOTDIR";
-  if (!(st.mtimeMs < Date.now() - staleMs)) return "ELOCKED";
-  const names = fs.readdirSync(lockDir);
-  if (names.some((n) => !MARKER.test(n))) return "ENOTEMPTY";
-  for (const n of names) { let m; try { m = fs.lstatSync(path.join(lockDir, n)); } catch (e) { if (code(e) === "ENOENT") continue; return code(e); } if (!m.isFile()) return "ENOTEMPTY"; if (!(m.mtimeMs < Date.now() - staleMs)) return "ELOCKED"; }
-  for (const n of names) { if (!isRealDir(lockDir)) return exists(lockDir) ? "ENOTDIR" : "ELOCKED"; try { fs.unlinkSync(path.join(lockDir, n)); } catch (e) { if (code(e) !== "ENOENT") return code(e); } }
-  if (!isRealDir(lockDir)) return exists(lockDir) ? "ENOTDIR" : "ELOCKED";
-  try { fs.rmdirSync(lockDir); } catch {} return "ELOCKED";
-}
-function fixture(outsideFiles, outsideAgeMs) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "reap3-"));
-  const outside = path.join(root, "outside"); fs.mkdirSync(outside);
-  const old = new Date(Date.now() - 60000);
-  for (const n of outsideFiles) { const f = path.join(outside, n); fs.writeFileSync(f, ""); fs.utimesSync(f, old, old); }
-  const t = new Date(Date.now() - outsideAgeMs); fs.utimesSync(outside, t, t);
-  const lockDir = path.join(root, "risks.json.lock"); fs.symlinkSync(outside, lockDir, "junction");
-  return { root, outside, lockDir };
-}
-const shapes = [
-  ["U14 fixture (outside dir 60 s back, stale marker-named file)", ["owner-1-0123456789abcdef"], 60000],
-  ["link to a FRESH outside dir (not in U14)", ["owner-1-0123456789abcdef"], 0],
-  ["link to a stale outside dir holding a non-marker name (not in U14)", ["notes.txt"], 60000],
-];
-for (const [name, files, age] of shapes) for (const m8 of [false, true]) {
-  const { root, outside, lockDir } = fixture(files, age);
-  const r = reapStale(lockDir, 5000, m8);
-  console.log(JSON.stringify({ shape: name, variant: m8 ? "M8 statSync" : "as specified", returns: r, outsideIntact: files.every((n) => fs.existsSync(path.join(outside, n))), linkIntact: fs.lstatSync(lockDir).isSymbolicLink() }));
-  fs.unlinkSync(lockDir); fs.rmSync(root, { recursive: true, force: true });
-}
-```
-
-Output:
-
-```
-{"shape":"U14 fixture (outside dir 60 s back, stale marker-named file)","variant":"as specified","returns":"ENOTDIR","outsideIntact":true,"linkIntact":true}
-{"shape":"U14 fixture (outside dir 60 s back, stale marker-named file)","variant":"M8 statSync","returns":"ENOTDIR","outsideIntact":true,"linkIntact":true}
-{"shape":"link to a FRESH outside dir (not in U14)","variant":"as specified","returns":"ENOTDIR","outsideIntact":true,"linkIntact":true}
-{"shape":"link to a FRESH outside dir (not in U14)","variant":"M8 statSync","returns":"ELOCKED","outsideIntact":true,"linkIntact":true}
-{"shape":"link to a stale outside dir holding a non-marker name (not in U14)","variant":"as specified","returns":"ENOTDIR","outsideIntact":true,"linkIntact":true}
-{"shape":"link to a stale outside dir holding a non-marker name (not in U14)","variant":"M8 statSync","returns":"ENOTEMPTY","outsideIntact":true,"linkIntact":true}
-```
-
-`probe-release3.cjs` (no arguments): LD7 `releaseOwnership` as specified and mutation M12, on the T21 (e)(iii) fixture and the two U9 refusal fixtures.
-
-```js
-// Probe: plan iteration 3 LD7 releaseOwnership as specified, and mutation M12 ("a failed guard leads
-// into the fallback instead of ending the release"), on the T21 (e)(iii) fixture: the first renameSync
-// of the lock path throws EPERM and moves the seam clock 4500 ms ahead (staleMs 5000, margin 1000).
-// Also U9's two refusal fixtures (foreign marker; budget spent before release).
-const fs = require("fs"), os = require("os"), path = require("path");
 const TRANSIENT = new Set(["EPERM", "EACCES", "EBUSY"]);
 const code = (e) => (e && e.code) || "UNKNOWN";
-const isRealDir = (p) => { try { const s = fs.lstatSync(p); return s.isDirectory() && !s.isSymbolicLink(); } catch { return false; } };
-const isOwned = (c) => { try { return isRealDir(c.lockDir) && fs.lstatSync(path.join(c.lockDir, c.marker)).isFile(); } catch { return false; } };
-function releaseOwnership(c, budgetLeft, m12, io) {
+const err = (c) => Object.assign(new Error(c), { code: c });
+let M = ""; // active mutant
+const io = { lstat: (p) => R.lstat(p), stat: (p) => R.stat(p), readdir: (p) => R.readdir(p), unlink: (p) => R.unlink(p),
+  rmdir: (p) => R.rmdir(p), rename: (a, b) => R.rename(a, b), open: (p, f) => R.open(p, f) };
+const isRealDir = (p) => { try { const s = io.lstat(p); return s.isDirectory() && !s.isSymbolicLink(); } catch { return false; } };
+const dropLink = (p) => { try { R.unlink(p); } catch { R.rmdir(p); } };
+const exists = (p) => { try { R.lstat(p); return true; } catch { return false; } };
+
+function discard(lockDir, marker) {
+  for (let a = 1; a <= 3; a++) { try { io.unlink(path.join(lockDir, marker)); return true; } catch (e) { if (code(e) === "ENOENT") return true; if (!TRANSIENT.has(code(e))) return false; } }
+  return false;
+}
+function claim(lockDir, now, marker = "owner-7-00112233aabbccdd") {
+  const origin = now();
+  if (M !== "M14" && !isRealDir(lockDir)) return null;                                   // step 2
+  try { R.close(io.open(path.join(lockDir, marker), "wx")); } catch { return null; }     // step 3
+  let names; try { names = io.readdir(lockDir); } catch { discard(lockDir, marker); return null; }
+  if (!(names.length === 1 && names[0] === marker)) { discard(lockDir, marker); return null; } // step 4
+  if (M !== "M15" && !isRealDir(lockDir)) { discard(lockDir, marker); return null; }    // step 5
+  return { lockDir, marker, origin };
+}
+function isOwned(c) {
+  try { if (M !== "M16" && !isRealDir(c.lockDir)) return false; if (M === "M4") return isRealDir(c.lockDir); return io.lstat(path.join(c.lockDir, c.marker)).isFile(); } catch { return false; }
+}
+function reap(lockDir, staleMs) {
+  let st; try { st = M === "M8" ? io.stat(lockDir) : io.lstat(lockDir); } catch (e) { return code(e) === "ENOENT" ? "ELOCKED" : code(e); }
+  if (st.isSymbolicLink() || !st.isDirectory()) return "ENOTDIR";
+  if (!(st.mtimeMs < Date.now() - staleMs)) return "ELOCKED";
+  let names; try { names = io.readdir(lockDir); } catch (e) { return code(e) === "ENOENT" ? "ELOCKED" : code(e); }
+  if (names.some((n) => !MARKER.test(n))) return "ENOTEMPTY";
+  for (const n of names) { let m; try { m = io.lstat(path.join(lockDir, n)); } catch (e) { if (code(e) === "ENOENT") continue; return code(e); }
+    if (!m.isFile()) return "ENOTEMPTY"; if (!(m.mtimeMs < Date.now() - staleMs)) return "ELOCKED"; }
+  for (const n of names) {
+    if (M !== "M11" && !isRealDir(lockDir)) return exists(lockDir) ? "ENOTDIR" : "ELOCKED";
+    try { io.unlink(path.join(lockDir, n)); } catch (e) { if (code(e) !== "ENOENT") return code(e); }
+  }
+  if (M !== "M17" && !isRealDir(lockDir)) return exists(lockDir) ? "ENOTDIR" : "ELOCKED";
+  try { io.rmdir(lockDir); } catch (e) { const c = code(e); if (!["ENOENT", "ENOTEMPTY"].includes(c)) return c; }
+  return "ELOCKED";
+}
+function fallback(c) {
+  if (!discard(c.lockDir, c.marker)) return "left-marked";
+  try { io.rmdir(c.lockDir); return "fallback-removed"; } catch (e) { return code(e) === "ENOENT" ? "fallback-removed" : "left-empty"; }
+}
+function cleanup(t, marker) {
+  try { io.unlink(path.join(t, marker)); } catch (e) { if (code(e) !== "ENOENT") return "tomb-left"; }
+  for (let a = 1; a <= 3; a++) { try { io.rmdir(t); return "renamed"; } catch (e) { if (code(e) === "ENOENT") return "renamed"; } }
+  return "tomb-left";
+}
+function release(c, budgetLeft) {
   const guard = () => budgetLeft() && isOwned(c);
   const tomb = `${c.lockDir}.${c.marker}`;
-  let allTransient = true;
-  for (let a = 1; a <= 3; a++) {
-    if (!guard()) { if (!m12) return "guard-fail-end"; allTransient = true; break; }
-    try { io.rename(c.lockDir, tomb); fs.unlinkSync(path.join(tomb, c.marker)); fs.rmdirSync(tomb); return "renamed"; }
-    catch (e) { if (code(e) === "ENOENT") return "enoent-end"; if (!TRANSIENT.has(code(e))) return "left"; if (a === 3) break; }
+  for (let slot = 1; slot <= 4; slot++) {
+    const guarded = M === "M6" ? slot === 1 : M === "M13" ? slot <= 3 : true;
+    if (guarded && !guard()) { if (M === "M12") return "M12->" + fallback(c); return "guard-fail-end"; }
+    if (slot === 4) return fallback(c);
+    try { io.rename(c.lockDir, tomb); return cleanup(tomb, c.marker); }
+    catch (e) { if (code(e) === "ENOENT") return "enoent-end"; if (!TRANSIENT.has(code(e))) return "left"; }
   }
-  if (!allTransient) return "left";
-  if (!guard()) return "fallback-guard-fail-end";            // LD7 step 2: "Run the guard once more"
-  try { fs.unlinkSync(path.join(c.lockDir, c.marker)); } catch (e) { if (code(e) !== "ENOENT") return "left-marked"; }
-  try { io.rmdir(c.lockDir); } catch {}
-  return "fallback-removed";
 }
-function setup() {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "rel3-"));
-  const lockDir = path.join(root, "risks.json.lock"); fs.mkdirSync(lockDir);
-  const marker = "owner-1-0123456789abcdef"; fs.closeSync(fs.openSync(path.join(lockDir, marker), "wx"));
-  return { root, c: { lockDir, marker, origin: 0 } };
+// ---------- fixtures ----------
+function root() { return fs.mkdtempSync(path.join(os.tmpdir(), "j4-")); }
+const old = () => new Date(Date.now() - 60000);
+function held(r) { const lockDir = path.join(r, "risks.json.lock"); R.mkdir(lockDir); let t = 0; const c = claim(lockDir, () => t); return { lockDir, c }; }
+const rows = {
+  "U3 (i) link: outside mtime unchanged": () => { const r = root(); const out = path.join(r, "out"); R.mkdir(out); const o = old(); fs.utimesSync(out, o, o);
+    const before = R.lstat(out).mtimeMs; const lockDir = path.join(r, "risks.json.lock"); R.symlink(out, lockDir, "junction");
+    const c = claim(lockDir, () => 0); const res = { claimNull: c === null, outsideEmpty: R.readdir(out).length === 0, mtimeUnchanged: R.lstat(out).mtimeMs === before };
+    R.unlink(lockDir); return [r, res, res.claimNull && res.outsideEmpty && res.mtimeUnchanged]; },
+  "U3 (ii) link swapped after step 2": () => { const r = root(); const out = path.join(r, "out"); R.mkdir(out); const lockDir = path.join(r, "risks.json.lock"); R.mkdir(lockDir);
+    let n = 0; io.lstat = (p) => { const s = R.lstat(p); if (p === lockDir && ++n === 1) { R.rmdir(lockDir); R.symlink(out, lockDir, "junction"); } return s; };
+    const c = claim(lockDir, () => 0); io.lstat = (p) => R.lstat(p); const res = { claimNull: c === null, outsideEmpty: R.readdir(out).length === 0 };
+    dropLink(lockDir); return [r, res, res.claimNull && res.outsideEmpty]; },
+  "U8 marker unlinked": () => { const r = root(); const { lockDir, c } = held(r); R.unlink(path.join(lockDir, c.marker)); const o = isOwned(c); return [r, { owned: o }, o === false]; },
+  "U8 link holding the marker": () => { const r = root(); const { lockDir, c } = held(r); const out = path.join(r, "moved"); R.rename(lockDir, out); R.symlink(out, lockDir, "junction");
+    const o = isOwned(c); R.unlink(lockDir); return [r, { owned: o }, o === false]; },
+  "U9 budget spent": () => { const r = root(); const { lockDir, c } = held(r); let rn = 0; io.rename = (a, b) => { if (a === lockDir) rn++; return R.rename(a, b); };
+    const out = release(c, () => false); io.rename = (a, b) => R.rename(a, b);
+    const res = { out, renameCalls: rn, dir: exists(lockDir), marker: exists(path.join(lockDir, c.marker)) }; return [r, res, rn === 0 && res.dir && res.marker]; },
+  "U9 foreign marker": () => { const r = root(); const { lockDir, c } = held(r); R.unlink(path.join(lockDir, c.marker)); fs.writeFileSync(path.join(lockDir, "owner-2-fedcba9876543210"), "");
+    const out = release(c, () => true); const res = { out, dir: exists(lockDir), foreign: exists(path.join(lockDir, "owner-2-fedcba9876543210")) }; return [r, res, res.dir && res.foreign]; },
+  "U13 (vi) fallback slot guard": () => { const r = root(); const { lockDir, c } = held(r); let rn = 0, rm = 0, spent = false;
+    io.rename = (a, b) => { if (a === lockDir) { rn++; if (rn === 3) spent = true; throw err("EPERM"); } return R.rename(a, b); };
+    io.rmdir = (p) => { if (p === lockDir) rm++; return R.rmdir(p); };
+    const out = release(c, () => !spent); io.rename = (a, b) => R.rename(a, b); io.rmdir = (p) => R.rmdir(p);
+    const res = { out, renameCalls: rn, rmdirCalls: rm, dir: exists(lockDir), marker: exists(path.join(lockDir, c.marker)) }; return [r, res, rn === 3 && rm === 0 && res.dir && res.marker]; },
+  "T21 (e)(ii) release level": () => { const r = root(); const { lockDir, c } = held(r); let calls = 0, ino = 0n;
+    io.rename = (a, b) => { if (a !== lockDir) return R.rename(a, b); calls++; if (calls === 1) { for (const n of R.readdir(a)) R.unlink(path.join(a, n)); R.rmdir(a); R.mkdir(lockDir); ino = R.lstat(lockDir, { bigint: true }).ino; throw err("EPERM"); } return R.rename(a, b); };
+    const out = release(c, () => true); io.rename = (a, b) => R.rename(a, b);
+    let same = false; try { same = R.lstat(lockDir, { bigint: true }).ino === ino; } catch {} const res = { out, calls, replacementSurvives: same }; return [r, res, calls === 1 && same]; },
+  "T21 (e)(iii) release level": () => { const r = root(); const { lockDir, c } = held(r); let calls = 0, late = false;
+    io.rename = (a, b) => { if (a !== lockDir) return R.rename(a, b); calls++; late = true; throw err("EPERM"); };
+    const out = release(c, () => (late ? 4500 : 0) - c.origin < 4000); io.rename = (a, b) => R.rename(a, b);
+    const res = { out, calls, dir: exists(lockDir) }; return [r, res, calls === 1 && res.dir]; },
+  "U14 (i) link to stale outside": () => { const r = root(); const out = path.join(r, "out"); R.mkdir(out); const f = path.join(out, "owner-1-0123456789abcdef"); fs.writeFileSync(f, "");
+    fs.utimesSync(f, old(), old()); fs.utimesSync(out, old(), old()); const lockDir = path.join(r, "risks.json.lock"); R.symlink(out, lockDir, "junction");
+    let rd = 0; io.readdir = (p) => { if (p === lockDir) rd++; return R.readdir(p); }; const code_ = reap(lockDir, 5000); io.readdir = (p) => R.readdir(p);
+    const res = { code: code_, readdirOfLockPath: rd, outsideFile: exists(f), link: R.lstat(lockDir).isSymbolicLink() }; R.unlink(lockDir);
+    return [r, res, code_ === "ENOTDIR" && rd === 0 && res.outsideFile && res.link]; },
+  "U14 (ii) link to fresh outside": () => { const r = root(); const out = path.join(r, "out"); R.mkdir(out); const lockDir = path.join(r, "risks.json.lock"); R.symlink(out, lockDir, "junction");
+    const code_ = reap(lockDir, 5000); R.unlink(lockDir); return [r, { code: code_ }, code_ === "ENOTDIR"]; },
+  "U16 (b) link swapped after listing": () => { const r = root(); const lockDir = path.join(r, "risks.json.lock"); R.mkdir(lockDir); const n = "owner-1-0123456789abcdef";
+    fs.writeFileSync(path.join(lockDir, n), ""); fs.utimesSync(path.join(lockDir, n), old(), old()); fs.utimesSync(lockDir, old(), old());
+    const out = path.join(r, "out"); R.mkdir(out); fs.writeFileSync(path.join(out, n), ""); fs.utimesSync(path.join(out, n), old(), old());
+    io.readdir = (p) => { const l = R.readdir(p); if (p === lockDir) { io.readdir = (q) => R.readdir(q); R.unlink(path.join(lockDir, n)); R.rmdir(lockDir); R.symlink(out, lockDir, "junction"); } return l; };
+    const code_ = reap(lockDir, 5000); io.readdir = (p) => R.readdir(p); const res = { code: code_, outsideFile: exists(path.join(out, n)), link: exists(lockDir) && R.lstat(lockDir).isSymbolicLink() };
+    if (exists(lockDir)) R.unlink(lockDir); return [r, res, code_ === "ENOTDIR" && res.outsideFile && res.link]; },
+  "U16 (c) link swapped after the unlink": () => { const r = root(); const lockDir = path.join(r, "risks.json.lock"); R.mkdir(lockDir); const n = "owner-1-0123456789abcdef";
+    fs.writeFileSync(path.join(lockDir, n), ""); fs.utimesSync(path.join(lockDir, n), old(), old()); fs.utimesSync(lockDir, old(), old());
+    const out = path.join(r, "out"); R.mkdir(out);
+    io.unlink = (p) => { R.unlink(p); if (p === path.join(lockDir, n)) { io.unlink = (q) => R.unlink(q); R.rmdir(lockDir); R.symlink(out, lockDir, "junction"); } };
+    const code_ = reap(lockDir, 5000); io.unlink = (p) => R.unlink(p); const res = { code: code_, link: exists(lockDir) && R.lstat(lockDir).isSymbolicLink() };
+    if (exists(lockDir)) R.unlink(lockDir); return [r, res, code_ === "ENOTDIR" && res.link]; },
+};
+const named = { "": Object.keys(rows), M4: ["U8 marker unlinked", "T21 (e)(ii) release level"], M6: ["T21 (e)(ii) release level", "T21 (e)(iii) release level"],
+  M8: ["U14 (i) link to stale outside", "U14 (ii) link to fresh outside"], M11: ["U16 (b) link swapped after listing"],
+  M12: ["T21 (e)(iii) release level", "U9 budget spent", "T21 (e)(ii) release level"], M13: ["U13 (vi) fallback slot guard"],
+  M14: ["U3 (i) link: outside mtime unchanged"], M15: ["U3 (ii) link swapped after step 2"], M16: ["U8 link holding the marker"],
+  M17: ["U16 (c) link swapped after the unlink"] };
+let ok = true;
+for (const [m, list] of Object.entries(named)) {
+  M = m;
+  for (const row of (m === "" ? Object.keys(rows) : Object.keys(rows))) {
+    const [r, res, pass] = rows[row]();
+    fs.rmSync(r, { recursive: true, force: true });
+    const isNamed = list.includes(row);
+    if (m === "" && !pass) ok = false;
+    if (m !== "" && isNamed && pass) ok = false;
+    if (m === "" || isNamed || !pass) console.log(JSON.stringify({ variant: m || "as specified", row, named: m === "" ? undefined : isNamed, result: pass ? "pass" : "FAIL", res }));
+  }
 }
-for (const m12 of [false, true]) {
-  // T21 (e)(iii)
-  { const { root, c } = setup(); let clock = 0, calls = 0;
-    const budgetLeft = () => clock - c.origin < 5000 - 1000;
-    const io = { rename: (p, q) => { calls++; if (calls === 1) { clock += 4500; const e = new Error("EPERM"); e.code = "EPERM"; throw e; } fs.renameSync(p, q); }, rmdir: (p) => fs.rmdirSync(p) };
-    const r = releaseOwnership(c, budgetLeft, m12, io);
-    console.log(JSON.stringify({ fixture: "T21 (e)(iii)", variant: m12 ? "M12" : "as specified", result: r, renameCalls: calls, dirStays: fs.existsSync(c.lockDir) }));
-    fs.rmSync(root, { recursive: true, force: true }); }
-  // U9 refusals
-  for (const kind of ["foreign marker", "budget spent"]) { const { root, c } = setup(); let calls = 0;
-    if (kind === "foreign marker") { fs.unlinkSync(path.join(c.lockDir, c.marker)); fs.writeFileSync(path.join(c.lockDir, "owner-2-fedcba9876543210"), ""); }
-    const budgetLeft = () => kind !== "budget spent";
-    const io = { rename: (p, q) => { calls++; fs.renameSync(p, q); }, rmdir: (p) => fs.rmdirSync(p) };
-    const r = releaseOwnership(c, budgetLeft, m12, io);
-    console.log(JSON.stringify({ fixture: `U9 ${kind}`, variant: m12 ? "M12" : "as specified", result: r, renameCalls: calls, dirStays: fs.existsSync(c.lockDir), entries: fs.existsSync(c.lockDir) ? fs.readdirSync(c.lockDir) : null }));
-    fs.rmSync(root, { recursive: true, force: true }); }
-}
+console.log(JSON.stringify({ summary: ok ? "correct passes every row; every listed mutant fails every row named for it" : "MISMATCH" }));
+process.exit(ok ? 0 : 1);
 ```
 
 Output:
 
 ```
-{"fixture":"T21 (e)(iii)","variant":"as specified","result":"guard-fail-end","renameCalls":1,"dirStays":true}
-{"fixture":"U9 foreign marker","variant":"as specified","result":"guard-fail-end","renameCalls":0,"dirStays":true,"entries":["owner-2-fedcba9876543210"]}
-{"fixture":"U9 budget spent","variant":"as specified","result":"guard-fail-end","renameCalls":0,"dirStays":true,"entries":["owner-1-0123456789abcdef"]}
-{"fixture":"T21 (e)(iii)","variant":"M12","result":"fallback-guard-fail-end","renameCalls":1,"dirStays":true}
-{"fixture":"U9 foreign marker","variant":"M12","result":"fallback-guard-fail-end","renameCalls":0,"dirStays":true,"entries":["owner-2-fedcba9876543210"]}
-{"fixture":"U9 budget spent","variant":"M12","result":"fallback-guard-fail-end","renameCalls":0,"dirStays":true,"entries":["owner-1-0123456789abcdef"]}
+{"variant":"as specified","row":"U3 (i) link: outside mtime unchanged","result":"pass","res":{"claimNull":true,"outsideEmpty":true,"mtimeUnchanged":true}}
+{"variant":"as specified","row":"U3 (ii) link swapped after step 2","result":"pass","res":{"claimNull":true,"outsideEmpty":true}}
+{"variant":"as specified","row":"U8 marker unlinked","result":"pass","res":{"owned":false}}
+{"variant":"as specified","row":"U8 link holding the marker","result":"pass","res":{"owned":false}}
+{"variant":"as specified","row":"U9 budget spent","result":"pass","res":{"out":"guard-fail-end","renameCalls":0,"dir":true,"marker":true}}
+{"variant":"as specified","row":"U9 foreign marker","result":"pass","res":{"out":"guard-fail-end","dir":true,"foreign":true}}
+{"variant":"as specified","row":"U13 (vi) fallback slot guard","result":"pass","res":{"out":"guard-fail-end","renameCalls":3,"rmdirCalls":0,"dir":true,"marker":true}}
+{"variant":"as specified","row":"T21 (e)(ii) release level","result":"pass","res":{"out":"guard-fail-end","calls":1,"replacementSurvives":true}}
+{"variant":"as specified","row":"T21 (e)(iii) release level","result":"pass","res":{"out":"guard-fail-end","calls":1,"dir":true}}
+{"variant":"as specified","row":"U14 (i) link to stale outside","result":"pass","res":{"code":"ENOTDIR","readdirOfLockPath":0,"outsideFile":true,"link":true}}
+{"variant":"as specified","row":"U14 (ii) link to fresh outside","result":"pass","res":{"code":"ENOTDIR"}}
+{"variant":"as specified","row":"U16 (b) link swapped after listing","result":"pass","res":{"code":"ENOTDIR","outsideFile":true,"link":true}}
+{"variant":"as specified","row":"U16 (c) link swapped after the unlink","result":"pass","res":{"code":"ENOTDIR","link":true}}
+{"variant":"M4","row":"U8 marker unlinked","named":true,"result":"FAIL","res":{"owned":true}}
+{"variant":"M4","row":"U9 foreign marker","named":false,"result":"FAIL","res":{"out":"tomb-left","dir":false,"foreign":false}}
+{"variant":"M4","row":"T21 (e)(ii) release level","named":true,"result":"FAIL","res":{"out":"renamed","calls":2,"replacementSurvives":false}}
+{"variant":"M6","row":"U13 (vi) fallback slot guard","named":false,"result":"FAIL","res":{"out":"fallback-removed","renameCalls":3,"rmdirCalls":1,"dir":false,"marker":false}}
+{"variant":"M6","row":"T21 (e)(ii) release level","named":true,"result":"FAIL","res":{"out":"renamed","calls":2,"replacementSurvives":false}}
+{"variant":"M6","row":"T21 (e)(iii) release level","named":true,"result":"FAIL","res":{"out":"fallback-removed","calls":3,"dir":false}}
+{"variant":"M8","row":"U14 (i) link to stale outside","named":true,"result":"FAIL","res":{"code":"ENOTDIR","readdirOfLockPath":1,"outsideFile":true,"link":true}}
+{"variant":"M8","row":"U14 (ii) link to fresh outside","named":true,"result":"FAIL","res":{"code":"ELOCKED"}}
+{"variant":"M11","row":"U16 (b) link swapped after listing","named":true,"result":"FAIL","res":{"code":"ENOTDIR","outsideFile":false,"link":true}}
+{"variant":"M12","row":"U9 budget spent","named":true,"result":"FAIL","res":{"out":"M12->fallback-removed","renameCalls":0,"dir":false,"marker":false}}
+{"variant":"M12","row":"U13 (vi) fallback slot guard","named":false,"result":"FAIL","res":{"out":"M12->fallback-removed","renameCalls":3,"rmdirCalls":1,"dir":false,"marker":false}}
+{"variant":"M12","row":"T21 (e)(ii) release level","named":true,"result":"FAIL","res":{"out":"M12->fallback-removed","calls":1,"replacementSurvives":false}}
+{"variant":"M12","row":"T21 (e)(iii) release level","named":true,"result":"FAIL","res":{"out":"M12->fallback-removed","calls":1,"dir":false}}
+{"variant":"M13","row":"U13 (vi) fallback slot guard","named":true,"result":"FAIL","res":{"out":"fallback-removed","renameCalls":3,"rmdirCalls":1,"dir":false,"marker":false}}
+{"variant":"M14","row":"U3 (i) link: outside mtime unchanged","named":true,"result":"FAIL","res":{"claimNull":true,"outsideEmpty":true,"mtimeUnchanged":false}}
+{"variant":"M15","row":"U3 (ii) link swapped after step 2","named":true,"result":"FAIL","res":{"claimNull":false,"outsideEmpty":false}}
+{"variant":"M16","row":"U8 link holding the marker","named":true,"result":"FAIL","res":{"owned":true}}
+{"variant":"M17","row":"U16 (c) link swapped after the unlink","named":true,"result":"FAIL","res":{"code":"ELOCKED","link":false}}
+{"summary":"correct passes every row; every listed mutant fails every row named for it"}
 ```
 
 ---
 
-_This verdict is binding. Implementation may NOT proceed without modification._
+_This verdict is binding. Implementation may proceed under the plan as audited (sha256 c3d0c688...); every M1-M17 kill must be repeated on the real code (D4)._

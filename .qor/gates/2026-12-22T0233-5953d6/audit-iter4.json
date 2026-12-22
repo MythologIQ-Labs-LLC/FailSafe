@@ -1,0 +1,29 @@
+{
+  "phase": "audit",
+  "session_id": "2026-12-22T0233-5953d6",
+  "ts": "2026-12-22T18:44:31Z",
+  "target": ".failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md",
+  "verdict": "PASS",
+  "report_path": ".failsafe/governance/evidence/issue-528-b224/AUDIT-PLAN-iter4.md",
+  "report_sha256": "baa047a42f451185abfb1842fbf7a8c94cd00e70999590591847041234aaeffd",
+  "risk_grade": "L2",
+  "findings_categories": [],
+  "violations": [],
+  "target_content_hash": "c3d0c688f3be8a8d857a2ef5b011229e911213b344d94165968ba6008744a04d",
+  "iteration": 4,
+  "source_revision": "20510ae1f7bbfbd1e870f925d1dba303c3f00695",
+  "reviewer": "fresh-context independent AI Judge (Claude), re-run under owner authorization 14; did not author the plan",
+  "human_oversight_note": "independent adversarial review by an AI Judge; no human reviewed this gate, and the verdict is the AI Judge's. The caller supplied the human_oversight value 'override'; 'override' means no human reviewed this gate. The repository owner authorized it (authorization 11, recorded in owner_authorization) for the #528 B224 audit and seal gates only. It authorizes nothing beyond this gate's attribution and does not override technical findings, the verdict, tests or evidence requirements. Owner authorization 14 ordered this re-run, with sanitized host paths and no change to outcomes",
+  "owner_authorization": {
+    "path": ".failsafe/governance/evidence/issue-528-b224/OWNER-OVERRIDE-AUTHORIZATION-11.md",
+    "sha256": "df32043f086e7e928a71a5be316014bdc3e5d7d1973ec4171cbf4e3321de527c"
+  },
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "override",
+    "ts": "2026-12-22T18:44:31Z"
+  }
+}

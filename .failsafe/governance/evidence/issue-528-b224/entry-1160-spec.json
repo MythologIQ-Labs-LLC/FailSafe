@@ -1,0 +1,17 @@
+{
+ "number": 1160,
+ "title": "GATE TRIBUNAL - plan-528-b224-stale-lock-recovery (iteration 4) PASS",
+ "fields": {
+  "Timestamp": "2026-12-22T18:44:37Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-22T0233-5953d6`",
+  "Risk Grade": "L2",
+  "Verdict": "PASS",
+  "Target": "`.failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md` (iteration 4, sha256 c3d0c688f3be8a8d857a2ef5b011229e911213b344d94165968ba6008744a04d)",
+  "Report": "`.failsafe/governance/evidence/issue-528-b224/AUDIT-PLAN-iter4.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-22T0233-5953d6/audit-iter4.json` (singleton audit.json is identical; ai_provenance audit / claude / human_oversight override, owner authorization 11 for the #528 B224 audit and seal gates only; override means no human reviewed this gate)",
+  "Owner Authorization": "`.failsafe/governance/evidence/issue-528-b224/OWNER-OVERRIDE-AUTHORIZATION-11.md` (sha256 df32043f086e7e928a71a5be316014bdc3e5d7d1973ec4171cbf4e3321de527c)"
+ },
+ "body": "GATE TRIBUNAL iteration 4 for #528 B224. Under owner authorization 14 (sha256 4461ee2e...), a fresh-context independent AI Judge that did not write the plan re-ran the audit with sanitized host paths. No human reviewed it. The verdict is the AI Judge's, and the override authorizes nothing beyond this gate's attribution. The Judge formed its own verdict before reading the original iteration-4 report (949755a9). Its verdict equals the original's (PASS, L2), and the report records the finding-level comparison. Both grounds of the iteration-3 report on record are resolved. V1 (M8 survives U14, carrying forward #1156 V1): M8 is now reap step 1 only and fails U14 (i) (readdirSync of the lock path called) and the new U14 (ii) (ELOCKED, not ENOTDIR). V2 (M12 cannot be killed): LD7 now has one guard site per slot, so M12 reaches an unguarded fallback and fails T21 (e)(ii), T21 (e)(iii) and U9's budget case; M13 and U13 (vi) cover the fallback slot's guard. The original iteration-3 grounds V11.1 (stranded claimer markers in tombstones, now disclosed and counted in Phase 3 with tombstonesForeign 0) and V11.2 (LD11 (d), fallback rmdir) are resolved. The Judge's own transcription on this host passed every named row and killed M4, M6, M8 and M11-M17 at every row named for them; the planner's model re-ran with exit 0 (26 rows, 14 mutants); M1, M5 and M7 hold by walk. D4 is achievable. No violation. Non-blocking: the resolution map cites the original #1158 numbering rather than the on-record V1/V2 and #1156 V1. verdict_reconcile rc 0, 0 findings. No Shadow Genome entry (PASS). Next: /qor-implement (Phase 1 red run on baseline first). No source edit, push, PR or merge."
+}
