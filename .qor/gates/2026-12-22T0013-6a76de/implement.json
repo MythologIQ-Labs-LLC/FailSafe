@@ -1,41 +1,36 @@
 {
   "phase": "implement",
   "session_id": "2026-12-22T0013-6a76de",
-  "ts": "2026-12-22T01:33:47Z",
+  "ts": "2026-12-22T03:15:43Z",
   "files_touched": [
-    "FailSafe/extension/src/qorelogic/shadow/ShadowGenomeMigration130.ts",
-    "FailSafe/extension/src/qorelogic/shadow/ledgerReference.ts",
-    "FailSafe/extension/src/qorelogic/shadow/SchemaVersionManager.ts",
-    "FailSafe/extension/src/qorelogic/shadow/ShadowGenomeManager.ts",
-    "FailSafe/extension/src/sentinel/engines/VerdictEngine.ts",
-    "FailSafe/extension/src/test/qorelogic/ShadowGenomeLedgerRef.test.ts",
-    "FailSafe/extension/src/test/qorelogic/ShadowGenomeMigration130.test.ts",
-    "FailSafe/extension/src/test/qorelogic/ShadowGenomeVerdictPath.test.ts",
-    "FailSafe/extension/src/test/qorelogic/ShadowGenomeManager.test.ts",
-    "FailSafe/extension/src/test/qorelogic/SchemaVersionManager.test.ts",
-    "FailSafe/extension/src/test/extension-arch/shadow-genome-activation.extensionHost.test.ts",
-    "docs/FEATURE_INDEX.md"
+    "docs/META_LEDGER.md",
+    "docs/SHADOW_GENOME.md",
+    "docs/PROCESS_SHADOW_GENOME.md",
+    "docs/GOVERNANCE_INDEX.md",
+    "docs/SYSTEM_STATE.md",
+    ".qor/intent-lock/2026-12-22T0013-6a76de.json",
+    ".failsafe/governance/evidence/issue-502/shadow/LEDGER-RECHAIN.md",
+    ".failsafe/governance/evidence/issue-502/shadow/rechain502b.py",
+    ".failsafe/governance/evidence/issue-502/shadow/IMPLEMENTATION-merge.md"
   ],
   "commits": [
-    "b0aa1c34",
-    "bbe5fd57",
-    "0570bba5"
+    "3d1a2fbd",
+    "fcb80e80"
   ],
   "test_summary": {
-    "passed": 1683,
+    "passed": 1700,
     "failed": 0,
     "skipped": 12
   },
+  "test_summary_basis": "focused Node-host mocha regression (85) plus npm run test:node on the merged tree; see the record",
+  "source_revision": "3d1a2fbd",
+  "pinned_base": "12666aee1b56a3500bb7e522634a91546420b132",
   "plan_path": ".failsafe/governance/plans/plan-502-shadow-genome-ledger-ref.md",
   "plan_sha256": "88239e1b3d7a2373599469748754753a9a3738ea10ca1eba5166b6d5ed080271",
-  "record_path": ".failsafe/governance/evidence/issue-502/shadow/IMPLEMENTATION.md",
-  "audit_gate": ".qor/gates/2026-12-22T0013-6a76de/audit-iter3.json (PASS, ledger #1158)",
-  "advisories_applied": [
-    "AD1",
-    "AD2"
-  ],
-  "test_summary_basis": "focused Node-host mocha regression (85) plus npm run test:node (1598 pass, 12 platform skips)",
-  "vscode_test": "not completed on this host: the VS Code updater mutex (vscode-updating) blocks both configurations, at baseline too; see IMPLEMENTATION.md",
+  "record_path": ".failsafe/governance/evidence/issue-502/shadow/IMPLEMENTATION-merge.md",
+  "record_content_hash": "3d6ff65f8f50ca3925a23e12e2c9d380781d5be419d2bd3e51f3aa66aa950f62",
+  "audit_gate": ".qor/gates/2026-12-22T0013-6a76de/audit-iter3.json (PASS, ledger #1166, formerly branch-local #1158)",
+  "delivery_status": "implemented (merge of main 12666aee); not sealed, pushed or merged",
   "human_oversight_note": "absent: no human reviewed this implementation; it authorizes no merge or release",
   "ai_provenance": {
     "system": "Qor-logic",
@@ -43,6 +38,6 @@
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-22T01:33:47Z"
+    "ts": "2026-12-22T03:15:43Z"
   }
 }
