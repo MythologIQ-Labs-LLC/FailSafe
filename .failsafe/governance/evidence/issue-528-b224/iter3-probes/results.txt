@@ -1,0 +1,169 @@
+# Plan iteration 3 probes (2026-12-22, Windows 11 Pro 10.0.26300 x64, NTFS, system Node v24.19.0).
+# Each probe ran from this folder in fresh os.tmpdir() folders that it removed; every child it started exited or was killed.
+# Staging probe target: FailSafe/extension/out compiled from the unmodified baseline source (no fix exists yet).
+
+## node identity.cjs 200
+{
+ "node": "v24.19.0",
+ "platform": "win32-x64",
+ "results": [
+  {
+   "name": "empty: rmdir then mkdir (T21 (e)(ii) seam)",
+   "rounds": 200,
+   "devSame": 200,
+   "inoSame": 0,
+   "birthSame": 150,
+   "identitySame": 0,
+   "oldMarkerFound": 0
+  },
+  {
+   "name": "marked: rmSync recursive then mkdir",
+   "rounds": 200,
+   "devSame": 200,
+   "inoSame": 0,
+   "birthSame": 54,
+   "identitySame": 0,
+   "oldMarkerFound": 0
+  }
+ ]
+}
+
+## node dirrename.cjs
+{
+ "node": "v24.19.0",
+ "platform": "win32-x64",
+ "res": {
+  "a no handle": {
+   "rename": "ok",
+   "lockPathAfter": "absent",
+   "tombUnlink": "ok",
+   "tombRmdir": "ok"
+  },
+  "b same-process handle on marker (r)": {
+   "rename": "EPERM",
+   "lockPathAfter": "present"
+  },
+  "b2 same as b, then the fallback (handle still open)": {
+   "rename": "EPERM",
+   "lockPathAfter": "present",
+   "fallbackUnlink": "ok",
+   "fallbackRmdir": "ok",
+   "lockPathAfterFallback": "absent"
+  },
+  "c other process holds marker, FileShare ReadWrite, Delete": {
+   "childReady": true,
+   "rename": "EPERM",
+   "lockPathAfter": "present",
+   "fallbackUnlink": "ok",
+   "fallbackRmdir": "ok",
+   "lockPathAfterFallback": "absent",
+   "childExit": "exited"
+  },
+  "c other process holds marker, FileShare ReadWrite": {
+   "childReady": true,
+   "rename": "EPERM",
+   "lockPathAfter": "present",
+   "fallbackUnlink": "EBUSY",
+   "lockPathAfterFallback": "present",
+   "childExit": "exited",
+   "afterChildExit": {
+    "rename": "ok",
+    "lockPathAfter": "absent",
+    "tombUnlink": "ok",
+    "tombRmdir": "ok"
+   }
+  },
+  "d other process fs.watch on the lock directory": {
+   "childReady": true,
+   "rename": "ok",
+   "lockPathAfter": "absent",
+   "tombUnlink": "ok",
+   "tombRmdir": "ok",
+   "childExit": "exited"
+  },
+  "e other process has the lock directory as its working directory": {
+   "childReady": true,
+   "rename": "EBUSY",
+   "lockPathAfter": "present",
+   "childExit": "exited",
+   "afterChildExit": {
+    "rename": "ok",
+    "lockPathAfter": "absent",
+    "tombUnlink": "ok",
+    "tombRmdir": "ok"
+   }
+  },
+  "f tombstone name taken by a non-empty directory": {
+   "rename": "EPERM",
+   "markerStillAtLockPath": true
+  }
+ }
+}
+
+## node release-contention.cjs 500 0 / 500 2 / 500 4
+{"node":"v24.19.0","platform":"win32-x64","cycles":500,"pollers":0,"out":{"rename":{"cycles":500,"firstAttemptFailed":{},"failedAfter3":0,"leftovers":0},"unlink":{"cycles":500,"firstAttemptFailed":{},"failedAfter3":0,"leftovers":0}}}
+{"node":"v24.19.0","platform":"win32-x64","cycles":500,"pollers":2,"out":{"rename":{"cycles":500,"firstAttemptFailed":{},"failedAfter3":0,"leftovers":0},"unlink":{"cycles":500,"firstAttemptFailed":{},"failedAfter3":0,"leftovers":0}}}
+{"node":"v24.19.0","platform":"win32-x64","cycles":500,"pollers":4,"out":{"rename":{"cycles":500,"firstAttemptFailed":{},"failedAfter3":0,"leftovers":0},"unlink":{"cycles":500,"firstAttemptFailed":{},"failedAfter3":0,"leftovers":0}}}
+
+## node swap.cjs
+{
+ "node": "v24.19.0",
+ "platform": "win32-x64",
+ "res": {
+  "U16 (a) replaced by a claimed directory": {
+   "listed": [
+    "owner-1-0123456789abcdef"
+   ],
+   "step3Lstat": "ENOENT",
+   "recheckRealDir": true,
+   "unlinkStale": "ENOENT",
+   "rmdir": "ENOTEMPTY",
+   "replacementAfter": [
+    "owner-2-fedcba9876543210"
+   ]
+  },
+  "U16 (b) replaced by a link": {
+   "listed": [
+    "owner-1-0123456789abcdef"
+   ],
+   "step3StaleThroughLink": true,
+   "recheckRealDir": false,
+   "outsideAfterRefusal": [
+    "owner-1-0123456789abcdef"
+   ],
+   "withoutRecheck_unlink": "ok",
+   "outsideAfterM11": []
+  },
+  "V8 claim through a link swapped in after step 2": {
+   "step2RealDir": true,
+   "step3Create": "ok",
+   "outsideAfterCreate": [
+    "owner-3-00000000000000ab"
+   ],
+   "step4List": [
+    "owner-3-00000000000000ab"
+   ],
+   "step5RealDir": false,
+   "discard": "ok",
+   "outsideAfterDiscard": []
+  },
+  "T21 (e)(ii) guard after replacement: marker found": "0/200"
+ }
+}
+
+## node harness-gated3.cjs <out> N <cell> (summary lines; earlier runs on this host: empty-fresh 5+50+150, empty-held 50+150, marked 50, all with the same per-round outcome)
+{"cell":"empty-fresh","node":"v24.19.0","platform":"win32-x64","rounds":50,"firstFailing":{"1":50},"refused":{},"ackMissing":50,"roundsWithGateTimeout":0,"flags":{"A.readyWaited=true B.freshRemoved=true B.removalRefused=false timeouts=none":50}}
+{"cell":"empty-held","node":"v24.19.0","platform":"win32-x64","rounds":50,"firstFailing":{"1":50},"refused":{},"ackMissing":50,"roundsWithGateTimeout":0,"flags":{"A.readyWaited=false B.freshRemoved=true B.removalRefused=false timeouts=none":50}}
+{"cell":"marked","node":"v24.19.0","platform":"win32-x64","rounds":50,"firstFailing":{"2":50},"refused":{"LOCK_BLOCKED":100},"ackMissing":0,"roundsWithGateTimeout":50,"flags":{"A.readyWaited=false B.freshRemoved=false B.removalRefused=true timeouts=A-at-rename":50}}
+
+## Earlier runs on this host in the same session, summary lines transcribed verbatim from the console
+# node identity.cjs 200 (first run): empty shape inoSame 0, birthSame 140, identitySame 0, oldMarkerFound 0; marked shape inoSame 0, birthSame 68, identitySame 0, oldMarkerFound 0
+# node harness-gated3.cjs <out> 5 empty-fresh
+{"cell":"empty-fresh","node":"v24.19.0","platform":"win32-x64","rounds":5,"firstFailing":{"1":5},"refused":{},"ackMissing":5,"roundsWithGateTimeout":0,"flags":{"A.readyWaited=true B.freshRemoved=true B.removalRefused=false timeouts=none":5}}
+# node harness-gated3.cjs <out> 50 <cell>
+{"cell":"empty-fresh","node":"v24.19.0","platform":"win32-x64","rounds":50,"firstFailing":{"1":50},"refused":{},"ackMissing":50,"roundsWithGateTimeout":0,"flags":{"A.readyWaited=true B.freshRemoved=true B.removalRefused=false timeouts=none":50}}
+{"cell":"empty-held","node":"v24.19.0","platform":"win32-x64","rounds":50,"firstFailing":{"1":50},"refused":{},"ackMissing":50,"roundsWithGateTimeout":0,"flags":{"A.readyWaited=false B.freshRemoved=true B.removalRefused=false timeouts=none":50}}
+{"cell":"marked","node":"v24.19.0","platform":"win32-x64","rounds":50,"firstFailing":{"2":50},"refused":{"LOCK_BLOCKED":100},"ackMissing":0,"roundsWithGateTimeout":50,"flags":{"A.readyWaited=false B.freshRemoved=false B.removalRefused=true timeouts=A-at-rename":50}}
+# node harness-gated3.cjs <out> 150 <cell>
+{"cell":"empty-fresh","node":"v24.19.0","platform":"win32-x64","rounds":150,"firstFailing":{"1":150},"refused":{},"ackMissing":150,"roundsWithGateTimeout":0,"flags":{"A.readyWaited=true B.freshRemoved=true B.removalRefused=false timeouts=none":150}}
+{"cell":"empty-held","node":"v24.19.0","platform":"win32-x64","rounds":150,"firstFailing":{"1":150},"refused":{},"ackMissing":150,"roundsWithGateTimeout":0,"flags":{"A.readyWaited=false B.freshRemoved=true B.removalRefused=false timeouts=none":150}}

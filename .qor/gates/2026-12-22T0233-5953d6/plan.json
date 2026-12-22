@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-22T0233-5953d6",
-  "ts": "2026-12-22T17:46:37Z",
+  "ts": "2026-12-22T18:10:19Z",
   "plan_path": ".failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md",
   "phases": [
     "red test (test files only; no product change)",
@@ -19,17 +19,21 @@
   "originating_remediation": "FailSafe #528 residual B224: two processes recovering the same stale risk-store lock at once can both hold it and lose an acknowledged update (owner authorization 9 section 4)",
   "boundaries": {
     "limitations": [
-      "the fix makes lock ownership verifiable and stops any process from removing a lock it has not verified as stale",
-      "it does not make a file-system lock a lease with fencing. D1 holds only on a workspace where every FailSafe process runs a build with this fix",
-      "a build older than this fix on the same workspace keeps a pre-fix double-hold exposure (LD11). A holder that stalls for more than `LOCK_MARGIN_MS` (1000 ms, unchanged) between its last ownership check and its rename can still overwrite a later holder",
-      "at baseline that margin was 1000 ms plus 5 to 1005 ms of proper-lockfile's future-dated mtime, and after this fix it is 1000 ms plus or minus the file-system timestamp offset, measured at -0.5 to +3.2 ms on this host (LD10). When two recoverers both write a marker into the same directory, both back off and the directory waits out `staleMs` before anyone takes it, so a mutate can end LOCK_TIMEOUT (a refusal, never a lost update). A process that exits abnormally while holding the lock leaves its marked directory for stale recovery. When a release cannot remove its marker or directory within its bounded retries (another process holds the marker open without delete sharing, or a volume without POSIX delete semantics keeps a delete-pending name), the lock waits out `staleMs`, so nonce-store calls (3000 ms timeout, 5000 ms stale) can end LOCK_TIMEOUT for up to about 5 s (LD7). Windows is qualified locally",
-      "Linux is covered only by the hosted Linux job and by the owner's Linux re-run (Q1)"
+      "the fix makes lock ownership verifiable and stops any process from removing a lock it has not verified as stale, but it does not make a file-system lock a lease with fencing",
+      "D1 holds only on a workspace where every FailSafe process runs a build with this fix, and a build older than this fix on the same workspace keeps a pre-fix double-hold exposure (LD11)",
+      "a holder that stalls for more than `LOCK_MARGIN_MS` (1000 ms, unchanged) between its last ownership check and its rename can still overwrite a later holder (at baseline that margin was 1000 ms plus 5 to 1005 ms of proper-lockfile's future-dated mtime, and after this fix it is 1000 ms plus or minus the file-system timestamp offset, measured at -0.5 to +3.2 ms on this host, LD10)",
+      "when two recoverers both write a marker into the same directory, both back off and the directory waits out `staleMs` before anyone takes it, so a mutate can end LOCK_TIMEOUT (a refusal, never a lost update)",
+      "a process that exits abnormally while holding the lock leaves its marked directory for stale recovery",
+      "when a release can neither rename its directory away nor unlink its marker (a handle held without delete sharing, P2 and P6), or its single fallback `rmdir` fails, the lock waits out `staleMs`, so nonce-store calls (3000 ms timeout, 5000 ms stale) can end LOCK_TIMEOUT for up to about 5 s (LD7)",
+      "a process killed between its release rename and the removal of its tombstone, or a tombstone whose removal fails, leaves one directory named `<lock>.<marker>` holding one empty file beside the lock, which nothing reads and which never blocks the lock (LD7)",
+      "Windows is qualified locally, and Linux is covered only by the hosted Linux job and by the owner's Linux re-run (Q1)"
     ],
     "non_goals": [
       "replacing proper-lockfile",
       "changing `LockQueue` fairness, the lock budget, `staleMs`, lock timeouts or any RiskStore read, compare or write path",
       "changing the nonce store's per-nonce markers (FX985) or the OpenHands legacy-lock handling (B231)",
-      "protecting a FailSafe build older than this fix, or a fixed build sharing a workspace with one, against the pre-fix double hold (LD11)"
+      "protecting a FailSafe build older than this fix, or a fixed build sharing a workspace with one, against the pre-fix double hold (LD11)",
+      "sweeping tombstones left by killed processes"
     ],
     "exclusions": [
       "version bump, tag, release, any `.github/workflows/**` change, any new dependency, any lockfile change, live installed-host acceptance (separate gate after seal)"
@@ -40,25 +44,25 @@
       "entry_id": "FX972",
       "operation": "MODIFIED",
       "test_path": "FailSafe/extension/src/test/shared/risk-store/RiskStore.staleRecovery.test.ts",
-      "test_descriptor": "two fixed-build processes recovering one crashed lock at once, empty or marked, never lose an acknowledged update (5 forced rounds per cell, every acknowledged id on disk, fresh-directory removal staged)"
+      "test_descriptor": "two fixed-build processes recovering one crashed lock at once, empty or marked, never lose an acknowledged update (5 forced rounds per cell, every acknowledged id on disk, fresh-directory removal and held-directory refusal staged)"
     },
     {
       "entry_id": "FX983",
       "operation": "MODIFIED",
       "test_path": "FailSafe/extension/src/test/shared/fileLock/staleLockReap.test.ts",
-      "test_descriptor": "a stale lock is removed only after the directory is verified real and every marker stale; links are refused; every reap error is a typed refusal"
+      "test_descriptor": "a stale lock is removed only after the directory is verified real and every marker stale; links are refused; a replacement directory that is held or linked survives; every reap error is a typed refusal"
     },
     {
       "entry_id": "FX983",
       "operation": "MODIFIED",
       "test_path": "FailSafe/extension/src/test/shared/fileLock/lockOwnership.test.ts",
-      "test_descriptor": "ownership needs the exact sole marker; a claimed lock cannot be removed by `rmdir`; the budget counts from before the marker"
+      "test_descriptor": "ownership needs the exact sole marker in a real directory; a replaced directory is never owned; a claimed lock cannot be removed by `rmdir`; the budget counts from before the marker"
     },
     {
       "entry_id": "FX983",
       "operation": "MODIFIED",
       "test_path": "FailSafe/extension/src/test/shared/fileLock/lockRelease.test.ts",
-      "test_descriptor": "release removes the lock with a handle open on the marker, retries transient errors, and never removes another holder's directory"
+      "test_descriptor": "release renames the held directory to a per-claim tombstone under the guard, falls back to an unlink and one rmdir when a handle refuses the rename, and never removes another holder's directory"
     },
     {
       "entry_id": "FX985",
@@ -77,16 +81,16 @@
     "`node .failsafe/governance/evidence/issue-528-b224/repro/harness.cjs FailSafe/extension/out 300` (repository root, four times) and `node .failsafe/governance/evidence/issue-528-b224/repro/busy.cjs 24 .failsafe/governance/evidence/issue-528-b224/repro/harness.cjs FailSafe/extension/out 300` - free-running qualification",
     "`powershell -NoProfile -ExecutionPolicy Bypass -File tools/reliability/prepush-validate.ps1` (no skip flags) - the repository pre-push gate"
   ],
-  "iteration": 2,
-  "source_revision": "91c5f52c13cb2f1398d18d6ba8f251e3022c8f9b",
-  "plan_sha256": "63b2b93d8e2ceb5db651729ca47e0389f01fdc788eecbb343a9e534ef6aed870",
-  "supersedes_plan_sha256": "41558ecffea6278b9e7ac18bd121bdbd33436324798cc33be12d72fb9743babc",
+  "iteration": 3,
+  "source_revision": "7b04babed9dcd07dd32b3de216599448b714cfc7",
+  "plan_sha256": "06ba62f694ae59b2168337a2edcac4e71a0525022189caa5ab7c192805060d42",
+  "supersedes_plan_sha256": "63b2b93d8e2ceb5db651729ca47e0389f01fdc788eecbb343a9e534ef6aed870",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-22T17:46:37Z"
+    "ts": "2026-12-22T18:10:19Z"
   }
 }
