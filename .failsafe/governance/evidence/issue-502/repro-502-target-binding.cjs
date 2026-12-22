@@ -30,20 +30,29 @@ const SCRIPTS = [
   "embedded-runtime/validate-runtime.cjs", "embedded-runtime/zip-read.cjs", "embedded-runtime/runtime-manifest.cjs",
   "embedded-runtime/guardrail-paths.cjs", "embedded-runtime/sbom.cjs", "embedded-runtime/launchers.cjs",
 ];
+// LD9 (iteration 3): copied, with the same HEAD-blob assertion, exactly when committed at HEAD.
+const OPTIONAL_SCRIPTS = ["vsix-target-binding.cjs"];
 const SOURCE_FILES = ["package.json", "README.md", "CHANGELOG.md", "media/icon.png", "media/failsafe-icon.svg"];
 const sha256 = (b) => crypto.createHash("sha256").update(b).digest("hex");
 const git = (...a) => spawnSync("git", a, { cwd: REPO, encoding: "utf8" }).stdout.trim();
+const atHead = (rel) => spawnSync("git", ["cat-file", "-e", `HEAD:FailSafe/extension/scripts/${rel}`], { cwd: REPO }).status === 0;
+
+function copyScript(root, rel) {
+  const from = path.join(EXT, "scripts", ...rel.split("/"));
+  const to = path.join(root, "scripts", ...rel.split("/"));
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.copyFileSync(from, to);
+  assert.equal(git("hash-object", to), git("rev-parse", `HEAD:FailSafe/extension/scripts/${rel}`), rel);
+}
 
 /** Copy the production scripts and source inputs; prove each script copy is the HEAD blob. */
 function makeRoot(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "fs-502-repro-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  for (const rel of SCRIPTS) {
-    const from = path.join(EXT, "scripts", ...rel.split("/"));
-    const to = path.join(root, "scripts", ...rel.split("/"));
-    fs.mkdirSync(path.dirname(to), { recursive: true });
-    fs.copyFileSync(from, to);
-    assert.equal(git("hash-object", to), git("rev-parse", `HEAD:FailSafe/extension/scripts/${rel}`), rel);
+  for (const rel of SCRIPTS) copyScript(root, rel);
+  for (const rel of OPTIONAL_SCRIPTS) {
+    if (atHead(rel)) copyScript(root, rel);
+    else if (fs.existsSync(path.join(EXT, "scripts", ...rel.split("/")))) throw new Error(`${rel} exists but is not committed`);
   }
   for (const rel of SOURCE_FILES) {
     const to = path.join(root, ...rel.split("/"));
@@ -172,6 +181,7 @@ test("RED: the validator must refuse a package whose packaged package.json drops
   const r = validateCli(root, archives["linux-x64"], ["--require-runtime"]);
   t.diagnostic(`validate-vsix exit ${r.status}: ${r.out.split("\n").slice(-2).join(" | ")}`);
   assert.notEqual(r.status, 0, "a linux-x64 package with no SQLite declaration and no native binary validated");
+  assert.match(r.out, /^\[FAIL\] .*better-sqlite3/m, "refused by a [FAIL] line, not a crash (audit O1)");
 });
 
 test("RED: the validator must refuse a manifest whose first TargetPlatform is not the Identity's", (t) => {
@@ -182,6 +192,7 @@ test("RED: the validator must refuse a manifest whose first TargetPlatform is no
   const r = validateCli(root, archives["linux-x64"], ["--require-runtime"]);
   t.diagnostic(`validate-vsix exit ${r.status}: ${r.out.split("\n").filter((l) => /Native|VSIX validated|FAIL/.test(l)).join(" | ")}`);
   assert.notEqual(r.status, 0, "validator took linux-x64 from a Property while <Identity> declares win32-x64");
+  assert.match(r.out, /^\[FAIL\] .*TargetPlatform/m, "refused by a [FAIL] line, not a crash (audit O1)");
 });
 
 test("RED: the driver must not admit a stale namesake left by an earlier run", (t) => {
