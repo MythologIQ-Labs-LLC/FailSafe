@@ -41757,3 +41757,59 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record. Source 0b388156 is the audited source on top of #759. 58 focused tests pass; lint 0 errors; test:node has one failure, T8, which needs PowerShell. Linux only; no real Bicameral or Open Design server was run. Known gaps N1 to N6 are in the report. No person reviewed this. Not sealed; the merge waits for the hosted Full Test Suite on the final head.
 
 ---
+
+### Entry #1215: PLAN (RETROSPECTIVE, AFTER THE MERGE) - plan-757-editor-save-wording (iteration 1)
+
+**Timestamp**: 2026-12-22T23:49:28Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-22T2349-85362c`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-757-editor-save-wording.md` (iteration 1, sha256 75b99aca7f3df23597c6a2ea760e03f895eafdd4181b38ceb3ccc676084edc4f, copy at `.failsafe/governance/evidence/issue-505-wording/PLAN-iter1.md`)
+**Gate**: `.qor/gates/2026-12-22T2349-85362c/plan-iter1.json` (ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `75b99aca7f3df23597c6a2ea760e03f895eafdd4181b38ceb3ccc676084edc4f`
+**Previous Hash**: `7a70a9ac07922fcbca08655eb6889c0f609c828a4ec24a231c3b37c9333e7cbd`
+**Chain Hash (Merkle seal)**: `aff237339fe658d4a308dec350ffe0e97f6c17503c3a8919b21fae604534e609`
+
+**Decision**: Retrospective plan for PR #757, which was merged as ad117c35 on 2026-12-22 with no plan and no /qor-audit, against the AGENTS.md rule. Written so that the merged change can be audited before the next release. Recorded after its audit, because the ledger chain had to follow PR #759 and the MCP schema fix; the audited text is the same. No person reviewed this plan.
+
+---
+
+### Entry #1216: GATE TRIBUNAL - plan-757-editor-save-wording (iteration 1) VETO
+
+**Timestamp**: 2026-12-22T23:49:28Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-22T2349-85362c`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-757-editor-save-wording.md` (iteration 1, sha256 75b99aca7f3df23597c6a2ea760e03f895eafdd4181b38ceb3ccc676084edc4f; candidate 82e25416, merged as ad117c35)
+**Report**: `.failsafe/governance/evidence/issue-505-wording/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `c3052c161883d90c3c10a21b1f3124f4a5f9df5032ad8c056b552d5d7ad1cdda`
+**Previous Hash**: `aff237339fe658d4a308dec350ffe0e97f6c17503c3a8919b21fae604534e609`
+**Chain Hash (Merkle seal)**: `08dd8826e5308b5e35cc8abbd0777fdd5201960be032b28f3e1bf7446ec53e32`
+
+**Decision**: Independent fresh-context late GATE TRIBUNAL of the merged PR #757 by an AI subagent that wrote none of it; no person reviewed this audit. The merge stands and needs no revert: no behaviour changed and the new tests are real. Three binding findings: B1, #757 itself wrote that function and file size limits are evaluated when a file is saved, which nothing does; B2, two texts still promised a block, so the plan's D1 and the unreleased changelog line were untrue; B3, the plan was wrong about the settings text, its reach and its precedents. A corrective change is due before the next release. Shadow Genome Failure Entry #429.
+
+---
+
+### Entry #1217: PLAN - plan-757-editor-save-wording (iteration 2, answers VETO #1216)
+
+**Timestamp**: 2026-12-22T23:49:28Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-22T2349-85362c`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-757-editor-save-wording.md` (iteration 2, sha256 57032b50d384171f18a0707ab5937d228e54b8d7e87773158917f22487135f27; supersedes iteration 1)
+**Gate**: `.qor/gates/2026-12-22T2349-85362c/plan-iter2.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `57032b50d384171f18a0707ab5937d228e54b8d7e87773158917f22487135f27`
+**Previous Hash**: `08dd8826e5308b5e35cc8abbd0777fdd5201960be032b28f3e1bf7446ec53e32`
+**Chain Hash (Merkle seal)**: `a12395c5de6c5a37c80c8e40d6f1f43cc8563e26f2821a453956d7b4d272ff89`
+
+**Decision**: Iteration 2 adds the corrective change c9d07a2f, which is not pushed, and corrects the plan. It rewrites the texts the first audit listed: the block written into agent files (B256), two glossary entries, the strict mode description, the README, the process guide and eight wiki pages among them. Two tests are new or changed and fail on the texts before. The correction was written before this plan was audited, as the plan says. No person reviewed this plan. Next: an independent /qor-audit of iteration 2.
+
+---

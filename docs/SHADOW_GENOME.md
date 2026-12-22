@@ -5250,3 +5250,24 @@ The narrower rule answered a non-binding note of the audit before. Its effect on
 None by the Judge. REMEDIATE #1206 and iteration 4 (PLAN #1207): one shared rule and a table of all states and actions.
 
 ---
+
+## Failure Entry #429
+
+**Date**: 2026-12-22T23:49:28Z
+**Verdict ID**: GATE TRIBUNAL plan-757-editor-save-wording iteration 1 VETO (session 2026-12-22T2349-85362c; report .failsafe/governance/evidence/issue-505-wording/AUDIT-PLAN-iter1.md; ledger Entry #1216)
+**Failure Mode**: infrastructure-mismatch, specification-drift (a change that removed false promises of protection wrote a new one)
+
+### What Failed
+PR #757 corrected texts that said FailSafe blocks an editor save. One of its new sentences said that size limits are evaluated at save time, which no code does, and other texts with the old promise stayed.
+
+### Why It Failed
+The sentence was reworded to drop the word that was wrong, and what was left was not checked against the code. The search looked for the known phrases only. No audit ran before the merge.
+
+### Pattern to Avoid
+- When a sentence claims that something is checked or blocked, find the code that does it before you keep or rewrite the sentence.
+- Search for the claim in other words, not only for the phrase that was reported.
+
+### Remediation Attempted
+None by the Judge. Iteration 2 (PLAN #1217) corrects every text the audit listed and adds tests for the two that ship in source.
+
+---

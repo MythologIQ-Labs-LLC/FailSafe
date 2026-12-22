@@ -1,174 +1,175 @@
 # AUDIT REPORT
 
-**Tribunal Date**: 2026-12-22T20:26:00Z
-**Target**: `.failsafe/governance/plans/plan-mcp-ignore-server-schemas.md` (iteration 1, sha256 da735e2e84d4491950f768b0c06863ed3fd79c1bc2200da5ce1693cce8996776, recomputed)
-**Plan binding**: `.qor/gates/2026-12-22T2015-14a6f8/plan.json` (byte-identical to `plan-iter1.json`; `plan_sha256` equals the above; `source_revision` c3ad6394434e1cd489d778132f22ad945bc1ae73). `check_prior_artifact`: found, valid.
-**Candidate**: `c3ad6394` = `f176381b` + `b8c9e607` + `c3ad6394`. Audited at HEAD `7fe30bf0`, which adds only the plan, gate files, session pointer and plan-gate script.
-**Baseline**: `2925255f` (PR #759 head; not audited here), above protected `main@ad117c35`. The two MCP/Bicameral integration folders are identical at both revisions.
-**Session**: `2026-12-22T2015-14a6f8`
+**Tribunal Date**: 2026-12-22T22:41:00Z
+**Target**: `.failsafe/governance/plans/plan-757-editor-save-wording.md` (iteration 1, sha256 75b99aca7f3df23597c6a2ea760e03f895eafdd4181b38ceb3ccc676084edc4f)
+**Candidate**: `82e25416bbcc481d3577a3348ea66487cf81cb29`, merged as `ad117c35ef9b43b6291ffdee85f29adac5688a38` (PR #757)
+**Also read**: HEAD `e7a13a00`, for what is still wrong today
+**Baseline**: `63bbd5cf` (#756)
 **Risk Grade**: L2
-**Auditor**: the Qor-logic Judge, a fresh-context AI subagent under frozen qor-logic 0.176.1. It wrote none of the change, plan or records. No human reviewed this audit. Solo mode: no external reviewer or codex plugin is configured.
-**Human oversight**: NOT DECIDED. The owner has not made a human_oversight decision for this gate. No gate artifact, ledger entry, Shadow Genome entry or commit was written.
+**Auditor**: the Qor-logic Judge, a fresh-context AI subagent under qor-logic 0.176.1. It wrote none of the plan, texts, code or tests. No person reviewed this audit. Solo mode: no external reviewer was used.
+**Timing**: LATE. The change was already merged to main. This is not a pre-implementation verdict and nothing is backdated.
+**Records**: no gate artifact, ledger entry, Shadow Genome entry or commit was written by this audit.
 
 ---
 
-## VERDICT: PASS
+## VERDICT: VETO
 
 ---
 
-### Executive Summary
+### Summary
 
-The defect is real. With the SDK defaults, one tool result held the event loop for 612 ms with a 26-letter value, and the time grows about four times for every two letters. With the change, the same calls block for 5 ms or less. The fix is complete for this client: `outputSchema` is the only server-supplied schema the SDK compiles or runs, and `McpClientHost` is the only place in `FailSafe/extension/src` that builds an MCP client. All seven tests the plan names as failing on the baseline do fail there, and pass here.
+The main claim of #757 is true: FailSafe only observes editor saves. The change alters text only, its tests are real, and no assertion was weakened. Every sentence it put into the product's own screens is acceptable.
 
-The change is not free. Where a server declares a schema and then breaks it, the SDK used to refuse the answer. The parsers replace that refusal for a list field holding an object, a string or a number. They do not replace it for a missing or null list, for a malformed feature entry, or for the answer to a ratify call, which nothing parses. The plan does not say so (N1). I reproduced each case. None blocks, for three reasons: it takes a server that breaks its own declared schema without reporting an error; for a server that declares no schema the behavior is exactly as before; and the SDK's own high-level server refuses to send such an answer. A possible editor freeze is the larger loss.
+It fails on three points, all in text:
 
-This was the closest call in the audit. Evidence that a supported Bicameral release declares output schemas and sends results that break them would make N1 binding.
+1. One sentence that #757 itself wrote is false. It says FailSafe evaluates the Section 4 Razor when a file is saved and reports denials. No code does that. It is the same kind of fault the PR set out to remove.
+2. The plan's D1 and the unreleased CHANGELOG line are not true today. The wiki still says "Block in Enforce mode", and the README still speaks of a "writes-blocked dialog".
+3. The plan makes false or misleading statements about what it corrected, what it missed and its precedents.
 
-### Step 0 (independently run)
+Main needs a small text correction before the next release. Nothing needs to be reverted.
+
+### Is it true that editor saves are only observed? Yes.
+
+- `src/extension/bootstrapGovernance.ts:118-142` is the only save listener that evaluates policy. Both its `.then` and its `.catch` return `[]` to `event.waitUntil`, so a denial never becomes even a rejection. It only logs and warns.
+- `src/extension/main.ts:438` is the other `onWillSave` listener. It records the edit for run capture.
+- `bootstrapGovernance.ts:201` (`onDidSave`) records provenance after the save.
+- `GovernanceRouter.handleFileOperation` returns true or false and has one production caller, the listener above. `EnforcementEngine` only returns a verdict.
+- `src/sentinel/VerdictRouter.ts` (end of `route`): enforcement for BLOCK is a "(Future)" comment. Sentinel blocks nothing either.
+- Real gates exist elsewhere, so "supported paths" is fair: the ACP proxy withholds `fs/write_text_file` and terminals (`AcpProxyClientHandler.ts:93`), skill install, backup and restore ask `writeAuthorization.ts`, and there is the optional commit check.
+
+No new sentence understates real protection.
+
+### Checks run
 
 | Check | Result |
 |---|---|
-| `governance-health --profile skill-entry` | 8/8 OK |
-| Step 0 gate check | found=True, valid=True, errors [] |
-| Step 0.3 `plan_iteration_status_lint` | rc 0 |
-| Step 0.4 unchanged-plan short-circuit | should_skip=False (first audit) |
-| Step 0.5 cycle count / session total | None / None |
-| Plan path | passed explicitly (detached clone without the branch name) |
-| `plan_test_lint`, `plan_enumeration_lint`, `plan_text_consistency_lint`, `delivery_branch_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_feature_tdd_lint` | rc 0, no output |
-| `plan_grep_lint` | rc 0, 1 citation truth-checked |
-| `ci_coverage_lint` | WARN: `oss-sast.yml::semgrep` not covered by CI Commands. Pre-existing, unrelated |
-| `workspace_fragility_check` | WARN: 333 legacy ledger hash-form failures, 4 dirty gate artifacts. Repository-wide |
-| `plan_live_progress_lint` | WARN: 43 findings, none in a file this change touches |
-| `sg_closure_lint` | tool error: relative path `qor/references/...` not found from the repository root. No result |
-| `gate_schema_freeze_lint` | rc 0 |
-| `publication_boundary_lint` | WARN: 811 findings repository-wide |
-| Step 0.7 spec-delta | not applicable: no delta declared |
-| `audit_risk_score` | option_b_required: false. The audit was independent anyway |
-| `verify-ledger --post-anchor --boundary 382` | post-anchor clean |
-| veto_pattern (run in a scratch clone) | not detected |
+| `governance-health --profile skill-entry` | OK |
+| Step 0 gate artifact | none exists; stated condition of this audit |
+| `plan_iteration_status_lint` | rc 0 |
+| plan_test, enumeration, text_consistency, delivery_branch, signature_widening, feature_tdd lints | rc 0, no findings |
+| `plan_grep_lint` | rc 0, but 0 citations checked: the plan has none |
+| `ci_coverage_lint` | WARN `oss-sast.yml::semgrep`, unrelated |
+| `audit_risk_score` | option_b_required false; this audit is independent anyway |
+| `prompt_injection_canaries` | rc 0; WARN only, code spans in META_LEDGER |
+| `runtime_contract_walk` | 0 findings |
+| `tsc -p ./` at `63bbd5cf` and `ad117c35` | both clean |
+| ESLint on the changed .ts files | 0 errors, 1 warning on an untouched line |
+| Structure comparison, string literals removed | all 8 changed source files identical, except the one new paragraph in the mode card, which is itself inside a template string. `package.json`: one string |
+| The four changed suites at `ad117c35`, vscode stand-in | 12, 7, 13 and 12 passing |
+| New tests against the old source | 5 fail, one per claim (lessons, card, /status, /intent, status bar). The tests are real |
+| Related suites: FirstRunModePicker, glossary (3), intentDecisionCommand, operatorConfirmation (2), GovernanceRouter, EnforceModeEvaluator, AxiomEnforcers | all pass |
+| Hosted Full Test Suite on `82e25416` (read from GitHub) | success, finished 19:26:25Z, merged 19:28:55Z. The plan's D4 is true |
 
-### Audit Passes
+Probe, `/tmp/judge/w757/probe.cjs`: compiled router, engine, evaluation router and policy evaluator. The GovernanceAdapter was replaced by a wrapper that calls the real policy evaluator; the adapter itself has no mode check.
 
-**1. The defect (LD1): CONFIRMED.**
-- Baseline source compiled in a scratch copy, real `BicameralMcpClient`, real SDK 1.32.0, real stdio server, schema pattern `^(a+)+$`. Longest event-loop block: 249 ms (22 letters, first call), 113 ms (24), 612 ms (26).
-- The validator alone, by total length including the final `!`: 57 ms (24), 215 to 257 ms (26), 858 to 929 ms (28). "About four times per pair" holds. The plan's 434 ms is a machine-dependent figure of the right size.
-- SDK lines 112 and 538 to 540 are as cited. The cited `git show` command returns the cited line 172, and also line 61, a comment the plan does not list.
-
-**2. Completeness of the fix (LD2): CONFIRMED.**
-- In the SDK client, `_jsonSchemaValidator` is used in one place, `cacheToolMetadata`. A supplied validator also stops the AJV validator from being constructed.
-- Input schemas: a tool whose `inputSchema` carries the pattern blocked for 1 ms or less, on both revisions. Input schemas are never compiled.
-- Elicitation: a server that sent `elicitation/create` with the pattern got "Method not found". FailSafe declares no capability and registers no handler. The SDK would not run a requested schema here in any case; it only applies defaults.
-- Tasks: no task store or handler is configured. Task metadata is read as plain strings.
-- Protocol fields: checked by the SDK's own fixed schemas. The only code that builds an expression from data is `uriTemplate.js`, which this client never calls. The reported server version is only split and parsed as integers.
-- Client construction: `new Client(` occurs once outside tests, in `mcpClient.ts`. Both production constructions (`bootstrapBicameral.ts:106`, `bootstrapOpenDesignMcp.ts:82`) pass no `clientFactory`. `src/mcp/FailSafeServer.ts` is a server, not a client.
-
-**3. What removing the check loses (LD3).** Same server, both revisions, schema declared:
-
-| Result sent | Baseline | Candidate |
-|---|---|---|
-| list field is an object | refused | refused, field named |
-| no `structuredContent` at all | refused | refused (SDK rule still active) |
-| `structuredContent` is an array | refused | refused (`CallToolResultSchema`) |
-| required `drifted`, `drift` or `features` missing | refused | read as an empty list |
-| `drifted` is null | refused | read as an empty list |
-| `drifted: ["D-1"]` | refused | entry dropped, empty list (disclosed) |
-| feature entry whose `decisions` is not a list | refused | entry dropped, empty history |
-| status not one of the allowed values | refused | kept with its value; not treated as drifted |
-| ratify answered with `{"error": ...}` | refused, 500, nothing recorded | 200, override recorded, verdict event emitted |
-| dashboard count is a string | refused | passed through as sent |
-
-- The other ten deferred tools keep their guards: a missing or wrong top-level field still throws.
-- Open Design: only `isError` and "content is a list" are checked. No production caller reads an Open Design tool result today, and `create_artifact` always throws, so nothing is misread.
-- "Allowed" decisions: no permission decision reads an MCP result.
-- Preflight: an operator saw no conflict line before (the refusal was only logged) and sees none now. The log line is what is lost.
-- See N1.
-
-**4. Callers handle the new error (LD3a): CONFIRMED by execution.**
-- `PreflightToL3Mediator.onTier3Queued`: logs a warning with the field name, does not throw.
-- History and drift routes: 500 with "bicameral result field ... is not a list", no ledger entry or event.
-- `gatherBicameralBriefs`: returns [].
-
-**5. A schema that does not compile (LD4): CONFIRMED.** Baseline: 0 tools listed, connection kept. Candidate: 6 tools listed.
-
-**6. Test Functionality.**
-
-| Test | Invokes unit | Asserts output | On the baseline source |
-|---|---|---|---|
-| five malformed-list tests | yes | yes, error names the field | all 5 fail ("Missing expected exception") |
-| missing or null field, real entries kept | yes | yes | passes (guards existing behavior) |
-| output-schema | yes, real SDK and process | yes | fails with the SDK's schema error |
-| bad-output-schema | yes | yes | fails, tool list is [] |
-
-None is presence-only. Mutation: a client that still compiles and runs every schema but ignores the outcome passes both schema tests while blocking for 445 ms. See N2.
-
-**7. Section 4 Razor: PASS.** `McpClientHost.ts` 250, `mcpClient.ts` 22, `parsers.ts` 145 lines (`wc -l`). No function over 40 lines, deepest nesting 2, no nested ternary.
-
-**8. Security / OWASP: PASS.** No credential, bypass, subprocess or deserialization change. A04 was considered for pass 3 and is recorded as N1: the parsers' tolerance of missing fields is not new, and the removed check never applied to a server that declares no schema.
-
-**9. Dependency, Orphan, Macro-architecture, Ghost UI, Filter-stage: PASS or not applicable.** No new dependency. `mcpClient.ts` is imported by `McpClientHost.ts`. No cycle, no UI change. `.github/` is untouched.
-
-**10. Feature Test Coverage: PASS.** Three rows, each with a test path and a behavioral descriptor. FX1024's "10 cases" is correct (8 + 2). See N5.
-
-**11. Infrastructure Alignment: PASS.** Every cited path, line and signature exists. `runtime_contract_walk`: 0 findings.
-
-**12. Prompt Injection: PASS.** rc 0. Four WARN hits, all quoted `<script` code spans already in `META_LEDGER.md`; none in the plan.
-
-**13. Version applicability: NO TOOL RESULT.** `version_applicability.validate` needs `pyproject.toml`, which this repository does not have. The plan excludes a version bump, so no release target is claimed.
-
-**14. Documentation drift: none reported.**
-
-**15. Unrelated changes: none.** Every hunk belongs to LD2, LD3, their tests, the changelogs or the index. The two changelog entries are identical, and true: "reported as an error" is a 500 for history and drift and a log line for preflight.
-
-**16. The change came before the plan. Precedent #597: HOLDS, for the order of work only.** #597 passed a plan written after the change and audited before the merge. It also says that implementing first breaks AGENTS.md and that no risk grade is exempt. So it supports auditing now; it does not excuse the order. Two differences: #597 was L1 and already pushed, this is L2 and not pushed. #759's plan names the AGENTS.md rule it broke; this plan only says the work came first (N4).
-
-**17. Other limitations: CONFIRMED.** The SDK's 10 MB buffer limit exists. A text answer that is not JSON reads as empty, as before.
-
-### Commands run
-
-| Command | Result |
+| Save | Result |
 |---|---|
-| `npx tsc -p ./` | rc 0 |
-| `npm run lint` | 0 errors, 148 warnings |
-| focused mocha run from CI Commands | 58 passing |
-| `npm run test:node` | rc 1: 1514 pass, 112 skipped, 1 fail (T8 `admitSkill runs the real PowerShell`: no `pwsh` on this machine; unrelated) |
-| razor736 | no OVER40, nesting 2 or less |
-| `test:citation-parity`, `test:runner-coverage` | pass |
-| 52 Bicameral, MCP, Open Design, interceptor and manifest suites, one by one with the vscode stub | 50 clean, 419 tests passing in total. `bicameral-activation` (stub lacks a function) and `governance-l3-preflight` (UI file not copied by plain `tsc`) fail the same way on the baseline |
+| Enforce, approved intent, a 902-line function nested 5 deep | allowed, no message |
+| Enforce, approved intent, `src/auth/login.ts` (L3), no L3 approval | allowed, no message |
+| Enforce, no intent, L2 file | denied and reported, not prevented |
+| Observe, no intent, L2 file | the same "policy denied editor save" error |
+| Assist, no intent, L2 file | the same "policy denied editor save" error |
 
-### Findings
+### Passes
 
-**Binding: none.**
+- Prompt injection, Security, OWASP, Dependency, Orphan, Filter-stage, Live progress: clear or not applicable (text only).
+- Ghost UI: clear. The card's new paragraph is static text.
+- Razor: no limit is newly crossed. `commands.ts` (710), `operatorConfirmation.ts` (855) and `FailSafeChatParticipant.test.ts` (267 -> 270) were already over 250 lines.
+- Macro architecture: clear.
+- Test Functionality: PASS. The old assertions required the false words ("writes blocked", "BLOCKED"); their replacements require the new sentence and refuse the old one. None is weaker.
+- Feature Test Coverage: the FX058 row is good, but the list is incomplete (N3).
+- Infrastructure Alignment and plan consistency: FAIL (B1, B2, B3).
 
-**Non-binding:**
+### Binding findings
 
-- **N1** (low to medium, `specification-drift`, does not block). `FailSafe/extension/src/integrations/bicameral/parsers.ts:42-49, 72-77`; `BicameralMcpClient.ts:110-112`; `roadmap/routes/bicameralDecisionRoutes.ts:183-186`. LD3 says what the old check protected and names only a list field of the wrong type. For a server that declares a schema it also refused a missing or null list, a malformed feature entry, and a wrong answer to ratify. These now read as "no drift", "no history" or a recorded ratification. The ratify case is the most serious: FailSafe writes a USER_OVERRIDE entry and emits "ratified", which closes the mirrored risk, although the server answered with an error object. The missing and null behavior appears in the plan only as a test description, not as a loss. The limitations list reads as complete and is not.
-- **N2** (low, `coverage-gap`, does not block). `FailSafe/extension/src/test/integrations/mcp/McpClientHost.sdkStdio.test.ts:114-122`. The title says "never compiled or run", but the tests only prove that a schema's outcome has no effect. The mutation in pass 6 freezes and still passes. The property holds today by reading `mcpClient.ts` and by measurement.
-- **N3** (low, does not block). LD5 says `McpClientHost.ts` "stays at 250 lines". It was 249 at `2925255f` and at `ad117c35`, and is now 250. The limit is met with no room left.
-- **N4** (low, does not block). The plan does not say that writing the change first breaks the AGENTS.md rule.
-- **N5** (low, does not block). `docs/FEATURE_INDEX.md` FX527 still counts "22 SG-035 cases" and a 135-line `parsers.ts`. The six new cases are not counted, the file has 145 lines, and the new tests cover the history, preflight and drift parsers, while the row is about the 11 deferred tools.
-- **N6** (low, does not block). `FailSafe/extension/src/integrations/mcp/mcpClient.ts:9-10` says each consumer's own parser checks results. Ratify and Open Design results have no parser, and the dashboard guard accepts any object.
+**B1. #757 wrote a false claim of protection.** `docs/wiki/SHIELD-Lifecycle-Workflow.md:67`. Severity: medium. BLOCKS. Category: `infrastructure-mismatch`.
 
-### Conditions before merge
+New text: "Evaluate Section 4 Razor at editor-save time; report policy denials". Nothing in the save path measures function length, file length or nesting. Enforce mode runs axioms 1, 3 and 2: intent, status, scope. The policy evaluator grades risk by path. The probe saved a gross violation and FailSafe said nothing.
 
-1. PR #759 merges first. If its final content changes any file in this change, or this branch is rebased with conflicts, the candidate needs a re-check.
-2. The PLAN, GATE TRIBUNAL and IMPLEMENT entries are chained after #759's entries, with the matching `GOVERNANCE_INDEX.md` line. The missing PLAN entry is a stated condition, not a finding.
-3. The GATE TRIBUNAL or IMPLEMENT entry records N1 as a known limitation, with the ratify case named, so the record does not rest on LD3 alone.
-4. The owner decides the human_oversight value for this gate.
-5. The hosted Full Test Suite is green on the final head (D4).
-6. A session seal exists before any release (D3).
+The same page still says at line 125: "Section 4 Razor applied at save-time | EnforcementEngine checks complexity". That is false too, three lines below a row that #757 edited.
 
-### Not run
+At HEAD the repository contradicts itself: `docs/wiki/Contributing-Guide.md:91`, corrected in #759, says "FailSafe does not check them when a file is saved."
 
-- Windows and macOS. VS Code host tests (`npm test`), Playwright, the hosted Full Test Suite.
-- A real Bicameral or Open Design server. Whether a supported Bicameral release (0.14 up to 0.16) declares output schemas is unknown; nothing in the repository says.
-- `npm run compile` in full: only its `tsc` step was run.
-- A freeze inside a real VS Code window. The block was measured in Node with the compiled extension code.
+**B2. D1 and the CHANGELOG line are not true.** Severity: medium. BLOCKS. Category: `specification-drift`.
 
-### Process Pattern Advisory
+D1: "no text that ships with FailSafe says that Enforce mode blocks an editor save". CHANGELOG `[Unreleased]`, line 11 in both copies: "README and wiki no longer say that Enforce mode blocks editor saves". Still there at HEAD:
 
-<!-- qor:veto-pattern-advisory -->
-No repeated-VETO pattern detected in the last 2 sealed phases.
+- `docs/wiki/Sentinel-Enforcement-Engine.md:116`: "**BLOCK** | Critical issue found | Block in Enforce mode, record to Shadow Genome". Sentinel judges file changes after they are on disk and blocks none.
+- `FailSafe/extension/README.md:176`: "the writes-blocked dialog offers `Set Governance Mode`". This file is in the VSIX. #757 renamed that dialog and edited the two lines above, but left this one.
+
+The CHANGELOG line would be published with the next release as a false statement.
+
+**B3. The plan is wrong about its own change.** Severity: low to medium. BLOCKS as plan text. Category: `specification-drift`.
+
+- a. LD1 says the settings text said that Enforce mode blocks saves. It did not. At `63bbd5cf`, `package.json:718` read "a denied editor save is reported, not prevented". The README mode table (line 279) was also already truthful.
+- b. LD2 says "Every such text now carries the sentence ... or says the same". Not so: B2, and the advanced level of the Enforcement Engine glossary entry, `glossary-content-2.ts:125-127` ("Advice->barrier"), while the other two levels got the sentence.
+- c. The limitation says two wiki lines "were in fact missed". More were: B1, B2 and the list below.
+- d. The plan does not declare two other changes in the diff: the wiki's default mode, Observe to Enforce, and the commit-hook line in Governance-Modes.
+- e. The precedents do not cover this case. See the next section.
+
+### Is a late audit after the merge an honest use of the precedents?
+
+The late audit is honest: the plan says at the top that it was written after the merge, names the broken rule and says nothing can undo the merge. The citations are weaker than they look:
+
+- #597: the plan and audit came after the code, but PR #432 was still open. It is an audit before merge.
+- #927: the same. PR #640 was unmerged and the entry sets merge obligations.
+- The entry before #591 is #590. It covers seven PRs, six of them without a seal. It says it "does NOT record an independent adversarial audit" and "deliberately does not claim to be a substitute for one". It discloses a gap; it does not close one by a late audit.
+
+So these are precedents for auditing late, not for auditing after the merge. The nearest record is #601, a retrospective SEAL after merge and release. The plan should say that no cited entry audits a change already on main. The plan's sentence that the owner accepted an AI audit for #757 could not be checked: nothing in the clone records it.
+
+### Remaining wrong or misleading texts at HEAD
+
+Wrong means the code contradicts it. "Ships" means it is inside the VSIX.
+
+| Text | Judgment |
+|---|---|
+| `docs/wiki/SHIELD-Lifecycle-Workflow.md:67` "Evaluate Section 4 Razor at editor-save time; report policy denials" | WRONG, written by #757 (B1) |
+| `docs/wiki/SHIELD-Lifecycle-Workflow.md:125` "Section 4 Razor applied at save-time; EnforcementEngine checks complexity" | WRONG (B1) |
+| `docs/wiki/Sentinel-Enforcement-Engine.md:116` "Block in Enforce mode" | WRONG (B2) |
+| `FailSafe/extension/README.md:176` "the writes-blocked dialog" | WRONG, ships (B2) |
+| `docs/wiki/Governance-Modes.md:80` "L3 mandatory approval: Human must approve all L3 changes" (Enforce Mode section) | WRONG for saves: the probe saved an L3 file without approval and without a message |
+| `docs/wiki/Governance-Modes.md:10` Assist, column Blocking: "On warnings" | WRONG: Assist never blocks. Same table as an edited row |
+| `FailSafe/extension/src/qorelogic/AgentConfigInjector.ts:63` "All writes are subject to EnforcementEngine (FailSafe Extension)." | WRONG, ships, and is written into users' agent files. An agent's own disk write never reaches the engine. Same line in `AGENTS.md:18`, `codex.md:3`, `.github/copilot-instructions.md:3` |
+| `FailSafe/extension/src/education/glossary-content-2.ts:125-127` advanced level, "Advice->barrier" | INCOMPLETE, ships: no save limit at this level |
+| `FailSafe/extension/src/education/glossary-content.ts:71` "L3 actions need your explicit approval before they run" | MISLEADING, ships: not true of saves |
+| `FailSafe/extension/README.md:214` and `docs/wiki/QoreLogic-Governance-Layer.md:3` "enforces safety policies at the editor boundary" | MISLEADING (README ships): the editor save is where it does not enforce |
+| `FailSafe/extension/README.md:288` heading "Save-Time Governance Gate" | MISLEADING heading, ships; the paragraph below is correct |
+| `FailSafe/extension/docs/PROCESS_GUIDE.md:46` "Strict policy gating (default)" | UNQUALIFIED, ships; no save limit anywhere in the guide |
+| `docs/wiki/Troubleshooting-and-FAQ.md:80` "For L3 blocks, check the L3 approval queue" | MISLEADING, inside the section #757 rewrote |
+| `docs/governance-mode-transitions.md:9` "verdicts gate actions; L3-classified operations require approval" | UNQUALIFIED, internal doc |
+| `FailSafe/extension/CHANGELOG.md:462, 482, 1402` and the root copy | WRONG as facts, but history of published versions; line 305 already corrects them. Leave |
+
+Related, not about Enforce blocking a save:
+
+- `docs/wiki/Configuration-Reference.md:13` gives the default mode as `"observe"`. WRONG: it is `enforce`. #757 corrected this fact on two other pages.
+- `FailSafe/extension/package.json:706` and `docs/wiki/Configuration-Reference.md:31`, strict mode "block on all warnings". WRONG: the setting is read into the config and no code uses it.
+- `docs/wiki/Sentinel-Enforcement-Engine.md:118` "block all actions" and `docs/wiki/Trust-Engine-and-Agents.md:111` "All pending actions are blocked", for quarantine. No blocking was found; the code lowers weight and shows the state.
+- `docs/FEATURE_INDEX.md:406` (FX299) still says "null -> Idle+BLOCKED tooltip". `docs/VS_CODE_AGENTS_WINDOW.md:147` still says the chat reply claims all writes are blocked. Both are stale since #757.
+
+Checked and correct: status bar, menu, chat, mode picker, mode card, VETO dialog, settings text, beginner and intermediate lessons and glossary, all three governance-mode lessons, `GovernanceRouter` messages, root `README.md`, `FailSafe/README.md`, `COMPONENT_HELP.md`, `Architecture-Overview.md:144`, ACP README, `CommitCheckRoute.ts:60`, the commit-hook line in Governance-Modes.
+
+### Non-binding findings
+
+- **N1.** `docs/wiki/Security-Model.md:54`, new text "Observe records, Assist warns". Low. In Observe and Assist, a save of an L2 file with no intent also raises the "policy denied editor save" error, because the policy adapter does not look at the mode. For the same reason `Troubleshooting-and-FAQ.md` step 2 (switch mode) does not stop the message. The behaviour is older than #757.
+- **N2.** "L3 approvals on supported paths" (README, settings, menu, wiki) names no path, and Enforce mode adds no L3 approval of its own. L3 approvals exist elsewhere, for example for architecture index proposals. Low; vague, not false.
+- **N3.** The plan's Feature Inventory lists only FX058. FX299, FX591 and FX594 have changed tests too. Low.
+- **N4.** The plan's limitation on tests omits two more untested texts: the settings description and the glossary entry. Low.
+
+### What was not run
+
+- `npm test` in a real VS Code. `commands-dispatch`, `commands-state` and `create-intent-enforce` need it; they fail to start with the stand-in at the baseline too. The hosted run covers them.
+- Playwright, Windows and macOS runs, a VSIX build.
+- An installed-host save. #505's installed-host cases (autosave, format on save, multi-root, remote) stay open; the finding rests on the code.
+- `sg_closure_lint`, `gate_schema_freeze_lint`, `publication_boundary_lint`, `workspace_fragility_check`, `prose_test_lint`, the cycle-count and session checks: no session or gate exists for this plan, or they are repository-wide.
+- The text list comes from searches and reading; a phrasing nobody searched for can remain.
 
 ### Disposition
 
-PASS L2 for candidate `c3ad6394`. Next: the owner's human_oversight decision, then the ledger entries after #759's, then `/qor-implement` as a record of the existing candidate. This audit authorizes no push, merge, tag or release.
+VETO. The merge stands and needs no revert. Before the next release:
+
+1. Correct `SHIELD-Lifecycle-Workflow.md:67` and `:125` (B1).
+2. Correct `Sentinel-Enforcement-Engine.md:116` and `README.md:176`, so that D1 and the CHANGELOG line become true (B2).
+3. Write plan iteration 2 with LD1, LD2, the limitation, the undeclared wiki changes and the precedents corrected (B3). State which rows of the list above are fixed and which are left.
+4. Re-run `/qor-audit` on the corrective change before it is merged.
+
+Category list for the gate: `infrastructure-mismatch`, `specification-drift`. A Shadow Genome entry is due with the VETO record; this audit did not write it.

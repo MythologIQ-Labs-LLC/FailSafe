@@ -1,0 +1,16 @@
+{
+ "number": 1216,
+ "title": "GATE TRIBUNAL - plan-757-editor-save-wording (iteration 1) VETO",
+ "fields": {
+  "Timestamp": "2026-12-22T23:49:28Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-22T2349-85362c`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-757-editor-save-wording.md` (iteration 1, sha256 75b99aca7f3df23597c6a2ea760e03f895eafdd4181b38ceb3ccc676084edc4f; candidate 82e25416, merged as ad117c35)",
+  "Report": "`.failsafe/governance/evidence/issue-505-wording/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)",
+  "Gate": "none written: one audit gate is written per session, for the iteration that ends the loop"
+ },
+ "body": "Independent fresh-context late GATE TRIBUNAL of the merged PR #757 by an AI subagent that wrote none of it; no person reviewed this audit. The merge stands and needs no revert: no behaviour changed and the new tests are real. Three binding findings: B1, #757 itself wrote that function and file size limits are evaluated when a file is saved, which nothing does; B2, two texts still promised a block, so the plan's D1 and the unreleased changelog line were untrue; B3, the plan was wrong about the settings text, its reach and its precedents. A corrective change is due before the next release. Shadow Genome Failure Entry #429."
+}
