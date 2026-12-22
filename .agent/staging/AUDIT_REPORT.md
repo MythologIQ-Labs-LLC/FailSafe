@@ -1,181 +1,183 @@
-# AUDIT REPORT - plan-502-package-target-binding, iteration 1
+# AUDIT REPORT - plan-502-package-target-binding, iteration 2
 
-**Date**: 2026-12-22T00:26:07Z
+**Date**: 2026-12-22T00:43:19Z
 **Phase**: GATE (native /qor-audit, frozen qor-logic 0.176.1)
-**Target**: `.failsafe/governance/plans/plan-502-package-target-binding.md` (sha256 `c7869c3a0c5e2f1654631d4f976fda9b3212e2425cd49ea0835ef171908d591e`, verified)
-**Session**: `2026-12-22T0013-f1f9ba` (plan gate `plan-iter1.json`)
-**Branch / head**: `fix/502-package-target-binding` @ `886f8c8a`, base `origin/main` `9c70ad92`
+**Target**: `.failsafe/governance/plans/plan-502-package-target-binding.md` (sha256 `c9968365c6784f68d284dac35be791a7cb1cec3c5e60f7c4981b8e73bd3ff92d`, verified)
+**Session**: `2026-12-22T0013-f1f9ba` (plan gate `plan-iter2.json`)
+**Branch / head**: `fix/502-package-target-binding` @ `fb8df717`, base `9c70ad92`; main is now `0b33a832`
 **Risk Grade**: L3
-**Judge**: fresh-context independent AI Judge (Claude). The Judge did not write this plan. No human reviewed this audit.
-**Mode**: Option B independent review (`audit_risk_score`: `option_b_required: true`, flag `high-citation-surface`); `should_run_adversarial_mode()` False (no Codex bridge), so this is one fresh-context reviewer.
+**Judge**: fresh-context independent AI Judge (Claude). The Judge did not write this plan and did not audit iteration 1. No human reviewed this audit.
+**Mode**: Option B independent review (`audit_risk_score`: `option_b_required: true`, flag `high-citation-surface`). `should_run_adversarial_mode()` is False (no Codex bridge), so this is one fresh-context reviewer.
 
 ## Verdict: VETO
 
-Three grounds survive: V1 `razor-overage`, V2 `specification-drift`, V3 `coverage-gap`. The defect is real and the overall design is sound. The binding gaps are in the Razor treatment of `validate-vsix.cjs`, in the definition of the manifest rule, and in the lack of real-output evidence.
+Two grounds survive:
+
+- V1 `infrastructure-mismatch`: the Definition of Done requires the committed reproduction harness to pass 6 of 6 at the head. As committed, it cannot load the new module.
+- V2 `specification-drift`: the LD8 no-runtime fallback contradicts D4.
+
+Iteration 1's grounds are closed:
+
+- V1 Razor is closed, and the after-measurements were reproduced independently.
+- V2 `<Identity>` cardinality is closed.
+- V3 is closed on its primary path. The fallback defect is V2 above.
+- The cleanup minor is closed.
+- The redaction record R1 is closed.
+
+The design itself (LD1-LD7) is sound. Both remaining grounds are mechanical plan-text defects.
 
 ## Step 0 / preflight
 
 | Check | Result |
 |---|---|
 | `governance-health --profile skill-entry` | 8/8 OK |
-| Plan gate | `.qor/gates/2026-12-22T0013-f1f9ba/plan-iter1.json` present (plan.json identical) |
-| `current_phase_plan_path()` | raises `Not on a phase branch` for `fix/...`; the plan path was passed explicitly to every lint |
+| Step 0 prior artifact | `plan.json` found, valid (identical to `plan-iter2.json`) |
 | 0.3 `plan_iteration_status_lint` | rc 0 |
-| 0.4 unchanged-plan | first audit of this plan; not applicable |
-| 0.5 cycle-count | no prior audit in this session |
-| 0.6 `plan_test_lint` | rc 0 |
-| 0.6 `plan_enumeration_lint`, `delivery_branch_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_feature_tdd_lint`, `plan_text_consistency_lint` | no findings |
-| 0.6 `plan_grep_lint` | 8 citations truth-checked, rc 0 |
-| 0.6 `ci_coverage_lint` | 1 WARN: `oss-sast.yml::semgrep` install step not in CI Commands (pre-existing, not phase-relevant) |
-| 0.6 `workspace_fragility_check` | high: 3 dirty gate artifacts, 333 legacy ledger hash-form failures (pre-existing), 73 local branches |
+| 0.4 unchanged-plan | `should_skip` False (plan amended since #1154) |
+| 0.5 cycle-count / session-total | none |
+| 0.6 `plan_test_lint`, `plan_enumeration_lint`, `plan_text_consistency_lint`, `delivery_branch_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_feature_tdd_lint` | no findings |
+| 0.6 `plan_grep_lint` | 9 citations truth-checked, rc 0 |
+| 0.6 `ci_coverage_lint` | 1 WARN: `oss-sast.yml::semgrep` install step (pre-existing, not phase-relevant) |
+| 0.6 `workspace_fragility_check` | high: 3 dirty gate artifacts, 333 legacy ledger hash-form failures (pre-existing), 75 local branches, 2224 diff lines |
 | 0.6 `plan_live_progress_lint` | 51 pre-existing frontend findings; none in this plan's files |
-| 0.6 `sg_closure_lint` | crashed: `FileNotFoundError qor\references\doctrine-shadow-genome-countermeasures.md` (frozen-runtime path defect; WARN-only, recorded) |
+| 0.6 `sg_closure_lint` | crashed: `FileNotFoundError qor\references\doctrine-shadow-genome-countermeasures.md` (frozen-runtime path defect; WARN-only, as in iteration 1) |
 | 0.6 `gate_schema_freeze_lint` | 0 unjustified new schemas |
-| 0.6 `publication_boundary_lint` | 763 findings. 13 are new on this branch: `.failsafe/governance/evidence/issue-502/repro-red-output.txt` commits absolute local temp paths under the operator's user profile (see Records R1) |
+| 0.6 `publication_boundary_lint` | 724 findings repository-wide; 0 under `evidence/issue-502/` or the plan (R1 closed) |
+| 0.7 spec-delta | no declared delta |
 | Prompt-injection canaries | rc 0. Only WARN `<script` code spans in META_LEDGER (pre-existing) |
 | `runtime_contract_walk` | 0 findings |
-| Version applicability | `change_class: hotfix`, no version bump or tag claimed; not a release-class target |
-| Ledger | #1153 recomputed: `chain_hash(c7869c3a..., ed09dffc...)` = `cda7080b7d38f2b5e6802cb6f3488e43ba5b9d5630d1b1e2e279fcbfd03c6c67`, matching the recorded value. #1152 (`ed09dffc...`) is main's tail |
+| Version applicability | `change_class: hotfix`, no version bump or tag claimed. `version_applicability.validate` cannot run in this repo because there is no `pyproject.toml`; not a release-class target |
+| Ledger | #1155 tail chain `3dee9e34...b824` matches the brief, and its Previous Hash is #1154's chain. Plan sha256, iteration 1 copy (`c7869c3a`, byte-identical to the plan at `886f8c8a`), `repro-red-output.txt` (`b3289089`, 0 local-path lines) and owner authorization 7 (`41705dbd`) all verified |
 
-## Reproduction (independent re-run)
+## Re-run results
 
-`node --test .failsafe/governance/evidence/issue-502/repro-502-target-binding.cjs` on Node 24.19.0, Windows 11, at HEAD 886f8c8a (scripts are byte-identical to 9c70ad92: `git diff 9c70ad92 HEAD` touches no `FailSafe/` file). Result: 6 tests, 1 pass, 5 fail, matching the plan.
+- **Reproduction harness at fb8df717.** `git diff 9c70ad92 HEAD` touches no `FailSafe/` file, and the scripts are identical to main 0b33a832. On Node 24.19.0, Windows 11: 6 tests, 1 pass (control), 5 fail.
+  - R1: the `targets.json` row `win32-x64` has sha256 `06ae8c8a...`, which equals the win32-arm64 archive.
+  - R2: linux-x64 has `582da67e...`, which equals alpine-x64.
+  - R3: the dropped SQLite declaration exits 0.
+  - R4: a Property `TargetPlatform` ahead of `<Identity>` exits 0.
+  - R5: the stale namesake is admitted.
 
-- The harness copies the ten modules and asserts each copy's `git hash-object` equals the HEAD blob. Validation is the real `createDefaults().validateOne` (child `validate-vsix.cjs <file> --require-runtime`); only `packageOne` is injected. The red result is genuine and runs on the real driver and validator.
-- R1: the `targets.json` row `target=win32-x64` has sha256 `06ae8c8a...`, which equals the win32-arm64 archive. The matching `SHA256SUMS.txt` line names `...-win32-x64.vsix`.
-- R2: the linux-x64 row has sha256 `582da67e...`, which equals the alpine-x64 archive.
-- R3: a package that drops better-sqlite3 exits 0.
-- R4: a Property `TargetPlatform` placed ahead of `<Identity>` exits 0 with `[PASS] Native SQLite binary matches target linux-x64`.
-- R5: a stale namesake is admitted.
+  The defect is reproduced again.
+- **`razor-measure.cjs` at the base.**
+  - `validate-vsix.cjs`: 304 lines; `main` lines 151-284, span 134, effective 109, nesting 1.
+  - `package-all-targets.cjs`: 121 lines; `createDefaults` 7/7/0; `packageAllTargets` 28/27/2.
 
-The defect is reproduced.
+  These equal LD7's "Before" column.
+- **Independent prototype.** In the scratchpad, outside the repository, the Judge wrote its own prototype of LD1-LD4 from the plan text alone.
+  - `razor-measure.cjs`:
+    - `validate-vsix.cjs`: 297 lines; `main` span 127, effective 103, nesting 1. Exactly LD7.
+    - `package-all-targets.cjs`: 134.
+    - `produceTarget`: 12/12/2.
+    - `packageAllTargets`: 27/26/2.
+    - `vsix-target-binding.cjs`: 59.
+    - `parseValidateArgs`: 16/16/1, with no nested ternary.
+    - `manifestTarget`: 12/12/1.
+    - `checkPackagedTarget`: 13/13/1.
+  - The units that came out one or two lines over their LD7 pin compress to it by joining a brace onto one line, so every LD7 number is achievable. All are within the Razor limits.
+  - The harness, adapted to copy the prototype and to include `vsix-target-binding.cjs`, passes 6 of 6.
+  - B6 (a partial file plus a throw leaves an empty directory) holds. B9 holds too: a directory occupies the name, the cleanup hits EISDIR, the original `validation failed for win32-x64` is rethrown, and `[WARN] could not remove` goes to stderr.
+- **Real vsce output census** (prototype `checkPackagedTarget`, which reads archives only).
+  - Archives:
+    - the 6.0.11 eight-target set in the main checkout's `dist-vsix/`;
+    - six #723 exports (linux-x64 and win32-x64, three heads);
+    - the #564 6.0.10 win32-x64 candidate.
+  - Each of the 15 is admitted without the flag and with `--expected-target` for its own target.
+  - Each is refused with `VSIX target mismatch` for its same-OS sibling. The sibling is the same OS with the other architecture, for example alpine-x64 against alpine-arm64.
+  - Installed `@vscode/vsce` 3.9.2 writes exactly one `<Identity` (`out/package.js` line 1123, `TargetPlatform` preceded by a space, values escaped for `"'<>&`). `out/publish.js` line 75 reads `Metadata[0].Identity[0]`.
+  - Exactly-one-`<Identity>` refuses no real vsce output.
 
-## Source-preimage and citation verification (against 9c70ad92)
+## Answers to iteration 1, checked
 
-- All ten December preimage blobs match at both 17453f72 and 9c70ad92, recomputed with `git rev-parse`.
-- The November preimages at cabef616 (`81f64bd2` driver, `4dcf6885` validator) differ from 9c70ad92.
-- cabef616's driver has `defaultValidateOne = (file) => runNode("validate-vsix.cjs", [file])` (line 35) and no `--require-runtime`, which confirms the November patch is obsolete. The plan does not apply it.
-- Every LD citation was checked against 9c70ad92 and is exact:
-  - driver: line 54 `validateOne: (file) =>`, line 80 stale loop, lines 86-87;
-  - validator: lines 153, 154, 238, 242, 281;
-  - `validate-runtime.cjs`: line 88;
-  - `release-artifacts.cjs`: line 62 spawn, line 114 `readManifest`, line 116 target refusal; the `<Identity>` reader is at line 53;
-  - workflows: `repo-standards-enforcement.yml` line 71, `voice-pack-candidate.yml` line 125, `release.yml` line 103;
-  - `packageAllTargetsRuntime.test.ts` line 37;
-  - `docs/ARCHITECTURE_PLAN.md` line 107;
-  - installed `@vscode/vsce` 3.9.2: `out/package.js` line 1123 and `out/publish.js` line 75.
-- Qualification evidence comment 7421602603 is cited in the heading. Comments 7421085927, 7183024301 and 7183675282 are cited in the preimage section.
-
-## Design review
-
-- **LD1**: sound. `packageAllTargets` already calls `validateOne(file, target)` (line 87). The new argv puts the flag value after the file, and `validateRuntimeIfPresent` only tests `args.includes("--require-runtime")`, so the extra arguments are harmless.
-- **LD2** (`produceTarget`): no wrong-file or race defect.
-  - The removed path is exactly the path `package-target.cjs --out` (vsce) overwrites today, so the delete adds no new destructive reach. The path is `outDir` plus a name derived from version and target; the version comes from the tag or `package.json`.
-  - `try`/`finally` removes refused, partial or throwing output.
-  - No concurrent writer to the same `outDir` is a supported scenario.
-  - Observation, not a ground: an exception thrown by `rmSync` inside `finally` (for example Windows EBUSY) would replace the original error message.
-- **LD3** (manifest rule): checked against real vsce output. Every real vsce-built archive on this host has exactly one `TargetPlatform`, inside exactly one `<Identity>`, equal to its target, and keeps `better-sqlite3` in `optionalDependencies`. The archives checked:
-  - the 6.0.11 eight-target set in `failsafe/FailSafe/extension/dist-vsix/`;
-  - six #723 exports (linux-x64 and win32-x64, three heads).
-
-  The v6.0.13 release assets were not obtained (no download was made). vsce 3.9.2 writes `TargetPlatform` only in `<Identity>`, and its `escape()` covers `"'<>&`. The SQLite declaration rule is sound: the source declares `better-sqlite3` in `optionalDependencies` only (`package.json` line 891), and real packaged manifests keep it. See V2 for the defect in the rule's definition.
-- **LD5/LD6**: confirmed.
-  - The runtime check (`validate-runtime.cjs` line 88) and `checkNativeBinary` still take the first `TargetPlatform`. That is safe only because LD3 runs first (immediately after line 238, before line 239).
-  - Standalone callers pass no flag. Their packages come from the source `package.json`, so the new no-flag rules hold for them.
-  - `release-artifacts.cjs` is untouched.
-- **Release manifest and checksum contracts**: byte-compatible. The row shape, field order, `SHA256SUMS.txt` format (`<sha>  <file>\n`), `targets.json` serialisation, and the manifest gating at line 80 and lines 95-100 are unchanged.
-- **Eight targets**: `NATIVE_TARGETS` is unchanged. The 64-pair matrix covers them, including the same-format pairs that only the name separates: linux-x64/alpine-x64, linux-arm64/alpine-arm64, and the x64/arm64 pair within each OS.
-- **`--source-only`**: without `--expected-target` the parser result is identical to today's. Combining `--source-only` with the flag is refused, which is new and is tested in V4. `release.yml` line 103 is unaffected.
-- **`--require-runtime` and embedded-runtime validation**: unchanged (lines 86 and 281 are kept). B8, V6 and V7 are guards.
+- **V1 Razor: CLOSED.**
+  - LD4 moves the native step into `checkPackagedTarget`, and `validate-vsix.cjs` and `main` shrink (304 -> 297; effective 109 -> 103). Verified by the Judge's own prototype.
+  - `checkNativeBinary` and `findNativeAddons` are used only at base lines 239 and 243, so swapping the line 4 import is safe.
+  - No unit grows except `package-all-targets.cjs`, which stays within limits.
+  - Under the owner's Option 2 rule as stated in the brief, touching an over-limit file without increasing it is admissible. The written record of Option 2 was again not found in this worktree; this ruling relies on the brief, as iteration 1's did.
+- **Native SQLite validation for callers without `--expected-target`: UNCHANGED for every well-formed package.**
+  - Without the flag, `parseValidateArgs` returns today's `sourceOnly` and `explicitVsix`.
+  - The native step runs at the same point: after the packaged `package.json` checks, and before `validateRuntimeIfPresent` and the manifest version and display-name checks.
+  - It uses the same `checkNativeBinary` arguments (`dependsOnSqlite` from the packaged file), returns the same message unchanged and logs the same `[PASS] Native SQLite binary matches target ...` line. Exit codes are the same.
+  - The only no-flag differences are the intended new refusals of malformed packages: a dropped SQLite declaration (R3), a second `<Identity>`, or a `TargetPlatform` outside `<Identity>` (R4).
+  - The target regex widens from `[a-z0-9-]+` to `[^"]+`. A non-NATIVE value is still refused by `checkNativeBinary` for a SQLite package; only the target string quoted in the message can differ.
+  - `--source-only` returns before the native step; combining it with the new flag is refused.
+  - Every caller passes no flag and uses real vsce output: `release-artifacts.cjs` line 62, `release.yml` line 103, `repo-standards-enforcement.yml` line 71, `voice-pack-candidate.yml` line 125, `tools/reliability/prepush-validate.ps1` lines 96 and 142, and `npm run validate:vsix`. All are compatible.
+  - `release-artifacts.cjs` lines 53 and 116 and `validate-runtime.cjs` line 88 are unchanged and agree with `manifestTarget` once LD3 holds.
+- **V2 cardinality: CLOSED.**
+  - LD3 counts `<Identity\b` and `<Identity\b[^>]*>`, reads `\sTargetPlatform="..."` inside the single element, and requires the whole-manifest `TargetPlatform\s*=` count to be 1 or 0 accordingly.
+  - Variant spellings fail closed: XML comments, `XTargetPlatform`, spaced or single-quoted attributes.
+  - V8 adds the two two-`<Identity>` shapes, each with and without the flag.
+- **V3 live run: CLOSED on the primary path.**
+  - `package-target.cjs` builds win32-* runtimes on a Windows host by download and extraction without executing the interpreter. `build-runtime.cjs` line 4 says so, and the win32-arm64 PyYAML comes from an sdist.
+  - `win32-x64 --with-runtime` has been run on this host in earlier cycles (gates of sessions `2026-11-26T0731-e7a823` and `2026-11-29T1625-7fd869`).
+  - `--source-only` passes on this worktree (v6.0.13).
+  - The step 3 differential (own slots validate under the real default validator, and the exchanged pair is refused) attributes the refusal to the binding. See V2 for the no-runtime branch.
+- **Cleanup minor: CLOSED** (LD2 guarded cleanup, B9; see the prototype check above).
+- **Records R1: CLOSED.**
 
 ## Rulings
 
-### Razor (Q1): the "+3 call-site edits" precedent is NOT admissible here -> V1
-
-- `docs/ARCHITECTURE_PLAN.md` line 107 is binding text: "Binding Razor checks enforce 250 physical lines per touched file, 40 effective lines per function". `validate-vsix.cjs` is a touched file at 304 lines, and its `main()` (lines 151-284) is about 130 lines.
-- #463 PR-1 LD12 is a locked decision scoped to one audited plan. It was never written into `ARCHITECTURE_PLAN.md` or `AGENTS.md` (line 19 of `AGENTS.md` repeats the plain limits). A plan-local exemption is not a standing rule.
-- The owner's later Option 2 interpretation for #723, as stated in the audit brief ("no violation introduced or increased, and a worsened unit is remediated to compliance"), supersedes the earlier precedent. The written record of that interpretation was not found in this worktree or in `failsafe-723`, so this ruling relies on the brief's wording.
-- Under that interpretation, growing an over-limit file from 304 to 307 lines, and an over-limit function by 2 lines (LD4 (c)), *increases* the existing violations. Both units become worsened units, and each must be remediated to compliance in this unit.
-- Q1 is therefore blocking, not "disclosed, non-blocking".
-
-### Q2: live packaging evidence is REQUIRED before seal -> V3
-
-- Every planned test feeds the new rules hand-built fixture manifests. The plan's only commitment is that the implement record "states whether ... or why not".
-- At L3, a new refusal rule placed on the release packaging step must be shown to admit real `package-target.cjs` (vsce) output and to refuse a real cross-target exchange before seal.
-- My offline check of 14 real archives reduces the risk but does not exercise the implemented code. Those archives also cannot pass full `validate-vsix.cjs`, because their source metadata versions differ.
-- Eight-target packaging and installed-host persistence stay #502 platform acceptance, as the plan says.
-
-### Q3: earlier valid targets left without manifests is ACCEPTABLE
-
-- Each leftover file was validated against its own requested target under the new binding.
-- No manifest is written.
-- `release-artifacts.cjs verify-set` refuses a directory without `SHA256SUMS.txt`.
-- In `release.yml` the `vsix-targets` upload (line 146) has no `if: always()`, so a failed packaging step uploads nothing.
-
-### Q5: a missing prebuild failing the suite is ACCEPTABLE (fail-closed is correct)
-
-- better-sqlite3 13.0.3 ships all eight prebuilds in its npm tarball and has no install script.
-- `test:node` runs in CI only on ubuntu-24.04 with Node 22, inside `test:all` in `pr-full-test.yml` and `release.yml`.
-- The `cross-platform-compile.yml` Windows and macOS legs run only `g4RecordAtomicity.test.cjs`.
-- On Node below 22, npm skips the optional dependency and the suite fails loudly rather than passing vacuously.
-- The plan's own Q5 (#592 `.nvmrc` coordination) has no file overlap and is not disputed.
-
-### Q4: branch-local numbering per the #699 precedent is not disputed.
-
-Main has moved: #749 merged as `0b33a832` (glob 14.0.2 -> 14.0.6). It touches only `FailSafe/extension/package.json` and `package-lock.json`, not the plan's affected files or the ten cited script blobs, which are unchanged at 0b33a832. Fixtures copy the source `package.json`, but its better-sqlite3 declaration is unchanged. The branch needs a main merge before any PR; no finding changes.
+- Q3 (earlier valid targets left without manifests) remains acceptable for iteration 1's reasons.
+- Q4 (branch-local numbering, then re-chain after main) is not disputed. Main 0b33a832 (#749) touches only `FailSafe/extension/package.json` and `package-lock.json`; the cited script blobs are unchanged.
+- Q5 (#592) shows no overlap.
 
 ## Findings (VETO grounds)
 
-### V1 - razor-overage (Section 4 Razor Pass)
+### V1 - infrastructure-mismatch (Definition of Done, Phase 2 tests, CI Commands vs the committed harness)
 
-LD4 grows `validate-vsix.cjs` from 304 to 307 lines and grows its about-130-line `main()` by 2 effective lines, so a touched file over 250 lines and a function over 40 lines both get larger. Neither `ARCHITECTURE_PLAN.md` line 107 nor the owner's Option 2 interpretation admits that. Phase 2 and D2 ("`validate-vsix.cjs` +3 lines") and Q1 ("non-blocking") fix this as the plan's intended outcome.
+D4, Phase 2 "Unit Tests" and the CI Commands all claim that `node --test .failsafe/governance/evidence/issue-502/repro-502-target-binding.cjs` passes 6 of 6 at the head ("red on 9c70ad92 and green at the head").
 
-**Required action**: amend LD4, Phase 2, D2 and Q1 so that no Razor violation in `validate-vsix.cjs` is introduced or increased. Any unit the change worsens must be remediated to compliance (file at most 250 physical lines, each touched function at most 40 effective lines, nesting at most 3), with the measured before and after sizes pinned in the plan. Route the file-internal shape through `/qor-refactor` as part of this unit's plan. Re-run `/qor-audit`.
+The committed harness copies a fixed list of ten modules (`SCRIPTS`, lines 28-31). It asserts each copy against its HEAD blob and runs the copied `validate-vsix.cjs`. Under LD4 (a), `validate-vsix.cjs` line 4 requires `./vsix-target-binding.cjs`, which is not in that list.
 
-### V2 - specification-drift (self-application sub-pass on LD3)
+The Judge ran the committed harness unchanged except for its source directory (pointed at the prototype). Every validator child failed with `Error: Cannot find module './vsix-target-binding.cjs'`. The control and the alpine swap failed, and four "RED" cases passed only because the validator crashed.
 
-The plan's discipline (originating_remediation and R4) is to bind the validated target to the reading its consumers use: vsce publish reads `Metadata[0].Identity[0]`, and `release-artifacts.cjs` line 53 reads the first `<Identity\b[^>]*>`. LD3's `manifestTarget` says "1 that is not a double-quoted attribute of the single `<Identity\b[^>]*>` element", but it never states the rule for the number of `<Identity>` elements.
+So D4 cannot be met without editing the harness. The plan declares no such edit in any Affected Files list. LD7's statement that the scratch prototype "passed the reproduction harness 6 of 6" can only hold with an undeclared harness change. An unplanned implement-time edit to the independent reproduction artifact is the implicit dependency this pass forbids.
 
-Consider a manifest with two `<Identity>` elements: the first has no `TargetPlatform` (universal to its consumers), and the second carries `TargetPlatform="win32-x64"`. It has exactly one `TargetPlatform` inside "an" `<Identity>`. An implementation that follows the LD3 text and passes every planned V1-V7 case can return `win32-x64` while every consumer reads universal. That repeats the first-match disagreement R4 exists to close.
+**Required action**: Governor:
+- Declare the harness change in an Affected Files list: add `vsix-target-binding.cjs` to `SCRIPTS`, with the same HEAD-blob assertion. Alternatively, define a separate head-side harness and leave the red-at-base harness unchanged.
+- State that the edit keeps the harness red on 9c70ad92. At the base, the binding module does not exist, so the list must tolerate its absence there, or the red run must use the unmodified committed copy.
+- Align D4, Phase 2 and the CI Commands with the declared change.
+- Re-run `/qor-audit`.
 
-No planned test covers a second `<Identity>`. V2's tests cover only a Property ahead of `<Identity>` and a doubled attribute.
+### V2 - specification-drift (LD8 fallback vs D4)
 
-**Required action**: amend LD3 to state the `<Identity>` cardinality rule (exactly one `<Identity` element, otherwise an error naming `Identity` or `TargetPlatform`). Add a red V-case for a two-`<Identity>` manifest, run with and without `--expected-target`. Re-run `/qor-audit`.
+LD8 step 1 allows a no-runtime fallback: "the steps below drop `--require-runtime`". D4 accepts the live packages "with the runtime, or without it and the reason recorded" and in the same sentence requires that "`live-swap.cjs` exits 0".
 
-### V3 - coverage-gap (Q2; Definition of Done)
+LD8 step 3 fixes `live-swap.cjs` to "the real `createDefaults()`". Its `validateOne` always passes `--require-runtime` (LD1), and step 3 has no flag to drop. Without a runtime, the own-slot run fails with `embedded-runtime-missing`, so the script can never exit 0. Its exchanged-pair assertion (`validation failed for win32-x64`) would also be met for the wrong reason.
 
-D4 and the CI Commands prove the binding only on fixture archives. The plan permits sealing without ever passing a real `package-target.cjs` (vsce) output through the new `--expected-target` path.
+In the branch the plan explicitly permits, the plan therefore either contradicts itself (substituting a non-default validator violates step 3) or makes D4 unattainable. The outcome is fail-closed (no false seal), but it is a plan-internal contradiction in a seal condition.
 
-**Required action**: amend Q2 and the Definition of Done to require, before seal, a recorded run on this Windows host:
-- `node scripts/package-target.cjs win32-x64 --out <a>` and `win32-arm64 --out <b>`, each with `--with-runtime` if the runtime builds here (otherwise without it, with the reason recorded);
-- `validate-vsix.cjs <a> --expected-target win32-x64` exits 0, and `<a> --expected-target win32-arm64` exits 1 with `VSIX target mismatch`, with the matching runtime flag;
-- the real driver (`packageAllTargets` with real `createDefaults()` and `targets: [win32-x64, win32-arm64]`), refusing the exchanged pair.
+**Required action**: Governor: amend LD8 and D4 so that the no-runtime branch is coherent. Either:
+- remove the fallback, so that LD8 requires the runtime and a build failure returns the cycle to `/qor-plan`; or
+- specify exactly what step 3 runs and asserts without the runtime. That must still prove the binding by an asserted `VSIX target mismatch` cause and not by any validation failure, and must not weaken the "real `createDefaults()`" requirement on the primary path.
 
-Record the exact commands, exit codes and output in the implement record. Re-run `/qor-audit`.
+Re-run `/qor-audit`.
 
-## Records (required with the amendment; not independent grounds)
+## Observations (not grounds)
 
-- R1: `repro-red-output.txt` (committed at 886f8c8a) contains 13 absolute local temp paths under the operator's user profile (`publication_boundary_lint`). Normalise them, for example to `<tmp>`, before any push, and update the sha256 the plan quotes.
+- LD6 omits two no-flag callers, `tools/reliability/prepush-validate.ps1` (lines 96 and 142) and `npm run validate:vsix`. Both are compatible (verified above); listing them would make LD6 complete.
+- The header comment of `native-targets.cjs` ("Used by package-target.cjs and validate-vsix.cjs") becomes stale once validate-vsix imports it through the binding module. The file is unchanged by design (LD5).
 
 ## Audit passes
 
 | Pass | Result |
 |---|---|
-| Security (L3) | No auth placeholders, credentials, bypassed checks or mock returns. No `.github/workflows`, signing or credential change. Pass |
-| OWASP A03 | `spawnSync` list-form argv, no shell (existing `runNode`); the flag value is checked with `Object.hasOwn` against `NATIVE_TARGETS`. Pass |
-| OWASP A04 | Fail-closed: refusals exit 1; zero `TargetPlatform` is universal, then refused by the native rule or by `--expected-target`. Pass |
-| OWASP A05/A08 | No secrets; `JSON.parse` only, no unsafe deserialisation. Pass |
+| Security (L3) | No auth placeholders, credentials, bypassed checks or mock returns. No workflow, signing or credential change. The new deletions target only `outDir/vsixName(version, target)`, the path vsce `--out` already overwrites. Pass |
+| OWASP A03 | List-form `spawnSync` argv, no shell (existing `runNode`). The flag value is checked with `Object.hasOwn` against `NATIVE_TARGETS`. Pass |
+| OWASP A04 | Fail-closed. Every malformed manifest shape refuses; cleanup failure never masks the original error. Pass |
+| OWASP A05/A08 | No secrets; `JSON.parse` only. Pass |
 | Ghost UI / live-progress | No UI. N/A |
-| Section 4 Razor | **VETO (V1)**. New `vsix-target-binding.cjs` and `package-all-targets.cjs` (121 lines) are declared within limits |
-| Self-application | **VETO (V2)** |
-| Test Functionality | B1-B8 and V1-V7 invoke the real driver or the real CLI and assert exit code, stderr, file presence or absence, and manifest contents. None is presence-only. The 64-pair matrix is meaningful (56 red pairs, including same-format pairs). B7 asserts the argv contract through an injected `run`, alongside B2-B4 end to end. Red-first is per behaviour (V4 is red on its stderr assertion). Pass, subject to V2's missing case |
-| Dependency | No new dependency; `Object.hasOwn` and `fs.cpSync` need Node 16.9 or later, and CI uses 22. Pass |
-| Macro architecture | Pure rule module separate from I/O; no cycles; `vsix-target-binding.cjs` reads `native-targets.cjs` only. Pass |
-| Feature Test Coverage | FX950 rows cite NEW behavioural tests; the FX911 n/a row is justified (hygiene and runtime checks unchanged). Pass |
-| Infrastructure Alignment | All citations exact (see above); vsce SDK citations verified in installed 3.9.2. Pass |
-| Filter-stage ordering | Binding (LD3) runs before `checkNativeBinary` and `validateRuntimeIfPresent`, which assume the single requested target. Pass |
-| Orphan detection | `vsix-target-binding.cjs` is required by `validate-vsix.cjs`. New `*.test.cjs` files are claimed by `test-file-discovery.cjs` (`node --test (test:node)`). `vsixTargetBindingFixtures.cjs` is a helper outside `TEST_FILE_RE`, with precedent `embeddedRuntimeFixtures.cjs`. Pass |
-| Documentation drift | FEATURE_INDEX FX950 row update declared; no new governance artifact class. No drift |
+| Section 4 Razor | Pass. No new or increased violation. `validate-vsix.cjs` and `main` shrink; new and touched units are within limits; no nested ternary required (Judge prototype) |
+| Self-application | Pass. The binding reads the target exactly as vsce publish and `release-artifacts.cjs` read it, and refuses every divergent shape |
+| Test Functionality | Pass. B1-B9 and V1-V8 invoke the real driver or the real CLI and assert exit code, specific stderr, file presence or absence, or manifest content. The 64-pair matrix asserts `VSIX target mismatch`. B1 and V5 guard against crash-vacuous refusals |
+| Dependency | No new dependency. Pass |
+| Macro architecture | Pure rule module, no I/O, requires only `native-targets.cjs`; no cycle. Pass |
+| Feature Test Coverage | FX950 rows cite new behavioural tests; the FX911 n/a row is justified. Pass |
+| Infrastructure Alignment | **VETO (V1)**. All LD citations (driver lines 54, 80, 86-87; validator lines 4, 153, 154, 238, 242, 281; `validate-runtime.cjs` line 88; `release-artifacts.cjs` lines 53, 62, 114, 116; workflow lines; vsce `package.js` line 1123 and `publish.js` line 75; test line 37) re-verified exact. The harness claim is false as written |
+| Plan-internal consistency | **VETO (V2)** |
+| Filter-stage ordering | SQLite declaration, then Identity, then the requested target, then the native binary. All of these come before `validateRuntimeIfPresent`, whose first-match read is safe only after LD3. Pass |
+| Orphan detection | `vsix-target-binding.cjs` is required by `validate-vsix.cjs`; new `*.test.cjs` are discovered by `test:node`; the fixture helper follows the `embeddedRuntimeFixtures.cjs` precedent. Pass |
+| Documentation drift | FX950 update declared; no new artifact class. No drift |
 
 ## Process Pattern Advisory
 
@@ -184,4 +186,6 @@ No repeated-VETO pattern detected in the last 2 sealed phases.
 
 ## Disposition
 
-VETO. Governor: amend the plan for V1, V2 and V3 (and records R1), then re-run `/qor-audit` as iteration 2 with a fresh-context Judge. No implementation may begin.
+VETO. Governor: amend the plan for V1 (declare and specify the harness change, and align D4, Phase 2 and the CI Commands) and V2 (a coherent LD8 no-runtime branch or none). Then re-run `/qor-audit` as iteration 3 with a fresh-context Judge. No implementation may begin.
+
+The gate's human_oversight value is `override` under owner authorization 7 (`.failsafe/governance/evidence/issue-502/OWNER-OVERRIDE-AUTHORIZATION-7.md`, sha256 `41705dbd...3819`). That authorization does not override technical findings or this VETO, and no human reviewed this audit.

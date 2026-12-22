@@ -5086,3 +5086,28 @@ The #502 unit A defect is real and was independently reproduced (5 red on the re
 None by the Judge, who may not edit plans. Required: amend the plan for V1, V2 and V3 (and normalise local paths in repro-red-output.txt), then re-run /qor-audit as iteration 2.
 
 ---
+
+## Failure Entry #422
+
+**Date**: 2026-12-22T00:44:37Z
+**Verdict ID**: GATE TRIBUNAL plan-502-package-target-binding iteration 2 VETO (session 2026-12-22T0013-f1f9ba; report .failsafe/governance/evidence/issue-502/AUDIT-PLAN-iter2.md; ledger Entry #1156, branch-local)
+**Failure Mode**: infrastructure-mismatch and specification-drift (a Definition of Done that names an evidence tool the plan's own change breaks, and a permitted fallback branch that contradicts a seal condition)
+
+### What Failed
+Iteration 2 closed all four iteration-1 items (Razor, Identity cardinality, live run, cleanup) and the design is sound; the Judge's own prototype reproduced the LD7 numbers and passed an adapted harness 6/6. Two plan-text defects remain:
+- D4, Phase 2 and the CI Commands require the committed reproduction harness to pass 6 of 6 at the head, but the harness copies a fixed list of ten modules that omits the NEW vsix-target-binding.cjs which validate-vsix.cjs will require. Unchanged, it fails at the head with Cannot find module (control red; four RED cases pass only because the validator crashes). The needed harness edit appears in no Affected Files list (V1).
+- LD8 permits a no-runtime branch and D4 still requires live-swap.cjs to exit 0, but LD8 step 3 fixes the real createDefaults(), whose validateOne always passes --require-runtime; in that branch the own-slot run must fail (V2).
+
+### Why It Failed
+- The prototype was checked with a locally adapted harness, and the adaptation was not carried back into the plan's Affected Files and Definition of Done.
+- The fallback wording ("the steps below drop --require-runtime") was written for the CLI step and not re-checked against the step whose validator is fixed by construction.
+
+### Pattern to Avoid
+- When a plan adds a module to a copied-tree harness or fixture, declare the harness edit in Affected Files and state how it stays red at the base.
+- For every permitted fallback branch, re-walk each Definition-of-Done clause it reaches; a fixed default component cannot drop a flag.
+- A harness whose RED cases assert only a non-zero exit is satisfied by a crash; keep a passing control in the same run.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V1 and V2, then re-run /qor-audit as iteration 3.
+
+---
