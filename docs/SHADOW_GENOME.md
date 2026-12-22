@@ -5059,3 +5059,30 @@ Iteration 2 closed all three #1144 grounds; the Judge reproduced each red result
 None by the Judge, who may not edit plans. Required: amend the plan for V1 and V2, then re-run /qor-audit as iteration 3.
 
 ---
+
+## Failure Entry #421
+
+**Date**: 2026-12-22T00:27:38Z
+**Verdict ID**: GATE TRIBUNAL plan-502-package-target-binding iteration 1 VETO (session 2026-12-22T0013-f1f9ba; report .failsafe/governance/evidence/issue-502/AUDIT-PLAN-iter1.md; ledger Entry #1154, branch-local)
+**Failure Mode**: razor-overage, specification-drift and coverage-gap (a plan-local Razor exemption carried forward, an under-specified manifest rule, and fixture-only proof of a release-path refusal rule)
+
+### What Failed
+The #502 unit A defect is real and was independently reproduced (5 red on the real driver and validator). Three plan problems:
+- LD4 adds 3 lines to validate-vsix.cjs (304 lines, main() about 130 lines), citing #463 PR-1 LD12. ARCHITECTURE_PLAN.md line 107 binds every touched file, and the owner's Option 2 interpretation forbids increasing an existing violation (V1).
+- LD3 requires one TargetPlatform "inside the single Identity" but never counts Identity elements. A second Identity can carry the only TargetPlatform while vsce publish and release-artifacts read the first, universal one (V2).
+- Every planned test feeds the new rules fixture manifests. No real vsce output was required to pass the new --expected-target path before seal (V3).
+
+### Why It Failed
+- An earlier plan's scoped exemption was treated as standing doctrine, without checking the later owner interpretation.
+- The rule was written for the attack it reproduced (a Property ahead of Identity), not for every structural way the consumers' reading can diverge.
+- Live packaging was left as "state whether or why not" instead of a seal condition.
+
+### Pattern to Avoid
+- Do not cite a plan-local Razor exemption. Touching an over-limit file must not increase it; remediate any worsened unit to compliance.
+- When binding a value to what a consumer reads, state the cardinality of every enclosing element the consumer indexes, and add a test for each.
+- At L3 on a release path, require real-output evidence through the new refusal rule before seal.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V1, V2 and V3 (and normalise local paths in repro-red-output.txt), then re-run /qor-audit as iteration 2.
+
+---

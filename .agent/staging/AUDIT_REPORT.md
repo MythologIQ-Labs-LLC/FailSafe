@@ -1,228 +1,187 @@
-# AUDIT REPORT
+# AUDIT REPORT - plan-502-package-target-binding, iteration 1
 
-**Tribunal Date**: 2026-12-09T22:52:00Z
-**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 3, sha256 fa0146f26b2bddcb598eb04b03a273e4db923e03d615dea4f27fc19592264667 LF-normalized, committed at `8f65fc15`)
-**Plan binding**: `.qor/gates/2026-12-09T2210-f2fdcc/plan.json` (byte-identical to `plan-iter3.json`); `check_prior_artifact` found it and it is valid.
-**Prior verdicts**: VETO L2, ledger #1144 (`AUDIT-PLAN-iter1.md`, grounds V1-V3); VETO L2, ledger #1146 (`AUDIT-PLAN-iter2.md`, grounds V1-V2), both under `.failsafe/governance/evidence/issue-701/`.
-**Research**: `docs/research-brief-701-nested-manifest-reconstruction-2026-12-09.md` (ledger #1142).
-**Baseline**: protected `main@17453f72d5fd8840083e0a4a91544f048e9f76b6` (tree `c94e99a5`, the merge base of the branch); installed frozen qor-logic 0.176.1 on CPython 3.11.9 (three pins re-hashed: `2bcf5b81...a7147c`, `64782f68...6515ac`, `ca6eb4d1...e4dbb`).
-**Session**: `2026-12-09T2210-f2fdcc`
-**Risk Grade**: L2
-**Auditor**: the Qor-logic Judge, a fresh-context subagent. It wrote none of the research, plan or code and did not audit iterations 1 or 2. `audit_risk_score` returned `option_b_required: true` (high-citation-surface); this review is the Option B review. No external reviewer or codex plugin is configured (solo mode; `capability_shortfall` emitted to the local, untracked shadow log).
-**Step 0**: `plan_iteration_status_lint` exit 0. Unchanged-plan short-circuit `should_skip=False` (content hash `fa0146f2...` differs from iteration 2). Cycle-count `check` and `check_session_total` both None. The explicit plan path was used because the frozen resolver refuses `fix/` branches.
-**Health and ledger**: `governance-health --profile skill-entry` 8/8 OK. `verify-ledger --post-anchor --boundary 382` post-anchor clean.
+**Date**: 2026-12-22T00:26:07Z
+**Phase**: GATE (native /qor-audit, frozen qor-logic 0.176.1)
+**Target**: `.failsafe/governance/plans/plan-502-package-target-binding.md` (sha256 `c7869c3a0c5e2f1654631d4f976fda9b3212e2425cd49ea0835ef171908d591e`, verified)
+**Session**: `2026-12-22T0013-f1f9ba` (plan gate `plan-iter1.json`)
+**Branch / head**: `fix/502-package-target-binding` @ `886f8c8a`, base `origin/main` `9c70ad92`
+**Risk Grade**: L3
+**Judge**: fresh-context independent AI Judge (Claude). The Judge did not write this plan. No human reviewed this audit.
+**Mode**: Option B independent review (`audit_risk_score`: `option_b_required: true`, flag `high-citation-surface`); `should_run_adversarial_mode()` False (no Codex bridge), so this is one fresh-context reviewer.
 
----
+## Verdict: VETO
 
-## VERDICT: PASS
+Three grounds survive: V1 `razor-overage`, V2 `specification-drift`, V3 `coverage-gap`. The defect is real and the overall design is sound. The binding gaps are in the Razor treatment of `validate-vsix.cjs`, in the definition of the manifest rule, and in the lack of real-output evidence.
 
----
+## Step 0 / preflight
 
-### Executive Summary
-
-Iteration 3 closes both grounds of #1146, and the three grounds of #1144 stay closed. The Judge built all 14 planned tests from the plan text in a session scratch directory (never in the repository) and ran them with the 29 carried tests against `git archive 2dad165e tools/governance`:
-- 43 tests ran: the 29 carried tests pass, exactly the 12 red-marked tests fail, the CR-holding guard passes, and the leaf-link test skips (`WinError 1314`, Q1).
-- Each of the 12 failures is behavioural: a wrong exit code, a written fsmonitor marker, or 2 plan opens instead of 1. None fails on wording.
-
-The Judge then drafted LD2, LD3, LD9 and LD10 from the plan text alone, in scratch:
-- All 43 tests pass, with the one leaf-link skip.
-- The Razor holds.
-- A 30-case manifest fuzz and a plan/argument sweep end only in exit 0 or a refusal with exit 2. None ends in a traceback or exit 1.
-- The real-repository probe gives exit 0, target `[6, 1, 0]`, `highest_tag` `v6.0.13` and blob `c5e9a878`.
-
-Every citation in LD1 to LD10 was re-walked. The ledger chain #1142 to #1147 is exact. No binding ground remains.
-
-### Closure of prior grounds
-
-| Ground | Iteration 3 answer | Judge result |
-|---|---|---|
-| #1144 V1 owner-rejected duplicate or non-root JSON version | LD9, LD10 (unchanged from iteration 2) | CLOSED. On the carried code, both repeated-key cases and all 9 canonical-root cases exit 0 with target `[6, 1, 0]`, and a run without `--repo-root` from the fixture directory exits 0. With the draft, each one exits 2 with the planned message. Scope: owner comment 7565620758 ("Require explicit repo root"; "duplicate JSON keys and mismatched canonical root version"). |
-| #1144 V2 same-bytes test not red | Count every `Path.open` of the plan | CLOSED. Python 3.11.9 `pathlib.py`: `read_bytes` opens through `self.open` (line 1050) and `read_text` does too (line 1058). On the carried code the assertion fails with `2 != 1`. The draft (`plan.read_bytes()` once) passes. |
-| #1144 V3 CRLF red claim depends on host | Repository-local `core.autocrlf` | CLOSED. The host's system `core.autocrlf` is `true`. On the carried code the CRLF image with local `false` exits 2 (`differs`), and the first-line-CRLF near image with local `true` exits 0. Both are red regardless of the host's setting. |
-| #1146 V1 red-first counts and D4 false | 12 marked red (linked ancestor now marked, red on behaviour); CR-holding test green; leaf may skip | CLOSED. There are exactly 12 "Red on Phase 1" marks. The Judge's red run fails exactly those 12 and no others. The linked-ancestor test exits 0 on the carried code (a junction to identical bytes). The CR-holding test passes. D4 ("12 red-marked tests fail on the Phase 1 commit"; "43 tests, at most one disclosed skip") is met on this host. |
-| #1146 V2 LD9 traceback path | Every step of the root path must be an object or table; four cases added | CLOSED. Each of the following exits 0 on the carried code: `[{"version":"6.0.13"}]` as `package.json`, `[[project]]`, `project = "x"` with a version under `[tool.y]`, and `[[package]]` as `Cargo.toml`. The draft, which follows the amended LD9 text (refuse unless each step is a mapping), refuses each with exit 2 and `no string version in its <root object/project/package>`. |
-
-### Independent reproduction (disposable fixtures in a session scratch directory)
-
-| Claim | Judge result |
+| Check | Result |
 |---|---|
-| LD1: the four blobs at `2dad165e` and `8b16b9a8` | MATCH: `ebfb9e2e`, `a242fb17`, `2577b732` and `68016048` at both commits. |
-| Phase 1: 29 carried tests green | MATCH. They pass in the red run (`-X pycache_prefix=<fresh>`, `unittest discover -p "test_*nested*.py"`). |
-| LD2 citation | MATCH: line 141 is `git(repo_root, "diff", "--quiet", commit, "--", path)`. |
-| LD3 citations | MATCH: line 193 is `parse_change_class(plan)` and line 197 is `plan.read_bytes()`. Frozen `governance_helpers.py` line 72 is `m = _CHANGE_CLASS_RE.search(text)`. `_decode` has one caller at `2dad165e` (line 144), as LD3 now states. |
-| LD5 README | MATCH: blob `43cc3f1a`, 118 lines, `## ssdf_governance_emit.py (#699)` at line 8, `## append_epoch_entry.py (#467)` at line 115. |
-| LD6 `.gitignore` line 151 | MATCH: `tools/governance/__pycache__/`. |
-| LD7 frozen route (lines 50-60) | MATCH. Frozen `validate` on this plan returns `version-not-applicable`, `current_highest (6, 0, 13)`. |
-| LD8 emitter and #699 re-chain precedent | MATCH: `tools/governance/ssdf_governance_emit.py` and `.failsafe/governance/evidence/issue-699/LEDGER-RECHAIN.md` exist. |
-| LD9 real manifest | MATCH: blob `c5e9a878e1e5b74e98dda491447ec647e5990d88`. The draft's LD9 accepts it: no repeated key, and the root `version` `6.0.13` equals the single `_JSON_RE` match. |
-| D4 real-repository probe (draft, `-I -X pycache_prefix=<fresh>`, feature probe, `--manifest FailSafe/extension/package.json --repo-root .`) | MATCH: exit 0, target `[6, 1, 0]`, `current_highest [6, 0, 13]`, `highest_tag` `v6.0.13`, `tag_count` 69, blob `c5e9a878`, head `8f65fc15`. No `__pycache__` was written beside the tool. |
-| Red-first, the 12 marked tests (carried code) | MATCH, all behavioural. Assume-unchanged and skip-worktree: exit 0. Fsmonitor: marker written. CRLF image: exit 2. Near images: first-line variant exit 0. Linked ancestor: exit 0. Conflicting declarations: exit 0 in both orders. Duplicate or invalid declaration: exit 0 for both bodies. Same bytes: 2 opens. Repository root: exit 0. Repeated keys: exit 0 for both. Canonical root: exit 0 for all 9. |
-| Not red | CR-holding guard passes on the carried code (exit 2). Leaf link skips (`WinError 1314`). |
+| `governance-health --profile skill-entry` | 8/8 OK |
+| Plan gate | `.qor/gates/2026-12-22T0013-f1f9ba/plan-iter1.json` present (plan.json identical) |
+| `current_phase_plan_path()` | raises `Not on a phase branch` for `fix/...`; the plan path was passed explicitly to every lint |
+| 0.3 `plan_iteration_status_lint` | rc 0 |
+| 0.4 unchanged-plan | first audit of this plan; not applicable |
+| 0.5 cycle-count | no prior audit in this session |
+| 0.6 `plan_test_lint` | rc 0 |
+| 0.6 `plan_enumeration_lint`, `delivery_branch_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_feature_tdd_lint`, `plan_text_consistency_lint` | no findings |
+| 0.6 `plan_grep_lint` | 8 citations truth-checked, rc 0 |
+| 0.6 `ci_coverage_lint` | 1 WARN: `oss-sast.yml::semgrep` install step not in CI Commands (pre-existing, not phase-relevant) |
+| 0.6 `workspace_fragility_check` | high: 3 dirty gate artifacts, 333 legacy ledger hash-form failures (pre-existing), 73 local branches |
+| 0.6 `plan_live_progress_lint` | 51 pre-existing frontend findings; none in this plan's files |
+| 0.6 `sg_closure_lint` | crashed: `FileNotFoundError qor\references\doctrine-shadow-genome-countermeasures.md` (frozen-runtime path defect; WARN-only, recorded) |
+| 0.6 `gate_schema_freeze_lint` | 0 unjustified new schemas |
+| 0.6 `publication_boundary_lint` | 763 findings. 13 are new on this branch: `.failsafe/governance/evidence/issue-502/repro-red-output.txt` commits absolute local temp paths under the operator's user profile (see Records R1) |
+| Prompt-injection canaries | rc 0. Only WARN `<script` code spans in META_LEDGER (pre-existing) |
+| `runtime_contract_walk` | 0 findings |
+| Version applicability | `change_class: hotfix`, no version bump or tag claimed; not a release-class target |
+| Ledger | #1153 recomputed: `chain_hash(c7869c3a..., ed09dffc...)` = `cda7080b7d38f2b5e6802cb6f3488e43ba5b9d5630d1b1e2e279fcbfd03c6c67`, matching the recorded value. #1152 (`ed09dffc...`) is main's tail |
 
-### Draft conformance (LD2, LD3, LD9, LD10 written from the plan text only)
+## Reproduction (independent re-run)
 
-- **LD2**: `worktree_identity(repo_root, path, blob)` walks each component with `os.lstat`. It refuses `S_ISLNK`, or `FILE_ATTRIBUTE_REPARSE_POINT` read with `getattr`. It refuses a non-directory ancestor or a non-regular leaf. It reads the leaf once and accepts only the exact blob, or its exact CRLF image when the blob holds no CR. `manifest_blob` prefixes the commit id, so a link refusal reads `<path> in the working tree differs from commit <id>: 'pkg' is a link or reparse point`. The carried `differs` assertions and the carried junction test stay green.
-- **LD3**: the plan is read once. The draft refuses unless there is exactly one line matching `^\*\*change_class\*\*:` and exactly one match of the pinned `_CHANGE_CLASS_RE`.
-  - Refused (exit 2): a BOM plan, a lone-CR conflict, a directory, a missing file and invalid UTF-8.
-  - Accepted, as frozen `search` does: a declaration whose class is on the next line.
-  - The plan itself is read as `governance` (`version-not-applicable`), and its `plan_sha256` equals its content hash.
-- **LD9**: the 30-case fuzz covered:
-  - repeated, escaped, nested and array-valued keys
-  - BOM, NaN and Infinity, trailing data, a NUL byte
-  - deep nesting in JSON and TOML (`RecursionError`), integers past the 4300-digit limit
-  - lone surrogates, leading zeros
-  - dotted and inline `project.version`
-  - multi-line strings that hold a frozen match
-  - Poetry-only and workspace-inherited versions, a doubled `[package]` table
+`node --test .failsafe/governance/evidence/issue-502/repro-502-target-binding.cjs` on Node 24.19.0, Windows 11, at HEAD 886f8c8a (scripts are byte-identical to 9c70ad92: `git diff 9c70ad92 HEAD` touches no `FailSafe/` file). Result: 6 tests, 1 pass, 5 fail, matching the plan.
 
-  Every case exits 0 with a version equal to the parsed root version, or exits 2. None tracebacks or exits 1.
-- **LD10**: without `--repo-root`, argparse exits 2 with empty stdout and stderr naming `--repo-root`.
+- The harness copies the ten modules and asserts each copy's `git hash-object` equals the HEAD blob. Validation is the real `createDefaults().validateOne` (child `validate-vsix.cjs <file> --require-runtime`); only `packageOne` is injected. The red result is genuine and runs on the real driver and validator.
+- R1: the `targets.json` row `target=win32-x64` has sha256 `06ae8c8a...`, which equals the win32-arm64 archive. The matching `SHA256SUMS.txt` line names `...-win32-x64.vsix`.
+- R2: the linux-x64 row has sha256 `582da67e...`, which equals the alpine-x64 archive.
+- R3: a package that drops better-sqlite3 exits 0.
+- R4: a Property `TargetPlatform` placed ahead of `<Identity>` exits 0 with `[PASS] Native SQLite binary matches target linux-x64`.
+- R5: a stale namesake is admitted.
 
-### Violations Found
+The defect is reproduced.
 
-None.
+## Source-preimage and citation verification (against 9c70ad92)
 
-### Audit Results
+- All ten December preimage blobs match at both 17453f72 and 9c70ad92, recomputed with `git rev-parse`.
+- The November preimages at cabef616 (`81f64bd2` driver, `4dcf6885` validator) differ from 9c70ad92.
+- cabef616's driver has `defaultValidateOne = (file) => runNode("validate-vsix.cjs", [file])` (line 35) and no `--require-runtime`, which confirms the November patch is obsolete. The plan does not apply it.
+- Every LD citation was checked against 9c70ad92 and is exact:
+  - driver: line 54 `validateOne: (file) =>`, line 80 stale loop, lines 86-87;
+  - validator: lines 153, 154, 238, 242, 281;
+  - `validate-runtime.cjs`: line 88;
+  - `release-artifacts.cjs`: line 62 spawn, line 114 `readManifest`, line 116 target refusal; the `<Identity>` reader is at line 53;
+  - workflows: `repo-standards-enforcement.yml` line 71, `voice-pack-candidate.yml` line 125, `release.yml` line 103;
+  - `packageAllTargetsRuntime.test.ts` line 37;
+  - `docs/ARCHITECTURE_PLAN.md` line 107;
+  - installed `@vscode/vsce` 3.9.2: `out/package.js` line 1123 and `out/publish.js` line 75.
+- Qualification evidence comment 7421602603 is cited in the heading. Comments 7421085927, 7183024301 and 7183675282 are cited in the preimage section.
 
-#### Prompt Injection Pass
-**Result**: PASS. `prompt_injection_canaries` exit 0 over ARCHITECTURE_PLAN, META_LEDGER, CONCEPT, the plan and the brief. It printed 4 WARN `<script` code-span hits, all in historical META_LEDGER text.
+## Design review
 
-#### Version-Applicability Pass
-**Result**: PASS. `change_class: governance`; frozen `validate` returns `version-not-applicable` (LD7).
+- **LD1**: sound. `packageAllTargets` already calls `validateOne(file, target)` (line 87). The new argv puts the flag value after the file, and `validateRuntimeIfPresent` only tests `args.includes("--require-runtime")`, so the extra arguments are harmless.
+- **LD2** (`produceTarget`): no wrong-file or race defect.
+  - The removed path is exactly the path `package-target.cjs --out` (vsce) overwrites today, so the delete adds no new destructive reach. The path is `outDir` plus a name derived from version and target; the version comes from the tag or `package.json`.
+  - `try`/`finally` removes refused, partial or throwing output.
+  - No concurrent writer to the same `outDir` is a supported scenario.
+  - Observation, not a ground: an exception thrown by `rmSync` inside `finally` (for example Windows EBUSY) would replace the original error message.
+- **LD3** (manifest rule): checked against real vsce output. Every real vsce-built archive on this host has exactly one `TargetPlatform`, inside exactly one `<Identity>`, equal to its target, and keeps `better-sqlite3` in `optionalDependencies`. The archives checked:
+  - the 6.0.11 eight-target set in `failsafe/FailSafe/extension/dist-vsix/`;
+  - six #723 exports (linux-x64 and win32-x64, three heads).
 
-#### Security Pass
-**Result**: PASS. There are no credentials, auth stubs or bypassed checks. The tool is read-only, and every refusal fails closed (exit 2).
+  The v6.0.13 release assets were not obtained (no download was made). vsce 3.9.2 writes `TargetPlatform` only in `<Identity>`, and its `escape()` covers `"'<>&`. The SQLite declaration rule is sound: the source declares `better-sqlite3` in `optionalDependencies` only (`package.json` line 891), and real packaged manifests keep it. See V2 for the defect in the rule's definition.
+- **LD5/LD6**: confirmed.
+  - The runtime check (`validate-runtime.cjs` line 88) and `checkNativeBinary` still take the first `TargetPlatform`. That is safe only because LD3 runs first (immediately after line 238, before line 239).
+  - Standalone callers pass no flag. Their packages come from the source `package.json`, so the new no-flag rules hold for them.
+  - `release-artifacts.cjs` is untouched.
+- **Release manifest and checksum contracts**: byte-compatible. The row shape, field order, `SHA256SUMS.txt` format (`<sha>  <file>\n`), `targets.json` serialisation, and the manifest gating at line 80 and lines 95-100 are unchanged.
+- **Eight targets**: `NATIVE_TARGETS` is unchanged. The 64-pair matrix covers them, including the same-format pairs that only the name separates: linux-x64/alpine-x64, linux-arm64/alpine-arm64, and the x64/arm64 pair within each OS.
+- **`--source-only`**: without `--expected-target` the parser result is identical to today's. Combining `--source-only` with the flag is refused, which is new and is tested in V4. `release.yml` line 103 is unaffected.
+- **`--require-runtime` and embedded-runtime validation**: unchanged (lines 86 and 281 are kept). B8, V6 and V7 are guards.
 
-#### OWASP Top 10 Pass
-**Result**: PASS.
-- A03: list-form argv, `shell=False`, `GIT_*` removed. LD2 removes the one git call that ran a configured program.
-- A04: no error path exits 0 or 1. Draft evidence is above.
-- A05: no secrets.
-- A08: `json` and `tomllib` parse data only. `ast` reads literals. The one execution is of pinned, hash-verified bytes.
+## Rulings
 
-#### Ghost UI Pass
-**Result**: PASS (not applicable). The plan has no UI.
+### Razor (Q1): the "+3 call-site edits" precedent is NOT admissible here -> V1
 
-#### Section 4 Razor Pass
-**Result**: PASS (measured on the Judge's scratch draft).
+- `docs/ARCHITECTURE_PLAN.md` line 107 is binding text: "Binding Razor checks enforce 250 physical lines per touched file, 40 effective lines per function". `validate-vsix.cjs` is a touched file at 304 lines, and its `main()` (lines 151-284) is about 130 lines.
+- #463 PR-1 LD12 is a locked decision scoped to one audited plan. It was never written into `ARCHITECTURE_PLAN.md` or `AGENTS.md` (line 19 of `AGENTS.md` repeats the plain limits). A plan-local exemption is not a standing rule.
+- The owner's later Option 2 interpretation for #723, as stated in the audit brief ("no violation introduced or increased, and a worsened unit is remediated to compliance"), supersedes the earlier precedent. The written record of that interpretation was not found in this worktree or in `failsafe-723`, so this ruling relies on the brief's wording.
+- Under that interpretation, growing an over-limit file from 304 to 307 lines, and an over-limit function by 2 lines (LD4 (c)), *increases* the existing violations. Both units become worsened units, and each must be remediated to compliance in this unit.
+- Q1 is therefore blocking, not "disclosed, non-blocking".
 
-| Check | Limit | Draft | Status |
-|---|---|---|---|
-| Max function lines | 40 | `check_repository` 20, `verdict` 19, `worktree_identity` about 16, `canonical_version` 8 | OK |
-| Max file lines | 250 | `version_applicability_nested.py` 246 (tight); `nested_manifest_git.py` 173; `nested_manifest_version.py` 41; new test file 173 | OK |
-| Max nesting depth | 3 | 3 (carried `_entry`); new code 2 | OK |
-| Nested ternaries | 0 | 0 | OK |
+### Q2: live packaging evidence is REQUIRED before seal -> V3
 
-#### Self-Application Sub-Pass
-**Result**: PASS. `originating_remediation` is FailSafe #701. Its disciplines are "exactly one, source-bound" and "refuse, never a traceback".
-- Applied to the plan itself: the plan has exactly one line-start `**change_class**:` declaration. Its in-text `hotfx` example sits inside a list-item code span, so a conforming checker reads it as `governance`.
-- Its red-first evidence now reproduces against the carried commit.
-- LD9's error paths are closed in the text, and the draft confirms them.
+- Every planned test feeds the new rules hand-built fixture manifests. The plan's only commitment is that the implement record "states whether ... or why not".
+- At L3, a new refusal rule placed on the release packaging step must be shown to admit real `package-target.cjs` (vsce) output and to refuse a real cross-target exchange before seal.
+- My offline check of 14 real archives reduces the risk but does not exercise the implemented code. Those archives also cannot pass full `validate-vsix.cjs`, because their source metadata versions differ.
+- Eight-target packaging and installed-host persistence stay #502 platform acceptance, as the plan says.
 
-#### Test Functionality Pass
-**Result**: PASS.
+### Q3: earlier valid targets left without manifests is ACCEPTABLE
 
-| Test | Invokes unit? | Asserts on output? | On `2dad165e` (Judge) |
-|---|---|---|---|
-| assume-unchanged dirty manifest refused | yes (CLI) | exit, stdout, stderr | red (exit 0) |
-| skip-worktree dirty manifest refused | yes | exit, stdout, stderr | red (exit 0) |
-| fsmonitor program not run | yes | exit, target, marker | red (marker written) |
-| CRLF image accepted | yes | exit, target, blob | red (exit 2) |
-| near images refused | yes | exit, message | red (first-line exit 0) |
-| CR-holding blob CRLF copy refused | yes | exit | green (guard, as the plan states) |
-| linked ancestor refused | yes | exit, names link | red (exit 0) |
-| linked leaf refused | yes | exit | skipped (`WinError 1314`; Q1) |
-| conflicting declarations refused | yes | exit, message | red (exit 0, both orders) |
-| duplicate or invalid declaration refused | yes | exit | red (exit 0) |
-| class and sha256 from the same bytes | yes (in process) | open count, hash, class | red (2 opens) |
-| repository root required | yes | exit, stdout, stderr | red (exit 0) |
-| repeated JSON keys refused | yes | exit, message | red (exit 0) |
-| version outside the canonical root refused (9 cases) | yes | exit, message | red (exit 0, all 9) |
+- Each leftover file was validated against its own requested target under the new binding.
+- No manifest is written.
+- `release-artifacts.cjs verify-set` refuses a directory without `SHA256SUMS.txt`.
+- In `release.yml` the `vsix-targets` upload (line 146) has no `if: always()`, so a failed packaging step uploads nothing.
 
-None is presence-only. `plan_test_lint` exit 0. `prose_test_lint` is not applicable: the plan adds no SKILL.md test.
+### Q5: a missing prebuild failing the suite is ACCEPTABLE (fail-closed is correct)
 
-#### Dependency Pass
-**Result**: PASS. Standard library only (`json`, `tomllib` of Python 3.11). No new dependency.
+- better-sqlite3 13.0.3 ships all eight prebuilds in its npm tarball and has no install script.
+- `test:node` runs in CI only on ubuntu-24.04 with Node 22, inside `test:all` in `pr-full-test.yml` and `release.yml`.
+- The `cross-platform-compile.yml` Windows and macOS legs run only `g4RecordAtomicity.test.cjs`.
+- On Node below 22, npm skips the optional dependency and the suite fails loudly rather than passing vacuously.
+- The plan's own Q5 (#592 `.nvmrc` coordination) has no file overlap and is not disputed.
 
-| Package | Justification | <10 lines vanilla? | Verdict |
-|---|---|---|---|
-| (none) | - | - | PASS |
+### Q4: branch-local numbering per the #699 precedent is not disputed.
 
-#### Macro-Level Architecture Pass
-**Result**: PASS. Git and working-tree access stays in `nested_manifest_git.py`, manifest parsing goes in the new `nested_manifest_version.py`, and verdict assembly with frozen loading stays in the checker. There is no cycle: `nested_manifest_version` imports only `Refusal`.
+Main has moved: #749 merged as `0b33a832` (glob 14.0.2 -> 14.0.6). It touches only `FailSafe/extension/package.json` and `package-lock.json`, not the plan's affected files or the ten cited script blobs, which are unchanged at 0b33a832. Fixtures copy the source `package.json`, but its better-sqlite3 declaration is unchanged. The branch needs a main merge before any PR; no finding changes.
 
-#### Feature Test Coverage Pass
-**Result**: PASS (exempt). The block declares None, and the plan touches only `tools/governance/` and governance records.
+## Findings (VETO grounds)
 
-#### Infrastructure Alignment Pass (full re-walk, iteration 3)
-**Result**: PASS.
-- Every citation in LD1 to LD10 was re-walked against the current tree, `2dad165e`, `8b16b9a8`, `17453f72` and the installed frozen sources (table above).
-- `plan_grep_lint` truth-checked 5 citations with 0 warnings. `runtime_contract_walk` reported 0 findings.
-- New files (`nested_manifest_version.py`, `test_nested_manifest_identity.py`) are declared NEW in Affected Files. Cross-module names (`worktree_identity`, `decode`, `canonical_version`) are declared in the Phase 2 Affected Files.
-- The Delivery-Branch Currency check passes: the branch's merge base is protected main `17453f72`, and `delivery_branch_lint` exit 0.
+### V1 - razor-overage (Section 4 Razor Pass)
 
-#### Filter-Stage Ordering Coherence
-**Result**: PASS. The order is:
-1. read the plan once
-2. one declaration
-3. route (governance returns before any manifest read)
-4. repository checks
-5. HEAD
-6. verified walk
-7. working-tree identity
-8. single match
-9. canonical root (needs the decoded verified blob and the match)
-10. tags
+LD4 grows `validate-vsix.cjs` from 304 to 307 lines and grows its about-130-line `main()` by 2 effective lines, so a touched file over 250 lines and a function over 40 lines both get larger. Neither `ARCHITECTURE_PLAN.md` line 107 nor the owner's Option 2 interpretation admits that. Phase 2 and D2 ("`validate-vsix.cjs` +3 lines") and Q1 ("non-blocking") fix this as the plan's intended outcome.
 
-Every stage's preconditions run before it.
+**Required action**: amend LD4, Phase 2, D2 and Q1 so that no Razor violation in `validate-vsix.cjs` is introduced or increased. Any unit the change worsens must be remediated to compliance (file at most 250 physical lines, each touched function at most 40 effective lines, nesting at most 3), with the measured before and after sizes pinned in the plan. Route the file-internal shape through `/qor-refactor` as part of this unit's plan. Re-run `/qor-audit`.
 
-#### Orphan Pass
-**Result**: PASS.
+### V2 - specification-drift (self-application sub-pass on LD3)
 
-| Proposed file | Entry point connection | Status |
-|---|---|---|
-| `nested_manifest_version.py` | imported by `version_applicability_nested.py` | Connected |
-| `test_nested_manifest_identity.py` | matched by `test_*nested*.py` in the CI command | Connected |
+The plan's discipline (originating_remediation and R4) is to bind the validated target to the reading its consumers use: vsce publish reads `Metadata[0].Identity[0]`, and `release-artifacts.cjs` line 53 reads the first `<Identity\b[^>]*>`. LD3's `manifestTarget` says "1 that is not a double-quoted attribute of the single `<Identity\b[^>]*>` element", but it never states the rule for the number of `<Identity>` elements.
 
-#### Pre-audit lints (WARN-only)
-- `ci_coverage_lint`, `plan_enumeration_lint`, `plan_text_consistency_lint`, `delivery_branch_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_feature_tdd_lint` and `gate_schema_freeze_lint`: exit 0.
-- `workspace_fragility_check`, `plan_live_progress_lint` and `publication_boundary_lint`: repository-wide pre-existing findings. None is in this plan or in the `issue-701` records.
-- `sg_closure_lint`: crashed on a missing in-package doctrine path. This is a frozen tooling defect, not a defect of this plan.
+Consider a manifest with two `<Identity>` elements: the first has no `TargetPlatform` (universal to its consumers), and the second carries `TargetPlatform="win32-x64"`. It has exactly one `TargetPlatform` inside "an" `<Identity>`. An implementation that follows the LD3 text and passes every planned V1-V7 case can return `win32-x64` while every consumer reads universal. That repeats the first-match disagreement R4 exists to close.
 
-### Notes (non-binding)
+No planned test covers a second `<Identity>`. V2's tests cover only a Property ahead of `<Identity>` and a doubled attribute.
 
-- **N1**: The red mark on `test_linked_ancestor_directory_is_refused` rests on the Windows junction, which the carried `git diff` follows. On a POSIX host the test uses a directory symbolic link. Git may treat a symlinked leading directory as a change, so that test could be green on the carried code there. D4 is met on the Windows qualification host that Q1 names. The implement record should name the host its red run used.
-- **N2**: Under LD9 an escaped root key (`"version"`) with a nested plain match of equal value is accepted. The verdict version still equals the parsed root version, so the "exactly one, canonical" rule holds.
-- **N3**: Not run by the Judge: `npm --prefix FailSafe/extension run test:node` and `governance:ledger-fork` (records-only audit commit, no push). The leaf-link test could not run on this host.
+**Required action**: amend LD3 to state the `<Identity>` cardinality rule (exactly one `<Identity` element, otherwise an error naming `Identity` or `TargetPlatform`). Add a red V-case for a two-`<Identity>` manifest, run with and without `--expected-target`. Re-run `/qor-audit`.
 
-### Ledger verification
+### V3 - coverage-gap (Q2; Definition of Done)
 
-- The `docs/META_LEDGER.md` blob on main is a byte prefix of the HEAD blob (3014374 of 3029392 bytes; the index holds LF, the working copy CRLF, LF-equal). Main's tail #1141 chain is `2afb93658b6825ca50b0859ae3b7f324b0c56d37897560858c3ab4e2983faca7`.
-- Each entry was recomputed with frozen `chain_hash`. Every content hash equals the LF-normalized sha256 of its report at HEAD, and every previous hash equals the prior chain:
+D4 and the CI Commands prove the binding only on fixture archives. The plan permits sealing without ever passing a real `package-target.cjs` (vsce) output through the new `--expected-target` path.
 
-| Entry | Report | Chain hash |
-|---|---|---|
-| #1142 | brief | `8bd33802410060a9...` |
-| #1143 | `plan-iter1.md` | `f9f59de159e98223...` |
-| #1144 | `AUDIT-PLAN-iter1.md` | `59b9e459bd055980...` |
-| #1145 | `plan-iter2.md` | `df9fe94729999b5f...` |
-| #1146 | `AUDIT-PLAN-iter2.md` | `d20f798cb4d44fee...` |
-| #1147 | the plan (iteration 3) | `2edd646e1fe6269ab32188f54855e6e9db9dbdbd84006e5c0e3174c4f0c0f214` |
+**Required action**: amend Q2 and the Definition of Done to require, before seal, a recorded run on this Windows host:
+- `node scripts/package-target.cjs win32-x64 --out <a>` and `win32-arm64 --out <b>`, each with `--with-runtime` if the runtime builds here (otherwise without it, with the reason recorded);
+- `validate-vsix.cjs <a> --expected-target win32-x64` exits 0, and `<a> --expected-target win32-arm64` exits 1 with `VSIX target mismatch`, with the matching runtime flag;
+- the real driver (`packageAllTargets` with real `createDefaults()` and `targets: [win32-x64, win32-arm64]`), refusing the exchanged pair.
 
-### Documentation Drift
+Record the exact commands, exit codes and output in the implement record. Re-run `/qor-audit`.
 
-None. `terms: none`, `doc_tier: standard`; `render_drift_section` returned an empty string.
+## Records (required with the amendment; not independent grounds)
+
+- R1: `repro-red-output.txt` (committed at 886f8c8a) contains 13 absolute local temp paths under the operator's user profile (`publication_boundary_lint`). Normalise them, for example to `<tmp>`, before any push, and update the sha256 the plan quotes.
+
+## Audit passes
+
+| Pass | Result |
+|---|---|
+| Security (L3) | No auth placeholders, credentials, bypassed checks or mock returns. No `.github/workflows`, signing or credential change. Pass |
+| OWASP A03 | `spawnSync` list-form argv, no shell (existing `runNode`); the flag value is checked with `Object.hasOwn` against `NATIVE_TARGETS`. Pass |
+| OWASP A04 | Fail-closed: refusals exit 1; zero `TargetPlatform` is universal, then refused by the native rule or by `--expected-target`. Pass |
+| OWASP A05/A08 | No secrets; `JSON.parse` only, no unsafe deserialisation. Pass |
+| Ghost UI / live-progress | No UI. N/A |
+| Section 4 Razor | **VETO (V1)**. New `vsix-target-binding.cjs` and `package-all-targets.cjs` (121 lines) are declared within limits |
+| Self-application | **VETO (V2)** |
+| Test Functionality | B1-B8 and V1-V7 invoke the real driver or the real CLI and assert exit code, stderr, file presence or absence, and manifest contents. None is presence-only. The 64-pair matrix is meaningful (56 red pairs, including same-format pairs). B7 asserts the argv contract through an injected `run`, alongside B2-B4 end to end. Red-first is per behaviour (V4 is red on its stderr assertion). Pass, subject to V2's missing case |
+| Dependency | No new dependency; `Object.hasOwn` and `fs.cpSync` need Node 16.9 or later, and CI uses 22. Pass |
+| Macro architecture | Pure rule module separate from I/O; no cycles; `vsix-target-binding.cjs` reads `native-targets.cjs` only. Pass |
+| Feature Test Coverage | FX950 rows cite NEW behavioural tests; the FX911 n/a row is justified (hygiene and runtime checks unchanged). Pass |
+| Infrastructure Alignment | All citations exact (see above); vsce SDK citations verified in installed 3.9.2. Pass |
+| Filter-stage ordering | Binding (LD3) runs before `checkNativeBinary` and `validateRuntimeIfPresent`, which assume the single requested target. Pass |
+| Orphan detection | `vsix-target-binding.cjs` is required by `validate-vsix.cjs`. New `*.test.cjs` files are claimed by `test-file-discovery.cjs` (`node --test (test:node)`). `vsixTargetBindingFixtures.cjs` is a helper outside `TEST_FILE_RE`, with precedent `embeddedRuntimeFixtures.cjs`. Pass |
+| Documentation drift | FEATURE_INDEX FX950 row update declared; no new governance artifact class. No drift |
 
 ## Process Pattern Advisory
 
 <!-- qor:veto-pattern-advisory -->
 No repeated-VETO pattern detected in the last 2 sealed phases.
 
-### Disposition
+## Disposition
 
-PASS, L2. Implementation is admitted for plan-701 iteration 3 as written. Next: `/qor-implement`.
-- Phase 1 carries the four `2dad165e` blobs exactly.
-- Phase 2 commits `test_nested_manifest_identity.py` and runs it red against the Phase 1 commit before any source change. The implement record names the host and the leaf-link outcome.
-- Phase 3 appends the README with main's README as a byte prefix.
-
-No push, merge, version bump or tag is authorized by this verdict.
+VETO. Governor: amend the plan for V1, V2 and V3 (and records R1), then re-run `/qor-audit` as iteration 2 with a fresh-context Judge. No implementation may begin.
