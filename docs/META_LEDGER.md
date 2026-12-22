@@ -41497,3 +41497,42 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: PLAN iteration 4 for PR #759, candidate 6f21aa4f. As before, the code was written before the plan was audited. C1: isFailSafeHook alone decides what counts as FailSafe's hook, for install, remove and isInstalled, wherever the script was edited; an edited FailSafe hook that an earlier release saved as the original is set aside too. The new states test runs every state against every action with FailSafe allowing and closed. N1 to N4 are stated limitations and N6 is in the extension README. 84 CommitGuard tests pass; five states tests fail against 7a0fd513. 450 stress commits: none blocked, no hook left out, none ran twice. Lint 0 errors, runner coverage PASS, integration-contracts 91 pass, Section 4 within limits for all new code. Linux only. Plan lints rc 0. No human reviewed this plan. Next: independent /qor-audit of iteration 4, whose gate needs an owner human_oversight decision. Not sealed or merged.
 
 ---
+
+### Entry #1202: GATE TRIBUNAL - plan-759-commit-hook-original-checks (iteration 4) PASS
+
+**Timestamp**: 2026-12-22T22:28:02Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-22T1950-9541a3`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (iteration 4, sha256 f820b871268daae75777ee40b60c01b59789c2e6c1e6a6675082173e79f9c13c; candidate 6f21aa4f)
+**Report**: `.failsafe/governance/evidence/issue-759/AUDIT-PLAN-iter4.md` (audit of 2026-12-22T22:09:00Z; copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-22T1950-9541a3/audit-iter1.json` (the first audit gate of this session; singleton audit.json is identical; ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/issue-759/OWNER-AUTHORIZATION-AI-AUDITS.md`, sha256 369952967e7cd0207b83e515ae1a153939048d7073b76b105e27c114e68e36cf)
+
+**Content Hash**: `0ca3c950d1397cbcd18ddc219007d60b309cfecdff260e745724f16128ee234b`
+**Previous Hash**: `b33b8173a18f14d87ba9e70e806804b1cb6e37c28ae103916966936b7ef69aef`
+**Chain Hash (Merkle seal)**: `363b254fde0f833ef172c9a80a7bfbd2e052f157f11aac9b24ad8cc18f4904ad`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL of plan-759 iteration 4 after REMEDIATE #1200, by an AI subagent that wrote none of the change, plan or records. No person reviewed this change or this audit; the owner accepted AI audits for it in the words 'AI audits are enough'. F1, F2, B1 and C1 are fixed, B2 is a stated limitation. About 3,000 random sequences were tried. No binding finding. Non-binding, carried forward: N2 (the close call: with two wrapping tools, one installed twice around FailSafe, that tool's hook runs twice, and blocks every commit if it refuses to run inside itself; a regression from ad117c35 that contradicts D1 'once each'), N1, N3, N4, N5, N6, N7, N8, N9; all are listed in IMPLEMENTATION.md. The PASS covers source 6f21aa4f and this plan only. Process shadow event c38ce792 is closed as remediated. Conditions before merge: the hosted Full Test Suite green on the final head. The session seal is separate and must exist before any release.
+
+---
+
+### Entry #1203: IMPLEMENT - plan-759-commit-hook-original-checks (iteration 4); not sealed
+
+**Timestamp**: 2026-12-22T22:28:02Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-22T1950-9541a3`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (iteration 4, sha256 f820b871268daae75777ee40b60c01b59789c2e6c1e6a6675082173e79f9c13c), audited PASS #1202
+**Report**: `.failsafe/governance/evidence/issue-759/IMPLEMENTATION.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-22T1950-9541a3/implement-iter1.json` (singleton implement.json is identical; ai_provenance implement / claude; human_oversight absent)
+
+**Content Hash**: `d5e3a7601faebbb1a85abe95434c9949c1fb82bcb634303d7d7e9b1221f9c07c`
+**Previous Hash**: `363b254fde0f833ef172c9a80a7bfbd2e052f157f11aac9b24ad8cc18f4904ad`
+**Chain Hash (Merkle seal)**: `3327b55d281faec75e5ff1c431eb6d3805b397a0a1f5aec5910895198f5687a2`
+
+**Decision**: IMPLEMENT record for PR #759. The code was written before its audit, as the plan states. Source 6f21aa4f is unchanged since PASS #1202. 84 CommitGuard tests pass; 450 stress commits clean; lint 0 errors; runner coverage PASS; integration-contracts 91 pass; test:node has one failure, T8, which needs PowerShell. Linux only: Windows, macOS and the real pre-commit framework were not run. Known gaps N1 to N9 are in the report, N2 first. No person reviewed this. Not sealed; the merge waits for the hosted Full Test Suite on the final head.
+
+---

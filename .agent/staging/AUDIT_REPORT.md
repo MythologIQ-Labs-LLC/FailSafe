@@ -1,42 +1,45 @@
 # AUDIT REPORT
 
-**Tribunal Date**: 2026-12-22T20:56:19Z
-**Target**: `.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (iteration 3, sha256 54b897db0295a101e946de1932bceacd8cf088d187ce63a64738872261377829)
-**Plan binding**: `.qor/gates/2026-12-22T1950-9541a3/plan.json` (byte-identical to `plan-iter3.json`; `plan_sha256` equal to the above; `source_revision` 7a0fd513). `check_prior_artifact`: found, valid.
-**Candidate**: `7a0fd513` (PR #759 source), audited at HEAD `5a9b7510`
+**Tribunal Date**: 2026-12-22T22:09:00Z
+**Target**: `.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (iteration 4, sha256 f820b871268daae75777ee40b60c01b59789c2e6c1e6a6675082173e79f9c13c)
+**Plan binding**: `.qor/gates/2026-12-22T1950-9541a3/plan.json` (byte-identical to `plan-iter4.json`; `plan_sha256` equal to the above; `source_revision` 6f21aa4f). `check_prior_artifact`: found, valid.
+**Candidate**: `6f21aa4f` (PR #759 source), audited at HEAD `33409cae`, which adds governance records only
 **Baseline**: `ad117c35ef9b43b6291ffdee85f29adac5688a38`
 **Session**: `2026-12-22T1950-9541a3`
 **Risk Grade**: L2
 **Auditor**: the Qor-logic Judge, a fresh-context AI subagent under qor-logic 0.176.1. It wrote none of the plan, code, tests or records. No human reviewed this audit. Solo mode: no external reviewer was used.
 **Human oversight**: NOT DECIDED. No gate artifact, ledger entry, Shadow Genome entry or commit was written by this audit.
+**reviews-remediate**: .qor/gates/2026-12-22T1950-9541a3/remediate.json
 
 ---
 
-## VERDICT: VETO
+## VERDICT: PASS
 
 ---
 
 ### Executive Summary
 
-B1 is fixed. B2 is acceptably answered by the withdrawn claim and the stated limitation. The main path is sound: with VS Code closed, restarted or allowing, the repository's own hook runs.
+C1 is fixed, and F1, F2, B1 and B2 stand as the plan says. All five were repeated with real git and a commit after every step.
 
-One defect blocks, and iteration 3 introduced it. To fix the earlier note N2, "a FailSafe hook that somebody edited" is now recognised only when its first two lines are untouched. If somebody changed the first line or put a line directly under it (the usual place for `export PATH=...`), FailSafe takes its own script for the repository's hook. Then:
+The Judge then tried to break the change with random sequences the plan's own scripts do not cover: about 3,000 different sequences of old and new installs, removals, hand edits and three wrapping tools. For hooks from an earlier release that nobody edited, 440 random sequences showed no lost hook and no blocked or hung commit after the new version started; in four of them one hook ran twice (N2).
 
-- **"Remove Commit Hook" does not remove it.** The command saves FailSafe's script as the newest original and puts it straight back, deletes the token, and reports "FailSafe commit hook removed."
-- If that script came from a released version, the repository's own hook **never runs again**, with no message. On main, the same removal restores it.
-- "Install Commit Hook" does not cure it: with VS Code closed, the edited old script runs first and ends the chain with `exit 0`.
+The search did find gaps the plan does not state. Each needs several unusual conditions together, and for each the Judge compared the result with the baseline. None is a likely loss for a real user:
 
-This is the fault PR #759 exists to remove. It is a regression from the baseline and from iteration 2. Few users edit this hook, but one who does loses the repository's checks for good. The changelog says the opposite.
+- N1 is new in iteration 4. An edited old hook can lose the script it calls. Commits then fail with a visible message, but only while a second window still runs the old version.
+- N2 makes a tool's hook run twice per commit, and Remove does not end it. If that tool refuses to run inside itself, every commit is blocked. It needs two wrapping tools, one of them installed twice around FailSafe. It is a regression from the baseline and the plan does not disclose it.
+- N3 and N4 are silent losses of the repository's hook. N3 needs an old hook that was edited and later wrapped. N4 is caused by the other tool, and the baseline loses the same file.
+
+These are recorded as non-binding. **N2 was the close call.** It contradicts D1 "once each", and it is the same kind of harm as B1. The Judge does not block on it for three reasons. The one self-refusing tool the Judge knows, the pre-commit framework, is handled. With any other tool the loss is one extra run, which does not grow with more rounds, as B1 did. And the iteration 3 audit treated the same harm at the same rarity (its N3 and N4) as non-binding. If a real self-refusing tool other than the framework is found, N2 should block.
 
 ### Step 0 (run by the Judge)
 
 | Check | Result |
 |---|---|
-| `governance-health --profile skill-entry` | 8/8 OK |
+| `governance-health --profile skill-entry` | rc 0 |
 | Step 0 gate check | found=True, valid=True, errors [] |
 | Step 0.3 `plan_iteration_status_lint` | rc 0 |
 | Step 0.4 unchanged-plan short-circuit | should_skip=False |
-| Step 0.5 `check` / `check_session_total` | None / None. They read audit gates, and none was written for #1195 or #1197, so they cannot see the two earlier VETOs |
+| Step 0.5 `check` / `check_session_total` | None / None. They read audit gates and none exist. The three earlier VETOs were answered by `/qor-remediate` (#1200) |
 | `plan_test_lint`, `plan_enumeration_lint`, `plan_text_consistency_lint`, `delivery_branch_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_feature_tdd_lint`, `gate_schema_freeze_lint` | rc 0 each |
 | `plan_grep_lint` | rc 0, 3 citations truth-checked |
 | `ci_coverage_lint` | rc 0, WARN `oss-sast.yml::semgrep`; unrelated |
@@ -49,132 +52,167 @@ This is the fault PR #759 exists to remove. It is a regression from the baseline
 | `prompt_injection_canaries` | rc 0, WARN only (code spans in META_LEDGER) |
 | `prose_test_lint --tests-dir tests --enforce` | rc 0. The new tests are outside `tests/` and were read by hand |
 | `runtime_contract_walk` | 0 findings |
+| `version_applicability.validate` | could not run: it needs `pyproject.toml`. Checked by hand, pass 11 |
 | `verify-ledger --post-anchor --boundary 382` | post-anchor clean |
 
-### How B1 and B2 were resolved
+### The states test, read first as the remediation asks
 
-Four builds were available: baseline, `f12e3f94`, `3d9e8deb` and the candidate. The steps below ran on baseline, `3d9e8deb` and the candidate, with real git, FailSafe allowing and FailSafe unreachable, and a commit right after every install.
+`CommitGuard.states.test.ts` is a real table: two kinds of script, five edits, wrapped or not, own hook or not, FailSafe allowing or closed, five actions. It runs real commits and asserts the exit code and the exact list of hooks that ran. Its 17 tests pass.
 
-| Finding | Result |
-|---|---|
-| B1 repeated installs | **RESOLVED.** Five rounds, a plain tool and one that refuses to run inside itself: the candidate runs `tool, orig` once after every single install, exit 0. `3d9e8deb` ran the tool up to five times, and with the refusing tool the commit after each FailSafe install was blocked from the second round on. The framework-plus-tool order from iteration 2: exit 0, each hook once (`3d9e8deb`: exit 1) |
-| B2 cleared environment | **ANSWERED, ACCEPTED.** The behavior is unchanged: the commit never returned in 4 of 4 cases (122 to 151 tool starts in 4 seconds; baseline exit 0). See below |
-| F1 original switched off by installing again | RESOLVED. Exit 1 before and after, original ran both times |
-| F2 endless calls, no original hook | RESOLVED. Exit 0, tool once |
+**Does it assert what it says?** Yes, with one unneeded gap. For a wrapped hook after Remove it skips the check that FailSafe's hook is not in place (the line beginning `if (!wrapped || !removed)`), and neither the test nor the plan says so. The Judge removed the condition: all 17 still pass, so nothing is hidden.
 
-**Why B2 no longer blocks.** It needs a tool that keeps the old hook, calls it with an emptied environment, and has FailSafe installed again on top. The Judge knows of no such tool; how common they are was not measured. The harm is loud and nothing is skipped in silence. `git commit --no-verify` works, and removing FailSafe ends it (both confirmed). The alternative in LD3, a plain marker file, could turn a loud failure into a silent one. LD3's reason holds for that marker; a marker tied to a living process was not discussed. The claim is gone from every current place: LD3, D1, the limitations and the comment in the script. The changelogs, README and wiki never made it. They do not mention the case either.
+**Are the two exclusions honest?**
+- An edited old script that nothing replaces: honest. Its original hook stays skipped while FailSafe is unreachable. The changelog says such a hook is not repaired.
+- An edited old script that another tool wrapped: the reason given, "because FailSafe does not touch them", is only half true. FailSafe does not change that file, but Install puts a hook on top of it and Remove deletes the token it reads. The excluded states do fail the table's rule. See N3.
 
-### Can the "has run" rule skip a hook that did not run?
+**Missing states.** An edited old hook whose saved original is FailSafe's own script, from two installs with no hook of the repository's own (N1). Two tools stacked, or a tool that was there before FailSafe (N2, N4). An edit that removes the marker or the endpoint (N5). A passing original is not in the table either, but other tests and `stress.js` cover it.
 
-Not in any state that FailSafe and ordinary tools produce. The states below were built by hand, with a failing original.
+`stress.js` never puts one tool over another, never starts with a tool in place, and never removes. The remediation's sentence "Sequences are covered by stress.js" is therefore too wide.
 
-| State | Result |
-|---|---|
-| Newer identical copy missing, dangling, a folder, a link or a hard link to the older one | the older one runs, commit stopped |
-| Newer identical copy not executable | the chain ends, exit 0, before this rule matters. Same as git with a hook that is switched off |
-| Nested call from another level | a level is only passed on by a saved hook that ran, so every newer level has run or was passed over |
-| `PRE_COMMIT_RUNNING_LEGACY` set from outside the commit | the framework's hook is skipped, exit 0. By its stand-in it would refuse and block. Needs a hook run by the framework to commit in another repository |
-| A `core.hooksPath` hook calls FailSafe's script kept under another name, while `.git/hooks/pre-commit` holds the original's bytes | the original is skipped and has not run. Contrived; noted in N5 |
+### How the earlier findings were resolved
 
-### Nested-call scope
+| Finding | Steps repeated on | Result on the candidate |
+|---|---|---|
+| F1 original switched off by installing again | baseline, `f12e3f94`, candidate; framework and tool; allowing and 401 | RESOLVED. Exit 1 and original ran after every step |
+| F2 endless calls, no original | the same | RESOLVED. Exit 0, tool once. `f12e3f94` never returned |
+| B1 repeated installs | baseline, `3d9e8deb`, candidate; five rounds, then Remove; plain and self-refusing tool; and framework plus tool | RESOLVED. Each hook once after every step, exit 0. `3d9e8deb`: up to five runs, or exit 1 |
+| B2 cleared environment | baseline, candidate | UNCHANGED, DISCLOSED, now also in the README. `--no-verify` and Remove both end it. One exception: N6 |
+| C1 FailSafe hook edited at its top | baseline, `7a0fd513`, candidate; six edits (line under the first, two other first lines, middle, end, CRLF); old and new script; Install, Remove, Remove twice; allowing, 401 and blocking | RESOLVED. After Remove: exit 1, original ran, FailSafe's hook gone, in all 72 cases. After Install: original ran unless FailSafe itself blocked. `7a0fd513` still shows the fault |
 
-Checked: subfolder, `--git-dir` absolute and relative, a symlinked path, a linked worktree, a submodule, a parent hook that commits in a submodule, a hook that changes to a subfolder. Each hook ran once. See N2 and N3 for two gaps.
+A repository hook that mentions only the marker, or only the endpoint, still runs after Install and after Remove, with FailSafe allowing and with a 401.
 
 ### Audit Passes
 
-**1. Behavior.** The plan's `stress.js` with seeds 7 and 1234, plus 31337 and 4242: 900 commits, 0 bad. The Judge's variation added removals, a tool whose bytes change, and commits from a linked worktree: 810 commits, 98 removals, 0 blocked, 0 hooks lost. Its 51 commits with a repeated hook are the disclosed changing-bytes case. Neither script edits a FailSafe hook. That case fails: **C1**.
+**1. Behavior.**
+- `stress.js`, seeds 5, 77 (25 repositories each) and 31337 (50): 900 commits, 0 bad. The plan's 450 for seeds 5 and 77 is confirmed.
+- Candidate only, 1,200 random sequences compared with the same repository without FailSafe: 7,860 commits, no hang, 28 blocked, 10 doubled, 143 with a hook lost. A second run of the same seeds, stopped by time after 958 sequences and 6,240 commits, listed its cases: all 21 blocked and 9 doubled are N2, and all 112 losses are N4.
+- Released version first, then start of the candidate, then Install or Remove. 440 sequences without hand edits: no loss, no block, no hang, 4 doubled (N2). 440 with hand edits: the losses and blocks in N1, N3 and N7, and tools that wrap themselves.
+- Main path in the main checkout, a subfolder and a linked worktree: original ran and decided, also with a 401.
+- `sh -n` clean under dash and bash.
 
-**2. Tests fail without the change.** Focused run: 67 passing, 0 failing.
-- Against `3d9e8deb`: 5 failing, as the ledger says.
-- Against `ad117c35`, with a no-op shim for `repairInstalledHook` and `startCommitGuard`: 35 failing. The closed, missing-token and 401 tests are among them and do not use the shim.
-- One-line mutations, each caught: newer-copy comparison removed (3 fail), comparison with git's hook removed (2), git folder replaced by the common folder in the level (1), first-two-lines rule replaced by a text search (1), level off by one (6).
-- The three edited-hook tests only append a line at the end of the script. No test edits the top: **C1**.
+**2. Tests fail without the change.** Focused run: 84 passing, 0 failing.
 
-**3. Locked Decisions.** LD1 CONFIRMED. LD2 CONFIRMED for the new script. LD3 CONFIRMED, with N2 and N3. LD4 CONFIRMED; the hook written by all 66 tagged versions that contain the file, from v4.3.0 on, with and without an original, is recognised. LD5 **FAILS in effect**: C1. LD6 CONFIRMED. LD7 CONFIRMED: 168, 134, 65; tests 165, 116, 154, 142.
+| Source under the same tests | Failing |
+|---|---|
+| `7a0fd513` | 5, all in the states test, as D4 says |
+| `3d9e8deb` | 6 |
+| `ad117c35` with a no-op shim for the two new entry points | 52 |
+| no clean-up after a repair | 1 |
+| marker alone decides what is FailSafe's | 1 |
+| edited saved script left as the original | 1 |
+| own saved script not deleted | 1 |
+| result of the re-read ignored | 1 |
+| edited hook saved as the original | 11 |
+| original's exit code dropped | 31 |
 
-**4. Ledger: VALID.** #1194 to #1198 recomputed as `sha256(content | "|" | previous)`; all equal and linked from #1193. Baseline ledger and Shadow Genome are byte prefixes of the new ones. Added text is ASCII with LF endings. Recorded report hashes equal the files.
+**3. Locked Decisions.** LD1, LD2, LD6, LD7: CONFIRMED (170, 139, 67; tests 165, 116, 154, 104, 142; nesting 2, 0, 3). LD3: CONFIRMED as a rule, with N2 as what the rule misses. LD4: CONFIRMED for what it replaces, incomplete on what a repair then moves (N1, N7). LD5: CONFIRMED for hooks that keep both the marker and the endpoint. "on install and on remove" should also say "on start" (N7).
 
-**5. Section 4: OK for new code.** Nesting at most 2, no function over 40 lines, no nested ternary. `bootstrapGovernance()` was over the limit before.
+**4. Ledger: VALID.** #1193 to #1201 recomputed; all equal and linked. All four report hashes equal their files. Baseline ledger, Shadow Genome and process genome are byte prefixes of the new ones. Added text is ASCII with LF endings.
 
-**6. Scope: CLEAN.** No `.github/`, dependency or version change.
+**5. Section 4: OK for new code.** No function over 40 lines, no nested ternary. `bootstrapGovernance()` was over the limit before and grows by two lines.
 
-**7. Security and OWASP.** No credentials, no `eval`, paths quoted. A04 (a check lost in silence): C1.
+**6. Scope: CLEAN.** No `.github/`, dependency or version change. The `docs/wiki` edits belong to #505 and are declared.
 
-**8. Ghost UI: FAIL in one case.** The Remove command reports success while the hook stays: part of C1. Dependency, Orphan, Macro-architecture, Filter order: CLEAN.
+**7. Security and OWASP: no blocking finding.** No credentials, no `eval`, paths quoted. A04 (a check lost in silence): N3 and N4 were weighed here.
 
-**9. Feature Test Coverage: OK.** Three rows, each with a real path and behavior. FX284 and FX285 are true apart from C1.
+**8. Ghost UI: OK.** Remove removes the hook for every state in the table. The message is untrue for N5 only.
 
-**10. Documents.** README section 13 and both wiki sentences are true. The second changelog entry is **false** in its last sentence for C1, in both changelogs. The README command table ("Remove the FailSafe pre-commit governance hook") is untrue in the same case.
+**9. Dependency, Orphan, Macro-architecture, Filter order: CLEAN.**
 
-**11. Version applicability: OK.** hotfix, 6.0.13, no bump claimed.
+**10. Self-application of the remediation.** One function decides what is FailSafe's hook: CONFIRMED. One table of states: CONFIRMED, with the missing states above. Sequences covered: only in part.
 
-**12. Other suites.** tsc rc 0. ESLint 0 errors, 148 warnings. runner-coverage PASS (812). integration-contracts 91/91. `test:node`: 1627 tests, 1514 pass, 1 fail, 112 skipped, rc 1. The failure is `T8: admitSkill runs the real PowerShell`; PowerShell is not installed here. The same result was recorded for iteration 2.
+**11. Version applicability: OK by hand.** hotfix, 6.0.13, no bump claimed.
+
+**12. Feature Test Coverage: OK.** Four rows, each with a real path and behavior. FX284 and FX285 are true.
+
+**13. Documents.** Both changelogs carry the same two entries. They hold for the cases they name, with the gaps in N4 and N5. README section 13 is true apart from N6.
+
+**14. Other suites.** tsc rc 0. ESLint 0 errors, 148 warnings. runner-coverage PASS (813). integration-contracts 91/91. `test:node`: 1627 tests, 1514 pass, 1 fail, 112 skipped, rc 1. The failure is `T8: admitSkill runs the real PowerShell`; PowerShell is not installed here. The two earlier audits recorded the same.
+
+### `isFailSafeHook`, both mistakes
+
+| Mistake | What the user loses | Compared with the baseline | How likely |
+|---|---|---|---|
+| A user's hook taken for FailSafe's: it holds both the marker and the endpoint | It stops running after Install or Remove. The file is kept as `pre-commit.failsafe-edited` | Remove deleted it. Install kept it running only while FailSafe allowed | Rare, disclosed. A comment naming both is enough, so the code comment "A hook that only mentions FailSafe ... is the repository's own" is slightly too strong |
+| FailSafe's taken for a user's: an edit removed the marker or the endpoint | Remove leaves it in place and says it is gone; the original can stay off | The baseline restored the original | Very rare: N5 |
 
 ### Findings
 
 #### Binding
 
-**C1. A FailSafe hook edited in its first two lines is taken for the repository's own: Remove leaves it in place, and the real original can stay switched off for good.** Severity: medium (high harm, low likelihood). Category: `specification-drift`; test gap `coverage-gap`. BLOCKS.
-- Where: `FailSafe/extension/src/governance/commitHookScript.ts:120-122` (`isEditedCommitHook`), used at `savedHooks.ts:34-35`; `CommitGuard.ts:92` and `:101-113`. `isInstalled()` still searches the whole text for the marker, while `setCurrentAside()` now uses the narrow rule. So `removeHook()` runs, saves FailSafe's own script as the newest "original", and `newest()` returns that same file.
-- Steps: a repository hook that exits 3. Install FailSafe with the released version. Put `export PATH=/opt/homebrew/bin:$PATH` under `#!/bin/sh`, or change that line to `#!/bin/bash`. Move to the candidate. Run Remove, or Install. Commit.
-
-  | Action | State | Baseline | `3d9e8deb` | Candidate |
-  |---|---|---|---|---|
-  | Remove | FailSafe was allowing; the original stopped the commit before | exit 1, orig ran | exit 1, orig ran | **exit 0, nothing ran, FailSafe's hook still there** |
-  | Remove | VS Code closed | exit 1, orig ran | exit 1, orig ran | **exit 0, nothing ran, still there** |
-  | Install | allows, same port | exit 1, orig ran | exit 1, orig ran | exit 1, orig ran |
-  | Install | allows, the port changed since the first install | exit 1, orig ran | exit 1, orig ran | **exit 0, nothing ran** |
-  | Install | VS Code closed | exit 0, nothing ran | exit 1, orig ran | **exit 0, nothing ran** |
-
-- A second Remove changes nothing. Install and then Remove changes nothing. Only editing `.git/hooks` by hand cures it.
-- With an edited script of the new version, the original does keep running, but Remove still leaves FailSafe's hook in place and says it is gone.
-- With no hook of the repository's own, nothing is lost, but the hook is not removed. The baseline removed it.
-- What a user loses: the repository's own checks, silently and permanently, after a command that says FailSafe is gone.
-- How likely: only for hooks edited at the top, by hand or by a program that inserts a line there. Rare. The plan treats edited hooks as a supported case, and iteration 1 blocked on the same group of users for a smaller loss (F3).
-- Contradicts: both changelogs, "When a FailSafe hook that was edited by hand is replaced or removed, it is kept as `pre-commit.failsafe-edited` and no longer runs"; the limitation "a FailSafe hook that somebody edited stops running when FailSafe is installed again, and is kept as `pre-commit.failsafe-edited`". LD5's own definition is accurate, but it does not disclose what happens to every other edited hook.
+None.
 
 #### Non-binding
 
-- **N1. A tool that finds the hook it wrapped by its own file name (`"$0.old"`) loses it once FailSafe is on top.** FailSafe, the tool, FailSafe again: a failing original stopped the commit before and does not run after (exit 0). The baseline still ran it when FailSafe allowed, so this is a regression there. On a first install the baseline loses it too. The limitation "sees its own name as `pre-commit.failsafe-original`, as it did before" names the cause, not this result. Such tools are uncommon; those that use the folder of `$0` are not affected.
-- **N2. A process that a hook leaves running keeps the level.** A later commit it makes in the same checkout skips FailSafe's check and the repository's hook (reproduced: no check, no hook, commit made; the baseline ran both). LD3 speaks only of other repositories and worktrees. The script's comment, "so another commit is not taken for it", is untrue here. Rare.
-- **N3. A wrapping hook that moves to another checkout of the same repository runs twice.** From a worktree with GIT_DIR unset and a change to the main checkout, or from the main checkout into a worktree: `tool, tool, orig`. It ends. A tool that refuses to run inside itself would block the commit. `3d9e8deb` ran it once, so this is the price of the new scope. Rare, not disclosed.
-- **N4. A hook that calls a saved hook by name, when that one wraps FailSafe, runs it twice.** `mine, t1, t1, orig`. Rare.
-- **N5. The two contrived skips in the "has run" table.**
-- **N6. Nothing a user reads mentions the endless commit (B2) or its way out.** It is in the plan and in a comment inside the script.
+**N1. Starting the new version can delete a script that an edited hook still calls.** `FailSafe/extension/src/governance/CommitGuard.ts:68`, `savedHooks.ts:46-52`. Severity: low. Category: `specification-drift`. Does not block.
+- Steps: v6.0.13 installed twice in a repository with no hook of its own, so FailSafe's script is also saved as the original. Edit the hook anywhere. Start the candidate. The saved script is repaired, then deleted; the edited hook is left alone and still calls it.
+- With FailSafe allowing: before exit 0, after **exit 1 on every commit**, "pre-commit.failsafe-original: not found". Baseline, `3d9e8deb` and `7a0fd513`: exit 0. So iteration 4 introduced it.
+- Why it does not block: after the restart that brings the new version the token is stale, and the edited hook ends before that line (exit 0, confirmed). It needs another window, for example on a linked worktree, that still runs the old version with a live token. The failure is visible, and Install cures it (confirmed).
+- It contradicts "FailSafe does not touch them" in the plan's Unit Tests.
 
-### Plan statements found false or unproven
+**N2. With a second tool on top, a tool that was installed twice around FailSafe runs twice, or blocks every commit.** `commitHookScript.ts:41-49`. Severity: low to medium. Category: `specification-drift`, `coverage-gap`. Undisclosed regression. Does not block, for the reasons in the summary.
+- Steps: own hook, FailSafe, tool T, FailSafe, T again, then another tool T1 or the framework. The rule compares a saved copy with git's hook and with newer saved copies, but T1 keeps the running T under its own name, so the saved copy of T runs as well.
 
-- False for C1: the limitation about an edited hook. LD5's promise is empty for hooks edited in the first two lines.
-- Incomplete: LD3 on what the level can affect (N2, N3); the `$0` limitation (N1).
-- Confirmed: every count in LD7 and D4 that was checked, "5 fail against 3d9e8deb", and the stress result. Seeds 21 and 99 were not repeated by the Judge.
-- Unproven here: the hosted suite result, the PR state, the owner's "Audit each first" choice.
+  | Order | Tool T | Baseline, allowing | Baseline, 401 | Candidate, both |
+  |---|---|---|---|---|
+  | own hook, FailSafe, T, FailSafe, T, T1 | plain | orig, T, T1 | T, T1 | orig, T, **T**, T1 |
+  | the same | refuses to run inside itself | exit 0, orig, T, T1 | exit 0, T, T1 | **exit 1, every commit** |
+  | the same without an own hook, or T, FailSafe, T, T1 | plain | never returns | T, T1 | T, **T**, T1 |
+  | the same | refuses | exit 1 | exit 0, T, T1 | **exit 1, every commit** |
+
+- Installing FailSafe again or removing it does not cure it. `--no-verify`, or deleting the saved copies in `.git/hooks` by hand, does.
+- `3d9e8deb` and `7a0fd513` behave the same, so iteration 4 did not introduce it. The framework as T is handled by its own rule.
+- It can also start with the upgrade alone, without a new install: T, v6.0.13, T, framework, then VS Code starts the new version. While FailSafe is closed, a plain T then runs twice and a self-refusing T blocks (before: exit 0). The random runs did not hit the blocking form; it was built by hand.
+- It does not grow: six more rounds still gave two runs of T.
+- D1's "once each" is untrue here. The limitations name two neighbouring cases that run twice, not this one. `CommitGuard.wrappedHook.test.ts` tests the framework and a tool together, in an order that works.
+
+**N3. An edited old hook that another tool wrapped keeps the repository's hook off, also after Install and Remove.** Severity: medium harm, very low likelihood. Does not block.
+- Steps: own hook exits 3; v6.0.13; edit; a tool wraps it; start the candidate. Install, FailSafe closed: exit 0, own hook skipped. Remove: exit 0 from then on, own hook never runs, because the token is gone. The baseline's Remove restored the own hook, and lost the tool's.
+- The limitation says that such a hook "is not repaired". It does not say what follows. `7a0fd513` behaves the same.
+
+**N4. If a tool that was there before FailSafe is installed again, it overwrites the own hook it had kept.** Severity: medium harm, low likelihood. Pre-existing. Does not block.
+- Steps: own hook exits 3; framework; FailSafe; framework again. The same happens to any hook that tool had kept, another tool's included. The framework stand-in moves FailSafe's script to `pre-commit.legacy`, over the own hook. Exit 0, the file is gone.
+- The other tool does this, and the baseline loses the same file. With FailSafe allowing, though, the baseline then blocks every commit, so the loss is noticed there. Among the cases found here this is the most ordinary order, and it is not disclosed.
+
+**N5. An edit that removes the marker or the endpoint escapes recognition.** Remove then leaves FailSafe's hook, deletes the token and reports success, and the own hook stays off (exit 0; baseline exit 1). LD5 states the rule but not this result. Such an edit is much less natural than the ones in C1.
+
+**N6. The README's way out has an exception.** If the tool that empties the environment also changed between two installs of FailSafe, the commit still never returns after Remove. `--no-verify` works.
+
+**N7. An edited script saved as the original is set aside on start, not only "on install and on remove" (LD5).** The user's added lines then no longer run. In the baseline they ran only while FailSafe allowed, so after a restart nothing changes until the next Install, where the loss is disclosed.
+
+**N8. Saved copies are never cleaned up.** One more file per round. 200 copies: a commit took 0.8 seconds. After 999 the next copy is written to `.1000`, which is never read. A copy of a tool's hook can also run after that tool was uninstalled, once FailSafe was removed first. Not disclosed.
+
+**N9.** The unneeded skipped check in the states test, and the limits of `stress.js`, both described above.
+
+### Plan statements found false, incomplete or unproven
+
+- False in narrow cases: D1 "once each" (N2); "FailSafe does not touch them" (N1, N3).
+- Incomplete: LD5 "on install and on remove" (N7); the limitation on wrapped edited hooks (N3); LD5 "wherever it was edited" (N5); the limitations as a whole (N2, N4, N6, N8).
+- Too wide: the remediation's "Sequences are covered by `stress.js`".
+- Confirmed: every count checked in LD7, D4 and #1201.
+- Not repeated here: the 900 commits on `7a0fd513`, the 66 released versions in LD4 (taken from the iteration 3 audit), and any statement about GitHub or the owner's choice.
 
 ### Conditions before merge
 
-1. C1 resolved, and an iteration 4 plan audited to PASS. A re-audit must repeat the C1 table with a line under the shebang and with a changed shebang, for a released script and a new one, and must confirm that a repository hook that only mentions FailSafe still runs.
+1. The owner's human_oversight decision for the audit gate, and later for the seal gate. This verdict is not that decision.
 2. Hosted Full Test Suite green on the exact final head (plan D4).
-3. The owner's human_oversight decision for the audit gate, and later for the seal gate.
-
-### Required next action
-
-- `/qor-debug` for C1. Install, Remove and `isInstalled()` must agree on what counts as FailSafe's own hook. After Remove, no FailSafe script may be at `.git/hooks/pre-commit`, and the repository's hook must be. Add tests that edit the top of the script, for Install and for Remove.
-- Correct the changelogs if any edited hook is still handled otherwise.
-- This is the third VETO in a row in this session, each with `specification-drift`. The skill sends a third same-signature VETO to `/qor-remediate` before another audit round. The automatic check cannot see it, because no audit gates were written.
+3. The GATE TRIBUNAL and IMPLEMENT entries that D3 asks for. They should carry N1 to N9 forward, N2 first, so that the gaps are on record.
+4. This PASS covers source `6f21aa4f` and plan sha256 f820b871 only. A change to either needs a new look.
 
 ### What was not run
 
 - Git for Windows, macOS, or any Windows path.
 - The real pre-commit framework and every real wrapping tool. All tools here are stand-in scripts.
-- The VS Code commands themselves. Their code was read; the guard they call was run.
+- The VS Code commands themselves, and two real windows for N1. Their code was read; the guard they call was run, and the live token was simulated by a server that allows.
 - The full `npm test`, Playwright, the VSIX build, and `npm run compile`'s copy step (tsc alone was run).
 - Two installs at the same moment, and a crash between the two renames (both disclosed).
-- Nothing on GitHub was read. `docs/SHADOW_GENOME.md` and ledger records were not written; the caller reserved those.
+- Nothing on GitHub was read. The two-stage flip in `/qor-remediate` was not run; the caller reserved all records.
 
 ### Process Pattern Advisory
 
 <!-- qor:veto-pattern-advisory -->
-The pattern check was not run, because on detection it writes to the Process Shadow Genome. Pattern seen by hand: a repair for one note narrowed a rule that another repair (F3) depended on, and the old tests covered only one place to edit.
+The pattern check was not run, because on detection it writes to the Process Shadow Genome. Seen by hand: for the third time an answer to one finding changed a neighbouring state (N1). This time the effect is narrow. The states table did its job for the states it holds.
 
 ### Disposition
 
-VETO L2. PR #759 must not merge at `7a0fd513`. The main-path fix, B1 and the answer to B2 stand. The single ground is C1. No source file in the clone was changed.
+PASS L2 for iteration 4 at `6f21aa4f`. Next phase: `/qor-implement` record, then the conditions above. No source file in the clone was changed.

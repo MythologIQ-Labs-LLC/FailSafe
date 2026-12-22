@@ -1,0 +1,57 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-22T1950-9541a3",
+  "ts": "2026-12-22T22:28:02Z",
+  "files_touched": [
+    "CHANGELOG.md",
+    "FailSafe/extension/CHANGELOG.md",
+    "FailSafe/extension/README.md",
+    "FailSafe/extension/src/extension/bootstrapGovernance.ts",
+    "FailSafe/extension/src/governance/CommitGuard.ts",
+    "FailSafe/extension/src/governance/commitHookScript.ts",
+    "FailSafe/extension/src/governance/savedHooks.ts",
+    "FailSafe/extension/src/roadmap/routes/CommitCheckRoute.ts",
+    "FailSafe/extension/src/test/governance/CommitGuard.hookRepair.test.ts",
+    "FailSafe/extension/src/test/governance/CommitGuard.originalHook.test.ts",
+    "FailSafe/extension/src/test/governance/CommitGuard.states.test.ts",
+    "FailSafe/extension/src/test/governance/CommitGuard.wrappedHook.test.ts",
+    "FailSafe/extension/src/test/governance/commitHookFixture.ts",
+    "docs/FEATURE_INDEX.md",
+    "docs/GOVERNANCE_INDEX.md",
+    "docs/wiki/Architecture-Overview.md",
+    "docs/wiki/Contributing-Guide.md"
+  ],
+  "commits": [
+    "6f21aa4f",
+    "5a9b7510",
+    "7a0fd513",
+    "2925255f",
+    "3d9e8deb",
+    "d004de30",
+    "f12e3f94",
+    "d3692e31",
+    "08608c67",
+    "f476364e",
+    "9e51b067"
+  ],
+  "test_summary": {
+    "passed": 84,
+    "failed": 0,
+    "skipped": 0,
+    "command": "npx mocha --ui bdd out/test/governance/CommitGuard*.test.js (FailSafe/extension)"
+  },
+  "source_revision": "6a6e3f6156d71d3f97d62984410a01fe10f88685",
+  "audited_source_revision": "6f21aa4f9d10844cf8f650f1158151e99541bd39",
+  "plan_sha256": "f820b871268daae75777ee40b60c01b59789c2e6c1e6a6675082173e79f9c13c",
+  "report_path": ".failsafe/governance/evidence/issue-759/IMPLEMENTATION.md",
+  "report_content_hash": "d5e3a7601faebbb1a85abe95434c9949c1fb82bcb634303d7d7e9b1221f9c07c",
+  "delivery_status": "implemented before the audit; not sealed or merged",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-22T22:28:02Z"
+  }
+}
