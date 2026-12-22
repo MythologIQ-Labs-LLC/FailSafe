@@ -1,16 +1,12 @@
 # AUDIT REPORT
 
-**Tribunal Date**: 2026-12-09T22:52:00Z
-**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 3, sha256 fa0146f26b2bddcb598eb04b03a273e4db923e03d615dea4f27fc19592264667 LF-normalized, committed at `8f65fc15`)
-**Plan binding**: `.qor/gates/2026-12-09T2210-f2fdcc/plan.json` (byte-identical to `plan-iter3.json`); `check_prior_artifact` found it and it is valid.
-**Prior verdicts**: VETO L2, ledger #1144 (`AUDIT-PLAN-iter1.md`, grounds V1-V3); VETO L2, ledger #1146 (`AUDIT-PLAN-iter2.md`, grounds V1-V2), both under `.failsafe/governance/evidence/issue-701/`.
-**Research**: `docs/research-brief-701-nested-manifest-reconstruction-2026-12-09.md` (ledger #1142).
-**Baseline**: protected `main@17453f72d5fd8840083e0a4a91544f048e9f76b6` (tree `c94e99a5`, the merge base of the branch); installed frozen qor-logic 0.176.1 on CPython 3.11.9 (three pins re-hashed: `2bcf5b81...a7147c`, `64782f68...6515ac`, `ca6eb4d1...e4dbb`).
-**Session**: `2026-12-09T2210-f2fdcc`
+**Tribunal Date**: 2026-12-22T01:38:22Z
+**Target**: `.failsafe/governance/plans/plan-minimatch-11-0-10-lockfile.md`, iteration 1, sha256 `8b54fe920ae84678cda62aa251e363ee040444bff273a8e6bd1f996a7a4bdeae` (verified)
+**Branch / head**: `fix/minimatch-11.0.8-lockfile` at `97a69434` (plan commit); candidate `2910872b`; baseline protected main `d06c666b10ce622ed25868aa3f9b84aa025233fc` (equal to origin/main at audit time)
+**Session**: `2026-12-22T0127-bae2c3`; PLAN ledger #1153, chain `6b95ae63844a4b79a51f8e99769173e711b011503046dbaffd7aa384cc0717a1`
 **Risk Grade**: L2
-**Auditor**: the Qor-logic Judge, a fresh-context subagent. It wrote none of the research, plan or code and did not audit iterations 1 or 2. `audit_risk_score` returned `option_b_required: true` (high-citation-surface); this review is the Option B review. No external reviewer or codex plugin is configured (solo mode; `capability_shortfall` emitted to the local, untracked shadow log).
-**Step 0**: `plan_iteration_status_lint` exit 0. Unchanged-plan short-circuit `should_skip=False` (content hash `fa0146f2...` differs from iteration 2). Cycle-count `check` and `check_session_total` both None. The explicit plan path was used because the frozen resolver refuses `fix/` branches.
-**Health and ledger**: `governance-health --profile skill-entry` 8/8 OK. `verify-ledger --post-anchor --boundary 382` post-anchor clean.
+**Auditor**: The Qor-logic Judge, a fresh-context independent AI reviewer that wrote none of the reviewed work. No human reviewed this audit.
+**Human oversight**: override, recorded under owner authorization 8 (`OWNER-OVERRIDE-AUTHORIZATION-8.md` in this folder, sha256 `0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855`, byte-identical to the scratchpad original). The authorization covers this item's independent audit and seal gates only. The verdict below is the AI Judge's and does not depend on the override. The override authorizes nothing beyond this gate: no merge, push, publication, tag or version change.
 
 ---
 
@@ -20,209 +16,106 @@
 
 ### Executive Summary
 
-Iteration 3 closes both grounds of #1146, and the three grounds of #1144 stay closed. The Judge built all 14 planned tests from the plan text in a session scratch directory (never in the repository) and ran them with the 29 carried tests against `git archive 2dad165e tools/governance`:
-- 43 tests ran: the 29 carried tests pass, exactly the 12 red-marked tests fail, the CR-holding guard passes, and the leaf-link test skips (`WinError 1314`, Q1).
-- Each of the 12 failures is behavioural: a wrong exit code, a written fsmonitor marker, or 2 plan opens instead of 1. None fails on wording.
+The plan locks the one production `node_modules/minimatch` copy at 11.0.10 by editing three fields in one lock entry. It does this after a merge commit of main and changes nothing else. Every factual claim I checked was reproduced on this host from the repository and the registry. That includes the alert table, the single-entry lock edit, npm acceptance under npm 11 and npm 10, the npm audit records before and after, the minimatch copy census, and the finding that the shipped bundle inlines glob's own minimatch 11.0.5. The plan is honest about that last point. The boundaries, Q1, the "Not claimed" line, P6 and Feature Inventory Touches all say that the shipped JavaScript is byte-identical and that its exposure is unchanged. Nowhere does the plan claim that the shipped extension is remediated. The dev 9.x/10.x copies stay, consistent with the owner's exclusion of incompatible overrides. Q2 (no floor test) follows the precedent of #751 and #752. The interactions with #750, #592 and #502 are conflict-free at the lock level. No audit pass finds a violation.
 
-The Judge then drafted LD2, LD3, LD9 and LD10 from the plan text alone, in scratch:
-- All 43 tests pass, with the one leaf-link skip.
-- The Razor holds.
-- A 30-case manifest fuzz and a plan/argument sweep end only in exit 0 or a refusal with exit 2. None ends in a traceback or exit 1.
-- The real-repository probe gives exit 0, target `[6, 1, 0]`, `highest_tag` `v6.0.13` and blob `c5e9a878`.
+### Reproduction (scratch `judgemm/`, host Windows 11, system Node v24.19.0, npm 11.17.0; npm 10.9.4 through npx for one check)
 
-Every citation in LD1 to LD10 was re-walked. The ledger chain #1142 to #1147 is exact. No binding ground remains.
-
-### Closure of prior grounds
-
-| Ground | Iteration 3 answer | Judge result |
+| R | Check | Result |
 |---|---|---|
-| #1144 V1 owner-rejected duplicate or non-root JSON version | LD9, LD10 (unchanged from iteration 2) | CLOSED. On the carried code, both repeated-key cases and all 9 canonical-root cases exit 0 with target `[6, 1, 0]`, and a run without `--repo-root` from the fixture directory exits 0. With the draft, each one exits 2 with the planned message. Scope: owner comment 7565620758 ("Require explicit repo root"; "duplicate JSON keys and mismatched canonical root version"). |
-| #1144 V2 same-bytes test not red | Count every `Path.open` of the plan | CLOSED. Python 3.11.9 `pathlib.py`: `read_bytes` opens through `self.open` (line 1050) and `read_text` does too (line 1058). On the carried code the assertion fails with `2 != 1`. The draft (`plan.read_bytes()` once) passes. |
-| #1144 V3 CRLF red claim depends on host | Repository-local `core.autocrlf` | CLOSED. The host's system `core.autocrlf` is `true`. On the carried code the CRLF image with local `false` exits 2 (`differs`), and the first-line-CRLF near image with local `true` exits 0. Both are red regardless of the host's setting. |
-| #1146 V1 red-first counts and D4 false | 12 marked red (linked ancestor now marked, red on behaviour); CR-holding test green; leaf may skip | CLOSED. There are exactly 12 "Red on Phase 1" marks. The Judge's red run fails exactly those 12 and no others. The linked-ancestor test exits 0 on the carried code (a junction to identical bytes). The CR-holding test passes. D4 ("12 red-marked tests fail on the Phase 1 commit"; "43 tests, at most one disclosed skip") is met on this host. |
-| #1146 V2 LD9 traceback path | Every step of the root path must be an object or table; four cases added | CLOSED. Each of the following exits 0 on the carried code: `[{"version":"6.0.13"}]` as `package.json`, `[[project]]`, `project = "x"` with a version under `[tool.y]`, and `[[package]]` as `Cargo.toml`. The draft, which follows the amended LD9 text (refuse unless each step is a mapping), refuses each with exit 2 and `no string version in its <root object/project/package>`. |
-
-### Independent reproduction (disposable fixtures in a session scratch directory)
-
-| Claim | Judge result |
-|---|---|
-| LD1: the four blobs at `2dad165e` and `8b16b9a8` | MATCH: `ebfb9e2e`, `a242fb17`, `2577b732` and `68016048` at both commits. |
-| Phase 1: 29 carried tests green | MATCH. They pass in the red run (`-X pycache_prefix=<fresh>`, `unittest discover -p "test_*nested*.py"`). |
-| LD2 citation | MATCH: line 141 is `git(repo_root, "diff", "--quiet", commit, "--", path)`. |
-| LD3 citations | MATCH: line 193 is `parse_change_class(plan)` and line 197 is `plan.read_bytes()`. Frozen `governance_helpers.py` line 72 is `m = _CHANGE_CLASS_RE.search(text)`. `_decode` has one caller at `2dad165e` (line 144), as LD3 now states. |
-| LD5 README | MATCH: blob `43cc3f1a`, 118 lines, `## ssdf_governance_emit.py (#699)` at line 8, `## append_epoch_entry.py (#467)` at line 115. |
-| LD6 `.gitignore` line 151 | MATCH: `tools/governance/__pycache__/`. |
-| LD7 frozen route (lines 50-60) | MATCH. Frozen `validate` on this plan returns `version-not-applicable`, `current_highest (6, 0, 13)`. |
-| LD8 emitter and #699 re-chain precedent | MATCH: `tools/governance/ssdf_governance_emit.py` and `.failsafe/governance/evidence/issue-699/LEDGER-RECHAIN.md` exist. |
-| LD9 real manifest | MATCH: blob `c5e9a878e1e5b74e98dda491447ec647e5990d88`. The draft's LD9 accepts it: no repeated key, and the root `version` `6.0.13` equals the single `_JSON_RE` match. |
-| D4 real-repository probe (draft, `-I -X pycache_prefix=<fresh>`, feature probe, `--manifest FailSafe/extension/package.json --repo-root .`) | MATCH: exit 0, target `[6, 1, 0]`, `current_highest [6, 0, 13]`, `highest_tag` `v6.0.13`, `tag_count` 69, blob `c5e9a878`, head `8f65fc15`. No `__pycache__` was written beside the tool. |
-| Red-first, the 12 marked tests (carried code) | MATCH, all behavioural. Assume-unchanged and skip-worktree: exit 0. Fsmonitor: marker written. CRLF image: exit 2. Near images: first-line variant exit 0. Linked ancestor: exit 0. Conflicting declarations: exit 0 in both orders. Duplicate or invalid declaration: exit 0 for both bodies. Same bytes: 2 opens. Repository root: exit 0. Repeated keys: exit 0 for both. Canonical root: exit 0 for all 9. |
-| Not red | CR-holding guard passes on the carried code (exit 2). Leaf link skips (`WinError 1314`). |
-
-### Draft conformance (LD2, LD3, LD9, LD10 written from the plan text only)
-
-- **LD2**: `worktree_identity(repo_root, path, blob)` walks each component with `os.lstat`. It refuses `S_ISLNK`, or `FILE_ATTRIBUTE_REPARSE_POINT` read with `getattr`. It refuses a non-directory ancestor or a non-regular leaf. It reads the leaf once and accepts only the exact blob, or its exact CRLF image when the blob holds no CR. `manifest_blob` prefixes the commit id, so a link refusal reads `<path> in the working tree differs from commit <id>: 'pkg' is a link or reparse point`. The carried `differs` assertions and the carried junction test stay green.
-- **LD3**: the plan is read once. The draft refuses unless there is exactly one line matching `^\*\*change_class\*\*:` and exactly one match of the pinned `_CHANGE_CLASS_RE`.
-  - Refused (exit 2): a BOM plan, a lone-CR conflict, a directory, a missing file and invalid UTF-8.
-  - Accepted, as frozen `search` does: a declaration whose class is on the next line.
-  - The plan itself is read as `governance` (`version-not-applicable`), and its `plan_sha256` equals its content hash.
-- **LD9**: the 30-case fuzz covered:
-  - repeated, escaped, nested and array-valued keys
-  - BOM, NaN and Infinity, trailing data, a NUL byte
-  - deep nesting in JSON and TOML (`RecursionError`), integers past the 4300-digit limit
-  - lone surrogates, leading zeros
-  - dotted and inline `project.version`
-  - multi-line strings that hold a frozen match
-  - Poetry-only and workspace-inherited versions, a doubled `[package]` table
-
-  Every case exits 0 with a version equal to the parsed root version, or exits 2. None tracebacks or exits 1.
-- **LD10**: without `--repo-root`, argparse exits 2 with empty stdout and stderr naming `--repo-root`.
-
-### Violations Found
-
-None.
+| R1 | `gh api repos/.../dependabot/alerts/{183,192,193,196}` and `gh api advisories/GHSA-3924-r96c-gp9w` (read-only) | #193 GHSA-cf2h high `>= 11.0.0, <= 11.0.6` patched 11.0.7, runtime, open; #192 GHSA-hqmv medium `>= 11.0.3, <= 11.0.7` patched 11.0.8, runtime, open; #196 GHSA-c859 medium `>= 7.4.0, <= 11.0.7` patched 11.0.8, runtime, open; #183 GHSA-g3hv medium `>= 7.0.0, < 11.0.1` patched 11.0.1, development, open; GHSA-3924 low `>= 11.0.6, <= 11.0.9` patched 11.0.10, published 2026-12-04. Each advisory has one range, so no 9.x/10.x backport exists. The open minimatch alerts are exactly #183, #192, #193 and #196. Matches E2/LD2. |
+| R2 | `git merge-tree --write-tree 2910872b d06c666b` | tree `7506af4e`, no conflict, diff from main only `package-lock.json 6 +++---`, lock blob `c082614e` |
+| R3 | `setmm.cjs` on the merged lock | blob `c3deba54`, sha256 `b2a3356d...bcc0`; `lockdiff.cjs` main -> prototype: removed 0, added 0, changed 1 (`node_modules/minimatch 11.0.5 -> 11.0.10 version,resolved,integrity`), top-level diffs none; the git diff is exactly the three lines |
+| R4 | `npm view minimatch@11.0.10`; `npm pack` and a local sha512 of the tarball | integrity `sha512-L3/cjhQ5...WQs9Tw==` equals the registry and the planned value; engines `20 \|\| >=22`; dependencies, license and funding equal to the 11.0.5 entry kept in the lock; published 2026-11-30T19:39Z (21 days earlier, past a 14-day cooling window); only `prepare` among lifecycle scripts, which does not run on registry install |
+| R5 | `npm install --package-lock-only --ignore-scripts` with main's package.json | npm 11.17.0: "up to date", lock byte-identical; npm 10.9.4 (the Node 22 line CI uses): "up to date", lock byte-identical |
+| R6 | `npm ci --ignore-scripts` | exit 0, 674 packages, lock byte-identical, installed `node_modules/minimatch` 11.0.10; `npm ls minimatch --all` shows the ten copies of E1, with only glob's copy changed |
+| R7 | Copy census beyond lock keys | no entry with `name: minimatch` under another key, no `npm:minimatch` alias requirement, no `inBundle` entry and no bundleDependencies declarer; installed tree: 11.0.10 x1, 10.2.5 x1, 9.0.9 x3, 3.1.5 x5 (and @types/minimatch, which is types only) |
+| R8 | `npm audit --json` and `--omit=dev --json`, main lock and prototype lock | full: 22 (9 high, 13 moderate) -> 22 (8 high, 14 moderate); `minimatch` record high -> moderate, nodes 5 -> the 4 dev 9.0.9/10.2.5 copies, via g3hv, cf2h, c859, hqmv -> g3hv, c859; prod: 2 (minimatch, ws) -> 1 (ws). Every non-minimatch record is identical before and after, in both modes. Matches E5. |
+| R9 | glob 14.0.6 entry points | `exports["."]` import -> `dist/esm/index.min.js`, require -> `dist/commonjs/index.min.js`; both import only `fs` and `node:` built-ins; the source maps list `node_modules/minimatch/src/*` |
+| R10 | `inlined.cjs` against packed minimatch 11.0.4, 11.0.5, 11.0.6, 11.0.8, 11.0.10 | glob 14.0.6 ESM map: EQUAL to 11.0.5 only; CJS map: EQUAL to 11.0.5; glob 14.0.7: 11.0.5; glob 14.0.8: 11.0.10 |
+| R11 | `git archive d06c666b FailSafe`, `npm ci --ignore-scripts`, `node scripts/bundle.cjs` with main's lock, then with the prototype lock | `dist/extension/main.js` `2908666c...a4c8` and `dist/acp-proxy.js` `af22740b...7e30` in both; the whole `dist/` tree is identical (`diff -rq`); one `// node_modules/glob/dist/esm/index.min.js` marker, zero `// node_modules/minimatch/` markers; `.vscodeignore` line 50 `node_modules/**` (only better-sqlite3 re-included). vsce's `vscode:prepublish` runs `bundle.cjs`, so the Phase 3 step 4 comparison is like-for-like. |
+| R12 | `node --test src/test/scripts/dependencyFloor.test.cjs` on the archive with the prototype lock | 7 tests, 7 pass |
+| R13 | #750 current head `0b690f67` (lock blob `12695430`, identical to `aa4ce78a`'s) merged with d06c666b, then `git merge-file` with the prototype lock over main's lock | exit 0, no conflict; `node_modules/minimatch` 11.0.10, vsce 4.1.1 with nested minimatch 10.2.6; diff from #750's merged lock is the one minimatch entry |
+| R14 | #592 `f585f0c0` and #502 `5e5f20fd`, `0570bba5`, diffed from their merge bases | neither touches `package-lock.json` or `package.json`. #592 adds a Node `< 22` refusal to `package-target.cjs`, which admits v24.19.0. #502 changes `validate-vsix.cjs`, and `parseValidateArgs` keeps the plain positional `validate-vsix.cjs <vsix>` form that Phase 3 step 4 uses. |
+| R15 | Ledger | #1153 recomputes (content `8b54fe92`, previous `ed09dffc`, chain `6b95ae63`); main's ledger blob is a byte prefix of the 97a69434 blob; the appended text is ASCII; the work-tree file is CRLF (core.autocrlf true) |
+| R16 | Plan lints (frozen qor-logic 0.176.1, read-only) | `plan_iteration_status_lint` rc 0; `plan_text_consistency_lint --check` rc 0; `plan_grep_lint` 4 citations truth-checked rc 0; `plan_test_lint` rc 0 |
 
 ### Audit Results
 
-#### Prompt Injection Pass
-**Result**: PASS. `prompt_injection_canaries` exit 0 over ARCHITECTURE_PLAN, META_LEDGER, CONCEPT, the plan and the brief. It printed 4 WARN `<script` code-span hits, all in historical META_LEDGER text.
-
-#### Version-Applicability Pass
-**Result**: PASS. `change_class: governance`; frozen `validate` returns `version-not-applicable` (LD7).
-
 #### Security Pass
-**Result**: PASS. There are no credentials, auth stubs or bypassed checks. The tool is read-only, and every refusal fails closed (exit 2).
 
-#### OWASP Top 10 Pass
-**Result**: PASS.
-- A03: list-form argv, `shell=False`, `GIT_*` removed. LD2 removes the one git call that ran a configured program.
-- A04: no error path exits 0 or 1. Draft evidence is above.
-- A05: no secrets.
-- A08: `json` and `tomllib` parse data only. `ast` reads literals. The one execution is of pinned, hash-verified bytes.
+**Result**: PASS
+There is no auth code, credential, placeholder or bypassed check. The change is a lock entry. The planned security claims (P4, Phase 3 step 3) match R1 and R8. The residual exposure, the minimatch 11.0.5 logic inlined into the shipped glob bundle (inside GHSA-cf2h, GHSA-hqmv and GHSA-c859), is disclosed in the boundaries, Q1 and "Not claimed", and the plan routes it to the owner. The plan does not claim it is fixed.
 
 #### Ghost UI Pass
-**Result**: PASS (not applicable). The plan has no UI.
+
+**Result**: PASS
+No UI or feature change, and no shipped byte change (R11).
 
 #### Section 4 Razor Pass
-**Result**: PASS (measured on the Judge's scratch draft).
 
-| Check | Limit | Draft | Status |
+**Result**: PASS
+
+| Check | Limit | Blueprint Proposes | Status |
 |---|---|---|---|
-| Max function lines | 40 | `check_repository` 20, `verdict` 19, `worktree_identity` about 16, `canonical_version` 8 | OK |
-| Max file lines | 250 | `version_applicability_nested.py` 246 (tight); `nested_manifest_git.py` 173; `nested_manifest_version.py` 41; new test file 173 | OK |
-| Max nesting depth | 3 | 3 (carried `_entry`); new code 2 | OK |
+| Max function lines | 40 | no source function; `setmm.cjs` 6 lines | OK |
+| Max file lines | 250 | no source file; lock edit 3 lines | OK |
+| Max nesting depth | 3 | `setmm.cjs` depth 1 | OK |
 | Nested ternaries | 0 | 0 | OK |
 
-#### Self-Application Sub-Pass
-**Result**: PASS. `originating_remediation` is FailSafe #701. Its disciplines are "exactly one, source-bound" and "refuse, never a traceback".
-- Applied to the plan itself: the plan has exactly one line-start `**change_class**:` declaration. Its in-text `hotfx` example sits inside a list-item code span, so a conforming checker reads it as `governance`.
-- Its red-first evidence now reproduces against the carried commit.
-- LD9's error paths are closed in the text, and the draft confirms them.
-
-#### Test Functionality Pass
-**Result**: PASS.
-
-| Test | Invokes unit? | Asserts on output? | On `2dad165e` (Judge) |
-|---|---|---|---|
-| assume-unchanged dirty manifest refused | yes (CLI) | exit, stdout, stderr | red (exit 0) |
-| skip-worktree dirty manifest refused | yes | exit, stdout, stderr | red (exit 0) |
-| fsmonitor program not run | yes | exit, target, marker | red (marker written) |
-| CRLF image accepted | yes | exit, target, blob | red (exit 2) |
-| near images refused | yes | exit, message | red (first-line exit 0) |
-| CR-holding blob CRLF copy refused | yes | exit | green (guard, as the plan states) |
-| linked ancestor refused | yes | exit, names link | red (exit 0) |
-| linked leaf refused | yes | exit | skipped (`WinError 1314`; Q1) |
-| conflicting declarations refused | yes | exit, message | red (exit 0, both orders) |
-| duplicate or invalid declaration refused | yes | exit | red (exit 0) |
-| class and sha256 from the same bytes | yes (in process) | open count, hash, class | red (2 opens) |
-| repository root required | yes | exit, stdout, stderr | red (exit 0) |
-| repeated JSON keys refused | yes | exit, message | red (exit 0) |
-| version outside the canonical root refused (9 cases) | yes | exit, message | red (exit 0, all 9) |
-
-None is presence-only. `plan_test_lint` exit 0. `prose_test_lint` is not applicable: the plan adds no SKILL.md test.
+The evidence probe `mmcopies.cjs` (committed with the plan, not run by the implementation) nests a for/for/for/if to depth 4. It is not under `FailSafe/` or `tools/`, nothing imports or builds it, it is not shipped, and the plan does not change it. Section 4 governs build-path code, so this is outside the Razor's scope and is not a violation.
 
 #### Dependency Pass
-**Result**: PASS. Standard library only (`json`, `tomllib` of Python 3.11). No new dependency.
 
-| Package | Justification | <10 lines vanilla? | Verdict |
+**Result**: PASS
+
+| Package | Justification | <10 Lines Vanilla? | Verdict |
 |---|---|---|---|
-| (none) | - | - | PASS |
+| minimatch 11.0.10 (existing transitive, version move) | owner authorization 8; leaves GHSA-cf2h, GHSA-hqmv, GHSA-c859, GHSA-g3hv and GHSA-3924 for the production copy; real, published, integrity verified (R4) | n/a (no new package) | PASS |
 
-#### Macro-Level Architecture Pass
-**Result**: PASS. Git and working-tree access stays in `nested_manifest_git.py`, manifest parsing goes in the new `nested_manifest_version.py`, and verdict assembly with frozen loading stays in the checker. There is no cycle: `nested_manifest_version` imports only `Refusal`.
-
-#### Feature Test Coverage Pass
-**Result**: PASS (exempt). The block declares None, and the plan touches only `tools/governance/` and governance records.
-
-#### Infrastructure Alignment Pass (full re-walk, iteration 3)
-**Result**: PASS.
-- Every citation in LD1 to LD10 was re-walked against the current tree, `2dad165e`, `8b16b9a8`, `17453f72` and the installed frozen sources (table above).
-- `plan_grep_lint` truth-checked 5 citations with 0 warnings. `runtime_contract_walk` reported 0 findings.
-- New files (`nested_manifest_version.py`, `test_nested_manifest_identity.py`) are declared NEW in Affected Files. Cross-module names (`worktree_identity`, `decode`, `canonical_version`) are declared in the Phase 2 Affected Files.
-- The Delivery-Branch Currency check passes: the branch's merge base is protected main `17453f72`, and `delivery_branch_lint` exit 0.
-
-#### Filter-Stage Ordering Coherence
-**Result**: PASS. The order is:
-1. read the plan once
-2. one declaration
-3. route (governance returns before any manifest read)
-4. repository checks
-5. HEAD
-6. verified walk
-7. working-tree identity
-8. single match
-9. canonical root (needs the decoded verified blob and the match)
-10. tags
-
-Every stage's preconditions run before it.
+No package is added or removed, and no `package.json` or `overrides` change is made. The dev 9.0.9/10.2.5 copies (LD4) stay. Every 9.x and 10.x release lies inside GHSA-g3hv (`< 11.0.1`) and GHSA-c859 (`<= 11.0.7`) by range. Their requirers accept only 9.x or 10.x, so a fix would need a cross-major override, which the owner excluded. #183 and the dev part of #196 remain open, and the plan says so.
 
 #### Orphan Pass
-**Result**: PASS.
 
-| Proposed file | Entry point connection | Status |
-|---|---|---|
-| `nested_manifest_version.py` | imported by `version_applicability_nested.py` | Connected |
-| `test_nested_manifest_identity.py` | matched by `test_*nested*.py` in the CI command | Connected |
+**Result**: PASS
+No new build-path file. The evidence and records files are Tier 4 per-plan artifacts.
 
-#### Pre-audit lints (WARN-only)
-- `ci_coverage_lint`, `plan_enumeration_lint`, `plan_text_consistency_lint`, `delivery_branch_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_feature_tdd_lint` and `gate_schema_freeze_lint`: exit 0.
-- `workspace_fragility_check`, `plan_live_progress_lint` and `publication_boundary_lint`: repository-wide pre-existing findings. None is in this plan or in the `issue-701` records.
-- `sg_closure_lint`: crashed on a missing in-package doctrine path. This is a frozen tooling defect, not a defect of this plan.
+#### Macro-Level Architecture Pass
 
-### Notes (non-binding)
+**Result**: PASS
+No module, layering or build-path change.
 
-- **N1**: The red mark on `test_linked_ancestor_directory_is_refused` rests on the Windows junction, which the carried `git diff` follows. On a POSIX host the test uses a directory symbolic link. Git may treat a symlinked leading directory as a change, so that test could be green on the carried code there. D4 is met on the Windows qualification host that Q1 names. The implement record should name the host its red run used.
-- **N2**: Under LD9 an escaped root key (`"version"`) with a nested plain match of equal value is accepted. The verdict version still equals the parsed root version, so the "exactly one, canonical" rule holds.
-- **N3**: Not run by the Judge: `npm --prefix FailSafe/extension run test:node` and `governance:ledger-fork` (records-only audit commit, no push). The leaf-link test could not run on this host.
+#### Repository Governance Pass
 
-### Ledger verification
+**Result**: PASS
+README.md, LICENSE, SECURITY.md and CONTRIBUTING.md are present. L2, not security-critical.
 
-- The `docs/META_LEDGER.md` blob on main is a byte prefix of the HEAD blob (3014374 of 3029392 bytes; the index holds LF, the working copy CRLF, LF-equal). Main's tail #1141 chain is `2afb93658b6825ca50b0859ae3b7f324b0c56d37897560858c3ab4e2983faca7`.
-- Each entry was recomputed with frozen `chain_hash`. Every content hash equals the LF-normalized sha256 of its report at HEAD, and every previous hash equals the prior chain:
+### Specific scrutiny items
 
-| Entry | Report | Chain hash |
-|---|---|---|
-| #1142 | brief | `8bd33802410060a9...` |
-| #1143 | `plan-iter1.md` | `f9f59de159e98223...` |
-| #1144 | `AUDIT-PLAN-iter1.md` | `59b9e459bd055980...` |
-| #1145 | `plan-iter2.md` | `df9fe94729999b5f...` |
-| #1146 | `AUDIT-PLAN-iter2.md` | `d20f798cb4d44fee...` |
-| #1147 | the plan (iteration 3) | `2edd646e1fe6269ab32188f54855e6e9db9dbdbd84006e5c0e3174c4f0c0f214` |
+1. **Alert-resolution table**: matches the live alerts and advisories exactly (R1). After the change, #193 and #192 have no copy in range. The production part of #196 leaves, but its dev copies stay in range, so #196 stays open. #183 stays open. GHSA-3924 is not present at 11.0.10, and main never had it because 11.0.5 is below 11.0.6. The plan's Phase 3 step 5 expectation is consistent with this.
+2. **Single-entry lock edit**: reproduced byte for byte. npm 11.17.0 and npm 10.9.4 both leave it unchanged, and `npm ci` verifies the integrity (R3-R6). The edit keeps `dependencies`, `engines`, `license` and `funding`, which equal 11.0.10's manifest.
+3. **Dev 9.x/10.x copies**: decision sound (Dependency Pass).
+4. **Shipped bundle**: reproduced. Both glob entry points inline minimatch 11.0.5 (R9, R10), and the whole `dist/` tree is byte-identical across the two locks (R11). The plan states this consistently: the boundaries, Q1 ("must not be described as remediating the shipped code"), the "Not claimed" line and P6 ("shipped JavaScript equals main's"). The words "production minimatch" in the title and deliverable use npm's prod/dev classification of the lock entry, and the boundaries line defines them that way. This is not a claim that the shipped code is fixed. Q1 names glob 14.0.8 (published 2026-12-06, inlines 11.0.10, `^14.0.6` admits it) as an owner decision outside this item's authorization. That is the honest routing.
+5. **Q2, no floor test**: accepted. A lock revert would show up in Dependabot alerts and in the npm audit check in Phase 3 step 3. A floor on the lock copy would not guard the shipped code (R11). The two most recent lock-only security bumps on main, #751 (cross-spawn) and #752 (serialize-javascript), added no floor test. The only floor file is being rewritten by #750. The existing floors pass 7/7 on the prototype (R12).
+6. **Interactions**: #750 merges cleanly with the minimatch lock (R13). #592 and #502 do not touch the lock, and their script changes keep the Phase 3 commands working on Node 24 (R14). Q3's re-merge-and-rerun rule covers whichever lands second.
+7. **Evidence-folder naming**: GOVERNANCE_INDEX Tier 4 registers `evidence/issue-<N>/*.md`. `minimatch-11.0.10/` does not match the literal pattern because the work item has no issue number (Dependabot alerts under program #695). The folder holds the same artifact class (per-plan evidence). The repository already has six evidence folders outside that pattern (`651`, `665`, `g4-freetsa`, `g4-owner-key`, `g4-semantics`, `v6013-release`), and none of them is registered by name, including the folder of the independently audited v6.0.13 release. The narrow pattern text is therefore pre-existing index drift, not something this plan introduces. Under the Drift Detection Contract, registering new artifacts is a duty of the seal cycle. Not a violation at this gate.
+8. **Test honesty**: the plan claims no new tests and states why. It requires the existing floors (7/7) and `test:node` to match main on the same host before any failure is called pre-existing. It records Node v24.19.0 / npm 11.17.0 as the qualification toolchain, as owner authorization 8 requires, and does not claim Node 22 behaviour. R5 adds that npm 10.9.4 accepts the lock unchanged.
 
-### Documentation Drift
+### Observations (facts only; no effect on the verdict)
 
-None. `terms: none`, `doc_tier: standard`; `render_drift_section` returned an empty string.
+- `lock-tools/lockdiff.cjs` carries a header comment "#750 evidence" because the tool was reused from #750.
+- The Phase 2 Affected Files row lists `setmm.cjs` as NEW and notes "(committed with this plan)". It is already present at 97a69434.
+- The branch name says 11.0.8. The plan discloses this.
 
-## Process Pattern Advisory
+### Violations Found
 
-<!-- qor:veto-pattern-advisory -->
-No repeated-VETO pattern detected in the last 2 sealed phases.
+| ID | Category | Location | Description |
+|---|---|---|---|
+| - | - | - | none |
 
-### Disposition
+### Required Remediation
 
-PASS, L2. Implementation is admitted for plan-701 iteration 3 as written. Next: `/qor-implement`.
-- Phase 1 carries the four `2dad165e` blobs exactly.
-- Phase 2 commits `test_nested_manifest_identity.py` and runs it red against the Phase 1 commit before any source change. The implement record names the host and the leaf-link outcome.
-- Phase 3 appends the README with main's README as a byte prefix.
+None.
 
-No push, merge, version bump or tag is authorized by this verdict.
+---
+
+_This verdict is binding. Implementation may proceed per the plan (Phase 1 merge of main, Phase 2 lock 11.0.10, Phase 3 verification and records). The PASS covers this plan gate only. It does not authorize a merge, push, publication or tag, and it does not decide Q1._
