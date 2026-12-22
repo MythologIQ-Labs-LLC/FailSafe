@@ -1,7 +1,7 @@
 import * as crypto from "crypto";
 import * as fs from "fs";
 import * as path from "path";
-import { HOOK_MARKER, commitHookPort, isOutdatedCommitHook, renderCommitHook } from "./commitHookScript";
+import { commitHookPort, isFailSafeHook, isOutdatedCommitHook, renderCommitHook } from "./commitHookScript";
 import { resolveGitDirs, GitDirs } from "./gitDirs";
 import { SavedHooks, readHook } from "./savedHooks";
 
@@ -65,6 +65,7 @@ export class CommitGuard {
     for (const name of others) {
       repaired = this.repair(path.join(this.hookDir, name)) || repaired;
     }
+    if (repaired) this.saved.clearFailSafeHooks();
     return repaired;
   }
 
@@ -99,7 +100,8 @@ export class CommitGuard {
   }
 
   async isInstalled(): Promise<boolean> {
-    return readHook(this.hookPath)?.includes(HOOK_MARKER) ?? false;
+    const script = readHook(this.hookPath);
+    return script !== null && isFailSafeHook(script);
   }
 
   private removeHook(): void {

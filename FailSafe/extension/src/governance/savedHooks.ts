@@ -7,7 +7,7 @@
  */
 import * as fs from "fs";
 import * as path from "path";
-import { BACKUP_SUFFIX, isEditedCommitHook, isGeneratedCommitHook } from "./commitHookScript";
+import { BACKUP_SUFFIX, isFailSafeHook, isGeneratedCommitHook } from "./commitHookScript";
 
 /** Where a FailSafe hook that somebody edited is kept when it is replaced. */
 const EDITED_SUFFIX = ".failsafe-edited";
@@ -25,13 +25,13 @@ export class SavedHooks {
    * Returns what puts it back, for when the new hook cannot be placed.
    */
   setCurrentAside(): () => void {
-    this.dropGenerated();
+    this.clearFailSafeHooks();
     const current = readHook(this.hookPath);
     const isFile = fs.lstatSync(this.hookPath, { throwIfNoEntry: false }) !== undefined;
     if (!isFile || (current !== null && isGeneratedCommitHook(current))) {
       return () => undefined;
     }
-    const edited = current !== null && isEditedCommitHook(current);
+    const edited = current !== null && isFailSafeHook(current);
     const target = edited ? this.next(EDITED_SUFFIX) : this.next(BACKUP_SUFFIX);
     fs.renameSync(this.hookPath, target);
     return () => fs.renameSync(target, this.hookPath);
@@ -42,10 +42,12 @@ export class SavedHooks {
     return this.kept(BACKUP_SUFFIX).pop()?.file ?? null;
   }
 
-  /** Earlier releases could save FailSafe's own script on a second install. */
-  dropGenerated(): void {
+  /** Earlier releases could save FailSafe's own script, edited or not, on a second install. */
+  clearFailSafeHooks(): void {
     for (const { file } of this.kept(BACKUP_SUFFIX)) {
-      if (isGeneratedCommitHook(readHook(file) ?? "")) fs.unlinkSync(file);
+      const script = readHook(file) ?? "";
+      if (isGeneratedCommitHook(script)) fs.unlinkSync(file);
+      else if (isFailSafeHook(script)) fs.renameSync(file, this.next(EDITED_SUFFIX));
     }
   }
 

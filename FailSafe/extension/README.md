@@ -359,6 +359,7 @@ Re-execute past governance decisions for audit verification via `FailSafe: Repla
 - `FailSafe: Install Commit Hook` writes a thin hook client and per-session token into `.git/`.
 - The hook calls `GET /api/v1/governance/commit-check` and only enforces the server's `allow` decision.
 - If the local API is unreachable or no token is present, FailSafe's own check fails open by design, and the pre-commit hook the repository already had still runs. This is an operator guardrail, not a hard security boundary.
+- If a commit never returns, another tool's hook is calling FailSafe's again with an emptied environment. Stop the commit and run `FailSafe: Remove Commit Hook`, or commit once with `git commit --no-verify`, which skips every pre-commit hook.
 
 ### 14. AI Provenance Tracking (v4.3.0)
 

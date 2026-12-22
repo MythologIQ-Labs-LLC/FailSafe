@@ -7,7 +7,8 @@
  */
 import * as crypto from "crypto";
 
-export const HOOK_MARKER = "FailSafe Pre-Commit Guard";
+const HOOK_MARKER = "FailSafe Pre-Commit Guard";
+const COMMIT_CHECK_PATH = "/api/v1/governance/commit-check";
 export const BACKUP_SUFFIX = ".failsafe-original";
 
 /** The script with its port left empty. */
@@ -19,7 +20,7 @@ const TEMPLATE = [
   'failsafe_token_file="$(git rev-parse --git-dir)/failsafe-hook-token"',
   'failsafe_hooks="$(CDPATH= cd -- "$(git rev-parse --git-common-dir)/hooks" && pwd -P)"',
   `failsafe_saved="$failsafe_hooks/pre-commit${BACKUP_SUFFIX}"`,
-  '# Names this commit for a nested call, so another commit is not taken for it.',
+  '# Names the checkout for a nested call, so a commit in another one is not taken for it.',
   'failsafe_commit=":$(git rev-parse --absolute-git-dir)"',
   "",
   "# Hooks FailSafe replaced are kept as NAME, then NAME.1, NAME.2 and so on. The",
@@ -76,7 +77,7 @@ const TEMPLATE = [
   'failsafe_token=$(cat "$failsafe_token_file")',
   "failsafe_response=$(curl -sf --max-time 2 \\",
   '  -H "X-FailSafe-Token: $failsafe_token" \\',
-  '  "http://127.0.0.1:${FAILSAFE_PORT}/api/v1/governance/commit-check" 2>/dev/null)',
+  '  "http://127.0.0.1:${FAILSAFE_PORT}' + COMMIT_CHECK_PATH + '" 2>/dev/null)',
   "",
   "if [ $? -ne 0 ]; then",
   '  run_original_hook "$@"',
@@ -116,9 +117,13 @@ export function isOutdatedCommitHook(script: string): boolean {
   return crypto.createHash("sha256").update(normalise(script)).digest("hex") === OLD_SCRIPT_SHA256;
 }
 
-/** True for FailSafe's own script with somebody's edits, not for a hook that only mentions FailSafe. */
-export function isEditedCommitHook(script: string): boolean {
-  return script.startsWith(`#!/bin/sh\n# ${HOOK_MARKER}`) && !isGeneratedCommitHook(script);
+/**
+ * True for any script that is FailSafe's hook, edited or not, wherever the edit
+ * is. Install, remove and isInstalled all go by this. A hook that only mentions
+ * FailSafe does not ask it anything, so it is the repository's own.
+ */
+export function isFailSafeHook(script: string): boolean {
+  return script.includes(HOOK_MARKER) && script.includes(COMMIT_CHECK_PATH);
 }
 
 /**

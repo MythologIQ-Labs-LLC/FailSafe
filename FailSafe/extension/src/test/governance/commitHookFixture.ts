@@ -127,7 +127,7 @@ export class HookRepo {
     return port;
   }
 
-  private async stop(): Promise<void> {
+  async stop(): Promise<void> {
     const server = this.server;
     this.server = null;
     if (server) await new Promise((resolve) => server.close(resolve));
