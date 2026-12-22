@@ -1,0 +1,33 @@
+# Razor measurement (razor528.cjs: inclusive AST function lengths, nesting reset per function, file lines), 2026-12-22T19:14:18Z
+## BASELINE d06c666b
+crossProcessLock.ts: 232 lines; longest function 37 (waitForLock); max nesting 4 (line 151); nested ternaries 0
+riskStoreChild.ts: 157 lines; longest function 81 (main); max nesting 3 (line 53); nested ternaries 0
+   OVER40 75: 81 lines main
+RiskStore.test.ts: 608 lines; longest function 557 ('RiskStore (#517 FX972)'); max nesting 2 (line 46); nested ternaries 0
+   OVER40 52: 557 lines 'RiskStore (#517 FX972)'
+   OVER40 181: 51 lines 'T9 Windows rename failures'
+   OVER40 275: 64 lines 'T19 no predictable copy target'
+   OVER40 366: 130 lines 'T21 lock errors'
+   OVER40 439: 56 lines '(e) guarded lock removal'
+   OVER40 537: 71 lines 'review fixes (#517)'
+## IMPLEMENTED 002957a3
+crossProcessLock.ts: 200 lines; longest function 37 (waitForLock); max nesting 4 (line 145); nested ternaries 0
+lockOwnership.ts: 164 lines; longest function 17 (claimOwnership); max nesting 3 (line 57); nested ternaries 0
+staleLockReap.ts: 93 lines; longest function 13 (removeStale); max nesting 2 (line 65); nested ternaries 0
+riskStoreChild.ts: 179 lines; longest function 81 (main); max nesting 3 (line 59); nested ternaries 0
+   OVER40 81: 81 lines main
+staleRecoveryGates.ts: 164 lines; longest function 19 (install); max nesting 2 (line 66); nested ternaries 0
+RiskStore.staleRecovery.test.ts: 98 lines; longest function 18 (runChild); max nesting 2 (line 64); nested ternaries 0
+RiskStore.test.ts: 608 lines; longest function 557 ('RiskStore (#517 FX972)'); max nesting 2 (line 46); nested ternaries 0
+   OVER40 52: 557 lines 'RiskStore (#517 FX972)'
+   OVER40 181: 51 lines 'T9 Windows rename failures'
+   OVER40 275: 64 lines 'T19 no predictable copy target'
+   OVER40 366: 130 lines 'T21 lock errors'
+   OVER40 439: 56 lines '(e) guarded lock removal'
+   OVER40 537: 71 lines 'review fixes (#517)'
+lockOwnership.test.ts: 133 lines; longest function 114 ('lockOwnership (#528 B224 FX983)'); max nesting 1 (line 43); nested ternaries 0
+   OVER40 20: 114 lines 'lockOwnership (#528 B224 FX983)'
+lockRelease.test.ts: 186 lines; longest function 165 ('lockRelease (#528 B224 FX983)'); max nesting 1 (line 32); nested ternaries 0
+   OVER40 22: 165 lines 'lockRelease (#528 B224 FX983)'
+staleLockReap.test.ts: 186 lines; longest function 159 ('staleLockReap (#528 B224 FX983)'); max nesting 3 (line 130); nested ternaries 0
+   OVER40 28: 159 lines 'staleLockReap (#528 B224 FX983)'

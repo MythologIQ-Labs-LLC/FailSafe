@@ -1,0 +1,234 @@
+{
+ "node": "v24.19.0",
+ "platform": "win32-x64",
+ "correct": {
+  "U2": "pass",
+  "U3 (i) missing": "pass",
+  "U3 (i) link": "pass",
+  "U3 (ii)": "pass",
+  "U5": "pass",
+  "U8 marker unlinked": "pass",
+  "U8 replaced": "pass",
+  "U8 link": "pass",
+  "U9 owned": "pass",
+  "U9 foreign": "pass",
+  "U9 budget": "pass",
+  "U13 (i)": "pass",
+  "U13 (ii)": "pass",
+  "U13 (iii)": "pass",
+  "U13 (iv)": "pass",
+  "U13 (v)": "pass",
+  "U13 (vi)": "pass",
+  "U14 (i)": "pass",
+  "U14 (ii)": "pass",
+  "U15": "pass",
+  "U16 (a)": "pass",
+  "U16 (b)": "pass",
+  "U16 (c)": "pass",
+  "T21 (e)(i)": "pass",
+  "T21 (e)(ii)": "pass",
+  "T21 (e)(iii)": "pass"
+ },
+ "mutants": {
+  "M2": {
+   "desc": "claimOwnership accepts when a second marker is present",
+   "named": [
+    "U2"
+   ],
+   "killedBy": [
+    "U2"
+   ],
+   "namedFailures": {
+    "U2": "FAIL: claim must be null"
+   },
+   "everyNamedFails": true
+  },
+  "M3": {
+   "desc": "reapStale ignores marker age",
+   "named": [
+    "U5"
+   ],
+   "killedBy": [
+    "U5"
+   ],
+   "namedFailures": {
+    "U5": "FAIL: fresh marker: nothing removed"
+   },
+   "everyNamedFails": true
+  },
+  "M4": {
+   "desc": "isOwned skips the marker check",
+   "named": [
+    "U8 marker unlinked",
+    "T21 (e)(ii)"
+   ],
+   "killedBy": [
+    "U8 marker unlinked",
+    "U8 replaced",
+    "U9 foreign",
+    "T21 (e)(ii)"
+   ],
+   "namedFailures": {
+    "U8 marker unlinked": "FAIL: not owned after marker unlinked",
+    "T21 (e)(ii)": "FAIL: assert.equal(calls, 1) (got 2)"
+   },
+   "everyNamedFails": true
+  },
+  "M6": {
+   "desc": "release runs the guard only before the first rename attempt",
+   "named": [
+    "T21 (e)(ii)",
+    "T21 (e)(iii)"
+   ],
+   "killedBy": [
+    "U13 (vi)",
+    "T21 (e)(ii)",
+    "T21 (e)(iii)"
+   ],
+   "namedFailures": {
+    "T21 (e)(ii)": "FAIL: assert.equal(calls, 1) (got 2)",
+    "T21 (e)(iii)": "FAIL: assert.equal(calls, 1) (got 3)"
+   },
+   "everyNamedFails": true
+  },
+  "M8": {
+   "desc": "reapStale step 1 uses statSync in place of lstatSync (re-checks unchanged)",
+   "named": [
+    "U14 (i)",
+    "U14 (ii)"
+   ],
+   "killedBy": [
+    "U14 (i)",
+    "U14 (ii)"
+   ],
+   "namedFailures": {
+    "U14 (i)": "FAIL: nothing behind the link listed",
+    "U14 (ii)": "FAIL: fresh target: ENOTDIR (got ELOCKED)"
+   },
+   "everyNamedFails": true
+  },
+  "M9": {
+   "desc": "the fallback retries rmdirSync of the lock path",
+   "named": [
+    "U13 (iii)"
+   ],
+   "killedBy": [
+    "U13 (iii)"
+   ],
+   "namedFailures": {
+    "U13 (iii)": "FAIL: rmdir of the lock path called exactly once (got 3)"
+   },
+   "everyNamedFails": true
+  },
+  "M10": {
+   "desc": "reapStale lets fs errors escape",
+   "named": [
+    "U15"
+   ],
+   "killedBy": [
+    "U15",
+    "U16 (a)"
+   ],
+   "namedFailures": {
+    "U15": "FAIL: lstatSync ENOENT: want ELOCKED, got THROWN ENOENT"
+   },
+   "everyNamedFails": true
+  },
+  "M11": {
+   "desc": "reapStale skips the step 4 real-directory re-check (step 5 kept)",
+   "named": [
+    "U16 (b)"
+   ],
+   "killedBy": [
+    "U16 (b)"
+   ],
+   "namedFailures": {
+    "U16 (b)": "FAIL: ENOTDIR, outside file and link intact (got ENOTDIR, outside false)"
+   },
+   "everyNamedFails": true
+  },
+  "M12": {
+   "desc": "a failed guard leads into the fallback instead of ending the release",
+   "named": [
+    "T21 (e)(iii)",
+    "U9 budget"
+   ],
+   "killedBy": [
+    "U9 budget",
+    "U13 (vi)",
+    "T21 (e)(ii)",
+    "T21 (e)(iii)"
+   ],
+   "namedFailures": {
+    "T21 (e)(iii)": "FAIL: assert.ok(fs.existsSync(lockDir()))",
+    "U9 budget": "FAIL: directory left"
+   },
+   "everyNamedFails": true
+  },
+  "M13": {
+   "desc": "the guard is not run before the fallback (attempt guards kept)",
+   "named": [
+    "U13 (vi)"
+   ],
+   "killedBy": [
+    "U13 (vi)"
+   ],
+   "namedFailures": {
+    "U13 (vi)": "FAIL: marker and dir left"
+   },
+   "everyNamedFails": true
+  },
+  "M14": {
+   "desc": "claimOwnership skips the step 2 real-directory check (step 5 kept)",
+   "named": [
+    "U3 (i) link"
+   ],
+   "killedBy": [
+    "U3 (i) link"
+   ],
+   "namedFailures": {
+    "U3 (i) link": "FAIL: nothing was written through the link (outside mtime unchanged)"
+   },
+   "everyNamedFails": true
+  },
+  "M15": {
+   "desc": "claimOwnership skips the step 5 real-directory re-check (step 2 kept)",
+   "named": [
+    "U3 (ii)"
+   ],
+   "killedBy": [
+    "U3 (ii)"
+   ],
+   "namedFailures": {
+    "U3 (ii)": "FAIL: null"
+   },
+   "everyNamedFails": true
+  },
+  "M16": {
+   "desc": "isOwned skips the real-directory check (marker check kept)",
+   "named": [
+    "U8 link"
+   ],
+   "killedBy": [
+    "U8 link"
+   ],
+   "namedFailures": {
+    "U8 link": "FAIL: not owned through a link holding the marker"
+   },
+   "everyNamedFails": true
+  },
+  "M17": {
+   "desc": "reapStale skips the step 5 real-directory re-check (step 4 kept)",
+   "named": [
+    "U16 (c)"
+   ],
+   "killedBy": [
+    "U16 (c)"
+   ],
+   "namedFailures": {
+    "U16 (c)": "FAIL: ENOTDIR and link intact (got ELOCKED, link false)"
+   },
+   "everyNamedFails": true
+  }
+ }
+}

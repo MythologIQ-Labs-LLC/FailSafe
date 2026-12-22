@@ -1,0 +1,40 @@
+# npm run test:node, HEAD 002957a3 (FailSafe/extension), node v24.19.0, 2026-12-22T19:14:26Z
+## Run 1: after npm run compile, with the existing dist/ moved aside (no dist/ bundle; npm ci not repeated): exit 1
+ℹ tests 1610
+ℹ suites 110
+ℹ pass 1594
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 12
+ℹ todo 0
+✖ failing tests:
+✖ holds no braces, picomatch, anymatch or micromatch module (1.1811ms)
+  AssertionError [ERR_ASSERTION]: no bundle at <WT>\FailSafe\extension\dist\extension\main.js: run npm run bundle first
+✖ holds chokidar 4 (esm/handler.js) and not chokidar 3 (lib/*-handler.js) (0.2416ms)
+  AssertionError [ERR_ASSERTION]: no bundle at <WT>\FailSafe\extension\dist\extension\main.js: run npm run bundle first
+✖ never changes committed browser voice assets when generating the distribution copy (1592.6365ms)
+  AssertionError [ERR_ASSERTION]: missing distribution copy of Whisper
+✖ T7: resolvePrNumber(ws) never runs the planted gh (5400.1268ms)
+  TrustedExecutableUnavailable: no trusted gh executable; rejected: <WT>\FailSafe\extension\node_modules\.bin\gh.exe (inside an excluded folder); <WT>\FailSafe\node_modules\.bin\gh.exe (not found); <WT>\node_modules\.bin\gh.exe (not found); C:\dev\mythologiq\node_modules\.bin\gh.exe (not found); C:\dev\node_modules\.bin\gh.exe (not found)
+
+## npm run build:package (compile, bundle, package:voice-pack): exit 0
+## Run 2: after build:package: exit 0
+ℹ tests 1610
+ℹ suites 110
+ℹ pass 1598
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 12
+ℹ todo 0
+
+## T7 (trustedExecutable.adversarial.test.cjs) re-run alone after its Run 1 failure under host load: exit 0
+# node --test src/test/shared/exec/trustedExecutable.adversarial.test.cjs
+✔ T7 precondition: a bare gh with the workspace as cwd runs the plant (939.9179ms)
+✔ T7: resolvePrNumber(ws) never runs the planted gh (187.32ms)
+✔ T7: fetchMergedPrs with the workspace as process cwd never runs the planted gh (159.9222ms)
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0

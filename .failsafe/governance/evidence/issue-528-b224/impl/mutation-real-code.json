@@ -1,0 +1,333 @@
+{
+ "rows": [
+  {
+   "mutant": "M1",
+   "layer": "refuseRemoval and the sole-entry check removed together",
+   "tests": [
+    {
+     "test": "phase1 empty-fresh",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: assertion 1 (acknowledged B is on disk) failed; empty-fresh round 0: [{\"tag\":\"A\",\"ok\":true,\"reachedRemoval\":true,\"g1Signal\":true,\"freshRemoved\":false,\"removalRefused\":false,\"readyWaited\":true,\"gateTimeouts\":[]},{\"tag\":\"B\",\"ok\":true,\"reachedRemoval\":true,\"g1Signal\":tru | + expected - actual | -false | +true",
+     "killed": true
+    },
+    {
+     "test": "phase1 marked",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: assertion 2 (at least one child acknowledged) failed; marked round 0: [{\"tag\":\"A\",\"ok\":false,\"code\":\"LOCK_BLOCKED\",\"reachedRemoval\":true,\"g1Signal\":true,\"freshRemoved\":false,\"removalRefused\":false,\"readyWaited\":false,\"gateTimeouts\":[]},{\"tag\":\"B\",\"ok\":false,\"code\":\"LO | + expected - actual | -false | +true",
+     "killed": true
+    }
+   ],
+   "tsc_rc": 0,
+   "restored_clean": true
+  },
+  {
+   "mutant": "M2",
+   "layer": "LD4 step 4 sole-entry check accepts a second marker",
+   "tests": [
+    {
+     "test": "U2",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: claim must be null | + actual - expected | + { | +   lockDir: '<TEMP>\\\\b224-own-RDWKlm\\\\risks.json.lock', | +   marker: 'owner-32832-9dfae165719718bb', | +   origin: 0 | + } | - null",
+     "killed": true
+    },
+    {
+     "test": "phase1 empty-fresh",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: assertion 1 (acknowledged B is on disk) failed; empty-fresh round 0: [{\"tag\":\"A\",\"ok\":true,\"reachedRemoval\":true,\"g1Signal\":true,\"freshRemoved\":false,\"removalRefused\":false,\"readyWaited\":true,\"gateTimeouts\":[]},{\"tag\":\"B\",\"ok\":true,\"reachedRemoval\":true,\"g1Signal\":tru | + expected - actual | -false | +true",
+     "killed": true
+    }
+   ],
+   "tsc_rc": 0,
+   "restored_clean": true
+  },
+  {
+   "mutant": "M3",
+   "layer": "LD5 step 3 marker age ignored",
+   "tests": [
+    {
+     "test": "U5",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: fresh marker: nothing removed | + expected - actual | -false | +true",
+     "killed": true
+    }
+   ],
+   "tsc_rc": 0,
+   "restored_clean": true
+  },
+  {
+   "mutant": "M4",
+   "layer": "LD6 marker check removed from isOwned",
+   "tests": [
+    {
+     "test": "U8",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: not owned after the marker is unlinked | true !== false | + expected - actual | -true | +false",
+     "killed": true
+    },
+    {
+     "test": "T21 (e)(ii)",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: | 2 !== 1 | + expected - actual | -2 | +1",
+     "killed": true
+    }
+   ],
+   "tsc_rc": 0,
+   "restored_clean": true
+  },
+  {
+   "mutant": "M5",
+   "layer": "clearLibraryState after lockSync removed (LD12)",
+   "tests": [
+    {
+     "test": "U10",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: no getLocks() entry after the failed claim | + actual - expected | + [ | +   '<TEMP>\\\\b224-rel-OtTZ2i\\\\risks.json' | + ] | - [] | + expected - actual | -[ | -  \"<TEMP>\\\\b224-rel-OtTZ2i\\\\risks.json\"",
+     "killed": true
+    }
+   ],
+   "tsc_rc": 0,
+   "restored_clean": true
+  },
+  {
+   "mutant": "M6",
+   "layer": "LD7 guard only in slot 1",
+   "tests": [
+    {
+     "test": "T21 (e)(ii)",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: | 2 !== 1 | + expected - actual | -2 | +1",
+     "killed": true
+    },
+    {
+     "test": "T21 (e)(iii)",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: | 3 !== 1 | + expected - actual | -3 | +1",
+     "killed": true
+    }
+   ],
+   "tsc_rc": 0,
+   "restored_clean": true
+  },
+  {
+   "mutant": "M7",
+   "layer": "LD10 origin read after the claim instead of before the marker",
+   "tests": [
+    {
+     "test": "U12",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: Missing expected exception.",
+     "killed": true
+    }
+   ],
+   "tsc_rc": 0,
+   "restored_clean": true
+  },
+  {
+   "mutant": "M8",
+   "layer": "LD5 step 1 uses statSync (re-checks stay)",
+   "tests": [
+    {
+     "test": "U14 (i)",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: nothing behind the link is listed | 1 !== 0 | + expected - actual | -1 | +0",
+     "killed": true
+    },
+    {
+     "test": "U14 (ii)",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: | + actual - expected | + 'ELOCKED' | - 'ENOTDIR' | + expected - actual | -ELOCKED | +ENOTDIR",
+     "killed": true
+    }
+   ],
+   "tsc_rc": 0,
+   "restored_clean": true
+  },
+  {
+   "mutant": "M9",
+   "layer": "LD7 fallback rmdir retried",
+   "tests": [
+    {
+     "test": "U13 (iii)",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: rmdirSync of the lock path called exactly once (got 3) | 3 !== 1 | + expected - actual | -3 | +1",
+     "killed": true
+    }
+   ],
+   "tsc_rc": 0,
+   "restored_clean": true
+  },
+  {
+   "mutant": "M10",
+   "layer": "LD5 error mapping removed (fs errors escape)",
+   "tests": [
+    {
+     "test": "U15",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: lstatSync ENOENT | + actual - expected | + 'THROWN ENOENT' | - 'ELOCKED' | + expected - actual | -THROWN ENOENT | +ELOCKED",
+     "killed": true
+    }
+   ],
+   "tsc_rc": 0,
+   "restored_clean": true
+  },
+  {
+   "mutant": "M11",
+   "layer": "LD5 step 4 re-check before the unlinks removed",
+   "tests": [
+    {
+     "test": "U16 (b)",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: the outside file is intact | + expected - actual | -false | +true",
+     "killed": true
+    }
+   ],
+   "tsc_rc": 0,
+   "restored_clean": true
+  },
+  {
+   "mutant": "M12",
+   "layer": "LD7 a failed guard leads into the fallback",
+   "tests": [
+    {
+     "test": "T21 (e)(iii)",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value: | assert_1.strict.ok(fs.existsSync(lockDir())) | + expected - actual | -false | +true",
+     "killed": true
+    },
+    {
+     "test": "U9 budget",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: the directory stays | + expected - actual | -false | +true",
+     "killed": true
+    },
+    {
+     "test": "T21 (e)(ii)",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "Error: ENOENT: no such file or directory, lstat '<TEMP>\\risk-store-W43cL2\\.failsafe\\risks\\risks.json.lock'",
+     "killed": true
+    }
+   ],
+   "tsc_rc": 0,
+   "restored_clean": true
+  },
+  {
+   "mutant": "M13",
+   "layer": "LD7 fallback slot unguarded",
+   "tests": [
+    {
+     "test": "U13 (vi)",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: the directory and the marker stay | + expected - actual | -false | +true",
+     "killed": true
+    }
+   ],
+   "tsc_rc": 0,
+   "restored_clean": true
+  },
+  {
+   "mutant": "M14",
+   "layer": "LD4 step 2 real-directory check removed",
+   "tests": [
+    {
+     "test": "U3 (i)",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: nothing was written through the link | + actual - expected | + 1797916405593497300n | - 1797916345592000000n | ^ | + expected - actual | -1797916405593497300n | +1797916345592000000n",
+     "killed": true
+    }
+   ],
+   "tsc_rc": 0,
+   "restored_clean": true
+  },
+  {
+   "mutant": "M15",
+   "layer": "LD4 step 5 re-check removed",
+   "tests": [
+    {
+     "test": "U3 (ii)",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: the claim returns null | + actual - expected | + { | +   lockDir: '<TEMP>\\\\b224-own-RaFZKU\\\\risks.json.lock', | +   marker: 'owner-55556-c8d898e5a60046fc', | +   origin: 0 | + } | - null",
+     "killed": true
+    }
+   ],
+   "tsc_rc": 0,
+   "restored_clean": true
+  },
+  {
+   "mutant": "M16",
+   "layer": "LD6 real-directory part of isOwned removed",
+   "tests": [
+    {
+     "test": "U8",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: not owned through a link to a directory holding the marker | true !== false | + expected - actual | -true | +false",
+     "killed": true
+    }
+   ],
+   "tsc_rc": 0,
+   "restored_clean": true
+  },
+  {
+   "mutant": "M17",
+   "layer": "LD5 step 5 re-check before the rmdir removed",
+   "tests": [
+    {
+     "test": "U16 (c)",
+     "mocha_rc": 1,
+     "passing": 0,
+     "failing": 1,
+     "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: | + actual - expected | + 'ELOCKED' | - 'ENOTDIR' | + expected - actual | -ELOCKED | +ENOTDIR",
+     "killed": true
+    }
+   ],
+   "tsc_rc": 0,
+   "restored_clean": true
+  }
+ ],
+ "final_tsc_rc": 0
+}

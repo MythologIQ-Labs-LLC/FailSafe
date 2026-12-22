@@ -1,0 +1,55 @@
+# Green: plan CI mocha command on the fixed build (HEAD 002957a3), 2026-12-22T19:09:18Z, node v24.19.0
+# npx mocha --ui tdd --exit --timeout 90000 out/test/shared/risk-store/RiskStore.staleRecovery.test.js out/test/shared/fileLock/lockOwnership.test.js out/test/shared/fileLock/lockRelease.test.js out/test/shared/fileLock/staleLockReap.test.js
+
+
+  B224 stale-lock recovery across processes (#528 FX972)
+    ✔ B224 simultaneous stale-lock recovery never loses an acknowledged update (empty-fresh) (9777ms)
+    ✔ B224 simultaneous stale-lock recovery never loses an acknowledged update (empty-held) (11100ms)
+    ✔ B224 simultaneous stale-lock recovery never loses an acknowledged update (marked) (14404ms)
+
+  lockOwnership (#528 B224 FX983)
+    ✔ U1 a claim leaves exactly one marker; two claims in a row use different markers
+    ✔ U2 with another marker present the claim is null and only the foreign marker remains
+    ✔ U3 (i) a missing directory or a link in place: null, nothing created or written
+    ✔ U3 (ii) V8: a link swapped in after the real-directory check receives and loses the marker
+    ✔ U7 rmdir of a claimed directory is ENOTEMPTY and the claim is still owned
+    ✔ U8 owned after a claim; not after unlink, replacement, or through a link holding the marker
+[2026-12-22T19:09:59.299Z] [WARN ] [CrossProcessLock] Left <TEMP>\b224-own-r37qwd\risks.json.lock in place: it may now belong to another process
+    ✔ U12 V5: the budget counts from before the marker is created
+(node:14100) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+  lockRelease (#528 B224 FX983)
+    ✔ U9 owned: lock and tombstone gone, parent as before
+[2026-12-22T19:09:59.333Z] [WARN ] [CrossProcessLock] Left <TEMP>\b224-rel-WpflKT\risks.json.lock in place: it may now belong to another process
+    ✔ U9 refused (foreign): the directory and its marker stay and the lock is never renamed
+[2026-12-22T19:09:59.335Z] [WARN ] [CrossProcessLock] Left <TEMP>\b224-rel-Th4haZ\risks.json.lock in place: it may now belong to another process
+    ✔ U9 refused (budget): the directory and its marker stay and the lock is never renamed
+    ✔ U10 a claim that fails leaves no proper-lockfile state, and neither does a held lock (329ms)
+    ✔ U11 a handle open on the marker: the lock is gone, no tombstone, the next acquire is fast (155ms)
+    ✔ U13 (i) one EBUSY rename: the retry renames; lock and tombstone gone
+    ✔ U13 (ii) every rename EPERM: the fallback unlinks the marker and removes the directory (61ms)
+[2026-12-22T19:10:00.059Z] [WARN ] [CrossProcessLock] Could not remove <TEMP>\b224-rel-GfNqa0\risks.json.lock (EPERM); stale recovery will clear it
+    ✔ U13 (iii) the fallback rmdir fails: exactly one rmdir, the empty directory is left and reaped later (174ms)
+[2026-12-22T19:10:00.220Z] [WARN ] [CrossProcessLock] Could not remove the marker in <TEMP>\b224-rel-vU6Eqr\risks.json.lock; stale recovery will clear it
+    ✔ U13 (iv) the fallback unlink fails: marker and directory left, reaped once stale (213ms)
+[2026-12-22T19:10:00.406Z] [WARN ] [CrossProcessLock] Left the released lock tombstone <TEMP>\b224-rel-huzWCA\risks.json.lock.owner-14100-df46a48bec93ec18 in place
+    ✔ U13 (v) the tombstone marker cannot be unlinked: the lock path is free, the tombstone stays (237ms)
+[2026-12-22T19:10:00.638Z] [WARN ] [CrossProcessLock] Left <TEMP>\b224-rel-Q8EJSR\risks.json.lock in place: it may now belong to another process
+    ✔ U13 (vi) V10: the fallback slot runs its own guard (64ms)
+
+  staleLockReap (#528 B224 FX983)
+    ✔ U4 an empty stale directory is removed; a fresh one is not
+    ✔ U5 a stale marker is removed with its directory; a fresh marker keeps both
+    ✔ U6 a non-marker entry is ENOTEMPTY and nothing is removed (145ms)
+    ✔ U14 (i) a link to a stale outside directory is ENOTDIR, never listed, and blocks the store
+    ✔ U14 (ii) a link to a fresh outside directory is ENOTDIR (decided by lstat alone)
+    ✔ U15 V2: every fs error of the reap maps to a code; EIO blocks the store with a typed error (71ms)
+    ✔ U16 (a) V7: a replacement after the listing that is held survives
+    ✔ U16 (b) V7: a replacement after the listing that is a link survives
+    ✔ U16 (c) the re-check before rmdir refuses a link swapped in after the last unlink
+
+
+  30 passing (37s)
+
+# mocha exit code: 0

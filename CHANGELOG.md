@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Two FailSafe processes that recover a crashed process's risk-register lock at the same moment can no longer both hold it, so an update FailSafe acknowledged is no longer lost to the other process's write. A process now owns the lock only when its own owner marker is the only entry in the lock folder, a stale lock is removed only after the folder and every marker in it are checked, and a release never removes a lock another process has since taken (#528). This holds when every FailSafe window on the workspace runs a version with this fix; a window on an older version can still cause the old behaviour, so update every window. When a release cannot remove its lock (for example while another program holds the owner marker open), the lock stays until it is stale, about 5 seconds; in that time a governance check that needs a replay nonce can be refused with a lock timeout and must be retried. Nothing is lost.
+
 ## [6.0.13] - 2026-11-13
 
 ### Added

@@ -1,0 +1,16 @@
+{
+ "number": 1161,
+ "title": "IMPLEMENTATION - plan-528-b224-stale-lock-recovery (iteration 4)",
+ "fields": {
+  "Timestamp": "2026-12-22T19:24:40Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-22T0233-5953d6`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md` (iteration 4, sha256 c3d0c688f3be8a8d857a2ef5b011229e911213b344d94165968ba6008744a04d; audit PASS #1160)",
+  "Report": "`.failsafe/governance/evidence/issue-528-b224/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-22T0233-5953d6/implement-iter1.json` (singleton implement.json is identical; ai_provenance implement / claude / human_oversight absent, qor-logic 0.176.1)",
+  "Commits": "6e5cdae9 (Phase 1 red, test files only), 002957a3 (fix); records commit follows"
+ },
+ "body": "IMPLEMENT for #528 B224 by an AI Specialist (Claude); no human reviewed it. verdict_reconcile 0 findings; intent lock captured at ac588290 before any change. Red first (6e5cdae9, product source equal to d06c666b): RiskStore.staleRecovery.test.ts 0 passing, 3 failing (empty-fresh and empty-held assertion 1, marked assertion 2), as P9 predicted. Fix (002957a3): lockOwnership.ts (LD4 sole-marker claim, LD6 marker-in-real-directory ownership, LD7 tombstone release with one guard before every rename attempt and before the fallback unlink plus single rmdir), staleLockReap.ts (LD5 verified reap; refuseRemoval), crossProcessLock.ts without LockIdentity/readIdentity/sameIdentity/removeOwnLockDir; acquireFileLock and FileLock unchanged; RiskStore.test.ts 14 in-place line edits (T18 cleanups, T21 (e) seam to renameSync with captured real functions). Green on Windows 11 NTFS, Node v24.19.0: plan mocha command 30/30 (Phase 1 3 cells x 5 rounds, assertion 4 each; U1-U16); regression set 131 pass, 1 pending, 1 fail = RiskStore T19 (b), which fails identically at 6e5cdae9 (pre-existing, not lock-related). M1-M17 applied one at a time to the real source, each killed at every named test (24/24), tree restored clean after each. P10 model re-run exit 0. Qualification qual/harness-qual.cjs: 4x300 idle and 300 under busy.cjs 24, 3000/3000 acknowledged, 0 acknowledged-but-missing, no leftover lock path or tombstone, tombstonesForeign 0; no process left. npm ci, compile, lint (0 errors) pass; test:node 1610 tests 1598 pass 0 fail 12 skipped after build:package (first run before the bundle: 3 bundleDeps failures and the T7 host-load flake, T7 alone 9/9 pass, disclosed); prepush-validate.ps1 exit 1 because npm test was blocked by the VS Code update mutex (one attempt, updater untouched); remainder test:ui 264 pass 4 skipped, VSIX package and validate PASS. Razor: no new or increased violation (new files 93-186 lines, functions at most 40, nesting at most 3; pre-existing waitForLock nesting 4, riskStoreChild main 81, RiskStore.test.ts 608 unchanged; suite callbacks exempt by precedent). FEATURE_INDEX FX972/FX983 updated, CHANGELOG [Unreleased] Fixed (LD11 scope); BACKLOG B224 left for seal. Nothing claimed for Linux (Q1). origin/main 12666aee not merged; re-chain pending. Not sealed, pushed or merged."
+}

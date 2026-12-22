@@ -1,0 +1,79 @@
+# Gate remainder after prepush-validate stopped at npm test (FailSafe/extension), 2026-12-22T05:40:44Z
+## npm run test:ui
+  4 skipped
+  264 passed (2.6m)
+test:ui rc=0
+## node scripts/package-target.cjs --host --out prepush-host.vsix; node scripts/validate-vsix.cjs prepush-host.vsix
+Executing prepublish script 'npm run vscode:prepublish'...
+
+> mythologiq-failsafe@6.0.13 vscode:prepublish
+> npm run build:package
+
+
+> mythologiq-failsafe@6.0.13 build:package
+> npm run compile && npm run bundle && npm run package:voice-pack
+
+
+> mythologiq-failsafe@6.0.13 compile
+> tsc -p ./ && node ./scripts/copy-ui-js.cjs
+
+copy-ui-js: mirrored 130 .js file(s) src/ → out/
+copy-ui-js: emitted browser-ESM education/lessons.js → out/education-browser/
+copy-ui-js: emitted browser-ESM education/lessonTriggers.js → out/education-browser/
+
+> mythologiq-failsafe@6.0.13 bundle
+> node ./scripts/bundle.cjs
+
+
+  dist\extension\main.js  5.7mb
+
+Done in 174ms
+bundle: owner-approved Voice Pack publisher pin unavailable; installs fail closed
+  Sanitized bundle: replaced new Function patterns for socket.dev compliance
+bundle: emitted browser-ESM education/lessons.js → dist/education-browser/
+bundle: emitted browser-ESM education/lessonTriggers.js → dist/education-browser/
+
+  dist\acp-proxy.js  1.2mb
+
+Done in 46ms
+bundle: emitted self-contained ACP enforce-proxy → dist/acp-proxy.js
+  Bundled 0 skill(s), skipped 0, 0 error(s)
+
+> mythologiq-failsafe@6.0.13 package:voice-pack
+> node ./scripts/package-voice-pack.cjs
+
+[package-voice-pack] wrote <WT>\FailSafe\extension\dist\failsafe-voice-pack-6.0.13.tar.gz
+[package-voice-pack] files: 6
+ WARNING  This extension consists of 195 files, out of which 151 are JavaScript files. For performance reasons, you should bundle your extension: https://aka.ms/vscode-bundle-extension. You should also exclude unnecessary files by adding them to your .vscodeignore: https://aka.ms/vscode-vscodeignore.
+
+ INFO  Files included in the VSIX:
+prepush-host.vsix
+├─ [Content_Types].xml 
+├─ extension.vsixmanifest 
+└─ extension/
+   ├─ .socket.yml [0.19 KB]
+   ├─ FailSafe Banner.png [393.01 KB]
+   ├─ LICENSE.txt [11.25 KB]
+   ├─ THIRD_PARTY_NOTICES.md [3.28 KB]
+   ├─ changelog.md [208.83 KB]
+   ├─ icon.png [16.07 KB]
+   ├─ package.json [42.93 KB]
+   ├─ readme.md [51.23 KB]
+   ├─ socket.yml [0.19 KB]
+   ├─ assets/ (2 files) [832.47 KB]
+   ├─ dist/ (143 files) [9.45 MB]
+   ├─ docs/ (3 files) [23.56 KB]
+   ├─ media/ (10 files) [2.81 MB]
+   └─ node_modules/ (26 files) [1.93 MB]
+
+=> Run vsce ls --tree to see all included files.
+
+ DONE  Packaged: prepush-host.vsix (195 files, 7.49 MB)
+(node:9268) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+package rc=0
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <WT>\FailSafe\extension\prepush-host.vsix
+validate rc=0

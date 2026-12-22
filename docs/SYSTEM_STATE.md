@@ -13,6 +13,14 @@
 
 ---
 
+## 2026-12-22 - #528 B224 simultaneous stale-lock recovery (IMPLEMENT #1161; branch-local, not sealed or pushed)
+
+- Plan `plan-528-b224-stale-lock-recovery.md` iteration 4 (audit PASS #1160) on branch `fix/528-b224-stale-lock-recovery` (base protected main d06c666b). Red first (6e5cdae9): the forced two-process Phase 1 cells failed on the unmodified baseline (empty-fresh and empty-held lost an acknowledged update; marked both LOCK_BLOCKED). Fix (002957a3): a holder owns the risk-store/nonce/OpenHands lock only when its own `owner-<pid>-<hex>` marker was the only entry it listed in a real directory; proper-lockfile's stale removal is refused and replaced by a verified reap; release renames to a per-claim tombstone under a guard run before every rename attempt and before the fallback. Directory identity is gone; `acquireFileLock`/`FileLock` unchanged.
+- Qualified on Windows 11 NTFS, Node v24.19.0: Phase 1 and U1-U16 30/30; M1-M17 killed on the real code at all 24 named tests; free-running qualification 1500 rounds, 0 acknowledged-but-missing, 0 leftovers; test:node 1598/1610 pass, 0 fail (after build:package); test:ui 264 pass; VSIX validates. npm test not run (VS Code update mutex). Scope: workspaces where every FailSafe process runs a fixed build (LD11). Nothing claimed for Linux.
+- Open: independent SESSION SEAL; hosted Linux job and owner Linux re-run (Q1); re-chain against origin/main 12666aee (ledger #1153-#1160 there); BACKLOG B224 and the #528 comment at seal. Record: `.failsafe/governance/evidence/issue-528-b224/IMPLEMENTATION.md`.
+
+---
+
 ## 2026-12-09 - #701 nested-manifest version applicability (SESSION SEAL #1150; branch-local, not pushed)
 
 - Option B fresh native cycle on protected main 17453f72: the recovered 2dad165e checker carried byte-identical, then corrected red-first (byte-level working-tree identity with no git filter or hook, one change-class declaration read from the hashed plan bytes, canonical root version via json/tomllib, required `--repo-root`). New `tools/governance/nested_manifest_version.py`; README section appended after #699.

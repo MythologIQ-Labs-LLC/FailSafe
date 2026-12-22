@@ -1,0 +1,51 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-22T0233-5953d6",
+  "ts": "2026-12-22T19:24:40Z",
+  "files_touched": [
+    "FailSafe/extension/src/shared/fileLock/crossProcessLock.ts",
+    "FailSafe/extension/src/shared/fileLock/lockOwnership.ts",
+    "FailSafe/extension/src/shared/fileLock/staleLockReap.ts",
+    "FailSafe/extension/src/test/shared/fileLock/lockOwnership.test.ts",
+    "FailSafe/extension/src/test/shared/fileLock/lockRelease.test.ts",
+    "FailSafe/extension/src/test/shared/fileLock/staleLockReap.test.ts",
+    "FailSafe/extension/src/test/shared/risk-store/RiskStore.staleRecovery.test.ts",
+    "FailSafe/extension/src/test/shared/risk-store/RiskStore.test.ts",
+    "FailSafe/extension/src/test/shared/risk-store/riskStoreChild.ts",
+    "FailSafe/extension/src/test/shared/risk-store/staleRecoveryGates.ts",
+    ".failsafe/governance/evidence/issue-528-b224/qual/harness-qual.cjs",
+    "CHANGELOG.md",
+    "FailSafe/extension/CHANGELOG.md",
+    "docs/FEATURE_INDEX.md"
+  ],
+  "commits": [
+    "6e5cdae9bfa912061d508ba88375f72d67e74ec8",
+    "002957a386643b1ff704f33166f05cecca80125d"
+  ],
+  "test_summary": {
+    "command": "npx mocha --ui tdd --exit --timeout 90000 (RiskStore.staleRecovery, lockOwnership, lockRelease, staleLockReap)",
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "red": "6e5cdae9 on unmodified baseline source: 0 passing, 3 failing (empty-fresh a.1, empty-held a.1, marked a.2)",
+    "regression": "RiskStore, multiprocess, lockQueue, SecurityReplayGuard.multiprocess, openhands-import, RiskManager: 131 pass, 1 pending, 1 fail (T19 (b), pre-existing: fails identically at 6e5cdae9)",
+    "mutation": "mutation-real-code.json: M1-M17 killed at 24/24 named tests on the real code; tree restored clean after each",
+    "qualification": "harness-qual.cjs 4x300 idle + 300 busy 24: 3000/3000 acknowledged, 0 missing, 0 leftovers, tombstonesForeign 0",
+    "full_gate": "prepush-validate.ps1 exit 1: npm test blocked by VS Code update mutex (one attempt); test:node 1598/1610 pass 0 fail 12 skipped after build:package (run 1 before bundle: 3 bundleDeps fails and the T7 host-load flake, T7 alone 9/9 pass); test:ui 264 pass 4 skipped; package-target + validate-vsix PASS; lint 0 errors",
+    "razor": "razor.txt: no new or increased violation; new files <=250 lines, functions <=40, nesting <=3"
+  },
+  "source_revision": "002957a386643b1ff704f33166f05cecca80125d",
+  "audited_source_revision": "ac588290d3e4e5075023101957161acf3afb0b5d",
+  "plan_sha256": "c3d0c688f3be8a8d857a2ef5b011229e911213b344d94165968ba6008744a04d",
+  "report_path": ".failsafe/governance/evidence/issue-528-b224/IMPLEMENTATION.md",
+  "report_content_hash": "c55dde9f67cba254fb84748df3631b00a746d4466be6b3701f23e9cdd1d405bf",
+  "delivery_status": "implemented; not sealed, pushed, merged or released",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-22T19:24:40Z"
+  }
+}

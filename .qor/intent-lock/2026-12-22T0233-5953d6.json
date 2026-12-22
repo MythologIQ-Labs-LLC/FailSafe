@@ -1,0 +1,9 @@
+{
+  "session": "2026-12-22T0233-5953d6",
+  "plan_path": ".failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md",
+  "plan_hash": "c3d0c688f3be8a8d857a2ef5b011229e911213b344d94165968ba6008744a04d",
+  "audit_path": ".agent/staging/AUDIT_REPORT.md",
+  "audit_hash": "baa047a42f451185abfb1842fbf7a8c94cd00e70999590591847041234aaeffd",
+  "head_commit": "ac588290d3e4e5075023101957161acf3afb0b5d",
+  "captured_ts": "2026-12-22T19:04:44.679829Z"
+}
