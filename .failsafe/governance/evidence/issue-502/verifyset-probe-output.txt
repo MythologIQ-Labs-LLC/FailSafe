@@ -1,0 +1,4 @@
+[
+  'mythologiq-failsafe-6.0.10-win32-x64.vsix declares target win32-arm64, expected win32-x64',
+  'mythologiq-failsafe-6.0.10-win32-arm64.vsix declares target win32-x64, expected win32-arm64'
+]
