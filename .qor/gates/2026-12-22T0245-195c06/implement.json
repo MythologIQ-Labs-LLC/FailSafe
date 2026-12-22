@@ -1,26 +1,26 @@
 {
   "phase": "implement",
   "session_id": "2026-12-22T0245-195c06",
-  "ts": "2026-12-22T03:39:28Z",
+  "ts": "2026-12-22T03:52:13Z",
   "target": ".failsafe/governance/plans/plan-695-ws-8-23-2-lockfile.md",
   "plan_sha256": "fcbf2d848f38a9c01cef49b78196372d47892f1432f595d41e20c9a2e53edbf2",
   "audit_report": {
-    "path": ".failsafe/governance/evidence/issue-695-ws/AUDIT-PLAN-iter3.md",
+    "path": ".agent/staging/AUDIT_REPORT.md",
     "sha256": "dbab8ee4b38e8b41e85715f4ae9ad36906fb6e1b853814ff27699696bd57f291"
   },
   "files_touched": [
     "FailSafe/extension/package-lock.json"
   ],
   "commits": [
-    "94ce4887",
-    "240c9e43"
+    "240c9e43",
+    "666332ef"
   ],
   "test_summary": {
-    "command": "npx mocha --exit (ten LD10 suites); npx playwright test websocket-origin.spec.ts ws-broadcasts.spec.ts --workers=1",
-    "passed": 104,
+    "command": "plan-695 Q4: Phase 1 checks 3-5 and Phase 2 steps 1-7 on the merged tree",
+    "passed": 1719,
     "failed": 0,
-    "skipped": 0,
-    "full_gate": "mocha ten LD10 suites 85 passing 0 failing (--exit); Playwright websocket-origin 3 + ws-broadcasts 16 = 19 passed on preinstalled chromium_headless_shell-1208; no process left; test:node 1610 tests, 1598 pass, 0 fail, 12 skipped; dependencyFloor 7/7; compile rc 0; lint 0 errors 148 warnings; npm ci rc 0, lock unchanged, ws@8.23.4 root + deduped under jsdom; npm audit --omit=dev 0; full 22 -> 21 (ws only); validate-vsix PASS; npm test (extension host) NOT RUN: 'Code is currently being updated' (VS Code installer held the update mutex)"
+    "skipped": 12,
+    "full_gate": "Q4 rerun on merged tree 666332ef: npm ci rc 0, lock unchanged, ws@8.23.4 root + deduped under jsdom; compile rc 0; lint 0 errors 148 warnings; dependencyFloor 7/7; test:node 1627 tests, 1615 pass, 0 fail, 12 skipped; mocha ten LD10 suites 85 passing 0 failing (--exit); Playwright websocket-origin 3 + ws-broadcasts 16 = 19 passed on preinstalled chromium_headless_shell-1208; npm audit --omit=dev 0, full 21 (no ws); validate-vsix PASS; npm test (extension host) NOT RUN: 'Code is currently being updated' (VS Code update mutex held), one attempt"
   },
   "toolchain": {
     "node": "v24.19.0",
@@ -29,18 +29,19 @@
   },
   "lock_blob": "3393021f7b57b18570419eb6acf38df91f9ef3ea",
   "package_json_blob": "58dbcd373e02a414c2bd15554ef13f10a0d736a9",
-  "shipped_bundle": "main.js 2908666c -> 6360d781, only dist file of 151 to differ; sectiondiff 6 sections, all node_modules/ws/lib; maxPendingAutoPongs 0 -> 5; host VSIX main.js 6360d781, no node_modules/ws",
-  "deviations": "Phase 1 step 3: origin/main moved to 12666aee (#753, #502; same lock blob 1a4727fc); not merged because the merge conflicts in META_LEDGER and other governance files and would re-chain the ledger; Q4 rerun owed after the merge. current_phase_plan_path refuses a non-phase branch, plan path passed explicitly.",
-  "source_revision": "240c9e43",
-  "report_path": ".failsafe/governance/evidence/issue-695-ws/IMPLEMENTATION.md",
-  "report_content_hash": "77590388b66926f19081579b28740b18b7ab41015d45e5325c1bafb8b9dbdb0b",
-  "delivery_status": "implemented; not sealed, pushed or merged",
+  "shipped_bundle": "main.js main 12666aee 2908666c -> merged 6360d781, only dist file of 151 to differ; sectiondiff 6 sections, all node_modules/ws/lib; maxPendingAutoPongs 0 -> 5; host VSIX 143 dist files equal the build",
+  "source_revision": "666332ef977b5c2ceecc38531777ad6fb8d9b12a",
+  "merged_main": "12666aee1b56a3500bb7e522634a91546420b132",
+  "report_path": ".failsafe/governance/evidence/issue-695-ws/IMPLEMENTATION-merge-12666aee.md",
+  "report_content_hash": "34044a4351eac03e2403989a9cd065ad598ab4fbc5d2f1efe874eb85215f413d",
+  "deviations": "Phase 1 step 3 merge made after the lock edit 240c9e43, not before; main's lock blob 1a4727fc equals d06c666b's so the lock blob 3393021f is the same either way; lane ledger #1153-#1163 re-chained as #1161-#1171, Failure Entry #421 as #423",
+  "delivery_status": "implemented (merge and Q4 rerun); minimatch seal #1165 does not carry over; not sealed, pushed or merged",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-22T03:39:28Z"
+    "ts": "2026-12-22T03:52:13Z"
   }
 }
