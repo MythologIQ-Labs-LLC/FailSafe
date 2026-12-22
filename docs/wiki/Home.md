@@ -6,7 +6,7 @@
 
 ## Welcome
 
-FailSafe is an open-source VS Code and Cursor extension that provides deterministic governance, stability monitoring, and audit trails for AI-assisted development. It adds intent-gated saves, Sentinel audits, and a ledgered audit trail so risky changes are surfaced and controlled.
+FailSafe is an open-source VS Code and Cursor extension that provides deterministic governance, stability monitoring, and audit trails for AI-assisted development. It adds editor-save policy observations, Sentinel audits and a ledgered audit trail. Editor saves are observed, not prevented by FailSafe. Intervention depends on the supported control path.
 
 This wiki is the comprehensive reference for FailSafe's architecture, configuration, and workflows.
 

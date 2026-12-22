@@ -86,14 +86,16 @@ suite('FailSafeChatParticipant (FX054-FX059)', () => {
     assert.match(all, /### Governance/);
   });
 
-  test('FX058 /status — when no active intent, shows "writes blocked"', async () => {
+  test('FX058 /status — when no active intent, states the editor-save limitation', async () => {
     intentService.activeIntent = null;
     const stream = makeStream();
     await (participant as unknown as { handleRequest: any }).handleRequest(
       mkRequest('status'), FAKE_CTX, stream, FAKE_TOK,
     );
     const all = (stream as unknown as CapturedStream).markdownChunks.join('');
-    assert.match(all, /Active Intent.*None.*writes blocked/i);
+    assert.match(all, /Active Intent.*None/i);
+    assert.match(all, /Editor saves are observed, not prevented by FailSafe\./);
+    assert.doesNotMatch(all, /writes blocked/i);
   });
 
   test('FX058 /status — when active intent exists, shows purpose + status + risk grade', async () => {
@@ -124,7 +126,8 @@ suite('FailSafeChatParticipant (FX054-FX059)', () => {
     const captured = stream as unknown as CapturedStream;
     const all = captured.markdownChunks.join('');
     assert.match(all, /No Active Intent/);
-    assert.match(all, /BLOCKED/);
+    assert.match(all, /Editor saves are observed, not prevented by FailSafe\./);
+    assert.doesNotMatch(all, /All file writes are currently/);
     assert.equal(captured.buttons.length, 1);
     assert.equal(captured.buttons[0].command, 'failsafe.createIntent');
   });

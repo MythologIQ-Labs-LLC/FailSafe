@@ -30,7 +30,7 @@ export class GovernanceStatusBar implements vscode.Disposable {
     if (!intent) {
       this.item.text = '$(circle-outline) FailSafe: Idle';
       this.item.color = new vscode.ThemeColor('descriptionForeground');
-      this.item.tooltip = 'No active intent. Writes will be BLOCKED.';
+      this.item.tooltip = 'No active intent. Policy may deny actions on supported paths. Editor saves are observed, not prevented by FailSafe.';
     } else {
       const color = INTENT_COLOR_MAP[intent.status] || 'descriptionForeground';
       this.item.text = `$(shield) FailSafe: ${intent.status}`;

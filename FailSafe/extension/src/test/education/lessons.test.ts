@@ -179,6 +179,15 @@ suite("Education lessons registry (FX591)", () => {
     }
   });
 
+  test("#505 governance-mode lessons disclose the editor-save boundary", () => {
+    for (const level of PROFICIENCY_LEVELS) {
+      const raw = LESSONS["governance-mode"].body[level];
+      assert.equal(typeof raw, "string");
+      assert.equal(getLesson("governance-mode", level), raw);
+      assert.match(raw as string, /Editor saves are observed, not prevented by FailSafe\./);
+    }
+  });
+
   test("FX591 getLesson falls back when the requested level is absent", () => {
     // Synthetic lesson with only an intermediate body — exercises the
     // documented fallback chain without depending on registry gaps.

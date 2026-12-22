@@ -8,7 +8,7 @@ FailSafe supports three governance modes to match your workflow needs. Mode dete
 |------|----------|----------|----------|
 | **Observe** | Never | Zero | New users, exploration, learning |
 | **Assist** | On warnings | Low | Most development workflows (recommended) |
-| **Enforce** | On all L2+ | High | Compliance, regulated industries |
+| **Enforce** | Policy gates on supported paths; editor saves are observational | High | Governed development |
 
 ## Switching Modes
 
@@ -46,7 +46,7 @@ FailSafe: Set Governance Mode
 - L3 queue operates in notification-only mode
 - Break-glass protocol is available but not required
 
-**Default for**: New installations
+**Default for**: Explicit Observe selection
 
 **When to use**:
 - Evaluating FailSafe for the first time
@@ -74,16 +74,16 @@ FailSafe: Set Governance Mode
 
 ### Enforce Mode
 
-**Behavior**: Full control, intent-gated saves, L3 approvals required.
+**Behavior**: Policy checks and L3 approvals on supported paths. Editor saves are observed, not prevented by FailSafe.
 
-- **Intent-gated saves**: Every save requires a declared intent
+- **Editor-save policy checks**: A denial is reported; VS Code may still persist the edit
 - **L3 mandatory approval**: Human must approve all L3 changes
 - **No auto-approve**: Even L1 changes are logged with full context
 - **Break-glass available**: Emergency override with time limit and audit trail
-- **Commit hooks enforced**: Pre-commit guard validates governance state
+- **Optional commit check**: `FailSafe: Install Commit Hook` adds a pre-commit check that needs an active intent. It lets the commit through when VS Code is closed
 - **SLA enforcement**: L3 queue auto-prunes expired items
 
-**Default for**: Never (opt-in only)
+**Default for**: New and never-configured installations; explicit settings are retained
 
 **When to use**:
 - Regulated industries (healthcare, finance, government)
