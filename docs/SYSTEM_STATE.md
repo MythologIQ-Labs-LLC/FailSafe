@@ -13,6 +13,14 @@
 
 ---
 
+## 2026-12-22 - ws 8.23.4 lockfile update (IMPLEMENT #1163; branch-local, not sealed or pushed)
+
+- Lock-only change on the minimatch 11.0.10 branch (lock commit 240c9e43; red record 94ce4887): `FailSafe/extension/package-lock.json` entry `node_modules/ws` 8.21.0 -> 8.23.4 (version, resolved, integrity; blob 3393021f). No `package.json` (blob 58dbcd37), override, source, test, script or workflow change. ws 8.23.4 admitted under owner authorization 10's one-time seven-day cooling exception.
+- Qualified on Node v24.19.0 / npm 11.17.0: npm ci, compile, lint, dependencyFloor 7/7, test:node 1598/1610 pass (0 fail, 12 skipped); LD10 Console/WebSocket mocha 85/85 and Playwright 19/19; npm audit --omit=dev 0 (was 1, ws). The shipped bundle changes in six ws sections of `dist/extension/main.js` only (6360d781). npm test not run (VS Code update mutex).
+- Open: independent SESSION SEAL; merge of origin/main 12666aee (not merged; governance-file conflicts) with the Q4 rerun; hosted Full Test Suite; alert #197 closure after merge; minimatch maintainer advisories (Q1, owner decision). Record: `.failsafe/governance/evidence/issue-695-ws/IMPLEMENTATION.md`.
+
+---
+
 ## 2026-12-22 - minimatch 11.0.10 lockfile update (SESSION SEAL #1157; branch-local, not pushed)
 
 - Lock-only change on protected main d06c666b (merge commit 8a883710, lock commit 63f345e2): `FailSafe/extension/package-lock.json` entry `node_modules/minimatch` 11.0.5 -> 11.0.10 (version, resolved, integrity; blob c3deba54). No `package.json`, override, source, test, script, workflow or `.nvmrc` change.
