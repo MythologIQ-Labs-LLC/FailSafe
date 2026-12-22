@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-22T0233-5953d6",
-  "ts": "2026-12-22T18:10:19Z",
+  "ts": "2026-12-22T18:31:19Z",
   "plan_path": ".failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md",
   "phases": [
     "red test (test files only; no product change)",
@@ -25,7 +25,8 @@
       "when two recoverers both write a marker into the same directory, both back off and the directory waits out `staleMs` before anyone takes it, so a mutate can end LOCK_TIMEOUT (a refusal, never a lost update)",
       "a process that exits abnormally while holding the lock leaves its marked directory for stale recovery",
       "when a release can neither rename its directory away nor unlink its marker (a handle held without delete sharing, P2 and P6), or its single fallback `rmdir` fails, the lock waits out `staleMs`, so nonce-store calls (3000 ms timeout, 5000 ms stale) can end LOCK_TIMEOUT for up to about 5 s (LD7)",
-      "a process killed between its release rename and the removal of its tombstone, or a tombstone whose removal fails, leaves one directory named `<lock>.<marker>` holding one empty file beside the lock, which nothing reads and which never blocks the lock (LD7)",
+      "a release can leave a tombstone, a directory named `<lock>.<marker>` beside the lock: when the process is killed between its release rename and the tombstone's removal, when that removal fails, or when the renamed directory also holds another claimer's empty marker (a claimer whose marker create landed in the held directory after the holder listed and before its rename, or a claimer killed between its create and its discard; probe P11), in which case the tombstone's `rmdir` gets ENOTEMPTY and the tombstone stays with that file",
+      "among fixed builds a tombstone holds only empty files named by `MARKER_PATTERN`, nothing reads it, nothing removes it later, and it never blocks the lock (LD7)",
       "Windows is qualified locally, and Linux is covered only by the hosted Linux job and by the owner's Linux re-run (Q1)"
     ],
     "non_goals": [
@@ -62,7 +63,7 @@
       "entry_id": "FX983",
       "operation": "MODIFIED",
       "test_path": "FailSafe/extension/src/test/shared/fileLock/lockRelease.test.ts",
-      "test_descriptor": "release renames the held directory to a per-claim tombstone under the guard, falls back to an unlink and one rmdir when a handle refuses the rename, and never removes another holder's directory"
+      "test_descriptor": "release renames the held directory to a per-claim tombstone under a guard run before every rename attempt and before the fallback, falls back to an unlink and one rmdir when every attempt is refused, and never removes another holder's directory"
     },
     {
       "entry_id": "FX985",
@@ -78,19 +79,20 @@
     "`npx mocha --ui tdd --exit --timeout 90000 out/test/shared/risk-store/RiskStore.staleRecovery.test.js out/test/shared/fileLock/lockOwnership.test.js out/test/shared/fileLock/lockRelease.test.js out/test/shared/fileLock/staleLockReap.test.js` - the new tests outside the extension host (red, then green)",
     "`npm run test:node` - node tests",
     "`npm test` - extension-host suites, including the risk-store, lock-queue, nonce-store and OpenHands rows",
-    "`node .failsafe/governance/evidence/issue-528-b224/repro/harness.cjs FailSafe/extension/out 300` (repository root, four times) and `node .failsafe/governance/evidence/issue-528-b224/repro/busy.cjs 24 .failsafe/governance/evidence/issue-528-b224/repro/harness.cjs FailSafe/extension/out 300` - free-running qualification",
+    "`node .failsafe/governance/evidence/issue-528-b224/qual/harness-qual.cjs FailSafe/extension/out 300` (repository root, four times) and `node .failsafe/governance/evidence/issue-528-b224/repro/busy.cjs 24 .failsafe/governance/evidence/issue-528-b224/qual/harness-qual.cjs FailSafe/extension/out 300` - free-running qualification with leftover counts",
+    "`node .failsafe/governance/evidence/issue-528-b224/iter4-probes/model.cjs` - the plan's mutation model (P10); exits 0 only when the correct transcription passes every row and every modelled mutant fails every row named for it",
     "`powershell -NoProfile -ExecutionPolicy Bypass -File tools/reliability/prepush-validate.ps1` (no skip flags) - the repository pre-push gate"
   ],
-  "iteration": 3,
-  "source_revision": "7b04babed9dcd07dd32b3de216599448b714cfc7",
-  "plan_sha256": "06ba62f694ae59b2168337a2edcac4e71a0525022189caa5ab7c192805060d42",
-  "supersedes_plan_sha256": "63b2b93d8e2ceb5db651729ca47e0389f01fdc788eecbb343a9e534ef6aed870",
+  "iteration": 4,
+  "source_revision": "4b08bca624f11770716ae4aa797f7197830c83b8",
+  "plan_sha256": "c3d0c688f3be8a8d857a2ef5b011229e911213b344d94165968ba6008744a04d",
+  "supersedes_plan_sha256": "06ba62f694ae59b2168337a2edcac4e71a0525022189caa5ab7c192805060d42",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-22T18:10:19Z"
+    "ts": "2026-12-22T18:31:19Z"
   }
 }
