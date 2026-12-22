@@ -14,16 +14,17 @@
  * frozen admission; throws to fail closed), authorizeCall (per call, over an
  * immutable request snapshot), runtimeGuard (shape check BEFORE isError).
  * Section 4 razor: ≤ 250 LoC (helpers: mcpSession, mcpDiscovery,
- * protocolCaptureTransport, mcpDeadline).
+ * protocolCaptureTransport, mcpDeadline, mcpClient).
  */
 
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import type { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 
 import * as fs from 'fs';
 import * as path from 'path';
 import { isTrustedAbsolute } from '../../shared/exec/trustedExecutable';
 import { IdleScheduler, DEFAULT_IDLE_DISCONNECT_MS, type IdleSchedulerOptions } from './idle-scheduler';
+import { newMcpClient } from './mcpClient';
 import { discover, type McpToolDeclaration } from './mcpDiscovery';
 import { withDeadline } from './mcpDeadline';
 import { McpSessionOwner, type McpSession, type McpSessionIdle } from './mcpSession';
@@ -58,7 +59,7 @@ export interface McpCallOptions {
 }
 
 export interface McpClientHostOptions {
-  /** Passed to `new Client({ name, version })`. */
+  /** The name this client gives the server. */
   clientName: string;
   /** Defaults to `'1.0.0'`. */
   clientVersion?: string;
@@ -169,7 +170,7 @@ export class McpClientHost {
     const transport = this.makeTransport();
     const client = this.opts.clientFactory
       ? this.opts.clientFactory()
-      : new Client({ name: this.opts.clientName, version: this.opts.clientVersion ?? '1.0.0' });
+      : newMcpClient(this.opts.clientName, this.opts.clientVersion);
     const session = this.owner.begin(client, transport, (s) => this.makeIdle(s));
     // Set before connect so the SDK chains it (Protocol.connect keeps the prior onclose).
     transport.onclose = () => this.owner.externalClose(session);
