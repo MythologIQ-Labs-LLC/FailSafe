@@ -13,6 +13,13 @@
 
 ---
 
+## 2026-12-22 - PR #748 IMPLEMENT record for the merge of main 12666aee (#1165; branch-local, not pushed)
+
+- IMPLEMENT #1165 records merge commit bac6ec53 (main 12666aee) as a further UNPLANNED deviation from the plan's non_goals. Conflicts were governance records only; the non-governance diff against main is still Dependabot's ten pin lines (sha256 45161557) and `FailSafe/` equals main. Evidence: `.failsafe/governance/evidence/issue-748/IMPLEMENTATION-merge-12666aee.md`.
+- test:node on the merged tree: 1627 tests, 1613 pass, 2 fail, 12 skipped. Both failures are safeGitTimeout T9 (d) load-timing checks in main's unchanged tree; the file alone passes 7/7. Open: independent re-seal pinned to main 12666aee, exact-head CI, owner merge GO.
+
+---
+
 ## 2026-12-22 - PR #748 merge of main 12666aee and ledger re-chain (branch-local, not pushed)
 
 - origin/main 12666aee (#753, #502 unit A, ledger #1153-#1160, Shadow Genome #421-#422) merged with `git merge --no-ff`; no rebase. This lane's #1153-#1156 re-appended as #1161-#1164 (+8; header and Previous/Chain Hash only), head chain b4c4a391. Evidence: `.failsafe/governance/evidence/issue-748/LEDGER-RECHAIN.md`.

@@ -1,7 +1,7 @@
 {
   "phase": "implement",
   "session_id": "2026-12-22T0026-e7c5e0",
-  "ts": "2026-12-22T01:44:19Z",
+  "ts": "2026-12-22T03:12:31Z",
   "files_touched": [
     ".github/workflows/cross-platform-compile.yml",
     ".github/workflows/native-vsix-qualification.yml",
@@ -13,34 +13,32 @@
   ],
   "commits": [
     "d1662749",
-    "345ba640"
+    "bac6ec53"
   ],
   "test_summary": {
-    "passed": 1597,
-    "failed": 1,
+    "passed": 1613,
+    "failed": 2,
     "skipped": 12,
-    "command": "npm run test:node (FailSafe/extension, after npm ci, compile and build:package)",
-    "test_node": "1610 tests, 1597 pass, 1 fail host-environmental (trustedExecutable.adversarial T7: real gh probe exceeds PROBE_TIMEOUT_MS 5000 on this host; planted-gh assertions pass), 12 skipped",
-    "actionlint": "1.7.12 (exe 54ca21be...) -shellcheck= -pyflakes= exit 0 on the seven files and on all 11 workflows",
-    "pro_retirement": "4/4",
-    "host": "Windows 11; Node v24.19.0; npm 11.17.0; Python 3.11.9; qor-logic 0.176.1"
+    "command": "npm run test:node (FailSafe/extension) on the merged tree",
+    "test_node": "1627 tests, 1613 pass, 2 fail, 12 skipped: FAIL, not a pass. Both failures safeGitTimeout.test.cjs T9 (d) precondition and T9 (d) live check (git not exited within 1500 ms under full-run load); the file alone 7/7 pass. FailSafe/ equals main; unrelated to this lane; disclosed",
+    "host": "Windows 11; Node v24.19.0; qor-logic 0.176.1"
   },
-  "source_revision": "345ba640be72238ece5cbd2db9db0629e5e1cbcc",
+  "source_revision": "bac6ec53db5dad84dda3e5e9ff27e75ad343ae49",
   "audited_source_revision": "48615380d529ebfc029efd28d2a2111377196aaa",
   "candidate": "d16627498f4b2e341c2a37e8c1851c25ce6a74b4",
-  "merged_main": "d06c666b10ce622ed25868aa3f9b84aa025233fc",
+  "merged_main": "12666aee1b56a3500bb7e522634a91546420b132",
   "plan_sha256": "37394f33d5d19d43f44a2f8b75293eb7c901e861726eb8f019340e552d7fd638",
-  "report_path": ".failsafe/governance/evidence/issue-748/IMPLEMENTATION.md",
-  "report_content_hash": "70ce5f7952a72ddbf9401d142c72997330e7723592014f2671ede14a0bc2d8eb",
-  "pin_identity": "gh api: tag v7.2.0 -> commit 8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce; release immutable, published 2026-12-02T02:48:31Z; commit verified valid; on upstream main (behind_by 0)",
-  "plan_deviation": "main d06c666b merged (merge commit, no rebase) on the coordinator's instruction although plan non_goals list merging onto current main; FailSafe/ package files only; re-check under the seal (audit merge-time condition 4)",
-  "delivery_status": "implemented (no-source record); not sealed, pushed or merged",
+  "report_path": ".failsafe/governance/evidence/issue-748/IMPLEMENTATION-merge-12666aee.md",
+  "report_content_hash": "4bd6e4d8dc087d7060376dbf558501636ac67c5f9e69cd4360472969bac7d118",
+  "github_diff_vs_main_sha256": "45161557f4d087c8cdee45c87b5dbf694165e7a50c5e10083e34eaf2c2ff1b06",
+  "plan_deviation": "UNPLANNED: second main merge (12666aee, merge commit bac6ec53, no rebase) on the coordinator's instruction although plan non_goals list merging onto current main; governance-record conflicts only; lane ledger #1153-#1156 re-chained as #1161-#1164; re-check under the re-seal",
+  "delivery_status": "implemented (no-source merge record); #1164 seal does not carry over; not sealed, pushed or merged",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-22T01:44:19Z"
+    "ts": "2026-12-22T03:12:31Z"
   }
 }
