@@ -1,0 +1,4 @@
+hardening default: true
+verdict: decision=ESCALATE agentDid=did:myth:system:watcher
+SHADOW_ARCHIVE: failed Failed to archive: Error: Persona validation failed: Invalid DID format: did:myth:system:watcher
+rows: 0
