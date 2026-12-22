@@ -1,0 +1,15 @@
+{
+ "number": 1155,
+ "title": "IMPLEMENT - plan-592-node22-toolchain (iteration 1); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-22T02:16:02Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-22T0110-5220fd`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-592-node22-toolchain.md` (iteration 1, sha256 e32c46edaaabfde5e8c973a45f30fb72a715f416a53e9f7e5dcd205df2023201), audited at a5e77194 (PASS #1154)",
+  "Report": "`.failsafe/governance/evidence/issue-592/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-22T0110-5220fd/implement-iter1.json` (singleton implement.json is identical; ai_provenance implement / claude / absent)"
+ },
+ "body": "IMPLEMENT for #592 after GATE TRIBUNAL PASS #1154. verdict_reconcile 0 findings; intent lock captured at a5e77194. Toolchain: Node 22.24.0 and npm 10.9.9 from the official win-x64 zip (sha256 4263b6f7...3366) and Node 20.18.1 (56e5aacd...ca03), each equal to its SHASUMS256.txt line, whose signatures verify with gpg 2.4.9 against nodejs/release-keys aa9c60e0 (signers 5BE8A3F6C8A5C01D106C0AD820B1A390B168D356 and CC68F5A3106FF448322E48ED27F5E38D5B0A215F); extracted to scratch and used only through a per-process PATH prefix. Phase 1 737f878a: N1, N2, N3, G1, G2 red on the d06c666b sources, G3 and G4 green. Phase 2 f585f0c0: both .nvmrc blob 2bd5a0a9 (22 and LF), the LD2 guard in package-target.cjs (98 to 105 lines, main unchanged), LD5 prose; 7/7 green. Real Node 20.18.1: package-target.cjs --host exits 1 with unsupported-packaging-node and writes no VSIX. Node 22 host package validates. T10c: Chocolatey absent (0 commands, no directory, variable unset at all scopes), winget v1.30.320; 9/9 standalone on the assert.rejects branch and ok inside test:node. Qualification under Node 22.24.0: clean npm ci, compile and lint (0 errors) pass; test:node head 1477 tests 1462 pass 3 fail 12 skipped, baseline d06c666b 1470/1456/2/12 (containmentMatrix read/write 0xC0000409 at both; one g4TokenTime TSA-expiry load race, passing standalone and at baseline); Playwright 45 s timeouts in a varying set at head and baseline. test:all does not complete on this host at head or baseline: npm test is refused by the VS Code update mutex. Audit notes F8, F10, F11 (once per PR push), F13 (FX950 and SYSTEM_STATE conflict with #502 unit A) and F14 (bug_report.yml line 63 left) recorded. FX950 row updated. Razor: max 105 lines per file, 39 per function, nesting 2. No workflow, package.json, lockfile or engines change. LD9 platform acceptance pending, not claimed. human_oversight absent: no human reviewed this pass. Not sealed, pushed or merged."
+}

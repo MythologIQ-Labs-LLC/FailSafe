@@ -1,147 +1,132 @@
-# AUDIT REPORT
+# AUDIT REPORT: plan-592-node22-toolchain, iteration 1
 
-**Tribunal Date**: 2026-12-22T03:26:45Z
-**Target**: `.failsafe/governance/plans/plan-695-ws-8-23-2-lockfile.md`
-**Plan iteration**: 3, sha256 `fcbf2d848f38a9c01cef49b78196372d47892f1432f595d41e20c9a2e53edbf2` (verified; equals the Content Hash of PLAN ledger #1161, chain `e47af64ca817371043046bc0cda0d7b8e412766c3c4adf21777db084e8b77f34`)
-**Branch / head**: `fix/minimatch-11.0.8-lockfile` at `167d135fa6afd33a4ddf4ec13f20fb838d0b59bc` (plan iteration 3 record) on the sealed minimatch 11.0.10 update (SESSION SEAL #1157); baseline protected main `d06c666b10ce622ed25868aa3f9b84aa025233fc`. origin/main is `12666aee` (checked with `git ls-remote`); its `FailSafe/extension/package-lock.json` blob is `1a4727fc`, the same as d06c666b's.
-**Session**: `2026-12-22T0245-195c06`
+**Date**: 2026-12-22
+**Phase**: GATE (`/qor-audit`)
+**Target**: `.failsafe/governance/plans/plan-592-node22-toolchain.md` (iteration 1, sha256 `e32c46edaaabfde5e8c973a45f30fb72a715f416a53e9f7e5dcd205df2023201`)
+**Branch / commit**: `fix/592-node22-toolchain` at `ac5fa626` (parent: protected main `d06c666b`)
+**Session**: `2026-12-22T0110-5220fd` (plan gate `.qor/gates/2026-12-22T0110-5220fd/plan.json`)
+**Reviewer**: a fresh-context independent AI Judge (Claude). It did not write the plan, and no human reviewed this audit.
+**Mode**: Option B independent review. `audit_risk_score` reports `option_b_required: true` (flag `high-citation-surface`), and this review satisfies that requirement.
 **Risk Grade**: L2
-**Auditor**: The Qor-logic Judge, a fresh-context independent AI reviewer that wrote none of the reviewed work and did not use the planner's evidence files as proof. No human reviewed this audit.
-**Human oversight**: override, recorded under owner authorization 8 (`.failsafe/governance/evidence/minimatch-11.0.10/OWNER-OVERRIDE-AUTHORIZATION-8.md`, sha256 `0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855`, verified), extended to the combined bounded ws and minimatch update by owner authorization 9 section 1 (`OWNER-AUTHORIZATION-9.md` in this folder, sha256 `710221e3c8810dc32c06f8821287fdcf67e7960ba8bb1253d01fe09f0be95437`, verified). Override means no human reviewed this gate. It does not soften any finding and authorizes no merge, push, publication, tag or version change.
-**Owner authorization 10**: `OWNER-AUTHORIZATION-10.md` in this folder, sha256 `09c8ffa7fc7f2ba13fb4badce8c93be663f857414d61e372308b574d14c8f698`, verified (ws 8.23.4 one-time seven-day cooling exception).
 
----
+## Verdict: PASS
 
-## VERDICT: PASS
+No binding VETO ground was found. The numbered findings below either confirm a claim or record an observation for the implement record. None of them blocks the gate.
 
----
+## Method
 
-### Executive Summary
+Facts were reproduced, not accepted from the plan. Scratch work was done under `<scratch>/judge592/` on system Node 24.19.0 / npm 11.17.0 (Windows 11). No Node binary was downloaded. No worktree source file was modified. The audit made no gate artifact, ledger entry, Governance Index edit, commit or push. The `#502` worktree `failsafe-502-pkg` was read only.
 
-Iteration 3 closes iteration 2's single finding (V1, coverage-gap, ledger #1160). The plan now derives the relevant Console/WebSocket test set by three stated commands (LD10). I re-ran them and got the same file lists. `WebSocketDuplicateHost.test.ts` and `IdeActivityTracker.test.ts`, which holds the `WebSocketManager (FX458)` suite, are now in a gating mocha step. `websocket-origin.spec.ts` and `ws-broadcasts.spec.ts` are in a gating Playwright step. Every other candidate is excluded with a stated reason. On a scratch tree locked to ws 8.23.4, I got 85 of 85 mocha tests passing and 19 of 19 Playwright Chromium tests passing, from the browser already in the per-user cache. Nothing was installed and no setting was changed. Neither run left a process behind.
+## Findings
 
-Nothing else regressed:
-- The scope is still ws 8.23.4 only.
-- The lock edit gives blob `3393021f` and touches three fields of one entry.
-- The cooling override parses as the ledger's only key, `ws@8.23.4`.
-- `npm audit --omit=dev` reports 0.
-- The bundle is byte-identical to the prototype iteration 2 audited (`6360d781`).
+### F1. Plan, gate and ledger integrity: confirmed
+- The plan's sha256 equals `e32c46ed...3201`.
+- `plan.json` is byte-identical to `plan-iter1.json`. Its `plan_sha256` and `source_revision` (`d06c666b`) match. `check_prior_artifact` returns found = True and valid = True with no errors.
+- `check_unchanged_plan_short_circuit`: `should_skip=False`, with no prior audit. `cycle_count_escalator.check` and `check_session_total` both return None.
+- `qor-logic verify-ledger --post-anchor` on the worktree ledger reports "post-anchor clean (boundary=#382)" and "OK Entry #1153: chain hash verified". Entry #1153's previous hash `ed09dffc...` chains from #1152. Its chain hash is `652591d6f92df8aed42cec026ad64b9a6eb6e33e9a5ab420ff7ad818d1234ffd`.
+- `governance-health --profile skill-entry`: all 8 artifacts are OK.
+- `ac5fa626` changes only governance records: the plan, the issue-592 evidence, the session gate files, `.qor/session/current`, one GOVERNANCE_INDEX line and META_LEDGER #1153. No source, workflow or test file changes.
 
-The FX458 row and the minimatch Q1 statement match primary sources. The shipped glob 14.0.6 inlines minimatch 11.0.5 source byte for byte, and 11.0.5 lies inside GHSA-49wm-jrhm-7jr8's range (`>= 11.0.3, <= 11.0.11`).
+### F2. Pre-audit lint ladder and the Step 3 tool passes: no blocking result
+- `plan_iteration_status_lint` returns rc 0, so the plan is audit-ready.
+- `plan_grep_lint`: 14 citations truth-checked, 0 warnings. `plan_test_lint`, `plan_enumeration_lint`, `plan_text_consistency_lint`, `delivery_branch_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint` and `plan_feature_tdd_lint` report nothing.
+- `ci_coverage_lint` gives one WARN: the `oss-sast.yml` semgrep install. It existed before this plan and the plan does not touch it.
+- `workspace_fragility_check`, `plan_live_progress_lint` and `publication_boundary_lint` report repository-wide findings that existed before this plan. None of them involves a plan-592 file.
+- `prompt_injection_canaries` returns rc 0. It gives only WARNs, for `<script` code spans inside historical META_LEDGER entries, and none for the plan.
+- Version-Applicability: `validate` needs `pyproject.toml`, so it records SKIP, as in earlier FailSafe audits. Manual check: `hotfix`, with version bump excluded; the manifest is 6.0.13 and the highest tag is v6.0.13. No finding.
+- `check-plan-citation-parity.cjs` on the plan reports `declared=0`, because it does not recognise bullet-form `- **LDn ...**` Locked Decisions. This is informational: `plan_grep_lint` checked the citations themselves (above), and I re-checked the F4/F5/F8 coordinates by hand (F3).
 
-### Reproduction (scratch tree from `git archive HEAD FailSafe/extension`, host Windows 11, system Node v24.19.0, npm 11.17.0)
+### F3. Infrastructure alignment: the citations reproduce
+- **F1 `.nvmrc`**: both files are blob `d4b7699d`, bytes `20.18.1\n`.
+- **F2 workflows**: 10 `node-version` steps, all `22` (one single-quoted), plus `node:22-alpine` twice, across 7 workflows. Nothing outside `.github/workflows/` sets Node (`.github/` holds no composite actions). `node-version-file` appears nowhere.
+- **F3 engine check**: reproduced with the plan's `engine-check.cjs` (a scratch copy) against npm 11.17.0's `npm-install-checks`. On the main lockfile (blob `1a4727fc`), Node 20.18.1 gives 6 failures (5 `@csstools/*` packages needing `>=20.19.0`, plus `better-sqlite3` needing `>=22`). Node 22.0.0, 22.12.0, 22.24.0 and 24.19.0 each give 0.
+- **F4**: `package-target.cjs` is blob `1aaf557f`, sha256 `db727d02...d525`, 98 lines. Its prebuild check is at line 79. The script is reached from `package.json` 844/845, from `package-all-targets.cjs` line 53 (`runNode` uses `process.execPath`, line 34), from `prepush-validate.ps1` line 133, and from `repo-standards-enforcement.yml` 70, `voice-pack-candidate.yml` 124 and `vsix-proprietary-guardrails.yml` 43. `release.yml` 123 and `native-vsix-qualification.yml` 60 reach it through `package-all-targets.cjs`. No workflow or script runs `vsce package` directly; the only other `vsce` call is `publish` at `release.yml` 207.
+- **F5**: T10c lines 317-326 and `trustedExecutable.ts` 505/547 match. `cross-platform-compile.yml` line 42 is the only Node test step on Windows CI.
+- **F8**: every quoted prose line matches. **F9**: `engines.vscode` is `^1.101.0`, and there is no `engines.node`.
 
-| R | Check | Result |
+### F4. LD1 (major `22` rather than an exact pin): accepted
+Choosing `22` meets the owner's bar ("both .nvmrc files hold the same Node 22 value"). It uses the same selector every `setup-node` step already uses, so local and CI resolve by one rule. That removes the drift mechanism that left `20.18.1` stale. Exact reproducibility moves to the per-run record (Node, npm and the installer digest), which LD7/D4 require. Q1 leaves the exact-patch option to the owner, and that would change only the `.nvmrc` bytes and N1's pattern. The limitation is disclosed in the plan's boundaries: Node 22.0-22.12 pass the guard while `tools/release-verification` needs 22.13 (`rv.cjs` line 176). No ground.
+
+### F5. LD2 (guard placement and coverage): accepted, reproduced
+- **Placement**: before any `require`, before argument parsing, and before `native-targets.cjs` / `build-runtime.cjs` load. No temporary ignore file, `runtime/` directory or VSIX can be written before the guard runs.
+- **Coverage**: every VSIX packaging path enumerated in F3 goes through `package-target.cjs`. `package-all-targets.cjs` behaves as the plan says under an old Node: its child refusal makes `packageOne` return false, line 86 throws `packaging failed for <target>`, `main` exits 1, and no manifest is written (lines 80, 96-99). The guard message reaches the operator through `stdio: "inherit"`. The pre-push gate stops, because `Invoke-Step` exits on `$LASTEXITCODE -ne 0` (lines 51-53). The workflows all use Node 22, so the guard does nothing there.
+- **Production bypass**: there is no environment hook in production code. `FAILSAFE_TEST_NODE_VERSION` is read only by the test preload.
+- **Empirical test**: I applied the LD2 hunk verbatim to a scratch copy of `scripts/` (`package-target.cjs`, `native-targets.cjs`, `embedded-runtime/`), wrote a preload to the LD4 specification, and ran `package-target.cjs no-such-target` as a child process.
+
+| Override | main (no guard) | with LD2 guard |
 |---|---|---|
-| R1 | Plan, iteration 2 and iteration 1 hashes; authorizations 8, 9, 10 | plan `fcbf2d84...edbf2`; `plan-iter2.md` `4a95777c...` equals `git show 23cb7bae:<plan path>`; `plan-iter1.md` `8c123ec0...`; authorization hashes all equal the values above |
-| R2 | Ledger chain | Entries #1100 to #1161 re-verified with `ledger_hash.chain_hash` (62 entries, 0 breaks). The tail #1161 chain is `e47af64c...b8e412766c3c4adf21777db084e8b77f34`. The full-ledger `verify` reports duplicate numbers (113, 204 to 236) and breaks at #340 and #382. The same three findings appear when the same verifier runs on origin/main's ledger, so they existed before this branch |
-| R3 | `git diff` scope | `git diff --name-only d06c666b HEAD -- FailSafe .github` lists only `FailSafe/extension/package-lock.json` (the sealed minimatch entry). There is no `FailSafe/` change since eec938ef. Iteration 2 to 3 changed only governance records |
-| R4 | `setws-8.23.4.cjs` on the head lock | lock blob `3393021f7b57b18570419eb6acf38df91f9ef3ea`; `package.json` blob `58dbcd373e02a414c2bd15554ef13f10a0d736a9`; `diff` shows exactly version, resolved and integrity of `node_modules/ws` |
-| R5 | `npm view ws` | `dist.integrity` `sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==`; 8.23.4 published `2026-12-18T17:26:21.695Z`; `latest` = 8.23.4; there is no later release |
-| R6 | `npm ci`; lock after; `npm ls ws --all` | rc 0; lock byte-identical (`cmp`); `ws@8.23.4` at the root and deduped under `jsdom@27.0.1` |
-| R7 | `gh api repos/websockets/ws/security-advisories` | 9 published advisories. The newest are GHSA-8862-65x6-997w and GHSA-25qv-j4h4-x525 (8.x `< 8.23.4`), then GHSA-w7p6 and GHSA-rx28 (`< 8.23.2`), GHSA-37g9 (`< 8.23.0`), GHSA-96hv, GHSA-58qx, GHSA-3h5v and GHSA-6fc8. Every range ends below 8.23.4 |
-| R8 | `gh api advisories?ecosystem=npm&affects=ws`; open Dependabot alerts | 8 global advisories; none includes 8.23.4. The only ws alert is #197 GHSA-37g9 (`>= 8.0.0, < 8.23.0`). The minimatch alerts #196, #193, #192 and #183 concern main's 11.0.5 lock and are outside this plan |
-| R9 | `npm audit --omit=dev --json` (prototype) | rc 0; total 0 |
-| R10 | `parseOverrideEntries` / `evaluateBumps` / `diffDeps` (freshly compiled scratch `out/`) | ledger override keys: exactly `ws@8.23.4`. `ws@8.23.4` rates `override` (age 3 days) at both 14 and 7 days. The `ws@8.23.3` control rates `violation`, and so does a minimatch control. `diffDeps` of main's and the head's `package.json` returns `[]` |
-| R11 | `node scripts/bundle.cjs` (prototype) | `dist/extension/main.js` sha256 `6360d78166b81ee1...`, equal to the prototype that iteration 2 audited; `maxPendingAutoPongs` 5 occurrences. The only glob or minimatch section is `node_modules/glob/dist/esm/index.min.js` |
-| R12 | LD10 Rule A, Rule B and Rule C, run from `FailSafe/extension` | Rule A: 9 files. Rule B: 3 files. Rule C: 2 files. Total Playwright specs: 61. All lists are identical to the plan's |
-| R13 | LD10 completeness probe: every non-UI test file that names `ConsoleServer`, `new ConsoleLifecycleService(`, `.setup(` or `.start(` | The suites outside the set either construct `ConsoleServer` without `setup`/`start` (`consoleServer`, `CommitCheckRoute`, `securityHardening`: `git grep` for `.setup(` or `.start()` returns nothing), pass a stub `wsManager` (both `ConsoleLifecycleService` suites), or start an HTTP-only `RouteHarness` around an Express app (`checkpoint-route`, `actionsResumeVerifyGuard`, `installAuthorization.routes`, `l3RoutesGuard`). No mocha suite outside the ten builds a ws server |
-| R14 | The ten gating mocha suites, `npx mocha --exit --ui tdd --timeout 15000 --require src/test/testHomeGuard.cjs ...` (plan Phase 2 step 3 command verbatim) against installed ws 8.23.4 | rc 0, **85 passing, 0 failing**. By file (JSON reporter): WebSocketManager 4, WebSocketOriginPolicy 14, lifecycle-console-server 4, connection 17, install-skills-modal-origin 3, serveConsoleServerUI 7 (these six give 49), WebSocketDuplicateHost 4, IdeActivityTracker 25 (of which `WebSocketManager (FX458)` has 4), ConsoleHostGuard 4, serveConsoleServerUI-hub-override 3. This includes "a trusted Host followed by another Host gets 403 before the connection callback". A PID census showed no process left by the run (the new PIDs belonged to another session's unrelated `npm run test:node`, by command line and parent) |
-| R15 | The two gating Playwright specs, `npx playwright test src/test/ui/websocket-origin.spec.ts src/test/ui/ws-broadcasts.spec.ts --workers=1 --reporter=list` (locked @playwright/test 1.58.1) | `chromium_headless_shell-1208` was already present in the per-user cache; nothing was installed and no setting was changed. rc 0, **19 passed** (websocket-origin 3, ws-broadcasts 16). Afterwards there were 0 headless-shell processes and no new node process of this run |
-| R16 | Fitness greps cited by the plan | `WebSocketDuplicateHost.test.ts`:72; `IdeActivityTracker.test.ts`:168; `serveConsoleServerUI.ts`:265 `wsm.setup(harness`; `playwright.config.ts`:40; lock 1273-1274 `@playwright/test` 1.58.1; `WebSocketManager.ts`:24. All match |
-| R17 | `.github/workflows/pr-full-test.yml` (read only) | `on: pull_request` to main; job `full-test` runs `npx playwright install --with-deps chromium` and `xvfb-run -a npm run test:all`; `test:all` ends with `npm run test:ui` (`playwright test`). The excluded specs therefore run at PR time, as LD10 states |
-| R18 | `gh api repos/isaacs/minimatch/security-advisories`; global lookups | GHSA-2mvf-44v5-7m6v low `>= 11.0.6, <= 11.0.10` -> 11.0.11; GHSA-49wm-jrhm-7jr8 low `>= 11.0.3, <= 11.0.11` -> 11.0.12; GHSA-x3pc-7mcg-p4r2 medium `>= 11.0.8, < 11.0.14` -> 11.0.14. `gh api advisories/<id>` returns 404 for all three |
-| R19 | Shipped minimatch version: the minimatch sources embedded in glob 14.0.6's `dist/esm/index.min.js.map` and `dist/commonjs/index.min.js.map`, compared with each packed minimatch's own `dist/esm/*.js.map` `sourcesContent` (11.0.4, 11.0.5, 11.0.6, 11.0.7) | `index.ts` is EQUAL only for 11.0.5, in both maps; the other three files are equal across all four versions. So the shipped glob inlines minimatch 11.0.5, which lies inside GHSA-49wm's range and outside GHSA-2mvf (starts at 11.0.6) and GHSA-x3pc (starts at 11.0.8), as Q1 states |
-| R20 | FX458 in `docs/FEATURE_INDEX.md` line 978 | Test paths: `IdeActivityTracker.test.ts`; `WebSocketOriginPolicy.test.ts` (14); `ConsoleHostGuard.test.ts` (4); `ui/websocket-origin.spec.ts` (3, Playwright). The observed counts are 14, 4 and 3 (R14, R15). The plan's FX458 row names the FX458-tagged suite and gives an accurate behaviour descriptor (broadcast and close before setup are silent; close after setup unsets the server; broadcast sends JSON to open clients only). All four index paths are inside the gating set |
+| 18.20.8 / 20.18.1 / 21.7.3 / 19.99.99 | exit 1, `usage:`, `[preload] loaded ./native-targets.cjs` | exit 1, `[FAIL] unsupported-packaging-node: <v>; use Node 22 (see .nvmrc) and run npm ci.`, no `usage:`, no `[preload] loaded` |
+| `""` (empty) / `x` / `22abc` | exit 1, `usage:` | exit 1, `unsupported-packaging-node` |
+| 22.0.0 / 22.24.0 / 24.19.0 / 26.0.0 / no override | exit 1, `usage:`, preload loaded `./native-targets.cjs` | identical to main (guard transparent) |
 
-### Audit Results
+The result: G1 and G2 are red on main and green with the guard. G3 and G4 are green on both. N3's `<major-1>.99.99` case is red at d06c666b (major 20, so 19.99.99 reaches `usage:`) and green after the change (21.99.99 is refused).
+- **Razor**: the hunk is 7 top-level lines with nesting 1 and no ternary. The file goes from 98 to 105 lines, with no blank line between the guard and `const fs`, as LD2's "between line 19 and line 21" implies. `main` and every function are unchanged. No ground.
 
-#### Security Pass
+### F6. Parity and guard tests invoke the real code and fail on main: confirmed
+- **N1/N2**: simulated against the worktree files. At d06c666b, N1 fails (`"20.18.1"` does not match `^\d+$`) and N2 fails (10 values of `22` against major 20). With `.nvmrc` = `22\n`, both pass (10 `node-version` values, 2 images). These tests check declaration parity, a configuration invariant. If a workflow or `.nvmrc` drifts, N2 fails, so the SG-035 acceptance question is met.
+- **N3 and G1-G4**: they run the real `scripts/package-target.cjs` as a child process. Their assertions concern exit code and stderr. Results are in F5.
+- **Repository root**: five levels above `src/test/scripts/`, as stated.
+- **Discovery**: `nodeVersionPreload.cjs` does not match `TEST_FILE_RE`, so `test:node` and `check-test-runner-coverage` treat it as a helper, as with the existing helpers `g4Scenario.cjs` and `governanceCurrencyFixture.cjs`.
+- **Feature inventory**: the FX950 row's descriptor names behaviour ("exits 1 with unsupported-packaging-node before loading any local module"), not presence. No ground.
 
-**Result**: PASS
-The plan contains no auth placeholder, credential, bypassed check or mock authentication. The change is a three-field lock edit whose integrity was verified against the registry and by `npm ci` (R5, R6). LD7 is still labelled as reasoned from source and not measured. The handshake-refusal path (two Host headers, loopback, Origin) now has gating tests against the real ws 8.23.4 server (R14) and a real browser (R15).
+### F7. The preload technique (`Object.defineProperty(process.versions, "node")`): sound, with one residual
+- On Node 24.19.0 the property descriptor is `{writable:false, enumerable:true, configurable:true}`, and `process.versions` is not frozen, so the redefinition works. Wrapping `Module._load` reports `./native-targets.cjs`. The main entry is loaded by absolute path and is not reported, so G1's "no `[preload] loaded`" check is meaningful.
+- An empty `FAILSAFE_TEST_NODE_VERSION` survives `spawnSync` on Windows (the guard printed `unsupported-packaging-node: ;`).
+- **Residual**: the same behaviour on Node 22.24.0 was not checked here, because this audit was not allowed to download Node. This does not block the gate. D4 requires G1/G2 to be red on the Phase 1 commit and green at the head under Node 22.24.0. A non-configurable descriptor or an unwrapped loader would make that requirement fail visibly, not pass silently. Separately, the real Node 20.18.1 negative run (Phase 3) checks the guard without any override.
 
-#### Ghost UI Pass
+### F8. LD7 (isolated Node zips with checksum verification): accepted, one observation
+Each zip goes into its own empty directory and is checked against `SHASUMS256.txt`. The digests were also recorded independently at plan time in HOST-FACTS.md (`4263b6f7...`, `56e5aacd...`), so the download is cross-checked against an earlier read. Paths are passed as arguments, and nothing on the system or in the user `PATH` changes. This meets the environment's rule for untrusted downloads. The Node 20 binary is used only for the negative run.
+- **Observation (for the implement record)**: `gpg` 2.4.9 is present on this host, so the signature step will run. The record should name where the release keyring came from (for example the `nodejs/release-keys` repository at a stated commit) and list the fingerprint that verified each signature. "Verified against the Node release keys" alone would not show what was trusted.
 
-**Result**: PASS
-No UI is added or changed.
+### F9. LD8 (T10c, Windows, Chocolatey absent): accepted
+The test (lines 304-330) chooses its branch with `fs.existsSync(path.win32.join(process.env.ChocolateyInstall || 'C:\\ProgramData\\chocolatey', 'bin', 'choco.exe'))`. The resolver reads the same variable through `env = (k) => process.env[k]` (`trustedExecutable.ts` 505/547). So the fallback that masks Chocolatey for the test process only would put the test and the resolver in the same state. It is disclosed and limited to that process. The test loads the compiled `out/` tree (line 34), and LD8 runs it after `npm run compile`, as it should. The host facts recorded at plan time are re-checked at run time, and the full `test:node` run repeats it. This explicitly meets the owner's bar for "Chocolatey-absent T10c qualified explicitly".
 
-#### Section 4 Razor Pass
+### F10. LD9 (reusing #502 evidence) and D4.d: a legitimate deferral, not a waiver
+The owner's bar asks for eight-target and SQLite evidence "coordinated with #502, reusing valid evidence". LD9 makes reuse conditional:
+- (1) A full `package-all` + 8 `smoke` run whose `setup-node` resolved to Node 22.x. Its head either contains the #592 Phase 2 commit, or matches the #592 head's lockfile, manifest, driver, validator, native-targets and `embedded-runtime/**` blobs, with `package-target.cjs` differing only by the LD2 hunk. Under Node 22 the guard does nothing, so that lineage proof is enough.
+- (2) An installed-host SQLite run on a VSIX from a run that meets (1).
+- (3) The Node 24.19.0 evidence from #502 unit A/B is explicitly excluded.
 
-**Result**: PASS
-Iteration 3 changes no source file. The evidence tool `setws-8.23.4.cjs` has not changed: 7 lines, one regex replacement, no nesting, no ternary.
+The seal does not claim these two items, and #592 stays open until they are met. The workflow dispatch is left to the owner, which follows the Actions budget rule. This is a scoped deferral with entry criteria, not a waiver.
+- **Observation**: D4.d cites an "owner instruction" without a source. The implement record should cite where that instruction was given (the coordinator's relay of the owner's acceptance bar). NR-002 requires provenance for owner statements.
 
-| Check | Limit | Blueprint Proposes | Status |
-| --- | --- | --- | --- |
-| Max function lines | 40 | 0 new source functions | OK |
-| Max file lines | 250 | 0 new source files | OK |
-| Max nesting depth | 3 | 1 (evidence tool) | OK |
-| Nested ternaries | 0 | 0 | OK |
+### F11. `voice-pack-candidate.yml` side-effect trigger: acceptable, but LD6's wording is inaccurate
+The trigger already existed (path filter `FailSafe/extension/scripts/package-target.cjs`, line 16). The plan does not change it. It runs on `ubuntu-24.04` at the 1x rate. The most recent PR run (48592076281, 2026-12-10) took 2 minutes 13 seconds and succeeded, and the last 7 completed PR runs all succeeded. Because the guard does nothing under Node 22, the run also gives one more CI check that it is transparent. Two other PR workflows (`repo-standards-enforcement.yml` 70 and `vsix-proprietary-guardrails.yml` 43) also run `package-target.cjs linux-x64` under Node 22.
+- **Inaccuracy (observation)**: LD6 says "the PR will run it once". The workflow has no draft skip and no `timeout-minutes`, and a `pull_request` path filter is evaluated against the whole PR diff. So it runs on every push to the PR, draft or ready, while `package-target.cjs` is in the diff. The `fix/732` branch shows 7 runs on one PR. The cost is small (about 2-3 Linux minutes per push) and is bounded by the batch-push rule. The implement record should say "once per PR push", not "once". No workflow change is required or allowed.
 
-#### Dependency Pass
+### F12. Risk grade: L2 accepted
+The change does not touch an auth, security, credential, signing or publication path. The guard can only refuse and does nothing under Node 22 or later, so it cannot change release bytes. Its worst failure is a false refusal, which is fail-closed and visible on the release path. There is no integrity risk. This differs from #502 unit A (L3), which changes which archive is bound to which release target. Nothing here calls for L3.
 
-**Result**: PASS
+### F13. Q3 coordination with #502 unit A (`fix/502-package-target-binding`, read only): the scripts do not conflict; one record conflict was not disclosed
+- Unit A's diff from its merge base `9c70ad92` to its HEAD `5e5f20fd` (working tree clean under `FailSafe/`) changes `package-all-targets.cjs`, `validate-vsix.cjs`, the new `vsix-target-binding.cjs`, `packageAllTargetsRuntime.test.ts` and three new test-side files. It does not change `package-target.cjs`. `9c70ad92..d06c666b` touches only `package.json` and the lockfile under `FailSafe/extension`.
+- **Behaviour**: unit A's `produceTarget` still treats `packageOne === false` as `packaging failed for <target>` and removes the file, which is the same old-Node outcome. Its tests inject `packageOne` and only run `validate-vsix.cjs` as a child, so `package-target.cjs` is copied but never executed. Its harness `repro-502-target-binding.cjs` blob-checks ten modules, and `package-target.cjs` is not one of them. Its LD8 live runs use Node 24.19.0, which the guard accepts. Q3's claim holds for the code.
+- **Not disclosed (observation)**: both plans edit the same `docs/FEATURE_INDEX.md` FX950 table row (line 702). Plan-592 Phase 3 edits it, as does plan-502 unit A line 195. Both also update `docs/SYSTEM_STATE.md`. Whichever branch lands second will get a guaranteed one-line textual conflict in the FX950 row. It is mechanical (merge both additions), and Q2 already covers the same pattern for the ledger and Governance Index. The implement record or coordinator note should name it. It is not a gate ground.
 
-| Package | Justification | <10 Lines Vanilla? | Result |
-| --- | --- | --- | --- |
-| ws 8.23.4 (existing direct dependency, `^8.21.0` kept) | `WebSocketManager` uses it. It fixes alert #197 GHSA-37g9 and the repository-only GHSA-rx28, GHSA-w7p6, GHSA-8862 and GHSA-25qv (R7, R8) | no (RFC 6455 server) | PASS |
+### F14. Stale-prose inventory (LD5): accepted; one item noted
+The LD5 replacements are accurate, and historical records are correctly left unchanged. `.github/ISSUE_TEMPLATE/bug_report.yml` line 63 (`Node.js version: [e.g., 20.18.1]`) is not in F8. It is an example of a reporter's environment, not a toolchain declaration, so leaving it is defensible. If it is left, the record should say so.
 
-No advisory covers 8.23.4 (R7, R8). The cooling exception covers ws@8.23.4 only (R10): authorization 10 names the seven-day rule, and the 14-day lint is WARN-only and does not fire (`diffDeps` `[]`). Nothing else is admitted.
+### F15. Other mandatory passes: clean
+- **Security / OWASP**: the guard is fail-closed, with no secrets and no `shell` in the new code. The tests spawn through `process.execPath` with list-form arguments. LD7 verifies supply-chain integrity (sha256 plus optional GPG). No deserialization. No security path touched.
+- **Ghost UI / Live-Progress**: not applicable (no UI).
+- **Dependency audit**: no new dependency, and `package.json` and the lockfile are excluded.
+- **Orphan detection**: the two tests are found by `run-node-tests.cjs` (`*.test.cjs`), and the preload is required by both tests, so nothing is orphaned.
+- **Macro-architecture**: the literal `22` in the guard and the `.nvmrc` major form one source of truth enforced by N3. N3 reads the major from `.nvmrc` and requires the guard to accept it and refuse the major below, so moving `.nvmrc` without moving the guard fails N3.
+- **Filter-stage ordering**: not applicable.
+- **Self-application**: the plan introduces the discipline "local, CI and packaging declare one Node, and evidence states the Node it ran under". Applied to its own content: its qualification Node (exact 22.24.0, recorded with its digest) agrees with its own `.nvmrc` policy. LD9 rejects evidence produced under Node 24. The F3 static check runs under 24.19.0 but takes the evaluated version as an argument, as disclosed. No self-violation.
+- **Execution continuity**: not declared, so not applicable.
 
-#### Orphan Pass
+## Documentation Drift
+None. `doc_tier: standard`, `terms: none`. No new governance artifact class. The plan sits under the Tier 4 plans glob, and the evidence under `evidence/issue-<N>/*`.
 
-**Result**: PASS
+## Process Pattern Advisory
+<!-- qor:veto-pattern-advisory -->
+This is the first audit of session `2026-12-22T0110-5220fd`, with no prior VETO. The cycle-count and session-total escalators both return None. `veto_pattern.check` was not run, because it may append a Process Shadow Genome event, and this audit writes no records (caller instruction).
 
-| Proposed File | Entry Point Connection | Status |
-| --- | --- | --- |
-| `FailSafe/extension/package-lock.json` (`node_modules/ws`) | `npm ci` -> `WebSocketManager.ts` import -> `bundle.cjs` -> `dist/extension/main.js` (R11) | Connected |
-| `lock-tools/setws-8.23.4.cjs` | Phase 1 step 4 | Connected |
-| `IMPLEMENTATION.md`, ledger, index line | Phase 3 | Connected |
+## Gate requirements (not performed by this audit)
+1. **The owner decides `human_oversight`** for the audit gate. The frozen runtime refuses `absent` for the audit phase, and an override must not be inferred. Then the owner or Governor runs `.failsafe/governance/evidence/issue-592/audit-iter1-gate.py <pass|override> <authorization-record|->` from the repository root, with `QOR_MODEL_FAMILY=claude`. The script refuses to run if the plan's sha256 is no longer `e32c46ed...3201`.
+2. A GATE TRIBUNAL ledger entry (branch-local, chained from #1153 chain `652591d6...`), giving the verdict PASS, L2 and this report's sha256.
+3. A GOVERNANCE_INDEX "Last Reviewed" refresh, then a commit. No push.
+4. At implement: record the observations in F8 (keyring provenance), F10 (owner-instruction citation), F11 ("once per PR push"), F13 (FX950/SYSTEM_STATE merge conflict) and F14 (`bug_report.yml` disposition).
 
-#### Macro-Level Architecture Pass
-
-**Result**: PASS
-No module boundary, layering or build-path change. The only runtime change is the inlined ws library (R11), and the plan states this (LD6, P6).
-
-#### Repository Governance Pass
-
-**Result**: PASS
-README.md, LICENSE, SECURITY.md, CONTRIBUTING.md, `.github/ISSUE_TEMPLATE/` and `.github/PULL_REQUEST_TEMPLATE.md` exist.
-
-#### Qualification Coverage (owner authorization 9: "relevant Console/WebSocket tests"; iteration 2 V1)
-
-**Result**: PASS
-Each item of iteration 2's required remediation is answered:
-1. `WebSocketDuplicateHost` and `IdeActivityTracker` are in the Phase 2 step 3 gating command. The count is restated from a real run (85), and P5 and D4 carry it. I got 85 (R14).
-2. `websocket-origin.spec.ts` runs in the gating Phase 2 step 4 together with `ws-broadcasts.spec.ts`, 19 tests. I got 19 (R15). The plan stops if the browser is absent; it does not install one.
-3. The derivation is stated as three commands, and they repeat exactly (R12).
-4. The FX458 row names the FX458-tagged suite (R20).
-
-On completeness: the LD10 principle selects any test that boots the real Console server through `serveConsoleServerUI`. Rule B applies that principle to mocha suites. For Playwright, Rule C selects by file name, and the plan explicitly excludes the other 59 of 61 specs. It gives a reason and routes them to `pr-full-test.yml` and `release.yml`, which run them at PR and release time (R17). It also claims no result for them. My probe (R13) found no mocha suite outside the ten that builds a ws server. Two of the excluded specs, `monitor.spec.ts` and `monitor-theme-inheritance.spec.ts`, drop every socket with `closeAllSockets` and then assert on UI state after the browser reconnects. Their ws-side behaviour is server-side termination followed by acceptance of a new handshake that gets `init` again. Gating suites against the real ws library already cover that behaviour: `serveConsoleServerUI.test` "case 5: closeAllSockets terminates open client sockets" and `WebSocketOriginPolicy` "reconnect: a closed Console socket can connect again and gets init again" (both passing in R14). So the stated reason for excluding them holds for what ws 8.23.4 changes. The derivation is repeatable, and every candidate is either in the set or excluded with a reason.
-
-#### Specific scrutiny items (caller's list)
-
-- V1 closed: yes (above).
-- Scope ws 8.23.4 only: yes (R3, R4). The minimatch decision stays with the owner (Q1), and `package.json`, `.github` and `FailSafe/` sources do not change.
-- Lock blob `3393021f`: reproduced (R4).
-- Cooling override scoped to ws@8.23.4: reproduced (R10).
-- FX458 row: accurate against `docs/FEATURE_INDEX.md` and the suite source (R20).
-- Minimatch Q1: the three ranges are confirmed and all three are 404 in the global database (R18). The shipped inlined copy is 11.0.5 by source equality (R19). It lies inside GHSA-49wm and outside GHSA-2mvf and GHSA-x3pc. The statement is accurate. Main's Dependabot alerts on 11.0.5 (GHSA-cf2h, GHSA-c859, GHSA-hqmv) also cover the shipped 11.0.5 logic. #1157 recorded that, and this plan does not claim otherwise.
-
-### Violations Found
-
-| ID | Category | Location | Description |
-| --- | --- | --- | --- |
-| - | - | - | None |
-
-### Required Remediation
-
-None. Implementation may proceed as written. The plan's own stop conditions still apply: Q2 (a new advisory before seal) and the Phase 2 step 4 browser-absence stop.
-
-### Verdict Hash
-
-SHA256(this_report, LF-normalized) is recorded as the Content Hash of GATE TRIBUNAL ledger #1162.
-
----
-
-_This verdict is binding. Implementation may proceed without modification._
+## Disposition
+PASS. The next phase is `/qor-implement` (Phase 1 red tests), once the owner has decided the gate's oversight value and the gate, ledger and index records are written.
