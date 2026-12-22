@@ -1,41 +1,30 @@
 {
   "phase": "audit",
   "session_id": "2026-12-22T0013-6a76de",
-  "ts": "2026-12-22T00:25:54Z",
+  "ts": "2026-12-22T00:48:32Z",
   "target": ".failsafe/governance/plans/plan-502-shadow-genome-ledger-ref.md",
   "verdict": "VETO",
   "risk_grade": "L2",
-  "report_path": ".failsafe/governance/evidence/issue-502/shadow/AUDIT-PLAN-iter1.md",
-  "target_content_hash": "1f0c8e77a5b50df5006cd083561bc538af0d5d324cd7532d4c48ac73084a93cc",
+  "report_path": ".failsafe/governance/evidence/issue-502/shadow/AUDIT-PLAN-iter2.md",
+  "target_content_hash": "387ae223e247fc49da110f81bee24ec4291f8f9b7213d7b9127d33106aafa85e",
   "findings_categories": [
     "specification-drift",
-    "test-failure",
     "coverage-gap"
   ],
   "violations": [
     {
-      "id": "V1",
+      "id": "G1",
       "category": "specification-drift",
-      "summary": "1.3.0 down recreates the soa_ledger FK and its INSERT fails with foreign keys on (no such table: main.soa_ledger); rollback limitation and rollback test false; D4 unattainable"
+      "summary": "LD8 claims to enumerate every archive path reachable from the activated extension but omits SentinelDaemon.auditFile (MANUAL_AUDIT, calls processSingleEvent directly) and its non-test callers commands.ts:290, FailSafeChatParticipant.ts:118, FailSafeServer.ts:73 (MCP), GenesisManager.ts:206, CheckpointReconciler.ts:118; conclusion (no persona-valid DID reachable) still holds because the payload carries only path and VerdictEngine assigns did:myth:system:watcher"
     },
     {
-      "id": "V1b",
-      "category": "test-failure",
-      "summary": "Phase 1 rollback test cannot pass after Phase 2; existing FX331 rollback-to-0.0.0 test masks the failed down"
-    },
-    {
-      "id": "V2",
+      "id": "G1b",
       "category": "coverage-gap",
-      "summary": "LedgerManager.appendEntry stub returns id 0 and VerdictEngine.ts:313 assigns it; LD3 refuses 0 as invalid so every archive is refused in ledger stub mode; producer not enumerated, untested"
-    },
-    {
-      "id": "V3",
-      "category": "specification-drift",
-      "summary": "LD4 turns a concurrent first initialization (stale pending, SQLITE_BUSY_SNAPSHOT or UNIQUE schema_version) into session-long initialization-error on a healthy file; undisclosed"
+      "summary": "LD8 grep list (validateClaim(, archiveFailedVerdict(, evaluateEvent() cannot find processSingleEvent callers; the evidence required by #1154 Q2 is incomplete"
     }
   ],
   "reviews_remediate_gate": null,
-  "reviewer": "independent fresh-context AI Judge (Option B); authored none of the reviewed work",
+  "reviewer": "independent fresh-context AI Judge (Option B); authored none of the reviewed work and did not audit iteration 1",
   "human_oversight_note": "override recorded under owner authorization 7 for this gate only (scope: audit and substantiation gates of the two #502 plans, where permitted by the frozen contract); independent AI adversarial Judge review; no human reviewed this gate; the verdict is the Judge's and is not changed by the override; not a standing policy",
   "owner_authorization": {
     "path": ".failsafe/governance/evidence/issue-502/shadow/OWNER-OVERRIDE-AUTHORIZATION-7.md",
@@ -47,6 +36,6 @@
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "override",
-    "ts": "2026-12-22T00:25:54Z"
+    "ts": "2026-12-22T00:48:32Z"
   }
 }

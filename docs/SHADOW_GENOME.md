@@ -5086,3 +5086,26 @@ The diagnosis and the forward migration held up under independent probes. Three 
 None by the Judge, who may not edit plans. Required: amend the plan for V1, V2 and V3, plus the Q2 evidence and notes N1-N3, then re-run /qor-audit as iteration 2.
 
 ---
+
+## Failure Entry #422
+
+**Date**: 2026-12-22T00:48:32Z
+**Verdict ID**: GATE TRIBUNAL plan-502-shadow-genome-ledger-ref iteration 2 VETO (session 2026-12-22T0013-6a76de; report .failsafe/governance/evidence/issue-502/shadow/AUDIT-PLAN-iter2.md; ledger Entry #1156, branch-local)
+**Failure Mode**: specification-drift and coverage-gap (an evidence enumeration claimed complete that missed the most reachable caller)
+
+### What Failed
+Iteration 2 closed V1, V2, V3 and N1-N3 of #1154, and the Judge's own probes confirmed each remedy. One ground remained:
+- G1: LD8 says it enumerates every archive path reachable from the activated extension. It traced callers of VerdictArbiter.evaluateEvent and stopped at SentinelDaemon.processSingleEvent, treating that method as fed only by the file-watcher queue. SentinelDaemon.auditFile calls processSingleEvent directly with a MANUAL_AUDIT event. It is reached from the Audit Current File command, the chat participant, the MCP server, GenesisManager and CheckpointReconciler. The conclusion still holds, because those events carry only a path and get did:myth:system:watcher, which the persona check refuses. The locked evidence is still false as written.
+
+### Why It Failed
+- The grep list named the entry points already known (validateClaim, archiveFailedVerdict, evaluateEvent). It did not walk every caller of every intermediate method on the chain.
+- A queue-fed private method was assumed to have no other caller.
+
+### Pattern to Avoid
+- When claiming a complete reachability enumeration, walk the call graph upward from the sink, and grep for each method's callers at every hop, private methods included.
+- Separate "no reachable path with property P" (the conclusion) from "these are all the reachable paths" (the evidence). State and verify both.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend LD8 and the iteration-history and Q2 text to enumerate SentinelDaemon.auditFile and its non-test callers, with citations; add processSingleEvent( or auditFile( to the grep list; map the activation test in Feature Inventory Touches (A1). Then re-run /qor-audit as iteration 3.
+
+---
