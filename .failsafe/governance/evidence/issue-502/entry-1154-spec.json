@@ -1,0 +1,16 @@
+{
+ "number": 1154,
+ "title": "GATE TRIBUNAL - plan-502-package-target-binding (iteration 1) VETO",
+ "fields": {
+  "Timestamp": "2026-12-22T00:27:38Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-22T0013-f1f9ba`",
+  "Risk Grade": "L3",
+  "Verdict": "VETO (razor-overage, specification-drift, coverage-gap)",
+  "Target": "`.failsafe/governance/plans/plan-502-package-target-binding.md` (iteration 1, sha256 c7869c3a0c5e2f1654631d4f976fda9b3212e2425cd49ea0835ef171908d591e)",
+  "Report": "`.failsafe/governance/evidence/issue-502/AUDIT-PLAN-iter1.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-22T0013-f1f9ba/audit-iter1.json` (singleton audit.json is identical; ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/issue-502/OWNER-OVERRIDE-AUTHORIZATION-7.md` sha256 41705dbd99c38ff5dde0ffb712b613d2bf91601b9f444a9a311a264f6ea93819; no human reviewed this gate)"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL (Option B; audit_risk_score option_b_required true, high-citation-surface) of #502 unit A plan iteration 1 on protected main 9c70ad92; the Judge authored none of the plan. Reproduced: the harness on Node 24.19.0 gives 6 tests, 1 pass, 5 red on the real driver and real createDefaults validator over blob-verified script copies (win32-arm64 admitted and checksummed as win32-x64, sha 06ae8c8a; alpine-x64 as linux-x64, sha 582da67e; dropped SQLite declaration exit 0; Property TargetPlatform ahead of Identity exit 0; stale namesake admitted). Verified: ten December preimage blobs at 9c70ad92; November preimages differ and that patch is obsolete (defaultValidateOne, no --require-runtime); every LD citation; vsce 3.9.2 package.js 1123 and publish.js 75; 14 real vsce VSIXs on this host (6.0.11 eight-target set, six #723 exports) carry one TargetPlatform in one Identity and keep better-sqlite3 in optionalDependencies; v6.0.13 assets not obtained. Manifest and checksum contracts byte-compatible; eight targets, source-only and --require-runtime unchanged. Grounds: V1 razor-overage, LD4 grows over-limit validate-vsix.cjs 304 to 307 lines and its over-40 main(); ARCHITECTURE_PLAN.md line 107 binds touched files and the owner's Option 2 interpretation forbids an increased violation, so the #463 PR-1 LD12 +3 precedent is not admissible and Q1 is blocking. V2 specification-drift, LD3 states no Identity cardinality rule, so a second Identity can bind a target that vsce publish and release-artifacts read as universal; no test. V3 coverage-gap, no real package-target.cjs output must pass the new path before seal (Q2 required). Rulings: Q3 acceptable; Q5 fail-closed prebuild requirement acceptable (test:node runs on ubuntu Node 22; the 13.0.3 tarball ships all eight prebuilds). Records: repro-red-output.txt holds 13 absolute local temp paths; normalise before push. human_oversight override per owner authorization 7 for this gate, recorded as AI review; it does not alter the VETO. Main moved to 0b33a832 (#749 glob, package.json and lockfile only); no finding changes. Shadow Genome Failure Entry #421 (branch-local). Next: Governor amends V1-V3, fresh-context /qor-audit iteration 2. Not implemented, pushed or merged."
+}

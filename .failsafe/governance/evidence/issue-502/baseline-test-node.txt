@@ -1,0 +1,7 @@
+test:node baseline at 9c70ad92 (worktree failsafe-502-pkg, Node 24.19.0, after npm ci and npm run compile, 2026-12-22):
+ℹ tests 1610
+ℹ pass 1595
+ℹ fail 3
+ℹ skipped 12
+The 3 failures are bundleDeps.test.cjs (no dist bundle: 'run npm run bundle first'); after npm run bundle: node --test src/test/scripts/bundleDeps.test.cjs -> tests 3, pass 3, fail 0.
+Raw log sha256: d91191ecb6ae1f39014123fd8150ed162de285e79d50d11d2bfb7de685e55704
