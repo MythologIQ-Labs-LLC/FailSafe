@@ -1,28 +1,20 @@
 {
   "phase": "audit",
   "session_id": "2026-12-22T0245-195c06",
-  "ts": "2026-12-22T03:10:33Z",
+  "ts": "2026-12-22T03:28:23Z",
   "target": ".failsafe/governance/plans/plan-695-ws-8-23-2-lockfile.md",
-  "verdict": "VETO",
+  "verdict": "PASS",
   "report_path": ".agent/staging/AUDIT_REPORT.md",
   "risk_grade": "L2",
-  "findings_categories": [
-    "coverage-gap"
-  ],
-  "violations": [
-    {
-      "id": "V1",
-      "category": "coverage-gap",
-      "location": "plan Phase 2 step 3, Unit Tests, P5, D4, Feature Inventory Touches (FX458)",
-      "description": "relevant Console/WebSocket test set incomplete: WebSocketDuplicateHost.test.ts, the FX458 WebSocketManager suite in IdeActivityTracker.test.ts and src/test/ui/websocket-origin.spec.ts are neither gated nor excluded with a reason"
-    }
-  ],
-  "target_content_hash": "4a95777c426091c2cb1c02be4f757ab44ecc4b081cb1d87a3e63a58f9411f49e",
+  "findings_categories": [],
+  "violations": [],
+  "target_content_hash": "fcbf2d848f38a9c01cef49b78196372d47892f1432f595d41e20c9a2e53edbf2",
   "reviews_remediate_gate": null,
-  "plan_iteration": 2,
+  "plan_iteration": 3,
+  "remediates": "GATE TRIBUNAL #1160 VETO V1 coverage-gap (closed)",
   "evidence_report": {
-    "path": ".failsafe/governance/evidence/issue-695-ws/AUDIT-PLAN-iter2.md",
-    "sha256": "416d1388dcf47a2fe986dacb97dc15ea4d489fa67c57fbe7e565cf2a150b609a"
+    "path": ".failsafe/governance/evidence/issue-695-ws/AUDIT-PLAN-iter3.md",
+    "sha256": "dbab8ee4b38e8b41e85715f4ae9ad36906fb6e1b853814ff27699696bd57f291"
   },
   "human_oversight_authorization": [
     {
@@ -34,15 +26,24 @@
       "sha256": "710221e3c8810dc32c06f8821287fdcf67e7960ba8bb1253d01fe09f0be95437"
     }
   ],
+  "dependency_admission_authorization": {
+    "path": ".failsafe/governance/evidence/issue-695-ws/OWNER-AUTHORIZATION-10.md",
+    "sha256": "09c8ffa7fc7f2ba13fb4badce8c93be663f857414d61e372308b574d14c8f698",
+    "scope": "ws@8.23.4 seven-day cooling exception only"
+  },
+  "observed_tests": {
+    "mocha_ten_suites": "85 passing, 0 failing",
+    "playwright_two_specs": "19 passed (chromium_headless_shell-1208, preinstalled)"
+  },
   "auditor": "fresh-context independent AI Judge (qor-judge); authored none of the reviewed work; no human reviewed this audit",
-  "human_oversight_note": "override authorized by the repository owner under owner authorization 8 (sha256 0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855), extended by owner authorization 9 section 1 (sha256 710221e3c8810dc32c06f8821287fdcf67e7960ba8bb1253d01fe09f0be95437) to the combined bounded ws and minimatch update's independent audit and seal gates; no human reviewed this gate; the verdict is the independent AI Judge's VETO and is not changed by the override; it authorizes nothing beyond this gate (no merge, push, publication, tag or version change) and is not a standing policy",
-  "source_revision": "23cb7bae46ef28bd7f19d1963c0fba1909505c46",
+  "human_oversight_note": "override authorized by the repository owner under owner authorization 8 (sha256 0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855), extended by owner authorization 9 section 1 (sha256 710221e3c8810dc32c06f8821287fdcf67e7960ba8bb1253d01fe09f0be95437) to the combined bounded ws and minimatch update's independent audit and seal gates; no human reviewed this gate; the verdict is the independent AI Judge's PASS and is not changed by the override; it authorizes nothing beyond this gate (no merge, push, publication, tag or version change) and is not a standing policy",
+  "source_revision": "167d135fa6afd33a4ddf4ec13f20fb838d0b59bc",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "override",
-    "ts": "2026-12-22T03:10:33Z"
+    "ts": "2026-12-22T03:28:23Z"
   }
 }
