@@ -55,7 +55,7 @@ High-risk changes touching security-sensitive areas.
 
 **Governance**:
 - Formal verification required
-- Human (Overseer) approval required
+- Human (Overseer) approval required; FailSafe queues it and does not hold back a file saved in the editor
 - Full audit trail with SLA enforcement
 - Time-limited approval queue (default: 120s first response SLA)
 

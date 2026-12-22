@@ -8,7 +8,7 @@ FailSafe implements multiple security layers to protect governance integrity, pr
 |--------|-----------|
 | LLM bypassing governance rules | Deterministic TypeScript enforcement (not prompt-based) |
 | Governance ledger tampering | Merkle hash chain + Ed25519 signatures |
-| Secret exposure | Pattern detection + blocking |
+| Secret exposure | Pattern detection after the file changes; reported, not blocked |
 | XSS in webview | HTML escaping on all interpolated values |
 | SSRF via API | Local-only connections + IPv6 SSRF coverage |
 | Command injection | List-form `spawn()` with no shell strings |

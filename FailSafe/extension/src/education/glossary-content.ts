@@ -45,17 +45,21 @@ export const GLOSSARY_LESSONS_A: Lesson[] = [
     levels: ["beginner", "intermediate", "advanced"],
     body: {
       beginner:
-        "The governance interceptor is the checkpoint an AI action passes " +
-        "through before it happens. It looks at what the agent wants to do, " +
-        "applies your rules, and decides whether to allow, warn, or stop it.",
+        "The governance interceptor is a checkpoint for actions that go through " +
+        "FailSafe. It looks at what is about to happen, applies your rules, " +
+        "and decides whether to allow, warn, or stop it. An agent that writes " +
+        "files on its own does not pass it. " +
+        "Editor saves are observed, not prevented by FailSafe.",
       intermediate:
-        "The interceptor sits in the path between an agent's intent and its " +
-        "effect. It evaluates each action against policy, then permits, " +
-        "flags, or blocks — turning governance from after-the-fact review " +
-        "into in-the-moment control.",
+        "For actions that go through FailSafe, the interceptor sits between " +
+        "intent and effect: it evaluates the action against policy, then " +
+        "permits, flags, or blocks it. Everything else is found and reviewed " +
+        "after the fact. " +
+        "Editor saves are observed, not prevented by FailSafe.",
       advanced:
-        "Interceptor = inline policy checkpoint on the intent->effect path. " +
-        "Allow / warn / block per action.",
+        "Interceptor = policy checkpoint for actions that go through FailSafe. " +
+        "Allow / warn / block per action. Other writes: after the fact. " +
+        "Editor saves are observed, not prevented by FailSafe.",
     },
   },
   {
@@ -68,17 +72,19 @@ export const GLOSSARY_LESSONS_A: Lesson[] = [
       beginner:
         "FailSafe sorts actions by how risky they are. L1 is low risk and " +
         "routine, L2 is moderate, and L3 is high risk — something that could " +
-        "do real damage. L3 actions need your explicit approval before they " +
-        "run, wherever FailSafe controls the action. " +
+        "do real damage. Findings that need a person, and some proposals, wait in " +
+        "a queue for your decision. " +
         "Editor saves are observed, not prevented by FailSafe.",
       intermediate:
         "Risk tiers grade each action so governance can be proportionate: " +
-        "L1/L2 typically proceed with a record, while L3 triggers an " +
-        "approval gate. Tiering keeps low-risk work fast and reserves human " +
-        "review for what actually matters.",
+        "L1/L2 typically proceed with a record, while findings that " +
+        "need a person are queued for a decision. Tiering keeps low-risk " +
+        "work fast and reserves human review for what actually matters. " +
+        "Editor saves are observed, not prevented by FailSafe.",
       advanced:
-        "L1 low / L2 moderate / L3 high. L3 = human approval gate. " +
-        "Proportionate governance by tier.",
+        "L1 low / L2 moderate / L3 high. L3 = queued for a human decision. " +
+        "Proportionate governance by tier. " +
+        "Editor saves are observed, not prevented by FailSafe.",
     },
   },
   {

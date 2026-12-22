@@ -188,10 +188,12 @@ suite("Education lessons registry (FX591)", () => {
     }
   });
 
-  test("#505 every level of the Enforcement Engine term, and the first level of the risk tiers, disclose the editor-save boundary", () => {
-    const texts = PROFICIENCY_LEVELS.map((level) => getLesson("glossary.enforcement-engine", level));
-    texts.push(getLesson("glossary.risk-tiers", "beginner"));
-    for (const text of texts) assert.match(String(text), /Editor saves are observed, not prevented by FailSafe\./);
+  test("#505 every level of the terms about blocking and approval discloses the editor-save boundary", () => {
+    for (const anchor of ["glossary.enforcement-engine", "glossary.risk-tiers", "glossary.governance-interceptor"]) {
+      for (const level of PROFICIENCY_LEVELS) {
+        assert.match(String(getLesson(anchor, level)), /Editor saves are observed, not prevented by FailSafe\./, `${anchor} ${level}`);
+      }
+    }
   });
 
   test("FX591 getLesson falls back when the requested level is absent", () => {
