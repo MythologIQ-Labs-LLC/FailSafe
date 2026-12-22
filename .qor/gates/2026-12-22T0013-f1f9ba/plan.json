@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-22T0013-f1f9ba",
-  "ts": "2026-12-22T00:13:30Z",
+  "ts": "2026-12-22T00:34:30Z",
   "plan_path": ".failsafe/governance/plans/plan-502-package-target-binding.md",
   "phases": [
     "Red regression tests",
@@ -9,8 +9,6 @@
     "Records"
   ],
   "open_questions": [
-    "Q1 Razor on an oversize touched file (disclosed, non-blocking)",
-    "Q2 Live packaging evidence (disclosed, non-blocking)",
     "Q3 Earlier valid targets after a failure (disclosed, non-blocking)",
     "Q4 Ledger numbering (disclosed, non-blocking)",
     "Q5 Coordination with #592 (disclosed, non-blocking)"
@@ -24,9 +22,10 @@
       "the regression tests run the real driver and the real validator as byte-identical copies of the extension's `scripts/` tree in a temporary extension root, because the committed `runtime-lock.json` pins real runtimes that this host cannot build for every target",
       "fixture archives carry the real source `package.json`, `README.md`, `CHANGELOG.md` and icons and the real better-sqlite3 13.0.3 prebuilds from `node_modules` (so `npm ci` is a precondition and a missing prebuild fails the suite, never skips it), but the embedded runtime in them is a consistent fixture written by the real `createManifest` and `createSbom`, not a built CPython",
       "native binaries are read, never loaded",
-      "the vsixmanifest check is a textual rule over the archive's `extension.vsixmanifest` (exactly one `TargetPlatform` attribute, inside the one `<Identity>` element), not a full XML parser",
+      "the vsixmanifest check is a textual rule over the archive's `extension.vsixmanifest` (exactly one `<Identity>` element; no `TargetPlatform` outside it), not a full XML parser",
       "earlier targets' valid VSIX files from a run that later fails stay in the output directory without any manifest (Q3)",
-      "live eight-target packaging and installed-host SQLite persistence are not run by this unit (Q2)"
+      "live packaging is limited to the two Windows targets this host can build (LD8)",
+      "eight-target packaging and installed-host SQLite persistence are not run by this unit"
     ],
     "non_goals": [
       "closing #502 (its platform-acceptance matrix stays open)",
@@ -35,7 +34,7 @@
       "`release-artifacts.cjs` (it already compares each file's `<Identity>` `TargetPlatform` with its slot)",
       "`validate-runtime.cjs` and `native-targets.cjs` (unchanged; LD5)",
       "full source-to-package manifest parity beyond the SQLite declaration",
-      "refactoring `validate-vsix.cjs` below 250 lines (Q1)",
+      "refactoring `validate-vsix.cjs` below 250 lines (LD4 shrinks it and its `main`; neither reaches compliance, and neither is worsened)",
       "applying the November 2026 unified patch unchanged",
       "any version bump, tag, CHANGELOG stamp, release or publication"
     ],
@@ -72,18 +71,24 @@
     "`npm --prefix FailSafe/extension run test:runner-coverage` - every new test file has a runner",
     "`npm --prefix FailSafe/extension run lint` - lint",
     "`node FailSafe/extension/scripts/validate-vsix.cjs --source-only` - source-only validation unchanged",
+    "`node .failsafe/governance/evidence/issue-502/razor-measure.cjs FailSafe/extension/scripts/validate-vsix.cjs FailSafe/extension/scripts/package-all-targets.cjs FailSafe/extension/scripts/vsix-target-binding.cjs` - LD7 Razor numbers",
+    "`node FailSafe/extension/scripts/package-target.cjs win32-x64 --with-runtime --out <live>/failsafe-win32-x64.vsix` - LD8 live package, x64 (without `--with-runtime` only if the runtime does not build here, reason recorded)",
+    "`node FailSafe/extension/scripts/package-target.cjs win32-arm64 --with-runtime --out <live>/failsafe-win32-arm64.vsix` - LD8 live package, arm64",
+    "`node FailSafe/extension/scripts/validate-vsix.cjs <live>/failsafe-win32-x64.vsix --require-runtime --expected-target win32-x64` - LD8 exit 0; with `--expected-target win32-arm64`, exit 1 `VSIX target mismatch` (and the arm64 file the other way round)",
+    "`node .failsafe/governance/evidence/issue-502/live-swap.cjs <live>/failsafe-win32-x64.vsix <live>/failsafe-win32-arm64.vsix` - LD8 real driver refuses the exchanged pair",
     "`qor-logic governance-health --profile skill-entry` - governance artifacts healthy"
   ],
-  "iteration": 1,
-  "source_revision": "9c70ad9281997b853aa7f2d074ee887a7f0f8b53",
-  "plan_sha256": "c7869c3a0c5e2f1654631d4f976fda9b3212e2425cd49ea0835ef171908d591e",
+  "iteration": 2,
+  "source_revision": "e41f7ca36685c57a4796962d6a6b2d20b4989189",
+  "plan_sha256": "c9968365c6784f68d284dac35be791a7cb1cec3c5e60f7c4981b8e73bd3ff92d",
   "provenance_note": "fresh cycle on main 9c70ad92; the November 2026 unified patch (comment 7183675282) is not applied; December comments 7421085927/7421602603 are design input only",
+  "supersedes_plan_sha256": "c7869c3a0c5e2f1654631d4f976fda9b3212e2425cd49ea0835ef171908d591e",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-22T00:13:30Z"
+    "ts": "2026-12-22T00:34:30Z"
   }
 }
