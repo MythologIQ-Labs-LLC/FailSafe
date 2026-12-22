@@ -881,7 +881,7 @@
     "d3": "^7.8.5",
     "express": "^5.2.1",
     "express-rate-limit": "^8.2.1",
-    "glob": "^14.0.2",
+    "glob": "^14.0.6",
     "js-yaml": "^4.3.2",
     "proper-lockfile": "^4.1.2",
     "ws": "^8.21.0",
