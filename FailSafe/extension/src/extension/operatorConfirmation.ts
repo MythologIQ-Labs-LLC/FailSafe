@@ -740,7 +740,7 @@ export function intentDecisionRequest(
     "",
     facts.verdict === "PASS"
       ? "Approved for implementation: governed writes inside this scope are allowed until the intent changes or is sealed."
-      : "A VETO blocks governed writes under this intent until a later approval.",
+      : "A VETO denies governed writes under this intent until a later approval. Editor saves are observed, not prevented by FailSafe.",
     "No audit evidence is bound to this intent; your confirmation is the approval.",
     "This proves a person approved a VS Code dialog; it does not identify who.",
     `Note (${how}): ${facts.note ? sanitizeDialogText(facts.note, REASON_LIMIT) : "(none)"}`,

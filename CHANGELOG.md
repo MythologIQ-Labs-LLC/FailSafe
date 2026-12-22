@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- The status bar, FailSafe menu, `@failsafe /intent` and `/status`, mode picker, mode settings card, VETO dialog, governance lessons, README and wiki no longer say that Enforce mode blocks editor saves. Editor saves are observed, not prevented by FailSafe (#505).
+
 ## [6.0.13] - 2026-11-13
 
 ### Added

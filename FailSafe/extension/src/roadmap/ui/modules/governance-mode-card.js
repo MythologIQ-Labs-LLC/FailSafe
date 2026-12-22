@@ -63,6 +63,7 @@ export function renderGovernanceModeCard(hub) {
       <div style="${LBL};margin-bottom:8px">Governance Mode</div>
       <div style="font-size:0.9rem;margin-bottom:10px">Mode: <strong data-governance-current>${label}</strong>${tag}</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">${buttons}</div>
+      <p data-editor-save-boundary style="font-size:0.85rem;margin:10px 0 0">Editor saves are observed, not prevented by FailSafe. Policy gates apply only on supported paths.</p>
       ${lesson}
     </div>`;
 }
