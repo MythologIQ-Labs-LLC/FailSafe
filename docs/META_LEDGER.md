@@ -40550,3 +40550,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Format-only reissue of the iteration-1 GATE TRIBUNAL report recorded in #1154. The original's Target line puts a comma straight after the closing backtick, and frozen qor-logic 0.176.1 verdict_dialect.TARGET_RE allows only whitespace or end of line there, so verdict_reconcile reported report-unreadable at /qor-implement. The reissue AUDIT-PLAN-iter1-r1.md differs from AUDIT-PLAN-iter1.md in two lines only: the Target line, rewritten to parse with the same path, plan iteration and plan sha256, and an added Reissue line naming the original sha. The verdict (PASS L2), findings, reproduction results and audit date are unchanged, and no new review was performed. The original report, audit-iter1.json and #1154 are kept byte-identical. verdict_reconcile on the reissue against audit-iter2.json with --plan-digest 8b54fe92: 0 findings, rc 0; on the original: report-unreadable, rc 1. The frozen gate writer cannot retarget an existing iteration, so the reissue gate is audit-iter2.json, not audit-iter1-r1.json. Human oversight: override recorded under owner authorization 8 for this item's audit and seal gates only; this is the same authorized gate reissued for format; no human reviewed it; the verdict is the independent AI Judge's and authorizes nothing beyond this gate. Next: /qor-implement. No push, merge, release or tag.
 
 ---
+
+### Entry #1156: IMPLEMENT - plan-minimatch-11-0-10-lockfile (iteration 1); not sealed
+
+**Timestamp**: 2026-12-22T01:59:00Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-22T0127-bae2c3`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-minimatch-11-0-10-lockfile.md` (iteration 1, sha256 8b54fe920ae84678cda62aa251e363ee040444bff273a8e6bd1f996a7a4bdeae), audited PASS #1154, reissued #1155
+**Report**: `.failsafe/governance/evidence/minimatch-11.0.10/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0127-bae2c3/implement-iter1.json` (singleton implement.json is identical; ai_provenance implement / claude / human_oversight absent; no human reviewed it)
+
+**Content Hash**: `7071a80b98851a1afa83d2b8084cd28cd277b4f66bb82199935640eb13034a65`
+**Previous Hash**: `06d209238dcfd4ba7e8a23425cedeb41f9aa5371573c210980b4a30aac8f018a`
+**Chain Hash (Merkle seal)**: `0aa3ea5aaeb13b52dcea8ee5d4618ff0067dd8e4e0b87a69f1d2e7621e21538c`
+
+**Decision**: IMPLEMENT for the minimatch 11.0.10 lockfile update after GATE TRIBUNAL PASS #1154 and its format-only reissue #1155. verdict_reconcile 0 findings; intent lock captured at dc37cc28 (plan path passed explicitly; current_phase_plan_path refuses a non-phase branch). Phase 1: origin/main still d06c666b; merge commit 8a883710, no rebase, lock blob c082614e. Phase 2: setmm.cjs gives lock blob c3deba54 (LF sha256 b2a3356d); npm install --package-lock-only leaves it byte-identical; lockdiff from main: one entry, node_modules/minimatch 11.0.5 -> 11.0.10 in version, resolved and integrity; package.json blob 58dbcd37 unchanged, no overrides; commit 63f345e2. Phase 3 on Node v24.19.0 / npm 11.17.0: npm ci rc 0, lock unchanged, glob 14.0.6 -> minimatch 11.0.10, dev copies unchanged; compile rc 0; lint 0 errors 148 warnings; dependencyFloor 7/7; test:node 1610 tests, 1598 pass, 0 fail, 12 skipped (POSIX and symlink rows). npm test (extension host) NOT RUN: VS Code refused to launch with 'Code is currently being updated' while a CodeSetup installer held the update mutex; no host result is claimed. npm audit full 22 (9 high, 13 moderate) -> 22 (8 high, 14 moderate), minimatch record now 4 dev nodes via GHSA-c859 and GHSA-g3hv; --omit=dev 2 -> 1 (ws); every other record unchanged; no GHSA-cf2h, GHSA-hqmv or GHSA-3924. Host VSIX validates; no minimatch entry; all 143 dist files, including main.js 2908666c and acp-proxy.js af22740b, are byte-equal to a bundle built from main d06c666b. The shipped extension is not remediated: glob 14.0.6 inlines minimatch 11.0.5 (Q1, owner decision). Branch name still says 11.0.8 (not renamed). Not sealed, pushed or merged.
+
+---
