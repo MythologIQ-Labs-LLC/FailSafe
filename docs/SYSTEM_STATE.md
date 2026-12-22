@@ -13,6 +13,13 @@
 
 ---
 
+## 2026-12-22 - PR #748 IMPLEMENT record for the merge of main ca910543 (#1177; branch-local, not pushed)
+
+- IMPLEMENT #1177 records merge commit 438b1c66 (main ca910543, owner authorization 12) as a further UNPLANNED deviation from the plan's non_goals. Conflicts were governance records only; the non-governance diff against main is still Dependabot's ten pin lines (sha256 45161557) and `FailSafe/` equals main. Evidence: `.failsafe/governance/evidence/issue-748/IMPLEMENTATION-merge-ca910543.md`.
+- actionlint 1.7.12 clean on all 11 workflows. After `npm run compile`, test:node (Node v24.19.0, npm 11.17.0): 1627 tests, 1615 pass, 0 fail, 12 skipped; safeGitTimeout T9 (d) (known load-timing flake) passed in the full run. npm test not run. Open: independent re-seal pinned to main ca910543, exact-head CI, owner merge GO.
+
+---
+
 ## 2026-12-22 - PR #748 merge of main ca910543 and ledger re-chain round 2 (branch-local, not pushed)
 
 - origin/main ca910543 (#754, #502 unit B, ledger #1161-#1170, Shadow Genome #423-#424) merged with `git merge --no-ff`; no rebase. This lane's #1161-#1166 re-appended as #1171-#1176 (+10; header and Previous/Chain Hash only), head chain fe66edcd. Evidence: `.failsafe/governance/evidence/issue-748/LEDGER-RECHAIN-R2.md`.
