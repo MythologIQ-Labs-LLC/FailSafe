@@ -1,0 +1,200 @@
+#502 unit A implement: LD8 live packaging on this Windows host (Node 24.19.0, npm 11.17.0, Windows 11, 2026-12-22, head 5e5f20fd).
+<live> is an absolute scratch directory outside the repository; <tmp> the user temporary directory. The VSIX files are not committed.
+
+=== Step 1a
+$ node FailSafe/extension/scripts/package-target.cjs win32-x64 --with-runtime --out <live>/failsafe-win32-x64.vsix
+[PASS] Embedded runtime win32-x64: manifest dda0dcc4577afed6b75f08c23b17047bfe2b98626d8182d1b9d3c9378eef7cad, 22.7 MB
+Executing prepublish script 'npm run vscode:prepublish'...
+
+> mythologiq-failsafe@6.0.13 vscode:prepublish
+> npm run build:package
+
+
+> mythologiq-failsafe@6.0.13 build:package
+> npm run compile && npm run bundle && npm run package:voice-pack
+
+
+> mythologiq-failsafe@6.0.13 compile
+> tsc -p ./ && node ./scripts/copy-ui-js.cjs
+
+copy-ui-js: mirrored 130 .js file(s) src/ → out/
+copy-ui-js: emitted browser-ESM education/lessons.js → out/education-browser/
+copy-ui-js: emitted browser-ESM education/lessonTriggers.js → out/education-browser/
+
+> mythologiq-failsafe@6.0.13 bundle
+> node ./scripts/bundle.cjs
+
+
+  dist\extension\main.js  5.7mb
+
+Done in 441ms
+bundle: owner-approved Voice Pack publisher pin unavailable; installs fail closed
+  Sanitized bundle: replaced new Function patterns for socket.dev compliance
+bundle: emitted browser-ESM education/lessons.js → dist/education-browser/
+bundle: emitted browser-ESM education/lessonTriggers.js → dist/education-browser/
+
+  dist\acp-proxy.js  1.2mb
+
+Done in 130ms
+bundle: emitted self-contained ACP enforce-proxy → dist/acp-proxy.js
+  Bundled 0 skill(s), skipped 0, 0 error(s)
+
+> mythologiq-failsafe@6.0.13 package:voice-pack
+> node ./scripts/package-voice-pack.cjs
+
+[package-voice-pack] wrote <repo>\FailSafe\extension\dist\failsafe-voice-pack-6.0.13.tar.gz
+[package-voice-pack] files: 6
+ WARNING  This extension consists of 1525 files, out of which 151 are JavaScript files. For performance reasons, you should bundle your extension: https://aka.ms/vscode-bundle-extension. You should also exclude unnecessary files by adding them to your .vscodeignore: https://aka.ms/vscode-vscodeignore.
+
+ INFO  Files included in the VSIX:
+failsafe-win32-x64.vsix
++- [Content_Types].xml 
++- extension.vsixmanifest 
++- extension/
+   +- .socket.yml [0.19 KB]
+   +- FailSafe Banner.png [393.01 KB]
+   +- LICENSE.txt [11.25 KB]
+   +- THIRD_PARTY_NOTICES.md [3.28 KB]
+   +- changelog.md [207.92 KB]
+   +- icon.png [16.07 KB]
+   +- package.json [42.93 KB]
+   +- readme.md [51.23 KB]
+   +- socket.yml [0.19 KB]
+   +- assets/ (2 files) [832.47 KB]
+   +- dist/ (143 files) [9.44 MB]
+   +- docs/ (3 files) [23.56 KB]
+   +- media/ (10 files) [2.81 MB]
+   +- node_modules/ (26 files) [1.93 MB]
+   +- runtime/ (1330 files) [21.91 MB]
+
+=> Run vsce ls --tree to see all included files.
+
+ DONE  Packaged: <live>/failsafe-win32-x64.vsix (1525 files, 15.52 MB)
+(node:37376) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+exit=0
+
+=== Step 1b
+$ node FailSafe/extension/scripts/package-target.cjs win32-arm64 --with-runtime --out <live>/failsafe-win32-arm64.vsix
+[PASS] Embedded runtime win32-arm64: manifest 98ecea0e42a89cf5c0a4db55a79d9ad80287105329e48a2fed788d09caee458e, 22.8 MB
+Executing prepublish script 'npm run vscode:prepublish'...
+
+> mythologiq-failsafe@6.0.13 vscode:prepublish
+> npm run build:package
+
+
+> mythologiq-failsafe@6.0.13 build:package
+> npm run compile && npm run bundle && npm run package:voice-pack
+
+
+> mythologiq-failsafe@6.0.13 compile
+> tsc -p ./ && node ./scripts/copy-ui-js.cjs
+
+copy-ui-js: mirrored 130 .js file(s) src/ → out/
+copy-ui-js: emitted browser-ESM education/lessons.js → out/education-browser/
+copy-ui-js: emitted browser-ESM education/lessonTriggers.js → out/education-browser/
+
+> mythologiq-failsafe@6.0.13 bundle
+> node ./scripts/bundle.cjs
+
+
+  dist\extension\main.js  5.7mb
+
+Done in 694ms
+bundle: owner-approved Voice Pack publisher pin unavailable; installs fail closed
+  Sanitized bundle: replaced new Function patterns for socket.dev compliance
+bundle: emitted browser-ESM education/lessons.js → dist/education-browser/
+bundle: emitted browser-ESM education/lessonTriggers.js → dist/education-browser/
+
+  dist\acp-proxy.js  1.2mb
+
+Done in 141ms
+bundle: emitted self-contained ACP enforce-proxy → dist/acp-proxy.js
+  Bundled 0 skill(s), skipped 0, 0 error(s)
+
+> mythologiq-failsafe@6.0.13 package:voice-pack
+> node ./scripts/package-voice-pack.cjs
+
+[package-voice-pack] wrote <repo>\FailSafe\extension\dist\failsafe-voice-pack-6.0.13.tar.gz
+[package-voice-pack] files: 6
+ WARNING  This extension consists of 1517 files, out of which 151 are JavaScript files. For performance reasons, you should bundle your extension: https://aka.ms/vscode-bundle-extension. You should also exclude unnecessary files by adding them to your .vscodeignore: https://aka.ms/vscode-vscodeignore.
+
+ INFO  Files included in the VSIX:
+failsafe-win32-arm64.vsix
++- [Content_Types].xml 
++- extension.vsixmanifest 
++- extension/
+   +- .socket.yml [0.19 KB]
+   +- FailSafe Banner.png [393.01 KB]
+   +- LICENSE.txt [11.25 KB]
+   +- THIRD_PARTY_NOTICES.md [3.28 KB]
+   +- changelog.md [207.92 KB]
+   +- icon.png [16.07 KB]
+   +- package.json [42.93 KB]
+   +- readme.md [51.23 KB]
+   +- socket.yml [0.19 KB]
+   +- assets/ (2 files) [832.47 KB]
+   +- dist/ (143 files) [9.44 MB]
+   +- docs/ (3 files) [23.56 KB]
+   +- media/ (10 files) [2.81 MB]
+   +- node_modules/ (26 files) [1.84 MB]
+   +- runtime/ (1322 files) [22.01 MB]
+
+=> Run vsce ls --tree to see all included files.
+
+ DONE  Packaged: <live>/failsafe-win32-arm64.vsix (1517 files, 15.24 MB)
+(node:32184) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+exit=0
+
+=== Live package digests
+d6dae1d20b0582bce22e3125ad0779a9f719c25d88629147b476bee615bcc964 *failsafe-win32-x64.vsix
+855b4743ef5a53a49c5cdaa8141d9b390bb819d8749c3b347b477d0d54d85232 *failsafe-win32-arm64.vsix
+sizes: failsafe-win32-x64.vsix 16274535 bytes; failsafe-win32-arm64.vsix 15976905 bytes
+
+=== Package contents (embedded runtime manifest digest from defaultReadRuntimeManifest; <Identity> from extension.vsixmanifest)
+win32-x64 runtime MANIFEST.json sha256 dda0dcc4577afed6b75f08c23b17047bfe2b98626d8182d1b9d3c9378eef7cad files 1329 | Identity TargetPlatform win32-x64 | TargetPlatform count 1 | native addon extension/node_modules/better-sqlite3/prebuilds/win32-x64.node (1989632 bytes)
+win32-arm64 runtime MANIFEST.json sha256 98ecea0e42a89cf5c0a4db55a79d9ad80287105329e48a2fed788d09caee458e files 1321 | Identity TargetPlatform win32-arm64 | TargetPlatform count 1 | native addon extension/node_modules/better-sqlite3/prebuilds/win32-arm64.node (1903104 bytes)
+Both runtime manifest digests equal their runtime-lock.json pins (runtime-build-probe-output.txt).
+
+=== Step 2 (each command followed by its exit code)
+### validate-vsix.cjs <live>/failsafe-win32-x64.vsix --require-runtime --expected-target win32-x64
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <live>\failsafe-win32-x64.vsix
+exit=0
+### validate-vsix.cjs <live>/failsafe-win32-x64.vsix --require-runtime --expected-target win32-arm64
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[FAIL] VSIX target mismatch: requested win32-arm64, archive declares win32-x64
+exit=1
+### validate-vsix.cjs <live>/failsafe-win32-arm64.vsix --require-runtime --expected-target win32-x64
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[FAIL] VSIX target mismatch: requested win32-x64, archive declares win32-arm64
+exit=1
+### validate-vsix.cjs <live>/failsafe-win32-arm64.vsix --require-runtime --expected-target win32-arm64
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <live>\failsafe-win32-arm64.vsix
+exit=0
+
+=== Step 3
+$ node .failsafe/governance/evidence/issue-502/live-swap.cjs <live>/failsafe-win32-x64.vsix <live>/failsafe-win32-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[FAIL] VSIX target mismatch: requested win32-x64, archive declares win32-arm64
+[exchanged] error: validation failed for win32-x64
+[exchanged] manifests: none; files left: none
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-live-own-slots-Subs4A\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-live-own-slots-Subs4A\mythologiq-failsafe-6.0.13-win32-arm64.vsix
+[own-slots] error: produced targets [win32-arm64,win32-x64] differ from NATIVE_TARGETS [alpine-arm64,alpine-x64,darwin-arm64,darwin-x64,linux-arm64,linux-x64,win32-arm64,win32-x64]
+[own-slots] manifests: none; files left: mythologiq-failsafe-6.0.13-win32-arm64.vsix, mythologiq-failsafe-6.0.13-win32-x64.vsix
+[exchanged] PASS: refused naming win32-x64, no manifest, no win32-x64 file
+[own-slots] PASS: both validated, stopped at the eight-target set check, no manifest
+exit=0

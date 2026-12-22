@@ -1,0 +1,213 @@
+#502 unit A implement: head results (Node 24.19.0, Windows 11, 2026-12-22).
+Local paths redacted: <repo> this worktree, <tmp> the user temporary directory.
+
+=== 1. Phase 1 suites at the Phase 2 head 5e5f20fd, after npm ci
+$ node --test FailSafe/extension/src/test/scripts/packageTargetBinding.test.cjs FailSafe/extension/src/test/scripts/validateVsixTargetBinding.test.cjs
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-sxZ7mJ\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-sxZ7mJ\dist-vsix\mythologiq-failsafe-6.0.13-win32-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-sxZ7mJ\dist-vsix\mythologiq-failsafe-6.0.13-linux-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-sxZ7mJ\dist-vsix\mythologiq-failsafe-6.0.13-linux-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-sxZ7mJ\dist-vsix\mythologiq-failsafe-6.0.13-alpine-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-sxZ7mJ\dist-vsix\mythologiq-failsafe-6.0.13-alpine-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-sxZ7mJ\dist-vsix\mythologiq-failsafe-6.0.13-darwin-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-sxZ7mJ\dist-vsix\mythologiq-failsafe-6.0.13-darwin-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[FAIL] VSIX target mismatch: requested win32-x64, archive declares win32-arm64
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-x3HDNf\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-x3HDNf\dist-vsix\mythologiq-failsafe-6.0.13-win32-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[FAIL] VSIX target mismatch: requested linux-x64, archive declares alpine-x64
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-K6IJiP\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-K6IJiP\dist-vsix\mythologiq-failsafe-6.0.13-win32-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-K6IJiP\dist-vsix\mythologiq-failsafe-6.0.13-linux-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-K6IJiP\dist-vsix\mythologiq-failsafe-6.0.13-linux-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-K6IJiP\dist-vsix\mythologiq-failsafe-6.0.13-alpine-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-K6IJiP\dist-vsix\mythologiq-failsafe-6.0.13-alpine-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[FAIL] VSIX target mismatch: requested darwin-x64, archive declares darwin-arm64
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-dsOpKW\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-bind-dsOpKW\dist-vsix\mythologiq-failsafe-6.0.13-win32-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[FAIL] Embedded runtime (#463): embedded-runtime-target-mismatch:win32-arm64, embedded-runtime-manifest-lock-mismatch, embedded-runtime-binary-mismatch:python.exe:PE/arm64
+[WARN] could not remove <tmp>\fs-502-bind-7zh8dx\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix: Path is a directory: rm returned EISDIR (is a directory) <tmp>\fs-502-bind-7zh8dx\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[ok] B1 eight matching archives pass and each manifest row names its own bytes (2167.4121ms)
+[ok] B2 the win32-arm64 archive delivered for win32-x64 is refused, with no manifest and no file (327.1987ms)
+[ok] B3 the alpine-x64 archive delivered for linux-x64 is refused, with no manifest and no file (829.6367ms)
+[ok] B4 the darwin-arm64 archive delivered for darwin-x64 is refused, with no manifest and no file (1972.4344ms)
+[ok] B5 a stale namesake and a packager that writes nothing for win32-x64 are refused (151.4783ms)
+[ok] B6 a packager that writes a partial file and throws leaves no file under the target's name (639.0407ms)
+[ok] B7 the default validator passes the requested target to validate-vsix.cjs (148.3305ms)
+[ok] B8 a win32-x64 archive carrying the win32-arm64 runtime is refused (1466.5409ms)
+[ok] B9 a failing cleanup delete never replaces the original refusal (174.4267ms)
+[ok] V1 each archive passes --expected-target for its own target and fails for the seven others (12585.6871ms)
+[ok] V2 a TargetPlatform outside <Identity>, or a second TargetPlatform, is refused with and without the flag (747.8205ms)
+[ok] V3 a package whose packaged package.json drops the source's better-sqlite3 is refused with and without the flag (467.3224ms)
+[ok] V4 malformed --expected-target arguments are refused (657.5552ms)
+[ok] V5 calls without the flag behave as before (671.8097ms)
+[ok] V6 a runtime-less archive is still refused under --require-runtime (385.6711ms)
+[ok] V7 a foreign native binary under the right name keeps the existing native message (1484.4405ms)
+[ok] V8 a second <Identity> element is refused with and without the flag (730.7658ms)
+[i] tests 17
+[i] suites 0
+[i] pass 17
+[i] fail 0
+[i] cancelled 0
+[i] skipped 0
+[i] todo 0
+[i] duration_ms 17827.3682
+
+=== 2. Edited harness (LD9) at 5e5f20fd (vsix-target-binding.cjs committed and blob-verified)
+$ node --test .failsafe/governance/evidence/issue-502/repro-502-target-binding.cjs
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-E93Nnd\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-E93Nnd\dist-vsix\mythologiq-failsafe-6.0.13-win32-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-E93Nnd\dist-vsix\mythologiq-failsafe-6.0.13-linux-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target linux-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-E93Nnd\dist-vsix\mythologiq-failsafe-6.0.13-linux-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-E93Nnd\dist-vsix\mythologiq-failsafe-6.0.13-alpine-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target alpine-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-E93Nnd\dist-vsix\mythologiq-failsafe-6.0.13-alpine-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-E93Nnd\dist-vsix\mythologiq-failsafe-6.0.13-darwin-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target darwin-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-E93Nnd\dist-vsix\mythologiq-failsafe-6.0.13-darwin-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[FAIL] VSIX target mismatch: requested win32-x64, archive declares win32-arm64
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-z4iDTB\dist-vsix\mythologiq-failsafe-6.0.13-win32-x64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-arm64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <tmp>\fs-502-repro-z4iDTB\dist-vsix\mythologiq-failsafe-6.0.13-win32-arm64.vsix
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[FAIL] VSIX target mismatch: requested linux-x64, archive declares alpine-x64
+[ok] control: eight matching fixture archives pass the real default validator (3854.6079ms)
+[ok] RED: the driver must refuse a win32-arm64 archive packaged as win32-x64 (765.404ms)
+[i] targets.json exists after run: false
+[i] SHA256SUMS.txt exists after run: false
+[ok] RED: the driver must refuse a alpine-x64 archive packaged as linux-x64 (2395.7685ms)
+[i] targets.json exists after run: false
+[i] SHA256SUMS.txt exists after run: false
+[ok] RED: the validator must refuse a package whose packaged package.json drops the source's better-sqlite3 (811.6443ms)
+[i] validate-vsix exit 1: [PASS] Source release metadata validated: v6.0.13 (2026-11-13) | [FAIL] packaged package.json drops the source's better-sqlite3 declaration
+[ok] RED: the validator must refuse a manifest whose first TargetPlatform is not the Identity's (810.1928ms)
+[i] validate-vsix exit 1: [FAIL] extension.vsixmanifest has a TargetPlatform outside its <Identity> element, or more than one
+[ok] RED: the driver must not admit a stale namesake left by an earlier run (682.8507ms)
+[i] targets.json exists after run: false
+[i] SHA256SUMS.txt exists after run: false
+[i] tests 6
+[i] suites 0
+[i] pass 6
+[i] fail 0
+[i] cancelled 0
+[i] skipped 0
+[i] todo 0
+[i] duration_ms 9408.0629
+
+=== 3. LD7 re-measurement at 5e5f20fd
+$ node .failsafe/governance/evidence/issue-502/razor-measure.cjs FailSafe/extension/scripts/validate-vsix.cjs FailSafe/extension/scripts/package-all-targets.cjs FailSafe/extension/scripts/vsix-target-binding.cjs
+FailSafe/extension/scripts/validate-vsix.cjs: 297 physical lines
+  fail: lines 10-13 (span 4, effective 4, nesting~0)
+  runCommand: lines 15-21 (span 7, effective 7, nesting~1)
+  canRun: lines 23-26 (span 4, effective 4, nesting~0)
+  resolveVsixPath: lines 28-66 (span 39, effective 33, nesting~3)
+  assertIncludes: lines 68-72 (span 5, effective 5, nesting~1)
+  releaseMarkerMatches: lines 79-95 (span 17, effective 17, nesting~2)
+  requireReleaseMarker: lines 96-100 (span 5, effective 5, nesting~1)
+  resolveArchiveEntry: lines 105-108 (span 4, effective 4, nesting~0)
+  readJson: lines 110-116 (span 7, effective 7, nesting~1)
+  extractLatestRelease: lines 118-124 (span 7, effective 7, nesting~1)
+  runCommandBuffer: lines 127-133 (span 7, effective 7, nesting~1)
+  createArchiveReader: lines 135-149 (span 15, effective 14, nesting~1)
+  main: lines 151-277 (span 127, effective 103, nesting~1)
+  assertVsixUnderCeiling: lines 284-291 (span 8, effective 8, nesting~1)
+FailSafe/extension/scripts/package-all-targets.cjs: 133 physical lines
+  vsixName: lines 29-31 (span 3, effective 3, nesting~0)
+  runNode: lines 33-36 (span 4, effective 4, nesting~0)
+  defaultReadRuntimeManifest: lines 39-48 (span 10, effective 10, nesting~1)
+  createDefaults: lines 51-57 (span 7, effective 7, nesting~0)
+  produceTarget: lines 63-72 (span 10, effective 10, nesting~2)
+  runtimeRecord: lines 74-79 (span 6, effective 6, nesting~1)
+  packageAllTargets: lines 88-114 (span 27, effective 26, nesting~2)
+  main: lines 116-129 (span 14, effective 14, nesting~2)
+FailSafe/extension/scripts/vsix-target-binding.cjs: 65 physical lines
+  parseValidateArgs: lines 21-37 (span 17, effective 17, nesting~1)
+  manifestTarget: lines 40-50 (span 11, effective 11, nesting~1)
+  checkPackagedTarget: lines 53-63 (span 11, effective 11, nesting~1)
