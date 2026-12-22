@@ -42,11 +42,8 @@ export function parseJsonContent(result: ToolCallResult): unknown {
 export function parseFeatureBriefs(result: ToolCallResult): BicameralFeatureBrief[] {
   const raw = parseJsonContent(result);
   if (!raw || typeof raw !== 'object') return [];
-  const features = (raw as { features?: unknown }).features;
-  if (!Array.isArray(features)) return [];
-  return features.filter((f): f is BicameralFeatureBrief => {
-    return !!f && typeof f === 'object'
-      && typeof (f as BicameralFeatureBrief).feature === 'string'
+  return objectsIn(raw as Record<string, unknown>, 'features').filter((f): f is BicameralFeatureBrief => {
+    return typeof (f as BicameralFeatureBrief).feature === 'string'
       && Array.isArray((f as BicameralFeatureBrief).decisions);
   });
 }
@@ -55,28 +52,28 @@ export function parsePreflightResult(result: ToolCallResult): BicameralPreflight
   const raw = parseJsonContent(result);
   const obj = (raw && typeof raw === 'object') ? raw as Record<string, unknown> : {};
   return {
-    priorDecisions: asDecisionArray(obj.prior_decisions),
-    drifted: asDriftArray(obj.drifted),
-    openQuestions: asDecisionArray(obj.open_questions),
+    priorDecisions: objectsIn(obj, 'prior_decisions') as BicameralDecision[],
+    drifted: objectsIn(obj, 'drifted') as BicameralDriftStatus[],
+    openQuestions: objectsIn(obj, 'open_questions') as BicameralDecision[],
   };
 }
 
 export function parseDriftStatuses(result: ToolCallResult): BicameralDriftStatus[] {
   const raw = parseJsonContent(result);
   if (!raw || typeof raw !== 'object') return [];
-  return asDriftArray((raw as { drift?: unknown }).drift);
+  return objectsIn(raw as Record<string, unknown>, 'drift') as BicameralDriftStatus[];
 }
 
-function asDecisionArray(v: unknown): BicameralDecision[] {
-  return Array.isArray(v)
-    ? v.filter((d) => !!d && typeof d === 'object') as BicameralDecision[]
-    : [];
-}
-
-function asDriftArray(v: unknown): BicameralDriftStatus[] {
-  return Array.isArray(v)
-    ? v.filter((d) => !!d && typeof d === 'object') as BicameralDriftStatus[]
-    : [];
+/**
+ * The objects in a list field. A missing field is an empty list. A field of any
+ * other type is refused: read as "nothing found", it would hide a prior
+ * decision or drift from the operator.
+ */
+function objectsIn(raw: Record<string, unknown>, field: string): object[] {
+  const value = raw[field];
+  if (value === undefined || value === null) return [];
+  if (!Array.isArray(value)) throw new Error(`bicameral result field ${field} is not a list`);
+  return value.filter((d) => !!d && typeof d === 'object');
 }
 
 // ── Runtime guards for the 11 deferred tools ───────────────────────────────
