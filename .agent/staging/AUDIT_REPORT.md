@@ -1,132 +1,218 @@
-# AUDIT REPORT: plan-592-node22-toolchain, iteration 1
+# AUDIT REPORT
 
-**Date**: 2026-12-22
-**Phase**: GATE (`/qor-audit`)
-**Target**: `.failsafe/governance/plans/plan-592-node22-toolchain.md` (iteration 1, sha256 `e32c46edaaabfde5e8c973a45f30fb72a715f416a53e9f7e5dcd205df2023201`)
-**Branch / commit**: `fix/592-node22-toolchain` at `ac5fa626` (parent: protected main `d06c666b`)
-**Session**: `2026-12-22T0110-5220fd` (plan gate `.qor/gates/2026-12-22T0110-5220fd/plan.json`)
-**Reviewer**: a fresh-context independent AI Judge (Claude). It did not write the plan, and no human reviewed this audit.
-**Mode**: Option B independent review. `audit_risk_score` reports `option_b_required: true` (flag `high-citation-surface`), and this review satisfies that requirement.
+**Tribunal Date**: 2026-12-22T22:09:00Z
+**Target**: `.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (iteration 4, sha256 f820b871268daae75777ee40b60c01b59789c2e6c1e6a6675082173e79f9c13c)
+**Plan binding**: `.qor/gates/2026-12-22T1950-9541a3/plan.json` (byte-identical to `plan-iter4.json`; `plan_sha256` equal to the above; `source_revision` 6f21aa4f). `check_prior_artifact`: found, valid.
+**Candidate**: `6f21aa4f` (PR #759 source), audited at HEAD `33409cae`, which adds governance records only
+**Baseline**: `ad117c35ef9b43b6291ffdee85f29adac5688a38`
+**Session**: `2026-12-22T1950-9541a3`
 **Risk Grade**: L2
+**Auditor**: the Qor-logic Judge, a fresh-context AI subagent under qor-logic 0.176.1. It wrote none of the plan, code, tests or records. No human reviewed this audit. Solo mode: no external reviewer was used.
+**Human oversight**: NOT DECIDED. No gate artifact, ledger entry, Shadow Genome entry or commit was written by this audit.
+**reviews-remediate**: .qor/gates/2026-12-22T1950-9541a3/remediate.json
 
-## Verdict: PASS
+---
 
-No binding VETO ground was found. The numbered findings below either confirm a claim or record an observation for the implement record. None of them blocks the gate.
+## VERDICT: PASS
 
-## Method
+---
 
-Facts were reproduced, not accepted from the plan. Scratch work was done under `<scratch>/judge592/` on system Node 24.19.0 / npm 11.17.0 (Windows 11). No Node binary was downloaded. No worktree source file was modified. The audit made no gate artifact, ledger entry, Governance Index edit, commit or push. The `#502` worktree `failsafe-502-pkg` was read only.
+### Executive Summary
 
-## Findings
+C1 is fixed, and F1, F2, B1 and B2 stand as the plan says. All five were repeated with real git and a commit after every step.
 
-### F1. Plan, gate and ledger integrity: confirmed
-- The plan's sha256 equals `e32c46ed...3201`.
-- `plan.json` is byte-identical to `plan-iter1.json`. Its `plan_sha256` and `source_revision` (`d06c666b`) match. `check_prior_artifact` returns found = True and valid = True with no errors.
-- `check_unchanged_plan_short_circuit`: `should_skip=False`, with no prior audit. `cycle_count_escalator.check` and `check_session_total` both return None.
-- `qor-logic verify-ledger --post-anchor` on the worktree ledger reports "post-anchor clean (boundary=#382)" and "OK Entry #1153: chain hash verified". Entry #1153's previous hash `ed09dffc...` chains from #1152. Its chain hash is `652591d6f92df8aed42cec026ad64b9a6eb6e33e9a5ab420ff7ad818d1234ffd`.
-- `governance-health --profile skill-entry`: all 8 artifacts are OK.
-- `ac5fa626` changes only governance records: the plan, the issue-592 evidence, the session gate files, `.qor/session/current`, one GOVERNANCE_INDEX line and META_LEDGER #1153. No source, workflow or test file changes.
+The Judge then tried to break the change with random sequences the plan's own scripts do not cover: about 3,000 different sequences of old and new installs, removals, hand edits and three wrapping tools. For hooks from an earlier release that nobody edited, 440 random sequences showed no lost hook and no blocked or hung commit after the new version started; in four of them one hook ran twice (N2).
 
-### F2. Pre-audit lint ladder and the Step 3 tool passes: no blocking result
-- `plan_iteration_status_lint` returns rc 0, so the plan is audit-ready.
-- `plan_grep_lint`: 14 citations truth-checked, 0 warnings. `plan_test_lint`, `plan_enumeration_lint`, `plan_text_consistency_lint`, `delivery_branch_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint` and `plan_feature_tdd_lint` report nothing.
-- `ci_coverage_lint` gives one WARN: the `oss-sast.yml` semgrep install. It existed before this plan and the plan does not touch it.
-- `workspace_fragility_check`, `plan_live_progress_lint` and `publication_boundary_lint` report repository-wide findings that existed before this plan. None of them involves a plan-592 file.
-- `prompt_injection_canaries` returns rc 0. It gives only WARNs, for `<script` code spans inside historical META_LEDGER entries, and none for the plan.
-- Version-Applicability: `validate` needs `pyproject.toml`, so it records SKIP, as in earlier FailSafe audits. Manual check: `hotfix`, with version bump excluded; the manifest is 6.0.13 and the highest tag is v6.0.13. No finding.
-- `check-plan-citation-parity.cjs` on the plan reports `declared=0`, because it does not recognise bullet-form `- **LDn ...**` Locked Decisions. This is informational: `plan_grep_lint` checked the citations themselves (above), and I re-checked the F4/F5/F8 coordinates by hand (F3).
+The search did find gaps the plan does not state. Each needs several unusual conditions together, and for each the Judge compared the result with the baseline. None is a likely loss for a real user:
 
-### F3. Infrastructure alignment: the citations reproduce
-- **F1 `.nvmrc`**: both files are blob `d4b7699d`, bytes `20.18.1\n`.
-- **F2 workflows**: 10 `node-version` steps, all `22` (one single-quoted), plus `node:22-alpine` twice, across 7 workflows. Nothing outside `.github/workflows/` sets Node (`.github/` holds no composite actions). `node-version-file` appears nowhere.
-- **F3 engine check**: reproduced with the plan's `engine-check.cjs` (a scratch copy) against npm 11.17.0's `npm-install-checks`. On the main lockfile (blob `1a4727fc`), Node 20.18.1 gives 6 failures (5 `@csstools/*` packages needing `>=20.19.0`, plus `better-sqlite3` needing `>=22`). Node 22.0.0, 22.12.0, 22.24.0 and 24.19.0 each give 0.
-- **F4**: `package-target.cjs` is blob `1aaf557f`, sha256 `db727d02...d525`, 98 lines. Its prebuild check is at line 79. The script is reached from `package.json` 844/845, from `package-all-targets.cjs` line 53 (`runNode` uses `process.execPath`, line 34), from `prepush-validate.ps1` line 133, and from `repo-standards-enforcement.yml` 70, `voice-pack-candidate.yml` 124 and `vsix-proprietary-guardrails.yml` 43. `release.yml` 123 and `native-vsix-qualification.yml` 60 reach it through `package-all-targets.cjs`. No workflow or script runs `vsce package` directly; the only other `vsce` call is `publish` at `release.yml` 207.
-- **F5**: T10c lines 317-326 and `trustedExecutable.ts` 505/547 match. `cross-platform-compile.yml` line 42 is the only Node test step on Windows CI.
-- **F8**: every quoted prose line matches. **F9**: `engines.vscode` is `^1.101.0`, and there is no `engines.node`.
+- N1 is new in iteration 4. An edited old hook can lose the script it calls. Commits then fail with a visible message, but only while a second window still runs the old version.
+- N2 makes a tool's hook run twice per commit, and Remove does not end it. If that tool refuses to run inside itself, every commit is blocked. It needs two wrapping tools, one of them installed twice around FailSafe. It is a regression from the baseline and the plan does not disclose it.
+- N3 and N4 are silent losses of the repository's hook. N3 needs an old hook that was edited and later wrapped. N4 is caused by the other tool, and the baseline loses the same file.
 
-### F4. LD1 (major `22` rather than an exact pin): accepted
-Choosing `22` meets the owner's bar ("both .nvmrc files hold the same Node 22 value"). It uses the same selector every `setup-node` step already uses, so local and CI resolve by one rule. That removes the drift mechanism that left `20.18.1` stale. Exact reproducibility moves to the per-run record (Node, npm and the installer digest), which LD7/D4 require. Q1 leaves the exact-patch option to the owner, and that would change only the `.nvmrc` bytes and N1's pattern. The limitation is disclosed in the plan's boundaries: Node 22.0-22.12 pass the guard while `tools/release-verification` needs 22.13 (`rv.cjs` line 176). No ground.
+These are recorded as non-binding. **N2 was the close call.** It contradicts D1 "once each", and it is the same kind of harm as B1. The Judge does not block on it for three reasons. The one self-refusing tool the Judge knows, the pre-commit framework, is handled. With any other tool the loss is one extra run, which does not grow with more rounds, as B1 did. And the iteration 3 audit treated the same harm at the same rarity (its N3 and N4) as non-binding. If a real self-refusing tool other than the framework is found, N2 should block.
 
-### F5. LD2 (guard placement and coverage): accepted, reproduced
-- **Placement**: before any `require`, before argument parsing, and before `native-targets.cjs` / `build-runtime.cjs` load. No temporary ignore file, `runtime/` directory or VSIX can be written before the guard runs.
-- **Coverage**: every VSIX packaging path enumerated in F3 goes through `package-target.cjs`. `package-all-targets.cjs` behaves as the plan says under an old Node: its child refusal makes `packageOne` return false, line 86 throws `packaging failed for <target>`, `main` exits 1, and no manifest is written (lines 80, 96-99). The guard message reaches the operator through `stdio: "inherit"`. The pre-push gate stops, because `Invoke-Step` exits on `$LASTEXITCODE -ne 0` (lines 51-53). The workflows all use Node 22, so the guard does nothing there.
-- **Production bypass**: there is no environment hook in production code. `FAILSAFE_TEST_NODE_VERSION` is read only by the test preload.
-- **Empirical test**: I applied the LD2 hunk verbatim to a scratch copy of `scripts/` (`package-target.cjs`, `native-targets.cjs`, `embedded-runtime/`), wrote a preload to the LD4 specification, and ran `package-target.cjs no-such-target` as a child process.
+### Step 0 (run by the Judge)
 
-| Override | main (no guard) | with LD2 guard |
+| Check | Result |
+|---|---|
+| `governance-health --profile skill-entry` | rc 0 |
+| Step 0 gate check | found=True, valid=True, errors [] |
+| Step 0.3 `plan_iteration_status_lint` | rc 0 |
+| Step 0.4 unchanged-plan short-circuit | should_skip=False |
+| Step 0.5 `check` / `check_session_total` | None / None. They read audit gates and none exist. The three earlier VETOs were answered by `/qor-remediate` (#1200) |
+| `plan_test_lint`, `plan_enumeration_lint`, `plan_text_consistency_lint`, `delivery_branch_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_feature_tdd_lint`, `gate_schema_freeze_lint` | rc 0 each |
+| `plan_grep_lint` | rc 0, 3 citations truth-checked |
+| `ci_coverage_lint` | rc 0, WARN `oss-sast.yml::semgrep`; unrelated |
+| `workspace_fragility_check` | WARN: 333 legacy ledger failures, pre-existing |
+| `plan_live_progress_lint` | WARN: 43 findings; those shown are not in files this PR changes |
+| `sg_closure_lint` | tool error (FileNotFoundError, relative path). No result |
+| `publication_boundary_lint` | WARN: 811, repository-wide |
+| Step 0.7 spec-delta | not applicable, none declared |
+| `audit_risk_score` | option_b_required false; this audit is independent anyway |
+| `prompt_injection_canaries` | rc 0, WARN only (code spans in META_LEDGER) |
+| `prose_test_lint --tests-dir tests --enforce` | rc 0. The new tests are outside `tests/` and were read by hand |
+| `runtime_contract_walk` | 0 findings |
+| `version_applicability.validate` | could not run: it needs `pyproject.toml`. Checked by hand, pass 11 |
+| `verify-ledger --post-anchor --boundary 382` | post-anchor clean |
+
+### The states test, read first as the remediation asks
+
+`CommitGuard.states.test.ts` is a real table: two kinds of script, five edits, wrapped or not, own hook or not, FailSafe allowing or closed, five actions. It runs real commits and asserts the exit code and the exact list of hooks that ran. Its 17 tests pass.
+
+**Does it assert what it says?** Yes, with one unneeded gap. For a wrapped hook after Remove it skips the check that FailSafe's hook is not in place (the line beginning `if (!wrapped || !removed)`), and neither the test nor the plan says so. The Judge removed the condition: all 17 still pass, so nothing is hidden.
+
+**Are the two exclusions honest?**
+- An edited old script that nothing replaces: honest. Its original hook stays skipped while FailSafe is unreachable. The changelog says such a hook is not repaired.
+- An edited old script that another tool wrapped: the reason given, "because FailSafe does not touch them", is only half true. FailSafe does not change that file, but Install puts a hook on top of it and Remove deletes the token it reads. The excluded states do fail the table's rule. See N3.
+
+**Missing states.** An edited old hook whose saved original is FailSafe's own script, from two installs with no hook of the repository's own (N1). Two tools stacked, or a tool that was there before FailSafe (N2, N4). An edit that removes the marker or the endpoint (N5). A passing original is not in the table either, but other tests and `stress.js` cover it.
+
+`stress.js` never puts one tool over another, never starts with a tool in place, and never removes. The remediation's sentence "Sequences are covered by stress.js" is therefore too wide.
+
+### How the earlier findings were resolved
+
+| Finding | Steps repeated on | Result on the candidate |
 |---|---|---|
-| 18.20.8 / 20.18.1 / 21.7.3 / 19.99.99 | exit 1, `usage:`, `[preload] loaded ./native-targets.cjs` | exit 1, `[FAIL] unsupported-packaging-node: <v>; use Node 22 (see .nvmrc) and run npm ci.`, no `usage:`, no `[preload] loaded` |
-| `""` (empty) / `x` / `22abc` | exit 1, `usage:` | exit 1, `unsupported-packaging-node` |
-| 22.0.0 / 22.24.0 / 24.19.0 / 26.0.0 / no override | exit 1, `usage:`, preload loaded `./native-targets.cjs` | identical to main (guard transparent) |
+| F1 original switched off by installing again | baseline, `f12e3f94`, candidate; framework and tool; allowing and 401 | RESOLVED. Exit 1 and original ran after every step |
+| F2 endless calls, no original | the same | RESOLVED. Exit 0, tool once. `f12e3f94` never returned |
+| B1 repeated installs | baseline, `3d9e8deb`, candidate; five rounds, then Remove; plain and self-refusing tool; and framework plus tool | RESOLVED. Each hook once after every step, exit 0. `3d9e8deb`: up to five runs, or exit 1 |
+| B2 cleared environment | baseline, candidate | UNCHANGED, DISCLOSED, now also in the README. `--no-verify` and Remove both end it. One exception: N6 |
+| C1 FailSafe hook edited at its top | baseline, `7a0fd513`, candidate; six edits (line under the first, two other first lines, middle, end, CRLF); old and new script; Install, Remove, Remove twice; allowing, 401 and blocking | RESOLVED. After Remove: exit 1, original ran, FailSafe's hook gone, in all 72 cases. After Install: original ran unless FailSafe itself blocked. `7a0fd513` still shows the fault |
 
-The result: G1 and G2 are red on main and green with the guard. G3 and G4 are green on both. N3's `<major-1>.99.99` case is red at d06c666b (major 20, so 19.99.99 reaches `usage:`) and green after the change (21.99.99 is refused).
-- **Razor**: the hunk is 7 top-level lines with nesting 1 and no ternary. The file goes from 98 to 105 lines, with no blank line between the guard and `const fs`, as LD2's "between line 19 and line 21" implies. `main` and every function are unchanged. No ground.
+A repository hook that mentions only the marker, or only the endpoint, still runs after Install and after Remove, with FailSafe allowing and with a 401.
 
-### F6. Parity and guard tests invoke the real code and fail on main: confirmed
-- **N1/N2**: simulated against the worktree files. At d06c666b, N1 fails (`"20.18.1"` does not match `^\d+$`) and N2 fails (10 values of `22` against major 20). With `.nvmrc` = `22\n`, both pass (10 `node-version` values, 2 images). These tests check declaration parity, a configuration invariant. If a workflow or `.nvmrc` drifts, N2 fails, so the SG-035 acceptance question is met.
-- **N3 and G1-G4**: they run the real `scripts/package-target.cjs` as a child process. Their assertions concern exit code and stderr. Results are in F5.
-- **Repository root**: five levels above `src/test/scripts/`, as stated.
-- **Discovery**: `nodeVersionPreload.cjs` does not match `TEST_FILE_RE`, so `test:node` and `check-test-runner-coverage` treat it as a helper, as with the existing helpers `g4Scenario.cjs` and `governanceCurrencyFixture.cjs`.
-- **Feature inventory**: the FX950 row's descriptor names behaviour ("exits 1 with unsupported-packaging-node before loading any local module"), not presence. No ground.
+### Audit Passes
 
-### F7. The preload technique (`Object.defineProperty(process.versions, "node")`): sound, with one residual
-- On Node 24.19.0 the property descriptor is `{writable:false, enumerable:true, configurable:true}`, and `process.versions` is not frozen, so the redefinition works. Wrapping `Module._load` reports `./native-targets.cjs`. The main entry is loaded by absolute path and is not reported, so G1's "no `[preload] loaded`" check is meaningful.
-- An empty `FAILSAFE_TEST_NODE_VERSION` survives `spawnSync` on Windows (the guard printed `unsupported-packaging-node: ;`).
-- **Residual**: the same behaviour on Node 22.24.0 was not checked here, because this audit was not allowed to download Node. This does not block the gate. D4 requires G1/G2 to be red on the Phase 1 commit and green at the head under Node 22.24.0. A non-configurable descriptor or an unwrapped loader would make that requirement fail visibly, not pass silently. Separately, the real Node 20.18.1 negative run (Phase 3) checks the guard without any override.
+**1. Behavior.**
+- `stress.js`, seeds 5, 77 (25 repositories each) and 31337 (50): 900 commits, 0 bad. The plan's 450 for seeds 5 and 77 is confirmed.
+- Candidate only, 1,200 random sequences compared with the same repository without FailSafe: 7,860 commits, no hang, 28 blocked, 10 doubled, 143 with a hook lost. A second run of the same seeds, stopped by time after 958 sequences and 6,240 commits, listed its cases: all 21 blocked and 9 doubled are N2, and all 112 losses are N4.
+- Released version first, then start of the candidate, then Install or Remove. 440 sequences without hand edits: no loss, no block, no hang, 4 doubled (N2). 440 with hand edits: the losses and blocks in N1, N3 and N7, and tools that wrap themselves.
+- Main path in the main checkout, a subfolder and a linked worktree: original ran and decided, also with a 401.
+- `sh -n` clean under dash and bash.
 
-### F8. LD7 (isolated Node zips with checksum verification): accepted, one observation
-Each zip goes into its own empty directory and is checked against `SHASUMS256.txt`. The digests were also recorded independently at plan time in HOST-FACTS.md (`4263b6f7...`, `56e5aacd...`), so the download is cross-checked against an earlier read. Paths are passed as arguments, and nothing on the system or in the user `PATH` changes. This meets the environment's rule for untrusted downloads. The Node 20 binary is used only for the negative run.
-- **Observation (for the implement record)**: `gpg` 2.4.9 is present on this host, so the signature step will run. The record should name where the release keyring came from (for example the `nodejs/release-keys` repository at a stated commit) and list the fingerprint that verified each signature. "Verified against the Node release keys" alone would not show what was trusted.
+**2. Tests fail without the change.** Focused run: 84 passing, 0 failing.
 
-### F9. LD8 (T10c, Windows, Chocolatey absent): accepted
-The test (lines 304-330) chooses its branch with `fs.existsSync(path.win32.join(process.env.ChocolateyInstall || 'C:\\ProgramData\\chocolatey', 'bin', 'choco.exe'))`. The resolver reads the same variable through `env = (k) => process.env[k]` (`trustedExecutable.ts` 505/547). So the fallback that masks Chocolatey for the test process only would put the test and the resolver in the same state. It is disclosed and limited to that process. The test loads the compiled `out/` tree (line 34), and LD8 runs it after `npm run compile`, as it should. The host facts recorded at plan time are re-checked at run time, and the full `test:node` run repeats it. This explicitly meets the owner's bar for "Chocolatey-absent T10c qualified explicitly".
+| Source under the same tests | Failing |
+|---|---|
+| `7a0fd513` | 5, all in the states test, as D4 says |
+| `3d9e8deb` | 6 |
+| `ad117c35` with a no-op shim for the two new entry points | 52 |
+| no clean-up after a repair | 1 |
+| marker alone decides what is FailSafe's | 1 |
+| edited saved script left as the original | 1 |
+| own saved script not deleted | 1 |
+| result of the re-read ignored | 1 |
+| edited hook saved as the original | 11 |
+| original's exit code dropped | 31 |
 
-### F10. LD9 (reusing #502 evidence) and D4.d: a legitimate deferral, not a waiver
-The owner's bar asks for eight-target and SQLite evidence "coordinated with #502, reusing valid evidence". LD9 makes reuse conditional:
-- (1) A full `package-all` + 8 `smoke` run whose `setup-node` resolved to Node 22.x. Its head either contains the #592 Phase 2 commit, or matches the #592 head's lockfile, manifest, driver, validator, native-targets and `embedded-runtime/**` blobs, with `package-target.cjs` differing only by the LD2 hunk. Under Node 22 the guard does nothing, so that lineage proof is enough.
-- (2) An installed-host SQLite run on a VSIX from a run that meets (1).
-- (3) The Node 24.19.0 evidence from #502 unit A/B is explicitly excluded.
+**3. Locked Decisions.** LD1, LD2, LD6, LD7: CONFIRMED (170, 139, 67; tests 165, 116, 154, 104, 142; nesting 2, 0, 3). LD3: CONFIRMED as a rule, with N2 as what the rule misses. LD4: CONFIRMED for what it replaces, incomplete on what a repair then moves (N1, N7). LD5: CONFIRMED for hooks that keep both the marker and the endpoint. "on install and on remove" should also say "on start" (N7).
 
-The seal does not claim these two items, and #592 stays open until they are met. The workflow dispatch is left to the owner, which follows the Actions budget rule. This is a scoped deferral with entry criteria, not a waiver.
-- **Observation**: D4.d cites an "owner instruction" without a source. The implement record should cite where that instruction was given (the coordinator's relay of the owner's acceptance bar). NR-002 requires provenance for owner statements.
+**4. Ledger: VALID.** #1193 to #1201 recomputed; all equal and linked. All four report hashes equal their files. Baseline ledger, Shadow Genome and process genome are byte prefixes of the new ones. Added text is ASCII with LF endings.
 
-### F11. `voice-pack-candidate.yml` side-effect trigger: acceptable, but LD6's wording is inaccurate
-The trigger already existed (path filter `FailSafe/extension/scripts/package-target.cjs`, line 16). The plan does not change it. It runs on `ubuntu-24.04` at the 1x rate. The most recent PR run (48592076281, 2026-12-10) took 2 minutes 13 seconds and succeeded, and the last 7 completed PR runs all succeeded. Because the guard does nothing under Node 22, the run also gives one more CI check that it is transparent. Two other PR workflows (`repo-standards-enforcement.yml` 70 and `vsix-proprietary-guardrails.yml` 43) also run `package-target.cjs linux-x64` under Node 22.
-- **Inaccuracy (observation)**: LD6 says "the PR will run it once". The workflow has no draft skip and no `timeout-minutes`, and a `pull_request` path filter is evaluated against the whole PR diff. So it runs on every push to the PR, draft or ready, while `package-target.cjs` is in the diff. The `fix/732` branch shows 7 runs on one PR. The cost is small (about 2-3 Linux minutes per push) and is bounded by the batch-push rule. The implement record should say "once per PR push", not "once". No workflow change is required or allowed.
+**5. Section 4: OK for new code.** No function over 40 lines, no nested ternary. `bootstrapGovernance()` was over the limit before and grows by two lines.
 
-### F12. Risk grade: L2 accepted
-The change does not touch an auth, security, credential, signing or publication path. The guard can only refuse and does nothing under Node 22 or later, so it cannot change release bytes. Its worst failure is a false refusal, which is fail-closed and visible on the release path. There is no integrity risk. This differs from #502 unit A (L3), which changes which archive is bound to which release target. Nothing here calls for L3.
+**6. Scope: CLEAN.** No `.github/`, dependency or version change. The `docs/wiki` edits belong to #505 and are declared.
 
-### F13. Q3 coordination with #502 unit A (`fix/502-package-target-binding`, read only): the scripts do not conflict; one record conflict was not disclosed
-- Unit A's diff from its merge base `9c70ad92` to its HEAD `5e5f20fd` (working tree clean under `FailSafe/`) changes `package-all-targets.cjs`, `validate-vsix.cjs`, the new `vsix-target-binding.cjs`, `packageAllTargetsRuntime.test.ts` and three new test-side files. It does not change `package-target.cjs`. `9c70ad92..d06c666b` touches only `package.json` and the lockfile under `FailSafe/extension`.
-- **Behaviour**: unit A's `produceTarget` still treats `packageOne === false` as `packaging failed for <target>` and removes the file, which is the same old-Node outcome. Its tests inject `packageOne` and only run `validate-vsix.cjs` as a child, so `package-target.cjs` is copied but never executed. Its harness `repro-502-target-binding.cjs` blob-checks ten modules, and `package-target.cjs` is not one of them. Its LD8 live runs use Node 24.19.0, which the guard accepts. Q3's claim holds for the code.
-- **Not disclosed (observation)**: both plans edit the same `docs/FEATURE_INDEX.md` FX950 table row (line 702). Plan-592 Phase 3 edits it, as does plan-502 unit A line 195. Both also update `docs/SYSTEM_STATE.md`. Whichever branch lands second will get a guaranteed one-line textual conflict in the FX950 row. It is mechanical (merge both additions), and Q2 already covers the same pattern for the ledger and Governance Index. The implement record or coordinator note should name it. It is not a gate ground.
+**7. Security and OWASP: no blocking finding.** No credentials, no `eval`, paths quoted. A04 (a check lost in silence): N3 and N4 were weighed here.
 
-### F14. Stale-prose inventory (LD5): accepted; one item noted
-The LD5 replacements are accurate, and historical records are correctly left unchanged. `.github/ISSUE_TEMPLATE/bug_report.yml` line 63 (`Node.js version: [e.g., 20.18.1]`) is not in F8. It is an example of a reporter's environment, not a toolchain declaration, so leaving it is defensible. If it is left, the record should say so.
+**8. Ghost UI: OK.** Remove removes the hook for every state in the table. The message is untrue for N5 only.
 
-### F15. Other mandatory passes: clean
-- **Security / OWASP**: the guard is fail-closed, with no secrets and no `shell` in the new code. The tests spawn through `process.execPath` with list-form arguments. LD7 verifies supply-chain integrity (sha256 plus optional GPG). No deserialization. No security path touched.
-- **Ghost UI / Live-Progress**: not applicable (no UI).
-- **Dependency audit**: no new dependency, and `package.json` and the lockfile are excluded.
-- **Orphan detection**: the two tests are found by `run-node-tests.cjs` (`*.test.cjs`), and the preload is required by both tests, so nothing is orphaned.
-- **Macro-architecture**: the literal `22` in the guard and the `.nvmrc` major form one source of truth enforced by N3. N3 reads the major from `.nvmrc` and requires the guard to accept it and refuse the major below, so moving `.nvmrc` without moving the guard fails N3.
-- **Filter-stage ordering**: not applicable.
-- **Self-application**: the plan introduces the discipline "local, CI and packaging declare one Node, and evidence states the Node it ran under". Applied to its own content: its qualification Node (exact 22.24.0, recorded with its digest) agrees with its own `.nvmrc` policy. LD9 rejects evidence produced under Node 24. The F3 static check runs under 24.19.0 but takes the evaluated version as an argument, as disclosed. No self-violation.
-- **Execution continuity**: not declared, so not applicable.
+**9. Dependency, Orphan, Macro-architecture, Filter order: CLEAN.**
 
-## Documentation Drift
-None. `doc_tier: standard`, `terms: none`. No new governance artifact class. The plan sits under the Tier 4 plans glob, and the evidence under `evidence/issue-<N>/*`.
+**10. Self-application of the remediation.** One function decides what is FailSafe's hook: CONFIRMED. One table of states: CONFIRMED, with the missing states above. Sequences covered: only in part.
 
-## Process Pattern Advisory
+**11. Version applicability: OK by hand.** hotfix, 6.0.13, no bump claimed.
+
+**12. Feature Test Coverage: OK.** Four rows, each with a real path and behavior. FX284 and FX285 are true.
+
+**13. Documents.** Both changelogs carry the same two entries. They hold for the cases they name, with the gaps in N4 and N5. README section 13 is true apart from N6.
+
+**14. Other suites.** tsc rc 0. ESLint 0 errors, 148 warnings. runner-coverage PASS (813). integration-contracts 91/91. `test:node`: 1627 tests, 1514 pass, 1 fail, 112 skipped, rc 1. The failure is `T8: admitSkill runs the real PowerShell`; PowerShell is not installed here. The two earlier audits recorded the same.
+
+### `isFailSafeHook`, both mistakes
+
+| Mistake | What the user loses | Compared with the baseline | How likely |
+|---|---|---|---|
+| A user's hook taken for FailSafe's: it holds both the marker and the endpoint | It stops running after Install or Remove. The file is kept as `pre-commit.failsafe-edited` | Remove deleted it. Install kept it running only while FailSafe allowed | Rare, disclosed. A comment naming both is enough, so the code comment "A hook that only mentions FailSafe ... is the repository's own" is slightly too strong |
+| FailSafe's taken for a user's: an edit removed the marker or the endpoint | Remove leaves it in place and says it is gone; the original can stay off | The baseline restored the original | Very rare: N5 |
+
+### Findings
+
+#### Binding
+
+None.
+
+#### Non-binding
+
+**N1. Starting the new version can delete a script that an edited hook still calls.** `FailSafe/extension/src/governance/CommitGuard.ts:68`, `savedHooks.ts:46-52`. Severity: low. Category: `specification-drift`. Does not block.
+- Steps: v6.0.13 installed twice in a repository with no hook of its own, so FailSafe's script is also saved as the original. Edit the hook anywhere. Start the candidate. The saved script is repaired, then deleted; the edited hook is left alone and still calls it.
+- With FailSafe allowing: before exit 0, after **exit 1 on every commit**, "pre-commit.failsafe-original: not found". Baseline, `3d9e8deb` and `7a0fd513`: exit 0. So iteration 4 introduced it.
+- Why it does not block: after the restart that brings the new version the token is stale, and the edited hook ends before that line (exit 0, confirmed). It needs another window, for example on a linked worktree, that still runs the old version with a live token. The failure is visible, and Install cures it (confirmed).
+- It contradicts "FailSafe does not touch them" in the plan's Unit Tests.
+
+**N2. With a second tool on top, a tool that was installed twice around FailSafe runs twice, or blocks every commit.** `commitHookScript.ts:41-49`. Severity: low to medium. Category: `specification-drift`, `coverage-gap`. Undisclosed regression. Does not block, for the reasons in the summary.
+- Steps: own hook, FailSafe, tool T, FailSafe, T again, then another tool T1 or the framework. The rule compares a saved copy with git's hook and with newer saved copies, but T1 keeps the running T under its own name, so the saved copy of T runs as well.
+
+  | Order | Tool T | Baseline, allowing | Baseline, 401 | Candidate, both |
+  |---|---|---|---|---|
+  | own hook, FailSafe, T, FailSafe, T, T1 | plain | orig, T, T1 | T, T1 | orig, T, **T**, T1 |
+  | the same | refuses to run inside itself | exit 0, orig, T, T1 | exit 0, T, T1 | **exit 1, every commit** |
+  | the same without an own hook, or T, FailSafe, T, T1 | plain | never returns | T, T1 | T, **T**, T1 |
+  | the same | refuses | exit 1 | exit 0, T, T1 | **exit 1, every commit** |
+
+- Installing FailSafe again or removing it does not cure it. `--no-verify`, or deleting the saved copies in `.git/hooks` by hand, does.
+- `3d9e8deb` and `7a0fd513` behave the same, so iteration 4 did not introduce it. The framework as T is handled by its own rule.
+- It can also start with the upgrade alone, without a new install: T, v6.0.13, T, framework, then VS Code starts the new version. While FailSafe is closed, a plain T then runs twice and a self-refusing T blocks (before: exit 0). The random runs did not hit the blocking form; it was built by hand.
+- It does not grow: six more rounds still gave two runs of T.
+- D1's "once each" is untrue here. The limitations name two neighbouring cases that run twice, not this one. `CommitGuard.wrappedHook.test.ts` tests the framework and a tool together, in an order that works.
+
+**N3. An edited old hook that another tool wrapped keeps the repository's hook off, also after Install and Remove.** Severity: medium harm, very low likelihood. Does not block.
+- Steps: own hook exits 3; v6.0.13; edit; a tool wraps it; start the candidate. Install, FailSafe closed: exit 0, own hook skipped. Remove: exit 0 from then on, own hook never runs, because the token is gone. The baseline's Remove restored the own hook, and lost the tool's.
+- The limitation says that such a hook "is not repaired". It does not say what follows. `7a0fd513` behaves the same.
+
+**N4. If a tool that was there before FailSafe is installed again, it overwrites the own hook it had kept.** Severity: medium harm, low likelihood. Pre-existing. Does not block.
+- Steps: own hook exits 3; framework; FailSafe; framework again. The same happens to any hook that tool had kept, another tool's included. The framework stand-in moves FailSafe's script to `pre-commit.legacy`, over the own hook. Exit 0, the file is gone.
+- The other tool does this, and the baseline loses the same file. With FailSafe allowing, though, the baseline then blocks every commit, so the loss is noticed there. Among the cases found here this is the most ordinary order, and it is not disclosed.
+
+**N5. An edit that removes the marker or the endpoint escapes recognition.** Remove then leaves FailSafe's hook, deletes the token and reports success, and the own hook stays off (exit 0; baseline exit 1). LD5 states the rule but not this result. Such an edit is much less natural than the ones in C1.
+
+**N6. The README's way out has an exception.** If the tool that empties the environment also changed between two installs of FailSafe, the commit still never returns after Remove. `--no-verify` works.
+
+**N7. An edited script saved as the original is set aside on start, not only "on install and on remove" (LD5).** The user's added lines then no longer run. In the baseline they ran only while FailSafe allowed, so after a restart nothing changes until the next Install, where the loss is disclosed.
+
+**N8. Saved copies are never cleaned up.** One more file per round. 200 copies: a commit took 0.8 seconds. After 999 the next copy is written to `.1000`, which is never read. A copy of a tool's hook can also run after that tool was uninstalled, once FailSafe was removed first. Not disclosed.
+
+**N9.** The unneeded skipped check in the states test, and the limits of `stress.js`, both described above.
+
+### Plan statements found false, incomplete or unproven
+
+- False in narrow cases: D1 "once each" (N2); "FailSafe does not touch them" (N1, N3).
+- Incomplete: LD5 "on install and on remove" (N7); the limitation on wrapped edited hooks (N3); LD5 "wherever it was edited" (N5); the limitations as a whole (N2, N4, N6, N8).
+- Too wide: the remediation's "Sequences are covered by `stress.js`".
+- Confirmed: every count checked in LD7, D4 and #1201.
+- Not repeated here: the 900 commits on `7a0fd513`, the 66 released versions in LD4 (taken from the iteration 3 audit), and any statement about GitHub or the owner's choice.
+
+### Conditions before merge
+
+1. The owner's human_oversight decision for the audit gate, and later for the seal gate. This verdict is not that decision.
+2. Hosted Full Test Suite green on the exact final head (plan D4).
+3. The GATE TRIBUNAL and IMPLEMENT entries that D3 asks for. They should carry N1 to N9 forward, N2 first, so that the gaps are on record.
+4. This PASS covers source `6f21aa4f` and plan sha256 f820b871 only. A change to either needs a new look.
+
+### What was not run
+
+- Git for Windows, macOS, or any Windows path.
+- The real pre-commit framework and every real wrapping tool. All tools here are stand-in scripts.
+- The VS Code commands themselves, and two real windows for N1. Their code was read; the guard they call was run, and the live token was simulated by a server that allows.
+- The full `npm test`, Playwright, the VSIX build, and `npm run compile`'s copy step (tsc alone was run).
+- Two installs at the same moment, and a crash between the two renames (both disclosed).
+- Nothing on GitHub was read. The two-stage flip in `/qor-remediate` was not run; the caller reserved all records.
+
+### Process Pattern Advisory
+
 <!-- qor:veto-pattern-advisory -->
-This is the first audit of session `2026-12-22T0110-5220fd`, with no prior VETO. The cycle-count and session-total escalators both return None. `veto_pattern.check` was not run, because it may append a Process Shadow Genome event, and this audit writes no records (caller instruction).
+The pattern check was not run, because on detection it writes to the Process Shadow Genome. Seen by hand: for the third time an answer to one finding changed a neighbouring state (N1). This time the effect is narrow. The states table did its job for the states it holds.
 
-## Gate requirements (not performed by this audit)
-1. **The owner decides `human_oversight`** for the audit gate. The frozen runtime refuses `absent` for the audit phase, and an override must not be inferred. Then the owner or Governor runs `.failsafe/governance/evidence/issue-592/audit-iter1-gate.py <pass|override> <authorization-record|->` from the repository root, with `QOR_MODEL_FAMILY=claude`. The script refuses to run if the plan's sha256 is no longer `e32c46ed...3201`.
-2. A GATE TRIBUNAL ledger entry (branch-local, chained from #1153 chain `652591d6...`), giving the verdict PASS, L2 and this report's sha256.
-3. A GOVERNANCE_INDEX "Last Reviewed" refresh, then a commit. No push.
-4. At implement: record the observations in F8 (keyring provenance), F10 (owner-instruction citation), F11 ("once per PR push"), F13 (FX950/SYSTEM_STATE merge conflict) and F14 (`bug_report.yml` disposition).
+### Disposition
 
-## Disposition
-PASS. The next phase is `/qor-implement` (Phase 1 red tests), once the owner has decided the gate's oversight value and the gate, ledger and index records are written.
+PASS L2 for iteration 4 at `6f21aa4f`. Next phase: `/qor-implement` record, then the conditions above. No source file in the clone was changed.

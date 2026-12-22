@@ -1,7 +1,7 @@
 /**
  * CommitCheckRoute (FX907, #83 Phase A) — GET /api/v1/governance/commit-check.
  *
- * The endpoint the FailSafe pre-commit hook (CommitGuard.writeHookScript)
+ * The endpoint the FailSafe pre-commit hook (commitHookScript.ts)
  * queries. Contract constraints, both pinned by tests:
  *  - The hook runs `curl -sf`, which treats any non-2xx as server-unavailable
  *    and FAILS OPEN. Therefore BLOCK verdicts MUST be HTTP 200 with

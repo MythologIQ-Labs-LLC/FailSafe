@@ -5186,3 +5186,67 @@ The relevant set was carried forward from iteration 1 as a named list, not deriv
 None by the Judge, who may not edit plans. Required: add WebSocketDuplicateHost and IdeActivityTracker to Phase 2 step 3 and restate the count from a run (78 on the audit host); run or justify excluding websocket-origin.spec.ts; state the derivation; correct the FX458 row; then re-run /qor-audit as iteration 3.
 
 ---
+
+## Failure Entry #426
+
+**Date**: 2026-12-22T20:03:46Z
+**Verdict ID**: GATE TRIBUNAL plan-759-commit-hook-original-checks iteration 1 VETO (session 2026-12-22T1950-9541a3; report .failsafe/governance/evidence/issue-759/AUDIT-PLAN-iter1.md; ledger Entry #1201)
+**Failure Mode**: specification-drift (the plan promised "no lost hooks" and "no loop"; installing FailSafe again over a tool that wraps its hook broke both)
+
+### What Failed
+The new commit hook always runs the saved original. A second install renamed the older saved hook and saved the hook in place under the old name. A tool that had wrapped FailSafe's hook still called FailSafe's script, which now ran that tool's hook again: every commit called itself without end. With the pre-commit framework, a text match stopped the loop, and the repository's own hook was no longer run by anything.
+
+### Why It Failed
+The design assumed that only the hook in place runs. It guarded two known ways back into the script by matching text, instead of making a second entry end by construction. The test with the framework had no hook of the repository's own that could be lost.
+
+### Pattern to Avoid
+- When a script hands over to a hook it does not control, assume that hook can call the script again. Bound the chain by construction, not by recognising particular callers.
+- Do not rename a file that another program may already call by name.
+- Test an installer twice, with somebody else's installer in between, and count which hooks ran.
+
+### Remediation Attempted
+None by the Judge. Iteration 2 (PLAN #1202) keeps saved names, passes a falling level to nested calls, and adds real-commit tests with each wrapping tool between two installs.
+
+---
+
+## Failure Entry #427
+
+**Date**: 2026-12-22T20:35:06Z
+**Verdict ID**: GATE TRIBUNAL plan-759-commit-hook-original-checks iteration 2 VETO (session 2026-12-22T1950-9541a3; report .failsafe/governance/evidence/issue-759/AUDIT-PLAN-iter2.md; ledger Entry #1203)
+**Failure Mode**: specification-drift (the plan claimed that each hook runs once and that the chain always ends; neither held for repeated installs and for a hook that clears its environment)
+
+### What Failed
+Each install of FailSafe over another tool's hook saved one more identical copy of that hook. A copy was skipped only when it equalled the hook git was running, which after a FailSafe install is FailSafe's own script, so all copies ran. The level that ends the chain travels in the environment, so a hook that clears it starts the chain again.
+
+### Why It Failed
+The test for repeated installs committed only after the other tool's install, the one state in which the skip worked. The claim "it always ends" was written from the normal path, without asking what carries the level.
+
+### Pattern to Avoid
+- In a test of alternating installers, check the result after every step, not once per round.
+- When a guarantee rests on state passed through a program you do not control, name that condition in the guarantee.
+
+### Remediation Attempted
+None by the Judge. Iteration 3 (PLAN #1204) skips identical older copies, tests every step, and states the environment condition as a limitation with the reason for not closing it.
+
+---
+
+## Failure Entry #428
+
+**Date**: 2026-12-22T20:56:19Z
+**Verdict ID**: GATE TRIBUNAL plan-759-commit-hook-original-checks iteration 3 VETO (session 2026-12-22T1950-9541a3; report .failsafe/governance/evidence/issue-759/AUDIT-PLAN-iter3.md; ledger Entry #1205)
+**Failure Mode**: specification-drift (Remove reported success while FailSafe's hook, edited at its top, stayed in place)
+
+### What Failed
+One function recognised FailSafe's hook by its marker anywhere, another by its first two lines. For a hook edited in those lines they disagreed: Remove went ahead, saved the hook as the repository's own, and put it back.
+
+### Why It Failed
+The narrower rule answered a non-binding note of the audit before. Its effect on edited hooks was tested only with an edit at the end of the script.
+
+### Pattern to Avoid
+- Decide one question in one function.
+- When a rule is narrowed, rerun every state the wider rule covered, not only the case that asked for the change.
+
+### Remediation Attempted
+None by the Judge. REMEDIATE #1206 and iteration 4 (PLAN #1207): one shared rule and a table of all states and actions.
+
+---

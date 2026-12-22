@@ -1,0 +1,16 @@
+{
+ "number": 1195,
+ "title": "GATE TRIBUNAL - plan-759-commit-hook-original-checks (iteration 1) VETO",
+ "fields": {
+  "Timestamp": "2026-12-22T20:03:46Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-22T1950-9541a3`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (iteration 1, sha256 3aedac3ad40cb57d7e5e6d65e3b770bacfc4ae129b0de668b7bdb4d428b27ccb, copy at `.failsafe/governance/evidence/issue-759/PLAN-iter1.md`; candidate f12e3f94)",
+  "Report": "`.failsafe/governance/evidence/issue-759/AUDIT-PLAN-iter1.md` (copy at `.agent/staging/AUDIT_REPORT.md` when recorded; Content Hash = SHA256)",
+  "Gate": "none written: frozen qor-logic 0.176.1 refuses human_oversight absent for the audit phase, and the owner has not decided a value"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL of plan-759 iteration 1. The Judge is an AI subagent under qor-logic 0.176.1 that wrote none of the change, plan or records; no human reviewed this audit. The defect on main is real and the main path of the fix works, but: F1 (high) installing FailSafe again over a tool that wraps its hook silently stops the repository's own hook from running; F2 (high) with a tool other than the pre-commit framework, or a hook that calls the saved hook by name, every commit then calls itself without end; F3 (medium) removal deletes a FailSafe hook that somebody edited, against LD5; F4 (medium) no test covers F1 or F2; F5 (low) a wiki sentence written by this change is untrue. F1 and F2 are regressions from ad117c35, reproduced with real git on Linux. Non-binding N1 to N7 are in the report. Shadow Genome Failure Entry #426. PR #759 must not merge at f12e3f94. Not run: Windows, macOS, the real pre-commit framework, npm test in VS Code, Playwright. Next: fix, then iteration 2."
+}

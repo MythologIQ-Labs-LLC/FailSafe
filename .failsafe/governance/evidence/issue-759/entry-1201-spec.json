@@ -1,0 +1,14 @@
+{
+ "number": 1201,
+ "title": "PLAN - plan-759-commit-hook-original-checks (iteration 4, answers VETO #1199)",
+ "fields": {
+  "Timestamp": "2026-12-22T21:04:47Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-22T1950-9541a3`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (iteration 4, sha256 f820b871268daae75777ee40b60c01b59789c2e6c1e6a6675082173e79f9c13c; supersedes iteration 3 54b897db)",
+  "Gate": "`.qor/gates/2026-12-22T1950-9541a3/plan-iter4.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "PLAN iteration 4 for PR #759, candidate 6f21aa4f. As before, the code was written before the plan was audited. C1: isFailSafeHook alone decides what counts as FailSafe's hook, for install, remove and isInstalled, wherever the script was edited; an edited FailSafe hook that an earlier release saved as the original is set aside too. The new states test runs every state against every action with FailSafe allowing and closed. N1 to N4 are stated limitations and N6 is in the extension README. 84 CommitGuard tests pass; five states tests fail against 7a0fd513. 450 stress commits: none blocked, no hook left out, none ran twice. Lint 0 errors, runner coverage PASS, integration-contracts 91 pass, Section 4 within limits for all new code. Linux only. Plan lints rc 0. No human reviewed this plan. Next: independent /qor-audit of iteration 4, whose gate needs an owner human_oversight decision. Not sealed or merged."
+}

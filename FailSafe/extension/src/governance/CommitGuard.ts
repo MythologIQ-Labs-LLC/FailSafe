@@ -1,24 +1,19 @@
 import * as crypto from "crypto";
 import * as fs from "fs";
 import * as path from "path";
+import { commitHookPort, isFailSafeHook, isOutdatedCommitHook, renderCommitHook } from "./commitHookScript";
 import { resolveGitDirs, GitDirs } from "./gitDirs";
-
-export interface HookDetection {
-  exists: boolean;
-  path: string;
-  type: "raw" | "husky" | "pre-commit-framework" | "none";
-}
+import { SavedHooks, readHook } from "./savedHooks";
 
 export class CommitGuard {
   private token: string | null = null;
-  private readonly commonDir: string;
   private readonly hookDir: string;
   private readonly hookPath: string;
+  private readonly saved: SavedHooks;
   private readonly tokenPath: string;
-  private readonly backupSuffix = ".failsafe-original";
 
   constructor(
-    private readonly workspaceRoot: string,
+    workspaceRoot: string,
     private readonly apiPort: number | (() => number),
     dirs?: GitDirs,
   ) {
@@ -27,9 +22,9 @@ export class CommitGuard {
     // install governs all), while the token must sit in the per-checkout
     // gitDir because the hook script reads $(git rev-parse --git-dir).
     const resolved = dirs ?? resolveGitDirs(workspaceRoot);
-    this.commonDir = resolved.commonDir;
     this.hookDir = path.join(resolved.commonDir, "hooks");
     this.hookPath = path.join(this.hookDir, "pre-commit");
+    this.saved = new SavedHooks(this.hookPath);
     this.tokenPath = path.join(resolved.gitDir, "failsafe-hook-token");
   }
 
@@ -51,22 +46,52 @@ export class CommitGuard {
   }
 
   async install(): Promise<void> {
-    const detection = await this.detectExistingHooks();
-    await this.chainExistingHook(detection);
-    await this.writeHookScript();
+    // Written first, so a full disk fails before the operator's hook is moved.
+    this.placeHookScript(this.hookPath, this.resolvePort(), () => this.saved.setCurrentAside());
     await this.persistToken();
   }
 
+  /**
+   * Replaces hooks written by an earlier release, which skipped the operator's
+   * own hook whenever FailSafe was unreachable. Looks at the whole hooks folder,
+   * because a tool that wraps FailSafe's hook keeps it under another name.
+   * Touches only that exact script, and keeps its port and token, so what
+   * FailSafe checks does not change. A hook that is not executable was switched
+   * off, and stays off.
+   */
+  async repairInstalledHook(): Promise<boolean> {
+    const others = fs.existsSync(this.hookDir) ? fs.readdirSync(this.hookDir) : [];
+    let repaired = this.repair(this.hookPath);
+    for (const name of others) {
+      repaired = this.repair(path.join(this.hookDir, name)) || repaired;
+    }
+    if (repaired) this.saved.clearFailSafeHooks();
+    return repaired;
+  }
+
+  private repair(file: string): boolean {
+    if (!fs.statSync(file, { throwIfNoEntry: false })?.isFile()) {
+      return false;
+    }
+    const script = readHook(file);
+    if (script === null || !isOutdatedCommitHook(script) || !this.isExecutable(file)) {
+      return false;
+    }
+    return this.placeHookScript(file, commitHookPort(script) ?? this.resolvePort(), () => {
+      // Another window may have removed or replaced the hook since it was read.
+      if (readHook(file) !== script) {
+        return null;
+      }
+      return () => undefined;
+    });
+  }
+
   async uninstall(): Promise<void> {
-    const backupPath = this.hookPath + this.backupSuffix;
-    if (fs.existsSync(backupPath)) {
-      fs.renameSync(backupPath, this.hookPath);
-    } else if (await this.isInstalled()) {
-      // Only remove hookPath if it is still FailSafe's own script. A prior
-      // uninstall() may already have consumed the backup and restored the
-      // user's real hook (or another actor may have written an unrelated
-      // file there); unconditionally deleting it would destroy that file.
-      fs.unlinkSync(this.hookPath);
+    // Only a hook that is still FailSafe's is removed. An earlier uninstall()
+    // may have restored the operator's hook, or somebody may have written
+    // another one there; both stay.
+    if (!fs.existsSync(this.hookPath) || (await this.isInstalled())) {
+      this.removeHook();
     }
     if (fs.existsSync(this.tokenPath)) {
       fs.unlinkSync(this.tokenPath);
@@ -75,97 +100,52 @@ export class CommitGuard {
   }
 
   async isInstalled(): Promise<boolean> {
-    if (!fs.existsSync(this.hookPath)) {
-      return false;
-    }
-    const content = fs.readFileSync(this.hookPath, "utf8");
-    return content.includes("FailSafe Pre-Commit Guard");
+    const script = readHook(this.hookPath);
+    return script !== null && isFailSafeHook(script);
   }
 
-  private async detectExistingHooks(): Promise<HookDetection> {
-    if (
-      fs.existsSync(path.join(this.workspaceRoot, ".pre-commit-config.yaml"))
-    ) {
-      return {
-        exists: true,
-        path: this.hookPath,
-        type: "pre-commit-framework",
-      };
-    }
-    if (this.readGitConfigHooksPath() !== null) {
-      return { exists: true, path: this.hookPath, type: "husky" };
-    }
-    if (fs.existsSync(this.hookPath)) {
-      return { exists: true, path: this.hookPath, type: "raw" };
-    }
-    return { exists: false, path: this.hookPath, type: "none" };
-  }
-
-  /** Reads core.hooksPath from the shared git config without spawning a shell process. */
-  private readGitConfigHooksPath(): string | null {
-    const gitConfigPath = path.join(this.commonDir, "config");
-    if (!fs.existsSync(gitConfigPath)) {
-      return null;
-    }
-    const content = fs.readFileSync(gitConfigPath, "utf8");
-    const match = content.match(/^\s*hooksPath\s*=\s*(.+)$/m);
-    return match ? match[1].trim() : null;
-  }
-
-  private async chainExistingHook(detection: HookDetection): Promise<void> {
-    if (!detection.exists || detection.type === "none") {
-      return;
-    }
-    if (!fs.existsSync(this.hookPath)) {
-      return;
-    }
-    const backupPath = this.hookPath + this.backupSuffix;
-    if (!fs.existsSync(backupPath)) {
-      fs.renameSync(this.hookPath, backupPath);
+  private removeHook(): void {
+    this.saved.setCurrentAside(); // keeps a FailSafe hook that somebody edited
+    const previous = this.saved.newest();
+    if (previous !== null) {
+      fs.renameSync(previous, this.hookPath);
+    } else {
+      fs.rmSync(this.hookPath, { force: true });
     }
   }
 
-  private async writeHookScript(): Promise<void> {
-    if (!fs.existsSync(this.hookDir)) {
-      fs.mkdirSync(this.hookDir, { recursive: true });
-    }
-    const backupPath = this.hookPath + this.backupSuffix;
-    const chainLine = fs.existsSync(backupPath)
-      ? `\n# Chain to original hook\n"${backupPath}" "$@" || exit $?\n`
-      : "";
-    // Lazy port: resolved at write time so the hook carries the ConsoleServer's
-    // actual bound port, not a compile-time constant.
-    const port = typeof this.apiPort === "function" ? this.apiPort() : this.apiPort;
-    const script = [
-      "#!/bin/sh",
-      "# FailSafe Pre-Commit Guard — thin client querying commit-check endpoint",
-      `FAILSAFE_PORT="${port}"`,
-      `TOKEN_FILE="$(git rev-parse --git-dir)/failsafe-hook-token"`,
-      "",
-      'if [ ! -f "$TOKEN_FILE" ]; then',
-      "  exit 0",
-      "fi",
-      "",
-      'TOKEN=$(cat "$TOKEN_FILE")',
-      "response=$(curl -sf --max-time 2 \\",
-      '  -H "X-FailSafe-Token: $TOKEN" \\',
-      `  "http://127.0.0.1:\${FAILSAFE_PORT}/api/v1/governance/commit-check" 2>/dev/null)`,
-      "",
-      "if [ $? -ne 0 ]; then",
-      "  exit 0",
-      "fi",
-      "",
-      'allow=$(echo "$response" | grep -o \'"allow":true\')',
-      'if [ -z "$allow" ]; then',
-      '  reason=$(echo "$response" | grep -o \'"reason":"[^"]*"\' | cut -d\'"\' -f4)',
-      '  echo "[FailSafe] Commit blocked: $reason"',
-      "  exit 1",
-      "fi",
-      chainLine + "exit 0",
-      "",
-    ].join("\n");
+  /** Windows has no executable bit, so there every hook counts as executable. */
+  private isExecutable(file: string): boolean {
+    return process.platform === "win32" || (fs.statSync(file).mode & 0o111) !== 0;
+  }
 
-    fs.writeFileSync(this.hookPath, script, { mode: 0o755 });
+  /** Lazy port: the hook carries the ConsoleServer's bound port, not a constant. */
+  private resolvePort(): number {
+    return typeof this.apiPort === "function" ? this.apiPort() : this.apiPort;
+  }
+
+  /**
+   * Writes the script beside `file`, lets `prepare` clear the way, then renames
+   * it into place, so git never runs half a script. Places nothing when
+   * `prepare` returns null. What it does return undoes it if the rename fails.
+   */
+  private placeHookScript(file: string, port: number | string, prepare: () => (() => void) | null): boolean {
+    fs.mkdirSync(this.hookDir, { recursive: true });
+    const temp = `${file}.failsafe-${process.pid}.tmp`;
+    try {
+      fs.writeFileSync(temp, renderCommitHook(port), { mode: 0o755 });
+      const undo = prepare();
+      if (undo === null) return false;
+      try {
+        fs.renameSync(temp, file);
+      } catch (error) {
+        undo();
+        throw error;
+      }
+      return true;
+    } finally {
+      fs.rmSync(temp, { force: true });
+    }
   }
 
   private async persistToken(): Promise<void> {
@@ -173,4 +153,18 @@ export class CommitGuard {
     // Note: mode 0600 is POSIX-only; on Windows this has no effect (NTFS ignores POSIX permission bits)
     fs.writeFileSync(this.tokenPath, token, { mode: 0o600 });
   }
+}
+
+/**
+ * The guard FailSafe runs with. Starting it also repairs a hook from an earlier
+ * release, which could skip the repository's own pre-commit hook.
+ */
+export function startCommitGuard(
+  workspaceRoot: string,
+  apiPort: () => number,
+  onRepairFailed: (error: unknown) => void,
+): CommitGuard {
+  const guard = new CommitGuard(workspaceRoot, apiPort);
+  void guard.repairInstalledHook().catch(onRepairFailed);
+  return guard;
 }

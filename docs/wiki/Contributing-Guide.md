@@ -88,7 +88,7 @@ All contributions must follow the Section 4 Razor:
 - **250 lines** maximum per file
 - **3 levels** maximum nesting depth
 
-When a module exceeds these limits, decompose it into smaller modules. This is enforced by the EnforcementEngine at save-time in governance modes.
+When a module exceeds these limits, decompose it into smaller modules. The limits are checked in review and by `/qor-audit`. FailSafe does not check them when a file is saved.
 
 ## SHIELD Workflow for Contributors
 
