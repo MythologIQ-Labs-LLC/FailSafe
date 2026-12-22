@@ -1,0 +1,17 @@
+{
+ "number": 1154,
+ "title": "GATE TRIBUNAL - plan-528-b224-stale-lock-recovery (iteration 1) VETO",
+ "fields": {
+  "Timestamp": "2026-12-22T17:37:01Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-22T0233-5953d6`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO (specification-drift, infrastructure-mismatch)",
+  "Target": "`.failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md` (iteration 1, sha256 41558ecffea6278b9e7ac18bd121bdbd33436324798cc33be12d72fb9743babc)",
+  "Report": "`.failsafe/governance/evidence/issue-528-b224/AUDIT-PLAN-iter1.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-22T0233-5953d6/audit-iter1.json` (singleton audit.json is identical; ai_provenance audit / claude / human_oversight override, owner authorization 11 for the #528 B224 audit and seal gates only; override means no human reviewed this gate)",
+  "Owner Authorization": "`.failsafe/governance/evidence/issue-528-b224/OWNER-OVERRIDE-AUTHORIZATION-11.md` (sha256 df32043f086e7e928a71a5be316014bdc3e5d7d1973ec4171cbf4e3321de527c)"
+ },
+ "body": "GATE TRIBUNAL iteration 1 for #528 B224. Under owner authorization 14 (sha256 4461ee2e...), a fresh-context independent AI Judge that did not write the plan re-ran the audit with sanitized host paths. No human reviewed it. The verdict is the AI Judge's, and the override authorizes nothing beyond this gate's attribution. The Judge formed its own verdict before reading the original iteration-1 report (dd85e468). Its verdict equals the original's (VETO, L2), and the report records the finding-level comparison. Root cause LD1-LD3 is confirmed against proper-lockfile 4.1.2 and baseline d06c666b, with every cited line re-verified. The sole-marker claim is sound among fixed builds. VETO on five grounds: V1, LD6 ownership requires the marker and LD7 unlinks it before the stillOurs-guarded rmdir loop, so a literal release leaves the lock (probe) and the unchanged T21 (e)(i) and T1 rows cannot pass, and the post-unlink guard is undefined; V2, the marker write changes the directory mtime, so proper-lockfile's refresh timer fires onCompromised and clearLibraryState then gets ENOTACQUIRED (probe), which the OpenHands import's await-spanning hold reaches, and none of it is analysed in LD8; V3, EPERM, EACCES and EBUSY are unspecified in reapStale and the release unlink; V4, D4 omits M5; V5, the LD9 250-line claim is false for RiskStore.test.ts (608 lines). The original's further grounds (Windows ENOTEMPTY with an open marker handle, junction handling, the Q2 mixed-version claim, margin shrink, and empty-stale-directory two-process coverage) were not raised by this re-run. They are listed in the comparison section of the report, not adopted. verdict_reconcile rc 1, only verdict-not-pass. Shadow Genome #421. Next: Governor amends the plan as iteration 2 and re-runs /qor-audit. No source edit, push, PR or merge."
+}

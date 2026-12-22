@@ -1,228 +1,210 @@
 # AUDIT REPORT
 
-**Tribunal Date**: 2026-12-09T22:52:00Z
-**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 3, sha256 fa0146f26b2bddcb598eb04b03a273e4db923e03d615dea4f27fc19592264667 LF-normalized, committed at `8f65fc15`)
-**Plan binding**: `.qor/gates/2026-12-09T2210-f2fdcc/plan.json` (byte-identical to `plan-iter3.json`); `check_prior_artifact` found it and it is valid.
-**Prior verdicts**: VETO L2, ledger #1144 (`AUDIT-PLAN-iter1.md`, grounds V1-V3); VETO L2, ledger #1146 (`AUDIT-PLAN-iter2.md`, grounds V1-V2), both under `.failsafe/governance/evidence/issue-701/`.
-**Research**: `docs/research-brief-701-nested-manifest-reconstruction-2026-12-09.md` (ledger #1142).
-**Baseline**: protected `main@17453f72d5fd8840083e0a4a91544f048e9f76b6` (tree `c94e99a5`, the merge base of the branch); installed frozen qor-logic 0.176.1 on CPython 3.11.9 (three pins re-hashed: `2bcf5b81...a7147c`, `64782f68...6515ac`, `ca6eb4d1...e4dbb`).
-**Session**: `2026-12-09T2210-f2fdcc`
+**Tribunal Date**: 2026-12-22T17:35:57Z
+**Target**: `.failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md` (iteration 1)
+**Plan sha256**: `41558ecffea6278b9e7ac18bd121bdbd33436324798cc33be12d72fb9743babc` (committed LF blob at `0255714d`; working copy checked equal before hashing)
+**Session**: `2026-12-22T0233-5953d6`
 **Risk Grade**: L2
-**Auditor**: the Qor-logic Judge, a fresh-context subagent. It wrote none of the research, plan or code and did not audit iterations 1 or 2. `audit_risk_score` returned `option_b_required: true` (high-citation-surface); this review is the Option B review. No external reviewer or codex plugin is configured (solo mode; `capability_shortfall` emitted to the local, untracked shadow log).
-**Step 0**: `plan_iteration_status_lint` exit 0. Unchanged-plan short-circuit `should_skip=False` (content hash `fa0146f2...` differs from iteration 2). Cycle-count `check` and `check_session_total` both None. The explicit plan path was used because the frozen resolver refuses `fix/` branches.
-**Health and ledger**: `governance-health --profile skill-entry` 8/8 OK. `verify-ledger --post-anchor --boundary 382` post-anchor clean.
+**Auditor**: The QoreLogic Judge (fresh-context independent AI re-run under owner authorization 14; no human reviewed this gate)
+**Host**: Windows 11 x64, Node v24.19.0, worktree `<WT>` at `fix/528-b224-stale-lock-recovery` HEAD `0255714d`; probes in `<TEMP>/claude/s/.../scratchpad/r528/rerun-iter1/`
 
 ---
 
-## VERDICT: PASS
+## VERDICT: VETO
 
 ---
 
 ### Executive Summary
 
-Iteration 3 closes both grounds of #1146, and the three grounds of #1144 stay closed. The Judge built all 14 planned tests from the plan text in a session scratch directory (never in the repository) and ran them with the 29 carried tests against `git archive 2dad165e tools/governance`:
-- 43 tests ran: the 29 carried tests pass, exactly the 12 red-marked tests fail, the CR-holding guard passes, and the leaf-link test skips (`WinError 1314`, Q1).
-- Each of the 12 failures is behavioural: a wrong exit code, a written fsmonitor marker, or 2 plan opens instead of 1. None fails on wording.
-
-The Judge then drafted LD2, LD3, LD9 and LD10 from the plan text alone, in scratch:
-- All 43 tests pass, with the one leaf-link skip.
-- The Razor holds.
-- A 30-case manifest fuzz and a plan/argument sweep end only in exit 0 or a refusal with exit 2. None ends in a traceback or exit 1.
-- The real-repository probe gives exit 0, target `[6, 1, 0]`, `highest_tag` `v6.0.13` and blob `c5e9a878`.
-
-Every citation in LD1 to LD10 was re-walked. The ledger chain #1142 to #1147 is exact. No binding ground remains.
-
-### Closure of prior grounds
-
-| Ground | Iteration 3 answer | Judge result |
-|---|---|---|
-| #1144 V1 owner-rejected duplicate or non-root JSON version | LD9, LD10 (unchanged from iteration 2) | CLOSED. On the carried code, both repeated-key cases and all 9 canonical-root cases exit 0 with target `[6, 1, 0]`, and a run without `--repo-root` from the fixture directory exits 0. With the draft, each one exits 2 with the planned message. Scope: owner comment 7565620758 ("Require explicit repo root"; "duplicate JSON keys and mismatched canonical root version"). |
-| #1144 V2 same-bytes test not red | Count every `Path.open` of the plan | CLOSED. Python 3.11.9 `pathlib.py`: `read_bytes` opens through `self.open` (line 1050) and `read_text` does too (line 1058). On the carried code the assertion fails with `2 != 1`. The draft (`plan.read_bytes()` once) passes. |
-| #1144 V3 CRLF red claim depends on host | Repository-local `core.autocrlf` | CLOSED. The host's system `core.autocrlf` is `true`. On the carried code the CRLF image with local `false` exits 2 (`differs`), and the first-line-CRLF near image with local `true` exits 0. Both are red regardless of the host's setting. |
-| #1146 V1 red-first counts and D4 false | 12 marked red (linked ancestor now marked, red on behaviour); CR-holding test green; leaf may skip | CLOSED. There are exactly 12 "Red on Phase 1" marks. The Judge's red run fails exactly those 12 and no others. The linked-ancestor test exits 0 on the carried code (a junction to identical bytes). The CR-holding test passes. D4 ("12 red-marked tests fail on the Phase 1 commit"; "43 tests, at most one disclosed skip") is met on this host. |
-| #1146 V2 LD9 traceback path | Every step of the root path must be an object or table; four cases added | CLOSED. Each of the following exits 0 on the carried code: `[{"version":"6.0.13"}]` as `package.json`, `[[project]]`, `project = "x"` with a version under `[tool.y]`, and `[[package]]` as `Cargo.toml`. The draft, which follows the amended LD9 text (refuse unless each step is a mapping), refuses each with exit 2 and `no string version in its <root object/project/package>`. |
-
-### Independent reproduction (disposable fixtures in a session scratch directory)
-
-| Claim | Judge result |
-|---|---|
-| LD1: the four blobs at `2dad165e` and `8b16b9a8` | MATCH: `ebfb9e2e`, `a242fb17`, `2577b732` and `68016048` at both commits. |
-| Phase 1: 29 carried tests green | MATCH. They pass in the red run (`-X pycache_prefix=<fresh>`, `unittest discover -p "test_*nested*.py"`). |
-| LD2 citation | MATCH: line 141 is `git(repo_root, "diff", "--quiet", commit, "--", path)`. |
-| LD3 citations | MATCH: line 193 is `parse_change_class(plan)` and line 197 is `plan.read_bytes()`. Frozen `governance_helpers.py` line 72 is `m = _CHANGE_CLASS_RE.search(text)`. `_decode` has one caller at `2dad165e` (line 144), as LD3 now states. |
-| LD5 README | MATCH: blob `43cc3f1a`, 118 lines, `## ssdf_governance_emit.py (#699)` at line 8, `## append_epoch_entry.py (#467)` at line 115. |
-| LD6 `.gitignore` line 151 | MATCH: `tools/governance/__pycache__/`. |
-| LD7 frozen route (lines 50-60) | MATCH. Frozen `validate` on this plan returns `version-not-applicable`, `current_highest (6, 0, 13)`. |
-| LD8 emitter and #699 re-chain precedent | MATCH: `tools/governance/ssdf_governance_emit.py` and `.failsafe/governance/evidence/issue-699/LEDGER-RECHAIN.md` exist. |
-| LD9 real manifest | MATCH: blob `c5e9a878e1e5b74e98dda491447ec647e5990d88`. The draft's LD9 accepts it: no repeated key, and the root `version` `6.0.13` equals the single `_JSON_RE` match. |
-| D4 real-repository probe (draft, `-I -X pycache_prefix=<fresh>`, feature probe, `--manifest FailSafe/extension/package.json --repo-root .`) | MATCH: exit 0, target `[6, 1, 0]`, `current_highest [6, 0, 13]`, `highest_tag` `v6.0.13`, `tag_count` 69, blob `c5e9a878`, head `8f65fc15`. No `__pycache__` was written beside the tool. |
-| Red-first, the 12 marked tests (carried code) | MATCH, all behavioural. Assume-unchanged and skip-worktree: exit 0. Fsmonitor: marker written. CRLF image: exit 2. Near images: first-line variant exit 0. Linked ancestor: exit 0. Conflicting declarations: exit 0 in both orders. Duplicate or invalid declaration: exit 0 for both bodies. Same bytes: 2 opens. Repository root: exit 0. Repeated keys: exit 0 for both. Canonical root: exit 0 for all 9. |
-| Not red | CR-holding guard passes on the carried code (exit 2). Leaf link skips (`WinError 1314`). |
-
-### Draft conformance (LD2, LD3, LD9, LD10 written from the plan text only)
-
-- **LD2**: `worktree_identity(repo_root, path, blob)` walks each component with `os.lstat`. It refuses `S_ISLNK`, or `FILE_ATTRIBUTE_REPARSE_POINT` read with `getattr`. It refuses a non-directory ancestor or a non-regular leaf. It reads the leaf once and accepts only the exact blob, or its exact CRLF image when the blob holds no CR. `manifest_blob` prefixes the commit id, so a link refusal reads `<path> in the working tree differs from commit <id>: 'pkg' is a link or reparse point`. The carried `differs` assertions and the carried junction test stay green.
-- **LD3**: the plan is read once. The draft refuses unless there is exactly one line matching `^\*\*change_class\*\*:` and exactly one match of the pinned `_CHANGE_CLASS_RE`.
-  - Refused (exit 2): a BOM plan, a lone-CR conflict, a directory, a missing file and invalid UTF-8.
-  - Accepted, as frozen `search` does: a declaration whose class is on the next line.
-  - The plan itself is read as `governance` (`version-not-applicable`), and its `plan_sha256` equals its content hash.
-- **LD9**: the 30-case fuzz covered:
-  - repeated, escaped, nested and array-valued keys
-  - BOM, NaN and Infinity, trailing data, a NUL byte
-  - deep nesting in JSON and TOML (`RecursionError`), integers past the 4300-digit limit
-  - lone surrogates, leading zeros
-  - dotted and inline `project.version`
-  - multi-line strings that hold a frozen match
-  - Poetry-only and workspace-inherited versions, a doubled `[package]` table
-
-  Every case exits 0 with a version equal to the parsed root version, or exits 2. None tracebacks or exits 1.
-- **LD10**: without `--repo-root`, argparse exits 2 with empty stdout and stderr naming `--repo-root`.
-
-### Violations Found
-
-None.
+The plan correctly identifies the B224 root cause (proper-lockfile 4.1.2 removes a stale lock by path with no ownership check) and every cited line was re-verified at `d06c666b`. The marker-claim protocol (LD4) and the refusal of proper-lockfile's removal (LD5) are sound in their acquisition half. The release half is not: LD6 makes the ownership predicate require the marker, and LD7 removes the marker and then runs the existing transient-retry loop, which checks that same predicate before every `rmdir`. Taken as written, every release leaves the lock directory behind, so the regression rows the plan promises "unchanged in assertions" (T21 (e)(i), T1, T1b) cannot pass, and the guard that would protect the post-unlink retries is left undefined. A probe reproduces this. The plan also leaves an undisclosed interaction with proper-lockfile's refresh timer and an unspecified error contract for transient Windows errors inside the new reap path. A locked decision that cannot be implemented as written mandates VETO.
 
 ### Audit Results
 
-#### Prompt Injection Pass
-**Result**: PASS. `prompt_injection_canaries` exit 0 over ARCHITECTURE_PLAN, META_LEDGER, CONCEPT, the plan and the brief. It printed 4 WARN `<script` code-span hits, all in historical META_LEDGER text.
-
-#### Version-Applicability Pass
-**Result**: PASS. `change_class: governance`; frozen `validate` returns `version-not-applicable` (LD7).
-
 #### Security Pass
-**Result**: PASS. There are no credentials, auth stubs or bypassed checks. The tool is read-only, and every refusal fails closed (exit 2).
 
-#### OWASP Top 10 Pass
-**Result**: PASS.
-- A03: list-form argv, `shell=False`, `GIT_*` removed. LD2 removes the one git call that ran a configured program.
-- A04: no error path exits 0 or 1. Draft evidence is above.
-- A05: no secrets.
-- A08: `json` and `tomllib` parse data only. `ast` reads literals. The one execution is of pinned, hash-verified bytes.
+**Result**: PASS
+No auth paths, credentials, placeholder logic or disabled checks. No `TODO`, `NotImplemented` or hardcoded allow/deny in the proposed design.
 
 #### Ghost UI Pass
-**Result**: PASS (not applicable). The plan has no UI.
+
+**Result**: PASS (not applicable)
+No UI surface.
 
 #### Section 4 Razor Pass
-**Result**: PASS (measured on the Judge's scratch draft).
 
-| Check | Limit | Draft | Status |
-|---|---|---|---|
-| Max function lines | 40 | `check_repository` 20, `verdict` 19, `worktree_identity` about 16, `canonical_version` 8 | OK |
-| Max file lines | 250 | `version_applicability_nested.py` 246 (tight); `nested_manifest_git.py` 173; `nested_manifest_version.py` 41; new test file 173 | OK |
-| Max nesting depth | 3 | 3 (carried `_entry`); new code 2 | OK |
+**Result**: PASS (with an accuracy note, V5)
+
+| Check | Limit | Blueprint Proposes | Status |
+| --- | --- | --- | --- |
+| Max function lines | 40 | `waitForLock` 37 at baseline (verified lines 137-173), loop body unchanged; new functions specified at <= 40 | OK |
+| Max file lines | 250 | `crossProcessLock.ts` 232 at baseline (verified); moves ~40 lines out to `lockOwnership.ts` | OK |
+| Max nesting depth | 3 | stated <= 3 | OK |
 | Nested ternaries | 0 | 0 | OK |
 
-#### Self-Application Sub-Pass
-**Result**: PASS. `originating_remediation` is FailSafe #701. Its disciplines are "exactly one, source-bound" and "refuse, never a traceback".
-- Applied to the plan itself: the plan has exactly one line-start `**change_class**:` declaration. Its in-text `hotfx` example sits inside a list-item code span, so a conforming checker reads it as `governance`.
-- Its red-first evidence now reproduces against the carried commit.
-- LD9's error paths are closed in the text, and the draft confirms them.
-
-#### Test Functionality Pass
-**Result**: PASS.
-
-| Test | Invokes unit? | Asserts on output? | On `2dad165e` (Judge) |
-|---|---|---|---|
-| assume-unchanged dirty manifest refused | yes (CLI) | exit, stdout, stderr | red (exit 0) |
-| skip-worktree dirty manifest refused | yes | exit, stdout, stderr | red (exit 0) |
-| fsmonitor program not run | yes | exit, target, marker | red (marker written) |
-| CRLF image accepted | yes | exit, target, blob | red (exit 2) |
-| near images refused | yes | exit, message | red (first-line exit 0) |
-| CR-holding blob CRLF copy refused | yes | exit | green (guard, as the plan states) |
-| linked ancestor refused | yes | exit, names link | red (exit 0) |
-| linked leaf refused | yes | exit | skipped (`WinError 1314`; Q1) |
-| conflicting declarations refused | yes | exit, message | red (exit 0, both orders) |
-| duplicate or invalid declaration refused | yes | exit | red (exit 0) |
-| class and sha256 from the same bytes | yes (in process) | open count, hash, class | red (2 opens) |
-| repository root required | yes | exit, stdout, stderr | red (exit 0) |
-| repeated JSON keys refused | yes | exit, message | red (exit 0) |
-| version outside the canonical root refused (9 cases) | yes | exit, message | red (exit 0, all 9) |
-
-None is presence-only. `plan_test_lint` exit 0. `prose_test_lint` is not applicable: the plan adds no SKILL.md test.
-
 #### Dependency Pass
-**Result**: PASS. Standard library only (`json`, `tomllib` of Python 3.11). No new dependency.
 
-| Package | Justification | <10 lines vanilla? | Verdict |
-|---|---|---|---|
-| (none) | - | - | PASS |
-
-#### Macro-Level Architecture Pass
-**Result**: PASS. Git and working-tree access stays in `nested_manifest_git.py`, manifest parsing goes in the new `nested_manifest_version.py`, and verdict assembly with frozen loading stays in the checker. There is no cycle: `nested_manifest_version` imports only `Refusal`.
-
-#### Feature Test Coverage Pass
-**Result**: PASS (exempt). The block declares None, and the plan touches only `tools/governance/` and governance records.
-
-#### Infrastructure Alignment Pass (full re-walk, iteration 3)
-**Result**: PASS.
-- Every citation in LD1 to LD10 was re-walked against the current tree, `2dad165e`, `8b16b9a8`, `17453f72` and the installed frozen sources (table above).
-- `plan_grep_lint` truth-checked 5 citations with 0 warnings. `runtime_contract_walk` reported 0 findings.
-- New files (`nested_manifest_version.py`, `test_nested_manifest_identity.py`) are declared NEW in Affected Files. Cross-module names (`worktree_identity`, `decode`, `canonical_version`) are declared in the Phase 2 Affected Files.
-- The Delivery-Branch Currency check passes: the branch's merge base is protected main `17453f72`, and `delivery_branch_lint` exit 0.
-
-#### Filter-Stage Ordering Coherence
-**Result**: PASS. The order is:
-1. read the plan once
-2. one declaration
-3. route (governance returns before any manifest read)
-4. repository checks
-5. HEAD
-6. verified walk
-7. working-tree identity
-8. single match
-9. canonical root (needs the decoded verified blob and the match)
-10. tags
-
-Every stage's preconditions run before it.
+**Result**: PASS
+No new dependency; proper-lockfile 4.1.2 verified in the baseline lockfile (`package-lock.json` line 7247) and its cited lines verified in the installed copy (`lockfile.js` 56, 73, 90, 219; `adapter.js` 6).
 
 #### Orphan Pass
-**Result**: PASS.
 
-| Proposed file | Entry point connection | Status |
-|---|---|---|
-| `nested_manifest_version.py` | imported by `version_applicability_nested.py` | Connected |
-| `test_nested_manifest_identity.py` | matched by `test_*nested*.py` in the CI command | Connected |
+**Result**: PASS
+`lockOwnership.ts` is imported by `crossProcessLock.ts`; `staleRecoveryGates.ts` by `riskStoreChild.ts`; the two new `*.test.ts` files are picked up by the extension-host glob `**/*.test.js` (`src/test/suite/index.ts` line 20) and claimed by `scripts/test-file-discovery.cjs`.
 
-#### Pre-audit lints (WARN-only)
-- `ci_coverage_lint`, `plan_enumeration_lint`, `plan_text_consistency_lint`, `delivery_branch_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_feature_tdd_lint` and `gate_schema_freeze_lint`: exit 0.
-- `workspace_fragility_check`, `plan_live_progress_lint` and `publication_boundary_lint`: repository-wide pre-existing findings. None is in this plan or in the `issue-701` records.
-- `sg_closure_lint`: crashed on a missing in-package doctrine path. This is a frozen tooling defect, not a defect of this plan.
+#### Macro-Level Architecture Pass
 
-### Notes (non-binding)
+**Result**: FAIL
+The ownership predicate (LD6) and the release procedure (LD7) contradict each other (V1). Consumer impact (LD8) is incomplete (V2). The reap path's error contract is undefined (V3).
 
-- **N1**: The red mark on `test_linked_ancestor_directory_is_refused` rests on the Windows junction, which the carried `git diff` follows. On a POSIX host the test uses a directory symbolic link. Git may treat a symlinked leading directory as a change, so that test could be green on the carried code there. D4 is met on the Windows qualification host that Q1 names. The implement record should name the host its red run used.
-- **N2**: Under LD9 an escaped root key (`"version"`) with a nested plain match of equal value is accepted. The verdict version still equals the parsed root version, so the "exactly one, canonical" rule holds.
-- **N3**: Not run by the Judge: `npm --prefix FailSafe/extension run test:node` and `governance:ledger-fork` (records-only audit commit, no push). The leaf-link test could not run on this host.
+### Evidence verified
 
-### Ledger verification
+- LD1-LD3, LD5, LD8, LD9 grep citations: all reproduced exactly at `d06c666b` (crossProcessLock.ts 126, 128, 183, 186, 206; RiskStore.ts 217, 220, 223; writeFileAtomic.ts 49, 53; nonceStore.ts 121; openhands-import.ts 191; file length 232).
+- proper-lockfile sync adapter: `createSyncFs` wraps `fs[\`${method}Sync\`]` of the object passed, so a per-call `{ ...fs, rmdirSync: refuseRemoval }` does route `removeLock` into `refuseRemoval` (LD5 mechanism holds). The `onExit` hook also uses `options.fs.rmdirSync`, so it is refused too (consistent with the disclosed limitation).
+- Branch diff `d06c666b..0255714d` touches no product source (plan commit only).
 
-- The `docs/META_LEDGER.md` blob on main is a byte prefix of the HEAD blob (3014374 of 3029392 bytes; the index holds LF, the working copy CRLF, LF-equal). Main's tail #1141 chain is `2afb93658b6825ca50b0859ae3b7f324b0c56d37897560858c3ab4e2983faca7`.
-- Each entry was recomputed with frozen `chain_hash`. Every content hash equals the LF-normalized sha256 of its report at HEAD, and every previous hash equals the prior chain:
+### Violations Found
 
-| Entry | Report | Chain hash |
-|---|---|---|
-| #1142 | brief | `8bd33802410060a9...` |
-| #1143 | `plan-iter1.md` | `f9f59de159e98223...` |
-| #1144 | `AUDIT-PLAN-iter1.md` | `59b9e459bd055980...` |
-| #1145 | `plan-iter2.md` | `df9fe94729999b5f...` |
-| #1146 | `AUDIT-PLAN-iter2.md` | `d20f798cb4d44fee...` |
-| #1147 | the plan (iteration 3) | `2edd646e1fe6269ab32188f54855e6e9db9dbdbd84006e5c0e3174c4f0c0f214` |
+Categories use the audit gate schema's closed enum: specification-drift (V1, V3, V4, V5) and infrastructure-mismatch (V2).
 
-### Documentation Drift
+| ID | Category | Location | Description |
+| --- | --- | --- | --- |
+| V1 | specification-drift (LD6/LD7 contradiction) | Plan LD6, LD7; Phase 2 regression set | `isOwned` requires `lstat(lockDir/marker)` to be a regular file; `stillOurs = budgetLeft() && isOwned(claim)`. LD7 unlinks the marker and then removes the directory "with the existing transient-retry loop", which (baseline lines 213-232) calls `stillOurs()` before every `rmdir`. After the unlink, `stillOurs()` is false, so the loop logs "Left ... in place" and never removes the directory. If the order is reversed, `rmdir` fails ENOTEMPTY on every attempt. Either way every release leaves the lock behind, and the next acquirer waits `staleMs`. Probe `probe-ld7.cjs`: "attempt 1: guard false -> left risks.json.lock in place" (reading A); "attempt 1-3: ENOTEMPTY" (reading B). This contradicts the regression rows the plan holds unchanged: T21 (e)(i) asserts the lock is gone and the next acquire is immediate; T1/T1b (300 and 200 back-to-back mutates) would serialize on 5 s stale waits. Making it work requires a different guard for the post-unlink `rmdir` retries, which the plan does not define. The only remaining identity fields (dev, ino, birthtimeNs) are the ones LD6 itself says need the marker as protection against Linux inode reuse, and T21 (e)(ii) (directory replaced between retries) depends on that guard. |
+| V2 | infrastructure-mismatch (undisclosed consumer behaviour) | Plan LD6, LD8 | proper-lockfile's refresh timer (`updateLock`, lockfile.js 99-170) compares the directory mtime with the mtime it recorded at acquire. The marker write changes the directory mtime (it also moves it back from the probe's future-rounded value), so the first refresh tick declares the lock compromised: `onCompromised` fires, `locks[file]` is deleted, and the later `clearLibraryState` gets ENOTACQUIRED and logs a warning. Probe `probe-refresh.cjs`: "dir mtime changed by marker write: true", "onCompromised events after 1.5 s async hold: [ECOMPROMISED ...]", "unlockSync threw ENOTACQUIRED". Synchronous holders never reach a tick, but the OpenHands import holds the lock across `await deps.keys.readUnderLock()` (openhands-import.ts 191-197; staleMs 30000, tick 15 s). LD8 states that consumers are unchanged without this analysis, and no test or disclosure covers it. |
+| V3 | specification-drift (undefined error contract) | Plan LD5 (a)/(b), LD7 | `reapStale` specifies only ENOENT/ENOTEMPTY handling. EPERM, EACCES and EBUSY from `readdirSync`, `lstatSync`, `unlinkSync` or `rmdirSync` are not specified. These are routine on Windows (scanner handles), and the existing code treats them as contention (`TRANSIENT`, crossProcessLock.ts 57). As planned they would escape `acquireFileLock` as raw, untyped errors instead of the store's LOCK_* errors. The same gap applies to the marker `unlinkSync` in LD7 release. No unit test covers it. |
+| V4 | specification-drift (consistency) | Plan Phase 2 "Mutation checks" vs DoD D4 | Five mutations are defined (M1-M5), but D4 requires only "M1-M4 each failing the named test". M5 (no `clearLibraryState` after a failed claim) is the only check on the proper-lockfile state leak and is dropped from the acceptance criteria. |
+| V5 | specification-drift (accuracy) | Plan LD9 | "every touched file stays at most 250 lines": `RiskStore.test.ts`, a touched file, is already 608 lines. The edit is three lines and the file was oversized before, but the stated claim is false as written. |
 
-None. `terms: none`, `doc_tier: standard`; `render_drift_section` returned an empty string.
+### Non-blocking confirmations
 
-## Process Pattern Advisory
+- LD4 claim exclusivity holds: two claimers cannot both see a sole marker, a marked directory cannot be `rmdir`ed, and a blind `rmdir` in LD5 (a) can only hit an unmarked fresh directory, which turns into a failed claim and a retry.
+- The Phase 1 forced interleaving still stages the race after the fix. B's first patched removal is `unlinkSync(M0)` in `reapStale`, and its subsequent `rmdirSync(lockDir)` lands on A's fresh directory. Neither child is ticketed on its first attempt (`lockQueue.mayAttempt`, line 79), so both reach removal. The gate timeouts (2 x 1000 ms) fit inside the default 4000 ms budget.
+- Q1 (Linux evidence) and Q2 (mixed versions) are properly disclosed. On Q3: the independent reproduction (forced interleaving 120/120 and 119/120 losses) is sufficient research grounding, and this finding does not block.
 
-<!-- qor:veto-pattern-advisory -->
-No repeated-VETO pattern detected in the last 2 sealed phases.
+### Required Remediation
 
-### Disposition
+1. V1: Respecify LD7 so that the marker unlink and the directory removal have one guard that can be implemented, with every retry still guarded. Define the predicate used after the marker is gone and show why it is safe against directory replacement, including Linux inode reuse. Add a unit test (U9 extension or new) that the owned release removes the directory under a transient EPERM, and confirm T21 (e)(i)/(ii) and T1 stay unchanged.
+2. V2: Analyse the refresh-timer interaction. Either keep proper-lockfile's recorded mtime consistent (for example, by disabling or neutralising the refresh), or disclose and test the compromised path, including the OpenHands async hold. Update LD8 accordingly.
+3. V3: Specify how `reapStale`, `claimOwnership` and `releaseOwnership` handle EPERM/EACCES/EBUSY (contention or bounded retry, never a raw throw), and add a unit test.
+4. V4: Add M5 to D4.
+5. V5: Correct the LD9 claim, scoping it to product files or naming the pre-existing test file exception.
 
-PASS, L2. Implementation is admitted for plan-701 iteration 3 as written. Next: `/qor-implement`.
-- Phase 1 carries the four `2dad165e` blobs exactly.
-- Phase 2 commits `test_nested_manifest_identity.py` and runs it red against the Phase 1 commit before any source change. The implement record names the host and the leaf-link outcome.
-- Phase 3 appends the README with main's README as a byte prefix.
+## Comparison with original iteration-1 audit (dd85e468)
 
-No push, merge, version bump or tag is authorized by this verdict.
+This section was written after this report's verdict and findings were drafted. Until then, the original report was not read. The findings above were not changed to match it.
+
+- **Original verdict**: VETO, L2 (six grounds V1-V6; categories specification-drift, infrastructure-mismatch, coverage-gap).
+- **This re-run's verdict**: VETO, L2 (five grounds V1-V5 above).
+- **Verdicts equal**: yes. **Risk grade equal**: yes (L2).
+
+Findings in both (numbered as this report / original):
+- V1 / V1: LD7's release cannot remove the directory, because `stillOurs` needs the marker LD7 has just unlinked. T21 (e)(i) would fail, and the post-unlink guard is undefined.
+- V4 / V1 (second half): D4 lists M1-M4 while the plan defines and relies on M5.
+- V3 / V2 (part): the error mapping for non-ENOENT errors from `reapStale` (and from the LD7 unlink) is unspecified on Windows, so errors can escape as raw, untyped exceptions.
+- V2 / confirmation (not a ground): proper-lockfile's refresh timer calls `onCompromised` after the marker write changes the directory mtime, and the OpenHands import holds across an `await`. Both reports find this undisclosed. The original rated it harmless and non-blocking; this re-run lists it as a violation because LD8 asserts that consumers are unchanged without the analysis.
+
+Findings only in the original:
+- V2 (main part): on Windows, `rmdir` returns ENOTEMPTY after a marker unlink while another handle is open (reproduced there), and LD7 does not retry ENOTEMPTY. This re-run did not probe open-handle semantics.
+- V3: `reapStale` link and junction handling is undefined; `readdirSync` follows junctions, and a path-based unlink could reach outside the workspace.
+- V4: Q2's mixed-version safety claim is false: a fixed build's marker can land in an old build's replacement directory. D1 is not scoped by version.
+- V5: the 1000 ms margin shrinks by the claim latency, and the marker write cancels the probe's future-dated mtime.
+- V6: after Phase 2, the two-process test runs only on a marked fixture (the empty-stale-directory reap is untested across processes), and M1 is killed by LOCK_BLOCKED, not by a lost update. During its walk, this re-run noted that M1 would be killed by assertion 2 but accepted it and did not record it as a finding.
+- The original also included its own baseline reproduction (forced 60/60 missing; free-running 600 rounds, 0 missing, 1 LOCK_LOST). This re-run relied on the planner's evidence and on source verification, and did not re-run the harness.
+
+Findings only in this re-run:
+- V5: the LD9 claim "every touched file stays at most 250 lines" is false for `RiskStore.test.ts` (608 lines, pre-existing).
+- V2, rated as a violation rather than a confirmation (see above).
+
+Shared non-blocking assessments: the root cause (LD1-LD3) is confirmed; LD4 claim exclusivity holds among fixed builds; Q3 (no research gate) does not block; there are no security, ghost UI, dependency or orphan violations.
+
+## Oversight
+
+This report is a fresh-context independent AI Judge re-run, ordered by owner authorization 14 (`<TEMP>/.../OWNER-AUTHORIZATION-14.md`, sha256 `4461ee2ed09fb973f8e68d425cc74b766a206e57af3e8dcf97042a3a09470dde`). That authorization directs the re-run with sanitized host paths and forbids fabricating or altering audit outcomes. The audit gate records `human_oversight: override` under owner authorization 11 (`.failsafe/governance/evidence/issue-528-b224/OWNER-OVERRIDE-AUTHORIZATION-11.md`, sha256 `df32043f086e7e928a71a5be316014bdc3e5d7d1973ec4171cbf4e3321de527c`), scoped to the #528 B224 audit and seal gates only. "Override" means no human reviewed this gate. The verdict is the AI Judge's. The override records attribution only and softens no finding.
+
+## Appendix: probes (run from `<TEMP>/claude/s/.../scratchpad/r528/rerun-iter1/`)
+
+`probe-ld7.cjs` (no arguments): the LD6 `isOwned` predicate with the baseline `removeOwnLockDir` loop, under both orderings of LD7.
+
+```js
+// Probe: plan LD6 isOwned + LD7 releaseOwnership(claim, stillOurs) with the existing
+// removeOwnLockDir retry loop (guard checked before every rmdir), taken literally.
+const fs = require("fs"), os = require("os"), path = require("path"), crypto = require("crypto");
+const root = fs.mkdtempSync(path.join(os.tmpdir(), "ld7-"));
+const lockDir = path.join(root, "risks.json.lock");
+fs.mkdirSync(lockDir);
+const marker = `owner-${process.pid}-${crypto.randomBytes(8).toString("hex")}`;
+fs.writeFileSync(path.join(lockDir, marker), "", { flag: "wx" });
+const st = fs.lstatSync(lockDir, { bigint: true });
+const claim = { lockDir, marker, identity: { dev: st.dev, ino: st.ino, birthtimeNs: st.birthtimeNs } };
+function isOwned(c) {
+  try {
+    const s = fs.lstatSync(c.lockDir, { bigint: true });
+    if (s.dev !== c.identity.dev || s.ino !== c.identity.ino || s.birthtimeNs !== c.identity.birthtimeNs) return false;
+    return fs.lstatSync(path.join(c.lockDir, c.marker)).isFile();
+  } catch { return false; }
+}
+const stillOurs = () => isOwned(claim); // budget assumed left
+function removeOwnLockDir(dir, guard) {   // baseline loop, lines 213-232
+  for (let a = 1; a <= 3; a++) {
+    if (!guard()) { console.log(`attempt ${a}: guard false -> left ${path.basename(dir)} in place`); return; }
+    try { fs.rmdirSync(dir); console.log(`attempt ${a}: removed`); return; } catch (e) { console.log(`attempt ${a}: ${e.code}`); if (e.code==="ENOENT") return; }
+  }
+}
+console.log("owned before release:", stillOurs());
+// Reading A: check guard, unlink marker, then run the existing guarded loop.
+if (stillOurs()) { fs.unlinkSync(path.join(lockDir, marker)); removeOwnLockDir(lockDir, stillOurs); }
+console.log("lock dir exists after release (reading A):", fs.existsSync(lockDir));
+// Reading B: rmdir first (guarded loop) while marker present.
+fs.writeFileSync(path.join(lockDir, marker), "", { flag: "wx" });
+const st2 = fs.lstatSync(lockDir, { bigint: true }); claim.identity = { dev: st2.dev, ino: st2.ino, birthtimeNs: st2.birthtimeNs };
+removeOwnLockDir(lockDir, stillOurs);
+console.log("lock dir exists after release (reading B):", fs.existsSync(lockDir));
+fs.rmSync(root, { recursive: true, force: true });
+```
+
+Output:
+
+```
+owned before release: true
+attempt 1: guard false -> left risks.json.lock in place
+lock dir exists after release (reading A): true
+attempt 1: ENOTEMPTY
+attempt 2: ENOTEMPTY
+attempt 3: ENOTEMPTY
+lock dir exists after release (reading B): true
+```
+
+`probe-refresh.cjs <WT>/FailSafe/extension/node_modules/proper-lockfile`: a marker written after `lockSync`, then a 1.5 s asynchronous hold.
+
+```js
+// Probe: does a marker file written into a proper-lockfile lock dir after lockSync make
+// proper-lockfile's own refresh timer declare the lock compromised (as an async hold would)?
+const plf = require(process.argv[2]);
+const fs = require("fs"), os = require("os"), path = require("path");
+const root = fs.mkdtempSync(path.join(os.tmpdir(), "refresh-"));
+const file = path.join(root, "evidence.jsonl");
+const events = [];
+plf.lockSync(file, { realpath: false, stale: 2000, fs: { ...fs, rmdirSync: () => { throw Object.assign(new Error("x"), { code: "FAILSAFE_STALE_LOCK" }); } },
+  onCompromised: (e) => events.push(e.code + ": " + e.message) });
+const m0 = fs.statSync(file + ".lock").mtimeMs;
+fs.writeFileSync(path.join(file + ".lock", "owner-1-0123456789abcdef"), "", { flag: "wx" });
+const m1 = fs.statSync(file + ".lock").mtimeMs;
+console.log("dir mtime changed by marker write:", m0 !== m1, `(probe ${m0} -> ${m1})`);
+setTimeout(() => {
+  console.log("onCompromised events after 1.5 s async hold:", JSON.stringify(events));
+  try { plf.unlockSync(file, { realpath: false, fs: { ...fs, rmdirSync: () => undefined } }); console.log("unlockSync ok"); }
+  catch (e) { console.log("unlockSync threw", e.code); }
+  fs.rmSync(root, { recursive: true, force: true });
+}, 1500);
+```
+
+Output:
+
+```
+dir mtime changed by marker write: true (probe 1797960841005 -> 1797960840840.9487)
+onCompromised events after 1.5 s async hold: ["ECOMPROMISED: Unable to update lock within the stale threshold"]
+unlockSync threw ENOTACQUIRED
+```
+
+---
+
+_This verdict is binding. Implementation may NOT proceed without modification._

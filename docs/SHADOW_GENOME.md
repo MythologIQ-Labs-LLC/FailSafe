@@ -5059,3 +5059,30 @@ Iteration 2 closed all three #1144 grounds; the Judge reproduced each red result
 None by the Judge, who may not edit plans. Required: amend the plan for V1 and V2, then re-run /qor-audit as iteration 3.
 
 ---
+
+## Failure Entry #421
+
+**Date**: 2026-12-22T17:37:01Z
+**Verdict ID**: GATE TRIBUNAL plan-528-b224-stale-lock-recovery iteration 1 VETO (session 2026-12-22T0233-5953d6; report .failsafe/governance/evidence/issue-528-b224/AUDIT-PLAN-iter1.md; ledger Entry #1154, branch-local; independent re-run under owner authorization 14)
+**Failure Mode**: specification-drift and infrastructure-mismatch (an ownership-marker lock design whose release guard, error contract and library interaction were not re-derived against the marker it introduces)
+
+### What Failed
+The root cause (proper-lockfile 4.1.2 blind stale removal) was right, and the sole-marker claim is sound among fixed builds. The VETO grounds:
+- LD6 makes ownership require the marker. LD7 unlinks the marker and then runs the existing retry loop, which checks that ownership before every rmdir. Read literally, every release leaves the lock directory behind (probe), so the "unchanged" T21 (e)(i) and T1 rows cannot pass (V1).
+- The marker write changes the directory mtime, so proper-lockfile's own refresh timer declares the lock compromised (probe). LD8 claims consumers are unchanged without analysing this (V2).
+- reapStale and the release unlink leave EPERM, EACCES and EBUSY unspecified (V3).
+- D4 omits mutation M5 (V4).
+- The LD9 250-line claim is false for a touched test file (V5).
+
+### Why It Failed
+- Adding state (a file) inside the lock directory changed the meaning of pre-existing guards and of the library's own bookkeeping. The plan carried those over as "existing" without re-deriving them.
+
+### Pattern to Avoid
+- When a design adds state that a guard checks, walk the guard through the teardown of that state as well as its creation.
+- When a library keeps its own view of a resource (here, the lock mtime), check every way the new design mutates that resource against the library's view.
+- Give every new filesystem call on a lock path an explicit mapping for transient Windows errors.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V1-V5, then re-run /qor-audit as iteration 2.
+
+---

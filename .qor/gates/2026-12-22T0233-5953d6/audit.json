@@ -1,0 +1,58 @@
+{
+  "phase": "audit",
+  "session_id": "2026-12-22T0233-5953d6",
+  "ts": "2026-12-22T17:37:01Z",
+  "target": ".failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md",
+  "verdict": "VETO",
+  "report_path": ".failsafe/governance/evidence/issue-528-b224/AUDIT-PLAN-iter1.md",
+  "report_sha256": "bfac0641e98f29a47d392ed11fe0e256edee74f6518ab67958865ca6ed7ef2c5",
+  "risk_grade": "L2",
+  "findings_categories": [
+    "specification-drift",
+    "infrastructure-mismatch"
+  ],
+  "violations": [
+    {
+      "id": "V1",
+      "category": "specification-drift",
+      "summary": "LD6 isOwned requires the marker, and LD7 unlinks it and then runs the existing retry loop guarded by stillOurs before every rmdir; read literally, every release leaves the lock (probe), which breaks the unchanged T21 (e)(i) and T1 rows; the guard for the rmdir retries after the unlink is undefined"
+    },
+    {
+      "id": "V2",
+      "category": "infrastructure-mismatch",
+      "summary": "the marker write changes the lock directory mtime, so proper-lockfile's refresh timer fires onCompromised and drops its state, and clearLibraryState then gets ENOTACQUIRED (probe); the OpenHands import holds the lock across an await; LD8 says consumers are unchanged without analysing this, and no test or disclosure covers it"
+    },
+    {
+      "id": "V3",
+      "category": "specification-drift",
+      "summary": "reapStale and the LD7 marker unlink specify only ENOENT and ENOTEMPTY; EPERM, EACCES and EBUSY (routine on Windows, treated as contention at baseline) are unspecified and could escape acquireFileLock as untyped errors; no test"
+    },
+    {
+      "id": "V4",
+      "category": "specification-drift",
+      "summary": "the plan defines mutations M1-M5, but D4 requires only M1-M4, which drops M5, the only check on the proper-lockfile state leak after a failed claim"
+    },
+    {
+      "id": "V5",
+      "category": "specification-drift",
+      "summary": "LD9 says every touched file stays at most 250 lines, but the touched RiskStore.test.ts is already 608 lines"
+    }
+  ],
+  "target_content_hash": "41558ecffea6278b9e7ac18bd121bdbd33436324798cc33be12d72fb9743babc",
+  "iteration": 1,
+  "source_revision": "0255714dfdc75fff72a2313bc899f9f96bcc9702",
+  "reviewer": "fresh-context independent AI Judge (Claude), re-run under owner authorization 14; did not author the plan",
+  "human_oversight_note": "independent adversarial review by an AI Judge; no human reviewed this gate, and the verdict is the AI Judge's. The caller supplied the human_oversight value 'override'; 'override' means no human reviewed this gate. The repository owner authorized it (authorization 11, recorded in owner_authorization) for the #528 B224 audit and seal gates only. It authorizes nothing beyond this gate's attribution and does not override technical findings, the VETO, tests or evidence requirements. Owner authorization 14 ordered this re-run, with sanitized host paths and no change to outcomes",
+  "owner_authorization": {
+    "path": ".failsafe/governance/evidence/issue-528-b224/OWNER-OVERRIDE-AUTHORIZATION-11.md",
+    "sha256": "df32043f086e7e928a71a5be316014bdc3e5d7d1973ec4171cbf4e3321de527c"
+  },
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "override",
+    "ts": "2026-12-22T17:37:01Z"
+  }
+}
