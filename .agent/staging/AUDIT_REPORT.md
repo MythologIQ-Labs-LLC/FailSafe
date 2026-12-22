@@ -1,228 +1,156 @@
-# AUDIT REPORT
+# AUDIT REPORT - plan-502-shadow-genome-ledger-ref, iteration 1
 
-**Tribunal Date**: 2026-12-09T22:52:00Z
-**Target**: `.failsafe/governance/plans/plan-701-version-applicability-nested.md` (iteration 3, sha256 fa0146f26b2bddcb598eb04b03a273e4db923e03d615dea4f27fc19592264667 LF-normalized, committed at `8f65fc15`)
-**Plan binding**: `.qor/gates/2026-12-09T2210-f2fdcc/plan.json` (byte-identical to `plan-iter3.json`); `check_prior_artifact` found it and it is valid.
-**Prior verdicts**: VETO L2, ledger #1144 (`AUDIT-PLAN-iter1.md`, grounds V1-V3); VETO L2, ledger #1146 (`AUDIT-PLAN-iter2.md`, grounds V1-V2), both under `.failsafe/governance/evidence/issue-701/`.
-**Research**: `docs/research-brief-701-nested-manifest-reconstruction-2026-12-09.md` (ledger #1142).
-**Baseline**: protected `main@17453f72d5fd8840083e0a4a91544f048e9f76b6` (tree `c94e99a5`, the merge base of the branch); installed frozen qor-logic 0.176.1 on CPython 3.11.9 (three pins re-hashed: `2bcf5b81...a7147c`, `64782f68...6515ac`, `ca6eb4d1...e4dbb`).
-**Session**: `2026-12-09T2210-f2fdcc`
+**Date**: 2026-12-22
+**Phase**: GATE (native /qor-audit, frozen qor-logic 0.176.1)
+**Target**: `.failsafe/governance/plans/plan-502-shadow-genome-ledger-ref.md` (iteration 1, sha256 `1f0c8e77a5b50df5006cd083561bc538af0d5d324cd7532d4c48ac73084a93cc`, verified)
+**Branch / head**: `fix/502-shadow-genome-ledger-ref` at `0001d125` (worktree `failsafe-502-sg`), base protected main `9c70ad92`
+**Session**: `2026-12-22T0013-6a76de` (plan gate `plan-iter1.json`, plan_sha256 matches; `plan.json` byte-identical)
 **Risk Grade**: L2
-**Auditor**: the Qor-logic Judge, a fresh-context subagent. It wrote none of the research, plan or code and did not audit iterations 1 or 2. `audit_risk_score` returned `option_b_required: true` (high-citation-surface); this review is the Option B review. No external reviewer or codex plugin is configured (solo mode; `capability_shortfall` emitted to the local, untracked shadow log).
-**Step 0**: `plan_iteration_status_lint` exit 0. Unchanged-plan short-circuit `should_skip=False` (content hash `fa0146f2...` differs from iteration 2). Cycle-count `check` and `check_session_total` both None. The explicit plan path was used because the frozen resolver refuses `fix/` branches.
-**Health and ledger**: `governance-health --profile skill-entry` 8/8 OK. `verify-ledger --post-anchor --boundary 382` post-anchor clean.
+**Reviewer**: independent fresh-context AI Judge (Option B; `audit_risk_score` reports `option_b_required: true`, flag high-citation-surface). It wrote none of the research, plan, red test or probes. No human reviewed this audit.
 
----
+## Verdict: VETO
 
-## VERDICT: PASS
+Findings categories: `specification-drift`, `test-failure`, `coverage-gap`.
 
----
+Diagnosis and the forward-migration design are sound. Three grounds survive: the rollback design cannot run, the ledger-id-0 producer was missed, and LD4 adds an undisclosed availability failure under concurrent initialization. Each ground is plan text. None needs a source change by the Judge.
 
-### Executive Summary
+## Step 0 and preflight
 
-Iteration 3 closes both grounds of #1146, and the three grounds of #1144 stay closed. The Judge built all 14 planned tests from the plan text in a session scratch directory (never in the repository) and ran them with the 29 carried tests against `git archive 2dad165e tools/governance`:
-- 43 tests ran: the 29 carried tests pass, exactly the 12 red-marked tests fail, the CR-holding guard passes, and the leaf-link test skips (`WinError 1314`, Q1).
-- Each of the 12 failures is behavioural: a wrong exit code, a written fsmonitor marker, or 2 plan opens instead of 1. None fails on wording.
-
-The Judge then drafted LD2, LD3, LD9 and LD10 from the plan text alone, in scratch:
-- All 43 tests pass, with the one leaf-link skip.
-- The Razor holds.
-- A 30-case manifest fuzz and a plan/argument sweep end only in exit 0 or a refusal with exit 2. None ends in a traceback or exit 1.
-- The real-repository probe gives exit 0, target `[6, 1, 0]`, `highest_tag` `v6.0.13` and blob `c5e9a878`.
-
-Every citation in LD1 to LD10 was re-walked. The ledger chain #1142 to #1147 is exact. No binding ground remains.
-
-### Closure of prior grounds
-
-| Ground | Iteration 3 answer | Judge result |
-|---|---|---|
-| #1144 V1 owner-rejected duplicate or non-root JSON version | LD9, LD10 (unchanged from iteration 2) | CLOSED. On the carried code, both repeated-key cases and all 9 canonical-root cases exit 0 with target `[6, 1, 0]`, and a run without `--repo-root` from the fixture directory exits 0. With the draft, each one exits 2 with the planned message. Scope: owner comment 7565620758 ("Require explicit repo root"; "duplicate JSON keys and mismatched canonical root version"). |
-| #1144 V2 same-bytes test not red | Count every `Path.open` of the plan | CLOSED. Python 3.11.9 `pathlib.py`: `read_bytes` opens through `self.open` (line 1050) and `read_text` does too (line 1058). On the carried code the assertion fails with `2 != 1`. The draft (`plan.read_bytes()` once) passes. |
-| #1144 V3 CRLF red claim depends on host | Repository-local `core.autocrlf` | CLOSED. The host's system `core.autocrlf` is `true`. On the carried code the CRLF image with local `false` exits 2 (`differs`), and the first-line-CRLF near image with local `true` exits 0. Both are red regardless of the host's setting. |
-| #1146 V1 red-first counts and D4 false | 12 marked red (linked ancestor now marked, red on behaviour); CR-holding test green; leaf may skip | CLOSED. There are exactly 12 "Red on Phase 1" marks. The Judge's red run fails exactly those 12 and no others. The linked-ancestor test exits 0 on the carried code (a junction to identical bytes). The CR-holding test passes. D4 ("12 red-marked tests fail on the Phase 1 commit"; "43 tests, at most one disclosed skip") is met on this host. |
-| #1146 V2 LD9 traceback path | Every step of the root path must be an object or table; four cases added | CLOSED. Each of the following exits 0 on the carried code: `[{"version":"6.0.13"}]` as `package.json`, `[[project]]`, `project = "x"` with a version under `[tool.y]`, and `[[package]]` as `Cargo.toml`. The draft, which follows the amended LD9 text (refuse unless each step is a mapping), refuses each with exit 2 and `no string version in its <root object/project/package>`. |
-
-### Independent reproduction (disposable fixtures in a session scratch directory)
-
-| Claim | Judge result |
+| Check | Result |
 |---|---|
-| LD1: the four blobs at `2dad165e` and `8b16b9a8` | MATCH: `ebfb9e2e`, `a242fb17`, `2577b732` and `68016048` at both commits. |
-| Phase 1: 29 carried tests green | MATCH. They pass in the red run (`-X pycache_prefix=<fresh>`, `unittest discover -p "test_*nested*.py"`). |
-| LD2 citation | MATCH: line 141 is `git(repo_root, "diff", "--quiet", commit, "--", path)`. |
-| LD3 citations | MATCH: line 193 is `parse_change_class(plan)` and line 197 is `plan.read_bytes()`. Frozen `governance_helpers.py` line 72 is `m = _CHANGE_CLASS_RE.search(text)`. `_decode` has one caller at `2dad165e` (line 144), as LD3 now states. |
-| LD5 README | MATCH: blob `43cc3f1a`, 118 lines, `## ssdf_governance_emit.py (#699)` at line 8, `## append_epoch_entry.py (#467)` at line 115. |
-| LD6 `.gitignore` line 151 | MATCH: `tools/governance/__pycache__/`. |
-| LD7 frozen route (lines 50-60) | MATCH. Frozen `validate` on this plan returns `version-not-applicable`, `current_highest (6, 0, 13)`. |
-| LD8 emitter and #699 re-chain precedent | MATCH: `tools/governance/ssdf_governance_emit.py` and `.failsafe/governance/evidence/issue-699/LEDGER-RECHAIN.md` exist. |
-| LD9 real manifest | MATCH: blob `c5e9a878e1e5b74e98dda491447ec647e5990d88`. The draft's LD9 accepts it: no repeated key, and the root `version` `6.0.13` equals the single `_JSON_RE` match. |
-| D4 real-repository probe (draft, `-I -X pycache_prefix=<fresh>`, feature probe, `--manifest FailSafe/extension/package.json --repo-root .`) | MATCH: exit 0, target `[6, 1, 0]`, `current_highest [6, 0, 13]`, `highest_tag` `v6.0.13`, `tag_count` 69, blob `c5e9a878`, head `8f65fc15`. No `__pycache__` was written beside the tool. |
-| Red-first, the 12 marked tests (carried code) | MATCH, all behavioural. Assume-unchanged and skip-worktree: exit 0. Fsmonitor: marker written. CRLF image: exit 2. Near images: first-line variant exit 0. Linked ancestor: exit 0. Conflicting declarations: exit 0 in both orders. Duplicate or invalid declaration: exit 0 for both bodies. Same bytes: 2 opens. Repository root: exit 0. Repeated keys: exit 0 for both. Canonical root: exit 0 for all 9. |
-| Not red | CR-holding guard passes on the carried code (exit 2). Leaf link skips (`WinError 1314`). |
+| `qor-logic governance-health --profile skill-entry` | 8/8 OK (META_LEDGER: disclosed pre-anchor residuals tolerated, post-anchor band clean) |
+| Step 0.3 `plan_iteration_status_lint` | rc 0 (plan is audit-ready) |
+| `plan_test_lint`, `plan_enumeration_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_feature_tdd_lint`, `delivery_branch_lint` | rc 0, no output |
+| `plan_grep_lint` | 21 citations truth-checked, 0 warnings |
+| `plan_text_consistency_lint --check` | no findings |
+| `ci_coverage_lint` | 1 WARN, `oss-sast.yml::semgrep` pip install. This is a pre-existing workflow step and does not bear on this plan. |
+| `gate_schema_freeze_lint` | 0 unjustified new schemas |
+| `workspace_fragility_check`, `plan_live_progress_lint`, `publication_boundary_lint` | Repository-wide advisory counts. The plan adds nothing in scope beyond `FailSafe#502` issue-shape notices in the evidence files, which is normal for this repo. |
+| `sg_closure_lint` | Tool error: `FileNotFoundError qor\references\doctrine-shadow-genome-countermeasures.md`, a cwd-relative path in the frozen runtime. WARN-only step, so not held against the plan. |
+| `audit_risk_score` | `option_b_required: true` (high-citation-surface). Satisfied by this independent review. |
+| Merkle | `ledger_hash chain 1f0c8e77... ed09dffc...` = `4e1e6b095bb1c5edebeb6312cfe9a0e453ec695310798a506a76fe6669f0fce5`, which equals #1153's chain hash. `ed09dffc...` is main `9c70ad92`'s tail (#1152). `ledger_hash verify` reports only the historic #340/#382 breaks and duplicate numbers, which are disclosed residuals. |
 
-### Draft conformance (LD2, LD3, LD9, LD10 written from the plan text only)
+## Reproduction (independent)
 
-- **LD2**: `worktree_identity(repo_root, path, blob)` walks each component with `os.lstat`. It refuses `S_ISLNK`, or `FILE_ATTRIBUTE_REPARSE_POINT` read with `getattr`. It refuses a non-directory ancestor or a non-regular leaf. It reads the leaf once and accepts only the exact blob, or its exact CRLF image when the blob holds no CR. `manifest_blob` prefixes the commit id, so a link refusal reads `<path> in the working tree differs from commit <id>: 'pkg' is a link or reparse point`. The carried `differs` assertions and the carried junction test stay green.
-- **LD3**: the plan is read once. The draft refuses unless there is exactly one line matching `^\*\*change_class\*\*:` and exactly one match of the pinned `_CHANGE_CLASS_RE`.
-  - Refused (exit 2): a BOM plan, a lone-CR conflict, a directory, a missing file and invalid UTF-8.
-  - Accepted, as frozen `search` does: a declaration whose class is on the next line.
-  - The plan itself is read as `governance` (`version-not-applicable`), and its `plan_sha256` equals its content hash.
-- **LD9**: the 30-case fuzz covered:
-  - repeated, escaped, nested and array-valued keys
-  - BOM, NaN and Infinity, trailing data, a NUL byte
-  - deep nesting in JSON and TOML (`RecursionError`), integers past the 4300-digit limit
-  - lone surrogates, leading zeros
-  - dotted and inline `project.version`
-  - multi-line strings that hold a frozen match
-  - Poetry-only and workspace-inherited versions, a doubled `[package]` table
+Run in the worktree with `npx tsc -p ./` (rc 0), then `npx mocha --ui tdd out/test/qorelogic/ShadowGenomeLedgerRef.test.js`. The uncommitted test is byte-identical (`cmp`) to `red-ShadowGenomeLedgerRef.test.ts.txt`, sha256 `bb30195f...7ac1`, matching the plan. Result: 1 passing, 3 failing. Each failure is verbatim:
 
-  Every case exits 0 with a version equal to the parsed root version, or exits 2. None tracebacks or exits 1.
-- **LD10**: without `--repo-root`, argparse exits 2 with empty stdout and stderr naming `--repo-root`.
+```
+SqliteError: no such table: main.soa_ledger
+    at Database.prepare (node_modules\better-sqlite3\lib\methods\wrappers.js:5:21)
+    at ShadowGenomeManager.archiveFailure (out\qorelogic\shadow\ShadowGenomeManager.js:228:30)
+```
 
-### Violations Found
+The three failures are: no reference, a real reference, and write/close/reopen. The guard test passes, with schema 1.2.0, 0 pending, integrity valid. Host: better-sqlite3 13.0.3, SQLite 3.53.4. **Defect reproduced.**
 
-None.
+## Citation check against 9c70ad92
 
-### Audit Results
+Every `git show 9c70ad92:... | grep -n` in LD1-LD6 returns the cited line, 24 of 24:
 
-#### Prompt Injection Pass
-**Result**: PASS. `prompt_injection_canaries` exit 0 over ARCHITECTURE_PLAN, META_LEDGER, CONCEPT, the plan and the brief. It printed 4 WARN `<script` code-span hits, all in historical META_LEDGER text.
+- SchemaVersionManager.ts 130, 209, 239 and 338
+- ShadowGenomeManager.ts 97, 127, 154, 172, 226 and 705
+- LedgerManager.ts 134, 318 and 514; line 126 is `getLedgerPath`, as the plan says
+- ShadowGenomeManager.test.ts 53, with the stub block at 57-66
+- SchemaVersionManager.test.ts 139
+- VerdictEngine.ts 313 and 347
+- QorLogicManager.ts 192
+- bootstrapQorLogic.ts 58 and 83
+- RetentionPolicy.ts 61
 
-#### Version-Applicability Pass
-**Result**: PASS. `change_class: governance`; frozen `validate` returns `version-not-applicable` (LD7).
+`git grep REFERENCES` over src finds only line 130. The `wc -l` values 724, 566 and 375 are confirmed (`razor736.cjs` prints +1 for the trailing newline).
 
-#### Security Pass
-**Result**: PASS. There are no credentials, auth stubs or bypassed checks. The tool is read-only, and every refusal fails closed (exit 2).
+## Migration design: what holds
 
-#### OWASP Top 10 Pass
-**Result**: PASS.
-- A03: list-form argv, `shell=False`, `GIT_*` removed. LD2 removes the one git call that ran a configured program.
-- A04: no error path exits 0 or 1. Draft evidence is above.
-- A05: no secrets.
-- A08: `json` and `tomllib` parse data only. `ast` reads literals. The one execution is of pinned, hash-verified bytes.
+The Judge probed with scratch scripts on the compiled baseline (no source change):
 
-#### Ghost UI Pass
-**Result**: PASS (not applicable). The plan has no UI.
+- **Up (LD2).** Inside a transaction with foreign keys on, create, copy the 20 columns, drop, rename, restore `seq`, then `integrity_check`. It succeeds on an empty fresh table and on a populated 1.2.0 table. `foreign_key_list` is empty afterwards and inserts work.
+- **DROP TABLE.** The `shadow_genome` FK is immediate, so DROP performs no implicit child DELETE and does not trip the missing parent.
+- **sqlite_sequence.** After the copy, `shadow_genome_rebuild` holds seq 4. DROP removes the `shadow_genome` row, RENAME moves the rebuild row, and the plan's UPDATE restores 5; the next id is 6. With an empty table and seq 5, seq 5 is kept and the next id is 6.
+- **Index recreation.** The plan's list of five indexes and columns matches the R4 baseline dump.
+- **CHECK constraints.** Copied verbatim from R4.
+- **Fault injection.** The Proxy pattern (`exec` throws on DROP) rolls back cleanly under better-sqlite3 `transaction`, provided methods are bound to the target.
+- **SchemaVersionManager bookkeeping.** `applyMigration` wraps `up` and the `schema_version` insert in one transaction. The lexicographic version comparisons (`>` in `validateOnInit` and `rollback`) order `1.3.0` correctly. The literal checksum pinned by a test is the right choice against an accidental DDL edit. A downgraded 1.2.0 runtime reports `unsupported-schema`, the #414 behaviour, as the plan states.
+- **Legacy non-null `ledger_ref` values.** Copied verbatim, unvalidated. In practice none can exist: every production insert has failed since 1.0.0, because better-sqlite3 enables foreign keys. Disclosure is advisory (N2).
 
-#### Section 4 Razor Pass
-**Result**: PASS (measured on the Judge's scratch draft).
+## Grounds
 
-| Check | Limit | Draft | Status |
-|---|---|---|---|
-| Max function lines | 40 | `check_repository` 20, `verdict` 19, `worktree_identity` about 16, `canonical_version` 8 | OK |
-| Max file lines | 250 | `version_applicability_nested.py` 246 (tight); `nested_manifest_git.py` 173; `nested_manifest_version.py` 41; new test file 173 | OK |
-| Max nesting depth | 3 | 3 (carried `_entry`); new code 2 | OK |
-| Nested ternaries | 0 | 0 | OK |
+### V1 (specification-drift, test-failure): the 1.3.0 `down` step cannot run, so the rollback limitation and the rollback test are false
 
-#### Self-Application Sub-Pass
-**Result**: PASS. `originating_remediation` is FailSafe #701. Its disciplines are "exactly one, source-bound" and "refuse, never a traceback".
-- Applied to the plan itself: the plan has exactly one line-start `**change_class**:` declaration. Its in-text `hotfx` example sits inside a list-item code span, so a conforming checker reads it as `governance`.
-- Its red-first evidence now reproduces against the carried commit.
-- LD9's error paths are closed in the text, and the draft confirms them.
+LD2 defines `down: (db) => rebuildShadowGenome(db, SHADOW_GENOME_V1_2_SHAPE_DDL)`, which creates `shadow_genome_rebuild` **with** `FOREIGN KEY (ledger_ref) REFERENCES soa_ledger(id)` and then runs `INSERT INTO shadow_genome_rebuild ... SELECT ...`. R3 is the plan's own probe, and it says an insert into a table carrying this FK fails at prepare "whatever the value". The Judge reproduced this for the rebuild procedure:
 
-#### Test Functionality Pass
-**Result**: PASS.
+```
+B down (rows present, fk on): THROWS no such table: main.soa_ledger
+C down (empty, fk on):        THROWS no such table: main.soa_ledger
+E pragma foreign_keys inside txn is no-op: 1
+```
 
-| Test | Invokes unit? | Asserts on output? | On `2dad165e` (Judge) |
-|---|---|---|---|
-| assume-unchanged dirty manifest refused | yes (CLI) | exit, stdout, stderr | red (exit 0) |
-| skip-worktree dirty manifest refused | yes | exit, stdout, stderr | red (exit 0) |
-| fsmonitor program not run | yes | exit, target, marker | red (marker written) |
-| CRLF image accepted | yes | exit, target, blob | red (exit 2) |
-| near images refused | yes | exit, message | red (first-line exit 0) |
-| CR-holding blob CRLF copy refused | yes | exit | green (guard, as the plan states) |
-| linked ancestor refused | yes | exit, names link | red (exit 0) |
-| linked leaf refused | yes | exit | skipped (`WinError 1314`; Q1) |
-| conflicting declarations refused | yes | exit, message | red (exit 0, both orders) |
-| duplicate or invalid declaration refused | yes | exit | red (exit 0) |
-| class and sha256 from the same bytes | yes (in process) | open count, hash, class | red (2 opens) |
-| repository root required | yes | exit, stdout, stderr | red (exit 0) |
-| repeated JSON keys refused | yes | exit, message | red (exit 0) |
-| version outside the canonical root refused (9 cases) | yes | exit, message | red (exit 0, all 9) |
+Rollback therefore fails every time, with or without rows. The exclusion forbids disabling foreign keys, and inside `rollbackMigration`'s transaction `PRAGMA foreign_keys = OFF` is a no-op anyway. As a result:
 
-None is presence-only. `plan_test_lint` exit 0. `prose_test_lint` is not applicable: the plan adds no SKILL.md test.
+- The limitation "`SchemaVersionManager.rollback('1.2.0')` restores the 1.2.0 table shape, including the foreign key" is false.
+- The Phase 1 test `rollback to 1.2.0 restores the 1.2.0 table shape and keeps rows` cannot pass after Phase 2, so D4 ("Phase 1 tests ... pass after Phase 2") cannot be met.
+- The plan says the scratch prototype covered only `up` and an injected failure, not `down`.
+- Every `rollback(target < 1.3.0)` now stops at a failed 1.3.0 `down`. The existing `FX331 rollback - to "0.0.0"` test (SchemaVersionManager.test.ts:172-183) still passes, because it asserts only `direction === 'down'`. The plan's claim that the existing suites pass therefore hides a failing rollback.
 
-#### Dependency Pass
-**Result**: PASS. Standard library only (`json`, `tomllib` of Python 3.11). No new dependency.
+**Required:** redefine `down` so that it can run with foreign keys on and is honest about what it restores. Option (a): `down` rebuilds to the 1.2.0 **column set, indexes and sequence without the FK**. The 1.2.0 runtime never inspects foreign keys and its `verifyMigrationIntegrity` checks only `schema_version`, so the rolled-back file opens and works under 1.2.0 code. This does not bring the defect back, unlike a fresh 1.2.0 install. Option (b): `down` throws an explicit named refusal. With (b), the plan must state and test its effect on `rollback()` (stop on first failure) and on the FX331 0.0.0 test. In either case:
 
-| Package | Justification | <10 lines vanilla? | Verdict |
-|---|---|---|---|
-| (none) | - | - | PASS |
+- correct the limitation text;
+- rewrite the rollback test against the real outcome (table_xinfo, index list, rows, seq, `schema_version` tip 1.2.0, and under (a) `foreign_key_list` empty);
+- strengthen or re-describe the FX331 0.0.0 test so that it asserts `success`.
 
-#### Macro-Level Architecture Pass
-**Result**: PASS. Git and working-tree access stays in `nested_manifest_git.py`, manifest parsing goes in the new `nested_manifest_version.py`, and verdict assembly with frozen loading stays in the checker. There is no cycle: `nested_manifest_version` imports only `Refusal`.
+### V2 (specification-drift, coverage-gap): ledger id 0 is a live production value, the stub-mode sentinel, and LD3/LD6 miss it
 
-#### Feature Test Coverage Pass
-**Result**: PASS (exempt). The block declares None, and the plan touches only `tools/governance/` and governance records.
+LD3 says "A value of 0 used to be stored as NULL ...; it is now refused as `invalid`, because ledger ids start at 1." That ignores the producer:
 
-#### Infrastructure Alignment Pass (full re-walk, iteration 3)
-**Result**: PASS.
-- Every citation in LD1 to LD10 was re-walked against the current tree, `2dad165e`, `8b16b9a8`, `17453f72` and the installed frozen sources (table above).
-- `plan_grep_lint` truth-checked 5 citations with 0 warnings. `runtime_contract_walk` reported 0 findings.
-- New files (`nested_manifest_version.py`, `test_nested_manifest_identity.py`) are declared NEW in Affected Files. Cross-module names (`worktree_identity`, `decode`, `canonical_version`) are declared in the Phase 2 Affected Files.
-- The Delivery-Branch Currency check passes: the branch's merge base is protected main `17453f72`, and `delivery_branch_lint` exit 0.
+- `git show 9c70ad92:FailSafe/extension/src/qorelogic/ledger/LedgerManager.ts | sed -n 233,236p`: `if (this.isDisabled || !this.db) { // Return a stub entry instead of throwing; return { id: 0, ...`
+- VerdictEngine.ts:313: `verdict.ledgerEntryId = entry.id;`, which runs after a stub append because it does not throw.
 
-#### Filter-Stage Ordering Coherence
-**Result**: PASS. The order is:
-1. read the plan once
-2. one declaration
-3. route (governance returns before any manifest read)
-4. repository checks
-5. HEAD
-6. verified walk
-7. working-tree identity
-8. single match
-9. canonical root (needs the decoded verified blob and the match)
-10. tags
+So whenever the ledger runs in stub mode (secret unavailable, ledger DB unavailable), every non-PASS `VerdictEngine` verdict reaches `archiveFailure` with `ledgerEntryId === 0`. Under LD3, every one of them is refused with reason `invalid`, while the Shadow Genome itself is available. That is a total loss of failure archives in that mode, and the reason misdescribes the cause (the ledger is unavailable, the reference is not malformed). The loss is loud, not silent: VerdictEngine records `SHADOW_ARCHIVE` failed with the error text, and QorLogicManager logs and returns null (Q3). It is still an undisclosed behaviour change on a production path.
 
-Every stage's preconditions run before it.
+LD6's caller enumeration says nothing about this producer. Its only statement about non-real references concerns test doubles ("never set `ledgerEntryId`"). No planned test covers a stub-mode ledger end to end. Mapping 0 to NULL inside ShadowGenomeManager would be the concealing fallback the owner forbade, so the fix belongs at the producer, or must be an explicit, tested refusal.
 
-#### Orphan Pass
-**Result**: PASS.
+**Required:** enumerate the stub-entry producer in LD6 and decide it explicitly. One option: VerdictEngine assigns `ledgerEntryId` only for a real appended entry (for example, only when `ledgerManager.isAvailable()` or `entry.id > 0`) and records the LOG action as not logged in stub mode. That adds VerdictEngine to scope and to the E-list if it grows. The alternative is to keep the refusal deliberately, map it to reason `unavailable` rather than `invalid`, and disclose the archive loss in boundaries. Add a functionality test that drives `VerdictEngine` (or `QorLogicManager.archiveFailedVerdict`) with a stub-mode `LedgerManager` and asserts the chosen outcome: a row with NULL `ledger_ref`, or a named refusal with no row.
 
-| Proposed file | Entry point connection | Status |
-|---|---|---|
-| `nested_manifest_version.py` | imported by `version_applicability_nested.py` | Connected |
-| `test_nested_manifest_identity.py` | matched by `test_*nested*.py` in the CI command | Connected |
+### V3 (specification-drift): LD4 makes concurrent first initialization an undisclosed unavailability
 
-#### Pre-audit lints (WARN-only)
-- `ci_coverage_lint`, `plan_enumeration_lint`, `plan_text_consistency_lint`, `delivery_branch_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_feature_tdd_lint` and `gate_schema_freeze_lint`: exit 0.
-- `workspace_fragility_check`, `plan_live_progress_lint` and `publication_boundary_lint`: repository-wide pre-existing findings. None is in this plan or in the `issue-701` records.
-- `sg_closure_lint`: crashed on a missing in-package doctrine path. This is a frozen tooling defect, not a defect of this plan.
+`migrate()` computes `getPendingMigrations()` outside the transaction, and `applyMigration` opens a deferred transaction. The shadow DB runs in WAL mode with better-sqlite3's default 5 s busy timeout. Two hosts on the same workspace file can initialize together, as with two VS Code windows. The repository already designs for this: LedgerManager sets `busy_timeout` because "A second window's IMMEDIATE append blocks". When they do, the second host fails the pending migration. The Judge reproduced both mechanisms on 9c70ad92 code:
 
-### Notes (non-binding)
+```
+stale pending after another connection migrated:
+  [["1.0.0",false,"UNIQUE constraint failed: schema_version.version"],
+   ["1.1.0",false,"UNIQUE constraint failed: schema_version.version"],
+   ["1.2.0",false,"duplicate column name: created_by"]]
+WAL read-then-write after a concurrent commit: SQLITE_BUSY_SNAPSHOT database is locked
+```
 
-- **N1**: The red mark on `test_linked_ancestor_directory_is_refused` rests on the Windows junction, which the carried `git diff` follows. On a POSIX host the test uses a directory symbolic link. Git may treat a symlinked leading directory as a change, so that test could be green on the carried code there. D4 is met on the Windows qualification host that Q1 names. The implement record should name the host its red run used.
-- **N2**: Under LD9 an escaped root key (`"version"`) with a nested plain match of equal value is accepted. The verdict version still equals the parsed root version, so the "exactly one, canonical" rule holds.
-- **N3**: Not run by the Judge: `npm --prefix FailSafe/extension run test:node` and `governance:ledger-fork` (records-only audit commit, no push). The leaf-link test could not run on this host.
+For 1.3.0, `rebuildShadowGenome` reads `sqlite_sequence` first and then writes, so the second host gets `SQLITE_BUSY_SNAPSHOT` or, after A commits, a UNIQUE failure on `schema_version`. Today that is logged and the manager stays available on a correctly migrated file. Under LD4, the second window's Shadow Genome becomes `initialization-error` for the whole session, although the file is healthy. The plan's boundaries say nothing about concurrency.
 
-### Ledger verification
+**Required:** either (a) make 1.3.0 safe against a concurrent winner. For example, `up` returns without change when `schema_version` already records `1.3.0` or the table has no FK, checked inside the transaction. `assertMigrationsSucceeded` then re-reads `getPendingMigrations()` and fails only if 1.3.0 is still pending. A test uses two connections on one file. Or (b) disclose the behaviour as a limitation, with a test that pins it. Option (a) is preferred because it keeps LD4's loud failure for real migration failures.
 
-- The `docs/META_LEDGER.md` blob on main is a byte prefix of the HEAD blob (3014374 of 3029392 bytes; the index holds LF, the working copy CRLF, LF-equal). Main's tail #1141 chain is `2afb93658b6825ca50b0859ae3b7f324b0c56d37897560858c3ab4e2983faca7`.
-- Each entry was recomputed with frozen `chain_hash`. Every content hash equals the LF-normalized sha256 of its report at HEAD, and every previous hash equals the prior chain:
+## Rulings
 
-| Entry | Report | Chain hash |
-|---|---|---|
-| #1142 | brief | `8bd33802410060a9...` |
-| #1143 | `plan-iter1.md` | `f9f59de159e98223...` |
-| #1144 | `AUDIT-PLAN-iter1.md` | `59b9e459bd055980...` |
-| #1145 | `plan-iter2.md` | `df9fe94729999b5f...` |
-| #1146 | `AUDIT-PLAN-iter2.md` | `d20f798cb4d44fee...` |
-| #1147 | the plan (iteration 3) | `2edd646e1fe6269ab32188f54855e6e9db9dbdbd84006e5c0e3174c4f0c0f214` |
+- **Razor exceptions E1-E3: legitimate under native audit; owner authority not required.** `docs/ARCHITECTURE_PLAN.md:107` binds 250 lines per touched file and 40 per function, and AGENTS.md repeats it. This repo's native precedent (#736, AUDIT-PLAN-iter1 G3, closed in iter2) accepts growth of files already over the limit on main when each item is listed as a named exception with its cause and an upper bound. #736 E1 and E3 had no owner authority; only E2 rested on an owner blob. The Judge's measurements (razor736 at 9c70ad92) match the plan: ShadowGenomeManager.ts 724 lines, `initialize` 87, `archiveFailure` 91; SchemaVersionManager.ts 566, no function over 40; ShadowGenomeManager.test.ts 375, with only `suite()` wrappers over 40; SchemaVersionManager.test.ts 198, within limits. One condition: the V2 and V3 remedies must stay inside the E1 bounds (`initialize` <= 88, `archiveFailure` <= 92). Otherwise they need new named exceptions, or an extraction into the new modules, which is preferable. Any VerdictEngine change must be measured and, if that file is over the limit on main, listed as E4.
+- **Q2 (watcher persona refuses writes): correctly out of scope, and it does not by itself defeat "verify actual production activation where available".** Whether system verdicts are archived is a persona policy question for the owner. With hardening on, `did:myth:system:watcher` fails `extractPersonaFromDID` (ShadowGenomeManager.ts:669-671) before any insert. Production activation proof is therefore split in three: the bundled extension host proves the migrated schema and the separate files; `bundle-probe.cjs` proves the bundled archive path; the Node-host tests prove write, close, reopen and read. That split is acceptable only if no host-reachable archive path exists. The plan asserts this without enumerating it. The Judge found `SentinelDaemon.validateClaim` / `VerdictArbiter.validateClaim` (an AGENT_CLAIM with `payload.agentDid`) as the only route by which a persona-valid DID reaches `archiveFailure`, and no non-test caller of `SentinelDaemon.validateClaim` in src. The next iteration must record that enumeration as evidence (callers and producers of AGENT_CLAIM events reachable from the activated extension). If a reachable surface exists, the activation test must archive through it.
 
-### Documentation Drift
+## Test functionality
 
-None. `terms: none`, `doc_tier: standard`; `render_drift_section` returned an empty string.
+The tests are functionality tests, not presence checks: real files, real managers, sinks read back through separate connections, fault injection by Proxy. The red-first count of 12 of 13 is consistent with the 7 + 6 listed. Gaps: the rollback test (V1), the stub-ledger path (V2) and concurrent initialization (V3) as above.
 
-## Process Pattern Advisory
+## doc_tier, Definition of Done, CI Commands, FEATURE_INDEX
 
-<!-- qor:veto-pattern-advisory -->
-No repeated-VETO pattern detected in the last 2 sealed phases.
+- doc_tier `standard` and change_class `hotfix` are appropriate. No architecture or wiki doc describes the FK; the wiki mentions only `shadow_genome.db` as a path. There is no documentation drift.
+- D4 cannot be met until V1 is fixed.
+- CI Commands are complete for the change. The semgrep WARN is unrelated.
+- **N1 (advisory, fix with the revision):** FEATURE_INDEX FX329 (`qorelogic/ShadowGenomeManager.test.ts`, 10 cases) and FX331 (`qorelogic/SchemaVersionManager.test.ts`, 14 cases) are re-pointed by the plan to the new test files. Replacing the paths would orphan the existing mapped suites. State that the new paths are **added** alongside the existing ones.
+- **N2 (advisory):** state in boundaries that legacy non-null `ledger_ref` values, if any, are carried over unvalidated.
+- **N3 (advisory):** `UPDATE sqlite_sequence` relies on the row existing after RENAME. That holds empirically in both cases, but an assertion of `changes === 1` when a `seq` was read would make it fail-closed.
 
-### Disposition
+## Required Actions (iteration 2)
 
-PASS, L2. Implementation is admitted for plan-701 iteration 3 as written. Next: `/qor-implement`.
-- Phase 1 carries the four `2dad165e` blobs exactly.
-- Phase 2 commits `test_nested_manifest_identity.py` and runs it red against the Phase 1 commit before any source change. The implement record names the host and the leaf-link outcome.
-- Phase 3 appends the README with main's README as a byte prefix.
+1. V1: redefine 1.3.0 `down`, correct the limitation, rewrite the rollback test and harden the FX331 rollback test.
+2. V2: enumerate the id-0 stub producer, choose and scope the behaviour, and add the stub-ledger functionality test.
+3. V3: make 1.3.0 tolerate a concurrent winner, re-check pending before failing (or disclose and pin), and add a two-connection test.
+4. Q2 evidence: enumerate host-reachable archive callers.
+5. N1-N3 as above. Keep E1-E3 within bounds or extend the list with causes.
 
-No push, merge, version bump or tag is authorized by this verdict.
+## Process note
+
+On owner authorization 7 (`.failsafe/governance/evidence/issue-502/shadow/OWNER-OVERRIDE-AUTHORIZATION-7.md`), this gate's ai_provenance records `human_oversight: override`. The override covers only the attribution of the gate. No human reviewed this audit, and the VETO stands.

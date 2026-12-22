@@ -5059,3 +5059,30 @@ Iteration 2 closed all three #1144 grounds; the Judge reproduced each red result
 None by the Judge, who may not edit plans. Required: amend the plan for V1 and V2, then re-run /qor-audit as iteration 3.
 
 ---
+
+## Failure Entry #421
+
+**Date**: 2026-12-22T00:25:54Z
+**Verdict ID**: GATE TRIBUNAL plan-502-shadow-genome-ledger-ref iteration 1 VETO (session 2026-12-22T0013-6a76de; report .failsafe/governance/evidence/issue-502/shadow/AUDIT-PLAN-iter1.md; ledger Entry #1154, branch-local)
+**Failure Mode**: specification-drift, test-failure and coverage-gap (an infeasible rollback, a missed producer of a sentinel value, and an undisclosed concurrency failure)
+
+### What Failed
+The diagnosis and the forward migration held up under independent probes. Three grounds remained:
+- V1: the 1.3.0 down step rebuilds the table with the cross-database foreign key and then inserts into it. With foreign keys on (and PRAGMA foreign_keys is a no-op inside a transaction), that insert always fails with "no such table: main.soa_ledger", so the rollback limitation text and the rollback test were false.
+- V2: the plan refused ledger reference 0 as invalid. It missed that LedgerManager.appendEntry returns id 0 in stub mode and that VerdictEngine assigns it. Every archive would then be refused whenever the ledger is degraded.
+- V3: making a failed migration fatal (LD4) also makes a concurrent first initialization fatal: stale pending state, then SQLITE_BUSY_SNAPSHOT or a duplicate schema_version row. That window's Shadow Genome would be unavailable all session on a healthy file.
+
+### Why It Failed
+- The scratch prototype exercised up and an injected failure, but never down. The plan's own R3 finding (an insert into a table with this FK fails whatever the value) was not applied to the reverse direction.
+- The caller enumeration covered consumers of the reference but not producers of its value. Stub-mode return values were not traced.
+- Turning a logged failure into a fatal one changed the meaning of every existing failure path. Benign concurrent failures were not separated from real ones.
+
+### Pattern to Avoid
+- Prototype every direction of a migration (up, down, re-run) under the same pragmas production uses before planning tests against it.
+- When a validation rejects a value, trace every producer of that value, especially stub and degraded-mode returns.
+- When converting a logged failure into a hard failure, enumerate the failure sources that are benign: concurrent winners, idempotent re-runs.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V1, V2 and V3, plus the Q2 evidence and notes N1-N3, then re-run /qor-audit as iteration 2.
+
+---
