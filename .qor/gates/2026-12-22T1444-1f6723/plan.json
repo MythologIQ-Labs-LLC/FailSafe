@@ -1,19 +1,19 @@
 {
   "phase": "plan",
   "session_id": "2026-12-22T1444-1f6723",
-  "ts": "2026-12-22T14:51:52Z",
+  "ts": "2026-12-22T17:42:51Z",
   "plan_path": ".failsafe/governance/plans/plan-695-glob-bundled-minimatch.md",
   "phases": [
-    "Red test and bundle check",
-    "Dependency change (gated by Q1)",
+    "Red tests",
+    "Dependency change (not before 2026-12-31T17:46:32Z)",
     "Verification and records"
   ],
   "open_questions": [
-    "Q1 Cooling exception (OWNER DECISION, blocks Phase 2 only)",
-    "Q2 Audit and seal oversight mode (OWNER DECISION, blocks /qor-audit)",
-    "Q3 Sequencing against #756 (disclosed, non-blocking)",
+    "Q1 Cooling (DECIDED by owner authorization 13; blocks Phase 2 until the date)",
+    "Q2 Audit and seal oversight (DECIDED by owner authorization 13)",
+    "Q3 Sequencing against #756 (ACTIVE: #756 merged to main as 63bbd5cf)",
     "Q4 Interplay with #750 (disclosed, non-blocking)",
-    "Q5 Advisories beyond the three named (disclosed, non-blocking)",
+    "Q5 Advisory selection (disclosed, non-blocking)",
     "Q6 Lock-level brace-expansion (disclosed, non-blocking)",
     "Q7 Advisory churn (disclosed, non-blocking)",
     "Q8 Extension-host tests (disclosed, non-blocking)",
@@ -22,24 +22,24 @@
   "doc_tier": "standard",
   "terms": [],
   "change_class": "hotfix",
-  "originating_remediation": "FailSafe #695 glob lane: glob 14.0.6 inlines minimatch 11.0.5 into dist/extension/main.js (inside GHSA-49wm); the lock entry (11.0.5 on main, 11.0.10 on #756) does not reach the bundle; owner authorization 12",
+  "originating_remediation": "FailSafe #695 glob lane: glob 14.0.6 inlines minimatch 11.0.5 into dist/extension/main.js, inside global GHSA-cf2h (high), GHSA-c859, GHSA-hqmv and maintainer-only GHSA-49wm, plus six further maintainer-only advisories on glob, nonrecursive-glob-match, brace-expansion and path-scurry; npm audit reads only the lock (11.0.10 on main 63bbd5cf) and cannot see inlined code; owner authorizations 12 and 13; iteration 2 answers GATE TRIBUNAL VETO #1172 (V1 coverage-gap, V2 specification-drift, V3 coverage-gap)",
   "boundaries": {
     "limitations": [
-      "\"outside the advisory ranges\" is established by byte-equality of glob's source-map `sourcesContent` with packed releases (census), not by exploit reproduction",
-      "the census covers the advisories published by 2026-12-22 and is re-run at implement and seal",
+      "\"outside the advisory ranges\" is established by byte-equality of glob's source-map `sourcesContent` with packed releases (census) and by the ADVISORIES table, not by exploit reproduction",
+      "the ADVISORIES table is complete only as of its query date (2026-12-22) and is re-queried before Phase 2, at implement and at seal",
       "the branch bundle is verified, the published v6.0.13 VSIX is not changed by this plan"
     ],
     "non_goals": [
       "releasing, publishing or re-signing anything",
       "claiming that any shipped or published FailSafe copy is remediated before a release built from a verified head exists",
       "the dev-only glob and minimatch copies (mocha, @vscode/test-cli, @vscode/vsce, typescript-estree, eslint, rimraf, test-exclude)",
-      "ws (#756)",
+      "ws (#756, merged)",
       "the @vscode/vsce update (#750)",
       "Node toolchain policy (#592)",
       "first-party source changes"
     ],
     "exclusions": [
-      "any change under `.github/`, version fields, credentials, signing, `overrides` or `resolutions` in `package.json`, `scripts/bundle.cjs` (300 lines, over the Razor; unchanged), the frozen qor-logic runtime"
+      "any change under `.github/`, version fields, credentials, signing, `overrides` or `resolutions` in `package.json`, `scripts/bundle.cjs` (300 lines, over the Razor; unchanged), the frozen qor-logic runtime, any `**Dependency admission override**` ledger line"
     ]
   },
   "feature_inventory_touches": [
@@ -52,33 +52,35 @@
   ],
   "ci_commands": [
     "`npm --prefix FailSafe/extension ci` - clean install from the lock",
-    "`node --test FailSafe/extension/src/test/scripts/globInlinedMatcher.test.cjs` - G1-G6 (red on the Phase 1 commit, green at the head)",
     "`npm --prefix FailSafe/extension run compile` - TypeScript against glob 15 types",
+    "`npm --prefix FailSafe/extension run bundle` - build `dist/` before the bundle tests (CI's `pretest` does the same)",
+    "`node --test FailSafe/extension/src/test/scripts/globInlinedMatcher.test.cjs` - G1-G6 (G1-G5 red on the Phase 1 commit, green at the head)",
+    "`node --test FailSafe/extension/src/test/scripts/globBundle.test.cjs` - B1-B4 on the built bundle (B4 red on a main build, green on the head build)",
     "`npm --prefix FailSafe/extension run lint` - lint",
-    "`npm --prefix FailSafe/extension run test:node` - every Node suite, including censusCore and dependency floors",
-    "`npm --prefix FailSafe/extension run test:runner-coverage` - the new test file has a runner",
+    "`npm --prefix FailSafe/extension run test:node` - every Node suite, including both new files, bundleDeps, censusCore and dependency floors",
+    "`npm --prefix FailSafe/extension run test:runner-coverage` - the new test files have a runner",
     "`node FailSafe/extension/node_modules/mocha/bin/mocha.js --ui tdd FailSafe/extension/out/test/sentinel/ArchitectureEngine.test.js` - FX344 without the extension host (Q8)",
     "`npm --prefix FailSafe/extension test` - extension-host suites (admission condition if host-blocked)",
-    "`npm --prefix FailSafe/extension run bundle` - rebuild `dist/` from the head",
-    "`node .failsafe/governance/evidence/issue-695/glob/tools/bundle-inline-check.cjs FailSafe/extension --expect-esm-sha256 e3493811b65b96a31dc2157523b1252beca477f5b4388d25cc54639cce29b3a8` - shipped-bundle assertion (LD5)",
     "`node .failsafe/governance/evidence/issue-695/glob/tools/section-diff.cjs <main-build>/dist/extension/main.js FailSafe/extension/dist/extension/main.js --normalize` - only the glob section and `ArchitectureEngine.ts#2` differ",
-    "`node .failsafe/governance/evidence/issue-695/glob/tools/inline-census.cjs <scratch>/x` - census on freshly packed tarballs",
+    "`node .failsafe/governance/evidence/issue-695/glob/tools/inline-census.cjs <scratch>/census` - census on freshly packed tarballs",
+    "`node .failsafe/governance/evidence/issue-695/glob/tools/advisory-ranges.cjs` - LD4 table prototype; compare with fresh `gh api` queries (Q7)",
     "`node .failsafe/governance/evidence/issue-695/glob/tools/glob-parity.cjs <glob-14.0.6>/dist/commonjs/index.min.js <glob-15.0.7>/dist/commonjs/index.min.js FailSafe/extension` - result parity of the runtime calls",
     "`npm --prefix FailSafe/extension audit --omit=dev` - production audit (regression gate only, F7)",
     "`npm --prefix FailSafe/extension audit` - full audit, compared record by record with main",
     "`npm --prefix FailSafe/extension run package` - host VSIX whose `extension/dist/extension/main.js` must equal the checked bundle",
     "`node FailSafe/extension/scripts/validate-vsix.cjs <host.vsix>` - VSIX validation"
   ],
-  "iteration": 1,
-  "source_revision": "ca910543e0c106d2fbe520f567fcd53589352e57",
-  "plan_sha256": "f02267682646654586c4121dc1b8dc528fa35a54009be847d5a95c936afa7bee",
-  "provenance_note": "fresh cycle on main ca910543; evidence .failsafe/governance/evidence/issue-695/glob/PLAN-EVIDENCE.md; owner decisions Q1 (cooling) and Q2 (audit/seal oversight) open",
+  "iteration": 2,
+  "source_revision": "8e2836d5d925e7361298393df2249c23ca515e02",
+  "plan_sha256": "3657bb424a981e02c0c3d9edc215dc74cd39c6b4ae9972f4ed805aca201eab0d",
+  "provenance_note": "iteration 2 on branch head 8e2836d5 (FailSafe/ = main ca910543; main now 63bbd5cf); evidence .failsafe/governance/evidence/issue-695/glob/PLAN-EVIDENCE-iter2.md; Q1 and Q2 decided by owner authorization 13 (no cooling exception; Phase 2 not before 2026-12-31T17:46:32Z; override for audit and seal gates only); this plan gate human_oversight absent",
+  "supersedes_plan_sha256": "f02267682646654586c4121dc1b8dc528fa35a54009be847d5a95c936afa7bee",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-22T14:51:52Z"
+    "ts": "2026-12-22T17:42:51Z"
   }
 }

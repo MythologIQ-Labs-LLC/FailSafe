@@ -1,0 +1,119 @@
+# gh 2.101.0; queried 2026-12-22T17:36:57Z; selection rule: plan iteration 2 LD4
+# global DB: gh api -X GET advisories -f ecosystem=npm -f affects=<pkg> -f per_page=100 --paginate
+# repository: gh api repos/<owner>/<repo>/security-advisories?per_page=100
+
+## global affects=glob
+GHSA-c6wh-w8c3-cv3g	reviewed	medium	2026-12-04T21:47:55Z	>= 14.0.0, < 14.0.6 patched=14.0.6
+GHSA-qxr8-q827-836c	reviewed	medium	2026-12-01T01:39:39Z	>= 13.0.5, <= 14.0.5 patched=14.0.6
+GHSA-3g3m-2fjr-6pw4	reviewed	medium	2026-10-30T23:09:11Z	>= 14.0.0, <= 14.0.1 patched=14.0.2 | >= 9.0.0, < 13.0.7 patched=13.0.7
+GHSA-5j98-mcp5-4vw2	reviewed	high	2025-11-17T17:38:56Z	>= 11.0.0, < 11.1.0 patched=11.1.0 | >= 10.2.0, < 10.5.0 patched=10.5.0
+
+## global affects=minimatch
+GHSA-3924-r96c-gp9w	reviewed	low	2026-12-04T21:52:16Z	>= 11.0.6, <= 11.0.9 patched=11.0.10
+GHSA-c859-jr93-m5j4	reviewed	medium	2026-12-01T18:06:47Z	>= 7.4.0, <= 11.0.7 patched=11.0.8
+GHSA-hqmv-qgp3-jx75	reviewed	medium	2026-12-01T18:05:29Z	>= 11.0.3, <= 11.0.7 patched=11.0.8
+GHSA-cf2h-pxjq-68xw	reviewed	high	2026-12-01T18:00:15Z	>= 11.0.0, <= 11.0.6 patched=11.0.7
+GHSA-g3hv-75wg-m249	reviewed	medium	2026-10-30T23:09:55Z	>= 7.0.0, < 11.0.1 patched=11.0.1
+GHSA-7r86-cg39-jmmj	reviewed	high	2026-02-26T22:10:18Z	>= 10.0.0, < 10.2.3 patched=10.2.3 | >= 9.0.0, < 9.0.7 patched=9.0.7 | >= 8.0.0, < 8.0.6 patched=8.0.6 | >= 7.0.0, < 7.4.8 patched=7.4.8 | >= 6.0.0, < 6.2.2 patched=6.2.2 | >= 5.0.0, < 5.1.8 patched=5.1.8 | >= 4.0.0, < 4.2.5 patched=4.2.5 | < 3.1.3 patched=3.1.3
+GHSA-23c5-xmqv-rm74	reviewed	high	2026-02-26T22:07:15Z	>= 10.0.0, < 10.2.3 patched=10.2.3 | >= 9.0.0, < 9.0.7 patched=9.0.7 | >= 8.0.0, < 8.0.6 patched=8.0.6 | >= 7.0.0, < 7.4.8 patched=7.4.8 | >= 6.0.0, < 6.2.2 patched=6.2.2 | >= 5.0.0, < 5.1.8 patched=5.1.8 | >= 4.0.0, < 4.2.5 patched=4.2.5 | < 3.1.4 patched=3.1.4
+GHSA-3ppc-4f35-3m26	reviewed	high	2026-02-18T22:38:11Z	>= 10.0.0, < 10.2.1 patched=10.2.1 | >= 9.0.0, < 9.0.6 patched=9.0.6 | >= 8.0.0, < 8.0.5 patched=8.0.5 | >= 7.0.0, < 7.4.7 patched=7.4.7 | >= 6.0.0, < 6.2.1 patched=6.2.1 | >= 5.0.0, < 5.1.7 patched=5.1.7 | >= 4.0.0, < 4.2.4 patched=4.2.4 | < 3.1.3 patched=3.1.3
+GHSA-f8q6-p94x-37v3	reviewed	high	2022-10-18T12:00:32Z	< 3.0.5 patched=3.0.5
+GHSA-hxm2-r34f-qmc5	reviewed	high	2018-10-09T00:40:41Z	< 3.0.2 patched=3.0.2
+
+## global affects=@isaacs/nonrecursive-glob-match
+
+## global affects=brace-expansion
+GHSA-q2hr-2g5m-vwhr	reviewed	medium	2026-09-29T23:45:39Z	>= 4.0.0, < 5.0.12 patched=5.0.12 | >= 3.0.0, < 3.0.9 patched=3.0.9 | >= 2.0.0, < 2.1.7 patched=2.1.7 | < 1.1.21 patched=1.1.21
+GHSA-qhr7-859c-m2p7	reviewed	high	2026-09-29T23:45:17Z	>= 4.0.0, < 5.0.11 patched=5.0.11 | >= 3.0.0, < 3.0.8 patched=3.0.8 | >= 2.0.0, < 2.1.6 patched=2.1.6 | < 1.1.20 patched=1.1.20
+GHSA-6j4f-fj2g-mc7p	reviewed	high	2026-09-29T23:44:58Z	>= 4.0.0, < 5.0.10 patched=5.0.10 | >= 3.0.0, < 3.0.7 patched=3.0.7 | >= 2.0.0, < 2.1.5 patched=2.1.5 | < 1.1.19 patched=1.1.19
+GHSA-rgw5-rvv9-x895	reviewed	high	2026-08-03T16:35:32Z	< 1.1.18 patched=1.1.18 | >= 2.0.0, < 2.1.4 patched=2.1.4 | >= 3.0.0, < 3.0.6 patched=3.0.6 | >= 4.0.0, < 5.0.9 patched=5.0.9
+GHSA-mh99-v99m-4gvg	reviewed	high	2026-07-24T21:53:14Z	>= 4.0.0, < 5.0.8 patched=5.0.8 | >= 3.0.0, < 3.0.3 patched=3.0.3 | >= 2.0.0, < 2.1.3 patched=2.1.3 | < 1.1.17 patched=1.1.17
+GHSA-3jxr-9vmj-r5cp	reviewed	high	2026-07-20T20:51:09Z	>= 3.0.0, < 5.0.7 patched=5.0.7 | < 1.1.16 patched=1.1.16 | >= 2.0.0, < 2.1.2 patched=2.1.2
+GHSA-jxxr-4gwj-5jf2	reviewed	medium	2026-05-18T16:22:01Z	>= 5.0.0, < 5.0.6 patched=5.0.6
+GHSA-f886-m6hf-6m8v	reviewed	medium	2026-03-26T18:29:42Z	>= 4.0.0, < 5.0.5 patched=5.0.5 | >= 3.0.0, < 3.0.2 patched=3.0.2 | >= 2.0.0, < 2.0.3 patched=2.0.3 | < 1.1.13 patched=1.1.13
+GHSA-v6h2-p8h4-qcjw	reviewed	low	2025-06-09T21:30:51Z	>= 2.0.0, <= 2.0.1 patched=2.0.2 | >= 1.0.0, <= 1.1.11 patched=1.1.12 | = 3.0.0 patched=3.0.1 | = 4.0.0 patched=4.0.1
+GHSA-832h-xg76-4gv6	reviewed	high	2018-01-29T15:50:46Z	< 1.1.7 patched=1.1.7
+
+## global affects=balanced-match
+
+## global affects=path-scurry
+
+## global affects=lru-cache
+
+## global affects=minipass
+
+## repository isaacs/node-glob
+GHSA-ph72-6qx5-m2gq	published	low	2026-12-14T16:34:06Z	glob >= 10.4.0, <= 15.0.4 patched=15.0.5
+GHSA-c2rc-mfgr-7g6v	published	low	2026-12-08T18:26:09Z	glob >= 14.0.0, < 14.0.9 patched=14.0.9 | glob >= 15.0.0, < 15.0.3 patched=15.0.3
+GHSA-hp5p-9wvv-f553	published	low	2026-12-06T21:43:01Z	glob >= 14.0.6, < 14.0.8 patched=14.0.8 | glob >= 15.0.0, < 15.0.1 patched=15.0.1
+GHSA-c6wh-w8c3-cv3g	published	low	2026-11-30T04:08:30Z	glob <= 14.0.5 patched=14.0.6
+GHSA-qxr8-q827-836c	published	low	2026-11-12T12:04:05Z	glob >=13.0.5, <=14.0.5 patched=14.0.6
+GHSA-3g3m-2fjr-6pw4	published	medium	2026-10-27T22:08:53Z	glob >= 9.0.0, <= 14.0.1 patched=>=14.0.2
+GHSA-5j98-mcp5-4vw2	published	high	2025-11-17T17:03:46Z	glob >=10.2.0 <10.5.0 || 11.0.x patched=10.5.0, 11.1.0, 12.0.0
+
+## repository isaacs/minimatch
+GHSA-x3pc-7mcg-p4r2	published	medium	2026-12-17T17:27:26Z	minimatch >= 11.0.8, < 11.0.14 patched=11.0.14
+GHSA-49wm-jrhm-7jr8	published	low	2026-12-08T18:11:53Z	minimatch >= 11.0.3, <= 11.0.11 patched=11.0.12
+GHSA-2mvf-44v5-7m6v	published	low	2026-12-07T18:05:52Z	minimatch >= 11.0.6, <= 11.0.10 patched=11.0.11
+GHSA-3924-r96c-gp9w	published	low	2026-11-30T19:39:25Z	minimatch >= 11.0.6, <= 11.0.9 patched=11.0.10
+GHSA-cf2h-pxjq-68xw	published	medium	2026-11-10T23:05:21Z	minimatch >= 11.0.0, <= 11.0.6 patched=11.0.7
+GHSA-c859-jr93-m5j4	published	medium	2026-11-11T09:51:30Z	minimatch >= 7.4.0, <= 11.0.7 patched=11.0.8
+GHSA-hqmv-qgp3-jx75	published	medium	2026-11-11T09:50:24Z	minimatch >= 11.0.3, <= 11.0.7 patched=11.0.8
+GHSA-g3hv-75wg-m249	published	medium	2026-10-27T22:23:27Z	 10.2.6 patched=11.0.1
+GHSA-23c5-xmqv-rm74	published	high	2026-02-25T00:18:57Z	minimatch >=10.0.0, < 10.2.3 patched=10.2.3 | minimatch >=9.0.0, <9.0.7 patched=9.0.7 | minimatch >=8.0.0, <8.0.6 patched=8.0.6 | minimatch >=7.0.0, <7.4.8 patched=7.4.8 | minimatch >=6.0.0, <6.2.2 patched=6.2.2 | minimatch >=5.0.0, <5.1.8 patched=5.1.8 | minimatch >=4.0.0, <4.2.5 patched=4.2.5 | minimatch >=0.0.0, <=3.1.3 patched=3.1.4
+GHSA-7r86-cg39-jmmj	published	high	2026-02-25T00:19:00Z	minimatch >=10.0.0, < 10.2.3 patched=10.2.3 | minimatch >=9.0.0, <9.0.7 patched=9.0.7 | minimatch >=8.0.0, <8.0.6 patched=8.0.6 | minimatch >=7.0.0, <7.4.8 patched=7.4.8 | minimatch >=6.0.0, <6.2.2 patched=6.2.2 | minimatch >=5.0.0, <5.1.8 patched=5.1.8 | minimatch >=4.0.0, <4.2.5 patched=4.2.5 | minimatch >=0.0.0, <3.1.3 patched=3.1.3
+GHSA-3ppc-4f35-3m26	published	high	2026-02-17T04:32:34Z	minimatch 10 <10.2.1 || 3 <3.1.3 || 4 <4.2.4 || 5 <5.1.7 || 6 <6.2.1 || 7 <7.4.7 || 8 <8.0.5 || 9 <9.0.6 patched=10.2.1 || 3.1.3 || 4.2.4 || 5.1.7 || 6.2.1 || 7.4.7 || 8.0.5 || 9.0.6
+
+## repository isaacs/nonrecursive-glob-match
+GHSA-5r2g-5pfx-4x5m	published	medium	2026-12-17T17:46:38Z	@isaacs/nonrecursive-glob-match < 1.1.4 patched=1.1.4
+
+## repository juliangruber/brace-expansion
+GHSA-6jwq-xf8q-xcwh	published	high	2026-11-11T12:33:35Z	brace-expansion < 1.1.22, >= 2.0.0 < 2.1.8, >= 3.0.0 < 3.0.10, >= 4.0.0 < 5.0.13 patched=5.0.13, 3.0.10, 2.1.8, 1.1.22
+GHSA-q2hr-2g5m-vwhr	published	medium	2026-09-14T21:58:37Z	brace-expansion < 1.1.21, >= 2.0.0 < 2.1.7, >= 3.0.0 < 3.0.9, >= 4.0.0 < 5.0.12 patched=5.0.12, 3.0.9, 2.1.7, 1.1.21
+GHSA-qhr7-859c-m2p7	published	high	2026-09-14T21:50:30Z	brace-expansion < 1.1.20, >= 2.0.0 < 2.1.6, >= 3.0.0 < 3.0.8, >= 4.0.0 < 5.0.11 patched=5.0.11, 3.0.8, 2.1.6, 1.1.20
+GHSA-6j4f-fj2g-mc7p	published	high	2026-09-14T21:40:51Z	brace-expansion < 1.1.19, >= 2.0.0 < 2.1.5, >= 3.0.0 < 3.0.7, >= 4.0.0 < 5.0.10 patched=5.0.10, 3.0.7, 2.1.5, 1.1.19
+GHSA-rgw5-rvv9-x895	published	high	2026-07-30T10:17:39Z	brace-expansion < 1.1.18, >= 2.0.0 < 2.1.4, >= 3.0.0 < 3.0.6, >= 4.0.0 < 5.0.9 patched=5.0.9, 3.0.6, 2.1.4, 1.1.18
+GHSA-mh99-v99m-4gvg	published	high	2026-07-23T11:39:59Z	brace-expansion <1.1.17, >= 2.0.0 < 2.1.3, >= 3.0.0 < 3.0.3, 4.0.0 - 5.0.7 patched=5.0.8, 3.0.3, 2.1.3, 1.1.17
+GHSA-3jxr-9vmj-r5cp	published	medium	2026-06-29T03:47:21Z	brace-expansion >= 3.0.0, < 5.0.7, >= 2.0.0, < 2.1.2, < 1.1.16 patched=5.0.7, 1.1.16, 2.1.2
+GHSA-jxxr-4gwj-5jf2	published	medium	2026-05-12T05:36:36Z	brace-expansion >=5.0.0 <5.0.6 patched=5.0.6
+GHSA-f886-m6hf-6m8v	published	medium	2026-03-24T17:59:34Z	brace-expansion >=5.0.0 <5.0.5, >=3.0.0 < 3.0.2, >=2.0.0 <2.0.3, >=0.0.0 <1.1.13 patched=5.0.5, 3.0.2, 2.0.3, 1.1.13
+
+## repository juliangruber/balanced-match
+
+## repository isaacs/path-scurry
+GHSA-86h8-372j-hxmj	published	low	2026-11-29T04:18:41Z	path-scurry <= 3.0.1 patched=3.0.2
+
+## repository isaacs/node-lru-cache
+
+## repository isaacs/minipass
+
+## global presence of repository-only records (gh api advisories/<ghsa> --jq .type)
+GHSA-2mvf-44v5-7m6v absent (404)
+GHSA-49wm-jrhm-7jr8 absent (404)
+GHSA-x3pc-7mcg-p4r2 absent (404)
+GHSA-ph72-6qx5-m2gq absent (404)
+GHSA-c2rc-mfgr-7g6v absent (404)
+GHSA-hp5p-9wvv-f553 absent (404)
+GHSA-86h8-372j-hxmj absent (404)
+GHSA-5r2g-5pfx-4x5m absent (404)
+GHSA-6jwq-xf8q-xcwh absent (404)
+
+## $ node tools/advisory-ranges.cjs
+ADVISORIES: 33 records over 5 packages; queried: glob, minimatch, @isaacs/nonrecursive-glob-match, brace-expansion, balanced-match, path-scurry, lru-cache, minipass
+shipped glob 14.0.6 itself: glob@14.0.6 -> GHSA-ph72-6qx5-m2gq, GHSA-c2rc-mfgr-7g6v, GHSA-hp5p-9wvv-f553
+shipped inlined minimatch: minimatch@11.0.5 -> GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75, GHSA-49wm-jrhm-7jr8
+shipped inlined nonrecursive-glob-match: @isaacs/nonrecursive-glob-match@1.1.0 -> GHSA-5r2g-5pfx-4x5m
+shipped inlined brace-expansion: brace-expansion@5.0.12 -> GHSA-6jwq-xf8q-xcwh
+shipped inlined path-scurry: path-scurry@3.0.0 -> GHSA-86h8-372j-hxmj
+target glob 15.0.7 itself: glob@15.0.7 -> none
+target inlined minimatch (low): minimatch@11.0.14 -> none
+target inlined minimatch (lock): minimatch@11.0.15 -> none
+target inlined minimatch (high): minimatch@11.0.16 -> none
+target inlined nonrecursive-glob-match: @isaacs/nonrecursive-glob-match@1.1.4 -> none
+target inlined brace-expansion: brace-expansion@5.1.2 -> none
+target inlined balanced-match: balanced-match@4.0.4 -> none
+target inlined path-scurry: path-scurry@4.1.2 -> none
+target lock nested brace-expansion: brace-expansion@5.1.6 -> none
+lock minimatch on main 63bbd5cf (#756): minimatch@11.0.10 -> GHSA-2mvf-44v5-7m6v, GHSA-49wm-jrhm-7jr8, GHSA-x3pc-7mcg-p4r2
+probe boundary: minimatch@11.0.0 -> GHSA-g3hv-75wg-m249, GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4
+probe boundary: minimatch@11.0.1 -> GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4
