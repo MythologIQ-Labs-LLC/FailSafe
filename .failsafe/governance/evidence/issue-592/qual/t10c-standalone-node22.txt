@@ -1,0 +1,68 @@
+TAP version 13
+# To get started with GitHub CLI, please run:  gh auth login
+# Alternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.
+# To get started with GitHub CLI, please run:  gh auth login
+# Alternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.
+# Subtest: T7 precondition: a bare gh with the workspace as cwd runs the plant
+ok 1 - T7 precondition: a bare gh with the workspace as cwd runs the plant
+  ---
+  duration_ms: 1945.8271
+  type: 'test'
+  ...
+# Subtest: T7: resolvePrNumber(ws) never runs the planted gh
+ok 2 - T7: resolvePrNumber(ws) never runs the planted gh
+  ---
+  duration_ms: 1381.4442
+  type: 'test'
+  ...
+# Subtest: T7: fetchMergedPrs with the workspace as process cwd never runs the planted gh
+ok 3 - T7: fetchMergedPrs with the workspace as process cwd never runs the planted gh
+  ---
+  duration_ms: 1576.1854
+  type: 'test'
+  ...
+# Subtest: T8 precondition: a bare PowerShell with the workspace as cwd runs the plant
+ok 4 - T8 precondition: a bare PowerShell with the workspace as cwd runs the plant
+  ---
+  duration_ms: 1651.6029
+  type: 'test'
+  ...
+# Subtest: T8 closeToOthers removes group and other write and leaves links alone
+ok 5 - T8 closeToOthers removes group and other write and leaves links alone
+  ---
+  duration_ms: 3.8376
+  type: 'test'
+  ...
+# Subtest: T8: admitSkill runs the real PowerShell, never the plant
+ok 6 - T8: admitSkill runs the real PowerShell, never the plant
+  ---
+  duration_ms: 1711.964
+  type: 'test'
+  ...
+# Subtest: T8: the Windows process sampler starts the real PowerShell from a planted process cwd
+ok 7 - T8: the Windows process sampler starts the real PowerShell from a planted process cwd
+  ---
+  duration_ms: 1203.0236
+  type: 'test'
+  ...
+# Subtest: T10c precondition: a bare installer from a planted process cwd runs the plant
+ok 8 - T10c precondition: a bare installer from a planted process cwd runs the plant
+  ---
+  duration_ms: 1678.0768
+  type: 'test'
+  ...
+# Subtest: T10c: the bootstrap runner starts the installers from their known locations only
+ok 9 - T10c: the bootstrap runner starts the installers from their known locations only
+  ---
+  duration_ms: 384.9288
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12041.2508
