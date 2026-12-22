@@ -1,0 +1,16 @@
+{
+ "number": 1197,
+ "title": "GATE TRIBUNAL - plan-759-commit-hook-original-checks (iteration 2) VETO",
+ "fields": {
+  "Timestamp": "2026-12-22T20:35:06Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-22T1950-9541a3`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (iteration 2, sha256 e9c3ef524a13349c3bd592ac2b485f9771cdab7fa9c3f90f3e55370eaf98e831, copy at `.failsafe/governance/evidence/issue-759/PLAN-iter2.md`; candidate 3d9e8deb)",
+  "Report": "`.failsafe/governance/evidence/issue-759/AUDIT-PLAN-iter2.md` (copy at `.agent/staging/AUDIT_REPORT.md` when recorded; Content Hash = SHA256)",
+  "Gate": "none written: frozen qor-logic 0.176.1 refuses human_oversight absent for the audit phase, and the owner has not decided a value"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL of plan-759 iteration 2 by an AI subagent that wrote none of the change, plan or records; no human reviewed this audit. F1 to F5 of VETO #1195 are resolved; over 120 random sequences no hook was lost and no commit hung. Two binding findings, both regressions from ad117c35: B1 (medium) installing FailSafe and another tool in turn leaves identical saved copies of the tool's hook and every copy runs, and a tool that refuses to run inside itself then blocks every commit from the third round; B2 (medium, high impact, low likelihood) a tool that calls FailSafe's kept script with a cleared environment makes the commit call itself without end, against LD3 'it always ends'. N1 to N8 are in the report. Shadow Genome Failure Entry #427. PR #759 must not merge at 3d9e8deb. Not run: Windows, macOS, the real pre-commit framework, npm test in VS Code, Playwright."
+}

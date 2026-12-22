@@ -5208,3 +5208,24 @@ The design assumed that only the hook in place runs. It guarded two known ways b
 None by the Judge. Iteration 2 (PLAN #1196) keeps saved names, passes a falling level to nested calls, and adds real-commit tests with each wrapping tool between two installs.
 
 ---
+
+## Failure Entry #427
+
+**Date**: 2026-12-22T20:35:06Z
+**Verdict ID**: GATE TRIBUNAL plan-759-commit-hook-original-checks iteration 2 VETO (session 2026-12-22T1950-9541a3; report .failsafe/governance/evidence/issue-759/AUDIT-PLAN-iter2.md; ledger Entry #1197)
+**Failure Mode**: specification-drift (the plan claimed that each hook runs once and that the chain always ends; neither held for repeated installs and for a hook that clears its environment)
+
+### What Failed
+Each install of FailSafe over another tool's hook saved one more identical copy of that hook. A copy was skipped only when it equalled the hook git was running, which after a FailSafe install is FailSafe's own script, so all copies ran. The level that ends the chain travels in the environment, so a hook that clears it starts the chain again.
+
+### Why It Failed
+The test for repeated installs committed only after the other tool's install, the one state in which the skip worked. The claim "it always ends" was written from the normal path, without asking what carries the level.
+
+### Pattern to Avoid
+- In a test of alternating installers, check the result after every step, not once per round.
+- When a guarantee rests on state passed through a program you do not control, name that condition in the guarantee.
+
+### Remediation Attempted
+None by the Judge. Iteration 3 (PLAN #1198) skips identical older copies, tests every step, and states the environment condition as a limitation with the reason for not closing it.
+
+---

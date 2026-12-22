@@ -41402,3 +41402,41 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: PLAN iteration 2 for PR #759, candidate 3d9e8deb. As in iteration 1, the code was written before the plan was audited. Saved hooks now keep their names (pre-commit.failsafe-original, then .1, .2, newest last), and a FailSafe hook that is called again within the same commit skips its own check and runs the next older saved hook, so the chain only goes down and always ends (F1, F2). The repair finds a released script under any name in the hooks folder. Removal keeps an edited FailSafe hook (F3). A failed rename puts the original back (N4). New file savedHooks.ts; hook detection removed because it only decided whether to look at the hook in place. New tests in CommitGuard.wrappedHook.test.ts (F4). Wiki sentence corrected (F5). 63 CommitGuard tests pass; 15 of them fail against f12e3f94. Lint 0 errors, runner coverage PASS, integration-contracts 91 pass, Section 4 within limits for all new code. Tests ran on Linux only. Plan lints rc 0. No human reviewed this plan. Next: independent /qor-audit of iteration 2, whose gate needs an owner human_oversight decision. Not sealed or merged.
 
 ---
+
+### Entry #1197: GATE TRIBUNAL - plan-759-commit-hook-original-checks (iteration 2) VETO
+
+**Timestamp**: 2026-12-22T20:35:06Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-22T1950-9541a3`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (iteration 2, sha256 e9c3ef524a13349c3bd592ac2b485f9771cdab7fa9c3f90f3e55370eaf98e831, copy at `.failsafe/governance/evidence/issue-759/PLAN-iter2.md`; candidate 3d9e8deb)
+**Report**: `.failsafe/governance/evidence/issue-759/AUDIT-PLAN-iter2.md` (copy at `.agent/staging/AUDIT_REPORT.md` when recorded; Content Hash = SHA256)
+**Gate**: none written: frozen qor-logic 0.176.1 refuses human_oversight absent for the audit phase, and the owner has not decided a value
+
+**Content Hash**: `710b43e955632e574cd71f423e9f7b27f1c0480cfbbe287bd5fb614de7fc7757`
+**Previous Hash**: `50903a9e1e779e1584a2be62ea60abc2da0746d90db3d6530919d0129401ad1e`
+**Chain Hash (Merkle seal)**: `bd521e90108f6aec144277ad8567fc2bbe527e95e965c5373c4ce0e082bd4d7d`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL of plan-759 iteration 2 by an AI subagent that wrote none of the change, plan or records; no human reviewed this audit. F1 to F5 of VETO #1195 are resolved; over 120 random sequences no hook was lost and no commit hung. Two binding findings, both regressions from ad117c35: B1 (medium) installing FailSafe and another tool in turn leaves identical saved copies of the tool's hook and every copy runs, and a tool that refuses to run inside itself then blocks every commit from the third round; B2 (medium, high impact, low likelihood) a tool that calls FailSafe's kept script with a cleared environment makes the commit call itself without end, against LD3 'it always ends'. N1 to N8 are in the report. Shadow Genome Failure Entry #427. PR #759 must not merge at 3d9e8deb. Not run: Windows, macOS, the real pre-commit framework, npm test in VS Code, Playwright.
+
+---
+
+### Entry #1198: PLAN - plan-759-commit-hook-original-checks (iteration 3, answers VETO #1197)
+
+**Timestamp**: 2026-12-22T20:43:51Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-22T1950-9541a3`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (iteration 3, sha256 54b897db0295a101e946de1932bceacd8cf088d187ce63a64738872261377829; supersedes iteration 2 e9c3ef52)
+**Gate**: `.qor/gates/2026-12-22T1950-9541a3/plan-iter3.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `54b897db0295a101e946de1932bceacd8cf088d187ce63a64738872261377829`
+**Previous Hash**: `bd521e90108f6aec144277ad8567fc2bbe527e95e965c5373c4ce0e082bd4d7d`
+**Chain Hash (Merkle seal)**: `6d54dbddcc86eba0cd3eec27eb8f5213fa3b8a04f499da48f08b4250879b7724`
+
+**Decision**: PLAN iteration 3 for PR #759, candidate 7a0fd513. As before, the code was written before the plan was audited. B1: a saved hook is passed over when its bytes equal those of a newer saved hook, so each hook runs once; tests commit after every single install. B2: the claim that the chain always ends is withdrawn and the cleared-environment case is a stated limitation; a marker file was considered and not chosen, because an interrupted commit could then make the next one skip the repository's own hook without a message. A nested call is tied to the checkout's git folder, so a commit in a linked worktree is checked (N6). A repository hook that only mentions FailSafe is saved as the repository's own (N2). Only saved names .1 to .999 are read (N5). 67 CommitGuard tests pass; 5 fail against 3d9e8deb. 900 commits over random install sequences: none blocked, no hook left out, none ran twice. Lint 0 errors, integration-contracts 91 pass, Section 4 within limits for all new code. Linux only. Plan lints rc 0. No human reviewed this plan. Next: independent /qor-audit of iteration 3, whose gate needs an owner human_oversight decision. Not sealed or merged.
+
+---

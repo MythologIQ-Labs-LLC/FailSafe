@@ -1,0 +1,14 @@
+{
+ "number": 1198,
+ "title": "PLAN - plan-759-commit-hook-original-checks (iteration 3, answers VETO #1197)",
+ "fields": {
+  "Timestamp": "2026-12-22T20:43:51Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-22T1950-9541a3`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (iteration 3, sha256 54b897db0295a101e946de1932bceacd8cf088d187ce63a64738872261377829; supersedes iteration 2 e9c3ef52)",
+  "Gate": "`.qor/gates/2026-12-22T1950-9541a3/plan-iter3.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "PLAN iteration 3 for PR #759, candidate 7a0fd513. As before, the code was written before the plan was audited. B1: a saved hook is passed over when its bytes equal those of a newer saved hook, so each hook runs once; tests commit after every single install. B2: the claim that the chain always ends is withdrawn and the cleared-environment case is a stated limitation; a marker file was considered and not chosen, because an interrupted commit could then make the next one skip the repository's own hook without a message. A nested call is tied to the checkout's git folder, so a commit in a linked worktree is checked (N6). A repository hook that only mentions FailSafe is saved as the repository's own (N2). Only saved names .1 to .999 are read (N5). 67 CommitGuard tests pass; 5 fail against 3d9e8deb. 900 commits over random install sequences: none blocked, no hook left out, none ran twice. Lint 0 errors, integration-contracts 91 pass, Section 4 within limits for all new code. Linux only. Plan lints rc 0. No human reviewed this plan. Next: independent /qor-audit of iteration 3, whose gate needs an owner human_oversight decision. Not sealed or merged."
+}
