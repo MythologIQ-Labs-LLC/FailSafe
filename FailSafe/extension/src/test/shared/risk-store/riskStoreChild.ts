@@ -10,6 +10,11 @@
  * for <count> ms and signals held/released with wall-clock times;
  * `delete-foreign-ticket` deletes the first queue ticket another process
  * takes and signals when it did.
+ *
+ * B224 mode (#528): `gated-mutate <ws> <A|B> 0 <staleMs> <cell>` installs the
+ * staleRecoveryGates for <cell> (empty-fresh, empty-held or marked), waits for
+ * go, makes one mutate pushing <role>, and prints the outcome with the gates'
+ * state.
  */
 
 import * as fs from "fs";
@@ -19,8 +24,9 @@ import { acquireRiskLock } from "../../../shared/risk-store/riskStoreLock";
 import { writeFileAtomicSync } from "../../../shared/writeFileAtomic";
 import { RiskRegisterManager } from "../../../roadmap/services/RiskRegisterManager";
 import { RiskManager } from "../../../qorelogic/risk/RiskManager";
+import { GateCell, GateRole, installGates } from "./staleRecoveryGates";
 
-const [mode, ws, tag, countArg, staleArg] = process.argv.slice(2);
+const [mode, ws, tag, countArg, staleArg, cellArg] = process.argv.slice(2);
 const count = Number(countArg || "0");
 const staleMs = Number(staleArg || "5000");
 const risksPath = path.join(ws, ".failsafe", "risks", "risks.json");
@@ -154,4 +160,20 @@ function main(): void {
   }
 }
 
-main();
+/** B224: one gated mutate; prints { tag, ok, code, ...gate state }. */
+function gatedMutate(): void {
+  console.log = console.info = console.warn = console.error = (): void => undefined;
+  const gates = installGates(ws, tag as GateRole, cellArg as GateCell, 1000);
+  const store = new RiskStore(ws, { staleMs });
+  waitForGo();
+  let outcome: { ok: boolean; code?: string };
+  try {
+    store.mutate((doc) => { doc.risks.push({ id: tag }); });
+    outcome = { ok: true };
+  } catch (error) {
+    outcome = { ok: false, code: (error as { code?: string }).code ?? String(error) };
+  }
+  process.stdout.write(JSON.stringify({ tag, ...outcome, ...gates }) + "\n");
+}
+
+if (mode === "gated-mutate") gatedMutate(); else main();

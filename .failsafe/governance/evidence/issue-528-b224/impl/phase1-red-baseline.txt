@@ -1,0 +1,67 @@
+# Phase 1 red run on the unmodified baseline source (#528 B224)
+# date: 2026-12-22T04:56:50Z  host: Windows 11 Pro 10.0.26300 x64  node: v24.19.0
+# HEAD: 949755a909c4c403f413e71fef8036b027ebb1a4
+# product source diff vs d06c666b (FailSafe/extension/src/shared, src/governance, src/integrations):
+# (empty above = unmodified)
+# test-only working-tree changes:
+ M FailSafe/extension/src/test/shared/risk-store/riskStoreChild.ts
+?? FailSafe/extension/src/test/shared/risk-store/RiskStore.staleRecovery.test.ts
+?? FailSafe/extension/src/test/shared/risk-store/staleRecoveryGates.ts
+# command (FailSafe/extension, after npx tsc -p ./): npx mocha --ui tdd --exit --timeout 90000 out/test/shared/risk-store/RiskStore.staleRecovery.test.js
+
+
+
+  B224 stale-lock recovery across processes (#528 FX972)
+    1) B224 simultaneous stale-lock recovery never loses an acknowledged update (empty-fresh)
+    2) B224 simultaneous stale-lock recovery never loses an acknowledged update (empty-held)
+    3) B224 simultaneous stale-lock recovery never loses an acknowledged update (marked)
+
+
+  0 passing (1s)
+  3 failing
+
+  1) B224 stale-lock recovery across processes (#528 FX972)
+       B224 simultaneous stale-lock recovery never loses an acknowledged update (empty-fresh):
+
+      AssertionError [ERR_ASSERTION]: assertion 1 (acknowledged A is on disk) failed; empty-fresh round 0: [{"tag":"A","ok":true,"reachedRemoval":true,"g1Signal":true,"freshRemoved":false,"removalRefused":false,"readyWaited":true,"gateTimeouts":[]},{"tag":"B","ok":true,"reachedRemoval":true,"g1Signal":true,"freshRemoved":true,"removalRefused":false,"readyWaited":false,"gateTimeouts":[]}] on disk ["B"]
+      + expected - actual
+
+      -false
+      +true
+      
+      at checkRound (out\test\shared\risk-store\RiskStore.staleRecovery.test.js:92:29)
+      at round (out\test\shared\risk-store\RiskStore.staleRecovery.test.js:113:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (out\test\shared\risk-store\RiskStore.staleRecovery.test.js:127:17)
+
+  2) B224 stale-lock recovery across processes (#528 FX972)
+       B224 simultaneous stale-lock recovery never loses an acknowledged update (empty-held):
+
+      AssertionError [ERR_ASSERTION]: assertion 1 (acknowledged B is on disk) failed; empty-held round 0: [{"tag":"A","ok":true,"reachedRemoval":true,"g1Signal":true,"freshRemoved":false,"removalRefused":false,"readyWaited":false,"gateTimeouts":[]},{"tag":"B","ok":true,"reachedRemoval":true,"g1Signal":true,"freshRemoved":true,"removalRefused":false,"readyWaited":false,"gateTimeouts":[]}] on disk ["A"]
+      + expected - actual
+
+      -false
+      +true
+      
+      at checkRound (out\test\shared\risk-store\RiskStore.staleRecovery.test.js:92:29)
+      at round (out\test\shared\risk-store\RiskStore.staleRecovery.test.js:113:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (out\test\shared\risk-store\RiskStore.staleRecovery.test.js:127:17)
+
+  3) B224 stale-lock recovery across processes (#528 FX972)
+       B224 simultaneous stale-lock recovery never loses an acknowledged update (marked):
+
+      AssertionError [ERR_ASSERTION]: assertion 2 (at least one child acknowledged) failed; marked round 0: [{"tag":"A","ok":false,"code":"LOCK_BLOCKED","reachedRemoval":true,"g1Signal":true,"freshRemoved":false,"removalRefused":false,"readyWaited":false,"gateTimeouts":[]},{"tag":"B","ok":false,"code":"LOCK_BLOCKED","reachedRemoval":true,"g1Signal":false,"freshRemoved":false,"removalRefused":true,"readyWaited":false,"gateTimeouts":["A-at-rename"]}] on disk []
+      + expected - actual
+
+      -false
+      +true
+      
+      at checkRound (out\test\shared\risk-store\RiskStore.staleRecovery.test.js:94:21)
+      at round (out\test\shared\risk-store\RiskStore.staleRecovery.test.js:113:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (out\test\shared\risk-store\RiskStore.staleRecovery.test.js:127:17)
+
+
+
+# mocha exit code: 3
