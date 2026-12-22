@@ -1,0 +1,45 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-22T0026-e7c5e0",
+  "ts": "2026-12-22T14:38:57Z",
+  "files_touched": [
+    ".github/workflows/cross-platform-compile.yml",
+    ".github/workflows/native-vsix-qualification.yml",
+    ".github/workflows/pr-full-test.yml",
+    ".github/workflows/release.yml",
+    ".github/workflows/repo-standards-enforcement.yml",
+    ".github/workflows/voice-pack-candidate.yml",
+    ".github/workflows/vsix-proprietary-guardrails.yml"
+  ],
+  "commits": [
+    "d1662749",
+    "438b1c66"
+  ],
+  "test_summary": {
+    "passed": 1615,
+    "failed": 0,
+    "skipped": 12,
+    "command": "npm run compile; npm run test:node (FailSafe/extension) on the merged tree",
+    "test_node": "142 suites, 1627 tests, 1615 pass, 0 fail, 12 skipped, rc 0; safeGitTimeout T9 (d) (known load-timing flake, failed in round 1) passed in the full run; npm test not run",
+    "actionlint": "v1.7.12 (exe sha256 54ca21be re-verified) -shellcheck= -pyflakes= over 11 workflows: rc 0, no findings",
+    "host": "Windows 11; Node v24.19.0; qor-logic 0.176.1"
+  },
+  "source_revision": "438b1c663f6b768cca78b5c5725fac208b504e20",
+  "audited_source_revision": "48615380d529ebfc029efd28d2a2111377196aaa",
+  "candidate": "d16627498f4b2e341c2a37e8c1851c25ce6a74b4",
+  "merged_main": "ca910543e0c106d2fbe520f567fcd53589352e57",
+  "plan_sha256": "37394f33d5d19d43f44a2f8b75293eb7c901e861726eb8f019340e552d7fd638",
+  "report_path": ".failsafe/governance/evidence/issue-748/IMPLEMENTATION-merge-ca910543.md",
+  "report_content_hash": "797eb5e6724709b1458dc8856f9c2b5e638c0b73020021f6c01c89ed9068bebf",
+  "github_diff_vs_main_sha256": "45161557f4d087c8cdee45c87b5dbf694165e7a50c5e10083e34eaf2c2ff1b06",
+  "plan_deviation": "UNPLANNED: third main merge (ca910543, merge commit 438b1c66, no rebase) on owner authorization 12 although plan non_goals list merging onto current main; governance-record conflicts only; lane ledger #1161-#1166 re-chained as #1171-#1176; re-check under the re-seal",
+  "delivery_status": "implemented (no-source merge record); #1176 seal does not carry over; not sealed, pushed or merged",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-22T14:38:57Z"
+  }
+}

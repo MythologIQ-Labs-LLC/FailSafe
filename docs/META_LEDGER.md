@@ -40856,3 +40856,178 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: SESSION SEAL (re-seal) of #502 unit B after the merge of main 12666aee (#753, #502 unit A), by a fresh-context independent AI Judge that authored none of this lane's records; no human reviewed it. Verified from primary evidence: origin/main = 12666aee (ls-remote); META_LEDGER, SHADOW_GENOME and PROCESS_SHADOW_GENOME at the head begin with main's blobs byte for byte; #1152-#1169 links and chains recompute with frozen chain_hash; content hashes of #1165-#1169 equal the plan and reports; verify-ledger post-anchor clean (boundary 382); ledger-fork rc 0 (1187). Masked diff of the re-appended tails: META_LEDGER 24 lines (8 headers, 8 Previous, 8 Chain), SHADOW_GENOME 4 lines (2 headers, 2 Verdict ID citations Entry #1154 to #1162 and #1156 to #1164); 0 differences once numbers and hashes are masked; main's unit A #1153-#1160 and Failure Entries #421-#422 unchanged. Ruling on the bare "of #1154" in Failure Entry #424: accepted, non-blocking, by the precedent rule (bare #N not remapped); it means unit B's iteration 1 VETO, now #1162, and now collides with main's unit A #1154, so this entry records the correct reading; the append-only entry is not edited. Eight overlapping governance files verified: META_LEDGER and SHADOW_GENOME as above; PROCESS_SHADOW_GENOME main prefix plus the branch's byte-equal line; GOVERNANCE_INDEX no main line removed, 8 lane lines equal their 703c69d0 form after the +8/+2 remap plus the merge and merge-IMPLEMENT lines; SYSTEM_STATE main's Last Updated text is a suffix and the lane section changes only #1160 to #1168; FEATURE_INDEX both sides' row changes carried identically; AUDIT_REPORT equals AUDIT-PLAN-iter3 (#1166) and verdict_reconcile 0; session/current 2026-12-22T0013-6a76de. Source identity: git diff 703c69d0 3d1a2fbd -- FailSafe .github is byte-identical to git diff d06c666b 12666aee; nothing after the merge touches FailSafe; unit B source, tests and plan (sha 88239e1b) byte-identical to 703c69d0. Erratum: #1169 and IMPLEMENTATION-merge.md say main brought 11 FailSafe files; the true count is 7 (three packaging scripts, four tests); the byte-identity claim holds. Intent lock VERIFIED. Judge re-runs on the head (Node 24.19.0, npm 11.17.0): npm ci 0; tsc 0; lint 0 errors 148 warnings; focused seven-file regression 85 passing 0 failing; Phase 1 17 passing; red reproduced by the Judge from bbe5fd57 (16 tests, 1 pass guard, 15 fail on behaviour, 0 module errors); bundle-probe 4 of 4 at schema 1.3.0, byte-identical to the implement record; test:node 1627 tests 1615 pass 0 fail 12 skipped; runner coverage PASS 809; citation-parity rc 0. npm test attempted once: pretest built, both configurations exited 1 on the VS Code updater mutex (Code is currently being updated); not a pass; updater untouched. Razor vs 12666aee: ShadowGenomeManager.ts 725 to 717, initialize 87 to 77, archiveFailure 91, SchemaVersionManager.ts 567, VerdictEngine.ts 403 and executeActions 126 unchanged, nested ternaries 1 to 1 pre-existing; new files within limits; no new violation. Gate ladder: substantiate_gates crashes in the consumer layout (rows run individually); intent_lock VERIFIED, skill_admission ADMITTED, gate_skill_matrix 0 broken; secret_scanner over 118 changed files 1 finding, the synthetic fixture credential in the audit Judge's J1 probe (not a secret, disclosed at #1168), others clean; procedural_fidelity, dod_check 0; merge_velocity healthy; skill_size WARN 37.0 KB; data_api_acl SKIP no migrations; install drift none; doc_integrity strict PASS; currency no warnings; feature_index 823/783/0/40 rc 0 against main's unit A seal snapshot; FX922 surface WARN appended to PROCESS_SHADOW_GENOME; governance-health 8/8; no open blockers. Publication boundary: rc 1 repository-wide, not a pass; main 12666aee rc 1 with 725 findings, head 807; delta is AUDIT_REPORT copy 0 to 2 and 80 in added evidence (58 own-repository issue references, 22 the disclosed redacted gh candidate-path line); no identity, credential or foreign-repository leak in the diff or commit messages. Owner-reported and not verified by this Judge: previous #754 hosted CI at 703c69d0 passed including both #502 Shadow Genome activation tests; Quinn verified archive write and restart persistence with the migration against the historical failing fixture. These concern 703c69d0 and do not close A1 for this head. Open admission conditions, not claimed: A1 hosted Full Test Suite or local npm test on the exact pushed head with both activation tests passing; A3 Node 22 CI; A4 native Linux and macOS and installed-host persistence (#592); A2 addressed by this merge and re-seal. #502 stays open. Human oversight: override under owner authorization 7 (sha256 41705dbd); no human reviewed this gate; it overrides no technical finding, failed test, release control or merge authorization. Hotfix: no version bump, tag or CHANGELOG stamp. Not pushed, merged, released or tagged.
 
 ---
+
+### Entry #1171: PLAN - plan-748-setup-node-7-2-0 (iteration 1)
+
+**Timestamp**: 2026-12-22T00:28:35Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-22T0026-e7c5e0`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-748-setup-node-7-2-0.md` (iteration 1, sha256 37394f33d5d19d43f44a2f8b75293eb7c901e861726eb8f019340e552d7fd638)
+**Gate**: `.qor/gates/2026-12-22T0026-e7c5e0/plan-iter1.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `37394f33d5d19d43f44a2f8b75293eb7c901e861726eb8f019340e552d7fd638`
+**Previous Hash**: `2093c4846435fa656baf0a4dbab7f8e443f729f4f54f1d953181f0b2eaac8fc3`
+**Chain Hash (Merkle seal)**: `dcee0de99e5de175a65d803390c137d96163e6db006f8907a931c4320860c7c7`
+
+**Decision**: PLAN iteration 1 for Dependabot PR #748 (actions/setup-node v7.1.0 949feb24 -> v7.2.0 8fccf151), change_class governance, doc_tier minimal, following the PR #739 precedent: records on the Dependabot branch dependabot/github_actions/actions/setup-node-7.2.0, the Dependabot commit d1662749 (parent 9c70ad92) is the only source change, main is not merged in. Divergence from #739, declared: a PLAN entry is recorded, as in #699 and #701. Risk graded L2, above #739's L1, because the pin reaches release.yml and the action's Node download path changes. LD1 9c70ad92..d1662749 is 7 files +10/-10, every changed line a setup-node uses: pin, no trigger, permission, concurrency, timeout, matrix, if or with change, no v7.1.0 pin left. LD2 tag v7.2.0 -> 8fccf151 (lightweight), release immutable published 2026-12-02T02:48:31Z, commit verified valid. LD3 compare 6 ahead, 0 behind, 13 files; action.yml adds only allow-alpha (default false); FailSafe passes node-version 22, cache and cache-dependency-path, no mirror, mirror-token, allow-alpha, registry-url or check-latest; source changes are alpha opt-in, a raw.githubusercontent manifest fallback after HTTP 403/429 that still fails closed on an invalid manifest, and auth instead of mirror-token to GitHub endpoints (no effect without a mirror). LD4 actionlint 1.7.12 (exe 54ca21be...) exit 0 on the seven files at head and base. LD5 seven PR workflows success at d1662749, logs show 8fccf151 downloaded. Limitations: dist bundles not reviewed line by line; five uses: sites (release.yml, native-vsix-qualification.yml, voice-pack signing job) are not exercised by PR CI. Main is now 0b33a832 (#749, FailSafe/extension package files only); #748 is one behind, and required checks are not strict. plan_iteration_status_lint rc 0; plan_text_consistency_lint rc 0; plan_grep_lint 10 citations truth-checked, 0 warnings. Ledger numbering is branch-local. Next: independent /qor-audit, whose gate needs an owner human_oversight decision. No source edit, push or merge.
+
+---
+
+### Entry #1172: GATE TRIBUNAL - plan-748-setup-node-7-2-0 (iteration 1) PASS
+
+**Timestamp**: 2026-12-22T01:15:41Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-22T0026-e7c5e0`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-748-setup-node-7-2-0.md` (iteration 1, sha256 37394f33d5d19d43f44a2f8b75293eb7c901e861726eb8f019340e552d7fd638)
+**Report**: `.failsafe/governance/evidence/issue-748/AUDIT-PLAN-iter1.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0026-e7c5e0/audit-iter1.json` (singleton audit.json is identical; ai_provenance audit / claude / override)
+
+**Content Hash**: `b03d0dd2d0f312d7e150bf7e8034d010f7dc15343828fbc9f6fd88218d9852ee`
+**Previous Hash**: `dcee0de99e5de175a65d803390c137d96163e6db006f8907a931c4320860c7c7`
+**Chain Hash (Merkle seal)**: `0245c8f247d0f645cfc4363279f8324761a730ea8f7aa54d2b55c4ae8ab2b865`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL of plan-748 iteration 1 (Dependabot PR #748, actions/setup-node v7.1.0 949feb24 -> v7.2.0 8fccf151, candidate d1662749 on base 9c70ad92). The Judge is an AI subagent under frozen qor-logic 0.176.1 that wrote none of the plan or records; no human reviewed this audit. Passes: P1 diff identity 7 files +10/-10, every changed line a setup-node uses: pin; P2 tag v7.2.0 -> 8fccf151 (lightweight), immutable release 2026-12-02T02:48:31Z, commit verified valid and on upstream main; P3 action.yml adds only allow-alpha (default false), official_builds.ts reviewed hunk by hunk, unlisted hunks inert for FailSafe's inputs; P4 actionlint 1.7.12 (exe 54ca21be...) exit 0 at head and base, seven files and all 11 workflows; P5 seven PR workflows green at d1662749; the five unexercised sites resolve Node 22 from the hosted tool cache in historical runs, disclosed and acceptable. Protected-workflow rule compliant; ledger #1153 recomputes. Findings: none. Merge-time conditions listed in the report (exact-head CI at the pushed head, push identity approval rule, owner oversight decision, main merge needs a re-check under the seal). Gate human_oversight override under owner authorization 8 (`.failsafe/governance/evidence/issue-748/OWNER-OVERRIDE-AUTHORIZATION-8.md`, sha256 0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855), which covers the #748 independent audit and seal gates only and does not override technical findings, VETOs, tests or evidence. No human reviewed this gate; the verdict is the AI Judge's and the PASS authorizes nothing beyond this gate. Not the #739 labelling (pass/veto); not a standing policy. Next: /qor-implement. No source edit, push or merge.
+
+---
+
+### Entry #1173: IMPLEMENT - plan-748-setup-node-7-2-0 (iteration 1), merge of main d06c666b; not sealed
+
+**Timestamp**: 2026-12-22T01:44:19Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-22T0026-e7c5e0`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-748-setup-node-7-2-0.md` (iteration 1, sha256 37394f33d5d19d43f44a2f8b75293eb7c901e861726eb8f019340e552d7fd638), audited at 48615380 (PASS #1154)
+**Report**: `.failsafe/governance/evidence/issue-748/IMPLEMENTATION.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0026-e7c5e0/implement-iter1.json` (singleton implement.json is identical; ai_provenance implement / claude / absent)
+
+**Content Hash**: `70ce5f7952a72ddbf9401d142c72997330e7723592014f2671ede14a0bc2d8eb`
+**Previous Hash**: `0245c8f247d0f645cfc4363279f8324761a730ea8f7aa54d2b55c4ae8ab2b865`
+**Chain Hash (Merkle seal)**: `80d2d79d63b62aa3a2c663fa190af22ca4dd4d43cdd80e1562915fc4fc58d56e`
+
+**Decision**: IMPLEMENT for PR #748 after GATE TRIBUNAL PASS #1154, by an AI Specialist subagent; no human reviewed this record. governance-health 8/8; check_prior_artifact valid; verdict_reconcile 0 findings; intent lock captured at bfe342d6 and VERIFIED after the merge. No new source commit: the candidate is Dependabot d1662749, ten setup-node pin lines in seven workflows (949feb24 v7.1.0 -> 8fccf151 v7.2.0); no .github file edited. origin/main d06c666b (#749, #751, #752; FailSafe/extension package.json and package-lock.json only) integrated by merge commit 345ba640, no rebase, no conflict. Declared deviation: the plan non_goals list merging onto current main; the merge was made on the coordinator's instruction and must be re-checked under the seal (audit merge-time condition 4). After the merge the only non-governance diff against main is the seven workflows, byte-identical to 9c70ad92..d1662749; FailSafe/ equals main. gh api live: tag v7.2.0 -> commit 8fccf151 (lightweight), v7.1.0 -> 949feb24, release immutable published 2026-12-02T02:48:31Z, commit verified valid, on upstream main (behind_by 0); PR #748 head unchanged, CLEAN. actionlint 1.7.12 (exe 54ca21be...) exit 0 on the seven files and all 11 workflows; git diff --stat 9c70ad92 HEAD -- .github 7 files +10/-10. Host Node v24.19.0, npm 11.17.0. npm ci, compile and build:package rc 0; test:node 1610 tests, 1597 pass, 1 fail, 12 skipped: trustedExecutable.adversarial T7 real-gh probe exceeds PROBE_TIMEOUT_MS 5000 (gh --version 7.4-9.6 s on this host), host-environmental, planted-gh assertions pass. pro-retirement 4/4. Exact-head CI reused from d1662749 (seven workflows success); D4 exact-head CI at the pushed records head remains open. Not sealed, pushed or merged.
+
+---
+
+### Entry #1174: SESSION SEAL - plan-748-setup-node-7-2-0 (iteration 1); sealed head 4126686e
+
+**Timestamp**: 2026-12-22T01:59:29Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-22T0026-e7c5e0`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise; declared main-merge deviation accepted as UNPLANNED)
+**Entry ID**: `2a5835450faf`
+**Target**: `.failsafe/governance/plans/plan-748-setup-node-7-2-0.md` (iteration 1, sha256 37394f33d5d19d43f44a2f8b75293eb7c901e861726eb8f019340e552d7fd638; GATE TRIBUNAL PASS #1154; IMPLEMENT #1155)
+**Sealed head**: 4126686e8fb363705362e4f8fb18f6756822629f (pre-seal head; merged main d06c666b10ce622ed25868aa3f9b84aa025233fc via 345ba640; candidate d16627498f4b2e341c2a37e8c1851c25ce6a74b4)
+**Report**: `.failsafe/governance/evidence/issue-748/SUBSTANTIATE.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0026-e7c5e0/substantiate-iter1.json` (singleton substantiate.json is identical; ai_provenance substantiate / claude / override)
+**Owner Authorization**: `.failsafe/governance/evidence/issue-748/OWNER-OVERRIDE-AUTHORIZATION-8.md` (sha256 0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855)
+**SSDF Practices**: PS.2.1 (tools/governance/ssdf_governance_emit.py at 4126686e against d06c666b; equals frozen compute_tags over 37 files)
+**Spec Corpus Hash**: none (no spec deltas declared)
+**Feature Inventory**: Total: 823 / verified: 783 / unverified: 0 / n/a: 40
+
+**Content Hash**: `7893c1faabafe4fc223af0c2488862c303ca91bed3089ce8f38c74b2668dc65e`
+**Previous Hash**: `80d2d79d63b62aa3a2c663fa190af22ca4dd4d43cdd80e1562915fc4fc58d56e`
+**Chain Hash (Merkle seal)**: `a2c4638f867a0cf01ba55f145516cae5978b3b8ea21a66d5255fd3a232538118`
+
+**Decision**: SESSION SEAL of PR #748 (Dependabot actions/setup-node v7.1.0 949feb24 -> v7.2.0 8fccf151) by a fresh-context independent AI Judge that authored none of the plan, audit or implementation records; no human reviewed it. Declared deviation ruled acceptable and recorded UNPLANNED: plan non_goals exclude merging onto main, yet main d06c666b was merged as 345ba640 on the coordinator's instruction. Seal re-check (audit merge-time condition 4): 345ba640's tree equals git merge-tree of bfe342d6 and d06c666b (fdad0ca5, clean, no added content); the only non-governance files changed against main are the seven workflows, 7 files +10/-10; git diff d06c666b HEAD -- .github is byte-identical to git diff 9c70ad92 d1662749 -- .github (sha256 45161557); every changed line is a setup-node pin line and no other pin remains; FailSafe/ tree 4458727e equals main; intent lock VERIFIED; plan sha256 37394f33 and audit b03d0dd2 unchanged. P1-P5 and LD1-LD5 hold; MISSING none. gh api read-only: tag v7.2.0 -> commit 8fccf151 (lightweight), v7.1.0 -> 949feb24, release immutable published 2026-12-02T02:48:31Z, commit verified valid, on upstream main behind_by 0; PR #748 head d1662749 unchanged, CLEAN; heads/main d06c666b. actionlint 1.7.12 (archive 6e7241b5 = release checksum, exe 54ca21be) -shellcheck= -pyflakes= exit 0 on the seven files and all 11 workflows. Host Windows 11, Node v24.19.0, npm 11.17.0 (workflows use node-version 22; local qualification not on Node 22): npm ci and build:package rc 0; test:node 1610 tests, 1598 pass, 0 fail, 12 skipped. trustedExecutable.adversarial T7 passed here (2927 ms); gh --version timed at 4557, 2750 and 475 ms, so the implementer's single T7 failure (probe over PROBE_TIMEOUT_MS 5000) is host latency, on a FailSafe tree byte-identical to main. pro-retirement 4/4. Ladder: governance-health 8/8; check_prior_artifact valid; substantiate_gates 10 parsed (explicit --skill path); skill_admission ADMITTED; gate_skill_matrix 0 broken; secret_scanner --staged rc 0; procedural_fidelity rc 0; dod_check rc 0; merge_velocity healthy; skill_size_budget WARN only; data_api_acl SKIP (event 17f5cb2f, permanent skip); install_drift OK; publication_boundary rc 1 pre-existing 725 findings, 0 in the 37 files changed against main; doc_integrity strict PASS; governance-index enforce rc 0; doc currency no warnings; feature index 823/783/0/40, regression check rc 0, FX922 surface WARN (event 3f45032c). Ledger #1154 and #1155 recompute; verify-ledger post-anchor clean. Gate human_oversight override under owner authorization 8 (sha256 0142f98e, #748 audit and seal gates only; does not override technical findings, VETOs, tests or evidence); no human reviewed this gate; not the #739 pass/veto labelling; not a standing policy. Open, not claimed: D4 exact-head CI at the pushed records head; PR head and push-identity approval rule at merge; owner merge GO. Governance class: no version bump, CHANGELOG stamp or tag. Not pushed, merged, released or tagged.
+
+---
+
+### Entry #1175: IMPLEMENT (merge of main 12666aee) - plan-748-setup-node-7-2-0 (iteration 1); not sealed
+
+**Timestamp**: 2026-12-22T03:12:31Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-22T0026-e7c5e0`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-748-setup-node-7-2-0.md` (iteration 1, sha256 37394f33d5d19d43f44a2f8b75293eb7c901e861726eb8f019340e552d7fd638; GATE TRIBUNAL PASS #1162)
+**Merge**: bac6ec53db5dad84dda3e5e9ff27e75ad343ae49 (first parent 17dd9e47; main 12666aee1b56a3500bb7e522634a91546420b132 = new pinned base; merge base d06c666b)
+**Report**: `.failsafe/governance/evidence/issue-748/IMPLEMENTATION-merge-12666aee.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0026-e7c5e0/implement-iter2.json` (singleton implement.json is identical; ai_provenance implement / claude / absent)
+
+**Content Hash**: `4bd6e4d8dc087d7060376dbf558501636ac67c5f9e69cd4360472969bac7d118`
+**Previous Hash**: `a2c4638f867a0cf01ba55f145516cae5978b3b8ea21a66d5255fd3a232538118`
+**Chain Hash (Merkle seal)**: `767121b7b08fe7c450fb7195b521059ec5eff04dfac54f8979a75f5c001a56a8`
+
+**Decision**: IMPLEMENT record for the second main merge into PR #748, by an AI Specialist subagent; no human reviewed this record. Main 12666aee (#753, #502 unit A) merged with --no-ff as bac6ec53, no rebase; declared as a further deviation from the plan non_goals (merging onto current main), recorded as UNPLANNED like 345ba640, to be re-checked by the re-seal. Conflicts were governance records only (AUDIT_REPORT.md, session pointer, GOVERNANCE_INDEX, META_LEDGER, PROCESS_SHADOW_GENOME, SYSTEM_STATE); no .github or FailSafe conflict. AUDIT_REPORT.md and .qor/session/current keep the lane bytes per #723 round 4 and #699; intent lock for the session VERIFIED (plan 37394f33 and audit b03d0dd2 LF hashes match, bfe342d6 ancestor), not re-captured. Lane #1153-#1156 re-chained as #1161-#1164 (LEDGER-RECHAIN.md); verify-ledger --post-anchor --boundary 382 clean. git diff origin/main HEAD -- .github sha256 45161557 (7 files +10/-10), equal to 9c70ad92..d1662749; HEAD:FailSafe = origin/main:FailSafe = 226a9168. governance-health 8/8; check_prior_artifact valid; verdict_reconcile 0 findings. test:node on the merged tree: 1627 tests, 1613 pass, 2 fail, 12 skipped, a FAIL not a pass: safeGitTimeout.test.cjs T9 (d) precondition and live check assume git exits within 1500 ms; the file alone 7/7 pass. Load-timing failure in main's unchanged FailSafe tree, unrelated to this lane, disclosed. The #1164 seal does not carry over. No exact-head CI; not sealed, pushed or merged.
+
+---
+
+### Entry #1176: SESSION SEAL (merge of main 12666aee) - plan-748-setup-node-7-2-0 (iteration 1); sealed head 1666feca
+
+**Timestamp**: 2026-12-22T03:20:56Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-22T0026-e7c5e0`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise; second main merge accepted as UNPLANNED)
+**Entry ID**: `6a83210ca2ee`
+**Target**: `.failsafe/governance/plans/plan-748-setup-node-7-2-0.md` (iteration 1, sha256 37394f33d5d19d43f44a2f8b75293eb7c901e861726eb8f019340e552d7fd638; GATE TRIBUNAL PASS #1162; IMPLEMENT #1163; IMPLEMENT (merge) #1165)
+**Sealed head**: 1666fecace7c50d7059cc8ffb31da766ead9f387 (pre-seal head; merged main 12666aee1b56a3500bb7e522634a91546420b132 via bac6ec53; candidate d16627498f4b2e341c2a37e8c1851c25ce6a74b4)
+**Report**: `.failsafe/governance/evidence/issue-748/SUBSTANTIATE-merge-12666aee.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0026-e7c5e0/substantiate-iter2.json` (singleton substantiate.json is identical; ai_provenance substantiate / claude / override)
+**Owner Authorization**: `.failsafe/governance/evidence/issue-748/OWNER-OVERRIDE-AUTHORIZATION-8.md` (sha256 0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855)
+**SSDF Practices**: PS.2.1, RV.1.1, RV.1.2 (tools/governance/ssdf_governance_emit.py at 1666feca against 12666aee; equals frozen compute_tags over 54 files)
+**Spec Corpus Hash**: none (no spec deltas declared)
+**Feature Inventory**: Total: 823 / verified: 783 / unverified: 0 / n/a: 40
+
+**Content Hash**: `1d12a4555ac5a28dd193a6b5f3b69032947ec4edb1e7ab64b27d3a60582ccdee`
+**Previous Hash**: `767121b7b08fe7c450fb7195b521059ec5eff04dfac54f8979a75f5c001a56a8`
+**Chain Hash (Merkle seal)**: `fe66edcd575083777881af1573dd417a536cfb27676003ac0cbb38ba97d6ba4e`
+
+**Decision**: Re-seal of PR #748 (Dependabot actions/setup-node v7.1.0 949feb24 -> v7.2.0 8fccf151) after the merge of main 12666aee, by a fresh-context independent AI Judge that authored none of the plan, audit, implementation, merge, re-chain or earlier seal records; no human reviewed it. The #1164 seal does not carry over; this entry seals pre-seal head 1666feca pinned to main 12666aee (ls-remote). Second main merge bac6ec53 (parents 17dd9e47, 12666aee) ruled acceptable and recorded UNPLANNED, like 345ba640: the only non-governance files changed against main are the seven workflows; git diff origin/main HEAD -- .github sha256 45161557 equals git diff 9c70ad92 d1662749 -- .github (7 files +10/-10, only setup-node pin lines, no other pin left); HEAD:FailSafe = origin/main:FailSafe = 226a9168; SHADOW_GENOME equals main; GOVERNANCE_INDEX, SYSTEM_STATE and PROCESS_SHADOW_GENOME keep every main line. Re-chain recomputed: main ledger is a byte prefix of HEAD, #1153-#1160 identical to main, chain_hash recomputed for #1161-#1165 from main #1160 cd60bfca (all link and match, equal to LEDGER-RECHAIN.md), #1161-#1164 differ from the branch-local tail only in 12 header/Previous/Chain lines, content hashes of the five cited reports re-derived; verify-ledger --post-anchor --boundary 382 clean. Intent lock VERIFIED; plan 37394f33 and audit b03d0dd2 unchanged. P1-P5 hold; MISSING none. gh api read-only: tag v7.2.0 -> commit 8fccf151, v7.1.0 -> 949feb24, release immutable, commit verified valid. actionlint 1.7.12 (exe sha256 54ca21be re-verified) -shellcheck= -pyflakes= exit 0 on all 11 workflows. Host Windows 11, Node v24.19.0, npm 11.17.0 (workflows use Node 22; local run not on 22): test:node 1627 tests, 1615 pass, 0 fail, 0 cancelled, 12 skipped, rc 0; safeGitTimeout T9 (d) precondition and live check passed in this full run (2318 and 2805 ms), so the two failures in the #1165 run are ruled a host-load timing effect in main's byte-identical FailSafe tree, not attributable to #748; that earlier run stays a FAIL as recorded and the main-checkout comparison was not needed. Ladder: governance-health 8/8; check_prior_artifact valid; substantiate_gates 10 parsed; skill_admission ADMITTED; gate_skill_matrix 0 broken; procedural_fidelity rc 0; dod_check rc 0; merge_velocity healthy; skill_size_budget WARN only; data_api_acl SKIP (permanent-skip event 17f5cb2f); install_drift OK; publication_boundary rc 1 pre-existing 727 findings, 0 in the 54 files changed against main; doc_integrity strict PASS; doc currency no warnings; feature index 823/783/0/40, regression check rc 0, FX922 surface WARN (event b0c8245a). Secret scanner, governance-index enforce, seal_entry_check and gate_chain_completeness run before the commit. Gate human_oversight override under owner authorization 8 (sha256 0142f98e, #748 audit and seal gates only; does not override technical findings, VETOs, tests or evidence); no human reviewed this gate; not a standing policy. Open, not claimed: D4 exact-head CI at the pushed head; npm test (VS Code integration) not run, host VS Code update mutex; PR head and push-identity approval rule at merge; owner merge GO. Governance class: no version bump, CHANGELOG stamp or tag. Not pushed, merged, released or tagged.
+
+---
+
+### Entry #1177: IMPLEMENT (merge of main ca910543) - plan-748-setup-node-7-2-0 (iteration 1); not sealed
+
+**Timestamp**: 2026-12-22T14:39:11Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-22T0026-e7c5e0`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-748-setup-node-7-2-0.md` (iteration 1, sha256 37394f33d5d19d43f44a2f8b75293eb7c901e861726eb8f019340e552d7fd638; GATE TRIBUNAL PASS #1172)
+**Merge**: 438b1c663f6b768cca78b5c5725fac208b504e20 (first parent 5bc8c338; main ca910543e0c106d2fbe520f567fcd53589352e57 = new pinned base; merge base 12666aee)
+**Report**: `.failsafe/governance/evidence/issue-748/IMPLEMENTATION-merge-ca910543.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0026-e7c5e0/implement-iter3.json` (singleton implement.json is identical; ai_provenance implement / claude / absent)
+
+**Content Hash**: `797eb5e6724709b1458dc8856f9c2b5e638c0b73020021f6c01c89ed9068bebf`
+**Previous Hash**: `fe66edcd575083777881af1573dd417a536cfb27676003ac0cbb38ba97d6ba4e`
+**Chain Hash (Merkle seal)**: `8ff21cf422fe1fbe914ff48dcca1b95d336a63b4783d796ccfb48931409a1975`
+
+**Decision**: IMPLEMENT record for the third main merge into PR #748, by an AI Specialist subagent; no human reviewed this record. Main ca910543 (#754, #502 unit B) merged with --no-ff as 438b1c66, no rebase, on owner authorization 12; declared as a further deviation from the plan non_goals (merging onto current main), recorded as UNPLANNED like 345ba640 and bac6ec53, to be re-checked by the re-seal. Conflicts were governance records only (AUDIT_REPORT.md, session pointer, GOVERNANCE_INDEX, META_LEDGER, PROCESS_SHADOW_GENOME, SYSTEM_STATE); no .github or FailSafe conflict. AUDIT_REPORT.md and .qor/session/current keep the lane bytes; intent lock for the session VERIFIED (plan 37394f33 and audit b03d0dd2 LF hashes match, bfe342d6 ancestor), not re-captured. Lane #1161-#1166 re-chained as #1171-#1176 (LEDGER-RECHAIN-R2.md); verify-ledger --post-anchor --boundary 382 clean. git diff origin/main HEAD -- .github sha256 45161557 (7 files +10/-10), equal to 9c70ad92..d1662749; HEAD:FailSafe = origin/main:FailSafe = b2c4d5e7. governance-health 8/8; check_prior_artifact valid; verdict_reconcile 0 findings. actionlint 1.7.12 (exe sha256 54ca21be re-verified) clean on 11 workflows. After npm run compile, test:node on the merged tree: 142 suites, 1627 tests, 1615 pass, 0 fail, 12 skipped, rc 0; safeGitTimeout T9 (d), a known load-timing flake, passed in the full run. npm test not run. The #1176 seal does not carry over. No exact-head CI; not sealed, pushed or merged.
+
+---
+
+### Entry #1178: SESSION SEAL (merge of main ca910543) - plan-748-setup-node-7-2-0 (iteration 1); sealed head a77676f9
+
+**Timestamp**: 2026-12-22T14:49:11Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-22T0026-e7c5e0`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise; third main merge accepted as UNPLANNED)
+**Entry ID**: `deb13daa40ba`
+**Target**: `.failsafe/governance/plans/plan-748-setup-node-7-2-0.md` (iteration 1, sha256 37394f33d5d19d43f44a2f8b75293eb7c901e861726eb8f019340e552d7fd638; GATE TRIBUNAL PASS #1172; IMPLEMENT #1173; IMPLEMENT (merge) #1175; IMPLEMENT (merge) #1177)
+**Sealed head**: a77676f9b74618bb11385f7412ff05381943a514 (pre-seal head; merged main ca910543e0c106d2fbe520f567fcd53589352e57 via 438b1c66; candidate d16627498f4b2e341c2a37e8c1851c25ce6a74b4)
+**Report**: `.failsafe/governance/evidence/issue-748/SUBSTANTIATE-merge-ca910543.md` (Content Hash = SHA256, LF-normalized)
+**Gate**: `.qor/gates/2026-12-22T0026-e7c5e0/substantiate-iter3.json` (singleton substantiate.json is identical; ai_provenance substantiate / claude / override)
+**Owner Authorization**: `.failsafe/governance/evidence/issue-748/OWNER-OVERRIDE-AUTHORIZATION-8.md` (sha256 0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855); directive: owner authorization 12 (sha256 e176617404f86d04cf38c359553beee1852d91eaa0589325f7986be0c1c00be8, not committed)
+**SSDF Practices**: PS.2.1, RV.1.1, RV.1.2 (tools/governance/ssdf_governance_emit.py at a77676f9 against ca910543; equals frozen compute_tags over 67 files)
+**Spec Corpus Hash**: none (no spec deltas declared)
+**Feature Inventory**: Total: 823 / verified: 783 / unverified: 0 / n/a: 40
+
+**Content Hash**: `503e6a2f69816aa9cf845adce8dc94df5535786e5cf7fd5a538e5c1439f84c9f`
+**Previous Hash**: `8ff21cf422fe1fbe914ff48dcca1b95d336a63b4783d796ccfb48931409a1975`
+**Chain Hash (Merkle seal)**: `6932a9a2bf5bc2f5fee4b60fff84717f834351194822748fc54e4b5e83c4c714`
+
+**Decision**: Re-seal of PR #748 (Dependabot actions/setup-node v7.1.0 949feb24 -> v7.2.0 8fccf151) after the merge of main ca910543 (#754, #502 unit B), under owner authorization 12 (reconcile, re-chain, refresh the seal, repeat required checks, return the new head for GO), by a fresh-context independent AI Judge that authored none of the plan, audit, implementation, merge, re-chain or earlier seal records; no human reviewed it. The #1176 seal does not carry over; this entry seals pre-seal head a77676f9 pinned to main ca910543 (ls-remote). Third main merge 438b1c66 (parents 5bc8c338, ca910543) ruled acceptable and recorded UNPLANNED, like 345ba640 and bac6ec53: merge-tree conflicts were six governance records only; the only non-governance files changed against main are the seven workflows; git diff origin/main HEAD -- .github sha256 45161557 equals git diff 9c70ad92 d1662749 -- .github (7 files +10/-10, only setup-node pin lines, no other pin left); HEAD:FailSafe = origin/main:FailSafe = b2c4d5e7; no committed .lock file. Main's META_LEDGER and PROCESS_SHADOW_GENOME are exact byte prefixes of HEAD's; SHADOW_GENOME equals main; PROCESS_SHADOW_GENOME merge = main plus the lane's 3-line tail exactly; GOVERNANCE_INDEX keeps every main and lane line; SYSTEM_STATE keeps every line except the competing Last Updated headers, with main's header text verbatim after Previously on main; AUDIT_REPORT and session/current keep the lane bytes (audit b03d0dd2 = intent-lock hash). Re-chain recomputed: chain_hash for #1159-#1177 all link and match (main #1170 2093c484, #1176 fe66edcd, #1177 8ff21cf4), equal to LEDGER-RECHAIN-R2.md; branch-local-r2 tail (7a75d3ee) equals the 5bc8c338 tail; masked diff 18 lines (6 header, 6 Previous, 6 Chain), identical when masked; content hashes of the seven cited reports re-derived; verify-ledger --post-anchor --boundary 382 clean. Intent lock VERIFIED; plan 37394f33 and audit b03d0dd2 unchanged. P1-P4 hold; MISSING none. gh api read-only: tag v7.2.0 -> commit 8fccf151, release immutable, commit verified valid. actionlint 1.7.12 (exe sha256 54ca21be re-verified against the zip and release checksums) -shellcheck= -pyflakes= exit 0 on all 11 workflows. Host Windows 11, Node v24.19.0, npm 11.17.0 (workflows use Node 22; local run not on 22): npm run compile rc 0, then test:node 1627 tests, 1615 pass, 0 fail, 0 cancelled, 12 skipped, rc 0. npm test one attempt: blocked by the host VS Code update mutex (exit 1, Code is currently being updated); recorded as not run, not as a pass; updater not touched. Ladder: governance-health 8/8; check_prior_artifact valid; substantiate_gates 10 parsed; skill_admission ADMITTED; gate_skill_matrix 0 broken; procedural_fidelity rc 0; dod_check rc 0; merge_velocity healthy; skill_size_budget WARN only; data_api_acl SKIP (permanent-skip event 17f5cb2f); install_drift OK; publication_boundary rc 1 pre-existing 809 findings, 0 in the 67 files changed against main; doc_integrity strict PASS; doc currency no warnings; feature index 823/783/0/40, regression check rc 0, FX922 surface WARN (event a43ebe7d). Secret scanner, governance-index enforce, seal_entry_check and gate_chain_completeness run before the commit. Gate human_oversight override under owner authorization 8 (sha256 0142f98e, #748 audit and seal gates only; does not override technical findings, VETOs, tests or evidence); no human reviewed this gate; not a standing policy. Open, not claimed: D4 exact-head CI at the pushed head; npm test not run; PR head and push-identity approval rule at merge; owner merge GO. Governance class: no version bump, CHANGELOG stamp or tag. Not pushed, merged, released or tagged.
+
+---

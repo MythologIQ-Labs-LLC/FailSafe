@@ -1,92 +1,161 @@
-# AUDIT REPORT - plan-502-shadow-genome-ledger-ref, iteration 3
+# AUDIT REPORT
 
-**Date**: 2026-12-22
-**Phase**: GATE (native /qor-audit, frozen qor-logic 0.176.1)
-**Target**: `.failsafe/governance/plans/plan-502-shadow-genome-ledger-ref.md` (iteration 3, sha256 `88239e1b3d7a2373599469748754753a9a3738ea10ca1eba5166b6d5ed080271`, verified)
-**Branch / head**: `fix/502-shadow-genome-ledger-ref` at `b379bdd6` (worktree `failsafe-502-sg`), base protected main `9c70ad92`
-**Session**: `2026-12-22T0013-6a76de`
+**Tribunal Date**: 2026-12-22T01:30:00Z
+**Target**: `.failsafe/governance/plans/plan-748-setup-node-7-2-0.md` (iteration 1, sha256 37394f33d5d19d43f44a2f8b75293eb7c901e861726eb8f019340e552d7fd638; the committed LF blob at `48615380` and the working file both hash to this value)
+**Plan binding**: `.qor/gates/2026-12-22T0026-e7c5e0/plan.json` (byte-identical to `plan-iter1.json`, `plan_sha256` equal to the above, `source_revision` d16627498f4b2e341c2a37e8c1851c25ce6a74b4). `check_prior_artifact` found it and it is valid.
+**Candidate**: Dependabot commit `d16627498f4b2e341c2a37e8c1851c25ce6a74b4` (PR #748 head, unchanged on GitHub at audit time; base `9c70ad9281997b853aa7f2d074ee887a7f0f8b53`). Branch `dependabot/github_actions/actions/setup-node-7.2.0`, local HEAD `48615380` (one records commit on top of the candidate).
+**Baseline**: protected `main@9c70ad92` (PR base). Current `main@0b33a832` differs from it only in `FailSafe/extension/package.json` and `FailSafe/extension/package-lock.json` (2 files, +7/-6), re-verified.
+**Session**: `2026-12-22T0026-e7c5e0`
 **Risk Grade**: L2
-**Reviewer**: independent fresh-context AI Judge (Option B; `audit_risk_score` reports `option_b_required: true`, flag high-citation-surface). It wrote none of the research, plans, red test or probes, and did not audit iterations 1 or 2. No human reviewed this audit.
+**Auditor**: the Qor-logic Judge, a fresh-context AI subagent under frozen qor-logic 0.176.1. It wrote none of the plan or records and did not take part in PR #739 or #748 before this audit. No human reviewed this audit. No external reviewer or codex plugin is configured (solo mode).
+**Human oversight**: NOT DECIDED. The owner has not made a human_oversight decision for this audit gate. Frozen 0.176.1 refuses `absent` for the audit phase (`ai_provenance._validate_human_oversight`). No gate artifact, ledger entry or commit was written by this audit. The prepared, unexecuted script `.failsafe/governance/evidence/issue-748/audit-iter1-gate.py` takes the owner's value and its authorization record as arguments.
 
-## Verdict: PASS
+---
 
-Iteration 3 closes the one ground (G1) and the advisory (A1) of VETO #1156. The Judge ran its own repository-wide enumeration at `9c70ad92` and found no route into `archiveFailure` beyond those LD8 now lists. No route reachable from the host carries a persona-valid DID. The Judge also drove the `MANUAL_AUDIT` event through the real `VerdictArbiter` heuristic stack, not only through `VerdictEngine`. The iteration-2 design probe still reproduces. Only the plan text changed between iterations 2 and 3 (`diff`: boundaries, iteration history, R7, Q2, Q6, LD8 and Feature Inventory Touches). The design, tests, Razor bounds and Definition of Done are unchanged, and the prior Judges' closures of #1154 V1-V3 and N1-N3 still hold. No VETO ground survives.
+## VERDICT: PASS
 
-## Step 0 and preflight
+---
+
+### Executive Summary
+
+The candidate changes ten `uses: actions/setup-node` lines in seven workflows, from `949feb2413d6458794dcd2491c4babbbce0c15c1` (v7.1.0) to `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce` (v7.2.0), and nothing else. The new SHA is the v7.2.0 tag target, a GitHub-verified commit on upstream `main`, published in an immutable release. The interface delta is one opt-in input that FailSafe does not set. The executed changes for FailSafe's inputs are inert on the observed path: every hosted runner in every affected workflow, including the five sites that pull requests do not exercise, has resolved Node 22 from the hosted tool cache, which bypasses the changed manifest and download code. actionlint 1.7.12 is clean at head and base. All seven PR workflows are green at the exact head. Every plan citation, the ledger arithmetic and all Step 0 lints were re-run independently. No binding ground survives.
+
+### Step 0 (independently re-run)
 
 | Check | Result |
 |---|---|
-| Step 0 prior artifact (`check_prior_artifact`) | found, valid |
-| Step 0.3 `plan_iteration_status_lint` | rc 0 (audit-ready) |
-| Step 0.4 unchanged-plan short-circuit | `should_skip: false` (hash differs from #1156 target `387ae223...`) |
-| Step 0.5 cycle-count escalation (`check`, `check_session_total`) | None, None |
-| `qor-logic governance-health --profile skill-entry` | 8/8 OK |
-| `plan_test_lint`, `plan_enumeration_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_feature_tdd_lint`, `delivery_branch_lint`, `plan_text_consistency_lint --check` | rc 0, no findings |
-| `plan_grep_lint` | 53 citations truth-checked, 0 warnings |
-| `ci_coverage_lint` | 1 WARN: `oss-sast.yml::semgrep` pip install. Pre-existing and unrelated. |
-| `gate_schema_freeze_lint --session 2026-12-22T0013-6a76de` | 0 unjustified new schemas |
-| `plan_live_progress_lint` | 43 repository-wide findings in progress-bar UI files. None is in a file this plan touches. WARN-only. |
-| `publication_boundary_lint` | 733 repository-wide findings. The issue-502 hits are the `FailSafe#502`/`FailSafe#367` issue-shape pattern in earlier evidence files. WARN-only. |
-| `sg_closure_lint` | Tool error, as at #1154 and #1156: `FileNotFoundError qor\references\doctrine-shadow-genome-countermeasures.md`, a cwd-relative path in the frozen runtime. WARN-only. |
-| Step 0.7 spec-delta | The plan declares no spec delta (`terms: none`). Not applicable. |
-| `audit_risk_score` | `option_b_required: true`. Satisfied by this independent review. |
-| Owner authorization 7 | `OWNER-OVERRIDE-AUTHORIZATION-7.md` sha256 `41705dbd99c38ff5dde0ffb712b613d2bf91601b9f444a9a311a264f6ea93819`, verified |
-| Merkle | The frozen `_tail_chain_hash` gives `de3fc2bd...0a99c1f8` (#1157), as briefed. The Judge recomputed `chain_hash(content, previous)` for #1146-#1157: every entry links and seals. `qor-logic verify-ledger` reports historical breaks at #340/#382 and the gaps 158 and 298 on main `0b33a832` as well, so they are pre-existing and outside the post-anchor band that governance-health checks. |
+| Step 0 gate check | `check_prior_artifact` found=True, valid=True, errors [] |
+| Step 0.3 `plan_iteration_status_lint` | rc 0 (not a draft) |
+| Step 0.4 unchanged-plan short-circuit | `should_skip=False` (first audit) |
+| Step 0.5 cycle-count `check` / `check_session_total` | None / None |
+| Plan path resolution | `current_phase_plan_path()` raises InterdictionError on the Dependabot branch name; the explicit plan path was used, as in #701 (fix/ branch) |
+| `plan_test_lint` | rc 0 |
+| `plan_enumeration_lint` | rc 0 |
+| `plan_grep_lint` | rc 0, 10 citations truth-checked |
+| `plan_text_consistency_lint` | rc 0 |
+| `delivery_branch_lint` | rc 0 |
+| `ci_coverage_lint` | WARN: `oss-sast.yml::semgrep` pip install not in CI Commands. That workflow has no setup-node step and is outside the change; it ran green at the exact head (48592076297) |
+| `workspace_fragility_check` | WARN high: 333 legacy ledger hash-form failures, 75 local branches, 3 unsealed gate sessions. Repository-wide, pre-existing, not plan-relevant |
+| `plan_signature_widening_caller_lint` | rc 0 |
+| `plan_data_round_trip_lint` | rc 0 |
+| `plan_live_progress_lint` | WARN: 19 findings, all in `FailSafe/extension/src/**`. #748 changes no `FailSafe/` file (`git diff --name-only 9c70ad92 HEAD -- FailSafe` is empty) |
+| `plan_feature_tdd_lint` | rc 0 |
+| `sg_closure_lint` | tool error: FileNotFoundError on the relative path `qor\references\doctrine-shadow-genome-countermeasures.md` (frozen runtime resolves it from the CWD). No result |
+| `gate_schema_freeze_lint --session 2026-12-22T0026-e7c5e0` | rc 0, 0 unjustified new schemas |
+| `publication_boundary_lint` | WARN: 724 findings; none in any #748 file, `META_LEDGER.md` or `GOVERNANCE_INDEX.md` |
+| Step 0.7 spec-delta pre-pass | not applicable: the plan declares no spec delta |
+| `governance-health --profile skill-entry` | 8/8 OK |
+| `verify-ledger --post-anchor --boundary 382` | post-anchor clean |
+| veto_pattern advisory | not detected |
 
-## Reproduction (spot check)
+All Step 0.6 lints are WARN-only by contract. None of the warnings concerns the plan or the candidate.
 
-- `npx tsc -p ./` gives rc 0. The worktree has no `FailSafe/` change against `9c70ad92`.
-- The uncommitted `ShadowGenomeLedgerRef.test.ts` is byte-identical (`cmp`) to `red-ShadowGenomeLedgerRef.test.ts.txt` (sha256 `bb30195f...44ac7a1`).
-- `npx mocha --ui tdd out/test/qorelogic/ShadowGenomeLedgerRef.test.js` gives 1 passing and 3 failing. Each failure is `SqliteError: no such table: main.soa_ledger` from `ShadowGenomeManager.archiveFailure`. **Defect reproduced.**
-- The iteration-2 design probe (`iter2/design-probe.cjs`), re-run: P1-P4, P6 and P7 match the recorded output exactly. P5 gave 15/15 clean rounds this time, against 8/15 recorded; it is stochastic and pre-existing (#1156). Output: `iter3/judge/design-probe.rerun.txt`.
+### Audit Passes
 
-## G1 (closed): independent enumeration
+**1. Diff identity (LD1, P1): CONFIRMED.**
+- `git diff --stat 9c70ad92 d1662749` -> 7 files, 10 insertions, 10 deletions.
+- Every +/- line, once the `actions/setup-node@949feb24... # v7.1.0` and `actions/setup-node@8fccf151... # v7.2.0` lines are filtered out, leaves an empty set.
+- The ten sites are at the cited lines (`plan_grep_lint` truth-checked all ten): cross-platform-compile 31, native-vsix-qualification 49 and 156, pr-full-test 33, release 76 and 295, repo-standards-enforcement 34, voice-pack-candidate 79 and 182, vsix-proprietary-guardrails 29.
+- `git grep -nE "mirror|allow-alpha|registry-url|check-latest|node-version-file" d1662749 -- .github` is empty. Every site passes `node-version` 22. Only cross-platform-compile and vsix-proprietary-guardrails add `cache: npm` and `cache-dependency-path`.
+- `git diff d1662749 HEAD -- .github` is empty. The records commit `48615380` adds only governance records (10 files: plan, plan gates and provenance, session pointer, entry spec, plan-gate script, GOVERNANCE_INDEX +1, META_LEDGER +18).
 
-The Judge ran `git grep -n -F <p> 9c70ad92 -- FailSafe/extension/src ':!FailSafe/extension/src/test'` for `processSingleEvent`, `archiveFailure`, `archiveFailedVerdict`, `auditFile`, `evaluateEvent`, `generateVerdict`, `validateClaim`, `executeActions`, `queueEvent`, `.enqueue(`, `new VerdictEngine`, `new VerdictArbiter`, `new SentinelDaemon`, `new ShadowGenomeManager`, `INSERT INTO shadow_genome`, `shadow_genome`, `MANUAL_AUDIT` and `AGENT_CLAIM`. It also checked every `shadowGenomeManager.` member call and every MCP tool registration. Results:
+**2. Pin identity (LD2, P2): CONFIRMED.**
+- `gh api repos/actions/setup-node/git/ref/tags/v7.2.0` -> object type `commit`, sha `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce` (lightweight tag).
+- The `v7.1.0` tag -> `949feb2413d6458794dcd2491c4babbbce0c15c1`.
+- `releases/tags/v7.2.0` -> `immutable: true`, `draft: false`, `prerelease: false`, published 2026-12-02T02:48:31Z.
+- `commits/8fccf151...` -> `verification.verified: true`, reason `valid`, committer `GitHub`.
+- `compare/8fccf151...main` -> `ahead`, behind_by 0: the pinned commit is on upstream `main`, not a fork or side branch.
+- `compare/949feb24...8fccf151` -> 6 commits, all six `verified: true`.
 
-- **Writers.** `INSERT INTO shadow_genome` appears once, in `archiveFailure` (ShadowGenomeManager.ts:265). `archiveFailure` has two callers: `VerdictEngine.ts:347` and `QorLogicManager.ts:192`. The second sits in `archiveFailedVerdict`, which has no non-test caller. Each of `VerdictEngine`, `VerdictArbiter`, `SentinelDaemon` and `ShadowGenomeManager` is constructed once, in bootstrap (`bootstrapSentinel.ts:47,55,69`; `bootstrapQorLogic.ts:78`).
-- **Event sources.** `processSingleEvent` is private and has exactly two callers: `auditFile` (SentinelDaemon.ts:123) and `processEvents` (191). The queue is filled only by `queueEvent` (176), from chokidar (157-159). Both build `payload: { path }` only, with no `agentDid`. `AGENT_CLAIM` is built only inside `VerdictArbiter.validateClaim` (202). `SentinelDaemon.validateClaim` (130) has no caller.
-- **auditFile callers.** `commands.ts:290` (the `failsafe.auditFile` command, registered at 275), `FailSafeChatParticipant.ts:118`, `FailSafeServer.ts:73` (MCP `sentinel_audit_file`, which passes only the path), `GenesisManager.ts:206`/`207` (reached through `GenesisIntentRouter.ts:22`) and `CheckpointReconciler.ts:118`. The webview and view routes all run the `failsafe.auditFile` command: DashboardTemplate.ts:95 to DashboardPanel.ts:93, SentinelTemplate.ts:133 to SentinelViewProvider.ts:55, PlanningHubTemplate.ts:226 to PlanningHubPanel.ts:130, and LivingGraphProvider.ts:64. The stub daemon `auditFile` (bootstrapSentinel.ts:109) returns a fixed object. This matches LD8 exactly.
-- **Other MCP tools.** `ledger_log_decision` appends to the ledger and `qorelogic_status` reads. Neither touches the Shadow Genome.
-- **Other routes.** The roadmap and Console routes (`ConsoleRouteRegistrar.ts:285-287`, `GenomeRoute.ts:8-15`) and `ComplianceExporter.ts:111-112` only read. `ShadowGenomePanel.ts:92` calls `updateRemediationStatus`, an UPDATE and not an archive. `teardownResources.ts:37` closes the manager.
-- **Outside src.** The only other reference to `shadow_genome.db` in the repository (excluding governance records) is `tools/release-verification/lib/dbcheck.cjs`. It opens a read-only copy and runs `PRAGMA integrity_check` plus table counts. It checks neither foreign keys nor the schema version, so the change does not affect it.
-- **DID policy.** `VerdictEngine.ts:85-88` uses `payload.agentDid` only when it is a string, and otherwise uses `did:myth:system:watcher`. `extractPersonaFromDID` (ShadowGenomeManager.ts:669-671) accepts only `did:myth:(scrivener|sentinel|judge|overseer):[a-f0-9]+`. `enableSecurityHardening` is a private field that defaults to `true` (line 101), and no non-test source writes it. The refusal is thrown at line 235, before the insert is prepared.
+**3. Interface and source behavior (LD3a, LD3b, P3): CONFIRMED.**
+- `action.yml` is +3/-0. It adds only `allow-alpha` (default false). `src/main.ts` reads it with default `'false'`.
+- `official_builds.ts` was reviewed hunk by hunk:
+  - Alpha versions are opt-in. `evaluateVersions` returns `super.evaluateVersions` unchanged when `allowAlpha` is false. `latest`/`current`/`node` now skip prereleases.
+  - `getManifest` breaks out of the retry loop on HTTP 403/429. After the loop it tries an unauthenticated `httpClient.getJson` of `raw.githubusercontent.com/actions/node-versions/main/versions-manifest.json`. It still throws when the result is not a non-empty array or when both sources fail.
+  - The `mirror && mirrorToken ? mirrorToken : auth` selection is replaced by `auth` in `getManifestFromRepo` and in `tc.downloadTool`. FailSafe sets no mirror, so the token passed is the same.
+- Hunks the plan does not list, all inert for FailSafe's inputs:
+  - The `check-latest` branch now fetches the manifest lazily. FailSafe does not set `check-latest`.
+  - `downloadDirectlyFromNode` reuses an already-fetched version list. This only avoids a second fetch.
+  - A tool-cache lookup applies only when the evaluated version is a prerelease. That cannot happen with `22` and `allow-alpha` false, because `semver.maxSatisfying` excludes prereleases.
+- The upstream `package-lock.json` hunk also bumps the dev-only `handlebars` 4.7.9 -> 4.7.10 (commit 436c6561, `"dev": true`). It is not part of the `dist/` runtime.
+- The plan's description of the omitted hunks is incomplete but contains no false claim, and P3 stays true. No audit category applies.
 
-**Enumeration result:** no route reachable from the host carries a persona-valid DID into `archiveFailure`. LD8 is complete and accurate as written.
+**4. Validation (LD4, P4): CONFIRMED.** The Judge re-ran it independently (see "actionlint" below).
 
-**Probes:**
+**5. Exact-head CI (LD5, P5): CONFIRMED.**
+- `gh run list --commit d16627498f4b...` -> success for 48592076502, 48592076476, 48592076297, 48592076281, 48592076287, 48592076279 and 48592076157.
+- Run 48592076287 shows `Download action repository 'actions/setup-node@8fccf151...'`, then `Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64`.
+- Run 48592076279 shows `Cache restored successfully` and a primary-key cache hit on macOS, Windows and Linux. Run 48592076502 shows the same on Linux. So the `cache: npm` restore and post steps ran under v7.2.0's rebuilt `dist/cache-save` bundle.
+- PR #748: mergeStateStatus CLEAN, head unchanged.
 
-- **P8, re-run** (`iter3/judge/manual-audit-did-probe.rerun.txt`): hardening default `true`; ESCALATE with `did:myth:system:watcher`; `SHADOW_ARCHIVE` failed "Persona validation failed: Invalid DID format: did:myth:system:watcher"; 0 rows. Identical to the recorded output.
-- **J1, Judge probe** (`iter3/judge/manual-audit-arbiter-probe.cjs`, output `.out.txt`): P8 calls `VerdictEngine.generateVerdict` directly. J1 goes further. It builds the event exactly as `auditFile` does and runs it through the real `VerdictArbiter.evaluateEvent`, with the real HeuristicEngine, PolicyEngine, PatternLoader, ExistenceEngine and VerdictEngine, into the real `ShadowGenomeManager`. Only trust and the ledger are stubbed, as in `arbiterHarness.ts`. A file with a hard-coded credential gives ESCALATE, `did:myth:system:watcher`, and `SHADOW_ARCHIVE` failed on the persona check. Two other files give PASS, with no archive. 0 rows.
+**6. Unexercised sites (risk to release.yml, native-vsix-qualification.yml and the voice-pack signing job): disclosed, and acceptably so. No mitigation is required.**
+- The five sites are release.yml 76 (`build`, ubuntu-24.04) and 295 (`github-release`, ubuntu-24.04), native-vsix-qualification.yml 49 (`package-all`, ubuntu-24.04) and 156 (the `smoke` matrix: ubuntu-latest, ubuntu-24.04-arm, windows-latest, windows-11-arm, macos-15-intel, macos-15; skipped for the docker legs), and voice-pack-candidate.yml 182 (`sign`, ubuntu-24.04, `environment: production`, workflow_dispatch only).
+- None of the five uses `cache`, so the rebuilt `dist/cache-save` bundle does not run there.
+- With `node-version: 22` and no `check-latest`, setup-node resolves from the hosted tool cache before it consults the manifest or downloads anything. Historical logs of these exact jobs show the tool cache on every runner class:
+  - native-vsix-qualification run 46471074706: `Found in cache` on linux-x64, linux-arm64, win32-x64, win32-arm64, darwin-x64 and darwin-arm64, and in the package job.
+  - release run 43337880053 (v6.0.13): `Found in cache` in `Build & Test` and `Create GitHub Release`.
+- The code that changed upstream (the manifest fallback, the token selection and alpha handling) is therefore off the observed execution path in all five sites. The path that does run is the same one the green PR runs exercised on the same runner families.
+- If a runner image ever lacks Node 22, the new path fails closed (a red job). The fallback source is the same publisher's `actions/node-versions` repository on `main`, which is the same trust root the API path reads. It sends no token.
+- The voice-pack `sign` job holds production-environment context. The action there is a first-party `actions/` action pinned to an exact verified SHA from an immutable release, so trust is the same as for the v7.1.0 pin it replaces.
+- The plan states this limitation in `boundaries.limitations` and in the DoD "Not claimed" list, and it claims no exercise of those sites. workflow_dispatch and extra CI are owner-restricted, so a qualification run is not required and is not recommended. Residual exposure is unchanged from any action pin bump that reaches release.yml, and the plan grades it L2.
 
-## A1 (closed) and the plan-gate.py change
+**7. Protected workflows rule: COMPLIANT.** No trigger, OS or matrix leg, `concurrency`, draft skip, `timeout-minutes`, `permissions`, `if:` or `with:` line changed (Pass 1). The plan requires explicit owner GO for merge ("Authority and scope"), and the owner's 2026-12-21 instruction for #748 is the owned authorization for this governance cycle.
 
-Feature Inventory Touches now has four rows. The fourth maps `shadow-genome-activation.extensionHost.test.ts` to FX331. FX329, FX331 and FX405 exist in `docs/FEATURE_INDEX.md` (lines 438, 440, 559) and cover the Shadow Genome manager, schema versioning and recording. In `plan-gate.py` the assertion changed from `len(fit) == 3` to `len(fit) == 4`. That change is legitimate. `touches()` parses the `- FXnnn (NEW|MODIFIED): ...` bullets, and the plan now has exactly four. The assertion guards against a regex miss, and it was updated to the plan's true count, not loosened. `plan-iter3.json` (byte-identical to `plan.json`) records four touches and plan sha `88239e1b...`. Its ai_provenance is `plan / claude`, with `human_oversight: absent`.
+**8. Plan structure: COMPLIANT.**
+- Risk grade L2 is justified: release.yml is in scope and the upstream Node download path changed. It is not L3, because no `auth/` or `security/` code path changes and there are no credentials or permissions changes.
+- Definition of Done: D1 (claim table P1-P5 with proofs, plus "Not claimed"), D2 (ten lines, seven files), D3 (plan, audit, implement and seal entries on this branch under one session, evidence under `issue-748/`), D4 (re-check at substantiation and exact-head CI at the pushed records head).
+- CI Commands are executable. Both were re-run.
+- Open Questions: None.
+- The non-goals exclude a main merge or rebase. That matches the #739 precedent and is consistent with the ruleset (`strict_required_status_checks_policy: false`, required check `Full Test Suite (test:all)` only).
 
-## Whole-plan re-check (no new ground)
+**9. Precedent and records: COMPLIANT.**
+- The records sit on the Dependabot branch, the Dependabot commit is the only source change, and main is not merged in, all per the #739 precedent.
+- The PLAN ledger entry is a declared divergence from #739 that follows #699 and #701.
+- The plan does not copy #739's mislabelled gate oversight values. The plan gate records `absent`, which is correct for the plan phase. "Authority and scope" states that the audit and substantiate gates need an owner oversight decision.
+- Ruleset: `require_extra_approval_for_unattributed_changes: true`, required approvals 0 (re-read). The plan does not describe the push identity. D3 and D4 commit the records to the branch and require an exact-head CI re-check at the pushed head, and merge requires owner GO. Whether the owner-identity push needs an extra approval is a merge-time admission condition outside the plan's claims, so the plan contains no violation here. It is listed below for the merge GO.
+- `GOVERNANCE_INDEX.md` has a new top "Last Reviewed" line dated 2026-12-22 (UTC, matching the session timestamp). It registers the plan under the Tier 4 plans glob and declares no new artifact class, which is correct because the evidence falls under the `evidence/issue-<N>/*` Tier 4 row.
 
-- **Unchanged design.** LD1-LD7, the three phases, the Definition of Done and the CI commands are byte-identical in substance to iteration 2. The #1154 closures confirmed by the #1156 Judge still hold, and the design probe re-run reproduces them.
-- **New LD8 citations.** Every new LD8 citation was checked against the Judge's own grep output: SentinelDaemon 121, 123, 125, 179, 191 and 201; VerdictEngine 85 and 88; ShadowGenomeManager 233 and 235; commands 275 and 290; chat 118; MCP 73; Genesis 206 and 207; intent router 22; reconciler 118; the webview pairs; LivingGraph 64; stub 109; validateClaim 120, 130 and 193; generateVerdict 144, 179 and 199; executeActions 119 and 276; ShadowGenomePanel 92. All hold.
-- **Owner requirements.** Each is met by a specific part of the plan:
-  - FK enforcement stays on, and the plan's exclusions forbid `PRAGMA foreign_keys`, `ATTACH` and any `soa_ledger` stub.
-  - Ledger references are validated explicitly against the real ledger (LD3), and every refusal is loud.
-  - Records, ids, indexes, audit fields and the sequence are preserved and tested.
-  - Rollback and repeated initialization are tested.
-  - A real write, close, reopen and read is tested.
-  - The stub-table dependency is removed (LD5).
-  - Production activation is tested in the bundled extension host.
-  - LD7 requires zero growth in over-limit files and functions.
-- **Main drift (observation, no ground).** The local `origin/main` ref is now `d06c666b`. PR #751 (cross-spawn) and PR #752 (serialize-javascript) landed after `0b33a832` and changed only `FailSafe/extension/package-lock.json`, so no file the plan cites or touches differs. Q1 and the baseline line already say the branch takes main and runs `npm ci` again at implement time. The implement record should name the main commit it actually merged.
+**10. Ledger (Merkle validation): VALID.**
+- Entry #1153 recomputes: `sha256("37394f33...d638" + "|" + "ed09dffc...809c")` = `a6d62b3e3f6b9f5e6421f48ac1c8cb05fde04379c87dfcf491cc6a515088299a`, equal to the recorded chain.
+- The previous hash equals #1152's recorded chain.
+- The HEAD ledger blob is a byte-prefix extension of the base blob (+18 lines, ASCII only). The working-copy CRLF difference is checkout conversion only.
+- `ledger_hash verify` at HEAD differs from the same command at base by exactly one line, `TAINTED Entry #1153: depends on failed predecessor #341`, which is the documented pre-existing taint inherited by every later entry. The post-anchor band is clean.
 
-## Advisories (non-binding)
+**11. Section 4 Razor, ghost paths, stubs, hallucinated dependencies: NOT APPLICABLE / CLEAN.**
+- The change has no source code.
+- The only dependency change is a re-pin of an existing first-party action. The pinned SHA was proven to exist and to be the tag target.
+- The records commit adds `plan-gate.py`, a 59-line governance helper using only the frozen runtime APIs (`ai_provenance`, `gate_chain`, `shadow_process`). It is outside the build path, and it hard-codes `HumanOversight.ABSENT` only for the plan phase, which is correct.
 
-- **AD1.** `repeated initialization is idempotent` is marked red, and D4 requires all 15 red tests to fail on baseline. As worded ("one `schema_version` row per version, rows and ids unchanged, 0 pending"), it could pass at baseline on a 1.2.0 fixture. The implementer should make it assert the exact version list `1.0.0`-`1.3.0`, with no foreign key after every cycle, so that it is red on behaviour. Otherwise D4 fails at substantiation.
-- **AD2.** In the implement record, run J1 (or an equivalent) on the implementation head, so that the manual-audit route is shown to still archive nothing under hardening once the foreign key is gone.
+### actionlint (independent re-run)
 
-## Required Actions
+- Source: rhysd/actionlint v1.7.12, `actionlint_1.7.12_windows_amd64.zip` downloaded with `gh release download` into an isolated session scratch directory.
+- Archive sha256 `6e7241b51e6817ea6a047693d8e6fed13b31819c9a0dd6c5a726e1592d22f6e9`, equal to the release's `actionlint_1.7.12_checksums.txt`. `actionlint.exe` sha256 `54ca21be3de4c7cfa26914aa8b61bd76bf573ef3caac5f80d110558cdf241718`, equal to `.failsafe/governance/evidence/issue-708/ACTIONLINT-708.md`. `-version` reports 1.7.12.
+- Inputs: exact trees via `git archive <rev> .github` for d16627498f4b and 9c70ad928199.
+- Results, all with `-shellcheck= -pyflakes=` (shellcheck is not installed on this host):
 
-None. Proceed to /qor-implement.
+| Revision | Files | Exit | Findings |
+|---|---|---|---|
+| d1662749 | the seven changed files | 0 | none |
+| d1662749 | all 11 workflows | 0 | none |
+| 9c70ad92 | the seven changed files | 0 | none |
+| 9c70ad92 | all 11 workflows | 0 | none |
 
-## Process note
+### Findings
 
-On owner authorization 7 (`.failsafe/governance/evidence/issue-502/shadow/OWNER-OVERRIDE-AUTHORIZATION-7.md`, sha256 `41705dbd99c38ff5dde0ffb712b613d2bf91601b9f444a9a311a264f6ea93819`), this gate's ai_provenance records `human_oversight: override`. The override covers only the attribution of this gate. No human reviewed this audit. The PASS is the independent AI Judge's own verdict, reached on technical grounds, and the override did not change it. The override does not authorize implementation, merge or release. Those remain with the owner and the subsequent gates.
+None. No violation maps to any of the 12 `findings_categories`.
+
+### Merge-time conditions (outside the plan's claims; for the owner's merge GO)
+
+1. The PR head must still be unchanged, and the required check `Full Test Suite (test:all)` must be green at the final pushed records head (D4).
+2. Records pushed under the owner's identity: confirm that `require_extra_approval_for_unattributed_changes` raises no approval requirement at merge. #739 merged under the same arrangement.
+3. Owner human_oversight decision for this audit gate, and later for the substantiate gate.
+4. The branch is one commit behind main (0b33a832, FailSafe/extension package files only). This is not blocking under the non-strict policy. A main merge, if chosen, needs a re-check under the seal.
+
+### Process Pattern Advisory
+
+<!-- qor:veto-pattern-advisory -->
+No repeated-VETO pattern detected in the last 2 sealed phases.
+
+### Disposition
+
+PASS L2. Next: once the owner records a human_oversight decision and its authorization, run `audit-iter1-gate.py`, append the GATE TRIBUNAL ledger entry, and proceed to /qor-implement (a no-source IMPLEMENT record; the candidate is d1662749). This audit wrote no gate, ledger entry, commit or push.
