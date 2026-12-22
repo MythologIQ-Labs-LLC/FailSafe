@@ -1,147 +1,172 @@
 # AUDIT REPORT
 
-**Tribunal Date**: 2026-12-22T03:26:45Z
-**Target**: `.failsafe/governance/plans/plan-695-ws-8-23-2-lockfile.md`
-**Plan iteration**: 3, sha256 `fcbf2d848f38a9c01cef49b78196372d47892f1432f595d41e20c9a2e53edbf2` (verified; equals the Content Hash of PLAN ledger #1161, chain `e47af64ca817371043046bc0cda0d7b8e412766c3c4adf21777db084e8b77f34`)
-**Branch / head**: `fix/minimatch-11.0.8-lockfile` at `167d135fa6afd33a4ddf4ec13f20fb838d0b59bc` (plan iteration 3 record) on the sealed minimatch 11.0.10 update (SESSION SEAL #1157); baseline protected main `d06c666b10ce622ed25868aa3f9b84aa025233fc`. origin/main is `12666aee` (checked with `git ls-remote`); its `FailSafe/extension/package-lock.json` blob is `1a4727fc`, the same as d06c666b's.
-**Session**: `2026-12-22T0245-195c06`
+**Tribunal Date**: 2026-12-22T20:03:46Z
+**Target**: `.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (iteration 1, sha256 3aedac3ad40cb57d7e5e6d65e3b770bacfc4ae129b0de668b7bdb4d428b27ccb; working file and committed blob at `d004de30` both hash to this value)
+**Plan binding**: `.qor/gates/2026-12-22T1950-9541a3/plan.json` (byte-identical to `plan-iter1.json`; `plan_sha256` equal to the above; `source_revision` f12e3f946eed90c159f9c7fa12d4e097d452cbef). `check_prior_artifact`: found, valid.
+**Candidate**: `f12e3f94` (PR #759 source). `d004de30` adds 11 governance files only; no source file differs between the two.
+**Baseline**: `ad117c35ef9b43b6291ffdee85f29adac5688a38`
+**Session**: `2026-12-22T1950-9541a3`
 **Risk Grade**: L2
-**Auditor**: The Qor-logic Judge, a fresh-context independent AI reviewer that wrote none of the reviewed work and did not use the planner's evidence files as proof. No human reviewed this audit.
-**Human oversight**: override, recorded under owner authorization 8 (`.failsafe/governance/evidence/minimatch-11.0.10/OWNER-OVERRIDE-AUTHORIZATION-8.md`, sha256 `0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855`, verified), extended to the combined bounded ws and minimatch update by owner authorization 9 section 1 (`OWNER-AUTHORIZATION-9.md` in this folder, sha256 `710221e3c8810dc32c06f8821287fdcf67e7960ba8bb1253d01fe09f0be95437`, verified). Override means no human reviewed this gate. It does not soften any finding and authorizes no merge, push, publication, tag or version change.
-**Owner authorization 10**: `OWNER-AUTHORIZATION-10.md` in this folder, sha256 `09c8ffa7fc7f2ba13fb4badce8c93be663f857414d61e372308b574d14c8f698`, verified (ws 8.23.4 one-time seven-day cooling exception).
+**Auditor**: the Qor-logic Judge, a fresh-context AI subagent under qor-logic 0.176.1. It wrote none of the plan, code, tests or records. No human reviewed this audit. Solo mode: no external reviewer was used.
+**Human oversight**: NOT DECIDED. No gate artifact, ledger entry, Shadow Genome entry or commit was written by this audit.
 
 ---
 
-## VERDICT: PASS
+## VERDICT: VETO
 
 ---
 
 ### Executive Summary
 
-Iteration 3 closes iteration 2's single finding (V1, coverage-gap, ledger #1160). The plan now derives the relevant Console/WebSocket test set by three stated commands (LD10). I re-ran them and got the same file lists. `WebSocketDuplicateHost.test.ts` and `IdeActivityTracker.test.ts`, which holds the `WebSocketManager (FX458)` suite, are now in a gating mocha step. `websocket-origin.spec.ts` and `ws-broadcasts.spec.ts` are in a gating Playwright step. Every other candidate is excluded with a stated reason. On a scratch tree locked to ws 8.23.4, I got 85 of 85 mocha tests passing and 19 of 19 Playwright Chromium tests passing, from the browser already in the per-user cache. Nothing was installed and no setting was changed. Neither run left a process behind.
+The defect is real and the core repair works. With the baseline source, a failing original hook is skipped when FailSafe cannot be reached. With the candidate it stops the commit. The released-script hash matches what v4.3.0, v4.3.1, v5.9.0, v6.0.13 and the baseline really write. Hash chain, citations and precedent hold.
 
-Nothing else regressed:
-- The scope is still ws 8.23.4 only.
-- The lock edit gives blob `3393021f` and touches three fields of one entry.
-- The cooling override parses as the ledger's only key, `ws@8.23.4`.
-- `npm audit --omit=dev` reports 0.
-- The bundle is byte-identical to the prototype iteration 2 audited (`6360d781`).
+The candidate still breaks its own title and LD3 when another tool has installed its hook over FailSafe's and called FailSafe's hook as its legacy hook. Two results were reproduced with real git, and both are regressions from the baseline:
 
-The FX458 row and the minimatch Q1 statement match primary sources. The shipped glob 14.0.6 inlines minimatch 11.0.5 source byte for byte, and 11.0.5 lies inside GHSA-49wm-jrhm-7jr8's range (`>= 11.0.3, <= 11.0.11`).
+1. After FailSafe is installed again, the repository's original hook silently stops running. A commit that it stopped before now succeeds (baseline exit 1, candidate exit 0).
+2. If the other tool is not the pre-commit framework, every commit then recurses without end (baseline exit 0, candidate never returns).
 
-### Reproduction (scratch tree from `git archive HEAD FailSafe/extension`, host Windows 11, system Node v24.19.0, npm 11.17.0)
+The plan names neither. LD5 is also untrue for removal, and one wiki sentence written by this change is untrue. Per the skill the verdict is binary, so this is a VETO.
 
-| R | Check | Result |
-|---|---|---|
-| R1 | Plan, iteration 2 and iteration 1 hashes; authorizations 8, 9, 10 | plan `fcbf2d84...edbf2`; `plan-iter2.md` `4a95777c...` equals `git show 23cb7bae:<plan path>`; `plan-iter1.md` `8c123ec0...`; authorization hashes all equal the values above |
-| R2 | Ledger chain | Entries #1100 to #1161 re-verified with `ledger_hash.chain_hash` (62 entries, 0 breaks). The tail #1161 chain is `e47af64c...b8e412766c3c4adf21777db084e8b77f34`. The full-ledger `verify` reports duplicate numbers (113, 204 to 236) and breaks at #340 and #382. The same three findings appear when the same verifier runs on origin/main's ledger, so they existed before this branch |
-| R3 | `git diff` scope | `git diff --name-only d06c666b HEAD -- FailSafe .github` lists only `FailSafe/extension/package-lock.json` (the sealed minimatch entry). There is no `FailSafe/` change since eec938ef. Iteration 2 to 3 changed only governance records |
-| R4 | `setws-8.23.4.cjs` on the head lock | lock blob `3393021f7b57b18570419eb6acf38df91f9ef3ea`; `package.json` blob `58dbcd373e02a414c2bd15554ef13f10a0d736a9`; `diff` shows exactly version, resolved and integrity of `node_modules/ws` |
-| R5 | `npm view ws` | `dist.integrity` `sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==`; 8.23.4 published `2026-12-18T17:26:21.695Z`; `latest` = 8.23.4; there is no later release |
-| R6 | `npm ci`; lock after; `npm ls ws --all` | rc 0; lock byte-identical (`cmp`); `ws@8.23.4` at the root and deduped under `jsdom@27.0.1` |
-| R7 | `gh api repos/websockets/ws/security-advisories` | 9 published advisories. The newest are GHSA-8862-65x6-997w and GHSA-25qv-j4h4-x525 (8.x `< 8.23.4`), then GHSA-w7p6 and GHSA-rx28 (`< 8.23.2`), GHSA-37g9 (`< 8.23.0`), GHSA-96hv, GHSA-58qx, GHSA-3h5v and GHSA-6fc8. Every range ends below 8.23.4 |
-| R8 | `gh api advisories?ecosystem=npm&affects=ws`; open Dependabot alerts | 8 global advisories; none includes 8.23.4. The only ws alert is #197 GHSA-37g9 (`>= 8.0.0, < 8.23.0`). The minimatch alerts #196, #193, #192 and #183 concern main's 11.0.5 lock and are outside this plan |
-| R9 | `npm audit --omit=dev --json` (prototype) | rc 0; total 0 |
-| R10 | `parseOverrideEntries` / `evaluateBumps` / `diffDeps` (freshly compiled scratch `out/`) | ledger override keys: exactly `ws@8.23.4`. `ws@8.23.4` rates `override` (age 3 days) at both 14 and 7 days. The `ws@8.23.3` control rates `violation`, and so does a minimatch control. `diffDeps` of main's and the head's `package.json` returns `[]` |
-| R11 | `node scripts/bundle.cjs` (prototype) | `dist/extension/main.js` sha256 `6360d78166b81ee1...`, equal to the prototype that iteration 2 audited; `maxPendingAutoPongs` 5 occurrences. The only glob or minimatch section is `node_modules/glob/dist/esm/index.min.js` |
-| R12 | LD10 Rule A, Rule B and Rule C, run from `FailSafe/extension` | Rule A: 9 files. Rule B: 3 files. Rule C: 2 files. Total Playwright specs: 61. All lists are identical to the plan's |
-| R13 | LD10 completeness probe: every non-UI test file that names `ConsoleServer`, `new ConsoleLifecycleService(`, `.setup(` or `.start(` | The suites outside the set either construct `ConsoleServer` without `setup`/`start` (`consoleServer`, `CommitCheckRoute`, `securityHardening`: `git grep` for `.setup(` or `.start()` returns nothing), pass a stub `wsManager` (both `ConsoleLifecycleService` suites), or start an HTTP-only `RouteHarness` around an Express app (`checkpoint-route`, `actionsResumeVerifyGuard`, `installAuthorization.routes`, `l3RoutesGuard`). No mocha suite outside the ten builds a ws server |
-| R14 | The ten gating mocha suites, `npx mocha --exit --ui tdd --timeout 15000 --require src/test/testHomeGuard.cjs ...` (plan Phase 2 step 3 command verbatim) against installed ws 8.23.4 | rc 0, **85 passing, 0 failing**. By file (JSON reporter): WebSocketManager 4, WebSocketOriginPolicy 14, lifecycle-console-server 4, connection 17, install-skills-modal-origin 3, serveConsoleServerUI 7 (these six give 49), WebSocketDuplicateHost 4, IdeActivityTracker 25 (of which `WebSocketManager (FX458)` has 4), ConsoleHostGuard 4, serveConsoleServerUI-hub-override 3. This includes "a trusted Host followed by another Host gets 403 before the connection callback". A PID census showed no process left by the run (the new PIDs belonged to another session's unrelated `npm run test:node`, by command line and parent) |
-| R15 | The two gating Playwright specs, `npx playwright test src/test/ui/websocket-origin.spec.ts src/test/ui/ws-broadcasts.spec.ts --workers=1 --reporter=list` (locked @playwright/test 1.58.1) | `chromium_headless_shell-1208` was already present in the per-user cache; nothing was installed and no setting was changed. rc 0, **19 passed** (websocket-origin 3, ws-broadcasts 16). Afterwards there were 0 headless-shell processes and no new node process of this run |
-| R16 | Fitness greps cited by the plan | `WebSocketDuplicateHost.test.ts`:72; `IdeActivityTracker.test.ts`:168; `serveConsoleServerUI.ts`:265 `wsm.setup(harness`; `playwright.config.ts`:40; lock 1273-1274 `@playwright/test` 1.58.1; `WebSocketManager.ts`:24. All match |
-| R17 | `.github/workflows/pr-full-test.yml` (read only) | `on: pull_request` to main; job `full-test` runs `npx playwright install --with-deps chromium` and `xvfb-run -a npm run test:all`; `test:all` ends with `npm run test:ui` (`playwright test`). The excluded specs therefore run at PR time, as LD10 states |
-| R18 | `gh api repos/isaacs/minimatch/security-advisories`; global lookups | GHSA-2mvf-44v5-7m6v low `>= 11.0.6, <= 11.0.10` -> 11.0.11; GHSA-49wm-jrhm-7jr8 low `>= 11.0.3, <= 11.0.11` -> 11.0.12; GHSA-x3pc-7mcg-p4r2 medium `>= 11.0.8, < 11.0.14` -> 11.0.14. `gh api advisories/<id>` returns 404 for all three |
-| R19 | Shipped minimatch version: the minimatch sources embedded in glob 14.0.6's `dist/esm/index.min.js.map` and `dist/commonjs/index.min.js.map`, compared with each packed minimatch's own `dist/esm/*.js.map` `sourcesContent` (11.0.4, 11.0.5, 11.0.6, 11.0.7) | `index.ts` is EQUAL only for 11.0.5, in both maps; the other three files are equal across all four versions. So the shipped glob inlines minimatch 11.0.5, which lies inside GHSA-49wm's range and outside GHSA-2mvf (starts at 11.0.6) and GHSA-x3pc (starts at 11.0.8), as Q1 states |
-| R20 | FX458 in `docs/FEATURE_INDEX.md` line 978 | Test paths: `IdeActivityTracker.test.ts`; `WebSocketOriginPolicy.test.ts` (14); `ConsoleHostGuard.test.ts` (4); `ui/websocket-origin.spec.ts` (3, Playwright). The observed counts are 14, 4 and 3 (R14, R15). The plan's FX458 row names the FX458-tagged suite and gives an accurate behaviour descriptor (broadcast and close before setup are silent; close after setup unsets the server; broadcast sends JSON to open clients only). All four index paths are inside the gating set |
+### Step 0 (run by the Judge)
 
-### Audit Results
+| Check | Result |
+|---|---|
+| `governance-health --profile skill-entry` | 8/8 OK |
+| Step 0 gate check | found=True, valid=True, errors [] |
+| Step 0.3 `plan_iteration_status_lint` | rc 0 |
+| Step 0.4 unchanged-plan short-circuit | should_skip=False (first audit) |
+| Step 0.5 `check` / `check_session_total` | None / None |
+| `plan_test_lint`, `plan_enumeration_lint`, `plan_text_consistency_lint`, `delivery_branch_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_feature_tdd_lint` | rc 0 each |
+| `plan_grep_lint` | rc 0, 3 citations truth-checked |
+| `ci_coverage_lint` | rc 0, WARN: `oss-sast.yml::semgrep` pip install not in CI Commands; unrelated |
+| `workspace_fragility_check` | WARN high: 333 legacy ledger failures, pre-existing |
+| `plan_live_progress_lint` | WARN: 19 findings, none in a file this PR changes |
+| `sg_closure_lint` | tool error: FileNotFoundError on `qor/references/...` (path is relative to the working directory). No result |
+| `gate_schema_freeze_lint` | rc 0 |
+| `publication_boundary_lint` | WARN: 811 findings, repository-wide |
+| Step 0.7 spec-delta | not applicable, none declared |
+| `audit_risk_score` | option_b_required false; this audit is independent anyway |
+| `prompt_injection_canaries` | rc 0; WARN only (`<script` inside code spans in META_LEDGER) |
+| `prose_test_lint --tests-dir tests --enforce` | rc 0. The new tests are outside `tests/`; they were read by hand |
+| `runtime_contract_walk` | 0 findings |
+| `verify-ledger --post-anchor --boundary 382` | post-anchor clean |
 
-#### Security Pass
+All Step 0.6 lints are WARN-only by contract.
 
-**Result**: PASS
-The plan contains no auth placeholder, credential, bypassed check or mock authentication. The change is a three-field lock edit whose integrity was verified against the registry and by `npm ci` (R5, R6). LD7 is still labelled as reasoned from source and not measured. The handshake-refusal path (two Host headers, loopback, Origin) now has gating tests against the real ws 8.23.4 server (R14) and a real browser (R15).
+### Audit Passes
 
-#### Ghost UI Pass
+**1. Citations (LD1): CONFIRMED.** `git show ad117c35:...CommitGuard.ts` has `exit 0` at 146 and `private token` at 13. `CommitCheckRoute.ts` has `status(401)` at 31. The restart argument holds: `validateToken` compares against an in-memory field that starts as null.
 
-**Result**: PASS
-No UI is added or changed.
+**2. Late plan and precedent: CONFIRMED, not a ground.** Entry #597 is a GATE TRIBUNAL PASS on `plan-430-...`, "retroactively authored" after the fix was pushed, with an audit before merge. The plan discloses the same breach. Two differences: #597 was L1 and this is L2, and #597's audit found one defect that was fixed before its verdict. The precedent allows a late audit. It does not lower the bar for one.
 
-#### Section 4 Razor Pass
+**3. Ledger: VALID.** Recomputed `sha256(content | "|" | previous)` = `14799c5dbda83936e00a8ed5ff4bb0cecf69a8b6ecf81b83fc22ab5be2c4741a`, equal to #1194. The previous hash equals #1193's chain hash. The baseline ledger is a byte prefix of the new one. The added text is ASCII with LF endings.
 
-**Result**: PASS
-Iteration 3 changes no source file. The evidence tool `setws-8.23.4.cjs` has not changed: 7 lines, one regex replacement, no nesting, no ternary.
+**4. Released-script recognition (LD4): CONFIRMED.** The Judge transpiled `CommitGuard.ts` from v4.3.0, v4.3.1, v5.9.0, v6.0.13 and ad117c35, let each one install, with and without a prior hook, and passed the result to `isOutdatedCommitHook`: true in all 10 cases. The template text in every other tag from v4.3.0 to v6.0.13 is identical to one of these.
 
-| Check | Limit | Blueprint Proposes | Status |
-| --- | --- | --- | --- |
-| Max function lines | 40 | 0 new source functions | OK |
-| Max file lines | 250 | 0 new source files | OK |
-| Max nesting depth | 3 | 1 (evidence tool) | OK |
-| Nested ternaries | 0 | 0 | OK |
+**5. Behavior with real git (dash, git 2.43.0, Node v22.24.0).**
 
-#### Dependency Pass
+| Case | Candidate result |
+|---|---|
+| VS Code closed, token missing, 401 (repository tests) | original hook runs and decides |
+| Exit code of the hook called directly, original exits 3 | 3 |
+| Arguments, `GIT_INDEX_FILE`, stdin | passed through; stdin empty |
+| Symlinked hook, relative target | runs; uninstall restores the link |
+| Symlinked `.git/hooks` directory | runs |
+| Submodule; `core.hooksPath=.git/hooks` from a subdirectory | runs |
+| Original without a shebang; with a missing interpreter | runs; commit fails, as with git alone |
+| `sh -n` under dash, bash, bash --posix | rc 0 |
+| Another tool chains FailSafe's hook, then FailSafe is installed again | **FAIL, see F1 and F2** |
+| Uninstall over an edited FailSafe hook | **FAIL, see F3** |
 
-**Result**: PASS
+**6. Tests: they invoke the unit, and they fail without the change.**
+- Focused run on the candidate: 48 passing, 0 failing.
+- Same test files against the ad117c35 `CommitGuard`, with a no-op shim for `repairInstalledHook` and `startCommitGuard` so that they load: 6 passing, 16 failing. The failures include "runs the original hook when VS Code is closed", "... token file is missing" and "... (401)". These three do not touch the shim.
+- One-line mutations of the candidate: removing the framework guard, the older-backup set-aside, the kept port or the exit code each turns at least one test red. Removing the re-read before the rename, or `dropGeneratedBackup` in the repair, leaves all 48 green (N3).
+- No presence-only test was found among the new tests.
 
-| Package | Justification | <10 Lines Vanilla? | Result |
-| --- | --- | --- | --- |
-| ws 8.23.4 (existing direct dependency, `^8.21.0` kept) | `WebSocketManager` uses it. It fixes alert #197 GHSA-37g9 and the repository-only GHSA-rx28, GHSA-w7p6, GHSA-8862 and GHSA-25qv (R7, R8) | no (RFC 6455 server) | PASS |
+**7. Section 4 Razor: OK for new code.** `razor736.cjs`: no function over 40 lines and nesting at most 2 in `CommitGuard.ts` (234 lines) and `commitHookScript.ts` (95). `bootstrapGovernance()` was already over the limit and is now 175 lines. Four `describe` callbacks are 41 to 54 lines, as the plan discloses. The Judge does not treat a `describe` callback as a function-length violation.
 
-No advisory covers 8.23.4 (R7, R8). The cooling exception covers ws@8.23.4 only (R10): authorization 10 names the seven-day rule, and the 14-day lint is WARN-only and does not fire (`diffDeps` `[]`). Nothing else is admitted.
+**8. Security and OWASP.** No credentials, no `eval`, no shell built from input; the port is digits from a regex or a number. Both hand-over conditions quote their paths. A04 (silent loss of a check) is covered by F1.
 
-#### Orphan Pass
+**9. Ghost UI, Dependency, Orphan, Macro-architecture, Filter order: CLEAN.** No UI and no dependency. `commitHookScript.ts` is imported by `CommitGuard.ts`, which `bootstrapGovernance.ts` starts.
 
-**Result**: PASS
+**10. Feature Test Coverage: OK.** FX284 and FX285 exist, both test paths exist, and both descriptors name a behavior.
 
-| Proposed File | Entry Point Connection | Status |
-| --- | --- | --- |
-| `FailSafe/extension/package-lock.json` (`node_modules/ws`) | `npm ci` -> `WebSocketManager.ts` import -> `bundle.cjs` -> `dist/extension/main.js` (R11) | Connected |
-| `lock-tools/setws-8.23.4.cjs` | Phase 1 step 4 | Connected |
-| `IMPLEMENTATION.md`, ledger, index line | Phase 3 | Connected |
+**11. Version applicability: OK.** hotfix; package version and highest release tag are both 6.0.13, and no bump is claimed.
 
-#### Macro-Level Architecture Pass
+**12. Other suites.** tsc rc 0. ESLint 0 errors, 148 warnings. runner-coverage PASS (811 files). integration-contracts 91/91. `test:node`: 1627 tests, 1511 pass, 4 fail, 112 skipped, rc 1. Three failures need a `dist` bundle that this clone does not have; one needs PowerShell (`T8: admitSkill runs the real PowerShell`). None involves the changed files. The suite was not run on the baseline.
 
-**Result**: PASS
-No module boundary, layering or build-path change. The only runtime change is the inlined ws library (R11), and the plan states this (LD6, P6).
+### Findings
 
-#### Repository Governance Pass
+#### Binding
 
-**Result**: PASS
-README.md, LICENSE, SECURITY.md, CONTRIBUTING.md, `.github/ISSUE_TEMPLATE/` and `.github/PULL_REQUEST_TEMPLATE.md` exist.
+**F1. Installing FailSafe again silently switches off the repository's original hook.** Severity: high. Category: `specification-drift`. BLOCKS.
+- Where: `FailSafe/extension/src/governance/CommitGuard.ts:178-183` with `commitHookScript.ts:31-33`.
+- Steps: the repository has its own hook `first` (exit 3). Install FailSafe. Install the pre-commit framework, which moves FailSafe's hook to `pre-commit.legacy` and calls it. Commit: `first` runs and stops it, exit 1. Install FailSafe again. Commit: only the framework runs, **exit 0**. `first` now sits in `pre-commit.failsafe-original.1`, which nothing calls.
+- Same result with FailSafe closed and with FailSafe allowing. Repeated three times with FailSafe allowing: baseline exit 1 before and after the second install; candidate 1, then 0. So this is a regression.
+- Why it happens: the code treats the hook in place as the only one git runs today. Here git was also running `first`, through the framework and FailSafe's own script.
+- A second install is ordinary use: after a VS Code restart the token is stale, so installing again is how a user gets FailSafe's own check back.
+- Contradicts the plan title, LD5 "No lost hooks", D1, and both changelogs: "The original hook now runs on every commit FailSafe does not block."
+- Related: a **released** hook that was already moved to `pre-commit.legacy` is never repaired, because the repair reads only `hooks/pre-commit`. Reproduced: after `startCommitGuard`, `first` is still skipped and the commit succeeds. D1 ("unedited hooks from v4.3.0 to v6.0.13") and the changelog ("is repaired when VS Code starts, unless it was edited by hand") do not say this.
 
-#### Qualification Coverage (owner authorization 9: "relevant Console/WebSocket tests"; iteration 2 V1)
+**F2. Endless recursion on every commit.** Severity: high. Category: `specification-drift`. BLOCKS.
+- Where: `commitHookScript.ts:27-39`; LD3 "No loop".
+- Steps: install FailSafe. Another tool moves FailSafe's hook to `pre-commit.old` and calls it from its own hook. Install FailSafe again. Commit: FailSafe runs the tool's hook, which runs `pre-commit.old` (FailSafe's script), which runs the tool's hook, and so on. The Judge killed it after 5 to 6 seconds, with 274 to 463 runs counted. It never returned.
+- Baseline, same steps: exit 0, one run. So this is a regression. It was repeated with and without an original hook, and with FailSafe closed and allowing.
+- The same happens when a user's own hook calls `pre-commit.failsafe-original` and FailSafe is then installed again (6008 runs in 6 seconds).
+- LD3 guards two cases by matching text: a direct copy of the script, and the string "File generated by pre-commit". The script has no general re-entry guard, and the limitation is not disclosed.
+- How common such tools are was not measured. The steps use stand-in scripts.
 
-**Result**: PASS
-Each item of iteration 2's required remediation is answered:
-1. `WebSocketDuplicateHost` and `IdeActivityTracker` are in the Phase 2 step 3 gating command. The count is restated from a real run (85), and P5 and D4 carry it. I got 85 (R14).
-2. `websocket-origin.spec.ts` runs in the gating Phase 2 step 4 together with `ws-broadcasts.spec.ts`, 19 tests. I got 19 (R15). The plan stops if the browser is absent; it does not install one.
-3. The derivation is stated as three commands, and they repeat exactly (R12).
-4. The FX458 row names the FX458-tagged suite (R20).
+**F3. Removing FailSafe destroys an edited FailSafe hook.** Severity: medium. Category: `specification-drift`. BLOCKS as a false Locked Decision.
+- Where: `CommitGuard.ts:94-105`. `uninstall` uses `isInstalled()`, a marker substring test, and then renames over the hook or deletes it.
+- LD5 opens with "Install and remove" and says that an edited FailSafe hook "moves to `pre-commit.failsafe-edited.N`". Reproduced: append a line, uninstall. The edited file is gone and no `.failsafe-edited.N` exists, with or without a backup present.
+- The baseline loses the edit too, so this is not a regression. The plan's statement is still untrue for removal.
 
-On completeness: the LD10 principle selects any test that boots the real Console server through `serveConsoleServerUI`. Rule B applies that principle to mocha suites. For Playwright, Rule C selects by file name, and the plan explicitly excludes the other 59 of 61 specs. It gives a reason and routes them to `pr-full-test.yml` and `release.yml`, which run them at PR and release time (R17). It also claims no result for them. My probe (R13) found no mocha suite outside the ten that builds a ws server. Two of the excluded specs, `monitor.spec.ts` and `monitor-theme-inheritance.spec.ts`, drop every socket with `closeAllSockets` and then assert on UI state after the browser reconnects. Their ws-side behaviour is server-side termination followed by acceptance of a new handshake that gets `init` again. Gating suites against the real ws library already cover that behaviour: `serveConsoleServerUI.test` "case 5: closeAllSockets terminates open client sockets" and `WebSocketOriginPolicy` "reconnect: a closed Console socket can connect again and gets init again" (both passing in R14). So the stated reason for excluding them holds for what ws 8.23.4 changes. The derivation is repeatable, and every candidate is either in the set or excluded with a reason.
+**F4. No test covers F1 or F2.** Severity: medium. Category: `coverage-gap`. BLOCKS together with F1 and F2.
+- `CommitGuard.originalHook.test.ts:110-133` uses the framework as the first hook, so no third hook exists that could be lost. No test covers a chaining tool other than the framework.
 
-#### Specific scrutiny items (caller's list)
+**F5. A corrected wiki sentence is untrue.** Severity: low. Category: `specification-drift`. BLOCKS until corrected (one line).
+- `docs/wiki/Contributing-Guide.md:91` now says of the 40/250/3 limits: "The EnforcementEngine reports it when a file is saved."
+- `EnforcementEngine.ts` and `governance/enforcement/*` check intent, scope and intent status only. The Judge found no 40-line or 250-line check in `src/governance` or `src/sentinel`. The nearest are Sentinel's regex nesting heuristic (`sentinel/patterns/heuristics.ts:82`) and a 2000-line rule (`ArchitectureEngine.ts:158-168`).
+- The old sentence was wrong too. This change rewrote it, and the plan presents it as a correction.
 
-- V1 closed: yes (above).
-- Scope ws 8.23.4 only: yes (R3, R4). The minimatch decision stays with the owner (Q1), and `package.json`, `.github` and `FailSafe/` sources do not change.
-- Lock blob `3393021f`: reproduced (R4).
-- Cooling override scoped to ws@8.23.4: reproduced (R10).
-- FX458 row: accurate against `docs/FEATURE_INDEX.md` and the suite source (R20).
-- Minimatch Q1: the three ranges are confirmed and all three are 404 in the global database (R18). The shipped inlined copy is 11.0.5 by source equality (R19). It lies inside GHSA-49wm and outside GHSA-2mvf and GHSA-x3pc. The statement is accurate. Main's Dependabot alerts on 11.0.5 (GHSA-cf2h, GHSA-c859, GHSA-hqmv) also cover the shipped 11.0.5 logic. #1157 recorded that, and this plan does not claim otherwise.
+#### Non-binding
 
-### Violations Found
+- **N1.** LD6 says `bootstrapGovernance.ts` "grows by one line". It grows by two (226 to 228).
+- **N2.** LD6 says 97 existing test files exceed 250 lines. The Judge could not reproduce 97: 95 `*.test.ts`, 102 `*.ts`, 111 with `.cjs`, 116 with specs. The argument it supports stands. Unproven.
+- **N3.** LD4's "re-reads the file just before the rename", and the removal of a generated backup during a repair, have no test (pass 6).
+- **N4.** If the last rename fails after the original was moved (`CommitGuard.ts:206-208`), no `pre-commit` remains and commits pass with no check until the next install. Reproduced by making the rename throw. LD5's "a failed write moves nothing" is literally true, but this case is not disclosed. The baseline had the same kind of gap.
+- **N5.** If the user exports `TOKEN`, the original hook sees FailSafe's token in it instead of the user's value. The baseline did this when FailSafe allowed; it now also happens when FailSafe is unreachable.
+- **N6.** A dangling `pre-commit` symlink is replaced without a backup.
+- **N7.** `CommitCheckRoute.ts:4` still names `CommitGuard.writeHookScript`, which this change removes.
 
-| ID | Category | Location | Description |
-| --- | --- | --- | --- |
-| - | - | - | None |
+### Conditions before merge
 
-### Required Remediation
+1. F1 to F5 resolved, and an iteration 2 plan audited to PASS. A re-audit must repeat the F1 and F2 steps.
+2. Hosted Full Test Suite green on the exact final head (plan D4).
+3. The owner's human_oversight decision for the audit gate, and later for the seal gate.
 
-None. Implementation may proceed as written. The plan's own stop conditions still apply: Q2 (a new advisory before seal) and the Phase 2 step 4 browser-absence stop.
+### Required next action
 
-### Verdict Hash
+- F1, F2: `/qor-debug` for the code defect, then the Governor amends LD3, LD5, D1 and the changelogs to match what the code does. A commit must return, and must still run every hook that it ran before FailSafe was installed again.
+- F3: either removal keeps an edited FailSafe hook, or LD5 and the limitations say that it does not.
+- F4: add tests that commit with real git and fail on `f12e3f94` for F1 and F2.
+- F5: correct the sentence.
 
-SHA256(this_report, LF-normalized) is recorded as the Content Hash of GATE TRIBUNAL ledger #1162.
+### What was not run
 
----
+- Git for Windows, macOS or any Windows path: not tested. The plan discloses this for Windows.
+- The real pre-commit framework (not installed): the repository's own stand-in was used. Its rename to `pre-commit.legacy` and the `PRE_COMMIT_RUNNING_LEGACY` variable were not checked against the upstream source.
+- The full `npm test` (VS Code host), Playwright, the VSIX build, and `npm run compile`'s copy step (tsc alone was run).
+- Nothing on GitHub was read: PR state, review text, hosted CI and the owner's "Audit each first" choice are unverified.
+- shellcheck is not installed.
+- No Shadow Genome, ledger or gate record was written, although the skill asks for them on a VETO. The caller reserved those.
 
-_This verdict is binding. Implementation may proceed without modification._
+### Process Pattern Advisory
+
+<!-- qor:veto-pattern-advisory -->
+The pattern check was not run, because on detection it writes to the Process Shadow Genome. This is the first audit in the session; `check` and `check_session_total` both returned None.
+
+### Disposition
+
+VETO L2. PR #759 must not merge at `f12e3f94`. The baseline defect remains real, and the fix for the main path is sound; the ground for the VETO is what happens when FailSafe is installed again over a tool that chains to it. No source file in the clone was changed.

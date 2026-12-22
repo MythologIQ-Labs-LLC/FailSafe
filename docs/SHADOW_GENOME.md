@@ -5186,3 +5186,25 @@ The relevant set was carried forward from iteration 1 as a named list, not deriv
 None by the Judge, who may not edit plans. Required: add WebSocketDuplicateHost and IdeActivityTracker to Phase 2 step 3 and restate the count from a run (78 on the audit host); run or justify excluding websocket-origin.spec.ts; state the derivation; correct the FX458 row; then re-run /qor-audit as iteration 3.
 
 ---
+
+## Failure Entry #426
+
+**Date**: 2026-12-22T20:03:46Z
+**Verdict ID**: GATE TRIBUNAL plan-759-commit-hook-original-checks iteration 1 VETO (session 2026-12-22T1950-9541a3; report .failsafe/governance/evidence/issue-759/AUDIT-PLAN-iter1.md; ledger Entry #1195)
+**Failure Mode**: specification-drift (the plan promised "no lost hooks" and "no loop"; installing FailSafe again over a tool that wraps its hook broke both)
+
+### What Failed
+The new commit hook always runs the saved original. A second install renamed the older saved hook and saved the hook in place under the old name. A tool that had wrapped FailSafe's hook still called FailSafe's script, which now ran that tool's hook again: every commit called itself without end. With the pre-commit framework, a text match stopped the loop, and the repository's own hook was no longer run by anything.
+
+### Why It Failed
+The design assumed that only the hook in place runs. It guarded two known ways back into the script by matching text, instead of making a second entry end by construction. The test with the framework had no hook of the repository's own that could be lost.
+
+### Pattern to Avoid
+- When a script hands over to a hook it does not control, assume that hook can call the script again. Bound the chain by construction, not by recognising particular callers.
+- Do not rename a file that another program may already call by name.
+- Test an installer twice, with somebody else's installer in between, and count which hooks ran.
+
+### Remediation Attempted
+None by the Judge. Iteration 2 (PLAN #1196) keeps saved names, passes a falling level to nested calls, and adds real-commit tests with each wrapping tool between two installs.
+
+---
