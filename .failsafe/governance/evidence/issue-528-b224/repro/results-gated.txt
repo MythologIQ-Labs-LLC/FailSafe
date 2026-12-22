@@ -1,0 +1,10 @@
+# Console summary lines of harness-gated.cjs, transcribed verbatim from the four runs
+# (2026-12-21, Windows 11 x64, 16 logical CPUs, Node v24.19.0, compiled main d06c666b).
+# node harness-gated.cjs <out> 20 identity
+{"variant":"identity","node":"v24.19.0","platform":"win32-x64","rounds":20,"attempts":40,"acknowledged":40,"refused":{},"ackMissing":20,"roundsWithGateTimeout":0}
+# node harness-gated.cjs <out> 20 window
+{"variant":"window","node":"v24.19.0","platform":"win32-x64","rounds":20,"attempts":40,"acknowledged":40,"refused":{},"ackMissing":20,"roundsWithGateTimeout":0}
+# node harness-gated.cjs <out> 100 identity
+{"variant":"identity","node":"v24.19.0","platform":"win32-x64","rounds":100,"attempts":200,"acknowledged":200,"refused":{},"ackMissing":100,"roundsWithGateTimeout":0}
+# node harness-gated.cjs <out> 100 window
+{"variant":"window","node":"v24.19.0","platform":"win32-x64","rounds":100,"attempts":200,"acknowledged":199,"refused":{"LOCK_LOST":1},"ackMissing":99,"roundsWithGateTimeout":1}

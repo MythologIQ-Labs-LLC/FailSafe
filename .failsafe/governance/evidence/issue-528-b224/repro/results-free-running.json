@@ -1,0 +1,117 @@
+{
+ "win-300-a": {
+  "summary": {
+   "node": "v24.19.0",
+   "platform": "win32-x64",
+   "rounds": 300,
+   "attempts": 600,
+   "acknowledged": 598,
+   "refused": {
+    "LOCK_LOST": 2
+   },
+   "ackMissing": 0,
+   "roundsWithLoss": []
+  },
+  "lossDetail": []
+ },
+ "win-300-b": {
+  "summary": {
+   "node": "v24.19.0",
+   "platform": "win32-x64",
+   "rounds": 300,
+   "attempts": 600,
+   "acknowledged": 600,
+   "refused": {},
+   "ackMissing": 0,
+   "roundsWithLoss": []
+  },
+  "lossDetail": []
+ },
+ "win-300-c": {
+  "summary": {
+   "node": "v24.19.0",
+   "platform": "win32-x64",
+   "rounds": 300,
+   "attempts": 600,
+   "acknowledged": 600,
+   "refused": {},
+   "ackMissing": 0,
+   "roundsWithLoss": []
+  },
+  "lossDetail": []
+ },
+ "win-300-d": {
+  "summary": {
+   "node": "v24.19.0",
+   "platform": "win32-x64",
+   "rounds": 300,
+   "attempts": 600,
+   "acknowledged": 600,
+   "refused": {},
+   "ackMissing": 0,
+   "roundsWithLoss": []
+  },
+  "lossDetail": []
+ },
+ "win-trace-100": {
+  "summary": {
+   "node": "v24.19.0",
+   "platform": "win32-x64",
+   "rounds": 100,
+   "attempts": 200,
+   "acknowledged": 200,
+   "refused": {},
+   "ackMissing": 0,
+   "roundsWithLoss": []
+  },
+  "lossDetail": []
+ },
+ "win-300-load8": {
+  "summary": {
+   "node": "v24.19.0",
+   "platform": "win32-x64",
+   "rounds": 300,
+   "attempts": 600,
+   "acknowledged": 600,
+   "refused": {},
+   "ackMissing": 0,
+   "roundsWithLoss": []
+  },
+  "lossDetail": []
+ },
+ "win-300-load24": {
+  "summary": {
+   "node": "v24.19.0",
+   "platform": "win32-x64",
+   "rounds": 300,
+   "attempts": 600,
+   "acknowledged": 600,
+   "refused": {},
+   "ackMissing": 1,
+   "roundsWithLoss": [
+    234
+   ]
+  },
+  "lossDetail": [
+   {
+    "k": 234,
+    "results": [
+     {
+      "tag": "A-234",
+      "ok": true
+     },
+     {
+      "tag": "B-234",
+      "ok": true
+     }
+    ],
+    "onDisk": [
+     "B-234"
+    ],
+    "missing": [
+     "A-234"
+    ]
+   }
+  ]
+ }
+}

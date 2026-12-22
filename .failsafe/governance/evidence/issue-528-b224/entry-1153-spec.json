@@ -1,0 +1,14 @@
+{
+ "number": 1153,
+ "title": "PLAN - plan-528-b224-stale-lock-recovery (iteration 1)",
+ "fields": {
+  "Timestamp": "2026-12-22T02:38:00Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-22T0233-5953d6`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md` (iteration 1, sha256 41558ecffea6278b9e7ac18bd121bdbd33436324798cc33be12d72fb9743babc)",
+  "Gate": "`.qor/gates/2026-12-22T0233-5953d6/plan-iter1.json` (singleton plan.json is identical; ai_provenance plan / claude / human_oversight absent)"
+ },
+ "body": "PLAN iteration 1 for #528 residual B224 (owner authorization 9 section 4) on protected main d06c666b, change_class hotfix, doc_tier standard. Independent native reproduction on Windows 11 x64, Node v24.19.0, compiled main (lock and store sources byte-identical to tag v6.0.13; the v6.0.13 linux-x64 VSIX bundles RiskStore and was not run; no Linux host): free-running 1900 rounds, 3800 attempts, 3798 acknowledged, 2 LOCK_LOST, 1 acknowledged update missing (24 busy CPU loops, round 234); forced interleaving with fs-level gates in the children only, no product change: identity variant 120 rounds, 240 acknowledged, 120 missing; window variant 120 rounds, 239 acknowledged, 1 LOCK_LOST, 119 missing. Quinn's Linux report (300 rounds, 600 attempts, 587 acknowledged, 13 LOCK_LOST, 1 missing) is recorded, not re-run. Root cause: proper-lockfile 4.1.2 removes a stale lock by path with no ownership check, so a second recoverer removes the first recoverer's fresh lock and both lockSync calls return; RiskStore's ownership check, byte compare and rename are separate steps, so two holders both pass the compare and the second rename replaces the first acknowledged update. Registered under #528 (issue comment 7934482945); no new issue. Plan: Phase 1 red two-process test that stages the race through fs gates (5 rounds per variant; every acknowledged id must be on disk, at least one acknowledgement, staging proven); Phase 2 an ownership marker inside the lock directory (exclusive wx create, sole-entry check, identity after claim), proper-lockfile's stale removal refused and replaced by a verified reap that removes only an empty stale directory or exactly-named stale markers, ownership checked by identity plus marker; consumers and the FileLock interface unchanged; Razor kept by moving identity and release helpers to a new lockOwnership.ts; Phase 3 Windows qualification and records. Open: Q1 Linux evidence (hosted Linux job plus owner or Quinn re-run), Q2 mixed-version behaviour, Q3 no research gate in this session. plan_grep_lint 18 citations truth-checked, 0 warnings; plan_iteration_status_lint rc 0; plan_text_consistency_lint rc 0. Next: independent /qor-audit. No source edit, push, PR or merge."
+}
