@@ -15,7 +15,7 @@ P = ".failsafe/governance/plans/plan-502-shadow-genome-ledger-ref.md"
 it, sup, sid = int(sys.argv[1]), sys.argv[2], sys.argv[3]
 raw = open(P, "rb").read()
 text = raw.decode("utf-8")
-header = text.split("## Reproduction", 1)[0]
+header = text.split("## Iteration history", 1)[0]
 
 
 def section(name: str) -> str:
@@ -60,7 +60,7 @@ payload = {
     "feature_inventory_touches": fit, "ci_commands": ci, "iteration": it,
     "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
     "plan_sha256": hashlib.sha256(raw).hexdigest(),
-    "provenance_note": "fresh cycle on main 9c70ad92; defect reproduced independently (red test, bundled form, foreign-key probe) before planning",
+    "provenance_note": "fresh cycle on main 9c70ad92 (main now 0b33a832, glob-only change, no cited file differs); iteration 2 answers VETO #1154",
 }
 if sup != "-":
     payload["supersedes_plan_sha256"] = sup
