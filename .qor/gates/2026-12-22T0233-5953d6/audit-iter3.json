@@ -1,0 +1,42 @@
+{
+  "phase": "audit",
+  "session_id": "2026-12-22T0233-5953d6",
+  "ts": "2026-12-22T18:23:46Z",
+  "target": ".failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md",
+  "verdict": "VETO",
+  "report_path": ".failsafe/governance/evidence/issue-528-b224/AUDIT-PLAN-iter3.md",
+  "report_sha256": "447b207d763d2acf6f32a8753754a180fc08b33b21a355705a78ea3d5e4772c3",
+  "risk_grade": "L2",
+  "findings_categories": [
+    "specification-drift"
+  ],
+  "violations": [
+    {
+      "id": "V1",
+      "category": "specification-drift",
+      "summary": "iteration-2 ground on record (#1156 V1) unresolved: mutation M8 (reapStale uses statSync in place of lstatSync on the lock directory) is unchanged and still specified to fail U14 because the outside file is removed; under iteration 3 LD5 the step-4 and step-5 isRealDir re-check (lstat, refusing links) returns ENOTDIR, the same code as the unmutated reap, so every U14 assertion holds and M8 survives (probe); the resolution map omits the ground, and D4's named-test-at-named-assertion requirement cannot be met for M8"
+    },
+    {
+      "id": "V2",
+      "category": "specification-drift",
+      "summary": "mutation M12 (a failed guard leads into the fallback instead of ending the release) is specified to fail T21 (e)(iii) (the directory is removed) and U9; LD7 step 2 runs the guard once more before the fallback removes anything, so the mutant ends with the directory and marker in place and both named tests pass (probe); D4 cannot be met for M12"
+    }
+  ],
+  "target_content_hash": "06ba62f694ae59b2168337a2edcac4e71a0525022189caa5ab7c192805060d42",
+  "iteration": 3,
+  "source_revision": "4ed11f2e6054dc060a1cbf79f5cb77c5df7fe005",
+  "reviewer": "fresh-context independent AI Judge (Claude), re-run under owner authorization 14; did not author the plan",
+  "human_oversight_note": "independent adversarial review by an AI Judge; no human reviewed this gate, and the verdict is the AI Judge's. The caller supplied the human_oversight value 'override'; 'override' means no human reviewed this gate. The repository owner authorized it (authorization 11, recorded in owner_authorization) for the #528 B224 audit and seal gates only. It authorizes nothing beyond this gate's attribution and does not override technical findings, the VETO, tests or evidence requirements. Owner authorization 14 ordered this re-run, with sanitized host paths and no change to outcomes",
+  "owner_authorization": {
+    "path": ".failsafe/governance/evidence/issue-528-b224/OWNER-OVERRIDE-AUTHORIZATION-11.md",
+    "sha256": "df32043f086e7e928a71a5be316014bdc3e5d7d1973ec4171cbf4e3321de527c"
+  },
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "override",
+    "ts": "2026-12-22T18:23:47Z"
+  }
+}

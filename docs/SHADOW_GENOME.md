@@ -5108,3 +5108,27 @@ Iteration 2 resolved every iteration-1 ground on record, and the claim, reap and
 None by the Judge, who may not edit plans. Required: amend the plan for V1, then re-run /qor-audit as iteration 3.
 
 ---
+
+## Failure Entry #423
+
+**Date**: 2026-12-22T18:23:47Z
+**Verdict ID**: GATE TRIBUNAL plan-528-b224-stale-lock-recovery iteration 3 VETO (session 2026-12-22T0233-5953d6; report .failsafe/governance/evidence/issue-528-b224/AUDIT-PLAN-iter3.md; ledger Entry #1158, branch-local; independent re-run under owner authorization 14)
+**Failure Mode**: specification-drift (mutation-check acceptance criteria whose named kills cannot occur under the plan's own specification; a prior ground carried forward unaddressed)
+
+### What Failed
+Iteration 3 resolved the original iteration-2 grounds V7-V9: no guard uses directory identity, the claim-side link gap is bounded, and the Phase 1 flags are set by one call. The protocol held under an adversarial walk. The VETO grounds:
+- M8 (reapStale uses statSync in place of lstatSync on the lock directory) is unchanged from iteration 2, whose audit on record (#1156 V1) vetoed exactly this kill. The resolution map omits that ground. Under iteration 3, the step-4/5 isRealDir re-check refuses the link and returns ENOTDIR, the same as the unmutated reap, so U14 passes in full and M8 survives (V1, probe).
+- M12 (a failed guard leads into the fallback) cannot fail T21 (e)(iii) or U9, because LD7 step 2 runs the guard again before any removal (V2, probe).
+
+### Why It Failed
+- The amendment was written against the original iteration-2 grounds, and the ground on record was not reconciled into the resolution map.
+- A new layered guard (the fallback's own guard check) was added without re-deriving the mutation meant to show the value of the outer layer.
+
+### Pattern to Avoid
+- Resolve every ground in the audit on record, by its on-record number, in the resolution map.
+- For each mutation, trace the mutant through every remaining guard on the path. When two layers defend against one hazard, mutate both or name a fixture that only the mutated layer decides.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: amend the plan for V1 and V2, then re-run /qor-audit as iteration 4.
+
+---

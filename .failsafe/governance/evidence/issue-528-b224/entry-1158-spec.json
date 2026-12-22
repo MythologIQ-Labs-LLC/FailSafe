@@ -1,0 +1,17 @@
+{
+ "number": 1158,
+ "title": "GATE TRIBUNAL - plan-528-b224-stale-lock-recovery (iteration 3) VETO",
+ "fields": {
+  "Timestamp": "2026-12-22T18:23:47Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-22T0233-5953d6`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO (specification-drift)",
+  "Target": "`.failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md` (iteration 3, sha256 06ba62f694ae59b2168337a2edcac4e71a0525022189caa5ab7c192805060d42)",
+  "Report": "`.failsafe/governance/evidence/issue-528-b224/AUDIT-PLAN-iter3.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-22T0233-5953d6/audit-iter3.json` (singleton audit.json is identical; ai_provenance audit / claude / human_oversight override, owner authorization 11 for the #528 B224 audit and seal gates only; override means no human reviewed this gate)",
+  "Owner Authorization": "`.failsafe/governance/evidence/issue-528-b224/OWNER-OVERRIDE-AUTHORIZATION-11.md` (sha256 df32043f086e7e928a71a5be316014bdc3e5d7d1973ec4171cbf4e3321de527c)"
+ },
+ "body": "GATE TRIBUNAL iteration 3 for #528 B224. Under owner authorization 14 (sha256 4461ee2e...), a fresh-context independent AI Judge that did not write the plan re-ran the audit with sanitized host paths. No human reviewed it. The verdict is the AI Judge's, and the override authorizes nothing beyond this gate's attribution. The Judge formed its own verdict before reading the original iteration-3 report (a39d409d). Its verdict equals the original's (VETO, L2), and the report records the finding-level comparison. The original iteration-2 grounds V7-V9 and both iteration-2 observations are resolved: no guard uses directory identity, the claim-side link gap is bounded and accepted, and freshRemoved and removalRefused are each set by one call. The iteration-1 resolutions still hold. Grep citations were re-verified at d06c666b and in proper-lockfile 4.1.2. The protocol, the Phase 1 staging in all three cells and the regression rows held under an adversarial walk. VETO on two grounds. V1: the iteration-2 ground on record (#1156 V1) is unresolved. M8 is unchanged, and under the iteration-3 isRealDir re-check the mutant returns ENOTDIR like the unmutated reap, so U14 passes in full and M8 survives (probe). V2: M12 routes a failed guard into the fallback, but LD7 step 2 runs the guard again first, so T21 (e)(iii) and U9 both pass under M12 (probe). D4's named-test-at-named-assertion requirement therefore cannot be met for M8 or M12. The original's V11 (a fixed-build claimer's marker can be stranded in a tombstone; LD11 omits the fallback rmdir) was not raised by this re-run. It is listed in the comparison section, not adopted. verdict_reconcile rc 1, only verdict-not-pass. Shadow Genome #423. Next: Governor amends the plan as iteration 4 and re-runs /qor-audit. No source edit, push, PR or merge."
+}
