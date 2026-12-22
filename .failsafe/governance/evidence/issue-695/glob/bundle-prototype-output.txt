@@ -1,0 +1,45 @@
+# node v24.19.0, npm 11.17.0; esbuild 0.28.1; 2026-12-22
+# Base: git archive ca910543 FailSafe | tar -x -C <scratch>/build-main; cd FailSafe/extension; npm ci --ignore-scripts; node scripts/bundle.cjs; dist copied to <scratch>/dist-main
+# Head prototype: same tree with prototype A package.json and package-lock.json; npm ci --ignore-scripts; node scripts/bundle.cjs
+
+## base (main ca910543): installed glob identified by the sha256 of its index.min.js below
+dist/extension/main.js sha256 5fc773b2eba0b8dab4ec99ad2302fd2a520f35b130d24a5f9ee52885e3c9d511
+dist/acp-proxy.js     sha256 af22740bfb757f264d1e1b41b68cd8d28429c8250adf70ae79f91a6aa45f7e30
+node_modules/glob/dist/esm/index.min.js sha256 a5989630a475688aeb4aa6c015e953f6694215ef5d403760ed931f0a24a00ee4 (= packed glob@14.0.6)
+markers (grep -n '^// node_modules/\(glob\|minimatch\|path-scurry\|brace-expansion\|balanced-match\|@isaacs/nonrecursive-glob-match\|minipass\|lru-cache\)/'):
+dist/extension/main.js:90174:// node_modules/glob/dist/esm/index.min.js
+
+## head prototype: installed glob 15.0.7, minimatch 11.0.15
+937983f295be89d507e79c91edcb875fc5e435166209793ab298a7f286ab7c60 *dist/extension/main.js
+af22740bfb757f264d1e1b41b68cd8d28429c8250adf70ae79f91a6aa45f7e30 *dist/acp-proxy.js
+e3493811b65b96a31dc2157523b1252beca477f5b4388d25cc54639cce29b3a8 *node_modules/glob/dist/esm/index.min.js
+2a860ac14b89f9646edae7dedb0b73f1a171ca485cb09c12534491017c486305 *node_modules/glob/dist/commonjs/index.min.js
+packed glob@15.0.7: dist/esm/index.min.js e3493811b65b96a31dc2157523b1252beca477f5b4388d25cc54639cce29b3a8, dist/commonjs/index.min.js 2a860ac14b89f9646edae7dedb0b73f1a171ca485cb09c12534491017c486305
+markers:
+dist/extension/main.js:90174:// node_modules/glob/dist/esm/index.min.js
+
+## $ node tools/section-diff.cjs <base main.js> <head main.js>   (raw)
+base sections 1161, head sections 1161, differing 238
+## $ node tools/section-diff.cjs <base main.js> <head main.js> --normalize
+base sections 1161, head sections 1161, differing 2
+  node_modules/glob/dist/esm/index.min.js#1 base=132164 head=108430
+  src/sentinel/engines/ArchitectureEngine.ts#2 base=5353 head=5353
+## ArchitectureEngine.ts#2 raw difference (only the glob binding name changes):
+46c46
+<     const files2 = zs("**/*.{ts,js,py,rs,go,java,cpp,cs}", {
+---
+>     const files2 = hs("**/*.{ts,js,py,rs,go,java,cpp,cs}", {
+67c67
+<     const manifests = zs("**/{package.json,Cargo.toml,go.mod,requirements.txt,pom.xml}", {
+---
+>     const manifests = hs("**/{package.json,Cargo.toml,go.mod,requirements.txt,pom.xml}", {
+111c111
+<     const files2 = zs("**/*.{ts,js,py,rs,go}", {
+---
+>     const files2 = hs("**/*.{ts,js,py,rs,go}", {
+146c146
+<     const packageJsons = zs("**/package.json", {
+---
+>     const packageJsons = hs("**/package.json", {
+## diff -rq base dist head dist:
+Files <scratch>/dist-main/dist/extension/main.js and <scratch>/build-main/FailSafe/extension/dist/extension/main.js differ
