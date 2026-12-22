@@ -41536,3 +41536,60 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for PR #759. The code was written before its audit, as the plan states. Source 6f21aa4f is unchanged since PASS #1202. 84 CommitGuard tests pass; 450 stress commits clean; lint 0 errors; runner coverage PASS; integration-contracts 91 pass; test:node has one failure, T8, which needs PowerShell. Linux only: Windows, macOS and the real pre-commit framework were not run. Known gaps N1 to N9 are in the report, N2 first. No person reviewed this. Not sealed; the merge waits for the hosted Full Test Suite on the final head.
 
 ---
+
+### Entry #1204: PLAN (RETROSPECTIVE) - plan-mcp-ignore-server-schemas (iteration 1)
+
+**Timestamp**: 2026-12-22T22:30:07Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-22T2015-14a6f8`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-mcp-ignore-server-schemas.md` (iteration 1, sha256 da735e2e84d4491950f768b0c06863ed3fd79c1bc2200da5ce1693cce8996776)
+**Gate**: `.qor/gates/2026-12-22T2015-14a6f8/plan-iter1.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `da735e2e84d4491950f768b0c06863ed3fd79c1bc2200da5ce1693cce8996776`
+**Previous Hash**: `3327b55d281faec75e5ff1c431eb6d3805b397a0a1f5aec5910895198f5687a2`
+**Chain Hash (Merkle seal)**: `e30f62642776048d8fcafc95a8c67a760f5ab6aa950acfcca416885c6aaf5ea8`
+
+**Decision**: RETROSPECTIVE PLAN, change_class hotfix. The code was written before this plan and its audit, against the AGENTS.md rule; nothing was pushed before the audit. Defect: the MCP library compiled the result schema a connected server lists and ran its patterns on that server's results inside the extension host, so a slow pattern could block the editor. Change: the client gets a validator that accepts everything, and the Bicameral parsers refuse a list field that is not a list. This entry is recorded after the audit, because it had to be chained behind #759; the plan gate was written before the audit and has the same plan hash. No person reviewed this plan.
+
+---
+
+### Entry #1205: GATE TRIBUNAL - plan-mcp-ignore-server-schemas (iteration 1) PASS
+
+**Timestamp**: 2026-12-22T22:30:07Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-22T2015-14a6f8`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-mcp-ignore-server-schemas.md` (iteration 1, sha256 da735e2e84d4491950f768b0c06863ed3fd79c1bc2200da5ce1693cce8996776; candidate c3ad6394, unchanged as 0b388156 on top of #759)
+**Report**: `.failsafe/governance/evidence/mcp-server-schemas/AUDIT-PLAN-iter1.md` (audit of 2026-12-22T20:26:00Z; copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-22T2015-14a6f8/audit-iter1.json` (singleton audit.json is identical; ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/issue-759/OWNER-AUTHORIZATION-AI-AUDITS.md`, sha256 369952967e7cd0207b83e515ae1a153939048d7073b76b105e27c114e68e36cf)
+
+**Content Hash**: `1b8de9785819463698cdff9f231aaaa8a36f89fb3234388a9e2da8fa1f928e32`
+**Previous Hash**: `e30f62642776048d8fcafc95a8c67a760f5ab6aa950acfcca416885c6aaf5ea8`
+**Chain Hash (Merkle seal)**: `89f64d981f58a54564dfe6870557c5aaa4b5649dca9628291163f589e590e5ae`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of the change, plan or records. No person reviewed this change or this audit; the owner accepted AI audits for it in the words 'AI audits are enough'. The defect was reproduced through the real library and a real server process, and is gone with the change. outputSchema is the only server-supplied schema this client compiled or ran. No binding finding. Carried forward: N1, the closest call: a server that declares a schema and breaks it was refused before; now a missing list reads as empty, a malformed feature entry is dropped, and a ratify call answered with an error object is recorded as ratified; for servers that declare no schema this was already so. N2 to N6 are in the report. Conditions before merge: #759 first, and the hosted Full Test Suite green on the final head. The session seal is separate and must exist before any release.
+
+---
+
+### Entry #1206: IMPLEMENT - plan-mcp-ignore-server-schemas (iteration 1); not sealed
+
+**Timestamp**: 2026-12-22T22:30:07Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-22T2015-14a6f8`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-mcp-ignore-server-schemas.md` (iteration 1, sha256 da735e2e84d4491950f768b0c06863ed3fd79c1bc2200da5ce1693cce8996776), audited PASS #1205
+**Report**: `.failsafe/governance/evidence/mcp-server-schemas/IMPLEMENTATION.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-22T2015-14a6f8/implement-iter1.json` (singleton implement.json is identical; ai_provenance implement / claude; human_oversight absent)
+
+**Content Hash**: `77ef0326dc7f4dbeea5dd67eca46457d0eff147e2f4939949fbce8e1c122259a`
+**Previous Hash**: `89f64d981f58a54564dfe6870557c5aaa4b5649dca9628291163f589e590e5ae`
+**Chain Hash (Merkle seal)**: `cc1d4883332717fbc17aeb0cf7c5f9bacff1fc01ae66339584f68c9103ac9e28`
+
+**Decision**: IMPLEMENT record. Source 0b388156 is the audited source on top of #759. 58 focused tests pass; lint 0 errors; test:node has one failure, T8, which needs PowerShell. Linux only; no real Bicameral or Open Design server was run. Known gaps N1 to N6 are in the report. No person reviewed this. Not sealed; the merge waits for the hosted Full Test Suite on the final head.
+
+---

@@ -1,0 +1,16 @@
+{
+ "number": 1205,
+ "title": "GATE TRIBUNAL - plan-mcp-ignore-server-schemas (iteration 1) PASS",
+ "fields": {
+  "Timestamp": "2026-12-22T22:30:07Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-22T2015-14a6f8`",
+  "Risk Grade": "L2",
+  "Verdict": "PASS",
+  "Target": "`.failsafe/governance/plans/plan-mcp-ignore-server-schemas.md` (iteration 1, sha256 da735e2e84d4491950f768b0c06863ed3fd79c1bc2200da5ce1693cce8996776; candidate c3ad6394, unchanged as 0b388156 on top of #759)",
+  "Report": "`.failsafe/governance/evidence/mcp-server-schemas/AUDIT-PLAN-iter1.md` (audit of 2026-12-22T20:26:00Z; copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-22T2015-14a6f8/audit-iter1.json` (singleton audit.json is identical; ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/issue-759/OWNER-AUTHORIZATION-AI-AUDITS.md`, sha256 369952967e7cd0207b83e515ae1a153939048d7073b76b105e27c114e68e36cf)"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of the change, plan or records. No person reviewed this change or this audit; the owner accepted AI audits for it in the words 'AI audits are enough'. The defect was reproduced through the real library and a real server process, and is gone with the change. outputSchema is the only server-supplied schema this client compiled or ran. No binding finding. Carried forward: N1, the closest call: a server that declares a schema and breaks it was refused before; now a missing list reads as empty, a malformed feature entry is dropped, and a ratify call answered with an error object is recorded as ratified; for servers that declare no schema this was already so. N2 to N6 are in the report. Conditions before merge: #759 first, and the hosted Full Test Suite green on the final head. The session seal is separate and must exist before any release."
+}
