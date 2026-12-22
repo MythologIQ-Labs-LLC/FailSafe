@@ -1,0 +1,4 @@
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <scratch>\592-impl\n22-out\n22-host.vsix
