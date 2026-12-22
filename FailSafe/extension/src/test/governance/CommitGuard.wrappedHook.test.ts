@@ -28,17 +28,37 @@ describe("CommitGuard: installing again over a tool that wraps FailSafe's hook",
     }
   }
 
-  it("runs each hook once, however often both are installed", async () => {
+  // A tool may refuse to run inside itself, as the framework does.
+  const refuses = '[ -n "$TOOL_RUNS" ] && { echo "already running"; exit 1; }\nexport TOOL_RUNS=1';
+  for (const [kind, body] of [["a tool", ""], ["a tool that refuses to run inside itself", refuses]]) {
+    it(`runs each hook once after every install of FailSafe and of ${kind}`, async () => {
+      t.original(0);
+      const guard = new CommitGuard(t.repo, await t.closedPort());
+      await guard.install();
+      for (let round = 1; round <= 3; round++) {
+        for (const install of [() => t.wrap("tool", ".old", body), () => guard.install()]) {
+          await install();
+          const before = t.runs().length;
+          const r = await t.commit();
+          assert.equal(r.code, 0, r.output);
+          assert.deepEqual(t.runs().slice(before), ["original", "tool"], `round ${round}`);
+        }
+      }
+    });
+  }
+
+  it("runs each hook once when the framework and another tool both wrap it", async () => {
     t.original(0);
     const guard = new CommitGuard(t.repo, await t.closedPort());
-    for (let round = 0; round < 3; round++) {
-      await guard.install();
-      t.wrap("tool", ".old");
-      const r = await t.commit();
-      assert.equal(r.code, 0, r.output);
-      assert.deepEqual(t.runs().slice(-2), ["original", "tool"]);
-      assert.equal(t.runs().length, 2 * (round + 1));
-    }
+    await guard.install();
+    t.wrap("tool", ".old");
+    await guard.install();
+    t.framework();
+    t.wrap("tool", ".old");
+    await guard.install();
+    const r = await t.commit();
+    assert.equal(r.code, 0, r.output);
+    assert.deepEqual(t.runs(), ["original", "framework", "tool"]);
   });
 
   it("returns when there is no hook of the repository's own", async () => {
@@ -121,5 +141,14 @@ describe("CommitGuard: a FailSafe hook that somebody edited", function () {
     fs.writeFileSync(`${t.hook}.failsafe-original`, fs.readFileSync(t.hook, "utf8") + "# copy\n", { mode: 0o755 });
     const r = await t.commit();
     assert.equal(r.code, 0, r.output);
+  });
+
+  it("is not what a hook of the repository's own is taken for when it mentions FailSafe", async () => {
+    fs.writeFileSync(t.hook, "#!/bin/sh\n# runs after FailSafe Pre-Commit Guard\nexit 3\n", { mode: 0o755 });
+    const guard = new CommitGuard(t.repo, await t.closedPort());
+    await guard.install();
+    assert.notEqual((await t.commit()).code, 0, "it still runs");
+    await guard.uninstall();
+    assert.match(fs.readFileSync(t.hook, "utf8"), /exit 3/);
   });
 });

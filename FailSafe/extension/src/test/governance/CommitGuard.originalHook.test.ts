@@ -93,14 +93,24 @@ describe("CommitGuard: other outcomes", function () {
     assert.deepEqual(t.runs(), ["mine"]);
   });
 
-  it("still checks a commit that the original hook makes in another repository", async () => {
-    const other = path.join(t.base, "other");
-    t.git("init", "-q", other);
-    await new CommitGuard(other, await t.serve(200, { allow: false, reason: "other repo" })).install();
-    fs.writeFileSync(t.hook, `#!/bin/sh\nunset GIT_DIR GIT_INDEX_FILE\ngit -C '${other}' commit --allow-empty -m x\n`, { mode: 0o755 });
-    await new CommitGuard(t.repo, 1).install();
-    const r = await t.commit();
-    assert.notEqual(r.code, 0);
-    assert.match(r.output, /Commit blocked: other repo/);
-  });
+  for (const where of ["another repository", "a linked worktree"]) {
+    it(`still checks a commit that the original hook makes in ${where}`, async () => {
+      const other = path.join(t.base, "other");
+      const guard = new CommitGuard(t.repo, 1);
+      if (where === "another repository") {
+        t.git("init", "-q", other);
+        t.original(3);
+        fs.renameSync(t.hook, path.join(other, ".git", "hooks", "pre-commit"));
+        await new CommitGuard(other, 1).install();
+      } else {
+        t.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "--allow-empty", "-m", "seed");
+        t.git("worktree", "add", "-q", other);
+      }
+      const inner = `[ -n "$INNER" ] && { echo inner >> '${t.repo}/.git/ran'; exit 3; }`;
+      fs.writeFileSync(t.hook, `#!/bin/sh\n${inner}\nunset GIT_DIR GIT_INDEX_FILE\nINNER=1 git -C '${other}' commit --allow-empty -m x\n`, { mode: 0o755 });
+      await guard.install();
+      assert.notEqual((await t.commit()).code, 0);
+      assert.deepEqual(t.runs(), where === "a linked worktree" ? ["inner"] : []);
+    });
+  }
 });

@@ -7,7 +7,7 @@
  */
 import * as fs from "fs";
 import * as path from "path";
-import { BACKUP_SUFFIX, HOOK_MARKER, isGeneratedCommitHook } from "./commitHookScript";
+import { BACKUP_SUFFIX, isEditedCommitHook, isGeneratedCommitHook } from "./commitHookScript";
 
 /** Where a FailSafe hook that somebody edited is kept when it is replaced. */
 const EDITED_SUFFIX = ".failsafe-edited";
@@ -31,7 +31,7 @@ export class SavedHooks {
     if (!isFile || (current !== null && isGeneratedCommitHook(current))) {
       return () => undefined;
     }
-    const edited = current?.includes(HOOK_MARKER) ?? false;
+    const edited = current !== null && isEditedCommitHook(current);
     const target = edited ? this.next(EDITED_SUFFIX) : this.next(BACKUP_SUFFIX);
     fs.renameSync(this.hookPath, target);
     return () => fs.renameSync(target, this.hookPath);
@@ -53,7 +53,7 @@ export class SavedHooks {
     const base = path.basename(this.hookPath) + suffix;
     const dir = path.dirname(this.hookPath);
     return (fs.existsSync(dir) ? fs.readdirSync(dir) : [])
-      .filter((name) => name === base || (name.startsWith(`${base}.`) && /^\d+$/.test(name.slice(base.length + 1))))
+      .filter((name) => name === base || (name.startsWith(`${base}.`) && /^[1-9]\d{0,2}$/.test(name.slice(base.length + 1))))
       .map((name) => ({ file: path.join(dir, name), level: Number(name.slice(base.length + 1)) }))
       .sort((a, b) => a.level - b.level);
   }
