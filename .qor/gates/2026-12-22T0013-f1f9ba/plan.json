@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-22T0013-f1f9ba",
-  "ts": "2026-12-22T00:34:30Z",
+  "ts": "2026-12-22T00:48:00Z",
   "plan_path": ".failsafe/governance/plans/plan-502-package-target-binding.md",
   "phases": [
     "Red regression tests",
@@ -65,30 +65,30 @@
   "ci_commands": [
     "`npm --prefix FailSafe/extension ci` - installs the real better-sqlite3 prebuilds the fixtures read",
     "`node --test FailSafe/extension/src/test/scripts/packageTargetBinding.test.cjs FailSafe/extension/src/test/scripts/validateVsixTargetBinding.test.cjs` - focused regression on the real driver and validator",
-    "`node --test .failsafe/governance/evidence/issue-502/repro-502-target-binding.cjs` - independent reproduction harness, red on 9c70ad92 and green at the head",
+    "`node --test .failsafe/governance/evidence/issue-502/repro-502-target-binding.cjs` - independent reproduction harness as edited by LD9: 1 pass, 5 fail on 9c70ad92 and the Phase 1 commit; 6 of 6 at the head",
     "`npm --prefix FailSafe/extension run test:node` - Node suites, including the two new files and the existing release-artifact and runtime suites",
     "`npm --prefix FailSafe/extension test` - extension-host suites, including `packageAllTargets.test.ts` and `packageAllTargetsRuntime.test.ts`",
     "`npm --prefix FailSafe/extension run test:runner-coverage` - every new test file has a runner",
     "`npm --prefix FailSafe/extension run lint` - lint",
     "`node FailSafe/extension/scripts/validate-vsix.cjs --source-only` - source-only validation unchanged",
     "`node .failsafe/governance/evidence/issue-502/razor-measure.cjs FailSafe/extension/scripts/validate-vsix.cjs FailSafe/extension/scripts/package-all-targets.cjs FailSafe/extension/scripts/vsix-target-binding.cjs` - LD7 Razor numbers",
-    "`node FailSafe/extension/scripts/package-target.cjs win32-x64 --with-runtime --out <live>/failsafe-win32-x64.vsix` - LD8 live package, x64 (without `--with-runtime` only if the runtime does not build here, reason recorded)",
+    "`node FailSafe/extension/scripts/package-target.cjs win32-x64 --with-runtime --out <live>/failsafe-win32-x64.vsix` - LD8 live package, x64 (runtime required)",
     "`node FailSafe/extension/scripts/package-target.cjs win32-arm64 --with-runtime --out <live>/failsafe-win32-arm64.vsix` - LD8 live package, arm64",
     "`node FailSafe/extension/scripts/validate-vsix.cjs <live>/failsafe-win32-x64.vsix --require-runtime --expected-target win32-x64` - LD8 exit 0; with `--expected-target win32-arm64`, exit 1 `VSIX target mismatch` (and the arm64 file the other way round)",
     "`node .failsafe/governance/evidence/issue-502/live-swap.cjs <live>/failsafe-win32-x64.vsix <live>/failsafe-win32-arm64.vsix` - LD8 real driver refuses the exchanged pair",
     "`qor-logic governance-health --profile skill-entry` - governance artifacts healthy"
   ],
-  "iteration": 2,
-  "source_revision": "e41f7ca36685c57a4796962d6a6b2d20b4989189",
-  "plan_sha256": "c9968365c6784f68d284dac35be791a7cb1cec3c5e60f7c4981b8e73bd3ff92d",
+  "iteration": 3,
+  "source_revision": "9cbfea8e63db380ff33a90d3292493a860f616bd",
+  "plan_sha256": "43064f2624df582bee84ada35988d203eeaf47f980333f26c0336de53e154f0a",
   "provenance_note": "fresh cycle on main 9c70ad92; the November 2026 unified patch (comment 7183675282) is not applied; December comments 7421085927/7421602603 are design input only",
-  "supersedes_plan_sha256": "c7869c3a0c5e2f1654631d4f976fda9b3212e2425cd49ea0835ef171908d591e",
+  "supersedes_plan_sha256": "c9968365c6784f68d284dac35be791a7cb1cec3c5e60f7c4981b8e73bd3ff92d",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-22T00:34:30Z"
+    "ts": "2026-12-22T00:48:00Z"
   }
 }

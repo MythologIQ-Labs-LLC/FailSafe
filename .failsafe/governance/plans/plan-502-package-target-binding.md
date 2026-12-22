@@ -3,7 +3,7 @@
 **change_class**: hotfix
 **doc_tier**: standard
 **terms**: none
-**iteration**: 2
+**iteration**: 3
 **Risk Grade**: L3 (release supply-chain integrity: this gate decides which native SQLite binary and embedded runtime are checksummed and published under which platform name)
 **Baseline**: protected `main@9c70ad9281997b853aa7f2d074ee887a7f0f8b53`
 **Branch**: `fix/502-package-target-binding` (isolated worktree `failsafe-502-pkg`; not pushed)
@@ -24,6 +24,12 @@ Iteration 1 (sha256 `c7869c3a0c5e2f1654631d4f976fda9b3212e2425cd49ea0835ef171908
 - **V3** (coverage-gap): LD8 requires, before seal, a live run on this Windows host of `package-target.cjs` for win32-x64 and win32-arm64 (with `--with-runtime` if the runtime builds here, otherwise without it and with the reason recorded), each passing `--expected-target` for its own target and failing for the other, and the real driver refusing the swapped pair. It is in Phase 3, D4 and the CI Commands. Iteration 1's Q2 is closed.
 - **Minor (cleanup)**: LD2 now states that a failing delete during cleanup never replaces the original error: the error is preserved and rethrown, and the cleanup failure is reported on stderr. New B9 covers it.
 - **Records R1**: `repro-red-output.txt` held 34 lines with absolute temporary-directory paths under the operator's user profile and 5 absolute worktree paths; they are replaced by `<tmp>\` and `<repo>\` in a forward commit (no history rewrite), and `publication_boundary_lint` reports no finding under `evidence/issue-502/`. Its sha256 below is updated.
+
+Iteration 2 (sha256 `c9968365c6784f68d284dac35be791a7cb1cec3c5e60f7c4981b8e73bd3ff92d`, preserved at `.failsafe/governance/evidence/issue-502/plan-iter2.md`) received an independent VETO L3, ledger Entry #1156 (this branch), report `.failsafe/governance/evidence/issue-502/AUDIT-PLAN-iter2.md`. The auditor closed every iteration 1 ground and found the design sound. This iteration answers its two plan-text grounds and adds nothing else:
+
+- **V1** (infrastructure-mismatch): the committed harness copies a fixed list of ten modules, so at the head every validator child would fail with `Cannot find module './vsix-target-binding.cjs'`. LD9 now declares the harness edit (Phase 1 Affected Files): `vsix-target-binding.cjs` is copied, with the same HEAD-blob assertion, exactly when it exists at HEAD, so the edited harness stays red at 9c70ad92 and on the Phase 1 commit (the module is absent there and the base validator does not require it) and loads the module at the head. A module present in the working tree but absent at HEAD fails the harness loudly. D4, Phase 2 and the CI Commands now name the edited harness. LD7's "6 of 6" is corrected: the scratch prototype passed a scratch variant of the harness that also copied the module without the blob assertion.
+- **V2** (specification-drift): the LD8 no-runtime fallback is removed. Both Windows runtimes build on this host: `runtime-build-probe-output.txt` records `buildRuntime` producing win32-x64 manifest `dda0dcc4...` and win32-arm64 manifest `98ecea0e...`, each equal to its `runtime-lock.json` pin, with the target interpreter never executed. LD8 now requires `--with-runtime`; a runtime build failure at implement returns the cycle to `/qor-plan`. D4 and the CI Commands no longer allow the no-runtime branch.
+- **Notes** (observations, in scope): LD6 now lists `tools/reliability/prepush-validate.ps1` (lines 96 and 142) and `npm run validate:vsix` among the unchanged no-flag callers. The `native-targets.cjs` header comment ("Used by package-target.cjs and validate-vsix.cjs") becomes stale because `validate-vsix.cjs` now reaches it through `vsix-target-binding.cjs`; the file stays unchanged (LD5), and the stale comment is recorded in the implement record for whichever later change next touches that file.
 
 ## Open Questions
 
@@ -97,9 +103,9 @@ The November unified patch (7183675282) does not apply: its driver hunk edits `d
 - **LD6 Standalone callers keep working.** Evidence:
   - `git show 9c70ad92:FailSafe/extension/scripts/release-artifacts.cjs | grep -n 'deps.readManifest(file)' -> 114:    const m = deps.readManifest(file);`
 
-  `release-artifacts.cjs` (`validateVsix`, line 62, `validate-vsix.cjs <file>`) reads each file's `<Identity>` (line 114) and refuses a `TargetPlatform` other than the slot's target (line 116); `repo-standards-enforcement.yml` line 71 and `voice-pack-candidate.yml` line 125 validate a `package-target.cjs linux-x64` package; `release.yml` line 103 runs `--source-only`. None passes `--expected-target`; each package is built from the source `package.json`, so the SQLite declaration rule holds for them. No workflow changes.
+  `release-artifacts.cjs` (`validateVsix`, line 62, `validate-vsix.cjs <file>`) reads each file's `<Identity>` (line 114) and refuses a `TargetPlatform` other than the slot's target (line 116); `repo-standards-enforcement.yml` line 71 and `voice-pack-candidate.yml` line 125 validate a `package-target.cjs linux-x64` package; `tools/reliability/prepush-validate.ps1` runs `--source-only` (line 96) and validates a locally packaged `prepush-host.vsix` (line 142); `npm run validate:vsix` runs the validator with no `--expected-target`; `release.yml` line 103 runs `--source-only`. None passes `--expected-target`; each package is built from the source `package.json`, so the SQLite declaration rule holds for them. No workflow changes.
 
-- **LD7 Razor, measured before and after (V1).** Measured with `.failsafe/governance/evidence/issue-502/razor-measure.cjs` (physical lines per file; per top-level function: span, effective lines (non-blank, not comment-only) and control nesting). "Before" is 9c70ad92. "After" is a scratch prototype of exactly LD1-LD4 outside the repository (not committed; it passed the reproduction harness 6 of 6 plus the V8 and B9 cases); the implement record re-measures the real files and must match or improve each number.
+- **LD7 Razor, measured before and after (V1).** Measured with `.failsafe/governance/evidence/issue-502/razor-measure.cjs` (physical lines per file; per top-level function: span, effective lines (non-blank, not comment-only) and control nesting). "Before" is 9c70ad92. "After" is a scratch prototype of exactly LD1-LD4 outside the repository (not committed; it passed a scratch variant of the reproduction harness that also copied `vsix-target-binding.cjs` without the HEAD-blob assertion, 6 of 6, plus the V8 and B9 cases; the committed harness as of iteration 2 could not load the module, see LD9); the implement record re-measures the real files and must match or improve each number.
 
   | Unit | Before (9c70ad92) | After (LD1-LD4) | Limit |
   |---|---|---|---|
@@ -116,10 +122,12 @@ The November unified patch (7183675282) does not apply: its driver hunk edits `d
 
   No nested ternary in any touched or new function. No touched unit grows except `package-all-targets.cjs`, which stays within every limit.
 - **LD8 Live packaging on this Windows host before seal (V3).** From the repository root, with `<live>` an absolute directory outside the repository:
-  1. `node FailSafe/extension/scripts/package-target.cjs win32-x64 --with-runtime --out <live>/failsafe-win32-x64.vsix` and `node FailSafe/extension/scripts/package-target.cjs win32-arm64 --with-runtime --out <live>/failsafe-win32-arm64.vsix`. If the runtime does not build on this host, the same two commands run without `--with-runtime`, the steps below drop `--require-runtime`, and the implement record states why the runtime did not build (command, exit code, message).
+  1. `node FailSafe/extension/scripts/package-target.cjs win32-x64 --with-runtime --out <live>/failsafe-win32-x64.vsix` and `node FailSafe/extension/scripts/package-target.cjs win32-arm64 --with-runtime --out <live>/failsafe-win32-arm64.vsix`. `--with-runtime` is required; there is no no-runtime branch. Both runtimes build here (`runtime-build-probe-output.txt`: each manifest equals its lock pin). If either build fails at implement, implementation stops and the cycle returns to `/qor-plan` with the failure recorded.
   2. `node FailSafe/extension/scripts/validate-vsix.cjs <live>/failsafe-win32-x64.vsix --require-runtime --expected-target win32-x64` exits 0, and the same file with `--expected-target win32-arm64` exits 1 with `VSIX target mismatch`; likewise `<live>/failsafe-win32-arm64.vsix` exits 0 for win32-arm64 and 1 for win32-x64.
   3. `node .failsafe/governance/evidence/issue-502/live-swap.cjs <live>/failsafe-win32-x64.vsix <live>/failsafe-win32-arm64.vsix` runs the real `packageAllTargets` with the real `createDefaults()` and `targets: ["win32-x64", "win32-arm64"]`, with a `packageOne` that copies the two live files: exchanged, it must throw `validation failed for win32-x64` and leave neither manifest nor the win32-x64 file; in their own slots, both must validate and the run must then stop at the existing eight-target set check (`differ from NATIVE_TARGETS`), which proves both live files passed the real default validator. The script exits 0 only when both outcomes hold.
   The implement record holds each command, its exit code and its output, with user-profile paths redacted.
+
+- **LD9 Harness loads the binding module at the head and stays red at the base (V1).** `.failsafe/governance/evidence/issue-502/repro-502-target-binding.cjs` keeps its ten-module `SCRIPTS` list and gains `OPTIONAL_SCRIPTS = ["vsix-target-binding.cjs"]`. For each optional module, `git cat-file -e HEAD:FailSafe/extension/scripts/<rel>` decides: present at HEAD, it is copied and its copy's `git hash-object` must equal the HEAD blob (the same assertion as the ten); absent at HEAD and absent from the working tree, it is skipped; absent at HEAD but present in the working tree, `makeRoot` throws (`<rel> exists but is not committed`), so no run can crash every validator child and score refusals vacuously. At 9c70ad92 and on the Phase 1 commit the module is absent, the base `validate-vsix.cjs` does not require it, and the harness gives the recorded 1 pass, 5 fail. At the head it is present and the harness passes 6 of 6. The eight-target control test fails whenever validation crashes, so a crash cannot pass the harness.
 
 ## Phase 1: Red regression tests
 
@@ -128,11 +136,12 @@ The November unified patch (7183675282) does not apply: its driver hunk edits `d
 - `FailSafe/extension/src/test/scripts/vsixTargetBindingFixtures.cjs` - NEW helper (not a test file): copies the extension's `scripts/` tree (excluding `embedded-runtime/fixtures/`) and the real source `package.json`, `README.md`, `CHANGELOG.md` and icons into a temporary root; builds eight fixture VSIXs with the real prebuilds from `node_modules/better-sqlite3/prebuilds/` (throws if any is missing) and a fixture runtime per target pinned in the copied `runtime-lock.json`; options for a foreign archive, a dropped SQLite declaration, a manifest rewrite and a foreign runtime; `validateCli(root, file, args)` runs the copied `validate-vsix.cjs` as a child process
 - `FailSafe/extension/src/test/scripts/packageTargetBinding.test.cjs` - NEW driver tests
 - `FailSafe/extension/src/test/scripts/validateVsixTargetBinding.test.cjs` - NEW validator CLI tests
+- `.failsafe/governance/evidence/issue-502/repro-502-target-binding.cjs` - `OPTIONAL_SCRIPTS` (LD9); the ten-module list, fixtures and test cases are unchanged
 - `FailSafe/extension/src/test/scripts/packageAllTargetsRuntime.test.ts` - T1.22 expects `validate-vsix.cjs <file> --require-runtime --expected-target <target>` (line 37)
 
 ### Changes
 
-One commit with the files above, run against the 9c70ad92 scripts before any source change; the red run is recorded in the implement record.
+One commit with the files above, run against the 9c70ad92 scripts before any source change; the red run, including the edited harness (1 pass, 5 fail, as at 9c70ad92), is recorded in the implement record.
 
 ### Unit Tests
 
@@ -175,7 +184,7 @@ As LD1-LD4. No other behaviour changes. Sizes as LD7: `vsix-target-binding.cjs` 
 
 ### Unit Tests
 
-- All Phase 1 tests pass, and the reproduction harness turns fully green (6 of 6).
+- All Phase 1 tests pass, and the reproduction harness as edited by LD9 turns fully green (6 of 6), with `vsix-target-binding.cjs` copied and blob-verified.
 - `razor-measure.cjs` on the three files gives numbers equal to or better than LD7.
 - Unchanged existing suites stay green: `packageAllTargets.test.ts`, `packageAllTargetsRuntime.test.ts` (T1.24; T1.22 as updated), `validateVsixRuntime.test.cjs`, `validateVsixReleaseCandidate.test.cjs`, `validateVsixSize.test.ts`, `releaseArtifacts.test.cjs`, `releaseRuntimeGates.test.cjs`, `releaseWorkflow.test.cjs`.
 
@@ -203,7 +212,7 @@ Records, plus the LD8 live run before seal. The plan file sits under the Tier 4 
 - **D1**: The production packaging driver admits a VSIX under target T only if its manifest has exactly one `<Identity>`, no `TargetPlatform` outside it, and that `<Identity>`'s `TargetPlatform` is T, its embedded runtime matches the lock pin for T, its native SQLite binary is T's prebuild with T's format and architecture, and its packaged `package.json` keeps the source's SQLite declaration; otherwise it fails naming T, writes no manifest and leaves no file under T's name, and a failing cleanup never replaces that error. Standalone and `--source-only` validation behave as before for well-formed packages.
 - **D2**: `parseValidateArgs`, `manifestTarget` and `checkPackagedTarget` in `FailSafe/extension/scripts/vsix-target-binding.cjs`; `produceTarget` and the LD1 `validateOne` in `package-all-targets.cjs`; `validate-vsix.cjs` reduced per LD4; Razor numbers equal to or better than LD7, re-measured with `razor-measure.cjs`.
 - **D3**: Ledger entries for plan, audit, implement and seal on this branch, chained from the previous tail; Governance Index Last Reviewed refreshed; FX950 row updated; no workflow, version, tag, signing or publication change.
-- **D4**: `node --test FailSafe/extension/src/test/scripts/packageTargetBinding.test.cjs FailSafe/extension/src/test/scripts/validateVsixTargetBinding.test.cjs` passes every case at the head, and B2-B7, B9, V1-V4 and V8 fail on the Phase 1 commit (scripts at 9c70ad92), each on behaviour; the reproduction harness passes 6 of 6 at the head; `test:node` and `npm test` show no new failure against the baseline; before seal, the LD8 live run on this Windows host is recorded: both live packages (with the runtime, or without it and the reason recorded) pass `--expected-target` for their own target and fail with `VSIX target mismatch` for the other, and `live-swap.cjs` exits 0.
+- **D4**: `node --test FailSafe/extension/src/test/scripts/packageTargetBinding.test.cjs FailSafe/extension/src/test/scripts/validateVsixTargetBinding.test.cjs` passes every case at the head, and B2-B7, B9, V1-V4 and V8 fail on the Phase 1 commit (scripts at 9c70ad92), each on behaviour; the reproduction harness as edited by LD9 gives 1 pass, 5 fail on the Phase 1 commit and 6 of 6 at the head, with `vsix-target-binding.cjs` blob-verified; `test:node` and `npm test` show no new failure against the baseline; before seal, the LD8 live run on this Windows host is recorded: both live packages, built with `--with-runtime`, pass `--expected-target` for their own target and fail with `VSIX target mismatch` for the other, and `live-swap.cjs` exits 0.
 
 ## Feature Inventory Touches
 
@@ -215,14 +224,14 @@ Records, plus the LD8 live run before seal. The plan file sits under the Tier 4 
 
 - `npm --prefix FailSafe/extension ci` - installs the real better-sqlite3 prebuilds the fixtures read
 - `node --test FailSafe/extension/src/test/scripts/packageTargetBinding.test.cjs FailSafe/extension/src/test/scripts/validateVsixTargetBinding.test.cjs` - focused regression on the real driver and validator
-- `node --test .failsafe/governance/evidence/issue-502/repro-502-target-binding.cjs` - independent reproduction harness, red on 9c70ad92 and green at the head
+- `node --test .failsafe/governance/evidence/issue-502/repro-502-target-binding.cjs` - independent reproduction harness as edited by LD9: 1 pass, 5 fail on 9c70ad92 and the Phase 1 commit; 6 of 6 at the head
 - `npm --prefix FailSafe/extension run test:node` - Node suites, including the two new files and the existing release-artifact and runtime suites
 - `npm --prefix FailSafe/extension test` - extension-host suites, including `packageAllTargets.test.ts` and `packageAllTargetsRuntime.test.ts`
 - `npm --prefix FailSafe/extension run test:runner-coverage` - every new test file has a runner
 - `npm --prefix FailSafe/extension run lint` - lint
 - `node FailSafe/extension/scripts/validate-vsix.cjs --source-only` - source-only validation unchanged
 - `node .failsafe/governance/evidence/issue-502/razor-measure.cjs FailSafe/extension/scripts/validate-vsix.cjs FailSafe/extension/scripts/package-all-targets.cjs FailSafe/extension/scripts/vsix-target-binding.cjs` - LD7 Razor numbers
-- `node FailSafe/extension/scripts/package-target.cjs win32-x64 --with-runtime --out <live>/failsafe-win32-x64.vsix` - LD8 live package, x64 (without `--with-runtime` only if the runtime does not build here, reason recorded)
+- `node FailSafe/extension/scripts/package-target.cjs win32-x64 --with-runtime --out <live>/failsafe-win32-x64.vsix` - LD8 live package, x64 (runtime required)
 - `node FailSafe/extension/scripts/package-target.cjs win32-arm64 --with-runtime --out <live>/failsafe-win32-arm64.vsix` - LD8 live package, arm64
 - `node FailSafe/extension/scripts/validate-vsix.cjs <live>/failsafe-win32-x64.vsix --require-runtime --expected-target win32-x64` - LD8 exit 0; with `--expected-target win32-arm64`, exit 1 `VSIX target mismatch` (and the arm64 file the other way round)
 - `node .failsafe/governance/evidence/issue-502/live-swap.cjs <live>/failsafe-win32-x64.vsix <live>/failsafe-win32-arm64.vsix` - LD8 real driver refuses the exchanged pair
