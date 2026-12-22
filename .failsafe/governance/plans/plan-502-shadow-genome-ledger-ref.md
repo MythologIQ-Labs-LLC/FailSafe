@@ -3,7 +3,7 @@
 **change_class**: hotfix
 **doc_tier**: standard
 **terms**: none
-**iteration**: 2
+**iteration**: 3
 **Risk Grade**: L2
 **Baseline**: protected `main@9c70ad9281997b853aa7f2d074ee887a7f0f8b53`. Main has since moved to `0b33a832` (#749: glob 14.0.2 -> 14.0.6 in `FailSafe/extension/package.json` and `package-lock.json` only; no ledger, governance or `src/` change). No file this plan cites or touches differs, so every citation below holds at both commits. The branch takes main at implement time and runs `npm ci` again then.
 **Branch**: `fix/502-shadow-genome-ledger-ref` (isolated worktree `failsafe-502-sg`; not pushed)
@@ -11,7 +11,7 @@
 **Scope**: unit B (Shadow Genome persistence) only. Unit A (packaging and target binding, branch `fix/502-package-target-binding`) is a separate governance cycle. #502 stays open until its platform acceptance requirements are met.
 
 **boundaries**:
-- limitations: the ledger reference is checked once, at archive time, against the SOA ledger file through the already injected `LedgerManager`; the two files share no transaction, so a later ledger rotation (`startNewLedger`, which moves rows into a retired file) can leave a stored `ledger_ref` that no longer resolves in the live ledger, exactly as a reference into a retired ledger behaves today for every other consumer; legacy non-null `ledger_ref` values already in a 1.2.0 table are copied by the 1.3.0 rebuild without validation (in practice none exist, because every production insert has failed since 1.0.0 with foreign keys on); a downgraded FailSafe that knows only schema 1.2.0 reports the 1.3.0 database as `unsupported-schema` (the existing #414 behaviour) and does not open it; `SchemaVersionManager.rollback('1.2.0')` restores the 1.2.0 columns, `CHECK` constraints, defaults, indexes, rows and sequence, and the restored table differs from a 1.2.0 install only by the missing `soa_ledger` foreign key, so a 1.2.0 runtime opens it (0 pending, integrity valid) and can insert, and the defect does not return; while the ledger runs in stub mode, Sentinel failure archives are written without a ledger reference (there is no ledger entry to reference), and an ESCALATE verdict's `sourceLedgerEntryId` is undefined rather than 0; two hosts creating a brand-new `shadow_genome.db` at the same moment can still get `SQLITE_BUSY` at `PRAGMA journal_mode = WAL`, before any migration, which the existing initialization catch reports as `initialization-error` for that session, unchanged from baseline (an existing file is already in WAL mode and is not affected); the extension-host activation test runs the bundled `dist/extension/main.js` in the pinned VS Code host on this Windows host only, and other platforms are covered by the owner's native qualification workflow; no archive path reachable from the activated extension carries a persona-valid DID (LD8), so the activation test proves the migrated schema and the separate files, `bundle-probe.cjs` proves the bundled archive path, and the Node-host tests prove write, close, reopen and read
+- limitations: the ledger reference is checked once, at archive time, against the SOA ledger file through the already injected `LedgerManager`; the two files share no transaction, so a later ledger rotation (`startNewLedger`, which moves rows into a retired file) can leave a stored `ledger_ref` that no longer resolves in the live ledger, exactly as a reference into a retired ledger behaves today for every other consumer; legacy non-null `ledger_ref` values already in a 1.2.0 table are copied by the 1.3.0 rebuild without validation (in practice none exist, because every production insert has failed since 1.0.0 with foreign keys on); a downgraded FailSafe that knows only schema 1.2.0 reports the 1.3.0 database as `unsupported-schema` (the existing #414 behaviour) and does not open it; `SchemaVersionManager.rollback('1.2.0')` restores the 1.2.0 columns, `CHECK` constraints, defaults, indexes, rows and sequence, and the restored table differs from a 1.2.0 install only by the missing `soa_ledger` foreign key, so a 1.2.0 runtime opens it (0 pending, integrity valid) and can insert, and the defect does not return; while the ledger runs in stub mode, Sentinel failure archives are written without a ledger reference (there is no ledger entry to reference), and an ESCALATE verdict's `sourceLedgerEntryId` is undefined rather than 0; two hosts creating a brand-new `shadow_genome.db` at the same moment can still get `SQLITE_BUSY` at `PRAGMA journal_mode = WAL`, before any migration, which the existing initialization catch reports as `initialization-error` for that session, unchanged from baseline (an existing file is already in WAL mode and is not affected); the extension-host activation test runs the bundled `dist/extension/main.js` in the pinned VS Code host on this Windows host only, and other platforms are covered by the owner's native qualification workflow; no archive path reachable from the activated extension, including the manual-audit routes, carries a persona-valid DID (LD8), so the activation test proves the migrated schema and the separate files, `bundle-probe.cjs` proves the bundled archive path, and the Node-host tests prove write, close, reopen and read
 - non_goals: changing the persona or DID policy (Q2); changing `LedgerManager`, `LedgerWriter`, the ledger schema or ledger rotation; making `QorLogicManager.archiveFailedVerdict` stop returning null after logging an error (pre-existing, Q3); fixing the 1.1.0 and 1.2.0 `down` steps that rebuild with `CREATE TABLE AS` and drop constraints (pre-existing, rollback-only, Q4); the `VerdictEngine` LOG action text "Logged to ledger entry #0" in stub mode (pre-existing, Q5); the brand-new-file `journal_mode` race (pre-existing, outside the migration); replacing placeholder checksums of 1.0.0-1.2.0; wiring `RetentionPolicy.executeRetentionMaintenance` into activation; packaging, target binding or anything in unit A
 - exclusions: disabling `PRAGMA foreign_keys` anywhere (globally or per connection); creating any `soa_ledger` table, view or stub in `shadow_genome.db`; `ATTACH`ing the ledger database; mapping a ledger id of 0 to NULL inside `ShadowGenomeManager`; swallowing, downgrading or retrying the archive error; any change under `.github/workflows/`; version bump, tag, CHANGELOG stamp, publication configuration or credential change; any new dependency
 
@@ -25,6 +25,12 @@ Iteration 1 (sha256 `1f0c8e77a5b50df5006cd083561bc538af0d5d324cd7532d4c48ac73084
 - **Q2**: LD8 enumerates every archive path reachable from the activated extension, with evidence.
 - **N1** FEATURE_INDEX adds the new test paths alongside the existing ones. **N2** boundaries state that legacy `ledger_ref` values are copied unvalidated. **N3** the `sqlite_sequence` UPDATE must report `changes === 1`.
 - **Section 4 (coordinator direction after the sibling unit's ruling)**: zero net growth for every touched file or function already over the limit. LD7 gives before and after counts. The named exceptions E1-E3 of iteration 1 are withdrawn; none is needed.
+
+Iteration 2 (sha256 `387ae223e247fc49da110f81bee24ec4291f8f9b7213d7b9127d33106aafa85e`, preserved at `.failsafe/governance/evidence/issue-502/shadow/plan-iter2.md`) received an independent VETO L2, ledger Entry #1156 (this branch), report `.failsafe/governance/evidence/issue-502/shadow/AUDIT-PLAN-iter2.md`. The auditor closed every #1154 ground. This iteration answers its one ground and its advisory, and changes no design, test, Razor bound or Definition of Done:
+
+- **G1** (LD8 enumeration incomplete): LD8 now enumerates the manual-audit route, `SentinelDaemon.auditFile`, which calls `processSingleEvent` directly with `source: 'manual'`, `type: 'MANUAL_AUDIT'` and `payload: { path }`, and every non-test caller of it, each with a citation. Every one of those events carries `did:myth:system:watcher`, which the persona check refuses before any insert (verified by probe P8). The repository-wide grep now also covers `processSingleEvent(`, `auditFile(`, `archiveFailure(`, `generateVerdict(` and the webview `auditFile` messages; it found no further archive path. Q2 names the manual-audit routes beside the file watcher.
+- **A1**: Feature Inventory Touches adds `shadow-genome-activation.extensionHost.test.ts` beside FX331.
+- **Follow-up (disclosed, not new scope)**: the Judge recommends an owned issue for the pre-existing `SQLITE_BUSY` on simultaneous brand-new file creation (Q6). The issue is not created here.
 
 ## Reproduction (independent, before planning)
 
@@ -43,14 +49,16 @@ Host: Windows 11, Node v24.19.0, better-sqlite3 13.0.3 (N-API prebuild `win32-x6
   - P5: two processes create and migrate one brand-new file at the same moment, 15 rounds: 8 clean; in 7 one process stops with `SQLITE_BUSY` at `PRAGMA journal_mode = WAL` before any migration (pre-existing line 136, disclosed); the file always ends at 1.3.0 with no foreign key.
   - P7: two processes upgrade one existing 1.2.0 WAL file at the same moment, 15 rounds: 15 of 15 both succeed, one row per version, no foreign key.
   - P6: a real `LedgerManager` in stub mode (secret read fails): `isAvailable()` false, the real `VerdictEngine` passes `ledgerEntryId` 0 to `archiveFailure`, LOG action "Logged to ledger entry #0".
+- **R7 Iteration 3 manual-audit probe.** `iter3/manual-audit-did-probe.cjs` (output `iter3/manual-audit-did-probe.out.txt`), compiled baseline, no source change. P8: the event `auditFile` builds (`source: 'manual'`, `type: 'MANUAL_AUDIT'`, `payload: { path }`) through the real `VerdictEngine` and the real `ShadowGenomeManager` with its production default `enableSecurityHardening` true: verdict ESCALATE with `agentDid` `did:myth:system:watcher`; `SHADOW_ARCHIVE` failed "Persona validation failed: Invalid DID format: did:myth:system:watcher"; 0 rows.
 
 ## Open Questions
 
 - **Q1 Merge order with other lanes** (disclosed, non-blocking): ledger numbering is branch-local from #1153. If main moves before merge, this branch merges main, re-chains its own entries after main's tail and returns through implement and substantiate with a new pre-seal head (the #699 precedent, `.failsafe/governance/evidence/issue-699/LEDGER-RECHAIN.md`). Main's move to `0b33a832` added no ledger entry.
-- **Q2 Persona policy for system verdicts** (disclosed, non-blocking, owner decision outside this unit): file-watcher verdicts carry `did:myth:system:watcher`, which `extractPersonaFromDID` refuses with security hardening on (always on in production), so those verdicts never reach the insert. LD8 shows no reachable path carries a persona-valid DID. Whether system verdicts should be archived is a policy question; this plan reports it and does not change it.
+- **Q2 Persona policy for system verdicts** (disclosed, non-blocking, owner decision outside this unit): file-watcher verdicts and manual-audit verdicts (the Audit Current File command, the Dashboard, Sentinel and Planning Hub webview buttons, the Living Graph action, the chat participant, the Genesis intent router, the checkpoint reconciler and the MCP audit tool, all through `SentinelDaemon.auditFile`) carry `did:myth:system:watcher`, which `extractPersonaFromDID` refuses with security hardening on (always on in production), so those verdicts never reach the insert. LD8 shows no reachable path carries a persona-valid DID. If the owner later decides to archive system verdicts, these manual-audit routes become the live archive paths. Whether system verdicts should be archived is a policy question; this plan reports it and does not change it.
 - **Q3 Null return after a logged error** (disclosed, non-blocking): `QorLogicManager.archiveFailedVerdict` logs and returns null when `archiveFailure` throws. Pre-existing and unchanged; it has no non-test caller (LD8).
 - **Q4 Older down steps** (disclosed, non-blocking): the 1.1.0 and 1.2.0 `down` steps rebuild with `CREATE TABLE AS`, which drops constraints and `AUTOINCREMENT`. They succeed with foreign keys on (P3) and are unchanged.
 - **Q5 LOG action text in stub mode** (disclosed, non-blocking): `VerdictEngine` records LOG `completed` "Logged to ledger entry #0" when the ledger is in stub mode. Pre-existing and unchanged; the stub mode itself is reported by `LedgerManager`.
+- **Q6 Follow-up for the brand-new-file race** (disclosed, non-blocking, not new scope): the independent Judge (#1156) recommends an owned issue for the pre-existing `SQLITE_BUSY` at `PRAGMA journal_mode = WAL` when two hosts create a brand-new `shadow_genome.db` at the same moment (P5). The issue is not created by this plan; filing it is the owner's decision.
 
 ## Locked Decisions
 
@@ -124,15 +132,68 @@ Host: Windows 11, Node v24.19.0, better-sqlite3 13.0.3 (N-API prebuild `win32-x6
   - `test/qorelogic/SchemaVersionManager.test.ts`: 197, within limits; stays at most 250 and every test body at most 40.
 
   No named exception is needed. The implement record reports before and after counts for each of these files and functions.
-- **LD8 Archive paths reachable from the activated extension (Q2 evidence).** `archiveFailure` has two callers (LD6). `QorLogicManager.archiveFailedVerdict` has no non-test caller (outside `src/test`, `git grep -n 'archiveFailedVerdict(' 9c70ad92 -- FailSafe/extension/src` lists only its definition). `VerdictEngine.executeActions` runs from `generateVerdict`, whose only caller is `VerdictArbiter` (`evaluateFileEvent` and `validateClaim`). `VerdictArbiter.evaluateEvent` is called only by `SentinelDaemon.processSingleEvent`, whose queue is filled only by the private `queueEvent` from chokidar add/change/unlink with `source: 'file_watcher'` and `payload: { path }` (no `agentDid`, so `VerdictEngine` uses `did:myth:system:watcher`). `VerdictArbiter.validateClaim`, the only route that carries an agent-supplied DID (`AGENT_CLAIM`), is called by `evaluateEvent`'s `AGENT_CLAIM` branch (never reached, because the queue holds only `FILE_*` events) and by `SentinelDaemon.validateClaim`, which has no non-test caller. Evidence:
+- **LD8 Archive paths reachable from the activated extension (Q2 evidence).** `archiveFailure` has two callers (LD6). `QorLogicManager.archiveFailedVerdict` has no non-test caller. `VerdictEngine.executeActions` runs from `generateVerdict`, whose only callers are in `VerdictArbiter` (`evaluateFileEvent`, twice, and `validateClaim`). `VerdictArbiter.evaluateEvent` has one caller, `SentinelDaemon.processSingleEvent`, and `processSingleEvent` has two callers:
+  1. **The file-watcher queue.** `processEvents` dequeues events that only the private `queueEvent` enqueues, from chokidar add, change and unlink, with `source: 'file_watcher'` and `payload: { path }`.
+  2. **The manual-audit route.** `SentinelDaemon.auditFile(filePath)` calls `processSingleEvent` directly, not through the queue, with `source: 'manual'`, `type: 'MANUAL_AUDIT'` and `payload: { path: filePath }`.
+
+  Neither payload carries `agentDid`, so `VerdictEngine` assigns `did:myth:system:watcher`, and `archiveFailure` throws "Persona validation failed" before any derivation or insert (security hardening is always on in production; `enableSecurityHardening` is set only by tests). Probe P8 confirms this for the `MANUAL_AUDIT` event: 0 rows.
+  - `git show 9c70ad92:FailSafe/extension/src/sentinel/SentinelDaemon.ts | grep -n 'async auditFile(filePath: string)' -> 121:    async auditFile(filePath: string): Promise<SentinelVerdict> {`
+  - `git show 9c70ad92:FailSafe/extension/src/sentinel/SentinelDaemon.ts | grep -n 'return this.processSingleEvent({' -> 123:        return this.processSingleEvent({`
+  - `git show 9c70ad92:FailSafe/extension/src/sentinel/SentinelDaemon.ts | grep -n "source: 'manual', type: 'MANUAL_AUDIT'" -> 125:            priority: 'high', source: 'manual', type: 'MANUAL_AUDIT',`
   - `git show 9c70ad92:FailSafe/extension/src/sentinel/SentinelDaemon.ts | grep -n "source: 'file_watcher', type, payload: { path: filePath }" -> 179:            source: 'file_watcher', type, payload: { path: filePath }`
+  - `git show 9c70ad92:FailSafe/extension/src/sentinel/SentinelDaemon.ts | grep -n 'await this.processSingleEvent(event);' -> 191:                await this.processSingleEvent(event);`
   - `git show 9c70ad92:FailSafe/extension/src/sentinel/SentinelDaemon.ts | grep -n 'const verdict = await this.arbiter.evaluateEvent(event)' -> 201:        const verdict = await this.arbiter.evaluateEvent(event);`
+  - `git show 9c70ad92:FailSafe/extension/src/sentinel/engines/VerdictEngine.ts | grep -n 'const payloadAgentDid = (event.payload as' -> 85:        const payloadAgentDid = (event.payload as { agentDid?: unknown }).agentDid;`
+  - `git show 9c70ad92:FailSafe/extension/src/sentinel/engines/VerdictEngine.ts | grep -n "'did:myth:system:watcher'" -> 88:            : 'did:myth:system:watcher';`
+  - `git show 9c70ad92:FailSafe/extension/src/qorelogic/shadow/ShadowGenomeManager.ts | grep -n 'const personaValidation = this.validateAgentPersonaForArchive' -> 233:            const personaValidation = this.validateAgentPersonaForArchive(verdict.agentDid);`
+
+    The refusal is thrown at line 235, before the insert statement is prepared (lines 264-292).
+
+  Non-test callers of `SentinelDaemon.auditFile`, each passing only a file path:
+  - `git show 9c70ad92:FailSafe/extension/src/extension/commands.ts | grep -n 'const verdict = await sentinel.auditFile(filePath);' -> 290:          const verdict = await sentinel.auditFile(filePath);`
+
+    The `failsafe.auditFile` command (Audit Current File), registered at line 275 of the same file.
+  - `git show 9c70ad92:FailSafe/extension/src/genesis/chat/FailSafeChatParticipant.ts | grep -n 'await this.sentinel.auditFile(filePath);' -> 118:    const verdict = await this.sentinel.auditFile(filePath);`
+  - `git show 9c70ad92:FailSafe/extension/src/mcp/FailSafeServer.ts | grep -n 'await this.sentinel.auditFile(filePath);' -> 73:        const result = await this.sentinel.auditFile(filePath);`
+
+    The MCP audit tool, callable by external agents. It takes `path` and `intent_id` and passes only the path.
+  - `git show 9c70ad92:FailSafe/extension/src/genesis/GenesisManager.ts | grep -n 'if (file) { await this.sentinel.auditFile(file); return; }' -> 206:        if (file) { await this.sentinel.auditFile(file); return; }`
+
+    Without a file it runs the `failsafe.auditFile` command (line 207). It is reached from `GenesisIntentRouter`:
+  - `git show 9c70ad92:FailSafe/extension/src/genesis/services/GenesisIntentRouter.ts | grep -n 'await actions.auditFile(intent.entities.file);' -> 22:      await actions.auditFile(intent.entities.file);`
+  - `git show 9c70ad92:FailSafe/extension/src/governance/CheckpointReconciler.ts | grep -n 'await this.sentinel.auditFile(file);' -> 118:            await this.sentinel.auditFile(file);`
+
+  Webview and view routes, each of which runs the `failsafe.auditFile` command above:
+  - `git show 9c70ad92:FailSafe/extension/src/genesis/panels/templates/DashboardTemplate.ts | grep -n "function auditFile() { vscode.postMessage" -> 95:        function auditFile() { vscode.postMessage({ command: 'auditFile' }); }`
+  - `git show 9c70ad92:FailSafe/extension/src/genesis/panels/DashboardPanel.ts | grep -n 'vscode.commands.executeCommand("failsafe.auditFile");' -> 93:          vscode.commands.executeCommand("failsafe.auditFile");`
+  - `git show 9c70ad92:FailSafe/extension/src/genesis/views/templates/SentinelTemplate.ts | grep -n "function auditFile() { vscode.postMessage" -> 133:        function auditFile() { vscode.postMessage({ command: 'auditFile' }); }`
+  - `git show 9c70ad92:FailSafe/extension/src/genesis/views/SentinelViewProvider.ts | grep -n 'vscode.commands.executeCommand("failsafe.auditFile");' -> 55:          vscode.commands.executeCommand("failsafe.auditFile");`
+  - `git show 9c70ad92:FailSafe/extension/src/genesis/panels/templates/PlanningHubTemplate.ts | grep -n "cmd('auditFile')" -> 226:    <button class="action-btn" onclick="cmd('auditFile')">Audit File</button>`
+  - `git show 9c70ad92:FailSafe/extension/src/genesis/panels/PlanningHubPanel.ts | grep -n 'vscode.commands.executeCommand("failsafe.auditFile");' -> 130:        vscode.commands.executeCommand("failsafe.auditFile");`
+  - `git show 9c70ad92:FailSafe/extension/src/genesis/views/LivingGraphProvider.ts | grep -n "vscode.commands.executeCommand('failsafe.auditFile');" -> 64:                    vscode.commands.executeCommand('failsafe.auditFile');`
+
+  The stub daemon used when the Sentinel fails to start defines its own `auditFile`, which returns a fixed object and archives nothing (`bootstrapSentinel.ts`, line 109).
+
+  The agent-claim route: `VerdictArbiter.validateClaim`, the only route that carries an agent-supplied DID (`AGENT_CLAIM`), is reached from `evaluateEvent`'s `AGENT_CLAIM` branch and from `SentinelDaemon.validateClaim`. The branch is never taken, because both `processSingleEvent` sources build `FILE_*` or `MANUAL_AUDIT` events. `SentinelDaemon.validateClaim` has no non-test caller.
   - `git show 9c70ad92:FailSafe/extension/src/sentinel/SentinelDaemon.ts | grep -n 'async validateClaim' -> 130:    async validateClaim(claim: AgentClaim): Promise<SentinelVerdict> {`
   - `git show 9c70ad92:FailSafe/extension/src/sentinel/VerdictArbiter.ts | grep -n "if (event.type === 'AGENT_CLAIM') {" -> 120:        if (event.type === 'AGENT_CLAIM') {`
   - `git show 9c70ad92:FailSafe/extension/src/sentinel/VerdictArbiter.ts | grep -n 'public async validateClaim' -> 193:    public async validateClaim(claim: AgentClaim): Promise<SentinelVerdict> {`
-  - `git show 9c70ad92:FailSafe/extension/src/sentinel/engines/VerdictEngine.ts | grep -n "'did:myth:system:watcher'" -> 88:            : 'did:myth:system:watcher';`
 
-  A repository-wide `git grep` at 9c70ad92 for `validateClaim(`, `archiveFailedVerdict(` and `evaluateEvent(` under `FailSafe/extension/src`, outside `src/test`, finds only the definitions above, the call inside `SentinelDaemon.validateClaim` (SentinelDaemon line 132), SentinelDaemon line 201, VerdictArbiter line 122 and `ExistenceEngine.validateClaim` (a heuristic, not an archive path). `AGENT_CLAIM` appears outside tests only in the sentinel type, engine and arbiter files. Security hardening is always on in production (`enableSecurityHardening` is set only by tests). So no archive path reachable from the activated extension carries a persona-valid DID, and the activation proof is split three ways (boundaries).
+  Repository-wide enumeration, `git grep -n -F <pattern> 9c70ad92 -- FailSafe/extension/src ':!FailSafe/extension/src/test'`, for each of these patterns:
+  - `archiveFailure(`: the definition, `VerdictEngine` line 347 and `QorLogicManager` line 192 only.
+  - `archiveFailedVerdict(`: the definition only.
+  - `processSingleEvent(`: the definition (line 200) and the two callers above (lines 123 and 191).
+  - `auditFile`: the callers and webview routes above, the `failsafe.auditFile` registration, and the stub daemon.
+  - `evaluateEvent(`: the definition and `SentinelDaemon` line 201.
+  - `generateVerdict(`: the definition and `VerdictArbiter` lines 144, 179 and 199.
+  - `executeActions(`: `VerdictEngine` lines 119 and 276 only.
+  - `validateClaim(`: the paths above, plus `ExistenceEngine.validateClaim`, which is a heuristic, not an archive path.
+  - `MANUAL_AUDIT` and `AGENT_CLAIM`: the sentinel type, daemon, engine and arbiter files and doc comments only.
+  - `getShadowGenomeManager`, `shadowGenomeManager` and `sg()` in `roadmap/`: read calls only (`getAvailability`, `analyzeFailurePatterns`, `analyzeAllPatterns`, `getUnresolvedEntries`), no write.
+  - `updateRemediationStatus(`: `ShadowGenomePanel` line 92. This is an UPDATE of non-key columns, which works with the foreign key present (R3), and it is not an archive.
+  - `pruneOldEntries(`, `executeRetentionMaintenance(`, `migrateSchema(`, `rollback(`: no activation caller.
+
+  No MCP tool or webview route reaches `archiveFailure` by another way. So no archive path reachable from the activated extension carries a persona-valid DID, and the activation proof is split three ways (boundaries).
 
 ## Phase 1: Red tests first
 
@@ -230,6 +291,7 @@ The activation test activates `MythologIQ.mythologiq-failsafe`, waits (bounded, 
 - FX329 (MODIFIED): `FailSafe/extension/src/test/qorelogic/ShadowGenomeLedgerRef.test.ts` - added alongside `qorelogic/ShadowGenomeManager.test.ts`: archiveFailure persists with and without a real ledger reference and across close and reopen, refuses unknown, unverifiable and invalid references, with no soa_ledger stub
 - FX405 (MODIFIED): `FailSafe/extension/src/test/qorelogic/ShadowGenomeVerdictPath.test.ts` - added alongside `qorelogic/ShadowGenomeManager.test.ts`: a Sentinel failure verdict is archived through the real VerdictEngine with a live ledger reference, and without one when the ledger is in stub mode
 - FX331 (MODIFIED): `FailSafe/extension/src/test/qorelogic/ShadowGenomeMigration130.test.ts` - added alongside `qorelogic/SchemaVersionManager.test.ts`: migration 1.3.0 removes the cross-database foreign key, preserves data, rolls back on failure, is idempotent and safe against a stale second connection, and rollback to 1.2.0 succeeds
+- FX331 (MODIFIED): `FailSafe/extension/src/test/extension-arch/shadow-genome-activation.extensionHost.test.ts` - added alongside the FX331 paths: the activated, bundled extension migrates the real workspace shadow_genome.db to 1.3.0 with no cross-database foreign key, separate from soa_ledger.db
 
 ## CI Commands
 

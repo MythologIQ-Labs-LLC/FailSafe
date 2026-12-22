@@ -49,7 +49,7 @@ phases = [m.group(1).strip() for m in re.finditer(r"^## Phase \d+: (.+)$", text,
 questions = [m.group(1).strip() for m in re.finditer(r"^- \*\*(Q\d [^*]+)\*\*", section("Open Questions"), re.M)]
 ci = bullets(section("CI Commands"))
 fit = touches()
-assert phases and questions and ci and len(fit) == 3
+assert phases and questions and ci and len(fit) == 4
 payload = {
     "ts": shadow_process.now_iso(), "plan_path": P, "phases": phases,
     "open_questions": [f"{q} (disclosed, non-blocking)" for q in questions],
@@ -60,7 +60,7 @@ payload = {
     "feature_inventory_touches": fit, "ci_commands": ci, "iteration": it,
     "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
     "plan_sha256": hashlib.sha256(raw).hexdigest(),
-    "provenance_note": "fresh cycle on main 9c70ad92 (main now 0b33a832, glob-only change, no cited file differs); iteration 2 answers VETO #1154",
+    "provenance_note": "fresh cycle on main 9c70ad92 (main now 0b33a832, glob-only change, no cited file differs); iteration 3 answers VETO #1156 (iteration 2 answered #1154)",
 }
 if sup != "-":
     payload["supersedes_plan_sha256"] = sup
