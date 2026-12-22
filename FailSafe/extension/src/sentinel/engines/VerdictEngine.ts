@@ -310,7 +310,7 @@ export class VerdictEngine {
                 details: `Logged to ledger entry #${entry.id}`
             });
 
-            verdict.ledgerEntryId = entry.id;
+            if (entry.id > 0) { verdict.ledgerEntryId = entry.id; }
         } catch (error) {
             actions.push({
                 type: 'LOG',

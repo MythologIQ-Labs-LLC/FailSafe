@@ -1,0 +1,6 @@
+STATUS session1: ledgerAvailable=true genome={"available":true} schema={"currentVersion":"1.3.0","latestVersion":"1.3.0","pendingMigrations":0,"integrityValid":true}
+RESULT session1-with-ref-2: ok id=1
+RESULT session1-without-ref: ok id=2
+STATUS session2: ledgerAvailable=true genome={"available":true} schema={"currentVersion":"1.3.0","latestVersion":"1.3.0","pendingMigrations":0,"integrityValid":true}
+RESULT session2-with-ref-3: ok id=3
+RESULT session2-without-ref: ok id=4

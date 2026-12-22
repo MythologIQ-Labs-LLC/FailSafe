@@ -1,0 +1,9 @@
+better-sqlite3: 13.0.3
+sqlite_version: 3.53.4
+node: v24.19.0
+PRAGMA foreign_keys (default): 1
+PRAGMA foreign_key_list(shadow_genome): [{"id":0,"seq":0,"table":"soa_ledger","from":"ledger_ref","to":"id","on_update":"NO ACTION","on_delete":"NO ACTION","match":"NONE"}]
+PRAGMA foreign_key_check: []
+insert ledger_ref=null (fk ON): SqliteError: no such table: main.soa_ledger [code SQLITE_ERROR]
+insert ledger_ref=1 (fk ON): SqliteError: no such table: main.soa_ledger [code SQLITE_ERROR]
+insert ledger_ref=1 (fk OFF, diagnostic only): ok

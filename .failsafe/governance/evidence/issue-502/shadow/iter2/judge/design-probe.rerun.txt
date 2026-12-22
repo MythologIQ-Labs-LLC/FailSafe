@@ -1,0 +1,19 @@
+P1 up 1.3.0: ["1.3.0",true]
+P1 fk after up: []
+P1 down to 1.2.0 (fk on): ok
+P1 foreign_keys pragma: 1
+P1 tip / fk / rows equal / seq: ["1.2.0",0,true,5]
+P1 xinfo columns equal 1.2.0 fixture: true
+P1 baseline 1.2.0 runtime on rolled-back file: {"currentVersion":"1.2.0","latestVersion":"1.2.0","pendingMigrations":0,"integrityValid":true}
+P1 baseline insert after rollback id: 6
+P2 iteration-1 down with FK restored: no such table: main.soa_ledger
+P3 baseline rollback 0.0.0 results: [["1.2.0",true,""],["1.1.0",true,""],["1.0.0",true,""]]
+P3 tables left: ["schema_version","sqlite_sequence"]
+P3b rollback chain from 1.3.0: [["1.3.0",true],["1.2.0",true],["1.1.0",true],["1.0.0",true]]
+P3b tables left: ["schema_version","sqlite_sequence"]
+P4 B applies stale list: [["1.0.0",true],["1.1.0",true],["1.2.0",true],["1.3.0",true]]
+P4 schema_version rows / fk: [["1.0.0","1.1.0","1.2.0","1.3.0"],0]
+P5 two-process rounds on a NEW file all-success / bad: [11,4,[["crashed","ok"],["ok","crashed"],["ok","crashed"],["crashed","ok"]],["SqliteError: database is locked\r code: 'SQLITE_BUSY'"]]
+P7 two-process upgrade of an EXISTING 1.2.0 WAL file all-success / bad: [15,[]]
+FailSafe: the ledger secret could not be read or stored (keychain locked); running the ledger in stub mode.
+P6 stub ledger isAvailable / verdict / ledgerEntryId passed to archiveFailure / LOG action: [false,"ESCALATE",0,"Logged to ledger entry #0"]

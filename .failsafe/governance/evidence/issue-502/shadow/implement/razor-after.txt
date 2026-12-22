@@ -1,0 +1,24 @@
+src/qorelogic/shadow/ShadowGenomeManager.ts: 717 lines; max nesting 3 (line 191); nested ternaries 0
+   OVER40 119: 77 lines initialize
+   OVER40 218: 91 lines archiveFailure
+   OVER40 313: 43 lines classifyFailureMode
+   OVER40 360: 46 lines generateNegativeConstraint
+src/qorelogic/shadow/SchemaVersionManager.ts: 567 lines; max nesting 2 (line 315); nested ternaries 0
+src/sentinel/engines/VerdictEngine.ts: 403 lines; max nesting 3 (line 252); nested ternaries 1
+   OVER40 46: 77 lines generateVerdict
+   OVER40 160: 50 lines determineDecision
+   OVER40 276: 126 lines executeActions
+src/test/qorelogic/ShadowGenomeManager.test.ts: 362 lines; max nesting 2 (line 69); nested ternaries 0
+   OVER40 57: 118 lines 'ShadowGenomeManager (FX329, FX405)'
+   OVER40 176: 42 lines 'init order (B200)'
+   OVER40 219: 143 lines 'forward-written schema (FailSafe#414)'
+src/test/qorelogic/SchemaVersionManager.test.ts: 202 lines; max nesting 1 (line 163); nested ternaries 0
+   OVER40 18: 184 lines 'SchemaVersionManager (FX331)'
+src/qorelogic/shadow/ShadowGenomeMigration130.ts: 108 lines; max nesting 2 (line 73); nested ternaries 0
+src/qorelogic/shadow/ledgerReference.ts: 42 lines; max nesting 1 (line 31); nested ternaries 0
+src/test/qorelogic/ShadowGenomeLedgerRef.test.ts: 147 lines; max nesting 1 (line 56); nested ternaries 0
+   OVER40 39: 100 lines 'ShadowGenome ledger reference (FailSafe#502 unit B)'
+src/test/qorelogic/ShadowGenomeMigration130.test.ts: 238 lines; max nesting 2 (line 69); nested ternaries 0
+   OVER40 95: 143 lines 'ShadowGenome migration 1.3.0 (FailSafe#502 unit B)'
+src/test/qorelogic/ShadowGenomeVerdictPath.test.ts: 91 lines; max nesting 1 (line 54); nested ternaries 0
+   OVER40 33: 58 lines 'ShadowGenome Sentinel verdict path (FailSafe#502 unit B)'

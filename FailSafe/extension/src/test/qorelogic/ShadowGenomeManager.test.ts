@@ -50,20 +50,6 @@ async function newManager(tmp: string, registry: ShadowGenomeManager[]): Promise
   const mgr = new ShadowGenomeManager(cfg, ledger);
   (mgr as unknown as { enableSecurityHardening: boolean }).enableSecurityHardening = false;
   await mgr.initialize();
-  // Create the soa_ledger stub the FK in shadow_genome references; without it
-  // archiveFailure prepares fail with "no such table: main.soa_ledger".
-  const innerDb = (mgr as unknown as { db?: import('better-sqlite3').Database }).db;
-  if (innerDb) {
-    innerDb.exec(`CREATE TABLE IF NOT EXISTS soa_ledger (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      event_type TEXT NOT NULL,
-      agent_did TEXT NOT NULL,
-      entry_hash TEXT NOT NULL UNIQUE,
-      prev_hash TEXT NOT NULL,
-      signature TEXT NOT NULL,
-      timestamp TEXT NOT NULL DEFAULT (datetime('now'))
-    )`);
-  }
   registry.push(mgr);
   return mgr;
 }
