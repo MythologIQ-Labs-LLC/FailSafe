@@ -1,6 +1,8 @@
 import { describe, it } from "mocha";
 import { strict as assert } from "assert";
 import * as fs from "fs";
+import nodeFs from "fs";
+import * as path from "path";
 import { CommitGuard, startCommitGuard } from "../../governance/CommitGuard";
 import { releasedHook, useHookRepo } from "./commitHookFixture";
 
@@ -37,7 +39,27 @@ describe("CommitGuard: repairing a hook from an earlier release", function () {
     assert.equal(fs.statSync(t.hook).mode & 0o111, 0);
   });
 
-  it("leaves an edited FailSafe t.hook, another hook and an empty hooks folder alone", async () => {
+  it("repairs a released script that another tool wrapped and keeps under its own name", async () => {
+    const port = await t.closedPort();
+    t.original(3);
+    fs.renameSync(t.hook, backup());
+    fs.writeFileSync(t.hook, releasedHook(port, backup()), { mode: 0o755 });
+    t.wrap("tool", ".old");
+    assert.equal((await t.commit()).code, 0, "the released script skips the original");
+    assert.equal(await new CommitGuard(t.repo, 7777).repairInstalledHook(), true);
+    assert.notEqual((await t.commit()).code, 0);
+    assert.deepEqual(t.runs(), ["tool", "original"]);
+  });
+
+  it("does not replace a hook that somebody else changes during the repair", async () => {
+    fs.writeFileSync(t.hook, releasedHook(9412, null).replace("9412", ""), { mode: 0o755 });
+    const other = "#!/bin/sh\nnpm test\n";
+    const guard = new CommitGuard(t.repo, () => { fs.writeFileSync(t.hook, other); return 7777; });
+    assert.equal(await guard.repairInstalledHook(), false);
+    assert.equal(fs.readFileSync(t.hook, "utf8"), other);
+  });
+
+  it("leaves an edited FailSafe hook, another hook and an empty hooks folder alone", async () => {
     const guard = new CommitGuard(t.repo, 7777);
     assert.equal(await guard.repairInstalledHook(), false);
     assert.equal(fs.existsSync(t.hook), false, "never installs a hook nobody asked for");
@@ -78,7 +100,7 @@ describe("CommitGuard: installing again and removing", function () {
     await guard.install();
     assert.equal((await t.commit()).code, 0);
     assert.deepEqual(t.runs(), ["second"]);
-    assert.match(fs.readFileSync(`${t.hook}.failsafe-original.1`, "utf8"), /echo first/);
+    assert.match(fs.readFileSync(`${t.hook}.failsafe-original`, "utf8"), /echo first/);
   });
 
   it("removing never overwrites a hook that replaced FailSafe's", async () => {
@@ -104,6 +126,22 @@ describe("CommitGuard: failure and startup", function () {
     await assert.rejects(full.install());
     assert.match(fs.readFileSync(t.hook, "utf8"), /echo original/);
     assert.equal(fs.existsSync(`${t.hook}.failsafe-original`), false);
+  });
+
+  it("puts the original hook back when FailSafe's cannot be put in its place", async () => {
+    t.original(3);
+    const real = nodeFs.renameSync;
+    nodeFs.renameSync = (from, to) => {
+      if (String(from).endsWith(".tmp")) throw new Error("rename refused");
+      real(from, to);
+    };
+    try {
+      await assert.rejects(new CommitGuard(t.repo, 7777).install(), /rename refused/);
+    } finally {
+      nodeFs.renameSync = real;
+    }
+    assert.match(fs.readFileSync(t.hook, "utf8"), /echo original/);
+    assert.deepEqual(fs.readdirSync(path.dirname(t.hook)).filter((f) => f.includes("failsafe")), []);
   });
 
   it("starting the guard repairs the installed hook", () => {
