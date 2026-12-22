@@ -1,35 +1,34 @@
 {
   "phase": "plan",
   "session_id": "2026-12-22T0245-195c06",
-  "ts": "2026-12-22T02:45:25Z",
+  "ts": "2026-12-22T02:57:29Z",
   "plan_path": ".failsafe/governance/plans/plan-695-ws-8-23-2-lockfile.md",
   "phases": [
-    "Admit and lock ws 8.23.2",
+    "Lock ws 8.23.4",
     "Qualification",
     "Records"
   ],
   "open_questions": [
-    "Q1 8.23.2 is not the newest fix (disclosed, see plan)",
-    "Q2 which cooling rule governs (disclosed, see plan)",
-    "Q3 npm audit may move before seal (disclosed, see plan)",
-    "Q4 extension-host tests (disclosed, see plan)",
-    "Q5 second-lander re-merge (disclosed, see plan)"
+    "Q1 minimatch 11.0.10 has newer maintainer advisories (disclosed, see plan)",
+    "Q2 npm audit or a new advisory may move before seal (disclosed, see plan)",
+    "Q3 extension-host tests (disclosed, see plan)",
+    "Q4 second-lander re-merge (disclosed, see plan)"
   ],
   "doc_tier": "minimal",
   "terms": [],
   "change_class": "governance",
-  "originating_remediation": "Dependabot alert #197 (GHSA-37g9-w4hg-h9qr, high) on node_modules/ws 8.21.0; lock ws 8.23.2 alongside minimatch 11.0.10 (owner authorization 9 section 1; program #695)",
+  "originating_remediation": "Dependabot alert #197 (GHSA-37g9-w4hg-h9qr, high) on node_modules/ws 8.21.0 and ws maintainer advisories GHSA-rx28, GHSA-w7p6, GHSA-8862, GHSA-25qv; lock ws 8.23.4 alongside minimatch 11.0.10 (owner authorizations 9 and 10; program #695)",
   "boundaries": {
     "limitations": [
       "the change moves the one locked ws copy, which esbuild inlines into `dist/extension/main.js`, so it changes shipped JavaScript (LD6)",
-      "ws 8.23.2 clears GHSA-37g9 and the maintainer advisories GHSA-rx28 and GHSA-w7p6 but stays inside the maintainer advisories GHSA-8862 and GHSA-25qv, fixed only in 8.23.4 (Q1)",
-      "the admission is time-gated by the 14-day cooling rule (LD4)",
+      "ws 8.23.4 is admitted 3 days after publication under the owner's one-time exception to the seven-day rule (LD4)",
+      "the exposure reasoning for the Console server is from source, not measured (LD7)",
       "local qualification runs on system Node v24.19.0 / npm 11.17.0 while CI runs Node 22 (#592)",
       "packaging is checked for the host target win32-x64 only"
     ],
     "non_goals": [
-      "ws 8.23.3 or 8.23.4 (Q1)",
-      "minimatch, already sealed at #1157",
+      "ws versions other than 8.23.4",
+      "minimatch, already sealed at #1157 (its maintainer advisories are reported as Q1, not changed here)",
       "@vscode/vsce 4.1.1 (#750)",
       "the Node 22 `.nvmrc` change (#592)",
       "#502 package-target binding",
@@ -41,7 +40,7 @@
       "any change to `FailSafe/extension/package.json`, including `overrides`",
       "any source, test or script change under `FailSafe/`",
       "any change under `.github/workflows/`",
-      "authoring a `Dependency admission override` line (owner-only, Q2)",
+      "any dependency-admission exception other than ws@8.23.4",
       "rebase, force-push or history rewrite",
       "push, PR or merge",
       "edits to the frozen qor-logic 0.176.1 runtime or other worktrees"
@@ -57,6 +56,7 @@
     "`node --test src/test/scripts/dependencyFloor.test.cjs` - dependency floors",
     "`npm run test:node` - node --test suites",
     "`npx mocha --exit --ui tdd --timeout 15000 --require src/test/testHomeGuard.cjs out/test/roadmap/WebSocketManager.test.js out/test/roadmap/WebSocketOriginPolicy.test.js out/test/extension/lifecycle-console-server.test.js out/test/roadmap/connection.test.js out/test/roadmap/install-skills-modal-origin.test.js out/test/scripts/serveConsoleServerUI.test.js` - Console/WebSocket suites against the installed ws",
+    "`npm test` - extension-host suites, when the VS Code update mutex clears",
     "`npm audit --omit=dev --json` - production advisories (must report 0)",
     "`npm audit --json` - full advisory records, before and after",
     "`node scripts/bundle.cjs` - reference bundle for the section diff",
@@ -65,15 +65,16 @@
     "`node ../../.failsafe/governance/evidence/minimatch-11.0.10/lock-tools/lockdiff.cjs <head-lock> package-lock.json` - entry-level lock diff",
     "`git diff --stat origin/main HEAD` - branch diff from main"
   ],
-  "iteration": 1,
-  "source_revision": "eec938efe1bbd941adaa8e06f3b73673b48dec2f",
-  "plan_sha256": "8c123ec0cf642ab710405eec2b234806924e6bfcc0875727a8247b18192d7d79",
+  "iteration": 2,
+  "source_revision": "8f914d9add3fb814d3d5afe066e93dc4a2d7a631",
+  "plan_sha256": "4a95777c426091c2cb1c02be4f757ab44ecc4b081cb1d87a3e63a58f9411f49e",
+  "supersedes_plan_sha256": "8c123ec0cf642ab710405eec2b234806924e6bfcc0875727a8247b18192d7d79",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-22T02:45:25Z"
+    "ts": "2026-12-22T02:57:29Z"
   }
 }
