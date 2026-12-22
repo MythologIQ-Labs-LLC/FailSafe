@@ -1,157 +1,92 @@
-# AUDIT REPORT - plan-502-shadow-genome-ledger-ref, iteration 2
+# AUDIT REPORT - plan-502-shadow-genome-ledger-ref, iteration 3
 
 **Date**: 2026-12-22
 **Phase**: GATE (native /qor-audit, frozen qor-logic 0.176.1)
-**Target**: `.failsafe/governance/plans/plan-502-shadow-genome-ledger-ref.md` (iteration 2, sha256 `387ae223e247fc49da110f81bee24ec4291f8f9b7213d7b9127d33106aafa85e`, verified)
-**Branch / head**: `fix/502-shadow-genome-ledger-ref` at `a7060995` (worktree `failsafe-502-sg`), base protected main `9c70ad92`; main now `0b33a832` (verified: `git diff --stat 9c70ad92 0b33a832` touches only `FailSafe/extension/package.json` and `package-lock.json`)
+**Target**: `.failsafe/governance/plans/plan-502-shadow-genome-ledger-ref.md` (iteration 3, sha256 `88239e1b3d7a2373599469748754753a9a3738ea10ca1eba5166b6d5ed080271`, verified)
+**Branch / head**: `fix/502-shadow-genome-ledger-ref` at `b379bdd6` (worktree `failsafe-502-sg`), base protected main `9c70ad92`
 **Session**: `2026-12-22T0013-6a76de`
 **Risk Grade**: L2
-**Reviewer**: independent fresh-context AI Judge (Option B; `audit_risk_score` reports `option_b_required: true`, flag high-citation-surface). It wrote none of the research, plans, red test or probes, and did not audit iteration 1. No human reviewed this audit.
+**Reviewer**: independent fresh-context AI Judge (Option B; `audit_risk_score` reports `option_b_required: true`, flag high-citation-surface). It wrote none of the research, plans, red test or probes, and did not audit iterations 1 or 2. No human reviewed this audit.
 
-## Verdict: VETO
+## Verdict: PASS
 
-Findings categories: `specification-drift`, `coverage-gap`.
-
-Iteration 2 closes V1, V2 and V3 of #1154. The Judge's own probes confirm each remedy. One ground remains, and it is in the evidence that #1154 asked for. LD8 claims to enumerate every archive path reachable from the activated extension. It leaves out the manual-audit route, which is the most reachable archive path in the product. The plan's conclusion still holds, but the locked evidence is false as written. The fix is plan text only. No design, test or code change is needed.
+Iteration 3 closes the one ground (G1) and the advisory (A1) of VETO #1156. The Judge ran its own repository-wide enumeration at `9c70ad92` and found no route into `archiveFailure` beyond those LD8 now lists. No route reachable from the host carries a persona-valid DID. The Judge also drove the `MANUAL_AUDIT` event through the real `VerdictArbiter` heuristic stack, not only through `VerdictEngine`. The iteration-2 design probe still reproduces. Only the plan text changed between iterations 2 and 3 (`diff`: boundaries, iteration history, R7, Q2, Q6, LD8 and Feature Inventory Touches). The design, tests, Razor bounds and Definition of Done are unchanged, and the prior Judges' closures of #1154 V1-V3 and N1-N3 still hold. No VETO ground survives.
 
 ## Step 0 and preflight
 
 | Check | Result |
 |---|---|
-| `qor-logic governance-health --profile skill-entry` | 8/8 OK |
+| Step 0 prior artifact (`check_prior_artifact`) | found, valid |
 | Step 0.3 `plan_iteration_status_lint` | rc 0 (audit-ready) |
+| Step 0.4 unchanged-plan short-circuit | `should_skip: false` (hash differs from #1156 target `387ae223...`) |
+| Step 0.5 cycle-count escalation (`check`, `check_session_total`) | None, None |
+| `qor-logic governance-health --profile skill-entry` | 8/8 OK |
 | `plan_test_lint`, `plan_enumeration_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`, `plan_feature_tdd_lint`, `delivery_branch_lint`, `plan_text_consistency_lint --check` | rc 0, no findings |
-| `plan_grep_lint` | 34 citations truth-checked, 0 warnings |
-| `ci_coverage_lint` | 1 WARN: `oss-sast.yml::semgrep` pip install. Pre-existing, and unrelated to this plan. |
+| `plan_grep_lint` | 53 citations truth-checked, 0 warnings |
+| `ci_coverage_lint` | 1 WARN: `oss-sast.yml::semgrep` pip install. Pre-existing and unrelated. |
 | `gate_schema_freeze_lint --session 2026-12-22T0013-6a76de` | 0 unjustified new schemas |
-| `sg_closure_lint` | Tool error, as at #1154: `FileNotFoundError qor\references\doctrine-shadow-genome-countermeasures.md`, a cwd-relative path in the frozen runtime. This step is WARN-only. |
+| `plan_live_progress_lint` | 43 repository-wide findings in progress-bar UI files. None is in a file this plan touches. WARN-only. |
+| `publication_boundary_lint` | 733 repository-wide findings. The issue-502 hits are the `FailSafe#502`/`FailSafe#367` issue-shape pattern in earlier evidence files. WARN-only. |
+| `sg_closure_lint` | Tool error, as at #1154 and #1156: `FileNotFoundError qor\references\doctrine-shadow-genome-countermeasures.md`, a cwd-relative path in the frozen runtime. WARN-only. |
+| Step 0.7 spec-delta | The plan declares no spec delta (`terms: none`). Not applicable. |
 | `audit_risk_score` | `option_b_required: true`. Satisfied by this independent review. |
-| Owner authorization 7 | `OWNER-OVERRIDE-AUTHORIZATION-7.md` sha256 `41705dbd...6ea93819` verified. Its verbatim text matches the owner message relayed to this Judge. |
-| Merkle | The tail chain hash computed by the frozen `_tail_chain_hash` equals `a48d8b72...95346` (#1155). |
+| Owner authorization 7 | `OWNER-OVERRIDE-AUTHORIZATION-7.md` sha256 `41705dbd99c38ff5dde0ffb712b613d2bf91601b9f444a9a311a264f6ea93819`, verified |
+| Merkle | The frozen `_tail_chain_hash` gives `de3fc2bd...0a99c1f8` (#1157), as briefed. The Judge recomputed `chain_hash(content, previous)` for #1146-#1157: every entry links and seals. `qor-logic verify-ledger` reports historical breaks at #340/#382 and the gaps 158 and 298 on main `0b33a832` as well, so they are pre-existing and outside the post-anchor band that governance-health checks. |
 
-The Judge also checked every `git show 9c70ad92:<file> | grep -n` citation in the plan with its own script: 34 of 34 hold. Two citations use `^` anchors (`^];` -> 239, `^            transaction();` -> 353), and those were checked by reading the file.
+## Reproduction (spot check)
 
-## Reproduction
+- `npx tsc -p ./` gives rc 0. The worktree has no `FailSafe/` change against `9c70ad92`.
+- The uncommitted `ShadowGenomeLedgerRef.test.ts` is byte-identical (`cmp`) to `red-ShadowGenomeLedgerRef.test.ts.txt` (sha256 `bb30195f...44ac7a1`).
+- `npx mocha --ui tdd out/test/qorelogic/ShadowGenomeLedgerRef.test.js` gives 1 passing and 3 failing. Each failure is `SqliteError: no such table: main.soa_ledger` from `ShadowGenomeManager.archiveFailure`. **Defect reproduced.**
+- The iteration-2 design probe (`iter2/design-probe.cjs`), re-run: P1-P4, P6 and P7 match the recorded output exactly. P5 gave 15/15 clean rounds this time, against 8/15 recorded; it is stochastic and pre-existing (#1156). Output: `iter3/judge/design-probe.rerun.txt`.
 
-`npx tsc -p ./` gives rc 0. The uncommitted `ShadowGenomeLedgerRef.test.ts` is byte-identical (`cmp`) to `red-ShadowGenomeLedgerRef.test.ts.txt`. `npx mocha --ui tdd out/test/qorelogic/ShadowGenomeLedgerRef.test.js` gives 1 passing and 3 failing. Each failure is `SqliteError: no such table: main.soa_ledger`. **Defect reproduced.**
+## G1 (closed): independent enumeration
 
-## Probes
+The Judge ran `git grep -n -F <p> 9c70ad92 -- FailSafe/extension/src ':!FailSafe/extension/src/test'` for `processSingleEvent`, `archiveFailure`, `archiveFailedVerdict`, `auditFile`, `evaluateEvent`, `generateVerdict`, `validateClaim`, `executeActions`, `queueEvent`, `.enqueue(`, `new VerdictEngine`, `new VerdictArbiter`, `new SentinelDaemon`, `new ShadowGenomeManager`, `INSERT INTO shadow_genome`, `shadow_genome`, `MANUAL_AUDIT` and `AGENT_CLAIM`. It also checked every `shadowGenomeManager.` member call and every MCP tool registration. Results:
 
-The Judge's probes live in `.failsafe/governance/evidence/issue-502/shadow/iter2/judge/`. They run against the compiled baseline with no source change. `design.cjs` carries its own **hand-written** 1.3.0 DDL, typed from the plan's LD2 text rather than derived from `sqlite_master`. It also carries its own copy of the planned `applyMigration`.
+- **Writers.** `INSERT INTO shadow_genome` appears once, in `archiveFailure` (ShadowGenomeManager.ts:265). `archiveFailure` has two callers: `VerdictEngine.ts:347` and `QorLogicManager.ts:192`. The second sits in `archiveFailedVerdict`, which has no non-test caller. Each of `VerdictEngine`, `VerdictArbiter`, `SentinelDaemon` and `ShadowGenomeManager` is constructed once, in bootstrap (`bootstrapSentinel.ts:47,55,69`; `bootstrapQorLogic.ts:78`).
+- **Event sources.** `processSingleEvent` is private and has exactly two callers: `auditFile` (SentinelDaemon.ts:123) and `processEvents` (191). The queue is filled only by `queueEvent` (176), from chokidar (157-159). Both build `payload: { path }` only, with no `agentDid`. `AGENT_CLAIM` is built only inside `VerdictArbiter.validateClaim` (202). `SentinelDaemon.validateClaim` (130) has no caller.
+- **auditFile callers.** `commands.ts:290` (the `failsafe.auditFile` command, registered at 275), `FailSafeChatParticipant.ts:118`, `FailSafeServer.ts:73` (MCP `sentinel_audit_file`, which passes only the path), `GenesisManager.ts:206`/`207` (reached through `GenesisIntentRouter.ts:22`) and `CheckpointReconciler.ts:118`. The webview and view routes all run the `failsafe.auditFile` command: DashboardTemplate.ts:95 to DashboardPanel.ts:93, SentinelTemplate.ts:133 to SentinelViewProvider.ts:55, PlanningHubTemplate.ts:226 to PlanningHubPanel.ts:130, and LivingGraphProvider.ts:64. The stub daemon `auditFile` (bootstrapSentinel.ts:109) returns a fixed object. This matches LD8 exactly.
+- **Other MCP tools.** `ledger_log_decision` appends to the ledger and `qorelogic_status` reads. Neither touches the Shadow Genome.
+- **Other routes.** The roadmap and Console routes (`ConsoleRouteRegistrar.ts:285-287`, `GenomeRoute.ts:8-15`) and `ComplianceExporter.ts:111-112` only read. `ShadowGenomePanel.ts:92` calls `updateRemediationStatus`, an UPDATE and not an archive. `teardownResources.ts:37` closes the manager.
+- **Outside src.** The only other reference to `shadow_genome.db` in the repository (excluding governance records) is `tools/release-verification/lib/dbcheck.cjs`. It opens a read-only copy and runs `PRAGMA integrity_check` plus table counts. It checks neither foreign keys nor the schema version, so the change does not affect it.
+- **DID policy.** `VerdictEngine.ts:85-88` uses `payload.agentDid` only when it is a string, and otherwise uses `did:myth:system:watcher`. `extractPersonaFromDID` (ShadowGenomeManager.ts:669-671) accepts only `did:myth:(scrivener|sentinel|judge|overseer):[a-f0-9]+`. `enableSecurityHardening` is a private field that defaults to `true` (line 101), and no non-test source writes it. The refusal is thrown at line 235, before the insert is prepared.
 
-- **Plan's design probe re-run** (`design-probe.rerun.txt`): P1-P4, P6 and P7 match the recorded output. P5 gave 11 clean rounds and 4 SQLITE_BUSY rounds at `journal_mode`. That is the same failure class as recorded, at a different stochastic count.
-- **D1, new down** (`design.out.txt`):
-  - Setup: 1.2.0 file, every column populated, mixed NULL and non-NULL `ledger_ref`, a sequence gap.
-  - Up: `foreign_key_list` empty; rows, `seq`, `table_xinfo` and index columns all equal; `PRAGMA foreign_keys` still 1; insert with `ledger_ref` 99999 succeeds.
-  - Down, with foreign keys on: `ok`. Tip 1.2.0, no FK; rows, `seq`, `table_xinfo` and indexes equal to the 1.2.0 fixture.
-  - The **real baseline `ShadowGenomeManager`** opens the rolled-back file as `available` and `archiveFailure` writes id 8.
-  - The hand-written DDL gives a `table_xinfo` identical to a real 1.2.0 install, so LD2's constant is achievable as specified.
-- **D2, `transaction.immediate()` with the in-transaction skip**:
-  - A stale list on connection B, applied after A migrated: 4/4 `success`, one `schema_version` row each, no FK. The contrast with baseline semantics gives UNIQUE and duplicate-column failures.
-  - Run inside an outer transaction, where better-sqlite3 uses a savepoint and the `immediate` mode does not apply: correct.
-  - A real failure (a pre-existing `shadow_genome_rebuild` table) is still reported as `success: false`. The file keeps its FK at tip 1.2.0, so the skip does not mask real failures.
-- **D3, two processes running the planned init sequence on one file**, with 1.3.0 in the registry:
-  - Existing 1.2.0 file: 40/40 succeed in 20 rounds.
-  - Brand-new file, three runs:
-    - 36/40 succeed, 4 throw at the `journal_mode` step;
-    - 65/80 succeed, 15 throw there (`design-newonly.out.txt`; its label says 20 rounds, but 40 rounds ran);
-    - an earlier run gave 40/40.
-  - Every failure is `SQLITE_BUSY` at `PRAGMA journal_mode = WAL`. None occurs in a migration, and every file ends at 1.3.0 with no FK.
-- **Baseline comparison** (`race-baseline.out.txt`): the **real baseline** `ShadowGenomeManager.initialize()` in two processes on a brand-new directory gives 28/40 available and 12 `initialization-error` (11 `database is locked`, 1 `disk I/O error`). The brand-new-file race therefore exists today at a comparable or higher rate. The plan does not introduce it.
-- **Sequence edge case** (`emptyseq.out.txt`): a table emptied after inserts still yields `changes === 1` for the N3 `UPDATE sqlite_sequence`. An `INSERT ... SELECT` of zero rows creates the rebuild table's sequence row, so N3 does not turn an emptied table into a migration failure.
+**Enumeration result:** no route reachable from the host carries a persona-valid DID into `archiveFailure`. LD8 is complete and accurate as written.
 
-## Grounds
+**Probes:**
 
-### G1 (specification-drift, coverage-gap): LD8's enumeration of reachable archive paths omits the manual-audit route
+- **P8, re-run** (`iter3/judge/manual-audit-did-probe.rerun.txt`): hardening default `true`; ESCALATE with `did:myth:system:watcher`; `SHADOW_ARCHIVE` failed "Persona validation failed: Invalid DID format: did:myth:system:watcher"; 0 rows. Identical to the recorded output.
+- **J1, Judge probe** (`iter3/judge/manual-audit-arbiter-probe.cjs`, output `.out.txt`): P8 calls `VerdictEngine.generateVerdict` directly. J1 goes further. It builds the event exactly as `auditFile` does and runs it through the real `VerdictArbiter.evaluateEvent`, with the real HeuristicEngine, PolicyEngine, PatternLoader, ExistenceEngine and VerdictEngine, into the real `ShadowGenomeManager`. Only trust and the ledger are stubbed, as in `arbiterHarness.ts`. A file with a hard-coded credential gives ESCALATE, `did:myth:system:watcher`, and `SHADOW_ARCHIVE` failed on the persona check. Two other files give PASS, with no archive. 0 rows.
 
-LD8 and the iteration history say that LD8 "enumerates every archive path reachable from the activated extension". LD8 states that `VerdictArbiter.evaluateEvent` is reached only through `SentinelDaemon.processSingleEvent`, "whose queue is filled only by the private `queueEvent` from chokidar". That is incomplete:
+## A1 (closed) and the plan-gate.py change
 
-- `git show 9c70ad92:FailSafe/extension/src/sentinel/SentinelDaemon.ts | sed -n 121,128p`: `async auditFile(filePath)` calls `this.processSingleEvent({... source: 'manual', type: 'MANUAL_AUDIT', payload: { path: filePath } })`. It does not use the queue.
-- `git grep -n "auditFile(" 9c70ad92 -- FailSafe/extension/src ':!FailSafe/extension/src/test'` finds these non-test callers:
-  - `extension/commands.ts:290` (the Audit Current File command);
-  - `genesis/chat/FailSafeChatParticipant.ts:118`;
-  - `mcp/FailSafeServer.ts:73` (an MCP tool that external agents can invoke);
-  - `genesis/GenesisManager.ts:206`;
-  - `governance/CheckpointReconciler.ts:118`.
+Feature Inventory Touches now has four rows. The fourth maps `shadow-genome-activation.extensionHost.test.ts` to FX331. FX329, FX331 and FX405 exist in `docs/FEATURE_INDEX.md` (lines 438, 440, 559) and cover the Shadow Genome manager, schema versioning and recording. In `plan-gate.py` the assertion changed from `len(fit) == 3` to `len(fit) == 4`. That change is legitimate. `touches()` parses the `- FXnnn (NEW|MODIFIED): ...` bullets, and the plan now has exactly four. The assertion guards against a regex miss, and it was updated to the plan's true count, not loosened. `plan-iter3.json` (byte-identical to `plan.json`) records four touches and plan sha `88239e1b...`. Its ai_provenance is `plan / claude`, with `human_oversight: absent`.
 
-  The Dashboard and Sentinel webview templates also post an `auditFile` message (`DashboardTemplate.ts:95`, `SentinelTemplate.ts:133`).
+## Whole-plan re-check (no new ground)
 
-These are the most reachable archive paths in production. A manual audit of a file that fails heuristics produces a non-PASS verdict, which `VerdictEngine.executeActions` sends to `archiveFailure`. The plan names none of them, and none of LD8's three grep patterns (`validateClaim(`, `archiveFailedVerdict(`, `evaluateEvent(`) can find them. The method traced callers of `evaluateEvent` but not callers of `processSingleEvent`.
+- **Unchanged design.** LD1-LD7, the three phases, the Definition of Done and the CI commands are byte-identical in substance to iteration 2. The #1154 closures confirmed by the #1156 Judge still hold, and the design probe re-run reproduces them.
+- **New LD8 citations.** Every new LD8 citation was checked against the Judge's own grep output: SentinelDaemon 121, 123, 125, 179, 191 and 201; VerdictEngine 85 and 88; ShadowGenomeManager 233 and 235; commands 275 and 290; chat 118; MCP 73; Genesis 206 and 207; intent router 22; reconciler 118; the webview pairs; LivingGraph 64; stub 109; validateClaim 120, 130 and 193; generateVerdict 144, 179 and 199; executeActions 119 and 276; ShadowGenomePanel 92. All hold.
+- **Owner requirements.** Each is met by a specific part of the plan:
+  - FK enforcement stays on, and the plan's exclusions forbid `PRAGMA foreign_keys`, `ATTACH` and any `soa_ledger` stub.
+  - Ledger references are validated explicitly against the real ledger (LD3), and every refusal is loud.
+  - Records, ids, indexes, audit fields and the sequence are preserved and tested.
+  - Rollback and repeated initialization are tested.
+  - A real write, close, reopen and read is tested.
+  - The stub-table dependency is removed (LD5).
+  - Production activation is tested in the bundled extension host.
+  - LD7 requires zero growth in over-limit files and functions.
+- **Main drift (observation, no ground).** The local `origin/main` ref is now `d06c666b`. PR #751 (cross-spawn) and PR #752 (serialize-javascript) landed after `0b33a832` and changed only `FailSafe/extension/package-lock.json`, so no file the plan cites or touches differs. Q1 and the baseline line already say the branch takes main and runs `npm ci` again at implement time. The implement record should name the main commit it actually merged.
 
-The plan's conclusion survives. The `MANUAL_AUDIT` payload carries only `{ path }`, so `VerdictEngine` assigns `did:myth:system:watcher` (VerdictEngine.ts:85-88), and `extractPersonaFromDID` refuses it (ShadowGenomeManager.ts:669-671) before any insert. No reachable path carries a persona-valid DID, and the three-way activation proof remains justified. But #1154 required this enumeration as recorded evidence. A Locked Decision that claims completeness and is wrong would be sealed as the specification. The omitted paths are also exactly the ones that would become live archive paths if the owner later decides Q2 in favour of archiving system verdicts.
+## Advisories (non-binding)
 
-**Required:** amend LD8, and the iteration-history Q2 line, to:
+- **AD1.** `repeated initialization is idempotent` is marked red, and D4 requires all 15 red tests to fail on baseline. As worded ("one `schema_version` row per version, rows and ids unchanged, 0 pending"), it could pass at baseline on a 1.2.0 fixture. The implementer should make it assert the exact version list `1.0.0`-`1.3.0`, with no foreign key after every cycle, so that it is red on behaviour. Otherwise D4 fails at substantiation.
+- **AD2.** In the implement record, run J1 (or an equivalent) on the implementation head, so that the manual-audit route is shown to still archive nothing under hardening once the foreign key is gone.
 
-- enumerate `SentinelDaemon.auditFile` and its non-test callers, with `git show ... | grep -n` citations;
-- state that `auditFile` calls `processSingleEvent` directly with `source: 'manual'`, `type: 'MANUAL_AUDIT'`, `payload: { path }`, and so carries `did:myth:system:watcher`;
-- add `processSingleEvent(` (or `auditFile(`) to the repository-wide grep list.
+## Required Actions
 
-Q2's text should name the manual-audit paths beside the file watcher. No design, test, Razor or Definition of Done change is required.
-
-## Grounds from #1154: closed
-
-- **V1 closed.** `down` rebuilds without the FK and succeeds with foreign keys on (P1, D1). The rolled-back file is opened and written by a real baseline manager (D1). The limitation text is accurate. The FX331 0.0.0 rollback test now asserts `success`, four results and the remaining tables. That is achievable: P3b gives the chain 1.3.0, 1.2.0, 1.1.0, 1.0.0, all `success`. There is no production caller of `rollback(` (git grep, non-test: none).
-- **V2 closed; the producer fix is sound.**
-  - Writing `ledger_ref` NULL in stub mode is a truthful record, not a concealing fallback. In stub mode, `appendEntry` writes nothing and returns a synthetic `id: 0` with `entryHash: 'STUB_DISABLED'`, so no ledger entry exists to reference. The unavailability is reported where it originates: `LedgerManager` logs stub mode, and `isAvailable()` and `getDisabledReason()` expose it. The Shadow Genome row is real.
-  - The owner's exclusion, mapping 0 to NULL *inside `ShadowGenomeManager`*, is respected. The decision is made at the producer, and any 0 that still reaches `archiveFailure` is refused loudly as `invalid`.
-  - The pre-existing LOG text "Logged to ledger entry #0" is disclosed (Q5) and is not made worse.
-  - **ESCALATE `sourceLedgerEntryId` consumers (grep):**
-    - `VerdictRouter.ts:54` forwards it, and the existing Engines test pins that undefined is forwarded.
-    - `L3ApprovalService.ts:122,298` copies it into the `L3_QUEUED` and decision payloads. In stub mode, the `L3_QUEUED` append is itself a stub.
-    - `AuditResolutionProjector.ts:127-129` accepts only `typeof === 'number'`. A 0 would match no entry, because ids start at 1, and undefined yields null, so the projection is the same.
-    - `ArchitectureIndexProposal.ts:422,476` filters on the architecture agent DID first, so it is unaffected.
-    - No UI or webview file reads the field.
-
-    The change is safe for every consumer.
-  - The VerdictEngine test doubles return ids of 1 or more (`arbiterHarness.ts:27`, `VerdictEngine.test.ts:47`, `VerdictArbiter.artifact-hash.test.ts:53`, `Engines.test.ts:256`), so no existing assertion changes.
-- **V3 closed.** P4, D2 and D3 hold, and real failures are still reported (D2). The plan accurately discloses the brand-new-file `SQLITE_BUSY` at `journal_mode` as pre-existing: the real baseline manager shows it at a comparable rate (`race-baseline.out.txt`). It occurs before any migration, is reported as `initialization-error` rather than concealed, and the next initialization succeeds, because the file is then in WAL mode. Fixing it would mean changing journal-mode setup, which is outside the FK defect. "Disclosed, pre-existing" is acceptable here. The Judge recommends an owned follow-up issue.
-- **N1-N3 closed.** N1: FX329, FX331 and FX405 add the new paths. N2: disclosed in the boundaries. N3: the `changes === 1` check is specified, and the emptied-table edge case holds (see Probes).
-
-## Section 4 (zero net growth)
-
-razor736 at 9c70ad92 matches LD7. Note that it prints `wc -l` + 1:
-
-| File | Lines | Functions over 40 | Other |
-|---|---|---|---|
-| ShadowGenomeManager.ts | 724 | `initialize` 87, `archiveFailure` 91, `classifyFailureMode` 43, `generateNegativeConstraint` 46 | |
-| SchemaVersionManager.ts | 566 | none (`applyMigration` 35) | |
-| VerdictEngine.ts | 402 | `executeActions` 126 | 1 nested ternary |
-| ShadowGenomeManager.test.ts | 375 | none (suite wrappers only) | |
-| SchemaVersionManager.test.ts | 197 | none (suite wrapper only) | |
-
-The bounds are achievable and measurable:
-
-- **`initialize`:** baseline lines 154-164 are exactly 11 lines, and they become one line, so -10.
-- **`archiveFailure`:** +1 call and -1 comment (line 239), so net 0.
-- **ShadowGenomeManager.ts:** +2 imports - 10 = 716.
-- **SchemaVersionManager.ts:**
-  - In `applyMigration`, comment lines 337, 339 and 342 and blank line 341 are removed (-4), and 1 comment line and the one-line re-check are added (+2).
-  - The array grows by one element line, and the comma joins the existing `}` line.
-  - One import line is added.
-  - Net 0 for the file, and 33 for the function.
-- **Test file:** the stub block (baseline 53-66, 14 lines) sits in `newManager`, outside every suite wrapper, so 375 becomes 361, within the bound of 362.
-- **VerdictEngine:** line 313 becomes one line. The nested ternary is at lines 325-326, in the trust-outcome expression, and the plan leaves it unchanged. It is therefore pre-existing, not new. The new `if` sits inside a `try`, at depth 2, within the limit.
-- **ESLint:** `.eslintrc.cjs` sets no `max-len`, `curly` or `brace-style` rule, so the one-line forms will lint.
-
-## Other checks (no ground)
-
-- **Citations, Definition of Done and CI Commands:** consistent. D4's "15 of 16 red" matches the 7 + 7 + 2 tests listed. The CI commands cover the change.
-- **Checksum pin:** the checksum is a literal equal to `computeChecksum(SHADOW_GENOME_V1_3_DDL)`, and a test pins it. This is correct against accidental DDL drift, and `verifyMigrationIntegrity` compares stored rows against the literal.
-- **Module cycle:** `ShadowGenomeMigration130.ts` needs only types from `SchemaVersionManager.ts`, which `import type` erases, so there is no runtime cycle.
-- **Test quality:** the tests are functional, not presence checks:
-  - real managers, real files and separate read connections;
-  - Proxy fault injection;
-  - a stale second connection;
-  - a real stub-mode `LedgerManager` (`StubSecrets.throwGet` exists in `ledgerTestKit.ts:21`);
-  - a real `VerdictEngine` with hardening on and a persona-valid `did:myth:scrivener:<hex>`, which passes `security.ts:78-80`.
-- **Activation test:** proves the migrated schema in the bundled host, and runs under the `architecture-index` configuration glob `out/test/extension-arch/**/*.test.js`.
-- **Advisory A1 (with the revision):** Feature Inventory Touches does not map `shadow-genome-activation.extensionHost.test.ts`. Add it beside FX331.
-
-## Required Actions (iteration 3)
-
-1. G1: amend LD8 and the iteration-history and Q2 text to enumerate `SentinelDaemon.auditFile` and its non-test callers, with citations and the DID they carry. Extend the grep list to `processSingleEvent(` or `auditFile(`.
-2. A1: map the activation test in Feature Inventory Touches.
+None. Proceed to /qor-implement.
 
 ## Process note
 
-On owner authorization 7 (`.failsafe/governance/evidence/issue-502/shadow/OWNER-OVERRIDE-AUTHORIZATION-7.md`, sha256 `41705dbd99c38ff5dde0ffb712b613d2bf91601b9f444a9a311a264f6ea93819`), this gate's ai_provenance records `human_oversight: override`. The override covers only the attribution of the gate. No human reviewed this audit. The verdict is the independent AI Judge's own and is not changed by the override.
+On owner authorization 7 (`.failsafe/governance/evidence/issue-502/shadow/OWNER-OVERRIDE-AUTHORIZATION-7.md`, sha256 `41705dbd99c38ff5dde0ffb712b613d2bf91601b9f444a9a311a264f6ea93819`), this gate's ai_provenance records `human_oversight: override`. The override covers only the attribution of this gate. No human reviewed this audit. The PASS is the independent AI Judge's own verdict, reached on technical grounds, and the override did not change it. The override does not authorize implementation, merge or release. Those remain with the owner and the subsequent gates.
