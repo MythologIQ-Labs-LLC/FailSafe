@@ -13,6 +13,15 @@
 
 ---
 
+## 2026-12-23 - #695 glob lane: glob 15.0.7 for the bundled minimatch (IMPLEMENT #1301; branch-local, not sealed or pushed)
+
+- Branch `fix/695-glob-bundled-minimatch`: merge 71690759 of main 0debfad1 (lane ledger #1171-#1174 re-chained as #1297-#1300, Failure Entry #425 as #454; `LEDGER-RECHAIN.md`), then Phase 2 commit 8a235a70 (`npm install glob@15.0.7 --package-lock-only --ignore-scripts --before=2026-12-17T17:47:00Z`; package.json `"glob": "^15.0.7"`; exactly the plan's 8 lock entries: glob 15.0.7, minimatch 11.0.15, nonrecursive-glob-match 1.1.4, nested brace-expansion 5.1.6, path-scurry 4.1.2, minipass dev, nested lru-cache removed).
+- Owner authorization 15: dependency-admission cooling override for glob 15.0.7 only (the `**Dependency admission override**` line is in IMPLEMENT #1301; 30-day re-evaluation applies), after supply-chain due diligence (trusted-publisher SLSA v1 provenance verified, tarball diff limited to the inlined GHSA-5r2g fix, no install scripts, closure advisory-free).
+- The bundle built from head 8a235a70 (`main.js` 8bfd3513) inlines glob 15.0.7, whose minimatch source equals 11.0.14-11.0.16 and which is outside all 33 advisories of the plan's table as of 2026-12-23; G1-G6 and B1-B4 pass (13/13). The released v6.0.13 still ships glob 14.0.6's inlined minimatch 11.0.5 (GHSA-cf2h high, -c859, -hqmv, -49wm). #695 stays open for the dev-only copies and a release.
+- Suites: test:node 1674/1692 (6 verifyVoiceReleaseCandidate Windows-tar failures, pass alone with GNU tar; 12 skipped); npm test 6587 passing, 2 failing (RiskStore T19 (b) #528; #532 deliveryReview timeout). Next: independent /qor-substantiate pinned to main 0debfad1.
+
+---
+
 ## 2026-12-22 - #592 Node 22 toolchain parity after the merge of main 63bbd5cf (SESSION SEAL #1199; branch-local, not pushed)
 
 - Independent AI Judge seal at ledger #1199 (chain d4bb966f, previous #1198 5b10eaf6) on pre-seal head 0ced2263 (merge 99a03710, pinned base main 63bbd5cf); report `.failsafe/governance/evidence/issue-592/SUBSTANTIATE-merge-63bbd5cf.md`, gate `.qor/gates/2026-12-22T0110-5220fd/substantiate-iter2.json` (override, owner authorization 8; no human reviewed it). Supersedes #1197 for this tree.
