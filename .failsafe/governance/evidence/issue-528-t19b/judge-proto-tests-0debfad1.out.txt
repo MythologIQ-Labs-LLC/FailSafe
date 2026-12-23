@@ -1,0 +1,7 @@
+base U1 FAIL: Expected values to be strictly equal: true !== false 
+base U2 PASS
+base U3 FAIL: Expected values to be strictly equal: true !== false 
+base U4 FAIL: opened d1 true !== false 
+base U5 FAIL: Expected values to be strictly equal: false !== true 
+base U6 PASS
+base J1-junction FAIL: junction target created true !== false 

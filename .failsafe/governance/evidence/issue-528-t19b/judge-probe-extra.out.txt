@@ -1,0 +1,17 @@
+platform win32 node v24.19.0
+junction + exclusive open OK
+  lstat sees link: true  outside created: true
+dir symlink + exclusive open OK
+  lstat sees link: true  outside created: true
+file symlink + open wx|FILEMAP OK
+  lstat sees link: true  outside created: true
+file symlink + \\?\ prefix open OK
+  lstat sees link: true  outside created: true
+file symlink + fs.promises open wx (sync-wrapped) ERR SKIPPED_ASYNC
+  lstat sees link: true  outside created: false
+file symlink + renameSync(src, link) OK
+  lstat sees link: true  outside created: false
+file symlink + symlinkSync over it ERR EEXIST
+  lstat sees link: true  outside created: false
+A3 wx inside mkdtemp on planted link OK
+  outside created: true

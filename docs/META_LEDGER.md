@@ -43358,3 +43358,24 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Plan: on Windows the corrupt-copy backup of the risk store never creates a file through a link planted at its name (#528, RiskStore T19 (b)). writeFresh in riskDocument.ts refuses a name where any entry exists (lstat) before its exclusive open; a link planted between the check and the open is an accepted residual on Windows (LD3). The temp file and hard link publish was evaluated and rejected for this site: its temp file is created by the same open. T19 (b) was reproduced failing at 0debfad1 on this host. Sibling sites are out of scope. Not yet audited; no person reviewed this plan.
 
 ---
+
+### Entry #1298: GATE TRIBUNAL - plan-528-t19b-dangling-symlink (iteration 1) VETO
+
+**Timestamp**: 2026-12-23T22:30:13Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T2214-6ed85b`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-528-t19b-dangling-symlink.md` (iteration 1, sha256 50a0cf7856a3706d0d39df31c7193503c6f2d79817af66182c1d5b2f67cf7337, line endings normalized to LF)
+**Report**: `.failsafe/governance/evidence/issue-528-t19b/AUDIT-PLAN-iter1.md` (Content Hash = SHA256, line endings normalized to LF)
+**Gate**: `.qor/gates/2026-12-23T2214-6ed85b/audit-iter1.json` (ai_provenance audit / claude; human_oversight override; findings specification-drift, coverage-gap)
+**Authorization**: owner override authorization 18, `.failsafe/governance/evidence/issue-528-t19b/OWNER-OVERRIDE-AUTHORIZATION-18.md`, sha256 5160f3132ecb80710113f1d08c8c17abe711fd1dd86a4d37d8b2674a48066450
+
+**Content Hash**: `8650fdd7ebe02a96d8e4c5862195329fa155b32bbab83c784ac6bc11ceecf9af`
+**Previous Hash**: `f211062db06aac8a6fb7f35655563a3ef1573a7c8d3f0c1346d10c7e4da0308a`
+**Chain Hash (Merkle seal)**: `acf3d4de1b5d6fa22930338ba0a151cbc6419f1efed43780ed6fcf252740843a`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI Judge that wrote none of the plan; human_oversight override means no human reviewed this gate, and it overrides no technical finding, test, evidence requirement, release control or merge authorization. The design is upheld: lstat before the exclusive open is the best that Node offers on Windows, and temp file plus hard-link publish keeps the same window at the temp name. Probes and all 29 citations reproduce, and a prototype of the one-line fix turns T19 (b) green with the other RiskStore tests passing. Refused on plan text: U5 is declared green at the baseline but fails there as specified, and no test plants a directory junction, which needs no privilege and is followed the same way. The residual is acceptable once its rationale is corrected. Nothing was implemented. Shadow Genome Failure Entry #454.
+
+---

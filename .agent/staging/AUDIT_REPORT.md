@@ -1,102 +1,90 @@
-# AUDIT REPORT: every library found inside the runtime ships its licence text (#463), iteration 3
+# AUDIT REPORT: the corrupt-copy backup never creates a file through a planted link on Windows (#528, RiskStore T19 (b)), iteration 1
 
-**Tribunal Date**: 2026-12-23T19:31Z (UTC)
-**Target**:
-- plan-compiled-in-licences-463.md, sha256 b97a373dc93d9d40291c4ce90be15329d192c8d3c4f599a1c7e7a80d51bdb721
-- full.patch, sha256 be963327a2df312b8ea4589adc0771e045ac8fea9fcf55364bf948bbdb5b1712
-**Baseline**: 652b35454c249b5fea134f7c6fd81d8175de37e6 (main)
+**Tribunal Date**: 2026-12-23 (UTC)
+**Target**: `.failsafe/governance/plans/plan-528-t19b-dangling-symlink.md`, iteration 1, sha256 50a0cf7856a3706d0d39df31c7193503c6f2d79817af66182c1d5b2f67cf7337 (verified)
+**Baseline**: `0debfad1` (main); branch `fix/528-t19b-dangling-symlink` at `f1a1bc5c` (records only)
+**Session**: `2026-12-23T2214-6ed85b`; plan gate `.qor/gates/2026-12-23T2214-6ed85b/plan-iter1.json` (found, valid)
 **Risk Grade**: L2
-**Auditor**: a fresh-context AI subagent that wrote none of the target; no person reviewed it
-**Human oversight**: none on this verdict; the owner decides on publication
+**Auditor**: a fresh-context AI Judge (subagent) that wrote none of the plan, the diagnosis or the probes. Mode: solo with respect to Codex (no codex plugin); this audit is itself the Option B independent review that `audit_risk_score` made mandatory (flag `high-citation-surface`).
+**Human oversight**: `override`, under owner override authorization 18 (`OWNER-OVERRIDE-AUTHORIZATION-18.md` in this folder, sha256 5160f3132ecb80710113f1d08c8c17abe711fd1dd86a4d37d8b2674a48066450; the scratchpad original has the same digest). Override means that no human reviewed this gate. It overrides no technical finding, test, evidence requirement, release control or merge authorization.
 
-## VERDICT: PASS
+## VERDICT: VETO
 
 ## Summary
 
-B1 of iteration 2 is closed. The new text `cpython-source-notices.txt` holds tiny_sha3's MIT licence and twelve
-more notices from CPython's own sources, ships on all eight targets, and equals its sources apart from spaces at
-line ends. A wider search of my own found no other notice with terms that require reproduction in a shipped
-runtime. No code changed. All eight pinned digests reproduce offline. The points left are small and are not
-binding.
+The diagnosis is right and the design is the right one. The Judge re-ran both probes on this host and got the same results. The Judge's own probes found no Node primitive on Windows that creates a regular file without following a link at its name. Every one of the 29 grep citations holds at `0debfad1`. A prototype of LD2 (one line, `if (exists(full)) return false;`) turns T19 (b) green and keeps the other 34 RiskStore tests green.
 
-## Checks run by the Judge (scripts in /tmp/judge/licences-463b-3)
+Two grounds return the plan for a short iteration 2:
 
-| Check | Result |
+1. **specification-drift.** U5 is declared "Green before and after". As specified, with the lstat seam planting the link, it is red at the baseline. At `0debfad1` no lstat runs before the open. The open creates a regular file at draw 1, then the seam's `symlinkSync` hits EEXIST at the post-open lstat. Draw 1 ends up a regular file, not a symlink, so U5's "draw 1 is still a symlink" assertion fails (`false !== true`). The plan's stated test contract therefore misstates the baseline, and the red/green evidence that D4 requires could not match it.
+2. **coverage-gap.** The defect can be exploited without symlink privilege. A directory junction needs no privilege on Windows. An exclusive open at a junction's name follows it and creates the target outside the store, and `lstat` reports the junction as a link. The plan treats symlink privilege as what decides whether the defect can be tested. It names junctions only in LD2's list. It has no test that plants a junction, the one exploit path that works on every Windows host, Developer Mode or not. On a host without symlink privilege the plan's proof would come down to U4, which uses a seam and plants no link.
+
+## Judge's probes (this host: Windows 11, Node v24.19.0, Developer Mode on and unchanged, no elevation)
+
+| Probe | Result |
 |---|---|
-| Both target digests; patch applies to 652b3545 | as given; clean (one harmless "blank line at EOF" warning, from the GCC text) |
-| Difference from iteration 2, file by file | one new file (`cpython-source-notices.txt`); three changed files: `THIRD_PARTY_NOTICES.md` (one table cell, one sentence), `runtime-lock.json` (one pin, one name in each of four lists, eight digests), `docs/FEATURE_INDEX.md` (one row). Both .cjs builder files, both test files, `.gitattributes` and the other 20 texts are byte-identical |
-| Patched builder, network functions blocked, pins and fixture check on, eight targets | the eight pinned digests; validateRuntimeEntries reports no problem; every file equals the author's final-<target> |
-| Texts per target | win32-x64 13, win32-arm64 12, Linux 19 and 19, Alpine 21 and 21, macOS 16 and 16, as the plan says; each equals the repository file |
-| Table in the notices against the lists in the lock, by script | equal for every text, component and target |
-| Six test files that use embeddedRuntimeFixtures.cjs under src/test/scripts | 45 of 45 pass (4, 3, 20, 9, 5, 4), none skipped |
-| Plan's figures | 21 texts, 157594 bytes, 46 and 237 lines: right |
-| Notices word for word | all 13 blocks compared with my own copies from tag v3.11.18: equal apart from spaces at line ends; each is the whole comment or file |
-| `tiny_sha3` in the binaries | in all eight; all eight now ship the Saarinen notice, listed under cpython in the SBOM |
+| `probe-root-cause.cjs` against the worktree's compiled `out/` (writeFresh unpatched, checked) | identical to `probe-root-cause.out.txt`: `O_NOFOLLOW undefined`; raw exclusive open on a dangling link succeeds and creates the target; a live link gives EEXIST; `saveCorruptCopy` returns the third draw and leaves `absent.txt` (size 0) outside |
+| `probe-alternatives.cjs` | identical to `probe-alternatives.out.txt` (all seven rows) |
+| `fs.constants` open flags | `O_RDONLY O_WRONLY O_RDWR O_CREAT O_EXCL UV_FS_O_FILEMAP O_TRUNC O_APPEND`: no no-follow flag |
+| `judge-probe-extra.cjs` (output `judge-probe-extra.out.txt`) | junction at the name, exclusive open: **OK, outside target created**. Directory symlink: same. `O_EXCL` with `UV_FS_O_FILEMAP`: same. `\\?\` long-path prefix: same. `renameSync(src, link)` replaces the link without following it, but it is not exclusive. `symlinkSync` over a link: EEXIST. A3 (`mkdtemp`, then wx inside on a planted link): **outside target created** |
+| T19 at `0debfad1` (`npx mocha ... RiskStore.test.js -g T19`) | (a), (c) and (d) pass; (b) fails `true !== false` at the `absent.txt` assertion, as in `red-T19-baseline-0debfad1.txt` |
+| Whole `RiskStore.test.js` with the compiled riskDocument redirected to a copy carrying LD2's one line | 35 passing, 0 failing (baseline 34 passing, 1 failing). T19 (a) to (d) all pass, which bears out LD6 |
+| `judge-proto-tests.cjs`: U1 to U6 as the plan specifies them, plus J1 (junction at draw 1) | baseline (`judge-proto-tests-0debfad1.out.txt`): U1 red, U2 green, U3 red, U4 red, **U5 red**, U6 green, J1 red. With LD2 (`judge-proto-tests-with-LD2.out.txt`): all green; under U5 the Windows target exists (size 0), the residual of LD3 as stated |
 
-### The search behind B1
+The prototype was run outside the repository (scratch), and no product file in the worktree was changed. That junctions need no privilege is documented Windows behaviour (libuv creates them with `FSCTL_SET_REPARSE_POINT`, not `CreateSymbolicLinkW`). The Judge did not turn Developer Mode off to show it on this host.
 
-I made my own file set from CPython's build files, the author's list, the source names in the build description of
-python-build-standalone, and every `#include` followed to its end. That gave 742 files at tag v3.11.18, about 140
-more than the author's set (115 of them generated argument-parsing headers). I searched it for "copyright", "(c)"
-with a year, "licence", "permission", "all rights", "public domain", and words for borrowed code, and compared
-each line with every shipped text.
+## Design adjudication
 
-- All files the author fetched equal mine.
-- The extra files hold no new notice, with one exception that is not compiled in: `Modules/_ctypes/darwin/
-  dlfcn_simple.c` (Peter O'Gorman, MIT). python-build-standalone names it for macOS, but CPython's build files do
-  not, so the author's search missed it. Its code stands inside `#ifdef CTYPES_DARWIN_DLFCN`, which is set only for
-  a minimum of macOS 10.2 or older. The targets need 10.15 and 11.0. No symbol of it is in either macOS binary. No
-  text is needed.
-- `PC/winsound.c` (Toby Dickenson) and `Modules/_tkinter.c` have notices, but these modules are not shipped.
-  `Modules/addrinfo.h` (WIDE Project) has the terms that license.rst already gives.
-- The rest are files under the PSF's contributor agreement, or public domain.
+- **Design A (LD2: lstat, then exclusive open, fail closed): sound, and the best that Node offers on Windows.** lstat never follows the final component. It reports dangling and live symlinks, junctions, hard links and directories as present. `exists()` turns any error other than ENOENT into UNSAFE_PATH, which the `saveCorruptCopy` loop catches (lines 219 to 223), so a failure means no copy rather than a fail-open. On POSIX, open(2) with `O_CREAT|O_EXCL` already refuses a symlink at the name, so the change has no effect there.
+- **Temp file plus `fs.linkSync` publish (A2, the shared fix the review and the private advisory proposed): not sound as a closing fix for this site on Windows.** The publish step is safe: linkSync gave EEXIST on dangling and live links. The temp file, however, comes from the same exclusive open, which follows a link planted at the temp name (probe row "design B temp open wx on planted temp link": outside target created). So A2 needs LD2's lstat on its temp name and keeps the same check-to-open window, only moved. On top of that it adds a second name to clean up, a crash state with two links, which `findExistingCopy` skips (`nlink !== 1n`, line 161), and a dependency on hard-link support. The advisory's temp+link proposal is sound only if it is restated as "temp+link with an lstat pre-check on the temp name". Even then it closes nothing more than A, and that should go to the #528 sibling review. The plan already says so.
+- **A3 (private `mkdtemp` folder, then create inside): rejected, and slightly worse than the plan says.** The Judge's probe shows the create inside still follows a planted link. The random folder name is on disk before the file open, so a watcher on `.failsafe/risks/` learns it and can plant in the window. Under A and A2 the final or temp name is not on disk until the open creates it.
+- **Other primitives**: `renameSync` does not follow, but it replaces whatever is at the name, so it cannot provide exclusivity. `copyFileSync(COPYFILE_EXCL)`, `writeFileSync('wx')`, `UV_FS_O_FILEMAP` and the `\\?\` prefix all follow. A no-follow create needs `FILE_FLAG_OPEN_REPARSE_POINT` with `CREATE_NEW` through a native addon, which is outside a hotfix lane.
 
-## Findings
+## Residual (LD3)
 
-### Binding
+Acceptable for a hotfix. To win the window, a planter must write the link after the lstat and before the open, at a 48-bit random name that is not on disk before the open, within one of three draws. The post-open fstat/lstat identity check still keeps every byte out, so the worst case is an empty file at a path the planter chose. One sentence of the rationale is inaccurate and must be fixed in iteration 2. "such a process can already create that file itself" does not hold for a planter that can write only inside the workspace and points the link outside it: that is a confused-deputy case. The residual remains acceptable on probability and on what can happen (an empty file, no bytes), not on that sentence.
 
-None.
+## Audit passes
 
-### Non-binding
+| Pass | Result |
+|---|---|
+| Governance health preflight (`governance-health --profile skill-entry`) | all OK |
+| Step 0 prior artifact | plan gate found and valid; no `gate_override` event needed |
+| Step 0.3 readiness lint | exit 0 |
+| Step 0.4 unchanged-plan / 0.5 cycle count | first audit of this plan; no prior VETO |
+| Step 0.6 lints | `plan_test_lint`, `plan_text_consistency_lint`, `plan_feature_tdd_lint`: clean. `plan_grep_lint`: 28 citations truth-checked, none failed. `ci_coverage_lint`: one WARN (oss-sast semgrep install), outside this lane's scope. `workspace_fragility_check`: WARN (80 active branches, 3 dirty gate artifacts, pre-anchor ledger chain residuals that governance-health already discloses). WARN-only, see the ruling below |
+| Prompt injection (`prompt_injection_canaries`) | exit 0; four WARN hits are `<script` inside code spans of older META_LEDGER entries, not in the plan |
+| Version applicability | `change_class: hotfix`; no version change planned |
+| Security L3 / OWASP | no auth, secrets or deserialization. A04: fail-closed is confirmed (UNSAFE_PATH caught, no copy). No violation |
+| Ghost UI / Live progress | not applicable (no UI) |
+| Section 4 Razor | `riskDocument.ts` is 249 lines at `0debfad1` (`grep -c ''`; 8381 bytes, LF in the index). One added line makes 250, which is inside the limit of 250 physical lines (ARCHITECTURE_PLAN line 107: "enforce 250 physical lines"; repository usage "keep both files <=250L"). `writeFresh` goes from 25 to 26 lines (limit 40); nesting is unchanged; no nested ternary. The docstring rewrite stays one line. OK, with no margin left |
+| Self-application (`originating_remediation` set) | the plan introduces no discipline beyond the fix; nothing to apply |
+| Test functionality | U1 to U6 all call `saveCorruptCopy` and assert its return value, bytes, link state and outside targets: functional, none presence-only. **Baseline claim of U5 false (ground 1)** |
+| Dependency | none added |
+| Macro architecture | one-line change inside the module; no new boundary |
+| Feature Test Coverage | FX972 row names a new test path and a behavioural descriptor. FX972 is referenced in `docs/FEATURE_INDEX.md`. OK |
+| Infrastructure alignment | all 29 `git show 0debfad1:... \| grep` citations reproduce exactly (Judge's runner, bash). `exists()` throw at line 44 confirmed. `test/suite/index.ts` glob, `test:runner-coverage`, `test:node` and `test:all` scripts, `CHANGELOG.md` `[Unreleased]`/`### Fixed`: all present. Patching `fs` on the module object reaches riskDocument because the compiled `__importStar` binds getters, and T19 (d) depends on the same mechanism |
+| Filter-stage ordering | `saveCorruptCopy`: reuse scan, then draw, then lstat, then exclusive open, then identity check, then write. No stage runs before its precondition |
+| Orphan | the new test file is picked up by the `**/*.test.js` glob and must be claimed by `test:runner-coverage` (listed in CI Commands) |
+| Workflows | no `.github/workflows` change planned (exclusions, LD8) |
+| Definition of Done / CI Commands | concrete and runnable. D4 must be restated after ground 1 |
 
-- N1: `Modules/ossaudiodev.c` is compiled into linux-x64 and linux-arm64. Its header says "(c) 2000 Peter Bosch",
-  "(c) 2002 Gregory P. Ward" and "(c) 2002 Python Software Foundation", each "All Rights Reserved", and no
-  shipped text has the first two names. The collector looks for the word "copyright", so it passed over this
-  file. The header gives no terms and asks for no reproduction; CPython distributes the file under its own
-  licence, which ships. The plan's "Thirteen notices" is right for notices with terms or a dedication, not for
-  every ownership line. Add the header the next time the digests change.
-- N2: `Modules/_sqlite/microprotocols.c` (Federico Di Gregorio, on Linux and macOS) shares the terms of
-  `module.c` but not the holder, so "a single file stands for them" loses one name. The terms bind source copies
-  only. The same goes for `pyexpatns.h` (ActiveState, MIT), which holds only #define lines. Same remedy as N1.
-- N3: "593 files" counts 592 C and header files and the text file `Modules/_sha3/LICENSE`.
-- N4: the search itself is not kept as a script. `notices.py` only collects from thirteen named files, so a later
-  version of CPython needs the search to be made by hand again. LD4 says that the list must be made again.
+## Rulings requested by the implementer
 
-## Statements checked
+- **workspace_fragility WARN**: WARN-only by the skill's contract. The signals belong to the repository, not to this lane, and governance-health reports the ledger residuals as disclosed. Recording it in this report is enough; no event or override is needed.
+- **No research gate in the session**: qor-audit's Step 0 checks only for the plan artifact, which is present and valid. Research is not a precondition of the audit, so no `gate_override` event was owed and none is emitted.
 
-- Notices: the changed row and the new last sentence are true. The sentence limits itself to CPython and says
-  that the other libraries' sources were not searched. The libgcc_s row and paragraph are unchanged; they name
-  the public source of that version and do not claim that the licence duty is met.
-- SBOM notes: unchanged and true.
-- FX1013: true. The win32-x64 build gives a4bfcfdd..., and "none of the new ones has been probed" corrects N4 of
-  iteration 2.
-- Plan: "Changes since iteration 2", LD2, the proof section and "Left open" are true, apart from the small
-  points in N1 to N3. LD7 tells the owner in plain words that a GPL file ships on Alpine, that the public tag may
-  not be its exact source, that it holds LGPL-2.1 files, and that the source question is theirs before a release.
+## Required next action (Governor, plan text; re-run /qor-audit)
 
-## Not run
+1. U5: either restate it as red at the baseline, giving the reason (no pre-open lstat exists, so the seam fires after the open has created a regular file), or move the planting to a point that also exists at the baseline. Keep the per-platform assertion on the outside target. Align D4.
+2. Add a junction test (for example U7: a junction at draw 1 pointing at an absent folder outside; returns draw 2; the target is not created; the entry at draw 1 is still a link). Mark it as running without symlink privilege on Windows (red at the baseline there; the Judge's J1 shows it). Restate the `limitations` boundary and F1, and the CHANGELOG line if it names only symlinks, so they say the planted link can be a junction, which needs no privilege.
+3. LD3: replace "such a process can already create that file itself" with the actual grounds: a name that cannot be predicted and is not on disk before the open, and an outcome of an empty file only.
 
-- No downloaded program was executed. No Windows or macOS program, probe step, whole VSIX build or hosted check;
-  no full test suite; no plan lint.
-- Not repeated, because the files did not change: attacks on the loader (iteration 1), and the comparison of the
-  other 20 texts with their upstream sources and the search of the wheels (iteration 2),
-  and the make-up of libgcc_s (iteration 2, N2 and N3), on which LD7's two facts rest.
-- Not searched for code that they take from others: the sources of OpenSSL, SQLite, ncurses, libedit, xz, expat,
-  libffi and the Rust crates. The notices and the plan say so.
-- Patches that python-build-standalone applies to CPython were not read; they are not among the local inputs.
-- This is a reading of licence terms by an AI subagent, not legal advice.
+## Process Pattern Advisory
 
-## Disposition
+<!-- qor:veto-pattern-advisory -->
+No repeated-VETO pattern detected in the last 2 sealed phases.
 
-PASS, iteration 3. The patch may be applied unchanged. For the owner before a release: the source question for
-libgcc_s (LD7).
+## Evidence added by the Judge
+
+`judge-probe-extra.cjs` / `.out.txt`, `judge-proto-tests.cjs`, `judge-proto-tests-0debfad1.out.txt`, `judge-proto-tests-with-LD2.out.txt`. `judge-proto-tests.cjs` takes one argument, a folder holding a `riskDocument.js` (compiled) and its `riskStoreError.js`.

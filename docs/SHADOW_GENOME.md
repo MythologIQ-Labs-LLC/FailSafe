@@ -5686,3 +5686,21 @@ The plan was refused before any code was changed: the notices of CPython named o
 None by the Judge. Iteration 3 answers it.
 
 ---
+
+## Failure Entry #454
+
+**Date**: 2026-12-23T22:30:13Z
+**Verdict ID**: GATE TRIBUNAL plan-528-t19b-dangling-symlink iteration 1 VETO (session 2026-12-23T2214-6ed85b; report .failsafe/governance/evidence/issue-528-t19b/AUDIT-PLAN-iter1.md; ledger Entry #1298)
+**Failure Mode**: specification-drift, coverage-gap
+
+### What Failed
+The plan was refused before any code was changed. U5 was declared green at the baseline, but as specified (the lstat seam plants the link) it fails there, because no lstat runs before the open at the baseline. No test planted a directory junction, which any user can create without symlink privilege and which the Windows exclusive open follows the same way.
+
+### Pattern to Avoid
+- Do not declare a test green at the baseline when its seam hooks a call that the fix introduces. Run the test against the baseline before declaring it green.
+- On Windows, a planted link can be a junction, which needs no privilege. Cover it with its own test, not only with symlink tests that skip without privilege.
+
+### Remediation Attempted
+None by the Judge. Iteration 2 answers it.
+
+---
