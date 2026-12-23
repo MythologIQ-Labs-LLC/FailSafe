@@ -110,4 +110,14 @@ suite('#682 McpClientHost against the real SDK (QST-35)', function () {
     await assert.rejects(h.connect(), /tools\/list deadline|timed out/);
     assert.equal(h.isConnected(), false);
   });
+
+  for (const behavior of ['output-schema', 'bad-output-schema']) {
+    test(`a server's output schema is never compiled or run in the editor (${behavior})`, async () => {
+      const h = host(behavior);
+      await h.connect();
+      assert.deepEqual([...h.getCapabilities()], ['fixture.echo'], 'the listing survives any schema');
+      const raw = await h.callRaw('fixture.echo', { x: 1 }) as { content: Array<{ text: string }> };
+      assert.deepEqual(JSON.parse(raw.content[0].text), { echoed: { x: 1 } });
+    });
+  }
 });

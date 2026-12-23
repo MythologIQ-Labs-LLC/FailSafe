@@ -1,0 +1,14 @@
+{
+ "number": 1204,
+ "title": "PLAN (RETROSPECTIVE) - plan-mcp-ignore-server-schemas (iteration 1)",
+ "fields": {
+  "Timestamp": "2026-12-22T22:30:07Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-22T2015-14a6f8`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-mcp-ignore-server-schemas.md` (iteration 1, sha256 da735e2e84d4491950f768b0c06863ed3fd79c1bc2200da5ce1693cce8996776)",
+  "Gate": "`.qor/gates/2026-12-22T2015-14a6f8/plan-iter1.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "RETROSPECTIVE PLAN, change_class hotfix. The code was written before this plan and its audit, against the AGENTS.md rule; nothing was pushed before the audit. Defect: the MCP library compiled the result schema a connected server lists and ran its patterns on that server's results inside the extension host, so a slow pattern could block the editor. Change: the client gets a validator that accepts everything, and the Bicameral parsers refuse a list field that is not a list. This entry is recorded after the audit, because it had to be chained behind #759; the plan gate was written before the audit and has the same plan hash. No person reviewed this plan."
+}
