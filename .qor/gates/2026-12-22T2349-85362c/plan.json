@@ -1,7 +1,7 @@
 {
   "phase": "plan",
   "session_id": "2026-12-22T2349-85362c",
-  "ts": "2026-12-22T23:49:04Z",
+  "ts": "2026-12-23T00:00:05Z",
   "plan_path": ".failsafe/governance/plans/plan-757-editor-save-wording.md",
   "phases": [
     "PR #757, merged",
@@ -16,8 +16,9 @@
     "limitations": [
       "the texts were found by search and by the first audit's reading, so one phrased in a way nobody looked for can remain",
       "no test covers the README, the wiki, the process guide, the settings descriptions, the menu, the mode picker or the VETO dialog",
-      "agent files that an earlier release wrote keep the old sentence until the agent is governed again",
-      "three such files in this repository are left as they are (`AGENTS.md`, `codex.md`, `.github/copilot-instructions.md`), because they are the owner's instructions to agents",
+      "agent files that an earlier release wrote, `codex.md` and `.github/copilot-instructions.md` here among them, keep the old sentence until the agent is governed again",
+      "`AGENTS.md` and `CLAUDE.md` in this repository hold it too, are not written by the injector, and are left because they are the owner's instructions to agents",
+      "the block says that FailSafe audits file changes, which holds while Sentinel runs and for the file types it watches",
       "changelog lines of published versions are left",
       "\"L3 approvals on supported paths\" still names no path",
       "no installed VS Code was used"
@@ -50,7 +51,7 @@
       "entry_id": "FX591",
       "operation": "MODIFIED",
       "test_path": "FailSafe/extension/src/test/education/lessons.test.ts",
-      "test_descriptor": "the governance-mode lesson and the Enforcement Engine term say at every level that editor saves are observed"
+      "test_descriptor": "the governance-mode lesson and the three terms about blocking and approval say at every level that editor saves are observed"
     },
     {
       "entry_id": "FX594",
@@ -65,16 +66,16 @@
     "`cd FailSafe/extension && npm test` - the VS Code host suites",
     "`npm --prefix FailSafe/extension run test:node` - repository node guard suites"
   ],
-  "iteration": 2,
-  "source_revision": "c9d07a2f02e83f61d2c6e67f778f98407b2e4081",
-  "plan_sha256": "57032b50d384171f18a0707ab5937d228e54b8d7e87773158917f22487135f27",
-  "supersedes_plan_sha256": "75b99aca7f3df23597c6a2ea760e03f895eafdd4181b38ceb3ccc676084edc4f",
+  "iteration": 3,
+  "source_revision": "667dcee7cf47eb9b8c50a47bb88986af5b1b62a9",
+  "plan_sha256": "cbaa290f192271e56fd5340e8829cfad4cea15cd315e55117bfbc4f675ac828f",
+  "supersedes_plan_sha256": "57032b50d384171f18a0707ab5937d228e54b8d7e87773158917f22487135f27",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-22T23:49:04Z"
+    "ts": "2026-12-23T00:00:06Z"
   }
 }

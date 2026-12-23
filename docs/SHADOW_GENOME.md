@@ -5271,3 +5271,24 @@ The sentence was reworded to drop the word that was wrong, and what was left was
 None by the Judge. Iteration 2 (PLAN #1217) corrects every text the audit listed and adds tests for the two that ship in source.
 
 ---
+
+## Failure Entry #430
+
+**Date**: 2026-12-23T00:00:06Z
+**Verdict ID**: GATE TRIBUNAL plan-757-editor-save-wording iteration 2 VETO (session 2026-12-22T2349-85362c; report .failsafe/governance/evidence/issue-505-wording/AUDIT-PLAN-iter2.md; ledger Entry #1218)
+**Failure Mode**: infrastructure-mismatch, specification-drift (the correction's own sentences were not checked against the code)
+
+### What Failed
+Three replacement sentences were true for the case the first audit described and false for others: when switching mode stops a denial, which dialog offers it, and which actions wait for approval.
+
+### Why It Failed
+Entry #429 already named the rule: find the code that does it before a sentence is rewritten. It was applied to the four facts in the plan and not to every sentence that changed.
+
+### Pattern to Avoid
+- For each changed sentence, write down the code that makes it true, or do not change it.
+- Search for the setting or feature by its name too, not only for the wording of the claim.
+
+### Remediation Attempted
+None by the Judge. Iteration 3 (PLAN #1219).
+
+---

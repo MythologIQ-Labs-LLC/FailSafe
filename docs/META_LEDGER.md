@@ -41813,3 +41813,41 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Iteration 2 adds the corrective change c9d07a2f, which is not pushed, and corrects the plan. It rewrites the texts the first audit listed: the block written into agent files (B256), two glossary entries, the strict mode description, the README, the process guide and eight wiki pages among them. Two tests are new or changed and fail on the texts before. The correction was written before this plan was audited, as the plan says. No person reviewed this plan. Next: an independent /qor-audit of iteration 2.
 
 ---
+
+### Entry #1218: GATE TRIBUNAL - plan-757-editor-save-wording (iteration 2) VETO
+
+**Timestamp**: 2026-12-23T00:00:06Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-22T2349-85362c`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-757-editor-save-wording.md` (iteration 2, sha256 57032b50d384171f18a0707ab5937d228e54b8d7e87773158917f22487135f27, copy at `.failsafe/governance/evidence/issue-505-wording/PLAN-iter2.md`; candidate c9d07a2f)
+**Report**: `.failsafe/governance/evidence/issue-505-wording/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `0e4c505d8ee33585305ece546cebec9b318320277bf1db7a3002517176497a31`
+**Previous Hash**: `a12395c5de6c5a37c80c8e40d6f1f43cc8563e26f2821a453956d7b4d272ff89`
+**Chain Hash (Merkle seal)**: `ae60908230b2062c35f49e0b75e12a7bab1013cd9c4e270e04a125639403b875`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL of iteration 2 by an AI subagent that wrote none of it; no person reviewed this audit. B1 is answered, B2 and B3 partly. Five binding findings, all text: V1 to V4, three of the correction's own sentences were not exact and the README still said that strict mode blocks; V5, the plan was wrong about the agent files left and about the precedents. Four more shipped or public texts must be corrected before the release. No behaviour changed and both tests are real. The owner's answer on AI audits does not name this correction. Shadow Genome Failure Entry #430.
+
+---
+
+### Entry #1219: PLAN - plan-757-editor-save-wording (iteration 3, answers VETO #1218)
+
+**Timestamp**: 2026-12-23T00:00:06Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-22T2349-85362c`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-757-editor-save-wording.md` (iteration 3, sha256 cbaa290f192271e56fd5340e8829cfad4cea15cd315e55117bfbc4f675ac828f; supersedes iteration 2)
+**Gate**: `.qor/gates/2026-12-22T2349-85362c/plan-iter3.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `cbaa290f192271e56fd5340e8829cfad4cea15cd315e55117bfbc4f675ac828f`
+**Previous Hash**: `ae60908230b2062c35f49e0b75e12a7bab1013cd9c4e270e04a125639403b875`
+**Chain Hash (Merkle seal)**: `83ebbf3bec01d69e01ddd1f6ca808d0fa706dadf3e09688e0e58267a3380d276`
+
+**Decision**: Iteration 3, candidate 667dcee7, not pushed. Each replaced sentence was read against the code the plan names, and every text the second audit listed is corrected, the optional ones too, except the four agent files named in the plan. The lessons test now covers three terms at every level. Shadow Genome #429 says that every listed text was corrected and that two texts ship in source; three source files changed and some rows were left on purpose. No person reviewed this plan. Next: an independent /qor-audit of iteration 3.
+
+---
