@@ -5292,3 +5292,23 @@ Entry #429 already named the rule: find the code that does it before a sentence 
 None by the Judge. Iteration 3 (PLAN #1219).
 
 ---
+
+## Failure Entry #431
+
+**Date**: 2026-12-23T00:15:04Z
+**Verdict ID**: GATE TRIBUNAL plan-757-editor-save-wording iteration 3 VETO (session 2026-12-22T2349-85362c; report .failsafe/governance/evidence/issue-505-wording/AUDIT-PLAN-iter3.md; ledger Entry #1220)
+**Failure Mode**: infrastructure-mismatch (a new sentence promised that every other write is found)
+
+### What Failed
+The interceptor term no longer said that every action passes a checkpoint. It said instead that everything else is found afterwards. Sentinel watches a fixed list of file types and only while it runs.
+
+### Why It Failed
+A false promise was replaced by a positive claim instead of being taken out, and the claim was not looked up. The same happened in #429 and #430.
+
+### Pattern to Avoid
+- Take a false promise out, or say what is not done. Do not trade it for another promise.
+
+### Remediation Attempted
+None by the Judge. REMEDIATE #1221 and iteration 4 (PLAN #1222).
+
+---

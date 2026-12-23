@@ -1,0 +1,33 @@
+{
+  "phase": "remediate",
+  "session_id": "2026-12-22T2349-85362c",
+  "ts": "2026-12-23T00:15:03Z",
+  "events_addressed": [
+    "29f508a7c5fa328aa5febbb8ca39e0b2b6227e84adf326523542a13ec16b88c0"
+  ],
+  "addressed_event_ids": [
+    "29f508a7c5fa328aa5febbb8ca39e0b2b6227e84adf326523542a13ec16b88c0"
+  ],
+  "pattern": "repeated-veto-pattern",
+  "proposal_kind": "doctrine",
+  "skill": "qor-plan",
+  "closure_enforcer": "/qor-audit Step 3",
+  "report_path": ".failsafe/governance/evidence/issue-505-wording/REMEDIATE-505.md",
+  "report_content_hash": "1bfc2024ae02a2117d8fc1b3e617f9c2217cc206056050b348db869e3d78e909",
+  "proposed_changes": [
+    {
+      "target": "plan-757 iteration 4 and its audit",
+      "change": "LD6 lists every line the iteration changes with the code that supports it; the auditor checks each and that nothing else changed",
+      "rationale": "two of three VETOs came from sentences written to answer the one before"
+    }
+  ],
+  "proposal_text": "# /qor-remediate: editor-save wording plan audit loop (session 2026-12-22T2349-85362c)\n\n**Trigger**: three VETOs in a row on `plan-757-editor-save-wording.md` (ledger #1216, #1218, #1220), each with `infrastructure-mismatch`. The automatic check could not see them, because no audit gate is written for a refused iteration. Started by hand on the third report's advice.\n\n## Pattern\n\n| VETO | False sentence | Written by |\n|---|---|---|\n| #1216 | size limits are evaluated when a file is saved | PR #757 |\n| #1218 | switching mode never stops the message; the denial dialog offers the mode setting; high-risk actions need approval wherever FailSafe controls them | the answer to #1216 |\n| #1220 | every other write is found and reviewed after the fact | the answer to #1218 |\n\nEach false sentence was new. Each replaced an old promise with a different one.\n\n## Root cause\n\nA false promise was rewritten as a positive statement about what FailSafe does instead, and that statement was a claim of its own that nobody had looked up. Removing the promise would have been enough.\n\n## Countermeasure (binding on iteration 4 and its audit)\n\n1. Take a false promise out, or say what FailSafe does not do. Add a sentence on what it does only when its code is named.\n2. The table \"changed sentences with the code that supports each\" in `AUDIT-PLAN-iter3.md` is the reference. Iteration 4 changes only the lines listed in the plan's LD6, and LD6 names the code for each.\n3. The auditor checks each line of LD6 against its code, and that nothing else changed.\n\n**closure_enforcer**: `/qor-audit Step 3`\n",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T00:15:03Z"
+  }
+}

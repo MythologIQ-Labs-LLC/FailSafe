@@ -1,0 +1,16 @@
+{
+ "number": 1220,
+ "title": "GATE TRIBUNAL - plan-757-editor-save-wording (iteration 3) VETO",
+ "fields": {
+  "Timestamp": "2026-12-23T00:15:04Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-22T2349-85362c`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-757-editor-save-wording.md` (iteration 3, sha256 cbaa290f192271e56fd5340e8829cfad4cea15cd315e55117bfbc4f675ac828f, copy at `.failsafe/governance/evidence/issue-505-wording/PLAN-iter3.md`; candidate 667dcee7)",
+  "Report": "`.failsafe/governance/evidence/issue-505-wording/AUDIT-PLAN-iter3.md` (Content Hash = SHA256)",
+  "Gate": "none written: one audit gate is written per session, for the iteration that ends the loop"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL of iteration 3 by an AI subagent that wrote none of it; no person reviewed this audit. V1 to V5 are answered. One binding finding, W1: a new sentence in the governance interceptor term said that every other write is found and reviewed after the fact, but Sentinel watches 16 file types and only while it runs. PLAN #1219 said that each replaced sentence was read against the code the plan names; for this one it was not. It also left out the archived template that the audit listed. Shadow Genome Failure Entry #431. The Judge points to /qor-remediate, because this is the third VETO in a row."
+}

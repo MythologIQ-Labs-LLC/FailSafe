@@ -41851,3 +41851,60 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Iteration 3, candidate 667dcee7, not pushed. Each replaced sentence was read against the code the plan names, and every text the second audit listed is corrected, the optional ones too, except the four agent files named in the plan. The lessons test now covers three terms at every level. Shadow Genome #429 says that every listed text was corrected and that two texts ship in source; three source files changed and some rows were left on purpose. No person reviewed this plan. Next: an independent /qor-audit of iteration 3.
 
 ---
+
+### Entry #1220: GATE TRIBUNAL - plan-757-editor-save-wording (iteration 3) VETO
+
+**Timestamp**: 2026-12-23T00:15:04Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-22T2349-85362c`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-757-editor-save-wording.md` (iteration 3, sha256 cbaa290f192271e56fd5340e8829cfad4cea15cd315e55117bfbc4f675ac828f, copy at `.failsafe/governance/evidence/issue-505-wording/PLAN-iter3.md`; candidate 667dcee7)
+**Report**: `.failsafe/governance/evidence/issue-505-wording/AUDIT-PLAN-iter3.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `b8128038f1e6127251876c39f2e43994eb7f7854c8747317723529bfba9c602f`
+**Previous Hash**: `83ebbf3bec01d69e01ddd1f6ca808d0fa706dadf3e09688e0e58267a3380d276`
+**Chain Hash (Merkle seal)**: `4b1db6e4bd675aa336855f0e505faacab9f305755dc868663ccaacb68dba702d`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL of iteration 3 by an AI subagent that wrote none of it; no person reviewed this audit. V1 to V5 are answered. One binding finding, W1: a new sentence in the governance interceptor term said that every other write is found and reviewed after the fact, but Sentinel watches 16 file types and only while it runs. PLAN #1219 said that each replaced sentence was read against the code the plan names; for this one it was not. It also left out the archived template that the audit listed. Shadow Genome Failure Entry #431. The Judge points to /qor-remediate, because this is the third VETO in a row.
+
+---
+
+### Entry #1221: REMEDIATE - plan-757 audit loop (three VETOs in a row)
+
+**Timestamp**: 2026-12-23T00:15:04Z
+**Phase**: REMEDIATE
+**Author**: Governor
+**Session**: `2026-12-22T2349-85362c`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-757-editor-save-wording.md` (VETO #1216, #1218 and #1220)
+**Report**: `.failsafe/governance/evidence/issue-505-wording/REMEDIATE-505.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-22T2349-85362c/remediate.json` (ai_provenance remediate / claude; human_oversight absent)
+
+**Content Hash**: `1bfc2024ae02a2117d8fc1b3e617f9c2217cc206056050b348db869e3d78e909`
+**Previous Hash**: `4b1db6e4bd675aa336855f0e505faacab9f305755dc868663ccaacb68dba702d`
+**Chain Hash (Merkle seal)**: `76743254fe245f292040f9b2a409f72173a1f93b62434f81e205babe05f476b0`
+
+**Decision**: Native /qor-remediate, started by hand because the automatic escalator reads audit gates and none is written for a refused iteration. Pattern: each false promise was replaced by a new positive claim that nobody had looked up in the code. Countermeasure, binding on iteration 4 and its audit: take a false promise out or say what FailSafe does not do; the third audit's table of sentences and code is the reference; iteration 4 changes only the lines that LD6 of the plan lists, each with its code. No person reviewed this.
+
+---
+
+### Entry #1222: PLAN - plan-757-editor-save-wording (iteration 4, answers VETO #1220)
+
+**Timestamp**: 2026-12-23T00:15:04Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-22T2349-85362c`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-757-editor-save-wording.md` (iteration 4, sha256 59687a1a37ccba05822fb908fc4067883ea3015b39414d78177cb567ce0639ce; supersedes iteration 3)
+**Gate**: `.qor/gates/2026-12-22T2349-85362c/plan-iter4.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `59687a1a37ccba05822fb908fc4067883ea3015b39414d78177cb567ce0639ce`
+**Previous Hash**: `76743254fe245f292040f9b2a409f72173a1f93b62434f81e205babe05f476b0`
+**Chain Hash (Merkle seal)**: `d6feebd9c3caee254fe2f809de5ec63a525f2eee8379b8f1321440844f0cbb83`
+
+**Decision**: Iteration 4, candidate 6615d23e, not pushed. It removes the false sentence at both levels, names the file type limit in the agent block and on the security page, takes out one 'only', and adds to four older lines that a high-risk file is not held back. LD6 lists each changed line with its code. No person reviewed this plan. Next: an independent /qor-audit of iteration 4.
+
+---
