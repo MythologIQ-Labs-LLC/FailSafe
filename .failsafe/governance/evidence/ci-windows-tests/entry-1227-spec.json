@@ -1,0 +1,15 @@
+{
+ "number": 1227,
+ "title": "IMPLEMENT - plan-ci-windows-hook-and-mcp-tests (iteration 2); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-23T02:51:48Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-23T0034-830bd4`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-ci-windows-hook-and-mcp-tests.md` (iteration 2, sha256 6c16d73352314253daa79ecd038fbad31b1afb90e530ef02c8edecd1acfed1c7), audited PASS #1226",
+  "Report": "`.failsafe/governance/evidence/ci-windows-tests/IMPLEMENTATION.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0034-830bd4/implement-iter1.json` (singleton implement.json is identical; ai_provenance implement / claude; human_oversight absent)"
+ },
+ "body": "IMPLEMENT record for commit 066f72d9: one step, copied unchanged from the audited plan. 142 tests pass with the same command on Linux. Windows was not run here; the hosted run on the pull request is the proof and the merge waits for it. No person reviewed this. Not sealed."
+}

@@ -41947,3 +41947,60 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for the correction of PR #757's texts, source 6615d23e on 527fb159, whose tree is main 8397e792. The texts were written before their audits, as the plan states. Two tests are new or changed and fail on the texts before; no behaviour changed. Linux only. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head.
 
 ---
+
+### Entry #1225: PLAN - plan-ci-windows-hook-and-mcp-tests (iteration 2)
+
+**Timestamp**: 2026-12-23T02:51:48Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-23T0034-830bd4`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-ci-windows-hook-and-mcp-tests.md` (iteration 2, sha256 6c16d73352314253daa79ecd038fbad31b1afb90e530ef02c8edecd1acfed1c7; supersedes iteration 1, sha256 9435c4dcbfaa291fd574b72ed23175625b1b0368b659a001c3dd92f77a6f6570)
+**Gate**: `.qor/gates/2026-12-23T0034-830bd4/plan-iter1.json` and `.qor/gates/2026-12-23T0034-830bd4/plan-iter2.json` (singleton plan.json is identical to the second; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `6c16d73352314253daa79ecd038fbad31b1afb90e530ef02c8edecd1acfed1c7`
+**Previous Hash**: `99292d366c4c5fbcfd8bd42d910fbb8e78413d7f9add62e1bc1e5ea5c5f35a12`
+**Chain Hash (Merkle seal)**: `d289caa72783d25929a4302351b10085eb022a30a602403e57bc5bdbcc27bf3d`
+
+**Decision**: One added step in the workflow that already compiles on Windows runs the commit hook tests of PR #759 and the MCP client tests of PR #760 there. Written and audited before the workflow was changed. Iteration 1 was audited PASS with one finding: the step could stay green with a test file missing. Iteration 2 names every file so that a missing one fails the step. The entry follows its audits because the ledger chain had to wait for PR #761. No person reviewed this plan.
+
+---
+
+### Entry #1226: GATE TRIBUNAL - plan-ci-windows-hook-and-mcp-tests (iteration 2) PASS
+
+**Timestamp**: 2026-12-23T02:51:48Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0034-830bd4`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-ci-windows-hook-and-mcp-tests.md` (iteration 2, sha256 6c16d73352314253daa79ecd038fbad31b1afb90e530ef02c8edecd1acfed1c7)
+**Report**: `.failsafe/governance/evidence/ci-windows-tests/AUDIT-PLAN-iter2.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256); iteration 1: `.failsafe/governance/evidence/ci-windows-tests/AUDIT-PLAN-iter1.md`
+**Gate**: `.qor/gates/2026-12-23T0034-830bd4/audit-iter1.json` (the first audit gate of this session; singleton audit.json is identical; ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/ci-windows-tests/OWNER-AUTHORIZATION-TEXTS-AND-WINDOWS.md`, sha256 9d09de922e1c4b9c571f58b1e8847cd73cadff1c062da1ad4e6bc09f31868fae)
+
+**Content Hash**: `95238a1f94545dd4f326b03b2a92f7f55f6cf3708efe5e042c20d1a54346f9a2`
+**Previous Hash**: `d289caa72783d25929a4302351b10085eb022a30a602403e57bc5bdbcc27bf3d`
+**Chain Hash (Merkle seal)**: `a91219df4bbd08164ac37df2eb93aa4921d01b498b2f3deabcd2dac6bc88941d`
+
+**Decision**: Independent fresh-context GATE TRIBUNALs of both iterations by two AI subagents that wrote none of it; no person reviewed them. The owner chose 'Help texts and Windows', which covers this one step and no other workflow change. No binding finding. Conditions before merge: the hosted Windows log shows 140 passing and the two named skips, and no missing file; a failure is reported with its log and nothing is skipped, retried or removed to get green.
+
+---
+
+### Entry #1227: IMPLEMENT - plan-ci-windows-hook-and-mcp-tests (iteration 2); not sealed
+
+**Timestamp**: 2026-12-23T02:51:48Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-23T0034-830bd4`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-ci-windows-hook-and-mcp-tests.md` (iteration 2, sha256 6c16d73352314253daa79ecd038fbad31b1afb90e530ef02c8edecd1acfed1c7), audited PASS #1226
+**Report**: `.failsafe/governance/evidence/ci-windows-tests/IMPLEMENTATION.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T0034-830bd4/implement-iter1.json` (singleton implement.json is identical; ai_provenance implement / claude; human_oversight absent)
+
+**Content Hash**: `7711615216125c67275e76110d81d88e76e17aaae35411287edd0bd4a420eba8`
+**Previous Hash**: `a91219df4bbd08164ac37df2eb93aa4921d01b498b2f3deabcd2dac6bc88941d`
+**Chain Hash (Merkle seal)**: `6dc8eb2493561e897c3b80125fd5c61c93386a7b826cf459ab3d817cf1491d12`
+
+**Decision**: IMPLEMENT record for commit 066f72d9: one step, copied unchanged from the audited plan. 142 tests pass with the same command on Linux. Windows was not run here; the hosted run on the pull request is the proof and the merge waits for it. No person reviewed this. Not sealed.
+
+---

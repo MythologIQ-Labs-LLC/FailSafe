@@ -1,114 +1,73 @@
-# AUDIT REPORT
+# GATE TRIBUNAL: run the commit hook and MCP client tests on Windows, iteration 2
 
-**Tribunal Date**: 2026-12-23T00:18:51Z
-**Target**: `.failsafe/governance/plans/plan-757-editor-save-wording.md` (iteration 4, sha256 59687a1a37ccba05822fb908fc4067883ea3015b39414d78177cb567ce0639ce)
-**Candidate**: `6615d23ea0875d60424fcab340652d807b032199` (with `c9d07a2f` and `667dcee7`; not pushed), read at HEAD `ef47a4ea`, which adds only records
-**Baseline**: `527fb159` for the correction. PR #757 itself (`63bbd5cf..ad117c35`) was audited in iteration 1.
-**Session**: `2026-12-22T2349-85362c`
-**Risk Grade**: L2
-**Auditor**: the Qor-logic Judge, a fresh-context AI subagent under qor-logic 0.176.1. It wrote none of the plan, texts, tests or records. No person reviewed this audit. Solo mode: no external reviewer was used.
-**Human oversight**: absent for this correction. The owner's answer "AI audits are enough" (`.failsafe/governance/evidence/issue-759/OWNER-AUTHORIZATION-AI-AUDITS.md`) names four changes and does not name this correction. The owner's explicit yes to it is a condition before push and before merge. Until then the audit gate must say `human_oversight: absent`, not `override`.
-**Records**: no gate, ledger entry, Shadow Genome entry or commit was written by this audit.
-
----
+- Tribunal Date (UTC): 2026-12-23T01:31:00Z
+- Target: .failsafe/governance/plans/plan-ci-windows-hook-and-mcp-tests.md
+- Target sha256: 6c16d73352314253daa79ecd038fbad31b1afb90e530ef02c8edecd1acfed1c7 (matches plan.json and plan-iter2.json; both payloads match their provenance hash)
+- Supersedes: 9435c4dcbfaa291fd574b72ed23175625b1b0368b659a001c3dd92f77a6f6570 (iteration 1, PASS)
+- Baseline: ef2d439c on 1aa2466f (main 8397e792 plus the #505 texts)
+- Session: 2026-12-23T0034-830bd4
+- Risk Grade: L2
+- Auditor: a fresh-context AI subagent that wrote none of the plan and not the first audit. No person reviewed the plan or this audit.
+- Human oversight: the owner's recorded answer "Help texts and Windows" allows one added test step in this workflow. Reading it as "override" of human review is the AI session's reading. This audit adds no human review.
 
 ## VERDICT: PASS
 
----
+F1 of iteration 1 is closed: a named file that is missing now ends the step with exit code 1, before any test runs.
+The folded block is one command line, equal to the command in CI Commands. The change is still one step and nothing else.
+No finding blocks. Three small ones are listed. Nothing here was run on Windows or in PowerShell.
 
-### Summary
+## Checks run (Linux, Node 22.24.0, npm 10.9.9, mocha 11.8.0, compiled tests in the lane's out/)
 
-The false sentence of iteration 3 (W1) is gone at both levels, and what replaced it is true. The other lines that iteration 4 changes are true against the code LD6 names. Outside the records, the commit changes 12 lines in 9 files, all text. No behaviour changed. The third audit's false plan statement is openly withdrawn in the plan and in ledger #1220. Suites, docs checks, ESLint and the ledger check pass, and both changed tests fail on the text at `527fb159`.
+1. The step's exact command, taken from the parsed YAML: 142 passing, 0 pending, 0 failing, exit 0, 68 s on a shared machine.
+2. F1:
 
-One record statement is not exact: two lines of the contract page changed that LD6 does not name. They are quotes of the agent block line that LD6 does name, and the docs suite fails if they are not changed. It misleads nobody about protection and does not block.
+   | case | exit |
+   | --- | --- |
+   | full list plus one missing file | 1, in under 1 s, no test run |
+   | one of the nine renamed (states to statez) | 1 |
+   | a folder in place of a file | 1 |
+   | a file that throws when loaded | 1 |
+   | a file with a failing test | 1 |
+   | an existing file with no tests, or an empty file, beside a real one | 0 |
+   | only a file with no tests | 0, "0 passing" |
 
-### Answers to the third audit
+   mocha's collect-files.js and run-helpers.js confirm it: each --file is resolved first, and any unmatched one leads to exit 1. Nothing there depends on the platform.
+3. YAML: the plan's block appended to the workflow parses. Everything outside steps is equal, the 6 existing steps are equal, one step is added at the end with only name, if and run. The run value has 0 newlines, no double space, 557 characters, 9 different files. It is equal to the CI Commands line.
+4. PowerShell, by reading: the runner gets one statement. npm 10.9.9's npx.ps1 takes that statement, drops the first word, joins the rest with spaces, calls node and exits with its exit code. The command has no quote, glob, dollar sign, backtick or comma. pwsh is not on this machine, so this was read and not run.
+5. File list: the five CommitGuard*.test files are all that exist. The other four are exactly the files that the plan of #760 (plan-mcp-ignore-server-schemas.md, CI Commands) runs. All nine exist in out/.
+6. Skips: two this.skip() calls in the nine files, both for win32, with the titles that the plan names. No .only. 142 less 2 is 140.
+7. Default pattern: with --file alone mocha also looks for ./test. FailSafe/extension has no tracked file or folder of that name, so it only prints a warning.
+8. Lints: iteration status, test, enumeration, grep and feature TDD report nothing.
+9. The filed copy of the first audit is byte-equal to the original. The iteration 1 gate is kept. Only the plan, that copy and gate files changed since iteration 1.
 
-- **W1 (everything else is found): ANSWERED.** `FailSafe/extension/src/education/glossary-content.ts:56-57` now says "An action that goes around FailSafe is not checked here." The short claim in the advanced level is removed with nothing in its place. No shipped text searched still says that every other write is found.
-- **"This iteration checks each replaced sentence" (plan, iteration 2 history): ANSWERED.** The iteration 3 history line says that it was not true. Ledger #1220 says the same of #1219.
-- **LD4 "only" and the missing cases (N1, N2): ANSWERED.** LD4 now names evaluation failure in every mode and saves of some high-risk paths.
-- **N3, N4, N6, N7: ANSWERED** (security page, archived template, "three audits", agent block). **N8**: the four L3 lines are bounded; "FailSafe is now protecting your workspace" (`main.ts`) stays, older. **N5**: an append-only record, left.
+No tracked file changed during these checks.
 
-### Each changed line and its code
+## Findings
 
-| Line | Code read | Judgment |
-|---|---|---|
-| `glossary-content.ts:56-57` "An action that goes around FailSafe is not checked here" | production callers of the interceptor: `McpInterceptor` (Bicameral tool routes) and `AcpInterceptor` (ACP proxy), both over `EngineBackedInterceptor`; the save listener does not use it | TRUE |
-| `glossary-content.ts:61` claim removed | the same | TRUE |
-| `AgentConfigInjector.ts:63` "audits changes to the file types it watches" | `SentinelDaemon.queueEvent` drops what `SentinelWatchPolicy.shouldWatch` refuses; 16 extensions | TRUE while Sentinel runs, as the plan's limitations say |
-| `agent-config-injection.md:79,103` quote of that line | the line itself | TRUE; not named in LD6 (N1) |
-| `Security-Model.md:12` "watched file type (`.env` is not one); reported, not blocked" | probe: `.env`, `a/.env`, `prod.env`, `.env.local` not watched on create or change; SEC001 and SEC002 in `heuristics.ts`; `VerdictRouter` reverts nothing | TRUE |
-| `Troubleshooting-and-FAQ.md:78` "still show this message for a medium-risk or high-risk file with no active intent" | probe: L2 file, no intent, denied in all three modes; both catch blocks in `GovernanceRouter.ts` deny in every mode | TRUE, and no longer exclusive |
-| `README.md:237`, `QoreLogic-Governance-Layer.md:33`, `Risk-Grading-and-Policies.md:11` "queued for a human; a saved file is not held back" | `VerdictEngine.determineDecision` returns ESCALATE for L3, `VerdictRouter.route` queues it; `processEvaluationDecision` queues tier 3 saves; the save listener returns no edit and cancels nothing | TRUE for files FailSafe sees (N2) |
-| `SHIELD-Lifecycle-Workflow.md:124` "Review; L3ApprovalService queues requests and tracks their deadline ..." | `queueL3Approval` sets `slaDeadline`; `pruneExpired` expires by it | TRUE |
+- F1, low, does not block. A file that exists but defines no test still leaves the step green. LD4 claims only the missing file, so the text is true. The count of 140 catches it on this pull request, but not on a later one. The required Linux suite has the same limit. Smallest fix: none in the step; say it in LD4 in half a sentence.
+- F2, low, does not block. "Eight hook tests make 6 to 20 commits each" is too low as a count. By the source, sixteen states tests make 16 to 20 commits each (60 s limit) and two wrapped-hook tests make 6 (30 s limit). Eight is the number most at risk in the first audit's simulation. Smallest fix: "eighteen hook tests make 6 to 20 commits each ..., eight of them most at risk".
+- F3, low, does not block. Every green run now prints `Warning: Cannot find any files matching pattern "test"`. The plan does not say so, and condition 2 of the first audit forbids such a line. A reader of the log could take it for a fault. Smallest fix: say in LD4 that this one line is expected; condition 2 below replaces the old one.
 
-**Nothing else changed.** `git diff --numstat 98de0b62 6615d23e` lists exactly these nine files. `667dcee7..98de0b62` and `6615d23e..ef47a4ea` hold records only. No dependency, lock file or `.github/` change since `527fb159`.
+Still open from iteration 1, not blocking: LD1's "only compiles, lints and runs one other test" leaves out the release-candidate workflow (old F4). MinGit without cmp (old F5) is outside this plan.
 
-**No behaviour changed.** With string literals removed, the four changed source files are structurally identical to `527fb159`; `package.json` differs in one description. The agent block is an instruction agents read, as LD5 says, and it promises less.
+New with this iteration: a new CommitGuard test file is no longer picked up by itself. LD4 says so. It is a fair price for F1. The rest of the added text (LD3, LD4, the two limitations, the acceptance count) is true, apart from the count in F2. The 5 to 15 minutes are marked as an estimate.
 
-**Does a new sentence hide real protection?** No. The commit check, the ACP proxy and confirmed Console actions remain covered by "actions that go through FailSafe" and "one of FailSafe's own gates".
+## Authority
 
-### Plan, ledger, remediation and Shadow Genome
+It is still exactly one added step in the workflow that the owner's answer names. No trigger, permission, action, secret or dependency changes. Making the check required is left to the owner.
 
-- Plan: true, with the inexact statements in N1 and N3. Candidate, hashes and iteration history agree with git. `plan.json` equals `plan-iter4.json`; its plan sha256 and source revision match.
-- Ledger #1220 to #1222: content hashes equal the files; chain hashes #1214 to #1222 recomputed and linked. #1220 is right that Sentinel watches 16 file types and that #1219 left out the archived template. #1221 true. #1222 true except "LD6 lists each changed line" (N1).
-- `REMEDIATE-505.md`: the three false sentences are attributed to the right commits (checked with `git log -S`: `82e25416`, `c9d07a2f`, `667dcee7`). Root cause and countermeasure fit. Its item 3, that the auditor checks each LD6 line and that nothing else changed, is met by this audit. See N1 and N4.
-- Shadow Genome #431: true. The process event 29f508a7 names the right VETOs and is marked addressed_pending, not addressed.
+## Conditions
 
-### Checks run
+1. The committed YAML is the plan's block, unchanged. Another command needs a new plan iteration. Wording fixes for F1 to F3 alone do not change the step, but they change the plan's hash, so record it.
+2. Merge only after the hosted Windows log shows 140 passing and 2 pending, the two named skips, and no "Cannot find any files matching pattern" line except the one for "test". This replaces condition 2 of iteration 1.
+3. A failure is reported with its log. It is fixed in its own change, or this step waits. No test is skipped, retried or removed to get a green run.
+4. If main asks for the code owner's review of .github/, it is not bypassed.
+5. The ledger entries follow at integration. If the plan or the workflow changes in the rebase, compare the hashes again.
 
-| Check | Result |
-|---|---|
-| `governance-health --profile skill-entry` | all rows OK |
-| Payload hashes of plan, plan-iter4 and remediate gates | equal their provenance files; HMAC tags not recomputed |
-| plan_iteration_status, plan_test, enumeration, text_consistency, delivery_branch, signature_widening, data_round_trip, feature_tdd, gate_schema_freeze lints | rc 0, no findings |
-| `plan_grep_lint` | rc 0, 0 citations checked |
-| `ci_coverage_lint` | WARN `oss-sast.yml::semgrep`, unrelated |
-| `sg_closure_lint` | could not run: doctrine file not in this repository |
-| `prompt_injection_canaries` on the plan | rc 0 (it refuses the remediation path as not registered; that file was read by hand) |
-| `verify-ledger --post-anchor --boundary 382` | post-anchor clean |
-| `tsc -p ./`, ESLint on the changed .ts files | clean |
-| Lessons, mode card, injector, chat, status bar suites | 49 passing |
-| The same tests on the sources of `527fb159` | 47 passing, 2 failing: the new lessons test and the changed injector test |
-| `test/education` suites | 202 passing |
-| GovernanceRouter, SentinelWatchPolicy, L3ApprovalService suites | 69 passing |
-| `node --test src/test/docs/*.test.cjs` | 145 passing |
-| Contract page put back to its old quote, in a scratch clone | the docs suite fails on lines 79 and 103, so the change there was required |
-| Probes on this build (`/tmp/judge/p505d`): saves in 6 cases and 3 modes, faults, watch policy, L3 routing, commit check | agree with the texts and LD4 |
+## Not run
 
-### Passes
+Windows, PowerShell, Git for Windows, the hosted workflow, VS Code, the full suite, macOS, a fresh compile. The first audit's timing simulations were not repeated. Required-check settings were not read.
 
-Prompt injection, Security, OWASP, Dependency, Ghost UI, Razor, Orphan, Macro architecture: clear or not applicable (text only). Test Functionality and Feature Test Coverage: PASS. Infrastructure Alignment: PASS.
+## Disposition
 
-### Findings
-
-Binding: none.
-
-Non-binding, all low, none blocks:
-
-- **N1.** Plan, LD6 and Iteration history 3 ("changes only the lines LD6 names"), `REMEDIATE-505.md` countermeasure 2, and ledger #1222 ("LD6 lists each changed line"): `docs/architecture/integrations/agent-config-injection.md:79` and `:103` changed too and LD6 does not name them. They quote the agent block line, the page is listed under Phase 2, and a guard test forces the change. Say so in the next ledger entry.
-- **N2.** `README.md:237` and the two wiki tables: an L3 file is queued only when FailSafe sees it. An agent's own write to an unwatched type (`auth.php`) is not queued. The same limit is stated for the agent block and the security page. The column describes what the grade requires, so this is loose, not false.
-- **N3.** Plan LD3 says "the two audits"; there are three now. LD6 gives one quote for four high-risk lines, but the lifecycle line reads differently. The plan's meaning is not affected.
-- **N4.** `REMEDIATE-505.md`: "Each replaced an old promise with a different one" does not fit the mode-switch or dialog sentence, which were wrong instructions, not promises. The countermeasure still covers them.
-- **N5.** Older, not judged as grounds: `docs/BACKLOG.md:622` (B256) still says in its problem statement that other edits "are found after the fact"; `Risk-Grading-and-Policies.md:147` repeats "Formal + human approval" without the new words; `main.ts` "FailSafe is now protecting your workspace".
-- **N6.** No test holds the W1 correction: the lessons test would pass with the false sentence put back. The file type words in the agent block are held only by the contract page's quote. The plan says that wiki and README are untested, but does not say this.
-
-### Conditions before merge
-
-1. The owner's explicit yes to this correction, which the recorded answer does not name, before it is pushed or merged. This PASS is not that yes.
-2. The audit gate for this verdict says `human_oversight: absent` unless that yes exists, and points to the remediate gate so that event 29f508a7 can be closed by the normal route.
-3. Any further change to a text, other than records, needs a new audit.
-4. Hosted Full Test Suite green on the final head.
-5. A session seal before any release.
-
-### What was not run
-
-- `npm test` in a real VS Code, Playwright, Windows or macOS runs, a VSIX build, an installed-host save.
-- Hosted checks: the candidate is not pushed.
-- The whole node suite (`run-node-tests.cjs`); the third audit ran it on `667dcee7`, and only text changed since.
-- `plan_live_progress_lint`, `publication_boundary_lint`, `workspace_fragility_check`, the cycle-count tool, and canaries on the ledger.
-- The third audit's rows for lines that did not change since were not redone. None that I met looked wrong. The search for other promises was by pattern, so a phrasing nobody looked for can remain.
-
-### Disposition
-
-PASS for iteration 4, candidate `6615d23e`. The loop of three VETOs ends here. The next steps are the audit gate and ledger entry, then the owner's answer, then push and hosted checks. PR #757 stays merged; with this correction its late audit has no open finding.
+PASS. Next: /qor-implement for this one step. The auditor made no gate, ledger entry, commit or push.

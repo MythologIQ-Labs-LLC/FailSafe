@@ -1,0 +1,51 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-23T0034-830bd4",
+  "ts": "2026-12-23T01:28:12Z",
+  "plan_path": ".failsafe/governance/plans/plan-ci-windows-hook-and-mcp-tests.md",
+  "phases": [
+    "the step"
+  ],
+  "open_questions": [],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "hotfix",
+  "originating_remediation": "FailSafe 6.1.0 release readiness",
+  "boundaries": {
+    "limitations": [
+      "eight hook tests make 6 to 20 commits each against time limits set on Linux, and may be too slow on the runner (audit iteration 1, F2)",
+      "the Windows job grows by an estimated 5 to 15 minutes inside its 30 minute limit",
+      "the hosted Windows runner is one Windows version with its own Git, not every user's machine",
+      "no real VS Code, no installed VSIX and no real pre-commit framework is run",
+      "two hook tests skip themselves on Windows because they need file modes",
+      "the step runs on pull requests, on main and by hand, and it is not a required check, so a failure shows on the pull request but does not block a merge by itself"
+    ],
+    "non_goals": [
+      "running the whole test suite on Windows",
+      "fixing a fault that the step finds, which gets its own change",
+      "making the check required"
+    ],
+    "exclusions": [
+      "any new dependency or action",
+      "any change to permissions, triggers, secrets or another workflow",
+      "version bump, tag or publication"
+    ]
+  },
+  "feature_inventory_touches": [],
+  "ci_commands": [
+    "`cd FailSafe/extension && npm run compile` - compile sources and tests",
+    "`cd FailSafe/extension && npx mocha --ui tdd --exit --file out/test/governance/CommitGuard.hookRepair.test.js --file out/test/governance/CommitGuard.originalHook.test.js --file out/test/governance/CommitGuard.states.test.js --file out/test/governance/CommitGuard.test.js --file out/test/governance/CommitGuard.wrappedHook.test.js --file out/test/integrations/bicameral/parsers.malformedLists.test.js --file out/test/integrations/mcp/McpClientHost.sdkStdio.test.js --file out/test/integrations/mcp/McpClientHost.test.js --file out/test/integrations/mcp/McpClientHost.admission.test.js` - the step's command"
+  ],
+  "iteration": 2,
+  "source_revision": "7370b290695056bb6ebf2473dd3b72aa34767ee6",
+  "plan_sha256": "6c16d73352314253daa79ecd038fbad31b1afb90e530ef02c8edecd1acfed1c7",
+  "supersedes_plan_sha256": "9435c4dcbfaa291fd574b72ed23175625b1b0368b659a001c3dd92f77a6f6570",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T01:28:12Z"
+  }
+}
