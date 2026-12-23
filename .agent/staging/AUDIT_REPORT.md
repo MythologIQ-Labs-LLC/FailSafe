@@ -1,64 +1,85 @@
-# AUDIT: windows-tests-2, iteration 4
+# AUDIT REPORT: Windows runtimes carry the licence texts of PyYAML and distlib (#463), iteration 3
 
-**Tribunal Date (UTC)**: 2026-12-23T06:50Z
-**Target**: .failsafe/governance/plans/plan-ci-windows-lock-and-backup-tests.md
-**Target sha256**: aee1f9dcb2fb471372e3810ad9eb42d6d0b502b75374d9c4a6b3d8016340f53c
-**Patch sha256**: 948b37f62072f8050e95aa4a509eaab054e4494640796228714023b753e99c38 (unchanged)
-**Baseline**: d7330062a7e0f89aaf3de79ac2154b92eae927aa
+**Tribunal Date**: 2026-12-23T18:09Z (UTC)
+**Target**:
+- plan-licences-463.md, sha256 edb624a914b279c365de0e82dc6bd12e10bfbe1857cf31d74188759c117a019e
+- full.patch, sha256 bc769d038bccdd46e33c3facb6766428f81053213ecb9babfc0d17130a013a13
+**Baseline**: ff6f79b6d721fbb92089a6bc3f45bf8b1e4937bd (main)
 **Risk Grade**: L2
-**Auditor**: a fresh-context AI subagent that wrote none of it
-**Human oversight**: no person reviewed this audit
+**Auditor**: a fresh-context AI subagent that wrote none of the target; no person reviewed it
+**Human oversight**: none on this verdict; the owner decides on publication
 
 ## VERDICT: PASS
 
-V1 of iteration 3 is closed. The corrected LD8 agrees with the source, and nothing else of substance changed.
+## Summary
 
-## Checks run
+Only wording changed since iteration 1. The four code, lock, fixture and test sections are byte-identical, so
+the earlier build and test results carry over. B1, B2 and B3 are closed at their cause: one section of the
+notices holds the missing texts, says that it is not complete, and no longer sends the reader to another list
+as if that were whole. Each changed sentence was checked against the real files; none was found false in a way
+that would mislead a user or a maintainer. Six wording notes are non-binding.
 
-1. Both sha256 match.
-2. Plan diff, iteration 3 to 4: the iteration number, the "iterations 3 and 4" line, the new "Changes since iteration 3"
-   section, the LD8 explanation (with its source note), and "one line with a comment" in the files list (N2 of
-   iteration 3). No step, count, scope, limit or acceptance changed.
-3. LD8 against the source, Node v22.24.0 with libuv 1.51.0, read by me:
-   - "cannot read such a junction as a link": fs__readlink_handle accepts a mount point only as \??\<drive>:, and
-     otherwise sets ERROR_SYMLINK_NOT_SUPPORTED. True. The fast path fs__stat_path hands reparse points to this path too.
-   - "its lstat follows it": fs__stat_impl repeats the call with do_lstat 0, without FILE_FLAG_OPEN_REPARSE_POINT. True.
-     A plain folder while the target exists; not found once it is gone. True.
-   - "takes 'not found' as already deleted and never tries to delete the link": rimrafSync returns at ENOENT from lstatSync,
-     before _rmdirSync or _unlinkSync. True. The parent's rmdir then gives ENOTEMPTY.
-   - "Rows whose target lives longer are deleted without trouble": lstat says folder, rmdirSync opens the reparse point itself
-     and deletes the link. True. The same call makes the fix work.
-   - "read from the source ... not traced on Windows": honest.
-4. Comments the patch adds to containmentFixtures.cjs:
-   - "Every volume-named junction made here": all three places go through volumeLink; no other use of volGuid makes one. True.
-   - "Node sees one as a plain folder, so cleanup must take it away before its target": true while the target exists, which
-     is the time the comment speaks of.
-   - "a link whose target is already gone stays, and the folder that holds it is 'not empty'": true.
-   - "a test took it away or replaced it; rmSync decides": true; the catch covers only the first pass, rmSync still throws.
-5. The patch applies cleanly on the baseline. In my own copy, compiled with tsc (exit 0), Linux, Node 22.24.0:
-   skillBackupUnlisted 19 pass; skillBackupRestore 28 pass; containmentMatrix.read 23 pass, 31 skipped;
-   containmentMatrix.write 44 pass, 44 skipped. No failure, exit 0 each. These are the counts in the plan.
-   (A first run before compiling failed for lack of out/; that was my setup, not the patch.)
-6. The five plan lints: exit 0. Fixture file: 206 lines.
+## Checks run by the Judge (scripts under /tmp/judge/licences-463-3)
 
-## Binding findings
+| Check | Result |
+|---|---|
+| Both target digests | as given |
+| Patch sections of iterations 1, 2 and 3 | build-runtime.cjs, runtime-lock.json, embeddedRuntimeFixtures.cjs and embeddedRuntimeLicenses.test.cjs byte-identical in all three; only THIRD_PARTY_NOTICES.md and docs/FEATURE_INDEX.md differ |
+| Patch applies to ff6f79b6 | yes, no whitespace error; six files |
+| MANIFEST.json of final-win32-x64 and final-win32-arm64 | 4b5d4b84... and 4d43cc2d..., equal to the new pins in the patched lock |
+| "Each one's own license text ships with it" | true in the three built runtimes: a licence file for every component, distlib on both Windows targets, yaml/LICENSE on win32-arm64 |
+| "lists every runtime file" (SBOM) | true but for SBOM.cdx.json and MANIFEST.json themselves (sentence older than this change) |
+| CPython LICENSE.txt | Windows, both: bzip2, Microsoft and Tcl/Tk terms. Linux x64: none, and none of the libraries listed is mentioned |
+| CPython on Windows | zlib in python311.dll, liblzma in _lzma.pyd, mpdecimal in _decimal.pyd, bzip2 in _bz2.pyd; both targets |
+| CPython on Linux x64 | code symbols of all eleven libraries named are in bin/python3.11 |
+| rpds-py | the three binaries hold paths of library/std, core and alloc and of hashbrown and rustc-demangle (Linux also gimli, addr2line, miniz_oxide); none of these is in the wheel's SBOM, while pyo3, rpds, triomphe, smallvec and once_cell are. "Lists only some of them" is true |
+| PyYAML | libyaml is in _yaml on win32-x64 and Linux x64; win32-arm64 has no _yaml. True |
+| failsafe:license-file | same value in all three built SBOMs; it comes from the part of the lock that all targets share, so it is in all eight |
+| "To be added before a release" | the release block is in four jobs of release.yml at the baseline, and the patch does not touch it |
+| Counts in the plan | 234, 71 and 99 lines; eight targets, five of them unread; four tests |
+| Missing texts not in the pinned archives (LD3) | true: no licence file of a listed library in the 16 inputs |
 
+## Findings
+
+### Earlier iterations
+- B1 closed: ncurses is named, and the list says of itself that it is not complete.
+- B2 closed: the notices, LD3 and Left open say that the SBOM note is wrong and not corrected.
+- B3 closed: the notices name the Rust standard library and say that the wheel's SBOM lists only some.
+- N6 to N9 of iteration 2 are taken by the new section and the rewritten "Left open".
+
+### Binding
 None.
 
-## Non-binding findings
+### Non-binding
+- N11: "That is wrong, except for bzip2 on Windows" leaves out that the Windows file also has the Microsoft
+  terms. The CPython section of the same notices says so, so nobody is misled.
+- N12: FX1013 says of libraries compiled into a component that their "texts are still missing". The bzip2 text
+  on Windows is there. The notices have it right with "mostly", and FX1013 points to them.
+- N13: "The files for the other five targets have not been read" means the CPython archives and the compiled
+  wheels, as the plan says. The pure wheels are shared by all targets and were read.
+- N14: the plan calls a list that read as complete the cause of all three findings. For B2 it was a wrong claim
+  in the SBOM.
+- N15: the plan's non_goals name only the libraries built into CPython; those in rpds-py and PyYAML are left
+  open too, as "Left open" says.
+- N16: third-party sources that CPython itself carries (N5 of iteration 1) are not in the new list. It says it is
+  incomplete, but this group is known already and is worth a line on #463.
+- N1 to N3 of iteration 1 and N10 of iteration 2 stay as they were.
 
-- N1 (carried over) B224: "pass on Windows too" could add "(B224-7, a lock of another account, skips itself there)".
+## Limits and Left open of the plan
+
+Honest: three targets built, five unread, both new Windows runtimes unprobed, the release block kept, #463 open.
 
 ## Not run
 
-Nothing on Windows: whether cleanup succeeds there is expected from the source, not shown. The full suite, eslint, and the
-lock tests were not run. The run-log claims and the per-row review of iteration 3 were not repeated; those texts are unchanged.
-
-## Conditions for the implementation
-
-1. Apply the patch byte for byte. 2. Read the second hosted log row by row: counts as in the plan and no failed step.
-3. Ledger entries follow at integration.
+- No downloaded program was executed. No Windows program, probe step, VSIX build or hosted check.
+- By instruction, not repeated: builds, tests and mutations of iterations 1 and 2. They carry over because the
+  code sections are identical.
+- The five other targets: their archives and compiled wheels are not here. That their digests stay correct
+  follows from the unchanged pins and the code, not from a build.
+- The search for libraries uses symbols and strings; small copied sources can stay unseen in the stripped
+  Windows files.
 
 ## Disposition
 
-PASS. Implementation may go ahead under the conditions above.
+PASS, iteration 3, for exactly the two digests above. The patch is applied unchanged. Ledger and gate entries are
+written at integration. Hosted checks must be green before a merge (D4), and publication is the owner's decision.

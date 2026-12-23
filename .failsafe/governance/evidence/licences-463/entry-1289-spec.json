@@ -1,0 +1,14 @@
+{
+ "number": 1289,
+ "title": "PLAN - plan-licences-463 (iteration 3)",
+ "fields": {
+  "Timestamp": "2026-12-23T18:50:01Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-23T1850-b25c1d`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-licences-463.md` (iteration 3, sha256 edb624a914b279c365de0e82dc6bd12e10bfbe1857cf31d74188759c117a019e; supersedes iteration 2, sha256 8e22da0bf79952678ade3b30d36e6fffc414f712884841f058ccc9cb287ef790)",
+  "Gate": "`.qor/gates/2026-12-23T1850-b25c1d/plan-iter1.json` (the first plan gate of this session, for iteration 3; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "Plan: the Windows runtimes carry the licence texts of PyYAML and distlib, and the build refuses a component without one (#463). Written, and audited in iterations 1 to 3, before the change was committed. The entries of this loop were written together after its last audit. No person reviewed this plan."
+}

@@ -1,0 +1,42 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-23T1850-b25c1d",
+  "plan_path": ".failsafe/governance/plans/plan-licences-463.md",
+  "phases": [
+    "licence texts, rule and notices"
+  ],
+  "open_questions": [],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "hotfix",
+  "originating_remediation": "FailSafe 6.1.0 release readiness",
+  "boundaries": {
+    "limitations": [
+      "built and compared on Linux with Node 22, for win32-x64, win32-arm64 and linux-x64 only; not run: any Windows program, the 13 probe steps, a VSIX build, the other five targets, an installed host"
+    ],
+    "non_goals": [
+      "the licence texts of the libraries built into CPython; signing; the release block of the runtime; 6.1.0"
+    ],
+    "exclusions": [
+      "no workflow, `package.json`, dependency, pinned input file or launcher is changed; the digests of the six other targets stay"
+    ]
+  },
+  "feature_inventory_touches": [],
+  "ci_commands": [
+    "node --test src/test/scripts/embeddedRuntimeLicenses.test.cjs",
+    "node --test src/test/scripts/embeddedRuntimeBuild.test.cjs"
+  ],
+  "iteration": 3,
+  "plan_sha256": "edb624a914b279c365de0e82dc6bd12e10bfbe1857cf31d74188759c117a019e",
+  "supersedes_plan_sha256": "8e22da0bf79952678ade3b30d36e6fffc414f712884841f058ccc9cb287ef790",
+  "ts": "2026-12-23T18:50:00Z",
+  "source_revision": "85bc8406aad2b1258dfdc6d2630b58d8e9548d81",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T18:50:00Z"
+  }
+}
