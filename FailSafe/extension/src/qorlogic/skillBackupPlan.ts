@@ -1,6 +1,6 @@
-/** #463 PR-2 (LD16; LD18 S1, S2, S2-receipt): the backup half of skill backups. `planBackup` loads the receipt and checks every
- * source and target with no write; `writePlannedBackup` writes exactly the authorized set, re-checking every source before its
- * first mkdir and again immediately before reading it (N64, N70). */
+/** #463 PR-2 (LD16; LD18 S1, S2, S2-receipt): the backup half of skill backups. `planBackup` takes the receipt-listed files and
+ * every existing file the install will replace (B417), and checks every source and target with no write; `writePlannedBackup`
+ * writes exactly the authorized set, re-checking every source before its first mkdir and again immediately before reading it (N64, N70). */
 
 import { createHash } from 'crypto';
 import * as fs from 'fs';
@@ -36,7 +36,7 @@ function checkSource(ws: string, base: string, p: unknown, total: number): { ent
   const c = checkContained(ws, path.join(ws, rb.rel), 'file', base);
   if (!c.ok) return siteCode(SOURCE, c.reason, wsRel(ws, path.join(path.resolve(ws), rb.rel)), c.onDisk);
   if (!c.exists || !c.identity) return 'skip';
-  const size = Number(c.identity.size); if (size > MAX_FILE_BYTES || total + size > MAX_TOTAL_BYTES) return 'too-large';
+  const size = Number(c.identity.size); if (size > MAX_FILE_BYTES || total + size > MAX_TOTAL_BYTES) return `too-large:${wsRel(ws, c.path)}`;
   const rel = path.relative(base, c.path).split(path.sep).join('/');
   return rel.split('/').includes('..') ? 'outside-host-root' : { entry: { rel, size, sha256: '' }, src: { path: c.path, identity: c.identity } };
 }
@@ -46,15 +46,26 @@ function checkReceipt(ws: string, base: string, rp: string): { path: string } | 
   const c = checkContained(ws, rp, 'file', base); if (!c.ok) return siteCode(RECEIPT, c.reason, wsRel(ws, rp), c.onDisk);
   return c.exists ? { path: c.path } : 'absent';
 }
-/** I2d: every receipt-listed source in order, then the receipt itself (last, so restore writes it after every skill file). */
-function collectSources(ws: string, base: string, listed: unknown[], rp: string): { files: BackupEntry[]; sources: BackupSource[]; skipped: string[] } | string {
+/** The receipt's entries; none when it is absent or has no `files` array (N105: I8b refuses that one post-install). */
+function listedEntries(ws: string, layoutBase: string, receipt: { path: string } | string): unknown[] | string {
+  if (typeof receipt === 'string') return receipt === 'absent' ? [] : receipt;
+  const loaded = loadReceipt(ws, layoutBase, receipt.path);
+  if (!loaded.ok) return loaded.error === 'install-receipt-missing' ? [] : UNREADABLE;
+  return loaded.record?.files ?? [];
+}
+/** I2d: every receipt-listed source in order, every other file the install replaces (B417), then the receipt itself (last, so restore writes it after every skill file). */
+function collectSources(ws: string, base: string, listed: unknown[], replaced: readonly string[], rp: string): { files: BackupEntry[]; sources: BackupSource[]; skipped: string[] } | string {
   const out = { files: [] as BackupEntry[], sources: [] as BackupSource[], skipped: [] as string[] };
+  const listedPaths = listed.map((item) => (item as { path?: unknown } | null)?.path);
+  const planned = new Set([path.resolve(rp)]);
   let total = 0;
-  for (const item of listed) {
-    const p = (item as { path?: unknown } | null)?.path, r = checkSource(ws, base, p, total);
+  for (const [i, p] of [...listedPaths, ...replaced].entries()) {
+    // Left out: a destination planned already, compared exactly (folded case could match a look-alike name); a repeated receipt entry still refuses at authorization.
+    if (i >= listed.length && planned.has(String(p))) continue;
+    const r = checkSource(ws, base, p, total);
     if (r === 'skip') { out.skipped.push(String(p)); continue; }
     if (typeof r === 'string') return r;
-    total += r.entry.size; out.files.push(r.entry); out.sources.push(r.src);
+    total += r.entry.size; out.files.push(r.entry); out.sources.push(r.src); planned.add(r.src.path);
   }
   const rec = out.files.length > 0 ? checkSource(ws, base, rp, total) : 'skip';
   if (typeof rec === 'string') return rec === 'skip' ? out : `receipt-${rec}`;
@@ -68,18 +79,17 @@ function checkTargets(plan: BackupPlan): string | undefined {
   for (const dest of plan.destinations) { const c = checkContained(plan.workspaceRoot, dest.path, 'new-file', plan.dir); if (!c.ok) return siteCode(DIR, c.reason, wsRel(plan.workspaceRoot, dest.path), c.onDisk); }
   return undefined;
 }
-/** LD16: the receipt-listed files and the backup targets, checked with no write. */
-export function planBackup(workspaceRoot: string, host: QorLogicHost, now: Date = new Date()): PlannedBackup {
+/** LD16: the receipt-listed files, the existing files in `replaced` (absolute install destinations) and the backup targets, checked with no write. */
+export function planBackup(workspaceRoot: string, host: QorLogicHost, now: Date = new Date(), replaced: readonly string[] = []): PlannedBackup {
   const layout = HOST_INSTALL_LAYOUTS[host]; if (!layout) return { ok: true, skipped: [] };
   const base = path.join(workspaceRoot, layout.base);
-  const receipt = checkReceipt(workspaceRoot, base, path.join(workspaceRoot, layout.recordPath));
-  if (typeof receipt === 'string') return receipt === 'absent' ? { ok: true, skipped: [] } : refuse(receipt);
-  const loaded = loadReceipt(workspaceRoot, layout.base, receipt.path);
-  if (!loaded.ok) return loaded.error === 'install-receipt-missing' ? { ok: true, skipped: [] } : refuse(UNREADABLE);
-  if (!loaded.record) return { ok: true, skipped: [] }; // N105: no `files` array plans no backup; I8b refuses it post-install
-  if (loaded.record.files.length + 1 > MAX_FILES) return refuse('too-many-files'); // +1: the receipt
-  const found = collectSources(workspaceRoot, base, loaded.record.files, receipt.path);
+  const recordPath = path.join(workspaceRoot, layout.recordPath);
+  const listed = listedEntries(workspaceRoot, layout.base, checkReceipt(workspaceRoot, base, recordPath));
+  if (typeof listed === 'string') return refuse(listed);
+  if (listed.length + 1 > MAX_FILES) return refuse('too-many-files'); // +1: the receipt
+  const found = collectSources(workspaceRoot, base, listed, replaced, recordPath);
   if (typeof found === 'string') return refuse(found);
+  if (found.files.length > MAX_FILES) return refuse('too-many-files'); // restore refuses more
   if (found.files.length === 0) return { ok: true, skipped: found.skipped };
   const dir = path.join(backupsRoot(workspaceRoot, host), now.toISOString().replace(/[:.]/g, '-'));
   const plan: BackupPlan = { workspaceRoot, host, layoutBase: layout.base, base, dir, files: found.files, sources: found.sources, destinations: backupDestinations(dir, found.files) };
@@ -100,7 +110,7 @@ function readSource(plan: BackupPlan, i: number): Buffer | string {
     if (st.size !== id.size || (id.ino === 0n ? st.mtimeNs !== id.mtimeNs : st.dev !== id.dev || st.ino !== id.ino)) return changed; // identity
     const buf = Buffer.alloc(Number(id.size)); let off = 0;
     for (let n = 1; off < buf.length && n > 0; off += n) n = fs.readSync(fd, buf, off, buf.length - off, off);
-    return buf.subarray(0, off);
+    return off === buf.length ? buf : changed; // the file got shorter while it was read
   } finally { fs.closeSync(fd); }
 }
 /** A per-level re-check (N84) of `dir` and the remaining `target`; the first failure's code is kept in `fail`. */

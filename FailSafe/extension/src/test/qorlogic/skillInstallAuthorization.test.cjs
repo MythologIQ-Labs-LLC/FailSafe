@@ -41,7 +41,7 @@ test('T2.17 (a) an install destination BLOCKed refuses with zero spawns and no b
   assert.equal(fs.existsSync(path.join(f.ws, '.failsafe', 'backups')), false);
 });
 
-test('T2.17 (b) all ALLOW evaluates exactly the prediction plus the receipt, in manifest order, then spawns once', async () => {
+test('T2.17 (b) all ALLOW evaluates the backup of the file it replaces (B417), then exactly the prediction plus the receipt, in manifest order, then spawns once', async () => {
   const f = F.mkWs();
   F.write(F.join(f.ws, D1), 'pre-existing');
   const rt = F.mkRuntime(F.MAN, { entries: [{ install_rel_path: 'skills/ghost/SKILL.md', sha256: '0'.repeat(64) }] });
@@ -50,8 +50,10 @@ test('T2.17 (b) all ALLOW evaluates exactly the prediction plus the receipt, in 
   man.files.push({ install_rel_path: 'other/x.md', sha256: '0'.repeat(64) });
   fs.writeFileSync(path.join(rt.vdir, 'manifest.json'), JSON.stringify(man));
   const { gate, run } = await expectInstall(f, undefined, { rt });
-  assert.deepEqual(gate.actions.map((a) => [path.relative(f.ws, a.targetPath).split(path.sep).join('/'), a.type]),
-    [[D1, 'file_write'], [D2, 'file_create'], [F.RECEIPT, 'file_create']]);
+  const seen = gate.actions.map((a) => [path.relative(f.ws, a.targetPath).split(path.sep).join('/'), a.type]);
+  assert.deepEqual(seen.slice(0, 2).map(([rel, type]) => [rel.replace(/^\.failsafe\/backups\/qor-skills\/claude\/[^/]+\//, 'backup:'), type]),
+    [[`backup:${F.MAN[0]}`, 'file_create'], ['backup:backup.json', 'file_create']]);
+  assert.deepEqual(seen.slice(2), [[D1, 'file_write'], [D2, 'file_create'], [F.RECEIPT, 'file_create']]);
   assert.equal(run.calls.length, 1);
 });
 

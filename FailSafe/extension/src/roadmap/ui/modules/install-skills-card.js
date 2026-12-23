@@ -54,7 +54,7 @@ export function renderInstallSkillsCard(state, hubData) {
       ${versionFloorWarning}
       <p style="font-size:0.85rem;color:var(--text-muted);margin:0 0 12px">
         Install governance skills with the Qor-logic v0.176.1 runtime bundled
-        with FailSafe. Existing host skills are backed up before each install.
+        with FailSafe. Every skill file an install replaces is backed up first.
       </p>
       ${renderHostGrid(hosts, running)}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">

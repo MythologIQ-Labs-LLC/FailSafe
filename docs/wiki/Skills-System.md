@@ -161,7 +161,7 @@ Skills defined once propagate across all supported agents:
 
 ## Python runtime
 
-FailSafe runs Qor-logic only with the verified Python runtime bundled with the extension; it never uses a Python or pip installed on your machine. `failsafe.qorlogic.pythonPath` is deprecated: a set value is read only to detect an existing external Qor-logic install and is never run. Existing skill files are backed up under `.failsafe/backups/qor-skills/` before each install; restore them with **FailSafe: Restore Qor-logic Skills from Backup**.
+FailSafe runs Qor-logic only with the verified Python runtime bundled with the extension; it never uses a Python or pip installed on your machine. `failsafe.qorlogic.pythonPath` is deprecated: a set value is read only to detect an existing external Qor-logic install and is never run. Every skill file that an install replaces is first copied to `.failsafe/backups/qor-skills/`, also one you wrote or edited yourself. In Enforce mode the active intent must cover that folder too. If a file cannot be copied in full, nothing is installed. That happens when the disk is full, when one skill file is over 8 MiB or when all of them together are over 128 MiB; for a size limit the message names the file. Restore the newest backup with **FailSafe: Restore Qor-logic Skills from Backup**. Each install makes its own backup, and older ones stay in a dated folder per install: after a second install your own file from before the first one is in the older folder, and you copy it back by hand.
 
 ## Related Pages
 
