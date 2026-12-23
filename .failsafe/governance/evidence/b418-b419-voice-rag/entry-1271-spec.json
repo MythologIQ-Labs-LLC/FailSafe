@@ -1,0 +1,14 @@
+{
+ "number": 1271,
+ "title": "PLAN - plan-voice-b418-rag-b419 (iteration 2)",
+ "fields": {
+  "Timestamp": "2026-12-23T05:13:04Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-23T0513-42678c`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-voice-b418-rag-b419.md` (iteration 2, sha256 a5de829183b0eda72a37b4c38411609cbce1cfb53a41b0fd18aa37ecd04dab57; supersedes iteration 1, sha256 78759ead99e7d914a28c6617fc0a421ffe9d48fd02db80995951a71523655652)",
+  "Gate": "`.qor/gates/2026-12-23T0513-42678c/plan-iter1.json` (the first plan gate of this session, for iteration 2; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "Plan: an installed Voice Pack is served, and ragEnabled: false stops the local event store (B418, B419). Written, and audited 2 times, before the change was made on the branch. The entries of this loop were written together after its last audit, because three changes were prepared side by side and the ledger is one chain. No person reviewed this plan."
+}

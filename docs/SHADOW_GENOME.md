@@ -5533,3 +5533,54 @@ The plan was refused before any code was changed: a new test failed on Windows l
 None by the Judge. Iteration 3 answers it.
 
 ---
+
+## Failure Entry #445
+
+**Date**: 2026-12-23T05:13:03Z
+**Verdict ID**: GATE TRIBUNAL plan-skills-b417-468 iteration 1 VETO (session 2026-12-23T0513-f3044c; report .failsafe/governance/evidence/b417-468-skill-files/AUDIT-PLAN-iter1.md; ledger Entry #1266)
+**Failure Mode**: edge-case, data-loss
+
+### What Failed
+The plan was refused before any code was changed: on a full disk a cut-off backup counted as complete, and the user's file was then replaced.
+
+### Pattern to Avoid
+- One write call may store only a part. Write until every byte is out or fail, and test a backup with a write that stops halfway.
+
+### Remediation Attempted
+None by the Judge. Iteration 2 answers it.
+
+---
+
+## Failure Entry #446
+
+**Date**: 2026-12-23T05:13:04Z
+**Verdict ID**: GATE TRIBUNAL plan-voice-b418-rag-b419 iteration 1 VETO (session 2026-12-23T0513-42678c; report .failsafe/governance/evidence/b418-b419-voice-rag/AUDIT-PLAN-iter1.md; ledger Entry #1270)
+**Failure Mode**: specification-drift
+
+### What Failed
+The plan was refused before any code was changed: four texts promised more than the code does: an old changelog line, when the pack is checked, what false stops, and what a value that is not true or false does.
+
+### Pattern to Avoid
+- When a setting starts to work, search every text that said it did not. A privacy text must name what is still recorded.
+
+### Remediation Attempted
+None by the Judge. Iteration 2 answers it.
+
+---
+
+## Failure Entry #447
+
+**Date**: 2026-12-23T05:13:05Z
+**Verdict ID**: GATE TRIBUNAL plan-seal-709 iteration 1 VETO (session 2026-12-23T0513-7980c3; report .failsafe/governance/evidence/issue-709-seal-order/AUDIT-PLAN-iter1.md; ledger Entry #1274)
+**Failure Mode**: edge-case, specification-drift
+
+### What Failed
+The plan was refused before any code was changed: the check accepted a later merge of records only as the release merge, the version step left out documents that CI checks, and two frozen steps did not fit.
+
+### Pattern to Avoid
+- Rehearse a procedure to its end on different days, and attack a check with a commit that is almost right.
+
+### Remediation Attempted
+None by the Judge. Iteration 2 answers it.
+
+---

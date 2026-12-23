@@ -1,0 +1,15 @@
+{
+ "plan": ".failsafe/governance/plans/plan-skills-b417-468.md",
+ "evidence": ".failsafe/governance/evidence/b417-468-skill-files",
+ "iteration": 2,
+ "risk": "L3",
+ "superseded": [
+  "0a6d9898112fb0383ccf05515fe31666403ce17b3f5fe9daba3a8fb3b2d1d91b"
+ ],
+ "authorization": ".failsafe/governance/evidence/batch-20261223-2/OWNER-AUTHORIZATION.md",
+ "commits": [
+  "96128dd0"
+ ],
+ "tests": 78,
+ "session": "2026-12-23T0513-f3044c"
+}

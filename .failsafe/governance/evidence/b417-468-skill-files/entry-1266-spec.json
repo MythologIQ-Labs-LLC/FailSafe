@@ -1,0 +1,16 @@
+{
+ "number": 1266,
+ "title": "GATE TRIBUNAL - plan-skills-b417-468 (iteration 1) VETO",
+ "fields": {
+  "Timestamp": "2026-12-23T05:13:03Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0513-f3044c`",
+  "Risk Grade": "L3",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-skills-b417-468.md` (iteration 1, sha256 0a6d9898112fb0383ccf05515fe31666403ce17b3f5fe9daba3a8fb3b2d1d91b; copy at `.failsafe/governance/evidence/b417-468-skill-files/PLAN-iter1.md`)",
+  "Report": "`.failsafe/governance/evidence/b417-468-skill-files/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)",
+  "Gate": "none written: one audit gate is written per session, for the iteration that ends the loop"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: on a full disk a cut-off backup counted as complete, and the user's file was then replaced. Nothing had been implemented. Shadow Genome Failure Entry #445."
+}

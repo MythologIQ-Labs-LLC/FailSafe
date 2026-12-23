@@ -1,0 +1,49 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-23T0513-42678c",
+  "files_touched": [
+    "CHANGELOG.md",
+    "FailSafe/extension/CHANGELOG.md",
+    "FailSafe/extension/README.md",
+    "FailSafe/extension/src/extension/bootstrapServers.ts",
+    "FailSafe/extension/src/extension/bootstrapVoicePack.ts",
+    "FailSafe/extension/src/roadmap/routes/VoicePackRoute.ts",
+    "FailSafe/extension/src/roadmap/services/ConsoleRouteRegistrar.ts",
+    "FailSafe/extension/src/shared/ConfigManager.ts",
+    "FailSafe/extension/src/shared/types/config.ts",
+    "FailSafe/extension/src/test/roadmap/ConsoleRouteRegistrar.test.ts",
+    "FailSafe/extension/src/test/roadmap/VoicePackServing.test.ts",
+    "FailSafe/extension/src/test/sentinel/SentinelDaemon.rag-setting.test.ts",
+    "docs/BACKLOG.md",
+    "docs/FEATURE_INDEX.md",
+    "docs/INTEGRATIONS.md",
+    "docs/architecture/INTEGRATION_PORTFOLIO.md",
+    "docs/architecture/integrations/voice-pack.md",
+    "docs/wiki/Configuration-Reference.md",
+    "docs/wiki/Ledger-Checkpoints-and-Integrity.md",
+    "docs/wiki/Sentinel-Enforcement-Engine.md"
+  ],
+  "commits": [
+    "c1ba1b2e"
+  ],
+  "plan_sha256": "a5de829183b0eda72a37b4c38411609cbce1cfb53a41b0fd18aa37ecd04dab57",
+  "test_summary": {
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "command": "the test files this change adds or edits, on the combined branch, on Linux"
+  },
+  "report_path": ".failsafe/governance/evidence/b418-b419-voice-rag/IMPLEMENTATION.md",
+  "report_content_hash": "f3a0562f9a20c5a0e263f89346518ea560b1f5b08309d3f5bb440cb44313ef9d",
+  "delivery_status": "implemented after the audit PASS; not sealed or merged",
+  "ts": "2026-12-23T05:13:04Z",
+  "source_revision": "1ef2e9a7752d9c844fc64b5998ad4c31bb49c937",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T05:13:04Z"
+  }
+}

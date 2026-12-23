@@ -1,0 +1,16 @@
+{
+ "number": 1274,
+ "title": "GATE TRIBUNAL - plan-seal-709 (iteration 1) VETO",
+ "fields": {
+  "Timestamp": "2026-12-23T05:13:05Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0513-7980c3`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-seal-709.md` (iteration 1, sha256 50a72db926fb5d03d9f0a72254ba884e631cfd800754730edeadd221ca27a04e; copy at `.failsafe/governance/evidence/issue-709-seal-order/PLAN-iter1.md`)",
+  "Report": "`.failsafe/governance/evidence/issue-709-seal-order/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)",
+  "Gate": "none written: one audit gate is written per session, for the iteration that ends the loop"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: the check accepted a later merge of records only as the release merge, the version step left out documents that CI checks, and two frozen steps did not fit. Nothing had been implemented. Shadow Genome Failure Entry #447."
+}

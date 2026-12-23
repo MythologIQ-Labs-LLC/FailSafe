@@ -1,0 +1,14 @@
+{
+ "number": 1267,
+ "title": "PLAN - plan-skills-b417-468 (iteration 2)",
+ "fields": {
+  "Timestamp": "2026-12-23T05:13:03Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-23T0513-f3044c`",
+  "Risk Grade": "L3",
+  "Target": "`.failsafe/governance/plans/plan-skills-b417-468.md` (iteration 2, sha256 ea7a07a86bb33dfa7d948386d865fecc4c1bd8dd9850698aa4d08558b7f548ec; supersedes iteration 1, sha256 0a6d9898112fb0383ccf05515fe31666403ce17b3f5fe9daba3a8fb3b2d1d91b)",
+  "Gate": "`.qor/gates/2026-12-23T0513-f3044c/plan-iter1.json` (the first plan gate of this session, for iteration 2; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "Plan: a skill install backs up every file it replaces, and uninstall deletes only its own folder (B417, #468). Written, and audited 2 times, before the change was made on the branch. The entries of this loop were written together after its last audit, because three changes were prepared side by side and the ledger is one chain. No person reviewed this plan."
+}

@@ -1,0 +1,16 @@
+{
+ "number": 1270,
+ "title": "GATE TRIBUNAL - plan-voice-b418-rag-b419 (iteration 1) VETO",
+ "fields": {
+  "Timestamp": "2026-12-23T05:13:04Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0513-42678c`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-voice-b418-rag-b419.md` (iteration 1, sha256 78759ead99e7d914a28c6617fc0a421ffe9d48fd02db80995951a71523655652; copy at `.failsafe/governance/evidence/b418-b419-voice-rag/PLAN-iter1.md`)",
+  "Report": "`.failsafe/governance/evidence/b418-b419-voice-rag/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)",
+  "Gate": "none written: one audit gate is written per session, for the iteration that ends the loop"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: four texts promised more than the code does: an old changelog line, when the pack is checked, what false stops, and what a value that is not true or false does. Nothing had been implemented. Shadow Genome Failure Entry #446."
+}

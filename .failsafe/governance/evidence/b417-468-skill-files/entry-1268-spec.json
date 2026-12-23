@@ -1,0 +1,16 @@
+{
+ "number": 1268,
+ "title": "GATE TRIBUNAL - plan-skills-b417-468 (iteration 2) PASS",
+ "fields": {
+  "Timestamp": "2026-12-23T05:13:03Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0513-f3044c`",
+  "Risk Grade": "L3",
+  "Verdict": "PASS",
+  "Target": "`.failsafe/governance/plans/plan-skills-b417-468.md` (iteration 2, sha256 ea7a07a86bb33dfa7d948386d865fecc4c1bd8dd9850698aa4d08558b7f548ec)",
+  "Report": "`.failsafe/governance/evidence/b417-468-skill-files/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0513-f3044c/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/batch-20261223-2/OWNER-AUTHORIZATION.md`, sha256 91accad218e19f134383abf3545cca5bfa05e6ce37867dd8c85f2bf39cda6ed2)"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. #468 stays open for a link swapped in between check and delete, and for install isolation. New backlog item B424 (B-NEW in the plan): Restore offers only the newest backup."
+}
