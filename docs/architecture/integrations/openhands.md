@@ -33,8 +33,8 @@ The event mapping follows the SDK event schema and says the inner action layout 
 
 ## Privileges and scopes
 
-Credential: none for OpenHands; FailSafe reads a file the operator picks `FailSafe/extension/src/extension/openhands-import-command.ts:158-160` (`showOpenDialog({ canSelectMany: false`).
-Secret Storage: FailSafe creates and keeps a 32-byte signing key for the evidence file `FailSafe/extension/src/integrations/agent-observe/openhands-signing.ts:131-134` (`randomBytes(32).toString('hex')`).
+Credential: none for OpenHands; FailSafe reads a file the operator picks `FailSafe/extension/src/extension/openhands-import-command.ts:157-159` (`showOpenDialog({ canSelectMany: false`).
+Secret Storage: FailSafe creates and keeps a 32-byte signing key for the evidence file `FailSafe/extension/src/integrations/agent-observe/openhands-signing.ts:186-189` (`randomBytes(32).toString('hex')`).
 The signature binds records to this install and folder; it is not tamper-proofing against the person who can read the key `FailSafe/extension/src/integrations/agent-observe/openhands-signing.ts:10-12` (`it is not tamper-proofing`).
 No OpenHands API scope is used; a live connection to an OpenHands server would need one and is marked requires separate approval (unverified: none is implemented).
 
@@ -76,7 +76,7 @@ Each record is signed with HMAC-SHA256 over the folder's real path and the recor
 Each write is fsynced before the import is reported as saved `FailSafe/extension/src/integrations/agent-observe/openhands-evidence-file.ts:119-121` (`fs.fsyncSync(fd);`).
 One summary line per import in `.failsafe/logs/transparency.jsonl` `FailSafe/extension/src/integrations/agent-observe/openhands-import.ts:221-226` (`type: 'agent.import.summary'`).
 A shared lock directory `openhands-imports.jsonl.lock` while an import runs `FailSafe/extension/src/integrations/agent-observe/openhands-import.ts:182` (`const lockPath = `).
-The signing key in VS Code Secret Storage under `failsafe.openhandsEvidenceKey.v1` `FailSafe/extension/src/integrations/agent-observe/openhands-signing.ts:27` (`export const EVIDENCE_KEY_ID = 'failsafe.openhandsEvidenceKey.v1';`).
+The signing key in VS Code Secret Storage under `failsafe.openhandsEvidenceKey.v1` `FailSafe/extension/src/integrations/agent-observe/openhands-signing.ts:30` (`export const EVIDENCE_KEY_ID = 'failsafe.openhandsEvidenceKey.v1';`).
 Health evidence of the last import in VS Code workspace state `FailSafe/extension/src/integrations/catalog/integration-health.ts:51` (`export const HEALTH_STATE_KEY = 'failsafe.integrationHealth.v1';`).
 
 ## Graph links
@@ -87,8 +87,9 @@ Proposed (not built): run-to-evidence-to-governance edges in the relationship gr
 ## Customer UI and actions
 
 Command palette: "FailSafe: Import OpenHands Run (observe)" `FailSafe/extension/package.json:210-211` (`"title": "FailSafe: Import OpenHands Run (observe)"`).
-A file picker filtered to JSON `FailSafe/extension/src/extension/openhands-import-command.ts:159` (`'OpenHands run (JSON)': ['json']`).
+A file picker filtered to JSON `FailSafe/extension/src/extension/openhands-import-command.ts:158` (`'OpenHands run (JSON)': ['json']`).
 A modal naming the event count, the high-risk count, what is kept and where it is saved, with one Import button `FailSafe/extension/src/extension/openhands-import-command.ts:129-133` (`as historical evidence?`).
+A second modal, with a "Replace key" button, only when the returned signing key is damaged `FailSafe/extension/src/extension/openhands-import-command.ts:185` (`if (!(error instanceof DamagedEvidenceKeyError)) throw error;`).
 Imported entries appear in the VS Code Agent Timeline panel and the Console Timeline `FailSafe/extension/src/integrations/agent-observe/openhands-evidence.ts:2-3` (`for both the VS Code Agent Timeline panel and the Console Timeline`).
 Status: the Console Integrations catalog card `FailSafe/extension/src/roadmap/ui/modules/integration-catalog-renderer.js:196` (`fetch('/api/v1/integrations/catalog')`).
 
@@ -107,6 +108,9 @@ Disabled: the command warns and returns `FailSafe/extension/src/extension/openha
 Unreadable file or invalid JSON records failing / contract on the card `FailSafe/extension/src/integrations/agent-observe/agent-observe-health.ts:27` (`case 'unreadable': return ['failing', 'contract'];`).
 An unsupported version records failing / unsupported_version `FailSafe/extension/src/integrations/agent-observe/agent-observe-health.ts:26` (`case 'unsupported-version': return ['failing', 'unsupported_version'];`).
 No evidence key installed: the import is refused and nothing is written `FailSafe/extension/src/extension/openhands-import-command.ts:135-137` (`OpenHands import NOT saved`).
+A returned signing key that is not a key: the import is refused, nothing is written, and only the operator's "Replace key" stores a new one `FailSafe/extension/src/integrations/agent-observe/openhands-signing.ts:147` (`throw new DamagedEvidenceKeyError();`).
+No signing key returned: a new one is created without a question; VS Code answers the same for a key that was never stored, could not be decrypted or cannot be read now, so earlier records can become unverified `FailSafe/extension/src/integrations/agent-observe/openhands-signing.ts:146` (`if (existing === undefined) return this.storeNewKey();`).
+An evidence line nested too deeply to check is unverified and does not stop the lines after it `FailSafe/extension/src/integrations/agent-observe/openhands-signing.ts:92` (`One nested deeper than the stack allows throws here`).
 An active lock refuses concurrent import; stale modern lock directories use the shared lease recovery. A legacy regular-file lock always blocks until the operator confirms older writers have exited and removes it manually; its age cannot prove abandonment. Mixed-version concurrent imports are not allowed `FailSafe/extension/src/integrations/agent-observe/openhands-import.ts:44-45` (`const LOCK_TIMEOUT_MS`).
 Only an export that declares its own version can make the card contract-verified `FailSafe/extension/src/integrations/agent-observe/agent-observe-health.ts:22-25` (`Only a version declared in the export file itself counts toward contract-verified.`).
 Offline: the import never needs the network (unverified beyond the module imports named above).
@@ -117,7 +121,7 @@ Stale: lines that no longer verify (edited by hand, or written by another instal
 Scenario: enable the integration, import an exported run, confirm, see the events in the Agent Timeline, import the same file again and see zero new events `FailSafe/extension/src/extension/openhands-import-command.ts:151` (`skipped ${result.duplicates} duplicate(s)`).
 Metric: a repeat import adds zero lines, and a re-export with one new event adds exactly one (threshold: exact counts) `FailSafe/extension/src/test/integrations/agent-observe/openhands-import.test.ts:154` (`a repeat import adds nothing; a re-export with one new event adds only it`).
 Existing test: `FailSafe/extension/src/test/integrations/agent-observe/openhands-import.extensionHost.test.ts:1-4` (`the OpenHands import command logic end to end`) (installed-vscode).
-No real OpenHands export has been checked against the mapper; that is open as B230 `docs/BACKLOG.md:586` (`the OpenHands export layout and its run-identity fields are unconfirmed`).
+No real OpenHands export has been checked against the mapper; that is open as B230 `docs/BACKLOG.md:587` (`the OpenHands export layout and its run-identity fields are unconfirmed`).
 Installed-extension test: no test installs the packaged VSIX and runs this command (unverified).
 
 ## Recommended disposition
@@ -126,6 +130,7 @@ Owner decision 2026-10-18 (#538), accepting the recommendation: **MAINTAIN**. Th
 
 ## Open defects
 
-`[B230]` validate the OpenHands mapping against real exports `docs/BACKLOG.md:586` (`Validate Jira, Linear, Sentry and OpenHands against live disposable accounts`).
-`[B231]` the import's own `wx` lock blocks imports after a crash or when a clone ships the lock file `docs/BACKLOG.md:587` (`imports are refused until the file is deleted by hand`).
+`[B230]` validate the OpenHands mapping against real exports `docs/BACKLOG.md:587` (`Validate Jira, Linear, Sentry and OpenHands against live disposable accounts`).
+`[B231]` the import's own `wx` lock blocks imports after a crash or when a clone ships the lock file `docs/BACKLOG.md:588` (`imports are refused until the file is deleted by hand`).
+`[B415]` a signing key for which VS Code returns no value is replaced without a question `docs/BACKLOG.md:840` (`VS Code returns no value for the OpenHands signing key`).
 The documentation index row is stale (still "Planned") `docs/integrations/INTEGRATION_DOCS_INDEX.md:71` (`#105 (Group C)`).
