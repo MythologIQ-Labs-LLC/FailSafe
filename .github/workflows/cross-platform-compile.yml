@@ -40,3 +40,18 @@ jobs:
       # Local OpenSSL test TSA and software test keys only; no owner key, network TSA, checkout mutation or release publication.
       - name: G4 atomic record publication on native filesystem
         run: node --test src/test/scripts/g4RecordAtomicity.test.cjs
+      # The commit hook and MCP client tests use real git commits and a real server process.
+      # Linux runs them in the required suite. One command: PowerShell goes on after a failing one.
+      - name: Commit hook and MCP client tests on Windows
+        if: runner.os == 'Windows'
+        run: >-
+          npx mocha --ui tdd --exit
+          --file out/test/governance/CommitGuard.hookRepair.test.js
+          --file out/test/governance/CommitGuard.originalHook.test.js
+          --file out/test/governance/CommitGuard.states.test.js
+          --file out/test/governance/CommitGuard.test.js
+          --file out/test/governance/CommitGuard.wrappedHook.test.js
+          --file out/test/integrations/bicameral/parsers.malformedLists.test.js
+          --file out/test/integrations/mcp/McpClientHost.sdkStdio.test.js
+          --file out/test/integrations/mcp/McpClientHost.test.js
+          --file out/test/integrations/mcp/McpClientHost.admission.test.js
