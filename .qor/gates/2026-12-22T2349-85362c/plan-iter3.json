@@ -1,0 +1,81 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-22T2349-85362c",
+  "ts": "2026-12-23T00:00:05Z",
+  "plan_path": ".failsafe/governance/plans/plan-757-editor-save-wording.md",
+  "phases": [
+    "PR #757, merged",
+    "the correction"
+  ],
+  "open_questions": [],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "hotfix",
+  "originating_remediation": "FailSafe issue #505",
+  "boundaries": {
+    "limitations": [
+      "the texts were found by search and by the first audit's reading, so one phrased in a way nobody looked for can remain",
+      "no test covers the README, the wiki, the process guide, the settings descriptions, the menu, the mode picker or the VETO dialog",
+      "agent files that an earlier release wrote, `codex.md` and `.github/copilot-instructions.md` here among them, keep the old sentence until the agent is governed again",
+      "`AGENTS.md` and `CLAUDE.md` in this repository hold it too, are not written by the injector, and are left because they are the owner's instructions to agents",
+      "the block says that FailSafe audits file changes, which holds while Sentinel runs and for the file types it watches",
+      "changelog lines of published versions are left",
+      "\"L3 approvals on supported paths\" still names no path",
+      "no installed VS Code was used"
+    ],
+    "non_goals": [
+      "changing what FailSafe enforces",
+      "making editor saves block (the owner ruled that they are observed only, #505)",
+      "making quarantine or strict mode do anything"
+    ],
+    "exclusions": [
+      "any new dependency",
+      "any change under `.github/`",
+      "version bump, tag or publication"
+    ]
+  },
+  "feature_inventory_touches": [
+    {
+      "entry_id": "FX058",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/genesis/FailSafeChatParticipant.test.ts",
+      "test_descriptor": "with no active intent, /status says that editor saves are observed and does not say that writes are blocked"
+    },
+    {
+      "entry_id": "FX299",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/governance/GovernanceStatusBar.test.ts",
+      "test_descriptor": "with no active intent, the tooltip says that editor saves are observed and does not say BLOCKED"
+    },
+    {
+      "entry_id": "FX591",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/education/lessons.test.ts",
+      "test_descriptor": "the governance-mode lesson and the three terms about blocking and approval say at every level that editor saves are observed"
+    },
+    {
+      "entry_id": "FX594",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/education/governance-mode-card.test.ts",
+      "test_descriptor": "the mode card shows that editor saves are observed"
+    }
+  ],
+  "ci_commands": [
+    "`cd FailSafe/extension && npm run compile` - compile sources and tests",
+    "`cd FailSafe/extension && npm run lint` - ESLint",
+    "`cd FailSafe/extension && npm test` - the VS Code host suites",
+    "`npm --prefix FailSafe/extension run test:node` - repository node guard suites"
+  ],
+  "iteration": 3,
+  "source_revision": "667dcee7cf47eb9b8c50a47bb88986af5b1b62a9",
+  "plan_sha256": "cbaa290f192271e56fd5340e8829cfad4cea15cd315e55117bfbc4f675ac828f",
+  "supersedes_plan_sha256": "57032b50d384171f18a0707ab5937d228e54b8d7e87773158917f22487135f27",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T00:00:06Z"
+  }
+}

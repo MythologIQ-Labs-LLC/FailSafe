@@ -108,7 +108,7 @@ CREATE TABLE agent_registry (
 
 When an agent is quarantined:
 
-1. All pending actions are blocked
+1. Its influence weight drops to 0.1; its actions are not blocked by this
 2. Agent is flagged in the registry
 3. Quarantine reason and timestamp recorded
 4. EventBus broadcasts `agentQuarantined` event

@@ -1,0 +1,16 @@
+{
+ "number": 1218,
+ "title": "GATE TRIBUNAL - plan-757-editor-save-wording (iteration 2) VETO",
+ "fields": {
+  "Timestamp": "2026-12-23T00:00:06Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-22T2349-85362c`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-757-editor-save-wording.md` (iteration 2, sha256 57032b50d384171f18a0707ab5937d228e54b8d7e87773158917f22487135f27, copy at `.failsafe/governance/evidence/issue-505-wording/PLAN-iter2.md`; candidate c9d07a2f)",
+  "Report": "`.failsafe/governance/evidence/issue-505-wording/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)",
+  "Gate": "none written: one audit gate is written per session, for the iteration that ends the loop"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL of iteration 2 by an AI subagent that wrote none of it; no person reviewed this audit. B1 is answered, B2 and B3 partly. Five binding findings, all text: V1 to V4, three of the correction's own sentences were not exact and the README still said that strict mode blocks; V5, the plan was wrong about the agent files left and about the precedents. Four more shipped or public texts must be corrected before the release. No behaviour changed and both tests are real. The owner's answer on AI audits does not name this correction. Shadow Genome Failure Entry #430."
+}

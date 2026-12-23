@@ -43,7 +43,7 @@ powershell -ExecutionPolicy Bypass -File tools/reliability/prepush-validate.ps1
 
 | Mode | Behavior | Use It When |
 | --- | --- | --- |
-| `enforce` | Strict policy gating (default) | governed development, compliance-critical workflows |
+| `enforce` | Policy gates on supported paths; editor saves are observed, not prevented (default) | governed development, compliance-critical workflows |
 | `assist` | Guidance and lightweight friction | normal development with guardrails |
 | `observe` | Logs and reports without hard stops | baseline visibility, exploration |
 

@@ -5250,3 +5250,65 @@ The narrower rule answered a non-binding note of the audit before. Its effect on
 None by the Judge. REMEDIATE #1206 and iteration 4 (PLAN #1207): one shared rule and a table of all states and actions.
 
 ---
+
+## Failure Entry #429
+
+**Date**: 2026-12-22T23:49:28Z
+**Verdict ID**: GATE TRIBUNAL plan-757-editor-save-wording iteration 1 VETO (session 2026-12-22T2349-85362c; report .failsafe/governance/evidence/issue-505-wording/AUDIT-PLAN-iter1.md; ledger Entry #1216)
+**Failure Mode**: infrastructure-mismatch, specification-drift (a change that removed false promises of protection wrote a new one)
+
+### What Failed
+PR #757 corrected texts that said FailSafe blocks an editor save. One of its new sentences said that size limits are evaluated at save time, which no code does, and other texts with the old promise stayed.
+
+### Why It Failed
+The sentence was reworded to drop the word that was wrong, and what was left was not checked against the code. The search looked for the known phrases only. No audit ran before the merge.
+
+### Pattern to Avoid
+- When a sentence claims that something is checked or blocked, find the code that does it before you keep or rewrite the sentence.
+- Search for the claim in other words, not only for the phrase that was reported.
+
+### Remediation Attempted
+None by the Judge. Iteration 2 (PLAN #1217) corrects every text the audit listed and adds tests for the two that ship in source.
+
+---
+
+## Failure Entry #430
+
+**Date**: 2026-12-23T00:00:06Z
+**Verdict ID**: GATE TRIBUNAL plan-757-editor-save-wording iteration 2 VETO (session 2026-12-22T2349-85362c; report .failsafe/governance/evidence/issue-505-wording/AUDIT-PLAN-iter2.md; ledger Entry #1218)
+**Failure Mode**: infrastructure-mismatch, specification-drift (the correction's own sentences were not checked against the code)
+
+### What Failed
+Three replacement sentences were true for the case the first audit described and false for others: when switching mode stops a denial, which dialog offers it, and which actions wait for approval.
+
+### Why It Failed
+Entry #429 already named the rule: find the code that does it before a sentence is rewritten. It was applied to the four facts in the plan and not to every sentence that changed.
+
+### Pattern to Avoid
+- For each changed sentence, write down the code that makes it true, or do not change it.
+- Search for the setting or feature by its name too, not only for the wording of the claim.
+
+### Remediation Attempted
+None by the Judge. Iteration 3 (PLAN #1219).
+
+---
+
+## Failure Entry #431
+
+**Date**: 2026-12-23T00:15:04Z
+**Verdict ID**: GATE TRIBUNAL plan-757-editor-save-wording iteration 3 VETO (session 2026-12-22T2349-85362c; report .failsafe/governance/evidence/issue-505-wording/AUDIT-PLAN-iter3.md; ledger Entry #1220)
+**Failure Mode**: infrastructure-mismatch (a new sentence promised that every other write is found)
+
+### What Failed
+The interceptor term no longer said that every action passes a checkpoint. It said instead that everything else is found afterwards. Sentinel watches a fixed list of file types and only while it runs.
+
+### Why It Failed
+A false promise was replaced by a positive claim instead of being taken out, and the claim was not looked up. The same happened in #429 and #430.
+
+### Pattern to Avoid
+- Take a false promise out, or say what is not done. Do not trade it for another promise.
+
+### Remediation Attempted
+None by the Judge. REMEDIATE #1221 and iteration 4 (PLAN #1222).
+
+---

@@ -1,6 +1,6 @@
 # QoreLogic Governance Layer
 
-QoreLogic is the deterministic governance engine at the heart of FailSafe. It enforces safety policies at the editor boundary using code, not prompts.
+QoreLogic is the deterministic governance engine at the heart of FailSafe. It decides safety policy with code, not prompts, and applies it where FailSafe controls the action. Editor saves are observed, not prevented by FailSafe.
 
 ## Philosophy: Deterministic vs. Prompt-Based
 
@@ -30,7 +30,7 @@ Each risk grade has deterministic requirements:
 |-------|------|-------------|-------------|-------------------|
 | **L1** | Routine | Heuristic check, 10% sampling | Yes | System |
 | **L2** | Functional | Full Sentinel pass | No | Sentinel |
-| **L3** | Critical | Formal verification + human approval | No | Overseer (human) |
+| **L3** | Critical | Formal verification + human approval (queued for a human; a saved file is not held back) | No | Overseer (human) |
 
 ### 3. Ledger Recording
 

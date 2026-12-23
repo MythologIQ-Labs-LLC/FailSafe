@@ -8,7 +8,7 @@ FailSafe uses a three-tier risk classification system to determine the governanc
 |-------|------|-------------|-------------|-------------|-----------|
 | **L1** | Routine | Low impact, non-functional changes | Heuristic check, 10% sampling | Yes | System |
 | **L2** | Functional | Medium impact, logic changes | Full Sentinel pass | No | Sentinel |
-| **L3** | Critical | High impact, security-sensitive | Formal + human approval | No | Overseer (human) |
+| **L3** | Critical | High impact, security-sensitive | Formal + human approval (queued for a human; a saved file is not held back) | No | Overseer (human) |
 
 ## L1 — Routine
 
@@ -55,7 +55,7 @@ High-risk changes touching security-sensitive areas.
 
 **Governance**:
 - Formal verification required
-- Human (Overseer) approval required
+- Human (Overseer) approval required; FailSafe queues it and does not hold back a file saved in the editor
 - Full audit trail with SLA enforcement
 - Time-limited approval queue (default: 120s first response SLA)
 

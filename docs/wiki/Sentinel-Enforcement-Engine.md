@@ -113,9 +113,9 @@ interface HeuristicPattern {
 |---------|---------|--------|
 | **PASS** | No issues detected | Allow, record to ledger |
 | **WARN** | Non-blocking issue found | Allow with warning, record to ledger |
-| **BLOCK** | Critical issue found | Block in Enforce mode, record to Shadow Genome |
+| **BLOCK** | Critical issue found | Report the finding, record to Shadow Genome; editor saves are observed, not prevented |
 | **ESCALATE** | Requires human review | Queue for L3 approval |
-| **QUARANTINE** | Agent is untrusted | Quarantine agent, block all actions |
+| **QUARANTINE** | Agent is untrusted | Mark the agent as quarantined and lower its influence; its actions are not blocked by this |
 
 ## RAG Store
 

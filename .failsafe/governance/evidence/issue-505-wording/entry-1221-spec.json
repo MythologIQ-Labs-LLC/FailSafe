@@ -1,0 +1,15 @@
+{
+ "number": 1221,
+ "title": "REMEDIATE - plan-757 audit loop (three VETOs in a row)",
+ "fields": {
+  "Timestamp": "2026-12-23T00:15:04Z",
+  "Phase": "REMEDIATE",
+  "Author": "Governor",
+  "Session": "`2026-12-22T2349-85362c`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-757-editor-save-wording.md` (VETO #1216, #1218 and #1220)",
+  "Report": "`.failsafe/governance/evidence/issue-505-wording/REMEDIATE-505.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-22T2349-85362c/remediate.json` (ai_provenance remediate / claude; human_oversight absent)"
+ },
+ "body": "Native /qor-remediate, started by hand because the automatic escalator reads audit gates and none is written for a refused iteration. Pattern: each false promise was replaced by a new positive claim that nobody had looked up in the code. Countermeasure, binding on iteration 4 and its audit: take a false promise out or say what FailSafe does not do; the third audit's table of sentences and code is the reference; iteration 4 changes only the lines that LD6 of the plan lists, each with its code. No person reviewed this."
+}

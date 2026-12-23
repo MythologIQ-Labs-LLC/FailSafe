@@ -95,7 +95,7 @@ Priority 1 is where a customer is exposed today (data leaves the machine without
 10. **open-design**: the UI offers create_artifact and the SSE setting is shipped, but both are switched off in code (F12, B266).
 11. **mcp-catalog**: in v6.0.8 the Console route wrote `.mcp.json` without a server-side confirmation (F15, B267); fixed on main by #538.
 12. **marketplace**: installs are inert behind a written release gate; finish the gate or retire the install path.
-13. **agent-config-injection**: the injected text overstates enforcement (B256); the remove and bulk paths have no caller.
+13. **agent-config-injection**: the injected text overstated enforcement (B256, corrected); the remove and bulk paths have no caller.
 14. **shield-receipts**: a credibility asset whose every path is unreachable (B216; the damaged ledger, #467, blocks it).
 15. **agent-audit**: reads five workspace-relative files only, so a clean result says little.
 16. **qor-logic-consumer**: hardened and tested; on main (#463 PR-2) it runs only the verified embedded 0.176.1 runtime, with no user Python or pip, and conformance with 0.176.1 is not attested (the tested-against version is still 0.169.0).

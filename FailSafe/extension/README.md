@@ -173,11 +173,11 @@ Under the hood this is a governance-integrity release. Five checks were found re
 - **Integration hardening + a 69% smaller package.** MCP installs can no longer destroy an unparseable `.mcp.json`; SARIF/Sentry imports are malformed-proof and never silently drop findings; the PR-linkage check paginates (no more false findings); build intermediates and governance scan outputs can never ship in the VSIX.
 - **Enforce is now the default governance mode.** New and never-configured installs use Enforce policy checks by default, including L3 approvals on supported paths. Editor saves are observed, not prevented by FailSafe. Observe and Assist are unchanged and one command away (`FailSafe: Set Governance Mode`); a one-time notice on upgrade offers the mode picker. Unresolvable mode values and a missing ACP mode mirror now fail closed to enforce.
 - **Enforcement works on every tier.** Editor-save policy evaluation no longer consults any feature gate; it does not prevent the save.
-- **Enforce-mode Create Intent flow.** Creating an intent in enforce mode first selects the plan it serves, with an explicit switch-mode escape; the writes-blocked dialog offers `Set Governance Mode`.
+- **Enforce-mode Create Intent flow.** Creating an intent in enforce mode first selects the plan it serves, with an explicit switch-mode escape; with no active intent, the FailSafe menu also offers `Set Governance Mode`.
 - **Cleaner product surface.** The observe-mode advisory banner and settings hint are removed, and `/api/v1/status` now reports the true governance mode.
 - **Agent Skills marketplace category.** Install the MIT-licensed [mattpocock/skills](https://github.com/mattpocock/skills) packs (Wayfinder decision-ticket planning + engineering/productivity companions) as governed, risk-scored marketplace entries.
 - **Mind Map view prefs survive reload on any machine.** Fixed a view-preferences identity race caught by the release gate.
-- **More fail-closed hardening + accessibility.** GovernanceRouter verdict faults now block instead of silently allowing; malformed verdict payloads escalate instead of silently PASSing; a malformed META_LEDGER reads as damaged, not idle; L3 escalation-queue failures fail visibly; ACP mirror-write and fs no-client paths fail closed; real ARIA tab semantics on the Command Center nav and sub-view pills; Space push-to-talk guarded against focused controls.
+- **More fail-closed hardening + accessibility.** GovernanceRouter verdict faults are now reported as a denial instead of being allowed silently (for an editor save, observed and not prevented); malformed verdict payloads escalate instead of silently PASSing; a malformed META_LEDGER reads as damaged, not idle; L3 escalation-queue failures fail visibly; ACP mirror-write and fs no-client paths fail closed; real ARIA tab semantics on the Command Center nav and sub-view pills; Space push-to-talk guarded against focused controls.
 
 ## What's New in v5.9.0
 
@@ -212,7 +212,7 @@ The full release-by-release history (v5.x and earlier) lives in [CHANGELOG.md](.
 
 ## QorLogic: The Governance Layer
 
-QorLogic is the deterministic governance engine that enforces safety policies at the editor boundary. It operates on a fundamental principle: **governance decisions are made by code, not by asking an LLM to follow rules.**
+QorLogic is the deterministic governance engine that decides safety policy and applies it where FailSafe controls the action. Editor saves are observed, not prevented by FailSafe. It operates on a fundamental principle: **governance decisions are made by code, not by asking an LLM to follow rules.**
 
 ### Prompt Guidelines vs. Deterministic Governance
 
@@ -234,7 +234,7 @@ QorLogic is the deterministic governance engine that enforces safety policies at
 2. **Policy Evaluation**: Each risk grade has deterministic requirements:
    - **L1**: Heuristic check, 10% sampling, auto-approve
    - **L2**: Full Sentinel pass, no auto-approve
-   - **L3**: Formal verification + human approval required
+   - **L3**: Formal verification + human approval required (queued for a human; a saved file is not held back)
 
 3. **Ledger Recording**: Every governance decision is recorded to an append-only SOA ledger with:
    - Agent identity and trust score
@@ -285,7 +285,7 @@ Switch modes via:
 - Command: `FailSafe: Set Governance Mode`
 - Settings: `failsafe.governance.mode`
 
-### 2. Save-Time Governance Gate
+### 2. Save-Time Policy Check
 
 FailSafe evaluates save operations against the active Intent and reports a policy denial when no active Intent exists or when a file is out of scope. VS Code does not let an extension cancel an editor save, so the denial is observed, not prevented: the file may still be written.
 
@@ -425,7 +425,7 @@ Open Settings and search for `FailSafe`:
 | `failsafe.sentinel.ollamaEndpoint`                | `http://localhost:11434`         | Ollama API endpoint, user settings only. A workspace may name only a local endpoint; another host is used after you allow it (**FailSafe: Forget Sentinel LLM Approvals** clears that) |
 | `failsafe.sentinel.ragEnabled`                    | `true`                           | Persist Sentinel observations to local RAG store                   |
 | `failsafe.qorelogic.ledgerPath`                   | `.failsafe/ledger/soa_ledger.db` | Ledger database path                                               |
-| `failsafe.qorelogic.strictMode`                   | `false`                          | Block on all warnings                                              |
+| `failsafe.qorelogic.strictMode`                   | `false`                          | Reserved: no check reads it yet, so it changes nothing             |
 | `failsafe.qorelogic.l3SLA`                        | `120`                            | L3 response SLA (seconds)                                          |
 | `failsafe.qorelogic.externalRuntime.enabled`      | `false`                          | Deprecated: has no effect. Remove this setting.                    |
 | `failsafe.qorelogic.externalRuntime.baseUrl`      | `http://127.0.0.1:7777`          | Deprecated: has no effect. Remove this setting.                    |

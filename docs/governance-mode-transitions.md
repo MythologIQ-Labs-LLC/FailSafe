@@ -6,7 +6,7 @@ FailSafe operates in one of three governance modes, declared by `failsafe.govern
 
 - **observe** — read-only audit. Verdicts are advisory; no blocking.
 - **assist** — verdicts surface as advisory prompts before destructive actions, but the operator can always proceed.
-- **enforce** — verdicts gate actions; L3-classified operations require approval. **Default for fresh installs** since 2026-08-19 (`EnforcementEngine.getGovernanceModeState` returns `{ mode: 'enforce', defaulted: true }` when config is missing; `package.json` manifest default is `enforce`).
+- **enforce** — verdicts gate actions on supported paths; findings that need a person, and some proposals, are queued for L3 approval. Editor saves are observed, not prevented by FailSafe. **Default for fresh installs** since 2026-08-19 (`EnforcementEngine.getGovernanceModeState` returns `{ mode: 'enforce', defaulted: true }` when config is missing; `package.json` manifest default is `enforce`).
 
 ## Transition triggers
 

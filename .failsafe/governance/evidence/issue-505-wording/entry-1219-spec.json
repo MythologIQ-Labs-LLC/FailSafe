@@ -1,0 +1,14 @@
+{
+ "number": 1219,
+ "title": "PLAN - plan-757-editor-save-wording (iteration 3, answers VETO #1218)",
+ "fields": {
+  "Timestamp": "2026-12-23T00:00:06Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-22T2349-85362c`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-757-editor-save-wording.md` (iteration 3, sha256 cbaa290f192271e56fd5340e8829cfad4cea15cd315e55117bfbc4f675ac828f; supersedes iteration 2)",
+  "Gate": "`.qor/gates/2026-12-22T2349-85362c/plan-iter3.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "Iteration 3, candidate 667dcee7, not pushed. Each replaced sentence was read against the code the plan names, and every text the second audit listed is corrected, the optional ones too, except the four agent files named in the plan. The lessons test now covers three terms at every level. Shadow Genome #429 says that every listed text was corrected and that two texts ship in source; three source files changed and some rows were left on purpose. No person reviewed this plan. Next: an independent /qor-audit of iteration 3."
+}

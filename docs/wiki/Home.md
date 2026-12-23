@@ -41,7 +41,7 @@ FailSafe separates **prompt-based safety** from **kernel-style safety**:
 | Approach | How It Works | Risk |
 |----------|-------------|------|
 | **Prompt-based** | Asks the LLM to follow rules | LLM decides whether to comply |
-| **Kernel-style** (FailSafe) | Evaluates actions at the editor boundary using deterministic policies | Code cannot be persuaded |
+| **Kernel-style** (FailSafe) | Evaluates actions with deterministic policies and applies them where FailSafe controls the action | Code cannot be persuaded |
 
 Governance decisions in FailSafe are made by deterministic TypeScript code, not by asking an LLM. A file containing `api_key` will always trigger L3 classification — no prompt can persuade the code to ignore this trigger.
 

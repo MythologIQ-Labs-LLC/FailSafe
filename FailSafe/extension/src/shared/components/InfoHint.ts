@@ -67,9 +67,9 @@ export const HELP_TEXT = {
   l3Queue: "High-risk items that require explicit human approval before work should proceed.",
   avgTrust: "Average trust score across registered AI agents in the local ledger.",
   quarantined:
-    "Agents isolated after trust violations or suspicious behavior until reviewed.",
+    "Agents marked after trust violations or suspicious behavior until reviewed. Their influence is lowered; their actions are not blocked by this.",
   verdictDecision:
-    "Latest Sentinel outcome. PASS = clear, WARN = caution, BLOCK = stop, ESCALATE = human review, QUARANTINE = isolate agent or session.",
+    "Latest Sentinel outcome. PASS = clear, WARN = caution, BLOCK = stop, ESCALATE = human review, QUARANTINE = mark the agent as untrusted.",
   riskGrade: "Artifact risk grade. L1 = low impact, L2 = elevated review, L3 = critical or human-gated work.",
   noveltyLevels:
     "Novelty tiers from similarity scoring. Higher novelty means the change is less like known patterns and may deserve closer review.",
