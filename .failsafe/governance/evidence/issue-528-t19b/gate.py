@@ -35,7 +35,8 @@ def plan():
                                            "test_path": "src/test/shared/risk-store/riskDocument.copy.test.ts",
                                            "test_descriptor": "a dangling link at the drawn backup name leaves its target uncreated and the copy lands at the next draw"}],
             "ci_commands": re.findall(r"^- `([^`]+)`", section("CI Commands"), re.M),
-            "iteration": C["iteration"], "plan_sha256": content_hash(Path(PLAN))}, ai_provenance.HumanOversight.ABSENT
+            "iteration": C["iteration"], "plan_sha256": content_hash(Path(PLAN)),
+            **({"supersedes_plan_sha256": C["superseded"][-1]} if C.get("superseded") else {})}, ai_provenance.HumanOversight.ABSENT
 
 
 phase = sys.argv[1]

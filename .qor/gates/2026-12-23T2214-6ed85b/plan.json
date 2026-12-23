@@ -14,7 +14,7 @@
   "originating_remediation": "#528 RiskStore T19 (b) fails on Windows",
   "boundaries": {
     "limitations": [
-      "proved on Windows 11 with Node 24.19.0 and Developer Mode on (symlinks allowed); no POSIX host was run here, POSIX behaviour is taken from the open(2) contract and from the ubuntu `test:all` job that already runs T19; without symlink privilege the symlink tests skip, and say so; a link planted in the window between the new check and the open is not closed on Windows (LD3)"
+      "proved on Windows 11 with Node 24.19.0 and Developer Mode on (symlinks allowed); no POSIX host was run here, POSIX behaviour is taken from the open(2) contract and from the ubuntu `test:all` job that already runs T19; without symlink privilege the symlink tests (U1, U2, U3, U5, T19 (b)) skip, and say so, while U4, U6 and the junction test U7 still run; that creating a directory junction needs no privilege on Windows is documented Windows and libuv behaviour and was not shown on this host, where Developer Mode is on and was left on; a link planted in the window between the new check and the open is not closed on Windows (LD3)"
     ],
     "non_goals": [
       "the sibling file-creation sites that share the Windows gap (skillBackupFs.ts, nonceMarkers.ts, nonceStore.ts, trackerConfigWrite.ts, audioVaultIo.ts, lockOwner.ts:86, ArchitectureIndexBootstrap.ts, workspace-evidence-source.ts, openhands-evidence-file.ts) and the risk store's own atomic write through `shared/fileLock`; they are reviewed separately under #528; a shared creation helper; running T19 (b) on Windows CI"
@@ -39,16 +39,17 @@
     "npm run test:runner-coverage",
     "npm run test:node"
   ],
-  "iteration": 1,
-  "plan_sha256": "50a0cf7856a3706d0d39df31c7193503c6f2d79817af66182c1d5b2f67cf7337",
-  "ts": "2026-12-23T22:15:10Z",
-  "source_revision": "0debfad1ed09ce88f1a4d0a4382cddf5126223a8",
+  "iteration": 2,
+  "plan_sha256": "2ac6e3e5961dbac9713e453bd8876dadfdd579c4c0152179b4bc8d5bb1aa0787",
+  "supersedes_plan_sha256": "50a0cf7856a3706d0d39df31c7193503c6f2d79817af66182c1d5b2f67cf7337",
+  "ts": "2026-12-23T22:39:33Z",
+  "source_revision": "b762f7a24e344f00c69ca5a941efabf58c522791",
   "ai_provenance": {
     "system": "Qor-logic",
     "version": "0.176.1",
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "absent",
-    "ts": "2026-12-23T22:15:10Z"
+    "ts": "2026-12-23T22:39:33Z"
   }
 }

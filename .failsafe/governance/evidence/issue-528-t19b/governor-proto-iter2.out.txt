@@ -1,0 +1,6 @@
+   U5 target exists: true 0
+base U5-open-seam PASS
+base U7-junction FAIL: junction target created true !== false 
+   U5 target exists: true 0
+fixed U5-open-seam PASS
+fixed U7-junction PASS

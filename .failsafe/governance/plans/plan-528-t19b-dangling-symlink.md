@@ -3,7 +3,7 @@
 **change_class**: hotfix
 **doc_tier**: standard
 **terms**: none
-**iteration**: 1
+**iteration**: 2
 **Risk Grade**: L2
 **Baseline**: `0debfad1` (main, after #769)
 **Branch**: `fix/528-t19b-dangling-symlink`
@@ -11,8 +11,10 @@
 
 No product code or test is committed on the branch until this plan has a PASS.
 
+Iteration 1 (sha256 50a0cf7856a3706d0d39df31c7193503c6f2d79817af66182c1d5b2f67cf7337) is kept at `.failsafe/governance/evidence/issue-528-t19b/plan-iter1.md`.
+
 **boundaries**:
-- limitations: proved on Windows 11 with Node 24.19.0 and Developer Mode on (symlinks allowed); no POSIX host was run here, POSIX behaviour is taken from the open(2) contract and from the ubuntu `test:all` job that already runs T19; without symlink privilege the symlink tests skip, and say so; a link planted in the window between the new check and the open is not closed on Windows (LD3)
+- limitations: proved on Windows 11 with Node 24.19.0 and Developer Mode on (symlinks allowed); no POSIX host was run here, POSIX behaviour is taken from the open(2) contract and from the ubuntu `test:all` job that already runs T19; without symlink privilege the symlink tests (U1, U2, U3, U5, T19 (b)) skip, and say so, while U4, U6 and the junction test U7 still run; that creating a directory junction needs no privilege on Windows is documented Windows and libuv behaviour and was not shown on this host, where Developer Mode is on and was left on; a link planted in the window between the new check and the open is not closed on Windows (LD3)
 - non_goals: the sibling file-creation sites that share the Windows gap (skillBackupFs.ts, nonceMarkers.ts, nonceStore.ts, trackerConfigWrite.ts, audioVaultIo.ts, lockOwner.ts:86, ArchitectureIndexBootstrap.ts, workspace-evidence-source.ts, openhands-evidence-file.ts) and the risk store's own atomic write through `shared/fileLock`; they are reviewed separately under #528; a shared creation helper; running T19 (b) on Windows CI
 - exclusions: no `.github/workflows` change (a Windows CI step for `RiskStore.test.js` needs separate owner approval); no version bump, tag, release or publication; no change to T19 (a) to (d) or any existing test; no dependency change
 
@@ -20,9 +22,17 @@ No product code or test is committed on the branch until this plan has a PASS.
 
 None.
 
+## Changes since iteration 1
+
+The independent audit refused iteration 1 (ledger #1298, `AUDIT-PLAN-iter1.md`). It upheld the design (LD2) and the citations.
+
+- **B1** (specification-drift) U5 claimed green at the baseline, but its lstat seam does not run before the open at `0debfad1`, so it was red there. U5 now plants from an `fs.openSync` seam, a point both versions reach; prototyped green at the baseline and with LD2. D4 lists the baseline outcome of every test.
+- **B2** (coverage-gap) A directory junction needs no privilege on Windows and is followed the same way. New test U7 plants one and runs without symlink privilege. F1, the limitations line, D1 and the CHANGELOG line now name junctions.
+- **B3** LD3's rationale no longer says a planter could create the file itself (not true for a planter confined to the workspace that points outside it). The grounds are now the unpredictable name, not on disk before the open, and an outcome of an empty file only.
+
 ## What is wrong today
 
-- **F1** On Windows, a dangling symlink planted at the drawn backup name makes `saveCorruptCopy` create an empty file at the link's target, outside `.failsafe/risks/`. The later handle/name check refuses to write bytes, so no data leaks, but a file the store never owns is created wherever the link points.
+- **F1** On Windows, a dangling symlink or a directory junction planted at the drawn backup name makes `saveCorruptCopy` create an empty file at the link's target, outside `.failsafe/risks/`. Creating a junction needs no privilege by documented Windows and libuv behaviour (not shown on this host; see limitations), so this path does not depend on Developer Mode or symlink rights. That the open follows a junction was shown here (Judge probe `judge-probe-extra.out.txt`: `junction + exclusive open OK`, `outside created: true`). The later handle/name check refuses to write bytes, so no data leaks, but a file the store never owns is created wherever the link points.
 - Cause: `writeFresh` opens the name with `O_WRONLY|O_CREAT|O_EXCL|NOFOLLOW`, where `NOFOLLOW` is `O_NOFOLLOW ?? 0`. Node on Windows defines no `O_NOFOLLOW` (and no other no-follow create flag), and an exclusive create there follows a dangling link and creates its target. A live link gives EEXIST, which is why only the dangling case shows.
 - Introduced with #517 (`b653dab8`, `dac1973b`). T19 never ran on Windows: the only Windows step that touches the risk store runs `RiskStore.multiprocess.test.js`; `RiskStore.test.js` runs in `test:all` on ubuntu only.
 
@@ -53,7 +63,7 @@ Reproduced on this host at `0debfad1`:
     - git show 0debfad1:FailSafe/extension/src/shared/risk-store/riskDocument.ts | grep -nE 'COPY_ATTEMPTS|if \(writeFresh|A failed write is a failed copy' -> 220:      if (writeFresh(full, bytes)) return full;
     - git show 0debfad1:FailSafe/extension/src/shared/risk-store/riskDocument.ts | grep -nE 'COPY_ATTEMPTS|if \(writeFresh|A failed write is a failed copy' -> 222:      // A failed write is a failed copy; the refusal itself still stands.
   - The open flags, the post-open `fstat`/`lstat` identity check and the byte write stay as they are. On POSIX the open already fails with EEXIST on any existing name (open(2): with O_CREAT and O_EXCL a symbolic link at the name is an existing file), so there the new check changes no outcome and adds one lstat per draw.
-- **LD3** Residual, accepted: on Windows a link planted at the drawn name after the lstat and before the open is still followed, and an empty file can appear at its target. The post-open identity check still keeps every byte out of it, and the copy moves on to the next draw. Reaching this window needs a process that writes into `.failsafe/risks/` while the store runs and that knows a 48-bit random name in advance; such a process can already create that file itself. No Node API on Windows creates a file without following a link at its name, so closing the window needs a native addon, which this lane does not add. A unit test pins this residual (U5) so a change to it is seen.
+- **LD3** Residual, accepted: on Windows a link planted at the drawn name after the lstat and before the open is still followed, and an empty file can appear at its target. The post-open identity check still keeps every byte out of it, and the copy moves on to the next draw. It is accepted on two grounds. First, the name cannot be predicted and is not on disk before the open: it carries a 48-bit random suffix, so a planter must write the link at that exact name after the lstat and before the open, within one of three draws, without having seen the name. Second, the worst outcome is an empty file at a path the planter chose: no byte of the register reaches it. No Node API on Windows creates a file without following a link at its name, so closing the window needs a native addon, which this lane does not add. A unit test pins this residual (U5) so a change to it is seen; it plants the link at the point the window ends, the open itself, which exists at the baseline too.
 - **LD4** Tests are added in a new file, `FailSafe/extension/src/test/shared/risk-store/riskDocument.copy.test.ts`, that calls `saveCorruptCopy` directly. `RiskStore.test.ts` is already 608 lines and is not touched; T19 (b) stays unchanged as the end-to-end proof.
   - grep evidence, one statement per line (line 354 is the same skip in T20):
     - git show 0debfad1:FailSafe/extension/src/test/shared/risk-store/RiskStore.test.ts | grep -nE "\(b\) planted symlinks|absent.txt'\)\), false|this.skip\(\)" -> 292:    test('(b) planted symlinks (dangling and live) are never followed', function () {
@@ -107,7 +117,7 @@ Measured on this host in `probe-alternatives.out.txt` (each primitive aimed at a
 
 ### Affected Files
 
-- `FailSafe/extension/src/test/shared/risk-store/riskDocument.copy.test.ts` - NEW, mocha `tdd`, about 120 lines. Each test makes a fresh temp folder with `risks/` and `outside/`, writes `risks/risks.json` with torn bytes, and calls `saveCorruptCopy(risksPath, bytes, 1n, draws)` with injected draws `d1`, `d2`, `d3`. Symlink tests skip on EPERM from `fs.symlinkSync` with a skip reason naming missing symlink privilege.
+- `FailSafe/extension/src/test/shared/risk-store/riskDocument.copy.test.ts` - NEW, mocha `tdd`, about 120 lines. Each test makes a fresh temp folder with `risks/` and `outside/`, writes `risks/risks.json` with torn bytes, and calls `saveCorruptCopy(risksPath, bytes, 1n, draws)` with injected draws `d1`, `d2`, `d3`. Symlink tests skip on EPERM from `fs.symlinkSync` with a skip reason naming missing symlink privilege. The junction test U7 does not skip: a junction needs no privilege on Windows, and on POSIX `fs.symlinkSync(..., 'junction')` makes a plain symlink, which the existing open already refuses.
 
 ### Unit Tests
 
@@ -115,8 +125,9 @@ Measured on this host in `probe-alternatives.out.txt` (each primitive aimed at a
 - **U2** a live link at draw 1: returns draw 2; the target outside keeps its bytes. Green at the baseline (EEXIST); guards LD2 against a regression.
 - **U3** dangling links at all three draws: returns null; nothing exists at any of the three targets; no regular file named `risks.json.corrupt-*` exists in `risks/`. Red at the baseline on Windows (three targets created).
 - **U4** lstat of draw 1 fails with EACCES (seam LD5): `fs.openSync` is never called with the draw-1 path; returns draw 2 with the input bytes; no entry named draw 1 exists. No symlink needed, so it runs on every host. Red at the baseline (the open happens, and an empty draw-1 file is left behind).
-- **U5** the residual of LD3: the lstat seam plants a dangling link at draw 1 and then reports ENOENT, as a planter winning the window would. Returns draw 2 with the input bytes; draw 1 is still a symlink; the target outside either does not exist (POSIX) or has size 0 (Windows). Green before and after; it pins that bytes never land outside even when the window is won.
+- **U5** the residual of LD3: an `fs.openSync` seam plants a dangling link at draw 1 just before the real open of draw 1 runs, as a planter winning the window would. Returns draw 2 with the input bytes; the seam fired; draw 1 is still a symlink; the target outside either does not exist (POSIX) or has size 0 (Windows). Green at the baseline and after Phase 2, because the open is reached for draw 1 in both (at the baseline there is no lstat before it, after Phase 2 the lstat saw the name absent). Iteration 1 planted from an lstat seam instead; at the baseline no lstat runs before the open, so that version was red there (Judge prototype `judge-proto-tests-0debfad1.out.txt`, `base U5 FAIL`). The open-seam version was prototyped against the compiled baseline and a copy with the LD2 line: `governor-proto-iter2.out.txt`, `base U5-open-seam PASS`, `fixed U5-open-seam PASS`, target on Windows of size 0 in both.
 - **U6** an empty folder: returns draw 1 with the input bytes, `nlink` 1. Green before and after; the check does not break the normal path.
+- **U7** a directory junction at draw 1 that points at an absent folder outside: returns draw 2 with the input bytes; the junction's target is not created; draw 1 is still a link (`lstatSync(...).isSymbolicLink()`). Runs without symlink privilege. Red at the baseline on Windows (target created), green after Phase 2: `governor-proto-iter2.out.txt`, `base U7-junction FAIL: junction target created true !== false`, `fixed U7-junction PASS`; the Judge's J1 shows the same.
 - T19 (b) in `RiskStore.test.ts`, unchanged: red at the baseline on this host, green after Phase 2.
 
 ## Phase 2: refuse an occupied name before the exclusive open
@@ -135,7 +146,7 @@ Measured on this host in `probe-alternatives.out.txt` (each primitive aimed at a
 ### Affected Files
 
 - `docs/FEATURE_INDEX.md` - row FX972: the test column gains `src/test/shared/risk-store/riskDocument.copy.test.ts`; the notes gain one sentence: on Windows, a link at a backup name is now refused before the create (#528, T19 (b)).
-- `FailSafe/extension/CHANGELOG.md` - `[Unreleased]` / `### Fixed`: one line: on Windows, saving a copy of an unreadable risk register no longer creates an empty file where a link planted in `.failsafe/risks/` points (#528).
+- `FailSafe/extension/CHANGELOG.md` - `[Unreleased]` / `### Fixed`: one line: on Windows, saving a copy of an unreadable risk register no longer creates an empty file where a symbolic link or a directory junction planted in `.failsafe/risks/` points; a junction needs no special rights to create (#528).
 
 ## Section 4 Razor
 
@@ -150,10 +161,10 @@ Measured on this host in `probe-alternatives.out.txt` (each primitive aimed at a
 
 ### Deliverable: no backup create through a planted link
 
-- **D1**: The corrupt-register copy is only ever created at a name where no entry existed when it was checked; a dangling or live link, hard link or folder at a drawn name is skipped and its target is never created or written.
+- **D1**: The corrupt-register copy is only ever created at a name where no entry existed when it was checked; a dangling or live symlink, directory junction, hard link or folder at a drawn name is skipped and its target is never created or written.
 - **D2**: `writeFresh` in `FailSafe/extension/src/shared/risk-store/riskDocument.ts` calls `exists(full)` before `fs.openSync(full, CREATE_FLAGS, 0o600)` and returns false when it is true; the file is at most 250 lines; no exported signature changes.
 - **D3**: META_LEDGER PLAN, GATE and IMPLEMENT entries chained from #1296; FEATURE_INDEX FX972 and CHANGELOG updated; GOVERNANCE_INDEX Last Reviewed refreshed; no workflow, version or tag change.
-- **D4**: on this Windows host with symlink privilege: T19 (b) and U1 to U6 pass, after U1, U3, U4 and T19 (b) were observed failing at `0debfad1` (implementation evidence keeps both runs); `npm run test:node` passes. On a host without symlink privilege U1, U2, U3, U5 and T19 (b) skip and the evidence says so.
+- **D4**: on this Windows host with symlink privilege: T19 (b) and U1 to U7 pass after Phase 2. At `0debfad1`, U1, U3, U4, U7 and T19 (b) were observed failing and U2, U5 and U6 passing (implementation evidence keeps both runs); `npm run test:node` passes. On a host without symlink privilege U1, U2, U3, U5 and T19 (b) skip, U4, U6 and U7 run, and the evidence says so.
 
 ## CI Commands
 

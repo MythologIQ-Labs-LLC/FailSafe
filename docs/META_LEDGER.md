@@ -43379,3 +43379,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Independent fresh-context GATE TRIBUNAL by an AI Judge that wrote none of the plan; human_oversight override means no human reviewed this gate, and it overrides no technical finding, test, evidence requirement, release control or merge authorization. The design is upheld: lstat before the exclusive open is the best that Node offers on Windows, and temp file plus hard-link publish keeps the same window at the temp name. Probes and all 29 citations reproduce, and a prototype of the one-line fix turns T19 (b) green with the other RiskStore tests passing. Refused on plan text: U5 is declared green at the baseline but fails there as specified, and no test plants a directory junction, which needs no privilege and is followed the same way. The residual is acceptable once its rationale is corrected. Nothing was implemented. Shadow Genome Failure Entry #454.
 
 ---
+
+### Entry #1299: PLAN - plan-528-t19b-dangling-symlink (iteration 2)
+
+**Timestamp**: 2026-12-23T22:39:42Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-23T2214-6ed85b`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-528-t19b-dangling-symlink.md` (iteration 2, sha256 2ac6e3e5961dbac9713e453bd8876dadfdd579c4c0152179b4bc8d5bb1aa0787, line endings normalized to LF; supersedes iteration 1, sha256 50a0cf7856a3706d0d39df31c7193503c6f2d79817af66182c1d5b2f67cf7337, kept at `.failsafe/governance/evidence/issue-528-t19b/plan-iter1.md`)
+**Gate**: `.qor/gates/2026-12-23T2214-6ed85b/plan-iter2.json` (ai_provenance plan / claude; human_oversight absent)
+**Authorization**: owner authorization 17, `.failsafe/governance/evidence/issue-528-t19b/OWNER-AUTHORIZATION-17.md`, sha256 4baf4165eb1a8ae93d413fa3f0b6bf74fd03fb269569dfc8c5c2fef1b97f4b9e
+
+**Content Hash**: `2ac6e3e5961dbac9713e453bd8876dadfdd579c4c0152179b4bc8d5bb1aa0787`
+**Previous Hash**: `acf3d4de1b5d6fa22930338ba0a151cbc6419f1efed43780ed6fcf252740843a`
+**Chain Hash (Merkle seal)**: `1277c0e809f3a7712db72d17f809726392bf6775f444c3503fbceb7a476f937d`
+
+**Decision**: Plan iteration 2 after VETO #1298; the design (lstat before the exclusive open) is unchanged. U5 now plants the link from an open seam, a point the baseline also reaches, and is prototyped green at the baseline and with the fix. New test U7 plants a directory junction, which needs no privilege by documented Windows behaviour (not shown on this host) and runs without symlink privilege; it is red at the baseline. F1, the limitations, D1 and the CHANGELOG line name junctions. The residual rationale now rests on the unpredictable name and an empty-file-only outcome. Cycle-count escalator: no streak and no session total. Not yet audited; no person reviewed this plan.
+
+---
