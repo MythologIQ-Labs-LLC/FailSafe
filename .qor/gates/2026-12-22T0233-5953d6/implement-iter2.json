@@ -1,0 +1,55 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-22T0233-5953d6",
+  "ts": "2026-12-22T23:59:47Z",
+  "target": ".failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md",
+  "plan_sha256": "c3d0c688f3be8a8d857a2ef5b011229e911213b344d94165968ba6008744a04d",
+  "audit_report": {
+    "path": ".agent/staging/AUDIT_REPORT.md",
+    "sha256": "baa047a42f451185abfb1842fbf7a8c94cd00e70999590591847041234aaeffd"
+  },
+  "files_touched": [
+    "FailSafe/extension/src/shared/fileLock/crossProcessLock.ts",
+    "FailSafe/extension/src/shared/fileLock/lockOwnership.ts",
+    "FailSafe/extension/src/shared/fileLock/staleLockReap.ts",
+    "FailSafe/extension/src/test/shared/fileLock/lockOwnership.test.ts",
+    "FailSafe/extension/src/test/shared/fileLock/lockRelease.test.ts",
+    "FailSafe/extension/src/test/shared/fileLock/staleLockReap.test.ts",
+    "FailSafe/extension/src/test/shared/risk-store/RiskStore.staleRecovery.test.ts",
+    "FailSafe/extension/src/test/shared/risk-store/RiskStore.test.ts",
+    "FailSafe/extension/src/test/shared/risk-store/riskStoreChild.ts",
+    "FailSafe/extension/src/test/shared/risk-store/staleRecoveryGates.ts"
+  ],
+  "commits": [
+    "6e5cdae9",
+    "002957a3",
+    "537c921a"
+  ],
+  "test_summary": {
+    "command": "plan-528 qualification rerun on the merged tree (plan mocha command, regression set, P10 model, lint, test:node, npm test)",
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "full_gate": "merged tree 537c921a on Node v24.19.0 / npm 11.17.0: npm ci, compile, build:package rc 0, lock unchanged; lint 0 errors 148 warnings; plan mocha command 30/30; regression set 131 pass, 1 pending, 1 fail (RiskStore T19 (b), pre-existing open #528 item, fails on main and at 6e5cdae9); P10 model rc 0; test:node 1634 tests, 1622 pass, 0 fail, 12 skipped; npm test ran once: 6362 passing, 29 pending, 1 failing (RiskStore T19 (b)), architecture-index 21 passing; overall rc 1"
+  },
+  "toolchain": {
+    "node": "v24.19.0",
+    "npm": "11.17.0",
+    "os": "Windows 11 Pro 10.0.26300"
+  },
+  "source_revision": "537c921a7360146a785f943622c7510219d0486f",
+  "merged_main": "a5cbf1a9fb0c62af72258e4a431efc675ed02742",
+  "pre_merge_head": "11f432cf668941c5c7b41bef9bf78431425b3c0f",
+  "report_path": ".failsafe/governance/evidence/issue-528-b224/IMPLEMENTATION-merge-a5cbf1a9.md",
+  "report_content_hash": "af11066b3ad3cd8cc32db4a22d63064e93162edd82703a11189e3e12eb3b1923",
+  "deviations": "none new: the merge of main a5cbf1a9 is owner authorization 12 and REDACTION.md section 7; lane ledger #1153-#1161 re-chained as #1200-#1208 and Shadow Genome #421-#423 as #426-#428; lane source and test files byte-identical; CHANGELOG [Unreleased] Fixed union with #505",
+  "delivery_status": "implemented (merge and qualification rerun); not sealed, pushed or merged; RiskStore T19 (b) open #528 acceptance item; Linux (Q1) not claimed",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-22T23:59:47Z"
+  }
+}

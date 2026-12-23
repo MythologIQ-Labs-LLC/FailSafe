@@ -1,0 +1,16 @@
+{
+ "number": 1209,
+ "title": "IMPLEMENT (merge of main a5cbf1a9) - plan-528-b224-stale-lock-recovery (iteration 4); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-22T23:59:47Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-22T0233-5953d6`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-528-b224-stale-lock-recovery.md` (iteration 4, sha256 c3d0c688f3be8a8d857a2ef5b011229e911213b344d94165968ba6008744a04d), audited PASS #1207 (branch-local #1160)",
+  "Merge": "537c921a7360146a785f943622c7510219d0486f (first parent 11f432cf; main a5cbf1a9fb0c62af72258e4a431efc675ed02742 = new pinned base; merge base d06c666b)",
+  "Report": "`.failsafe/governance/evidence/issue-528-b224/IMPLEMENTATION-merge-a5cbf1a9.md` (Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-22T0233-5953d6/implement-iter2.json` (singleton implement.json is identical; ai_provenance implement / claude / human_oversight absent; no human reviewed it)"
+ },
+ "body": "IMPLEMENT record for the merge of main a5cbf1a9 (#753 #502 unit A, #754 #502 unit B, #748, #756, #757 #505, #755 #592) into the #528 B224 simultaneous stale-lock recovery lane and the qualification rerun, by an AI Specialist subagent; no human reviewed it. Authority: owner authorization 12 and REDACTION.md section 7 (serialized after #755). git merge --no-ff as 537c921a, no rebase; the never-pushed pre-merge head 11f432cf stays an ancestor and the lane's 12 commits are unchanged. Conflicts were eight paths: six governance records and the two CHANGELOGs; no FailSafe source or test, .github or package*.json path conflicted; every lane source and test file keeps its 11f432cf blob and every main-only path its a5cbf1a9 blob. CHANGELOG [Unreleased] Fixed holds main's #505 bullet and the lane's #528 bullet; AUDIT_REPORT.md (baa047a4) and .qor/session/current keep the lane bytes; intent lock VERIFIED, not re-captured. Main's META_LEDGER through #1199 is a byte prefix; lane #1153-#1161 re-chained as #1200-#1208 (+47) from main's #1199 seal d4bb966f; Shadow Genome #421-#423 re-appended as #426-#428 (+5) with ledger citations remapped (LEDGER-RECHAIN.md, rechain528.py, branch-local/); verify-ledger post-anchor clean. SYSTEM_STATE keeps main's Last Updated line; Current Release marker at character 11882. governance-health 8/8; check_prior_artifact valid; verdict_reconcile 0 findings. Rerun on Node v24.19.0 / npm 11.17.0: npm ci, compile, build:package rc 0, lock unchanged; lint 0 errors 148 warnings; plan mocha command 30/30; regression set 131 pass, 1 pending, 1 fail (RiskStore T19 (b)); P10 model rc 0; test:node 1634 tests, 1622 pass, 0 fail, 12 skipped. npm test ran once (update mutex not blocking): 6362 passing, 29 pending, 1 failing, architecture-index 21 passing; the one failure is RiskStore T19 (b) planted symlinks, the open #528 acceptance item that also fails on main and at 6e5cdae9; not disabled or hidden. Logs redacted before hashing in impl-merge-a5cbf1a9/. Nothing claimed for Linux (Q1). Not sealed, pushed or merged; next: independent /qor-substantiate pinned to main a5cbf1a9, then the outgoing-history privacy scan."
+}

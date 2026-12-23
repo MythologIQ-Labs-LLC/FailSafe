@@ -13,6 +13,13 @@
 
 ---
 
+## 2026-12-22 - #528 B224 simultaneous stale-lock recovery after the merge of main a5cbf1a9 (IMPLEMENT #1209; branch-local, not sealed or pushed)
+
+- Qualification rerun on merge 537c921a (Node v24.19.0): plan mocha command 30/30; regression set 131 pass, 1 pending, 1 fail (RiskStore T19 (b)); P10 model rc 0; lint 0 errors; test:node 1634 tests, 1622 pass, 0 fail. npm test ran once: 6362 passing, 29 pending, 1 failing (RiskStore T19 (b), the open #528 item, also failing on main); architecture-index 21 passing.
+- Open: independent SESSION SEAL pinned to main a5cbf1a9; RiskStore T19 (b); hosted Linux job and owner Linux re-run (Q1); outgoing-history privacy scan before any push. Record: `.failsafe/governance/evidence/issue-528-b224/IMPLEMENTATION-merge-a5cbf1a9.md`.
+
+---
+
 ## 2026-12-22 - #528 B224 simultaneous stale-lock recovery: merge of main a5cbf1a9 and ledger re-chain (branch-local, not sealed or pushed)
 
 - origin/main a5cbf1a9 (#753, #754, #748, #756, #757 #505, #755 #592) merged with `git merge --no-ff` (no rebase; 11f432cf stays an ancestor). Main's META_LEDGER through #1199 is a byte prefix; lane entries #1153-#1161 re-chained as #1200-#1208 (+47, head chain b11e1277), Shadow Genome #421-#423 as #426-#428 (+5). The lane's section below keeps its branch-local numbers. Record: `.failsafe/governance/evidence/issue-528-b224/LEDGER-RECHAIN.md`.
