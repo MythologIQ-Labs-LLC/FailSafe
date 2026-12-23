@@ -1,0 +1,14 @@
+{
+ "number": 1284,
+ "title": "PLAN - plan-ci-windows-lock-and-backup-tests (iteration 4)",
+ "fields": {
+  "Timestamp": "2026-12-23T06:50:48Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-23T0650-1007ff`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-ci-windows-lock-and-backup-tests.md` (iteration 4, sha256 aee1f9dcb2fb471372e3810ad9eb42d6d0b502b75374d9c4a6b3d8016340f53c; supersedes iteration 3, sha256 71c33a475eb17101b7830951f6dd783dcbb91675ceb452e104e6aac9cbd83225)",
+  "Gate": "`.qor/gates/2026-12-23T0650-1007ff/plan-iter1.json` (the first plan gate of this session, for iteration 4; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "Plan: the Windows skill tests can delete their temp folder, and B224 is ticked (#528, B417). Written, and audited in iterations 3 and 4, before the change was made on the branch. The entries of this loop were written together after its last audit. No person reviewed this plan."
+}

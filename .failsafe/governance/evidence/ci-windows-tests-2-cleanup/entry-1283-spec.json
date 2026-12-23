@@ -1,0 +1,16 @@
+{
+ "number": 1283,
+ "title": "GATE TRIBUNAL - plan-ci-windows-lock-and-backup-tests (iteration 3) VETO",
+ "fields": {
+  "Timestamp": "2026-12-23T06:50:48Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0650-1007ff`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-ci-windows-lock-and-backup-tests.md` (iteration 3, sha256 71c33a475eb17101b7830951f6dd783dcbb91675ceb452e104e6aac9cbd83225; copy at `.failsafe/governance/evidence/ci-windows-tests-2-cleanup/PLAN-iter3.md`)",
+  "Report": "`.failsafe/governance/evidence/ci-windows-tests-2-cleanup/AUDIT-PLAN-iter3.md` (Content Hash = SHA256)",
+  "Gate": "none written: one audit gate is written per session, for the iteration that ends the loop"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: one sentence said that rmSync tries to delete the link, while Node takes it as already gone and never tries; the change itself was accepted. Nothing had been implemented. Shadow Genome Failure Entry #449."
+}

@@ -55,3 +55,26 @@ jobs:
           --file out/test/integrations/mcp/McpClientHost.sdkStdio.test.js
           --file out/test/integrations/mcp/McpClientHost.test.js
           --file out/test/integrations/mcp/McpClientHost.admission.test.js
+      # The lock tests of the risk register (#528) use real processes, some of them killed.
+      # These five steps run even when an earlier one failed, so one run shows every result.
+      - name: Risk register lock tests on Windows
+        if: ${{ !cancelled() && runner.os == 'Windows' }}
+        run: >-
+          npx mocha --ui tdd --exit
+          --file out/test/shared/fileLock/lockOwner.test.js
+          --file out/test/shared/fileLock/staleRecovery.test.js
+          --file out/test/shared/risk-store/RiskStore.multiprocess.test.js
+      # The skill backup tests have rows for junctions, short names and drive letters that only run
+      # on Windows. One step per file: node --test leaves out a missing one of several without an error.
+      - name: Skill backup tests on Windows (files without a receipt)
+        if: ${{ !cancelled() && runner.os == 'Windows' }}
+        run: node --test src/test/qorlogic/skillBackupUnlisted.test.cjs
+      - name: Skill backup tests on Windows (restore)
+        if: ${{ !cancelled() && runner.os == 'Windows' }}
+        run: node --test src/test/qorlogic/skillBackupRestore.test.cjs
+      - name: Skill backup tests on Windows (links, reading)
+        if: ${{ !cancelled() && runner.os == 'Windows' }}
+        run: node --test src/test/qorlogic/containmentMatrix.read.test.cjs
+      - name: Skill backup tests on Windows (links, writing)
+        if: ${{ !cancelled() && runner.os == 'Windows' }}
+        run: node --test src/test/qorlogic/containmentMatrix.write.test.cjs

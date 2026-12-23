@@ -1,0 +1,16 @@
+{
+ "number": 1285,
+ "title": "GATE TRIBUNAL - plan-ci-windows-lock-and-backup-tests (iteration 4) PASS",
+ "fields": {
+  "Timestamp": "2026-12-23T06:50:48Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0650-1007ff`",
+  "Risk Grade": "L2",
+  "Verdict": "PASS",
+  "Target": "`.failsafe/governance/plans/plan-ci-windows-lock-and-backup-tests.md` (iteration 4, sha256 aee1f9dcb2fb471372e3810ad9eb42d6d0b502b75374d9c4a6b3d8016340f53c)",
+  "Report": "`.failsafe/governance/evidence/ci-windows-tests-2-cleanup/AUDIT-PLAN-iter4.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0650-1007ff/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/ci-windows-tests-2/OWNER-AUTHORIZATION.md`, sha256 5c3edef50bc61f320bef7a488ea6973ef423b39f717be243fe55e3cef96995f5)"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. The second hosted Windows run is the proof, and the merge waits for it: the same counts and no failed step. B224-7 skips itself on Windows."
+}

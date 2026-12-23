@@ -116,10 +116,18 @@ function tree(dir) {
   return out.join('\n');
 }
 
+/** Not fs.cpSync: on Windows, Node 22 reads non-ASCII names in the ANSI code page there and aborts the process (0xC0000409). */
+function copyDir(from, to) {
+  fs.mkdirSync(to, { recursive: true });
+  for (const e of fs.readdirSync(from, { withFileTypes: true })) {
+    const [a, b] = [path.join(from, e.name), path.join(to, e.name)];
+    if (e.isDirectory()) copyDir(a, b); else fs.copyFileSync(a, b);
+  }
+}
 const junction = (target, p) => fs.symlinkSync(target, p, WIN ? 'junction' : 'dir');
 const swap = (p, make) => { fs.renameSync(p, `${p}.aside`); make(p); };
 /** An outside copy of `p`'s directory (same contents), for redirect targets. */
-const outsideCopy = (f, p, name = 'copy') => { const d = path.join(f.out, `${name}${n++}`); if (fs.existsSync(p)) fs.cpSync(p, d, { recursive: true }); else fs.mkdirSync(d); return d; };
+const outsideCopy = (f, p, name = 'copy') => { const d = path.join(f.out, `${name}${n++}`); if (fs.existsSync(p)) copyDir(p, d); else fs.mkdirSync(d); return d; };
 let volume;
 /** `\\?\Volume{GUID}\<abs without drive>`; undefined when mountvol gives no volume name (the row skips). */
 function volGuid(abs) {
@@ -129,7 +137,10 @@ function volGuid(abs) {
   }
   return /^\\\\\?\\Volume\{[0-9a-f-]+\}\\$/i.test(volume) ? volume + abs.slice(3) : undefined;
 }
-const vgJunction = (target, p) => { const v = volGuid(target); if (!v) return false; fs.symlinkSync(v, p, 'junction'); return true; };
+/** Every volume-named junction made here. Node sees one as a plain folder, so cleanup must take it away before its target. */
+const volumeLinks = [];
+const volumeLink = (v, p) => { fs.symlinkSync(v, p, 'junction'); volumeLinks.push(p); };
+const vgJunction = (target, p) => { const v = volGuid(target); if (!v) return false; volumeLink(v, p); return true; };
 /** The 8.3 alias of an existing path, or undefined (8.3 generation disabled). */
 function shortName(p) {
   if (!WIN) return undefined;
@@ -162,13 +173,15 @@ function substOff(L) {
 }
 function cleanup() {
   for (const L of [...created]) substOff(L);
+  // Left to rmSync, a link whose target is already gone stays, and the folder that holds it is "not empty".
+  for (const p of volumeLinks) try { fs.rmdirSync(p); } catch { /* a test took it away or replaced it; rmSync decides */ }
   fs.rmSync(base, { recursive: true, force: true, maxRetries: 5 });
 }
 /** An ASCII case variant of the last segment of `p` (same folder on a case-insensitive volume). */
 const caseVariant = (p) => path.join(path.dirname(p), path.basename(p).toUpperCase());
 const priv = (fn) => { try { fn(); return undefined; } catch (e) { if (WIN && e.code === 'EPERM') return 'EPERM: no symlink privilege'; throw e; } };
 const outFile = (f) => { const o = path.join(f.out, `o${n++}.md`); fs.writeFileSync(o, 'outside bytes'); return o; };
-const vg = (target, p) => (volGuid(target) ? void swap(p, (x) => fs.symlinkSync(volGuid(target), x, 'junction')) : 'no volume name from mountvol');
+const vg = (target, p) => (volGuid(target) ? void swap(p, (x) => volumeLink(volGuid(target), x)) : 'no volume name from mountvol');
 /** T2.21 vectors at an existing path `p`; each returns undefined, or a skip reason. `ch` picks the fold-equivalent sibling letter. */
 const V = {
   a: (f, p) => priv(() => { const o = outFile(f); fs.rmSync(p, { recursive: true }); fs.symlinkSync(o, p, 'file'); }),
@@ -181,13 +194,13 @@ const V = {
   f: (f, p) => { const o = outFile(f); fs.rmSync(p); fs.linkSync(o, p); },
   dir: (f, p) => { fs.rmSync(p, { recursive: true, force: true }); fs.mkdirSync(p, { recursive: true }); },
   g: (f, p) => { const s = shortName(outsideCopy(f, p, 'longoutsidename')); return s ? vg(s, p) : 'no 8.3 short name'; },
-  j: (f, p, ch = K) => { const sib = sibling(f, ch); if (!fs.existsSync(sib)) fs.cpSync(f.ws, sib, { recursive: true }); return vg(p.replace(f.ws, sib), p); },
-  o: (f, p) => { const twin = path.join(path.dirname(p), path.basename(p).toUpperCase()); fs.renameSync(p, twin); return volGuid(twin) ? void fs.symlinkSync(volGuid(twin), p, 'junction') : 'no volume name from mountvol'; },
+  j: (f, p, ch = K) => { const sib = sibling(f, ch); if (!fs.existsSync(sib)) copyDir(f.ws, sib); return vg(p.replace(f.ws, sib), p); },
+  o: (f, p) => { const twin = path.join(path.dirname(p), path.basename(p).toUpperCase()); fs.renameSync(p, twin); return volGuid(twin) ? void volumeLink(volGuid(twin), p) : 'no volume name from mountvol'; },
 };
 /** The fold-equivalent sibling of the workspace: its ancestor with `ch` in place of the last letter (desk -> des<K>). */
 const sibling = (f, ch) => path.join(path.dirname(path.dirname(f.ws)), `des${ch}`, 'ws');
 
 module.exports = {
   req, WIN, MAN, DEST, RECEIPT, UNSAFE, K, A, O, sha, join, write, fresh, mkRuntime, mkWs, writeReceipt, fakeGate, fakeRun,
-  ingestor, tree, junction, swap, outsideCopy, volGuid, vgJunction, shortName, substOn, substOff, cleanup, caseVariant, V, sibling, outFile,
+  ingestor, tree, copyDir, junction, swap, outsideCopy, volGuid, vgJunction, shortName, substOn, substOff, cleanup, caseVariant, V, sibling, outFile,
 };

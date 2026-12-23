@@ -1,0 +1,15 @@
+{
+ "number": 1286,
+ "title": "IMPLEMENT - plan-ci-windows-lock-and-backup-tests (iteration 4); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-23T06:50:49Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-23T0650-1007ff`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-ci-windows-lock-and-backup-tests.md` (iteration 4, sha256 aee1f9dcb2fb471372e3810ad9eb42d6d0b502b75374d9c4a6b3d8016340f53c), audited PASS #1285",
+  "Report": "`.failsafe/governance/evidence/ci-windows-tests-2-cleanup/IMPLEMENTATION.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0650-1007ff/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)"
+ },
+ "body": "IMPLEMENT record for 6d8efe03: the Windows skill tests can delete their temp folder, and B224 is ticked (#528, B417). The four skill test commands pass 114 tests on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head."
+}
