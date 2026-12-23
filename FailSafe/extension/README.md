@@ -423,7 +423,7 @@ Open Settings and search for `FailSafe`:
 | `failsafe.sentinel.mode`                          | `heuristic`                      | Sentinel operating mode                                            |
 | `failsafe.sentinel.localModel`                    | `llama3.2:1b`                    | Ollama model for the LLM modes and Brainstorm                      |
 | `failsafe.sentinel.ollamaEndpoint`                | `http://localhost:11434`         | Ollama API endpoint, user settings only. `sentinel.yaml` may name only a local endpoint; for another host, remove its `ollamaEndpoint` line, set the host here and allow it when asked (**FailSafe: Forget Sentinel LLM Approvals** clears that) |
-| `failsafe.sentinel.ragEnabled`                    | `true`                           | Store observed events, with file excerpts, in `.failsafe/rag`; read when Sentinel starts. `false` does not stop the governance ledger, which records each verdict with the file path and hash|
+| `failsafe.sentinel.ragEnabled`                    | `true`                           | Store observed events, with file excerpts, in `.failsafe/rag`; read when Sentinel starts. `false` does not stop the governance ledger, which records each verdict with the file path and, when the file could be read, its hash |
 | `failsafe.qorelogic.ledgerPath`                   | `.failsafe/ledger/soa_ledger.db` | Ledger database path                                               |
 | `failsafe.qorelogic.strictMode`                   | `false`                          | Reserved: no check reads it yet, so it changes nothing             |
 | `failsafe.qorelogic.l3SLA`                        | `120`                            | Seconds an L3 request waits before it expires                      |

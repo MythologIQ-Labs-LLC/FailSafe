@@ -144,7 +144,7 @@ Each observation includes:
 
 ### Configuration
 
-Set `failsafe.sentinel.ragEnabled` to `false`, or `ragEnabled: false` under `sentinel:` in `.failsafe/config/sentinel.yaml` (which comes first), and reload the window: observations are then no longer stored in `.failsafe/rag`. The SOA ledger is not affected: it still records each verdict with the file path, the hash of the content and the decision. Files already in `.failsafe/rag` stay until you delete them. Checkpoints made while it is off carry no references to observations. The [[Configuration Reference]] says which values count.
+Set `failsafe.sentinel.ragEnabled` to `false`, or `ragEnabled: false` under `sentinel:` in `.failsafe/config/sentinel.yaml` (which comes first), and reload the window: observations are then no longer stored in `.failsafe/rag`. The SOA ledger is not affected: it still records each verdict with the file path, the decision and, when the file could be read, the hash of the content. Files already in `.failsafe/rag` stay until you delete them. Checkpoints made while it is off carry no references to observations. The [[Configuration Reference]] says which values count.
 
 ## Shadow Genome
 
