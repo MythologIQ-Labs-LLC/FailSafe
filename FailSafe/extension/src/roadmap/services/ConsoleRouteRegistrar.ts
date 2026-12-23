@@ -127,9 +127,9 @@ export interface ConsoleRouteHost {
    *  route deps so the drift/ratify handlers can emit `bicameral.verdict`. */
   eventBus: import("../../shared/EventBus").EventBus;
   /** Returns absolute path to the operator-installed voice-pack directory,
-   *  or null when no pack is installed. When non-null and the directory
-   *  exists, setupAllRoutes mounts it at /vendor (takes priority over the
-   *  default uiDir-served vendor assets). Phase 2 of voice-substrate-extraction. */
+   *  or null when no verified pack is installed. Read on each /vendor request
+   *  (B418); a pack file takes priority over the default uiDir-served vendor
+   *  assets. Phase 2 of voice-substrate-extraction. */
   getVoicePackPath: () => string | null;
   /** #514: modal operator confirmer set by ConsoleServer.setOperatorConfirmer.
    *  Optional so older route-host fixtures stay valid; absent/null -> gated
@@ -168,10 +168,10 @@ export class ConsoleRouteRegistrar {
     // default uiDir mount falls through (which post-extraction holds only the
     // small assets like 3d-force-graph; piper/whisper paths simply 404 and the
     // voice engines emit error:piper_not_vendored — graceful degradation).
-    const voicePackPath = this.host.getVoicePackPath();
-    if (voicePackPath && fs.existsSync(voicePackPath)) {
-      app.use("/vendor", express.static(voicePackPath, { dotfiles: "allow" }));
-    }
+    app.use("/vendor", (req, res, next) => {
+      const pack = this.host.getVoicePackPath(); // B418: per request; the path is set after this runs, and by an install
+      return pack ? express.static(pack, { dotfiles: "allow" })(req, res, next) : next();
+    });
     app.use(express.static(this.host.uiDir, { index: false, dotfiles: "allow" }));
     // Educational Component (v5.2.0): the webview micro-lesson affordance
     // (`roadmap/ui/modules/education-lesson.js`) imports the lesson registry

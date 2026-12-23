@@ -74,13 +74,14 @@ export function planInstallDestinations(rt: EmbeddedRuntime, workspaceRoot: stri
   return { ok: true, destinations };
 }
 
-/** LD15 steps (2)-(5): plan the backup, plan the install, then evaluate the backup set and the install set; no write. */
+/** LD15 steps (2)-(5): plan the install and the backup of every file it replaces (B417; a backup refusal is reported first), then evaluate the backup set and the install set; no write. */
 export async function authorizeSkillInstall(
   gate: WriteGate, workspaceRoot: string, rt: EmbeddedRuntime, host: QorLogicHost, now: () => string, timeoutMs?: number,
 ): Promise<SkillInstallAuthorization> {
-  const backup = planBackup(workspaceRoot, host);
-  if (!backup.ok) return backup;
   const install = planInstallDestinations(rt, workspaceRoot, host);
+  const replaced = install.ok ? install.destinations.filter((d) => d.exists).map((d) => d.path) : [];
+  const backup = planBackup(workspaceRoot, host, new Date(), replaced);
+  if (!backup.ok) return backup;
   if (!install.ok) return install;
   let backupAuthorized: ReadonlySet<string> | undefined;
   if (backup.plan) {

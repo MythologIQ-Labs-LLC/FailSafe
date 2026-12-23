@@ -5,6 +5,7 @@
 - Follow S→H→I→E→L→D: Bootstrap → Plan → Audit → Implement → Substantiate → Release
 - Never implement without a PASS verdict from /qor-audit
 - Never release without a session seal from /qor-substantiate
+- A release follows "Order of a release seal" in `docs/releases/RELEASE_INTEGRATION_PATH.md`: bump first, then audit and seal, then merge, then tag. It replaces the bump and tag steps of the qor skills
 
 ## Skills
 All governance skills are in `.claude/skills/qor-*/SKILL.md`.

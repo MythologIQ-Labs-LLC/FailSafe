@@ -8,6 +8,7 @@ import * as fs from "fs";
 import * as path from "path";
 import * as os from "os";
 import { preserveCorruptFile } from "./corrupt-file-guard";
+import { pickItemState } from "./marketplaceItemState";
 import type {
   MarketplaceItem,
   MarketplaceState,
@@ -328,7 +329,7 @@ export class MarketplaceCatalog {
         for (const [id, partial] of Object.entries(this.state.items)) {
           const item = this.catalog.get(id);
           if (item) {
-            Object.assign(item, partial);
+            Object.assign(item, pickItemState(partial));
           }
         }
       }
@@ -375,15 +376,7 @@ export class MarketplaceCatalog {
       const itemState: Record<string, Partial<MarketplaceItem>> = {};
       for (const [id, item] of this.catalog) {
         if (item.status !== "not-installed" || item.securityScan) {
-          itemState[id] = {
-            status: item.status,
-            installPath: item.installPath,
-            installedAt: item.installedAt,
-            lastUpdated: item.lastUpdated,
-            securityScan: item.securityScan,
-            trustTier: item.trustTier,
-            sandboxEnabled: item.sandboxEnabled,
-          };
+          itemState[id] = pickItemState(item);
         }
       }
 

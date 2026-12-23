@@ -1,0 +1,15 @@
+{
+ "number": 1277,
+ "title": "IMPLEMENT - plan-seal-709 (iteration 2); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-23T05:13:06Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-23T0513-7980c3`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-seal-709.md` (iteration 2, sha256 e714c9b602f0f4d1e921b023c227819acadd7c792fb34827d1869e8948f24cfd), audited PASS #1276",
+  "Report": "`.failsafe/governance/evidence/issue-709-seal-order/IMPLEMENTATION.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0513-7980c3/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)"
+ },
+ "body": "IMPLEMENT record for cef37341: one step order for a release seal, and a check that refuses to tag anything else (#709). 7 tests in the files it adds or edits pass on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head."
+}

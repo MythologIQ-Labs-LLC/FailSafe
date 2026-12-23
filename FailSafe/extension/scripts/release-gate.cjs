@@ -8,6 +8,7 @@
  * CLI:
  *   node release-gate.cjs --preflight
  *   node release-gate.cjs --bump <patch|minor|major>
+ *   node release-gate.cjs --sealed   (may HEAD carry the release tag? writes nothing)
  *   node release-gate.cjs --tag
  */
 
@@ -160,22 +161,27 @@ if (require.main === module) {
     process.exit(0);
   }
 
-  if (args.includes("--tag")) {
+  if (args.includes("--sealed") || args.includes("--tag")) {
+    const { releaseSealCheck } = require("./lib/release-seal-check.cjs");
     const pkg = JSON.parse(fs.readFileSync(path.join(extDir, "package.json"), "utf8"));
-    const result = preflight(pkg.version, extDir, rootDir);
-    if (!result.pass) {
-      console.error("[FAIL] Preflight failed — cannot tag.");
-      for (const c of result.checks.filter((c) => !c.pass)) {
-        console.error(`  - ${c.message}`);
-      }
+    // #709: the seal is checked here and not in preflight, which also runs before there can be a seal.
+    const checks = [...preflight(pkg.version, extDir, rootDir).checks, releaseSealCheck(pkg.version, rootDir)];
+    const failed = checks.filter((c) => !c.pass);
+    if (failed.length) {
+      console.error("[FAIL] Preflight or release seal failed — cannot tag.");
+      failed.forEach((c) => console.error(`  - ${c.message}`));
       process.exit(1);
     }
+    if (!args.includes("--tag")) {
+      console.log(`[PASS] ${checks.at(-1).message}`);
+      process.exit(0);
+    }
     const tag = `v${pkg.version}`;
-    execSync(`git tag -a ${tag} -m "${tag}"`, { stdio: "inherit" });
+    execSync(`git tag -a ${tag} -m "${tag}"`, { stdio: "inherit", cwd: rootDir });
     console.log(`[TAG] Created annotated tag: ${tag}`);
     process.exit(0);
   }
 
-  console.error("Usage: node release-gate.cjs --preflight | --bump <level> | --tag");
+  console.error("Usage: node release-gate.cjs --preflight | --bump <level> | --sealed | --tag");
   process.exit(1);
 }

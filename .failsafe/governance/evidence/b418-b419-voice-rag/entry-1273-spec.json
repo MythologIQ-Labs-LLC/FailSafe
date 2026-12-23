@@ -1,0 +1,15 @@
+{
+ "number": 1273,
+ "title": "IMPLEMENT - plan-voice-b418-rag-b419 (iteration 2); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-23T05:13:05Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-23T0513-42678c`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-voice-b418-rag-b419.md` (iteration 2, sha256 a5de829183b0eda72a37b4c38411609cbce1cfb53a41b0fd18aa37ecd04dab57), audited PASS #1272",
+  "Report": "`.failsafe/governance/evidence/b418-b419-voice-rag/IMPLEMENTATION.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0513-42678c/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)"
+ },
+ "body": "IMPLEMENT record for c1ba1b2e: an installed Voice Pack is served, and ragEnabled: false stops the local event store (B418, B419). 29 tests in the files it adds or edits pass on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head."
+}

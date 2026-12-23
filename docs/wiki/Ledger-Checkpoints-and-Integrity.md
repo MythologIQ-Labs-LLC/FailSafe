@@ -133,7 +133,7 @@ Sentinel observations are persisted to a local retrieval store:
 | Mode | Location | Description |
 |------|----------|-------------|
 | **Primary** | `.failsafe/rag/sentinel-rag.db` | SQLite RAG store |
-| **Fallback** | `.failsafe/rag/sentinel_observations.jsonl` | JSONL when SQLite unavailable |
+| **Fallback** | `.failsafe/rag/sentinel-observations.jsonl` | JSONL when SQLite unavailable |
 
 ### Contents
 
@@ -144,7 +144,7 @@ Each observation includes:
 
 ### Configuration
 
-`failsafe.sentinel.ragEnabled` has no effect: `false` does not stop observations from being stored.
+Set `failsafe.sentinel.ragEnabled` to `false`, or `ragEnabled: false` under `sentinel:` in `.failsafe/config/sentinel.yaml` (which comes first), and reload the window: observations are then no longer stored in `.failsafe/rag`. The SOA ledger is not affected: it still records each verdict with the file path, the decision and, when the file was read, the hash of the content. Files already in `.failsafe/rag` stay until you delete them. Checkpoints made while it is off carry no references to observations. The [[Configuration Reference]] says which values count.
 
 ## Shadow Genome
 
@@ -204,7 +204,7 @@ The checkpoint database and Sentinel RAG database are independent:
 - `failsafe_checkpoints` (ledger DB) — Governance audit trail
 - `sentinel_observations` (RAG DB) — Sentinel monitoring data
 - No foreign-key links between them
-- `evidenceRefs` is always `[]` (reserved for future use)
+- `evidenceRefs` of a checkpoint can hold the ids of up to 10 observations of the last minute; it is `[]` when there are none, when `failsafe.sentinel.ragEnabled` is `false`, and in the JSONL fallback
 
 ## Related Pages
 

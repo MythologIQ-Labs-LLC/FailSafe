@@ -27,7 +27,7 @@ The settings of each integration (`failsafe.integrations.*`) are described in it
 | `failsafe.sentinel.mode` | `enum` | `"heuristic"` | Operating mode: `heuristic`, `llm-assisted`, `hybrid` |
 | `failsafe.sentinel.localModel` | `string` | `"llama3.2:1b"` | Ollama model for Sentinel's `llm-assisted` and `hybrid` modes and for Brainstorm |
 | `failsafe.sentinel.ollamaEndpoint` | `string` | `"http://localhost:11434"` | Ollama API endpoint, read from user settings only. `sentinel.yaml` may name only an endpoint on this machine. For any other host, remove the `ollamaEndpoint` line from that file and set the host here; it is used only after you allow it in VS Code (**FailSafe: Forget Sentinel LLM Approvals** clears those choices) |
-| `failsafe.sentinel.ragEnabled` | `boolean` | `true` | Has no effect: `false` does not stop Sentinel from storing events in the local RAG store |
+| `failsafe.sentinel.ragEnabled` | `boolean` | `true` | Whether Sentinel stores the events it observes, with file excerpts, in `.failsafe/rag`. Read when Sentinel starts, so reload the window after a change. `false` stops only this store: files already there stay, and the governance ledger still records each verdict with the file path and, when the file was read, the hash of the content. In `sentinel.yaml` only `true` or `false` without quotes counts; with any other value there, such as `no`, `off` or `"false"`, and when the file is not valid YAML, the VS Code setting decides. A `sentinel.yaml` that comes with a cloned repository counts as well: `ragEnabled: true` in it turns storing on even if your own setting is `false` |
 
 ### QoreLogic
 

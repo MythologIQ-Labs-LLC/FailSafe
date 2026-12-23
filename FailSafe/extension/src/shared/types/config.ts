@@ -22,6 +22,8 @@ export interface FailSafeConfig {
     ollamaEndpoint: string;
     /** #538: where ollamaEndpoint came from. Absent (a provider that cannot tell) is treated as not user-chosen. */
     ollamaEndpointSource?: LlmEndpointSource;
+    /** B419: whether Sentinel stores observed events in the local RAG store. Absent means yes. */
+    ragEnabled?: boolean;
   };
   evaluation?: {
     enabled: boolean;

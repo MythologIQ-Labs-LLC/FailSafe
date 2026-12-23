@@ -8,7 +8,7 @@ import {
   installVoicePack,
   uninstallVoicePack,
 } from "../../voice-pack";
-import type { InstallProgressEvent } from "../../voice-pack";
+import type { InstallProgressEvent, VoicePackProbeResult } from "../../voice-pack";
 import { consoleRequestGuard } from "./consoleRequestGuard";
 
 export interface VoicePackRouteDeps {
@@ -18,9 +18,9 @@ export interface VoicePackRouteDeps {
   globalStoragePath: string;
   /** Extension version — used as the version pin for both probe and install. */
   extensionVersion: string;
-  /** Called after install/uninstall completes to refresh the ConsoleServer
-   *  voicePackPath so the /vendor static mount picks up the new state. */
-  onPackStateChanged: () => Promise<void> | void;
+  /** Called after every install or uninstall, failed ones included, and with the result of every
+   *  status probe, to refresh the ConsoleServer voicePackPath that /vendor serves from (B418). */
+  onPackStateChanged: (probe?: VoicePackProbeResult) => Promise<void> | void;
 }
 
 export function setupVoicePackRoutes(
@@ -37,6 +37,7 @@ export function setupVoicePackRoutes(
     if (deps.rejectIfRemote(req, res)) return;
     try {
       const probe = await probeVoicePackState(deps.globalStoragePath, deps.extensionVersion);
+      await deps.onPackStateChanged(probe); // a pack shown as corrupt here is no longer served
       const diskUsageBytes = probe.state === "installed" && probe.manifestPath
         ? safeDiskUsage(probe.manifestPath)
         : undefined;
@@ -68,8 +69,7 @@ export function setupVoicePackRoutes(
             invocation: evt,
           });
         },
-      });
-      await deps.onPackStateChanged();
+      }).finally(() => deps.onPackStateChanged());
       deps.broadcast({ type: "voicePack.install.complete", report });
       res.json({ ok: true, report });
     } catch (e) {
@@ -84,8 +84,7 @@ export function setupVoicePackRoutes(
   // tab re-probe immediately.
   app.post("/api/actions/uninstall-voice-pack", guard, async (_req: Request, res: Response) => {
     try {
-      uninstallVoicePack(deps.globalStoragePath);
-      await deps.onPackStateChanged();
+      try { uninstallVoicePack(deps.globalStoragePath); } finally { await deps.onPackStateChanged(); }
       deps.broadcast({ type: "voicePack.uninstalled" });
       res.json({ ok: true });
     } catch (e) {

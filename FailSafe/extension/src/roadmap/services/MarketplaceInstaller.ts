@@ -10,6 +10,7 @@ import * as path from "path";
 import * as os from "os";
 import { spawn } from "child_process";
 import { trustedGitPath } from "../../shared/git/trustedGit";
+import { removeItemFolder, type RemoveResult } from "./marketplaceItemFolder";
 import type { EventBus } from "../../shared/EventBus";
 import type {
   MarketplaceItem,
@@ -138,7 +139,8 @@ export class MarketplaceInstaller {
           progress: 5,
           message: "Removing existing installation...",
         });
-        await fs.promises.rm(installPath, { recursive: true, force: true });
+        const removed = await removeItemFolder(this.cachePath, item.id);
+        if (!removed.success) throw new Error(removed.error);
       }
 
       // Clone repository
@@ -229,18 +231,11 @@ export class MarketplaceInstaller {
     return { success: true };
   }
 
-  async uninstall(item: MarketplaceItem): Promise<boolean> {
-    const installPath = path.join(this.cachePath, item.id);
-
-    try {
-      if (fs.existsSync(installPath)) {
-        await fs.promises.rm(installPath, { recursive: true, force: true });
-      }
-      return true;
-    } catch (error) {
-      console.error(`Failed to uninstall ${item.id}:`, error);
-      return false;
-    }
+  /** Not behind the release gate: an item installed by an earlier version can still be removed. */
+  async uninstall(item: MarketplaceItem): Promise<RemoveResult> {
+    const result = await removeItemFolder(this.cachePath, item.id);
+    if (!result.success) console.error(`Failed to uninstall ${item.id}: ${result.error}`);
+    return result;
   }
 
   async update(

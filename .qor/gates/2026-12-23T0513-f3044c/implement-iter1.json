@@ -1,0 +1,52 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-23T0513-f3044c",
+  "files_touched": [
+    "CHANGELOG.md",
+    "FailSafe/extension/CHANGELOG.md",
+    "FailSafe/extension/README.md",
+    "FailSafe/extension/src/qorlogic/governedSkillInstall.ts",
+    "FailSafe/extension/src/qorlogic/skillBackupFs.ts",
+    "FailSafe/extension/src/qorlogic/skillBackupPlan.ts",
+    "FailSafe/extension/src/roadmap/routes/installAuthorization.ts",
+    "FailSafe/extension/src/roadmap/routes/marketplaceScanRoutes.ts",
+    "FailSafe/extension/src/roadmap/services/MarketplaceCatalog.ts",
+    "FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts",
+    "FailSafe/extension/src/roadmap/services/marketplaceItemFolder.ts",
+    "FailSafe/extension/src/roadmap/services/marketplaceItemState.ts",
+    "FailSafe/extension/src/roadmap/ui/modules/install-skills-card.js",
+    "FailSafe/extension/src/test/extension/marketplace-route.test.ts",
+    "FailSafe/extension/src/test/qorlogic/skillBackupUnlisted.test.cjs",
+    "FailSafe/extension/src/test/qorlogic/skillInstallAuthorization.test.cjs",
+    "FailSafe/extension/src/test/roadmap/MarketplaceInstaller.test.ts",
+    "FailSafe/extension/src/test/roadmap/marketplaceUninstallFolder.test.ts",
+    "docs/BACKLOG.md",
+    "docs/FEATURE_INDEX.md",
+    "docs/architecture/integrations/marketplace.md",
+    "docs/architecture/integrations/qor-logic-consumer.md",
+    "docs/wiki/Skills-System.md"
+  ],
+  "commits": [
+    "96128dd0"
+  ],
+  "plan_sha256": "ea7a07a86bb33dfa7d948386d865fecc4c1bd8dd9850698aa4d08558b7f548ec",
+  "test_summary": {
+    "passed": 78,
+    "failed": 0,
+    "skipped": 0,
+    "command": "the test files this change adds or edits, on the combined branch, on Linux"
+  },
+  "report_path": ".failsafe/governance/evidence/b417-468-skill-files/IMPLEMENTATION.md",
+  "report_content_hash": "1c6013e42b5f009111211aef61b6164727945d3de2465700acc597fd737cd67a",
+  "delivery_status": "implemented after the audit PASS; not sealed or merged",
+  "ts": "2026-12-23T05:13:03Z",
+  "source_revision": "1ef2e9a7752d9c844fc64b5998ad4c31bb49c937",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T05:13:03Z"
+  }
+}

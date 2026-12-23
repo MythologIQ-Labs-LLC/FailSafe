@@ -1,0 +1,15 @@
+{
+ "plan": ".failsafe/governance/plans/plan-seal-709.md",
+ "evidence": ".failsafe/governance/evidence/issue-709-seal-order",
+ "iteration": 2,
+ "risk": "L2",
+ "superseded": [
+  "50a72db926fb5d03d9f0a72254ba884e631cfd800754730edeadd221ca27a04e"
+ ],
+ "authorization": ".failsafe/governance/evidence/batch-20261223-2/OWNER-AUTHORIZATION.md",
+ "commits": [
+  "cef37341"
+ ],
+ "tests": 7,
+ "session": "2026-12-23T0513-7980c3"
+}

@@ -180,8 +180,8 @@ suite('MarketplaceInstaller (FX384)', () => {
       const installPath = path.join(home, '.failsafe', 'marketplace', ITEM.id);
       fs.mkdirSync(installPath, { recursive: true });
       const ins = new MarketplaceInstaller(new EventBus(), makeRunner(() => ({ code: 0, stdout: '', stderr: '' })).runner);
-      const ok = await ins.uninstall(ITEM);
-      assert.equal(ok, true);
+      const result = await ins.uninstall(ITEM);
+      assert.deepEqual(result, { success: true });
       assert.equal(fs.existsSync(installPath), false);
     });
   });

@@ -1,0 +1,16 @@
+{
+ "number": 1276,
+ "title": "GATE TRIBUNAL - plan-seal-709 (iteration 2) PASS",
+ "fields": {
+  "Timestamp": "2026-12-23T05:13:05Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0513-7980c3`",
+  "Risk Grade": "L2",
+  "Verdict": "PASS",
+  "Target": "`.failsafe/governance/plans/plan-seal-709.md` (iteration 2, sha256 e714c9b602f0f4d1e921b023c227819acadd7c792fb34827d1869e8948f24cfd)",
+  "Report": "`.failsafe/governance/evidence/issue-709-seal-order/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0513-7980c3/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/batch-20261223-2/OWNER-AUTHORIZATION.md`, sha256 91accad218e19f134383abf3545cca5bfa05e6ce37867dd8c85f2bf39cda6ed2)"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. No seal, version change, release or tag was made. The text corrections of the second audit are in 92a94ad8. release.yml does not run the check; that is an owner decision."
+}

@@ -34,13 +34,23 @@ export function makeDirs(root: string, rel: string, fresh?: Set<string>, onLevel
   return true;
 }
 
-/** Create a file exclusively (O_CREAT|O_EXCL never follows or reuses a planted path) and write it. */
+/** Write every byte or throw. On a nearly full disk one write call can store only a part without an error; the next call then reports it. */
+function writeAll(fd: number, data: Buffer): void {
+  let off = 0;
+  while (off < data.length) {
+    const written = fs.writeSync(fd, data, off, data.length - off);
+    if (written <= 0) throw new Error('no bytes written'); // never wait for a disk that takes nothing
+    off += written;
+  }
+}
+
+/** Create a file exclusively (O_CREAT|O_EXCL never follows or reuses a planted path); undefined only when all of `data` is stored. */
 export function writeExclusive(file: string, data: Buffer): 'temp-exists' | 'write-failed' | undefined {
   let fd: number;
   try { fd = fs.openSync(file, 'wx', 0o644); } catch (err) {
     return (err as NodeJS.ErrnoException).code === 'EEXIST' ? 'temp-exists' : 'write-failed';
   }
-  try { fs.writeSync(fd, data); fs.fsyncSync(fd); return undefined; } catch { return 'write-failed'; } finally { fs.closeSync(fd); }
+  try { writeAll(fd, data); fs.fsyncSync(fd); return undefined; } catch { return 'write-failed'; } finally { fs.closeSync(fd); }
 }
 
 export function removeIfPresent(p: string): void {

@@ -21,7 +21,7 @@ For details and limitations, read the [versioned v6.0.13 release-notes PDF](http
 **Released 2026-11-10.** One theme for the whole app: the theme you pick in the Console now also applies to the Monitor sidebar and the SRE view, stays the same in the browser Console and in VS Code, and is kept across reloads and restarts in the VS Code setting `failsafe.console.theme` (#601). Includes the dependency updates merged after v6.0.11.
 
 - **Continue and Aider no longer start from FailSafe.** FailSafe cannot yet contain them at the operating-system level, and a git worktree is not a sandbox, so both commands refuse before any process, prompt or credential read, and the catalog shows them disabled (#475). This is a temporary restriction.
-- **Qor-logic is pinned to the frozen 0.176.1 release.** FailSafe runs it only through the verified Python runtime bundled with the extension (no user Python, pip or PyPI), backs up existing skill files before installing, and reports a skill install as successful only when the CLI's file count matches a hash-verified install receipt. Selected-skill and global installs, the install preview and the skill list are unavailable with this release (#463). See the changelog for known limitations.
+- **Qor-logic is pinned to the frozen 0.176.1 release.** FailSafe runs it only through the verified Python runtime bundled with the extension (no user Python, pip or PyPI), backs up every skill file the install replaces, and reports a skill install as successful only when the CLI's file count matches a hash-verified install receipt. Selected-skill and global installs, the install preview and the skill list are unavailable with this release (#463). See the changelog for known limitations.
 
 
 **Understand agent activity, check risky changes, and keep evidence of what happened.**
@@ -423,7 +423,7 @@ Open Settings and search for `FailSafe`:
 | `failsafe.sentinel.mode`                          | `heuristic`                      | Sentinel operating mode                                            |
 | `failsafe.sentinel.localModel`                    | `llama3.2:1b`                    | Ollama model for the LLM modes and Brainstorm                      |
 | `failsafe.sentinel.ollamaEndpoint`                | `http://localhost:11434`         | Ollama API endpoint, user settings only. `sentinel.yaml` may name only a local endpoint; for another host, remove its `ollamaEndpoint` line, set the host here and allow it when asked (**FailSafe: Forget Sentinel LLM Approvals** clears that) |
-| `failsafe.sentinel.ragEnabled`                    | `true`                           | Has no effect: `false` does not stop the RAG store                 |
+| `failsafe.sentinel.ragEnabled`                    | `true`                           | Store observed events, with file excerpts, in `.failsafe/rag`; read when Sentinel starts. `false` does not stop the governance ledger, which records each verdict with the file path and, when the file was read, its hash |
 | `failsafe.qorelogic.ledgerPath`                   | `.failsafe/ledger/soa_ledger.db` | Ledger database path                                               |
 | `failsafe.qorelogic.strictMode`                   | `false`                          | Reserved: no check reads it yet, so it changes nothing             |
 | `failsafe.qorelogic.l3SLA`                        | `120`                            | Seconds an L3 request waits before it expires                      |
@@ -502,7 +502,7 @@ FailSafe tracks more than Git state. It records governance checkpoints as signed
 2. Governance events are checkpointed into `failsafe_checkpoints` with run/phase/status context and deterministic hashes.
 3. Each checkpoint carries `git_hash`, `payload_hash`, `entry_hash`, and `prev_hash` so chain integrity can be recomputed.
 4. Hub and API surfaces expose both summary and recent checkpoint records for operational visibility.
-5. Sentinel writes local memory records to `.failsafe/rag/sentinel-rag.db` (or JSONL fallback), including `payload_json`, `metadata_json`, and retrieval text.
+5. Unless `failsafe.sentinel.ragEnabled` is `false`, Sentinel writes local memory records to `.failsafe/rag/sentinel-rag.db` (or JSONL fallback), including `payload_json`, `metadata_json`, and retrieval text.
 
 ### Technical Advantages
 
@@ -526,7 +526,7 @@ FailSafe tracks more than Git state. It records governance checkpoints as signed
 | Hub snapshot includes `checkpointSummary` and `recentCheckpoints`.                          | implemented | `FailSafe/extension/src/roadmap/RoadmapServer.ts:742-743`                                                                                                        |
 | Sentinel local RAG persists observation payload + metadata + retrieval text.                | implemented | `FailSafe/extension/src/sentinel/SentinelRagStore.ts:60-81`                                                                                                      |
 | Sentinel RAG can fall back to JSONL when SQLite is unavailable.                             | implemented | `FailSafe/extension/src/sentinel/SentinelRagStore.ts:85-91`                                                                                                      |
-| RAG writes are controlled by `failsafe.sentinel.ragEnabled` (default `true`).               | **false**   | Confirmed: `ConfigManager.getConfig` does not pass the setting to `SentinelDaemon.initializeRagStore`, so `false` does not turn the store off. |
-| Checkpoint and Sentinel RAG tables are independent (no foreign-key link).                   | **false**   | Confirmed: `failsafe_checkpoints` (ledger DB) and `sentinel_observations` (RAG DB) are in separate databases with no shared keys. `evidenceRefs` is always `[]`. |
+| RAG writes are controlled by `failsafe.sentinel.ragEnabled` (default `true`).               | implemented | `FailSafe/extension/src/shared/ConfigManager.ts:66`, `FailSafe/extension/src/sentinel/SentinelDaemon.ts:223-238` |
+| Checkpoint and Sentinel RAG tables are independent (no foreign-key link).                   | implemented | `failsafe_checkpoints` (ledger DB) and `sentinel_observations` (RAG DB) are in separate databases. The `evidenceRefs` of a checkpoint can hold the ids of up to 10 observations of the last minute (`FailSafe/extension/src/roadmap/services/HubSnapshotService.ts:144-147`); no database constraint ties them. |
 
 <!-- CHECKPOINT-DEEP-DIVE:END -->
