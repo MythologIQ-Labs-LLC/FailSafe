@@ -116,10 +116,18 @@ function tree(dir) {
   return out.join('\n');
 }
 
+/** Not fs.cpSync: on Windows, Node 22 reads non-ASCII names in the ANSI code page there and aborts the process (0xC0000409). */
+function copyDir(from, to) {
+  fs.mkdirSync(to, { recursive: true });
+  for (const e of fs.readdirSync(from, { withFileTypes: true })) {
+    const [a, b] = [path.join(from, e.name), path.join(to, e.name)];
+    if (e.isDirectory()) copyDir(a, b); else fs.copyFileSync(a, b);
+  }
+}
 const junction = (target, p) => fs.symlinkSync(target, p, WIN ? 'junction' : 'dir');
 const swap = (p, make) => { fs.renameSync(p, `${p}.aside`); make(p); };
 /** An outside copy of `p`'s directory (same contents), for redirect targets. */
-const outsideCopy = (f, p, name = 'copy') => { const d = path.join(f.out, `${name}${n++}`); if (fs.existsSync(p)) fs.cpSync(p, d, { recursive: true }); else fs.mkdirSync(d); return d; };
+const outsideCopy = (f, p, name = 'copy') => { const d = path.join(f.out, `${name}${n++}`); if (fs.existsSync(p)) copyDir(p, d); else fs.mkdirSync(d); return d; };
 let volume;
 /** `\\?\Volume{GUID}\<abs without drive>`; undefined when mountvol gives no volume name (the row skips). */
 function volGuid(abs) {
@@ -181,7 +189,7 @@ const V = {
   f: (f, p) => { const o = outFile(f); fs.rmSync(p); fs.linkSync(o, p); },
   dir: (f, p) => { fs.rmSync(p, { recursive: true, force: true }); fs.mkdirSync(p, { recursive: true }); },
   g: (f, p) => { const s = shortName(outsideCopy(f, p, 'longoutsidename')); return s ? vg(s, p) : 'no 8.3 short name'; },
-  j: (f, p, ch = K) => { const sib = sibling(f, ch); if (!fs.existsSync(sib)) fs.cpSync(f.ws, sib, { recursive: true }); return vg(p.replace(f.ws, sib), p); },
+  j: (f, p, ch = K) => { const sib = sibling(f, ch); if (!fs.existsSync(sib)) copyDir(f.ws, sib); return vg(p.replace(f.ws, sib), p); },
   o: (f, p) => { const twin = path.join(path.dirname(p), path.basename(p).toUpperCase()); fs.renameSync(p, twin); return volGuid(twin) ? void fs.symlinkSync(volGuid(twin), p, 'junction') : 'no volume name from mountvol'; },
 };
 /** The fold-equivalent sibling of the workspace: its ancestor with `ch` in place of the last letter (desk -> des<K>). */
@@ -189,5 +197,5 @@ const sibling = (f, ch) => path.join(path.dirname(path.dirname(f.ws)), `des${ch}
 
 module.exports = {
   req, WIN, MAN, DEST, RECEIPT, UNSAFE, K, A, O, sha, join, write, fresh, mkRuntime, mkWs, writeReceipt, fakeGate, fakeRun,
-  ingestor, tree, junction, swap, outsideCopy, volGuid, vgJunction, shortName, substOn, substOff, cleanup, caseVariant, V, sibling, outFile,
+  ingestor, tree, copyDir, junction, swap, outsideCopy, volGuid, vgJunction, shortName, substOn, substOff, cleanup, caseVariant, V, sibling, outFile,
 };

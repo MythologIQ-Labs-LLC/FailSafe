@@ -123,7 +123,7 @@ const planned = (f) => lib().planBackup(f.ws, 'claude');
 
 test('T2.21 receipt verifier (j spelled) K, A, O and (n) refuse install-receipt-integrity-failed (RC47)', { skip: !F.WIN && 'win32 only' }, () => {
   for (const ch of [F.K, F.A, F.O]) {
-    const f = F.mkWs({ receipt: true, anc: `des${FOLD[ch]}` }); const sib = F.sibling(f, ch); fs.cpSync(f.ws, sib, { recursive: true });
+    const f = F.mkWs({ receipt: true, anc: `des${FOLD[ch]}` }); const sib = F.sibling(f, ch); F.copyDir(f.ws, sib);
     receiptOf(f, [[F.join(sib, D1), D1]]);
     assert.deepEqual(verifies(f), { ok: false, error: 'install-receipt-integrity-failed' }, ch);
   }
