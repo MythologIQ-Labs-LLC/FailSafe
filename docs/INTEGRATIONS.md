@@ -278,7 +278,7 @@ The `FailSafe: Register Open Design MCP Connection` command palette entry (`fail
 ### Settings (all default `false`)
 
 - `failsafe.integrations.openDesign.mcpEnabled` — pre-construct the MCP client at activation (vs. lazy construction on first wizard invocation). The daemon is NOT auto-probed at activation; the wizard runs the probe.
-- `failsafe.integrations.openDesign.sseEnabled` — forward setting for per-run SSE subscribe UX (v1.1 wires the client; per-run subscribe lands in v1.2).
+- `failsafe.integrations.openDesign.sseEnabled` — has no effect: the SSE client is constructed but nothing subscribes it to a run (B266).
 
 ### v1.1 limitations
 

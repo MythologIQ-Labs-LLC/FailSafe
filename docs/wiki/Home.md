@@ -27,7 +27,7 @@ This wiki is the comprehensive reference for FailSafe's architecture, configurat
 | [[Ledger & Checkpoints]] | SOA Ledger, hash chains, and checkpoint integrity |
 | [[MCP Server & CLI]] | Model Context Protocol server and headless integration |
 | [[SRE Dashboard]] | SLO monitoring, fleet health, and error budgets |
-| [[Configuration Reference]] | Complete settings and configuration file reference |
+| [[Configuration Reference]] | Settings and configuration file reference |
 | [[API Reference]] | REST API endpoints for the ConsoleServer |
 | [[Security Model]] | Cryptographic operations, attack surface, and hardening |
 | [[Troubleshooting & FAQ]] | Common issues and frequently asked questions |

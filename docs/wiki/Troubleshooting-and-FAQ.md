@@ -80,12 +80,11 @@ Policy can deny an editor save, for example when no intent is active, when the i
 
 #### "L3 approval queue not processing"
 
-The L3 queue auto-prunes expired items based on the SLA setting:
+The L3 queue auto-prunes expired items based on the SLA in `.failsafe/config/sentinel.yaml`, which overrides the VS Code setting `failsafe.qorelogic.l3SLA`:
 
-```json
-{
-  "failsafe.qorelogic.l3SLA": 120
-}
+```yaml
+qorelogic:
+  l3SLA: 120
 ```
 
 Check if the SLA is too aggressive for your workflow.
@@ -103,7 +102,6 @@ Trust recovery is intentionally asymmetric (hard to earn, easy to lose):
 #### "Sentinel not detecting changes"
 
 Verify:
-- `failsafe.sentinel.enabled` is `true`
 - The workspace root has a `.failsafe/` directory
 - The file is in a watched directory
 
@@ -123,7 +121,7 @@ Heuristic patterns have configurable false positive rates. You can:
 A: No. FailSafe is local-first. All governance decisions are made locally. Internet is only needed for extension installation and qor-logic skill ingestion.
 
 **Q: Does FailSafe slow down my editor?**
-A: Minimal impact. Heuristic checks are sub-millisecond. The Sentinel daemon runs asynchronously. LLM-assisted mode adds latency only for flagged events.
+A: Minimal impact. Heuristic checks are sub-millisecond. The Sentinel daemon runs asynchronously. LLM-assisted mode asks the model about every file Sentinel checks; hybrid mode only for files with a finding above low severity.
 
 **Q: Can I use FailSafe with multiple AI agents simultaneously?**
 A: Yes. FailSafe's Multi-Agent Governance Fabric detects and governs Claude, Copilot, Codex, and other agents concurrently via terminal correlation.

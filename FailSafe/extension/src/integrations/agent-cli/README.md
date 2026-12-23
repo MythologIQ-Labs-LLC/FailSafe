@@ -30,6 +30,8 @@ A git worktree is not a process sandbox. The agent runs with your user account. 
 - Real `aider` / `cn` acceptance needs the CLIs and a model API key; the test suites drive a scripted agent through the same isolated run.
 
 ## Configuration
+Both run commands are disabled for now: they stop with a message before they read these settings, so changing one does not start an agent.
+
 | Setting | Default | Secret | Purpose |
 |---|---|---|---|
 | `failsafe.integrations.continue.enabled` | `false` | no | Master on/off for the Continue wrapper. |

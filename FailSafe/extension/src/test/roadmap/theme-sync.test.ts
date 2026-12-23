@@ -53,6 +53,20 @@ function fakeFetch(reply: (call: Call) => { status: number; body: unknown }) {
   return { calls, impl };
 }
 
+type Snapshot = { theme: string; epoch: string; revision: number; explicit?: boolean };
+/** A request whose answer the test gives when it chooses. */
+function heldFetch() {
+  let answer: (body: unknown) => void = () => undefined;
+  const reply = new Promise((resolve) => {
+    answer = (body) => resolve({ ok: true, status: 200, json: async () => body });
+  });
+  return { answer, impl: () => reply };
+}
+
+const OLD: Snapshot = { theme: 'crimson', epoch: 'old', revision: 3, explicit: true };
+const NEW: Snapshot = { theme: 'aurora', epoch: 'new', revision: 0, explicit: true };
+const broadcast = (state: Snapshot, doc: unknown) => themeSync.handleThemeMessage({ type: 'ui.theme', ...state }, doc);
+
 suite('#601 theme-sync (page side of the shared theme)', () => {
   setup(() => themeSync.resetThemeRevision());
 
@@ -174,5 +188,54 @@ suite('#601 theme-sync (page side of the shared theme)', () => {
     assert.equal(doc.attrs.get('data-theme'), 'midnight');
     await themeSync.refreshTheme(fakeFetch(() => ({ status: 200, body: { theme: '<script>' } })).impl, doc);
     assert.equal(doc.attrs.get('data-theme'), 'midnight');
+  });
+
+  test('after a restart, a late answer from the old host does not undo the new host', async () => {
+    for (const first of [OLD, null]) {
+      themeSync.resetThemeRevision();
+      const doc = fakeDoc('mythiq');
+      if (first) broadcast(first, doc);
+      const held = heldFetch();
+      const read = themeSync.refreshTheme(held.impl, doc);
+      broadcast(NEW, doc);
+      held.answer(OLD);
+      assert.equal(await read, null, 'an outdated state is not handed to the caller');
+      assert.equal(doc.attrs.get('data-theme'), 'aurora');
+    }
+  });
+
+  test('a change the old host confirms late reports the theme the page shows', async () => {
+    const doc = fakeDoc('mythiq');
+    const held = heldFetch();
+    const change = themeSync.requestTheme('crimson', { win: fakeWin('http://localhost:9376/?fsThemeKey=k1'), doc, fetchImpl: held.impl });
+    broadcast(NEW, doc);
+    held.answer({ ok: true, ...OLD });
+    assert.deepEqual(await change, { ok: true, theme: 'aurora' });
+    assert.equal(doc.attrs.get('data-theme'), 'aurora');
+  });
+
+  test('of two reads around a restart the one sent later wins, in either order of answers', async () => {
+    for (const newFirst of [true, false]) {
+      themeSync.resetThemeRevision();
+      const doc = fakeDoc('mythiq');
+      const [before, after] = [heldFetch(), heldFetch()];
+      const reads = [themeSync.refreshTheme(before.impl, doc), themeSync.refreshTheme(after.impl, doc)];
+      const answers = [() => { before.answer(OLD); return reads[0]; }, () => { after.answer(NEW); return reads[1]; }];
+      for (const answer of newFirst ? answers.reverse() : answers) await answer();
+      assert.equal(doc.attrs.get('data-theme'), 'aurora');
+    }
+  });
+
+  test('an outdated first read does not move an old browser theme over a new choice', async () => {
+    const win = fakeWin('http://localhost:9376/?fsThemeKey=k1', { legacy: 'crimson' });
+    const doc = fakeDoc('mythiq');
+    const held = heldFetch();
+    const read = themeSync.refreshTheme(held.impl, doc);
+    broadcast({ theme: 'aurora', epoch: 'e1', revision: 1 }, doc);
+    held.answer({ theme: 'mythiq', explicit: false, epoch: 'e1', revision: 0 });
+    const fetch = fakeFetch(() => ({ status: 200, body: { ok: true, theme: 'crimson', epoch: 'e1', revision: 2 } }));
+    assert.equal(await themeSync.migrateLegacyTheme(await read, { win, doc, fetchImpl: fetch.impl }), false);
+    assert.equal(fetch.calls.length, 0);
+    assert.equal(doc.attrs.get('data-theme'), 'aurora');
   });
 });
