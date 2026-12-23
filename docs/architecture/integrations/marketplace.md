@@ -24,7 +24,7 @@ A developer wants to try a curated external agent repository (skills packs, agen
 
 ## Measurable value
 
-Metric: none can be measured on main, because install, update and scan are switched off `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:37` (`export const MARKETPLACE_INSTALLS_ENABLED = false;`).
+Metric: none can be measured on main, because install, update and scan are switched off `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:38` (`export const MARKETPLACE_INSTALLS_ENABLED = false;`).
 Baseline: catalog views are not counted; usage is unverified.
 
 ## Why not simply ask an agent
@@ -33,7 +33,7 @@ An agent can clone a repository, but it cannot hold a curated, reviewed list, re
 
 ## API documentation
 
-none: the catalog is a static list in the source and the only external surface is `git clone` of each item's repository `FailSafe/extension/src/roadmap/services/MarketplaceCatalog.ts:18` (`const MARKETPLACE_CATALOG: MarketplaceItem[] = [`).
+none: the catalog is a static list in the source and the only external surface is `git clone` of each item's repository `FailSafe/extension/src/roadmap/services/MarketplaceCatalog.ts:19` (`const MARKETPLACE_CATALOG: MarketplaceItem[] = [`).
 `docs/integrations/INTEGRATION_DOCS_INDEX.md` has no Agent Marketplace row (unverified as to whether one is required; the index lists API integrations).
 
 ## Privileges and scopes
@@ -41,16 +41,16 @@ none: the catalog is a static list in the source and the only external surface i
 No credential is read or sent; clones are anonymous over the item's repository URL `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:208-217` (`"--single-branch",`).
 The installer's runner starts only git, through the trusted git resolver, with no shell `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:50-52` (`Only git: an item's setup (pip, npm) is never run on the host`).
 Any other executable is refused with code 126 `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:58-63` (`Unsupported marketplace executable: ${command}`).
-Every mutating route refuses a request that is not local `FailSafe/extension/src/roadmap/ConsoleServer.ts:299-302` (`Forbidden: local access only`).
+Every mutating route refuses a request that is not local `FailSafe/extension/src/roadmap/ConsoleServer.ts:298-301` (`Forbidden: local access only`).
 Running an item's setup in an isolation provider would need new filesystem, network and process limits and is marked requires separate approval `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:24-26` (`an isolation provider that enforces filesystem, network, process and`).
 
 ## Feature state
 
 | Capability | State | Symbol | Reached from | Test (depth) | Notes |
 |---|---|---|---|---|---|
-| catalog-browse | verified-shipped | `setupMarketplaceRoutes` `FailSafe/extension/src/roadmap/routes/MarketplaceRoute.ts:19` (`export function setupMarketplaceRoutes(`) | `FailSafe/extension/src/roadmap/services/ConsoleRouteRegistrar.ts:352` (`setupMarketplaceRoutes(app, {`) | `FailSafe/extension/src/test/extension/marketplace-route.test.ts` (route) | Catalog, item, scanners, featured and installed reads `FailSafe/extension/src/roadmap/routes/marketplaceReadRoutes.ts:11` (`app.get("/api/marketplace/catalog"`) |
-| clone-for-review-install | shipped-inert | `MarketplaceInstaller` `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:104-108` (`if (!MARKETPLACE_INSTALLS_ENABLED) {`) | `FailSafe/extension/src/roadmap/ConsoleServer.ts:160` (`this.marketplaceInstaller = new MarketplaceInstaller(eventBus);`) | none | Switch: `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:37` (`export const MARKETPLACE_INSTALLS_ENABLED = false;`); the install routes answer 503 `FailSafe/extension/src/roadmap/routes/marketplaceInstallRoutes.ts:23` (`Marketplace installation temporarily disabled`) |
-| update-pull | shipped-inert | `MarketplaceInstaller` `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:245` (`Marketplace updates disabled pending security remediation`) | none | none | Switch: `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:37` (`export const MARKETPLACE_INSTALLS_ENABLED = false;`); no route calls `update` (unverified beyond a search of the owned routes) |
+| catalog-browse | verified-shipped | `setupMarketplaceRoutes` `FailSafe/extension/src/roadmap/routes/MarketplaceRoute.ts:19` (`export function setupMarketplaceRoutes(`) | `FailSafe/extension/src/roadmap/services/ConsoleRouteRegistrar.ts:350` (`setupMarketplaceRoutes(app, {`) | `FailSafe/extension/src/test/extension/marketplace-route.test.ts` (route) | Catalog, item, scanners, featured and installed reads `FailSafe/extension/src/roadmap/routes/marketplaceReadRoutes.ts:12` (`app.get("/api/marketplace/catalog"`) |
+| clone-for-review-install | shipped-inert | `MarketplaceInstaller` `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:104-108` (`if (!MARKETPLACE_INSTALLS_ENABLED) {`) | `FailSafe/extension/src/roadmap/ConsoleServer.ts:160` (`this.marketplaceInstaller = new MarketplaceInstaller(eventBus);`) | none | Switch: `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:38` (`export const MARKETPLACE_INSTALLS_ENABLED = false;`); the install routes answer 503 `FailSafe/extension/src/roadmap/routes/marketplaceInstallRoutes.ts:23` (`Marketplace installation temporarily disabled`) |
+| update-pull | shipped-inert | `MarketplaceInstaller` `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:245` (`Marketplace updates disabled pending security remediation`) | none | none | Switch: `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:38` (`export const MARKETPLACE_INSTALLS_ENABLED = false;`); no route calls `update` (unverified beyond a search of the owned routes) |
 | security-scan-quarantine | shipped-inert | `handleInstallCompletion` `FailSafe/extension/src/roadmap/routes/marketplaceInstallRoutes.ts:203` (`export async function handleInstallCompletion(`) | none | `FailSafe/extension/src/test/roadmap/MarketplaceInstallCompletion.test.ts` (unit) | Switch: `FailSafe/extension/src/roadmap/routes/marketplaceScanRoutes.ts:19` (`Marketplace scanning temporarily disabled pending security remediation`); reached only after the install gate |
 | uninstall-local-copy | verified-shipped | `uninstall` `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:235` (`async uninstall(item: MarketplaceItem)`) | `FailSafe/extension/src/roadmap/routes/marketplaceScanRoutes.ts:26-27` (`"/api/marketplace/uninstall/:id",`) | `FailSafe/extension/src/test/roadmap/MarketplaceInstaller.test.ts` (unit); `FailSafe/extension/src/test/extension/marketplace-route.test.ts` (route, U1-U2: the uninstall receipt is awaited and named); `FailSafe/extension/src/test/roadmap/marketplaceUninstallFolder.test.ts` (route, M1-M9: links and forged ids) | Not gated by the switch; it removes `~/.failsafe/marketplace/<id>` when present, under the folder check described in Transformations |
 
@@ -63,7 +63,7 @@ Scanner availability comes from running `garak --version` and `promptfoo --versi
 ## Outbound fields and egress
 
 Repository content: no; nothing from the workspace is sent `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:208-218` (`item.repoRef`).
-Metadata: when the gate is open, a `git clone --depth 1` of the item's URL and ref, or a `git pull --rebase`; on main neither runs because of the switch `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:104-109` (`return this.stage(item, options, onProgress);`).
+Metadata: when the gate is open, a `git clone --depth 1` of the item's URL and ref, or a `git pull --rebase`; on main neither runs because of the switch `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:105-110` (`return this.stage(item, options, onProgress);`).
 Graph relationships: no (unverified: no graph code exists).
 Governance evidence: no; ledger entries stay local `FailSafe/extension/src/roadmap/routes/marketplaceInstallReceipt.ts:142-143` (`eventType: "MARKETPLACE_INSTALL",`).
 Network egress on main: none from this integration, since every network path sits behind the switch `FailSafe/extension/src/roadmap/routes/marketplaceInstallRoutes.ts:72` (`if (!MARKETPLACE_INSTALLS_ENABLED) { res.status(503)`).
@@ -82,7 +82,7 @@ Uninstall deletes `~/.failsafe/marketplace/<id>` only when that is a real folder
 
 Install state in `~/.failsafe/marketplace/state.json`, written atomically through a temporary file `FailSafe/extension/src/roadmap/services/MarketplaceCatalog.ts:395` (`fs.renameSync(tmpPath, this.statePath);`).
 A corrupt state file is preserved aside before it would be overwritten `FailSafe/extension/src/roadmap/services/MarketplaceCatalog.ts:392` (`preserveCorruptFile(this.statePath`).
-Cloned items under `~/.failsafe/marketplace/<id>` (only once the gate opens) `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:95` (`path.join(os.homedir(), ".failsafe", "marketplace")`).
+Cloned items under `~/.failsafe/marketplace/<id>` (only once the gate opens) `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:96` (`path.join(os.homedir(), ".failsafe", "marketplace")`).
 `MARKETPLACE_INSTALL` and `MARKETPLACE_UNINSTALL` ledger entries, both awaited `FailSafe/extension/src/roadmap/routes/marketplaceScanRoutes.ts:50-51` (`eventType: "MARKETPLACE_UNINSTALL",`). The install receipt records the outcome, the verdict (status, risk grade, recommended action, finding count and at most 20 findings), the scanner name and versions, and the source repository URL, ref, version and the cloned commit read from the clone's `.git` without running git `FailSafe/extension/src/roadmap/routes/marketplaceInstallReceipt.ts:127` (`source: { repoUrl: item.repoUrl,`).
 Approval nonces live only in memory for five minutes `FailSafe/extension/src/roadmap/routes/marketplaceRouteShared.ts:22-24` (`export const pendingApprovals = new Map<string, HITLRequest>();`).
 
@@ -108,18 +108,18 @@ Advisory: uninstall is not behind the switch and asks for no confirmation server
 ## Failure, offline, stale and permission semantics
 
 Gate closed: install and confirm answer 503 and nothing is cloned `FailSafe/extension/src/roadmap/routes/marketplaceInstallRoutes.ts:23` (`res.status(503).json`).
-Remote origin: 403 local access only `FailSafe/extension/src/roadmap/ConsoleServer.ts:299-300` (`res.status(403).json({ error: "Forbidden: local access only" });`).
+Remote origin: 403 local access only `FailSafe/extension/src/roadmap/ConsoleServer.ts:298-299` (`res.status(403).json({ error: "Forbidden: local access only" });`).
 Uninstall refused or failed: 500 with the reason, the item keeps its state and nothing is announced `FailSafe/extension/src/roadmap/routes/marketplaceScanRoutes.ts:64` (`res.status(500).json({ success, itemId: item.id, error });`).
 Expired or mismatched nonce: 403 `FailSafe/extension/src/roadmap/routes/marketplaceInstallRoutes.ts:78-93` (`Invalid or expired approval nonce`).
 A rejected install is a failed terminal state, never left installing `FailSafe/extension/src/roadmap/routes/marketplaceInstallRoutes.ts:146-149` (`status: "failed"`).
 Receipt not written (the ledger rejected the write, is unavailable or not wired, or returned a stub): the item is failed with reason `ledger-unrecorded` and no install path, never installed; the clone stays on disk until the next install or an uninstall `FailSafe/extension/src/roadmap/routes/marketplaceInstallRoutes.ts:261-267` (`reason: "ledger-unrecorded",`).
 Re-scan: refused (400) unless the item is installed or quarantined with an install path, so an item without a receipt cannot be re-scanned into installed `FailSafe/extension/src/roadmap/routes/marketplaceInstallRoutes.ts:274-275` (`export function rescanAllowed(`). A re-scan verdict is not itself ledgered (B299).
-Stale transient states from an earlier session are reconciled on load `FailSafe/extension/src/roadmap/services/MarketplaceCatalog.ts:337-339` (`this.reconcileStaleTransientState()`).
+Stale transient states from an earlier session are reconciled on load `FailSafe/extension/src/roadmap/services/MarketplaceCatalog.ts:338-340` (`this.reconcileStaleTransientState()`).
 Offline: a failed clone reports phase failed with git's error (unverified on main, the clone path is gated).
 
 ## End-to-end scenario and measurable acceptance
 
-Scenario on main: open the Console marketplace, browse the curated items, and see that install is refused with the disabled message `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:105` (`Marketplace installation disabled pending isolation and scanner remediation`).
+Scenario on main: open the Console marketplace, browse the curated items, and see that install is refused with the disabled message `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:106` (`Marketplace installation disabled pending isolation and scanner remediation`).
 Metric: zero clones and zero setup processes while the switch is false (threshold: exactly zero) `FailSafe/extension/src/test/roadmap/marketplace-release-gate.test.ts:9` (`installer fails closed before any clone or setup runner invocation`).
 Existing test: `FailSafe/extension/src/test/extension/marketplace-route.test.ts:91` (`FX091 GET /api/marketplace/catalog`) (route); the scan route stays 503 `FailSafe/extension/src/test/extension/marketplace-route.test.ts:205` (`FX094 POST /api/marketplace/scan/:id`) (route).
 Installed-extension test: no test installs the packaged VSIX and drives the marketplace (unverified).
@@ -130,6 +130,6 @@ Owner decision 2026-10-18 (#538), accepting the recommendation: **COMPLETE**. Th
 
 ## Open defects
 
-The release-gate work is tracked as #468 and #469 `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:22` (`Release gate (#468/#469).`).
+The release-gate work is tracked as #468 and #469 `FailSafe/extension/src/roadmap/services/MarketplaceInstaller.ts:23` (`Release gate (#468/#469).`).
 The uninstall check and the delete are two steps, so a program that can write to the home folder could swap in a link between them `FailSafe/extension/src/roadmap/services/marketplaceItemFolder.ts:10-11` (`the check and the delete are two steps`).
 Uninstall needs no server-side confirmation (observed, not filed; unverified as a defect against a stated requirement).

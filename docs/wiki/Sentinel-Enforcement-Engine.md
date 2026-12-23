@@ -124,7 +124,7 @@ Sentinel persists observations to a local RAG store for low-latency retrieval:
 
 - **Primary**: SQLite at `.failsafe/rag/sentinel-rag.db`
 - **Fallback**: JSONL when SQLite is unavailable
-- **Setting**: `failsafe.sentinel.ragEnabled` (default `true`), or `ragEnabled` under `sentinel:` in `.failsafe/config/sentinel.yaml`, which comes first. With `false`, nothing is added to this store from the next start of Sentinel on; reload the window after a change. Files already there stay, and the governance ledger still records each verdict with the file path and, when the file could be read, the hash of the content. The [[Configuration Reference]] says which values count
+- **Setting**: `failsafe.sentinel.ragEnabled` (default `true`), or `ragEnabled` under `sentinel:` in `.failsafe/config/sentinel.yaml`, which comes first. With `false`, nothing is added to this store from the next start of Sentinel on; reload the window after a change. Files already there stay, and the governance ledger still records each verdict with the file path and, when the file was read, the hash of the content. The [[Configuration Reference]] says which values count
 
 Each observation includes `payload_json`, `metadata_json`, and retrieval text.
 
