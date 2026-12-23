@@ -1,0 +1,14 @@
+{
+ "number": 1280,
+ "title": "PLAN - plan-ci-windows-lock-and-backup-tests (iteration 2)",
+ "fields": {
+  "Timestamp": "2026-12-23T06:33:06Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-23T0633-658713`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-ci-windows-lock-and-backup-tests.md` (iteration 2, sha256 8e526b8a339b9d484acc464627b19dd7448ceec7a27cf5b0bc3bc4b990120805; supersedes iteration 1, sha256 c65b28dfbd6fac1c3bca4df452170ead94e2dffe2bb6dd2ada54caf0b0776820)",
+  "Gate": "`.qor/gates/2026-12-23T0633-658713/plan-iter1.json` (the first plan gate of this session, for iteration 2; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "Plan: the risk lock and skill backup tests run on Windows (#528, B417). Written, and audited 2 times, before the change was made on the branch. The entries of this loop were written together after its last audit. No person reviewed this plan."
+}

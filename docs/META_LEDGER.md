@@ -42991,3 +42991,80 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Independent fresh-context audit, by an AI subagent, of the three changes put together: the source equals the audited patches, the shared lists are a true union, and the changes were run together. No binding finding. Its notes N2 and N4 are corrected in 1ef2e9a7, which only changes line numbers and wording as it allowed; N3 and N5 are answered in the implementation records; N1 is left for the version step. No person reviewed it.
 
 ---
+
+### Entry #1279: GATE TRIBUNAL - plan-ci-windows-lock-and-backup-tests (iteration 1) VETO
+
+**Timestamp**: 2026-12-23T06:33:06Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0633-658713`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-ci-windows-lock-and-backup-tests.md` (iteration 1, sha256 c65b28dfbd6fac1c3bca4df452170ead94e2dffe2bb6dd2ada54caf0b0776820; copy at `.failsafe/governance/evidence/ci-windows-tests-2/PLAN-iter1.md`)
+**Report**: `.failsafe/governance/evidence/ci-windows-tests-2/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `8f91f0fb96193ecfb0d0ba3eb6a04651d7ec55562ebe6d9014ff450ac929257a`
+**Previous Hash**: `a1328ea15ea0c2971559692cf40e1de861bc591bc3f1f88dc949d602c46aecd8`
+**Chain Hash (Merkle seal)**: `eeefea9afda0ad7da6fec70106a683a7c67e5069b51630262c064173e1e7dd7e`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: two test files of the new step stop the whole test process on Windows under Node 22, as earlier records say, and the plan expected no failure. Nothing had been implemented. Shadow Genome Failure Entry #448.
+
+---
+
+### Entry #1280: PLAN - plan-ci-windows-lock-and-backup-tests (iteration 2)
+
+**Timestamp**: 2026-12-23T06:33:06Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-23T0633-658713`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-ci-windows-lock-and-backup-tests.md` (iteration 2, sha256 8e526b8a339b9d484acc464627b19dd7448ceec7a27cf5b0bc3bc4b990120805; supersedes iteration 1, sha256 c65b28dfbd6fac1c3bca4df452170ead94e2dffe2bb6dd2ada54caf0b0776820)
+**Gate**: `.qor/gates/2026-12-23T0633-658713/plan-iter1.json` (the first plan gate of this session, for iteration 2; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `8e526b8a339b9d484acc464627b19dd7448ceec7a27cf5b0bc3bc4b990120805`
+**Previous Hash**: `eeefea9afda0ad7da6fec70106a683a7c67e5069b51630262c064173e1e7dd7e`
+**Chain Hash (Merkle seal)**: `c897bf3273be726dc17983ee97e787fb9752d807af2571486977e6cd6d67a58f`
+
+**Decision**: Plan: the risk lock and skill backup tests run on Windows (#528, B417). Written, and audited 2 times, before the change was made on the branch. The entries of this loop were written together after its last audit. No person reviewed this plan.
+
+---
+
+### Entry #1281: GATE TRIBUNAL - plan-ci-windows-lock-and-backup-tests (iteration 2) PASS
+
+**Timestamp**: 2026-12-23T06:33:07Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0633-658713`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-ci-windows-lock-and-backup-tests.md` (iteration 2, sha256 8e526b8a339b9d484acc464627b19dd7448ceec7a27cf5b0bc3bc4b990120805)
+**Report**: `.failsafe/governance/evidence/ci-windows-tests-2/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T0633-658713/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/ci-windows-tests-2/OWNER-AUTHORIZATION.md`, sha256 5c3edef50bc61f320bef7a488ea6973ef423b39f717be243fe55e3cef96995f5)
+
+**Content Hash**: `ba1ddc268d389e5336f4c6146395d39608c6c3af7c058e17c0e723930e3deb32`
+**Previous Hash**: `c897bf3273be726dc17983ee97e787fb9752d807af2571486977e6cd6d67a58f`
+**Chain Hash (Merkle seal)**: `28e41c161dd4e01f33aea32c7e84e56feedb834c1f72ba2029c8a7c765743f80`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. The hosted Windows run on the pull request is the proof, and the merge waits for it: the seven files must pass there, and the (j), (j spelled) and (o) rows must run. B224 is ticked in the next change, with the run named. Audit note N1 (npx without a local mocha) is left.
+
+---
+
+### Entry #1282: IMPLEMENT - plan-ci-windows-lock-and-backup-tests (iteration 2); not sealed
+
+**Timestamp**: 2026-12-23T06:33:07Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-23T0633-658713`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-ci-windows-lock-and-backup-tests.md` (iteration 2, sha256 8e526b8a339b9d484acc464627b19dd7448ceec7a27cf5b0bc3bc4b990120805), audited PASS #1281
+**Report**: `.failsafe/governance/evidence/ci-windows-tests-2/IMPLEMENTATION.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T0633-658713/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)
+
+**Content Hash**: `0867484a2336937d0c1cb1a132624e484fd5e5b1ebe28c214c79df032e29ea52`
+**Previous Hash**: `28e41c161dd4e01f33aea32c7e84e56feedb834c1f72ba2029c8a7c765743f80`
+**Chain Hash (Merkle seal)**: `b09bd9350e793741a8f0a708c06c4dfc87ab86e9e58fbd5270889cf889056230`
+
+**Decision**: IMPLEMENT record for 942801ae: the risk lock and skill backup tests run on Windows (#528, B417). The five commands pass 139 tests on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head.
+
+---

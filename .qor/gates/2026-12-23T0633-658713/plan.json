@@ -1,0 +1,46 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-23T0633-658713",
+  "plan_path": ".failsafe/governance/plans/plan-ci-windows-lock-and-backup-tests.md",
+  "phases": [
+    "the steps"
+  ],
+  "open_questions": [],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "hotfix",
+  "originating_remediation": "FailSafe 6.1.0 release readiness",
+  "boundaries": {
+    "limitations": [
+      "the hosted runner is one Windows version, run as an administrator who may create links, not every user's machine; no real VS Code and no installed VSIX is run; rows that need an 8.3 short name, a volume name or a free drive letter skip themselves when the runner has none; the `(o)` rows need a case-sensitive folder and fail instead when `fsutil` refuses one, which is not expected on the runner because its image has WSL; the job grows by an estimated 1 to 4 minutes inside its 30 minute limit; the Windows job is not a required check, so a failure shows on the pull request but does not block a merge by itself"
+    ],
+    "non_goals": [
+      "running the whole test suite on Windows; making the check required; `RiskStore.test.ts`, of which PR #765 reports one row (T19 b) failing on Windows on main too, and `lockQueue.test.ts`, which tests waiting order and not lost updates"
+    ],
+    "exclusions": [
+      "any new dependency or action; any change to permissions, triggers, secrets or another workflow; version bump, tag or publication"
+    ]
+  },
+  "feature_inventory_touches": [],
+  "ci_commands": [
+    "`cd FailSafe/extension && npm run compile` - compile sources and tests",
+    "`cd FailSafe/extension && npx mocha --ui tdd --exit --file out/test/shared/fileLock/lockOwner.test.js --file out/test/shared/fileLock/staleRecovery.test.js --file out/test/shared/risk-store/RiskStore.multiprocess.test.js` - the first step's command",
+    "`cd FailSafe/extension && node --test src/test/qorlogic/skillBackupUnlisted.test.cjs` - step 2",
+    "`cd FailSafe/extension && node --test src/test/qorlogic/skillBackupRestore.test.cjs` - step 3",
+    "`cd FailSafe/extension && node --test src/test/qorlogic/containmentMatrix.read.test.cjs` - step 4",
+    "`cd FailSafe/extension && node --test src/test/qorlogic/containmentMatrix.write.test.cjs` - step 5"
+  ],
+  "iteration": 2,
+  "plan_sha256": "8e526b8a339b9d484acc464627b19dd7448ceec7a27cf5b0bc3bc4b990120805",
+  "supersedes_plan_sha256": "c65b28dfbd6fac1c3bca4df452170ead94e2dffe2bb6dd2ada54caf0b0776820",
+  "ts": "2026-12-23T06:33:05Z",
+  "source_revision": "942801ae6670e29f5a9b0f2aaeac8a0218bdf0a8",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T06:33:05Z"
+  }
+}

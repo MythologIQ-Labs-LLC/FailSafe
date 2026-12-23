@@ -5584,3 +5584,20 @@ The plan was refused before any code was changed: the check accepted a later mer
 None by the Judge. Iteration 2 answers it.
 
 ---
+
+## Failure Entry #448
+
+**Date**: 2026-12-23T06:33:06Z
+**Verdict ID**: GATE TRIBUNAL plan-ci-windows-lock-and-backup-tests iteration 1 VETO (session 2026-12-23T0633-658713; report .failsafe/governance/evidence/ci-windows-tests-2/AUDIT-PLAN-iter1.md; ledger Entry #1279)
+**Failure Mode**: infrastructure-mismatch, specification-drift
+
+### What Failed
+The plan was refused before any code was changed: two test files of the new step stop the whole test process on Windows under Node 22, as earlier records say, and the plan expected no failure.
+
+### Pattern to Avoid
+- Before a test moves to a new platform, search the records for its earlier runs there, with the same runtime version.
+
+### Remediation Attempted
+None by the Judge. Iteration 2 answers it.
+
+---
