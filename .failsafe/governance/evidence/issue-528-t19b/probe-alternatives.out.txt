@@ -1,0 +1,16 @@
+platform win32 node v24.19.0 O_NOFOLLOW undefined
+linkSync(src, danglingLink) ERR EEXIST
+  outside target created: false
+mkdirSync(danglingLink) ERR EEXIST
+  outside target created: false
+copyFileSync(src, danglingLink, EXCL) OK
+  outside target created: true
+writeFileSync wx OK
+  outside target created: true
+lstat-precheck then skip ERR PRECHECK_EXISTS
+  outside target created: false
+design B temp open wx on planted temp link OK
+  outside target created: true
+linkSync(src, liveLink) ERR EEXIST
+  outside target created: true
+  live target bytes: OUTSIDE

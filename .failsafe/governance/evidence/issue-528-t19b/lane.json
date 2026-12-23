@@ -1,0 +1,9 @@
+{
+ "plan": ".failsafe/governance/plans/plan-528-t19b-dangling-symlink.md",
+ "evidence": ".failsafe/governance/evidence/issue-528-t19b",
+ "iteration": 1,
+ "risk": "L2",
+ "authorization": ".failsafe/governance/evidence/issue-528-t19b/OWNER-AUTHORIZATION-17.md",
+ "override_authorization": ".failsafe/governance/evidence/issue-528-t19b/OWNER-OVERRIDE-AUTHORIZATION-18.md",
+ "session": "2026-12-23T2214-6ed85b"
+}

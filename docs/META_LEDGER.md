@@ -43339,3 +43339,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for bad94e77: every library found inside the runtime ships its licence text (#463). The test files that use the runtime fixtures pass 84 tests on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head.
 
 ---
+
+### Entry #1297: PLAN - plan-528-t19b-dangling-symlink (iteration 1)
+
+**Timestamp**: 2026-12-23T22:15:19Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-23T2214-6ed85b`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-528-t19b-dangling-symlink.md` (iteration 1, sha256 50a0cf7856a3706d0d39df31c7193503c6f2d79817af66182c1d5b2f67cf7337, line endings normalized to LF)
+**Gate**: `.qor/gates/2026-12-23T2214-6ed85b/plan-iter1.json` (ai_provenance plan / claude; human_oversight absent)
+**Authorization**: owner authorization 17, `.failsafe/governance/evidence/issue-528-t19b/OWNER-AUTHORIZATION-17.md`, sha256 4baf4165eb1a8ae93d413fa3f0b6bf74fd03fb269569dfc8c5c2fef1b97f4b9e
+
+**Content Hash**: `50a0cf7856a3706d0d39df31c7193503c6f2d79817af66182c1d5b2f67cf7337`
+**Previous Hash**: `6c12a6bee8a8917c2755292327f06c0170976d9af1985e138acc496b76f629ac`
+**Chain Hash (Merkle seal)**: `f211062db06aac8a6fb7f35655563a3ef1573a7c8d3f0c1346d10c7e4da0308a`
+
+**Decision**: Plan: on Windows the corrupt-copy backup of the risk store never creates a file through a link planted at its name (#528, RiskStore T19 (b)). writeFresh in riskDocument.ts refuses a name where any entry exists (lstat) before its exclusive open; a link planted between the check and the open is an accepted residual on Windows (LD3). The temp file and hard link publish was evaluated and rejected for this site: its temp file is created by the same open. T19 (b) was reproduced failing at 0debfad1 on this host. Sibling sites are out of scope. Not yet audited; no person reviewed this plan.
+
+---
