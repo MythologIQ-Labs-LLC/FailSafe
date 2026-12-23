@@ -1,0 +1,17 @@
+{
+ "number": 1300,
+ "title": "GATE TRIBUNAL - plan-528-t19b-dangling-symlink (iteration 2) PASS",
+ "fields": {
+  "Timestamp": "2026-12-23T22:51:14Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T2214-6ed85b`",
+  "Risk Grade": "L2",
+  "Verdict": "PASS",
+  "Target": "`.failsafe/governance/plans/plan-528-t19b-dangling-symlink.md` (iteration 2, sha256 2ac6e3e5961dbac9713e453bd8876dadfdd579c4c0152179b4bc8d5bb1aa0787, line endings normalized to LF)",
+  "Report": "`.failsafe/governance/evidence/issue-528-t19b/AUDIT-PLAN-iter2.md` (Content Hash = SHA256, line endings normalized to LF)",
+  "Gate": "`.qor/gates/2026-12-23T2214-6ed85b/audit-iter2.json` (ai_provenance audit / claude; human_oversight override; no findings)",
+  "Authorization": "owner override authorization 18, `.failsafe/governance/evidence/issue-528-t19b/OWNER-OVERRIDE-AUTHORIZATION-18.md`, sha256 5160f3132ecb80710113f1d08c8c17abe711fd1dd86a4d37d8b2674a48066450"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI Judge that wrote none of the plan, probes or prior audit; human_oversight override means no human reviewed this gate, and it overrides no technical finding, test, evidence requirement, release control or merge authorization. All three grounds of VETO #1298 are resolved. The Judge's own prototype of U1 to U7 on this Windows host matches D4 exactly: at 0debfad1 U1, U3, U4 and U7 fail and U2, U5 and U6 pass; with the one-line lstat check all seven pass, and U5 is shown to plant the link after the new lstat and before the open. T19 (b) fails at the baseline (34 passing, 1 failing) and the whole RiskStore suite passes with the fix (35 passing). All 30 citations hold at 0debfad1; riskDocument.ts goes from 249 to 250 lines, at the Razor limit. Nothing was implemented. Next: /qor-implement."
+}

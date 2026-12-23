@@ -43398,3 +43398,24 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Plan iteration 2 after VETO #1298; the design (lstat before the exclusive open) is unchanged. U5 now plants the link from an open seam, a point the baseline also reaches, and is prototyped green at the baseline and with the fix. New test U7 plants a directory junction, which needs no privilege by documented Windows behaviour (not shown on this host) and runs without symlink privilege; it is red at the baseline. F1, the limitations, D1 and the CHANGELOG line name junctions. The residual rationale now rests on the unpredictable name and an empty-file-only outcome. Cycle-count escalator: no streak and no session total. Not yet audited; no person reviewed this plan.
 
 ---
+
+### Entry #1300: GATE TRIBUNAL - plan-528-t19b-dangling-symlink (iteration 2) PASS
+
+**Timestamp**: 2026-12-23T22:51:14Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T2214-6ed85b`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-528-t19b-dangling-symlink.md` (iteration 2, sha256 2ac6e3e5961dbac9713e453bd8876dadfdd579c4c0152179b4bc8d5bb1aa0787, line endings normalized to LF)
+**Report**: `.failsafe/governance/evidence/issue-528-t19b/AUDIT-PLAN-iter2.md` (Content Hash = SHA256, line endings normalized to LF)
+**Gate**: `.qor/gates/2026-12-23T2214-6ed85b/audit-iter2.json` (ai_provenance audit / claude; human_oversight override; no findings)
+**Authorization**: owner override authorization 18, `.failsafe/governance/evidence/issue-528-t19b/OWNER-OVERRIDE-AUTHORIZATION-18.md`, sha256 5160f3132ecb80710113f1d08c8c17abe711fd1dd86a4d37d8b2674a48066450
+
+**Content Hash**: `1ca90de9715cb749b7e1d84c9c67b3d1933e55efbf7b11bdb5cc51bbb4b2c5bd`
+**Previous Hash**: `1277c0e809f3a7712db72d17f809726392bf6775f444c3503fbceb7a476f937d`
+**Chain Hash (Merkle seal)**: `3b4600328876a0580155235b1fe1852b171e2d75331ad3d675f0a98deac7768f`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI Judge that wrote none of the plan, probes or prior audit; human_oversight override means no human reviewed this gate, and it overrides no technical finding, test, evidence requirement, release control or merge authorization. All three grounds of VETO #1298 are resolved. The Judge's own prototype of U1 to U7 on this Windows host matches D4 exactly: at 0debfad1 U1, U3, U4 and U7 fail and U2, U5 and U6 pass; with the one-line lstat check all seven pass, and U5 is shown to plant the link after the new lstat and before the open. T19 (b) fails at the baseline (34 passing, 1 failing) and the whole RiskStore suite passes with the fix (35 passing). All 30 citations hold at 0debfad1; riskDocument.ts goes from 249 to 250 lines, at the Razor limit. Nothing was implemented. Next: /qor-implement.
+
+---

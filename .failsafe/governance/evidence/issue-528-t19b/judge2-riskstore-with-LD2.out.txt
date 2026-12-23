@@ -1,0 +1,7 @@
+# Judge iter-2: RiskStore.test.js with riskDocument.js redirected to a scratch copy carrying the LD2 line
+    T19 no predictable copy target
+      ✔ (a) planted hard links at the predictable names are never written (190ms)
+      ✔ (b) planted symlinks (dangling and live) are never followed (184ms)
+      ✔ (c) a random draw that hits a planted name moves on to the next draw (186ms)
+      ✔ (d) a copy handle that is not the named file gets no bytes (184ms)
+  35 passing (8s)
