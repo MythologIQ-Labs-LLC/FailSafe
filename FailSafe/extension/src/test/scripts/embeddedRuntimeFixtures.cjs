@@ -13,6 +13,7 @@ const SCRIPTS = path.resolve(__dirname, "..", "..", "..", "scripts");
 const ER = path.join(SCRIPTS, "embedded-runtime");
 const { storeZip, sourceDigests } = require(path.join(ER, "launchers.cjs"));
 const QOR_FIXTURE = path.resolve(__dirname, "..", "fixtures", "qor-logic-0.176.1");
+const DISTLIB_LICENSE = "distlib-0.4.4.dist-info/licenses/LICENSE.txt";
 const sha256 = (b) => crypto.createHash("sha256").update(b).digest("hex");
 
 /** ustar entries: [{ name, data?, mode?, type? ("0" file, "2" symlink, "1" hardlink, "L" GNU long name) }] */
@@ -66,7 +67,7 @@ function fixtureBuild({ archive, allowlist = ALLOWLIST } = {}) {
       { name: "python/Lib/encodings/__pycache__/x.pyc", data: "pyc" }, { name: "python/Lib/tkinter/__init__.py", data: "tk" },
     ]),
     "qor_logic-0.176.1-py3-none-any.whl": qorWheel(),
-    "distlib.whl": zip({ "distlib/t64.exe": stub }),
+    "distlib.whl": zip({ "distlib/t64.exe": stub, [DISTLIB_LICENSE]: "distlib licence fixture\n" }),
   };
   for (const [n, b] of Object.entries(inputs)) fs.writeFileSync(path.join(cache, n), b);
   const pin = (n) => ({ name: n, url: "https://invalid.example/", sha256: sha256(inputs[n]), size: inputs[n].length });
@@ -76,7 +77,7 @@ function fixtureBuild({ archive, allowlist = ALLOWLIST } = {}) {
     python: "3.11.18", qorLogic: "0.176.1",
     checkoutInputs: { allowlist: sha256(allowlistBytes), apacheLicense: sha256(apacheText), launchers: sourceDigests() },
     pure: [{ ...pin("qor_logic-0.176.1-py3-none-any.whl"), component: "qor-logic" }],
-    distlib: { ...pin("distlib.whl"), stubs: { "windows-x64": { member: "distlib/t64.exe", length: stub.length, sha256: sha256(stub) } } },
+    distlib: { ...pin("distlib.whl"), licenseMember: DISTLIB_LICENSE, stubs: { "windows-x64": { member: "distlib/t64.exe", length: stub.length, sha256: sha256(stub) } } },
     components: { cpython: { version: "3.11.18", license: "PSF-2.0" }, "qor-logic": { version: "0.176.1", license: "Apache-2.0" }, "failsafe-launchers": { version: "0.176.1", license: "Apache-2.0" } },
     targets: { "win32-x64": { family: "windows", archive: pin("cpython.tar.gz"), wheels: [], yamlFromSdist: false, stub: "windows-x64", manifestSha256: null } },
   };
