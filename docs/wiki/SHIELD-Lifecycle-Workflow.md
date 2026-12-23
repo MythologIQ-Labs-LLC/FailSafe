@@ -121,7 +121,7 @@ The SHIELD lifecycle is tracked through:
 |------|-------------|
 | Never implement without a PASS verdict | Policy evaluates compliance; editor-save denials do not prevent disk writes |
 | Never release without a session seal | Release pipeline gate |
-| All L3 changes require mandatory audit | L3ApprovalService enforces SLA |
+| All L3 changes require mandatory audit | Review; L3ApprovalService queues requests and tracks their deadline, and a saved file is not held back |
 | Section 4 Razor limits hold | Review and `/qor-audit`; not checked when a file is saved |
 | Branch-first, PR-first development | Branch policy validation |
 

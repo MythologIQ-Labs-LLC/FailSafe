@@ -53,12 +53,12 @@ export const GLOSSARY_LESSONS_A: Lesson[] = [
       intermediate:
         "For actions that go through FailSafe, the interceptor sits between " +
         "intent and effect: it evaluates the action against policy, then " +
-        "permits, flags, or blocks it. Everything else is found and reviewed " +
-        "after the fact. " +
+        "permits, flags, or blocks it. An action that goes around FailSafe is " +
+        "not checked here. " +
         "Editor saves are observed, not prevented by FailSafe.",
       advanced:
         "Interceptor = policy checkpoint for actions that go through FailSafe. " +
-        "Allow / warn / block per action. Other writes: after the fact. " +
+        "Allow / warn / block per action. " +
         "Editor saves are observed, not prevented by FailSafe.",
     },
   },

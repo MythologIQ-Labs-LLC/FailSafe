@@ -30,7 +30,7 @@ Each risk grade has deterministic requirements:
 |-------|------|-------------|-------------|-------------------|
 | **L1** | Routine | Heuristic check, 10% sampling | Yes | System |
 | **L2** | Functional | Full Sentinel pass | No | Sentinel |
-| **L3** | Critical | Formal verification + human approval | No | Overseer (human) |
+| **L3** | Critical | Formal verification + human approval (queued for a human; a saved file is not held back) | No | Overseer (human) |
 
 ### 3. Ledger Recording
 

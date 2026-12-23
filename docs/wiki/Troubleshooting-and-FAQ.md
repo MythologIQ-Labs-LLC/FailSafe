@@ -75,7 +75,7 @@ Fixed in v4.6.2/v4.6.3. If you're on an older version, update. The fix adds `dot
 Policy can deny an editor save, for example when no intent is active, when the intent is not approved, or when the file is outside its scope. Editor saves are observed, not prevented by FailSafe. The file may still reach disk:
 
 1. Make sure an active intent covers the file. Create one with the button on the message. In Enforce mode, then approve it with `FailSafe: Approve or Veto the Active Intent`
-2. Check your governance mode: `FailSafe: Set Governance Mode`. In Observe and Assist mode this message appears only for a medium-risk or high-risk file with no active intent
+2. Check your governance mode: `FailSafe: Set Governance Mode`. Observe and Assist mode still show this message for a medium-risk or high-risk file with no active intent
 3. For actions waiting on an L3 approval, check the L3 approval queue in the Command Center
 
 #### "L3 approval queue not processing"

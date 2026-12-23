@@ -60,7 +60,7 @@ export class AgentConfigInjector {
 
   private buildGovernanceBlock(systemName: string, format: string): string {
     const rules = [
-      `The FailSafe Extension audits file changes after they are made. Writes by editors, agents and other tools are observed, not prevented, unless they pass through one of FailSafe's own gates.`,
+      `The FailSafe Extension audits changes to the file types it watches after they are made. Writes by editors, agents and other tools are observed, not prevented, unless they pass through one of FailSafe's own gates.`,
       `Use /qor-status to check current governance state.`,
     ].join('\n');
 

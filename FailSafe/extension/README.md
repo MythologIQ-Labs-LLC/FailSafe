@@ -234,7 +234,7 @@ QorLogic is the deterministic governance engine that decides safety policy and a
 2. **Policy Evaluation**: Each risk grade has deterministic requirements:
    - **L1**: Heuristic check, 10% sampling, auto-approve
    - **L2**: Full Sentinel pass, no auto-approve
-   - **L3**: Formal verification + human approval required
+   - **L3**: Formal verification + human approval required (queued for a human; a saved file is not held back)
 
 3. **Ledger Recording**: Every governance decision is recorded to an append-only SOA ledger with:
    - Agent identity and trust score
