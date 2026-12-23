@@ -384,8 +384,8 @@ Single canonical cross-reference for FailSafe v6.0.13, recording user-facing and
 | FX277 | Workflow Run Model | F231 | C274 | qorelogic/WorkflowRunManager.test.ts | verified | | governance |
 | FX278 | SHIELD lifecycle commands | F232 | — | — | n/a | External skills, not extension code | governance |
 | FX279 | SHIELD: never implement without PASS | F233 | — | — | n/a | Doctrine, not code | governance |
-| FX280 | SHIELD: never release without seal | F234 | — | — | n/a | Doctrine, not code | governance |
-| FX281 | Local pre-push gate | F235 | — | scripts/release-gate.test.ts, scripts/releaseGateVersions.test.cjs | verified | The local release check refuses a `package-lock.json` that does not have the version of `package.json` and names the command that fixes it; `--bump` does not write the lock (#709). | governance |
+| FX280 | SHIELD: never release without seal | F234 | — | — | n/a | Doctrine; the local tag command enforces it (FX281) | governance |
+| FX281 | Local pre-push gate | F235 | — | scripts/release-gate.test.ts, scripts/releaseGateVersions.test.cjs, scripts/releaseSeal.test.cjs | verified | The local release check refuses a `package-lock.json` that does not have the version of `package.json` and names the command that fixes it; `--bump` does not write the lock. `--sealed` and `--tag` refuse a commit that is not the merge commit of a sealed release (#709). | governance |
 | FX282 | Branch policy validation | F236 | — | — | n/a | External script | governance |
 | FX283 | VSIX package + artifact validation | F237 | — | — | n/a | External script | governance |
 | FX284 | Commit hook (thin client + token) | F238 | C241 | governance/CommitGuard.test.ts + governance/CommitGuard.hookRepair.test.ts + governance/CommitGuard.states.test.ts | verified | #83A (2026-08-19): worktree-correct — hooks install to the COMMON .git/hooks (one install governs all worktrees), token written to the per-checkout gitDir (matches the hook reader), core.hooksPath is not used; hook port resolves lazily to the live ConsoleServer port (7777 only as no-server fallback). FX908-planned surface; landed on this existing row. | governance |

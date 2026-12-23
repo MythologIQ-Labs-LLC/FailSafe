@@ -24,6 +24,10 @@ description: /qor-repo-release - Delivery Gate Orchestration
 
 Orchestrate the full local release workflow after `/qor-substantiate` seals a session. Transitions substantiated deliverables to production-ready releases with confirmation gates at every irreversible step.
 
+## FailSafe order (read first)
+
+For a FailSafe release, follow "Order of a release seal" in `docs/releases/RELEASE_INTEGRATION_PATH.md`: bump, audit, seal, merge, tag. The steps below seal before the bump and tag before the merge; `release-gate.cjs --tag` refuses that. Use them only for how to raise and check the release files.
+
 ## Execution Protocol
 
 ### Step 1: Verify Branch and Seal

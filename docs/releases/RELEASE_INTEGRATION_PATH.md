@@ -60,6 +60,66 @@ GitHub authorization (rulesets, PR merge) and the native Qor-logic audit/seal ar
 - **Admin merges look the same.** An admin merge with every rule satisfied also records `pass`. The control proves that no rule was bypassed, not which merge flag was used.
 - **"Merge commit only" is policy.** The ruleset still allows squash and rebase. The step 4 parent and tree checks detect any other method.
 
+## Order of a release seal (#709)
+
+FailSafe's version is in `FailSafe/extension/package.json`. The frozen Qor-logic steps look for it in the repository root, and they seal before the release is raised or tag before it is merged. For a FailSafe release this order replaces Steps 7.5, 7.6, 7.7, 7.7.5, 8.5, 9.5, 9.5.5, 9.6 (option 3, a local merge to `main`) and 9.7 of `/qor-substantiate`, and the bump, tag and push steps of every copy of `/qor-repo-release`. Step 4.7.5 runs before S, and Step 7.4 uses another tool (both below). All other steps stay. v6.0.13 was made in the order bump, audit, seal, merge, tag; the full list was rehearsed for a 6.0.13 to 6.1.0 bump on 2026-12-23, with S, the seal, the merge and the tag on four different UTC days, and without K, hosted CI and the pushes. S, R, K, H and M are defined above and below.
+
+| # | Step | How a wrong order shows |
+|---|---|---|
+| 1 | **Before the bump**, on an up-to-date `main`: every implementation entry since the last release has its own audit PASS. Write the line `**change_class**: feature` (or `hotfix`, `breaking`) to a file in the release's evidence folder, run `tools/governance/version_applicability_nested.py` with it, and keep its answer: it names the target version. | Asked again after the bump, the tool answers one version too high (6.2.0), with exit 0. Its first answer is the target. |
+| 2 | On `release/vX.Y.Z-rcN`, once: `node FailSafe/extension/scripts/release-gate.cjs --bump minor` (or `patch`, `major`), then `npm install --package-lock-only --ignore-scripts` in `FailSafe/extension`. The diff is one version line in `package.json` and two in `package-lock.json`. | `--preflight` refuses a lock that does not match. A second `--bump` gives 6.2.0: compare with step 1. |
+| 3 | Raise every document in "Documents of the version step" below. Security changes held back from an earlier release (#705) must be in the new changelog section. | The checks named there. None of them sees a change that is missing from the changelog. |
+| 4 | Write the release plan with `change_class: governance`. Run Step 4.7.5 now: `qor-logic governance-index --advance-last-reviewed <today, UTC> --enforce --repo-root .`. Commit all of it, run the checks of step 3 on that commit, and correct until they pass. This commit is **S**. `.failsafe/` and `.qor/` are in `.gitignore`: add new files there with `git add -f`. | `git status` does not show a plan that was left out: check with `git ls-files`. |
+| 5 | Independent audit of S. Only after its PASS, append the seal entry, with the line of Step 7.4, and commit it as **R**. From S on, commit governance paths only. | `--sealed` refuses a release without a seal, and any other file changed after S. |
+| 6 | **Owner:** the G4 checkpoint **K** of R. | See checks 1 to 7 below. |
+| 7 | Pull request, all checks green on **H**. **Owner:** merge with a merge commit, giving **M**. If `main` moved after S, merge it into the release branch, go back to step 3 (new `[Unreleased]` lines belong in the new section) and seal again; "Update branch" alone leaves a void seal. | `--sealed` refuses a branch commit, a squash, a merge with another tree, and any other merge after S. |
+| 8 | In a full clone (not shallow) whose remote is named `origin`, after `git fetch origin`: check out M itself, not the newest `main`. Then `node FailSafe/extension/scripts/release-gate.cjs --sealed`, and the checks "After merging, before any tag". | It names the first reason and writes nothing. |
+| 9 | **Owner's explicit release GO** for M. Then `release-gate.cjs --tag` on the same checkout, and push this one tag by name, never `git push --tags`. | `--tag` runs the same check as `--sealed`. |
+
+**Documents of the version step.** All of them are changed before S. `docs/SYSTEM_STATE.md` is the only one that may be corrected after S.
+
+| Document | What names the release | Checked by |
+|---|---|---|
+| `CHANGELOG.md`, `FailSafe/extension/CHANGELOG.md` | `[Unreleased]` becomes `[X.Y.Z] - <date>`, the same text in both | `--preflight` |
+| `FailSafe/extension/README.md` | the "What's New in vX.Y.Z" section; `**Current Release**` | `--preflight` (the section) |
+| `FailSafe/extension/docs/COMPONENT_HELP.md`, `PROCESS_GUIDE.md` in the same folder | the version line at the top | `--preflight` |
+| `docs/BACKLOG.md` | a row in the Version Summary | `--preflight`, documentation tests |
+| `docs/SYSTEM_STATE.md` | `**Current Release:**` (a release candidate until it is published), `**Last Updated:**`, and a section for that date that names the version | currency check, `system-state-currency` test |
+| `docs/ARCHITECTURE_PLAN.md` | `**Current Release:**` | currency check |
+| `docs/GOVERNANCE_INDEX.md` | the first `**Last Reviewed**` date, not older than the changelog date (Step 4.7.5) | currency check |
+| `docs/FEATURE_INDEX.md` | the version in the first sentence | currency check, as a warning only |
+| `docs/architecture/integrations/marketplace.md`, `shield-receipts.md` in the same folder | the line numbers of `FailSafe/extension/README.md`, which the new section moves | documentation tests (FX1003) |
+| `README.md`, `FailSafe/README.md`, `docs/INTEGRATIONS.md` | Current Release and highlights; the release-notes link; the first sentence | nothing: read them |
+
+The checks, run in `FailSafe/extension`; a warning of the currency check is corrected too:
+
+```
+node scripts/release-gate.cjs --preflight
+node scripts/check-governance-currency.cjs --repo-root ../.. --enforce
+node --test src/test/docs/*.test.cjs src/test/governance/*.test.cjs src/test/scripts/governanceCurrency*.test.cjs
+```
+
+`git grep -nF <old version>` shows what is left; lines about the past stay.
+
+**After S, only governance paths.** The frozen steps can also change `docs/GOVERNANCE_INDEX.md` (Step 4.7.5), `docs/FEATURE_INDEX.md` (Step 6) and `docs/PROCESS_SHADOW_GENOME.md` (skipped steps). These are not governance paths, and changing one after S voids the seal. Step 4.7.5 as written sets the date of the seal: on a later UTC day than S it would do exactly that, so it is not run again. The index then keeps the date of S. The read-only `governance-index --cross-check-ledger` reports it as older than the seal until the post-publication record raises it.
+
+**The seal entry** is titled `### Entry #N: SESSION SEAL - <plan> (vX.Y.Z release)` and has these two lines, which `--sealed` reads. A new seal of the same version repeats the title; the newest one counts.
+
+```
+**Sealed commit**: `<git rev-parse S>`
+**Sealed extension tree**: `<git rev-parse S:FailSafe/extension>`
+```
+
+**Why `change_class: governance`.** The release plan changes version and release text only; each product change was audited under its own plan and class. The v6.0.12 plan has this class (audited in #919). The v6.0.13 plan says "governance and release" in free text and its gate file says `governance` (#967). A release class does not fit the release seal here: Step 7.5 finds no manifest, so Step 9.5.5 has no version, and with one it would tag R instead of M. For `feature` and `breaking`, Step 7.7.5 also stops, because it looks for `.claude/agents` and pytest tests. The frozen tools call this class non-release, so they do not judge the version: step 1, the audit and the owner do. The tag message is only the version; it does not carry the seal hash.
+
+**Step 7.4 for this class.** The frozen `ssdf_tagger` refuses `governance`. Use `tools/governance/ssdf_governance_emit.py` (#699) with all its pins, as `tools/governance/README.md` shows, at the commit before R and with nothing else pending. Put its line into the seal entry and say there where it came from.
+
+**Replaced steps, as rehearsed.** Step 7.7 `seal_entry_check` finds no entry it can read in this ledger; use `node FailSafe/extension/scripts/check-ledger-anchor.cjs` (exit 0), and compare the entry's content hash with the plan. Step 7.8 checks no session here; look for the four gate files by hand. **Do not run Step 8.5 `dist_compile`:** there is nothing to compile here, and it rewrites the installed Qor-logic package. Step 9.5 `seal_stage` fails on a new `.qor/gates/` folder and leaves out the plan; stage by hand. Step 9.7 asks for a workflow `ci.yml` that does not exist.
+
+**What `--sealed` does not see:** whether the ledger chain is intact, whether the audit was real, a file changed and changed back between S and H, a changed decision file that the seal cites by SHA-256, an existing checkpoint that was rewritten, the G4 witness, the rule suite, the owner's GO, and an edit hidden by `git update-index --assume-unchanged`. It trusts the local `origin/main`. `release.yml` does not run it.
+
+**Break-glass** (below): a direct push to `main` has no merge commit, so `--tag` refuses it. Such a tag is made by hand, under the written owner authorization for that push.
+
 ## Strict G4 post-seal checkpoint exception (#638)
 
 A G4 checkpoint attests a commit that already exists, so it cannot be part of that commit. It is therefore added after the seal and before the final qualified PR head H. The exception admits **new checkpoint evidence only**. It does not widen what else may change after the seal.
