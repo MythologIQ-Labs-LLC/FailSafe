@@ -1,0 +1,15 @@
+{
+ "number": 1259,
+ "title": "IMPLEMENT - plan-release-709-463 (iteration 3); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:06Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-23T0342-533843`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-release-709-463.md` (iteration 3, sha256 0266bbac7aef8a0f4d30d3fb5cc481aba4ae00f5233c828e951904e136850c95), audited PASS #1258",
+  "Report": "`.failsafe/governance/evidence/issue-709-release-check/IMPLEMENTATION.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0342-533843/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)"
+ },
+ "body": "IMPLEMENT record for c6a8de5e: the local release check reads the lock file, and the changelog names merged work (#709). 15 tests in the files it adds or edits pass on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head."
+}

@@ -1,0 +1,46 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-23T0342-764449",
+  "plan_path": ".failsafe/governance/plans/plan-approvals-b257.md",
+  "phases": [
+    "one outcome per request",
+    "true checkpoints (B257)",
+    "one read of the intent history"
+  ],
+  "open_questions": [],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "hotfix",
+  "originating_remediation": "FailSafe 6.1.0 release readiness",
+  "boundaries": {
+    "limitations": [
+      "the guard lives in one extension host. If the host stops, or the saved queue cannot be written again, between the ledger row and the saved queue, the request can come back after a reload and be decided a second time. The same holds for a ledger call that throws after its row is stored; nothing in LedgerManager does that today. Expiry still writes no ledger row (the disclosed blind spot in `AuditResolutionProjector.ts`); it leaves a checkpoint only. Intent edge, review and decision writes still check the history first and append later under a separate lock. No installed VSIX and no real VS Code Memento was run; the test store copies values as the Memento does. No real Slack, Teams, Bicameral or Open Design service was contacted; the network post and the Bicameral program were stand-ins"
+    ],
+    "non_goals": [
+      "changing the SLA or who may decide; a ledger event for expiry; rewriting, relabelling or repairing old rows; keying the intent history"
+    ],
+    "exclusions": [
+      "any version, dependency or workflow change; `docs/META_LEDGER.md` and gates (integration step)"
+    ]
+  },
+  "feature_inventory_touches": [],
+  "ci_commands": [
+    "`cd FailSafe/extension && npm run compile` - compile and copy the Console modules",
+    "`cd FailSafe/extension && npx mocha --ui tdd --exit out/test/qorelogic/L3ApprovalService*.test.js out/test/roadmap/l3OutcomeCheckpoints.test.js out/test/roadmap/EventSubscriptionManager.test.js out/test/roadmap/transparency*.test.js out/test/extension/actions-route.test.js out/test/governance/IntentService*.test.js out/test/governance/IntentHistoryLog.test.js` - the changed areas",
+    "`cd FailSafe/extension && node --test src/test/docs/integration-contracts.test.cjs src/test/docs/architecture-index.test.cjs` - the cited lines and the index",
+    "`cd FailSafe/extension && npm run lint` - lint"
+  ],
+  "iteration": 3,
+  "plan_sha256": "4b3ddc2f30b3c3667058def303812bf5e3782025ad9ab83ed05bffc0d67ea104",
+  "supersedes_plan_sha256": "1fe6e6cfda2176c576815d2357bcabdf5bb468e45a735fc247030a77211b4570",
+  "ts": "2026-12-23T03:42:00Z",
+  "source_revision": "5919629877539b14acf5df4bf947a54f6903bf45",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T03:42:00Z"
+  }
+}

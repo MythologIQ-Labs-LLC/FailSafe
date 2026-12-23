@@ -5312,3 +5312,224 @@ A false promise was replaced by a positive claim instead of being taken out, and
 None by the Judge. REMEDIATE #1221 and iteration 4 (PLAN #1222).
 
 ---
+
+## Failure Entry #432
+
+**Date**: 2026-12-23T03:42:00Z
+**Verdict ID**: GATE TRIBUNAL plan-risks-528-tracker-244 iteration 1 VETO (session 2026-12-23T0341-e74ae7; report .failsafe/governance/evidence/issue-528-lost-risk-update/AUDIT-PLAN-iter1.md; ledger Entry #1228)
+**Failure Mode**: edge-case, specification-drift
+
+### What Failed
+The plan was refused before any code was changed: one brief refusal left the lock for a whole stale time; the text on another account's lock was untrue; an owner name was used again on a retry.
+
+### Pattern to Avoid
+- Every removal is tried again, and every try gets a new name. Test a lock with a refused delete and with a second account, not only with two healthy processes.
+
+### Remediation Attempted
+None by the Judge. Iteration 2 answers it.
+
+---
+
+## Failure Entry #433
+
+**Date**: 2026-12-23T03:42:01Z
+**Verdict ID**: GATE TRIBUNAL plan-approvals-b257 iteration 1 VETO (session 2026-12-23T0342-764449; report .failsafe/governance/evidence/b257-approval-outcomes/AUDIT-PLAN-iter1.md; ledger Entry #1232)
+**Failure Mode**: regression, infrastructure-mismatch
+
+### What Failed
+The plan was refused before any code was changed: the new event id hid one of two Audit Log rows, and a text told the owner that late decisions are refused when they are not.
+
+### Pattern to Avoid
+- When an id gets a new meaning, look for every place that removes duplicates by it. Run the case before telling the owner how it behaves today.
+
+### Remediation Attempted
+None by the Judge. Iteration 2 answers it.
+
+---
+
+## Failure Entry #434
+
+**Date**: 2026-12-23T03:42:01Z
+**Verdict ID**: GATE TRIBUNAL plan-approvals-b257 iteration 2 VETO (session 2026-12-23T0342-764449; report .failsafe/governance/evidence/b257-approval-outcomes/AUDIT-PLAN-iter2.md; ledger Entry #1233)
+**Failure Mode**: test-gap, infrastructure-mismatch
+
+### What Failed
+The plan was refused before any code was changed: decisions on FailSafe's own requests were still answered with an error, because the tests used a stand-in for the trust engine.
+
+### Pattern to Avoid
+- Test the join of two components with both real ones at least once. A stand-in that accepts everything hides the fault it stands in front of.
+
+### Remediation Attempted
+None by the Judge. Iteration 3 answers it.
+
+---
+
+## Failure Entry #435
+
+**Date**: 2026-12-23T03:42:02Z
+**Verdict ID**: GATE TRIBUNAL plan-console-471-470 iteration 1 VETO (session 2026-12-23T0342-7d3680; report .failsafe/governance/evidence/issue-471-470-console/AUDIT-PLAN-iter1.md; ledger Entry #1237)
+**Failure Mode**: regression, edge-case
+
+### What Failed
+The plan was refused before any code was changed: a later stop could mark another window's Console as disconnected; the trust page still said 0 with the database closed; a failed start kept a watcher.
+
+### Pattern to Avoid
+- After a port is given back, a remembered port number may belong to someone else: check the owner too. "Cannot be read" is not zero.
+
+### Remediation Attempted
+None by the Judge. Iteration 2 answers it.
+
+---
+
+## Failure Entry #436
+
+**Date**: 2026-12-23T03:42:03Z
+**Verdict ID**: GATE TRIBUNAL plan-ledger-473 iteration 1 VETO (session 2026-12-23T0342-347e9b; report .failsafe/governance/evidence/issue-473-trust-values/AUDIT-PLAN-iter1.md; ledger Entry #1241)
+**Failure Mode**: test-gap, specification-drift
+
+### What Failed
+The plan was refused before any code was changed: no test would catch a measured 0 being stored as unknown, and the contract text promised more than new rows give.
+
+### Pattern to Avoid
+- When a fix separates two values, test both directions. Check a contract sentence against every writer, not only against the one that was changed.
+
+### Remediation Attempted
+None by the Judge. Iteration 2 answers it.
+
+---
+
+## Failure Entry #437
+
+**Date**: 2026-12-23T03:42:03Z
+**Verdict ID**: GATE TRIBUNAL plan-ledger-473 iteration 2 VETO (session 2026-12-23T0342-347e9b; report .failsafe/governance/evidence/issue-473-trust-values/AUDIT-PLAN-iter2.md; ledger Entry #1242)
+**Failure Mode**: infrastructure-mismatch
+
+### What Failed
+The plan was refused before any code was changed: one sentence said that a decision gives the file watcher a trust record, which never happens.
+
+### Pattern to Avoid
+- A sentence about what will happen later needs a run, not a reading.
+
+### Remediation Attempted
+None by the Judge. Iteration 3 answers it.
+
+---
+
+## Failure Entry #438
+
+**Date**: 2026-12-23T03:42:04Z
+**Verdict ID**: GATE TRIBUNAL plan-importers-478-477 iteration 1 VETO (session 2026-12-23T0342-9e0d91; report .failsafe/governance/evidence/issue-478-477-importers/AUDIT-PLAN-iter1.md; ledger Entry #1246)
+**Failure Mode**: infrastructure-mismatch, test-gap
+
+### What Failed
+The plan was refused before any code was changed: the plan promised that no key is ever replaced silently, which does not hold when VS Code reports the key as absent; one check had no test.
+
+### Pattern to Avoid
+- Limit a promise to what the code can see. A value the host never returns cannot be protected.
+
+### Remediation Attempted
+None by the Judge. Iteration 2 answers it.
+
+---
+
+## Failure Entry #439
+
+**Date**: 2026-12-23T03:42:05Z
+**Verdict ID**: GATE TRIBUNAL plan-mindmap-465-464 iteration 1 VETO (session 2026-12-23T0342-1ce412; report .failsafe/governance/evidence/issue-465-464-mindmap/AUDIT-PLAN-iter1.md; ledger Entry #1250)
+**Failure Mode**: regression, specification-drift
+
+### What Failed
+The plan was refused before any code was changed: stricter checks threw away browser answers that work today, against the plan's own rule.
+
+### Pattern to Avoid
+- Before a check gets stricter, collect what passes today and decide on each kind.
+
+### Remediation Attempted
+None by the Judge. Iteration 2 answers it.
+
+---
+
+## Failure Entry #440
+
+**Date**: 2026-12-23T03:42:05Z
+**Verdict ID**: GATE TRIBUNAL plan-mindmap-465-464 iteration 2 VETO (session 2026-12-23T0342-1ce412; report .failsafe/governance/evidence/issue-465-464-mindmap/AUDIT-PLAN-iter2.md; ledger Entry #1251)
+**Failure Mode**: regression, evidence-quality
+
+### What Failed
+The plan was refused before any code was changed: the new example made models reuse ids, so a second idea vanished, and the test count of 200,000 came from a repeating random generator.
+
+### Pattern to Avoid
+- A prompt example is code: test two answers in a row. Count different inputs, not runs.
+
+### Remediation Attempted
+None by the Judge. Iteration 3 answers it.
+
+---
+
+## Failure Entry #441
+
+**Date**: 2026-12-23T03:42:06Z
+**Verdict ID**: GATE TRIBUNAL plan-release-709-463 iteration 1 VETO (session 2026-12-23T0342-533843; report .failsafe/governance/evidence/issue-709-release-check/AUDIT-PLAN-iter1.md; ledger Entry #1255)
+**Failure Mode**: specification-drift, infrastructure-mismatch
+
+### What Failed
+The plan was refused before any code was changed: a frozen skill copy was edited, a warning in #709 went unanswered, and four changelog sentences were not true.
+
+### Pattern to Avoid
+- Check each changelog sentence against the code as it is now, not against the title of the pull request.
+
+### Remediation Attempted
+None by the Judge. Iteration 2 answers it.
+
+---
+
+## Failure Entry #442
+
+**Date**: 2026-12-23T03:42:06Z
+**Verdict ID**: GATE TRIBUNAL plan-release-709-463 iteration 2 VETO (session 2026-12-23T0342-533843; report .failsafe/governance/evidence/issue-709-release-check/AUDIT-PLAN-iter2.md; ledger Entry #1256)
+**Failure Mode**: specification-drift
+
+### What Failed
+The plan was refused before any code was changed: one dependency update with security fixes was listed as an ordinary one.
+
+### Pattern to Avoid
+- Read the release notes of every update before sorting it.
+
+### Remediation Attempted
+None by the Judge. Iteration 3 answers it.
+
+---
+
+## Failure Entry #443
+
+**Date**: 2026-12-23T03:42:07Z
+**Verdict ID**: GATE TRIBUNAL plan-theme-601 iteration 1 VETO (session 2026-12-23T0342-c0b954; report .failsafe/governance/evidence/issue-601-theme/AUDIT-PLAN-iter1.md; ledger Entry #1260)
+**Failure Mode**: infrastructure-mismatch
+
+### What Failed
+The plan was refused before any code was changed: four sentences about settings and themes were not checked against the code.
+
+### Pattern to Avoid
+- Set the setting, run the code, then write the sentence.
+
+### Remediation Attempted
+None by the Judge. Iteration 2 answers it.
+
+---
+
+## Failure Entry #444
+
+**Date**: 2026-12-23T03:42:07Z
+**Verdict ID**: GATE TRIBUNAL plan-theme-601 iteration 2 VETO (session 2026-12-23T0342-c0b954; report .failsafe/governance/evidence/issue-601-theme/AUDIT-PLAN-iter2.md; ledger Entry #1261)
+**Failure Mode**: edge-case, specification-drift
+
+### What Failed
+The plan was refused before any code was changed: a new test failed on Windows line endings, and one wrong wiki line stayed.
+
+### Pattern to Avoid
+- A test that reads source text must accept both line endings.
+
+### Remediation Attempted
+None by the Judge. Iteration 3 answers it.
+
+---

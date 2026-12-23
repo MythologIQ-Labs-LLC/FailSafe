@@ -1,0 +1,14 @@
+{
+ "number": 1243,
+ "title": "PLAN - plan-ledger-473 (iteration 3)",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:03Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-23T0342-347e9b`",
+  "Risk Grade": "L3",
+  "Target": "`.failsafe/governance/plans/plan-ledger-473.md` (iteration 3, sha256 5a0bfafef1197dd5f3b0a6b8def82d3720304846134df3013ebfe3598fc91d61; supersedes iteration 2, sha256 8532c484eb08417bb12f92b13c34912dfb2bfeba867576bdb7eb834e9ca63b59)",
+  "Gate": "`.qor/gates/2026-12-23T0342-347e9b/plan-iter1.json` (the first plan gate of this session, for iteration 3; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "Plan: an unknown trust value is kept apart from a trust score of 0 (#473, B298). Written, and audited 3 times, before the change was made on the branch. The entries of this loop were written together after its last audit, because eight changes were prepared side by side and the ledger is one chain. No person reviewed this plan."
+}

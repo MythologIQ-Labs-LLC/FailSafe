@@ -1,0 +1,16 @@
+{
+ "number": 1232,
+ "title": "GATE TRIBUNAL - plan-approvals-b257 (iteration 1) VETO",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:01Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0342-764449`",
+  "Risk Grade": "L3",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-approvals-b257.md` (iteration 1, sha256 19566eaf0c7f4a22aa1079beab608a850f3ec87a695e88cafd426ac6c28a659b; its text was not kept, only its hash in the report)",
+  "Report": "`.failsafe/governance/evidence/b257-approval-outcomes/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)",
+  "Gate": "none written: one audit gate is written per session, for the iteration that ends the loop"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: the new event id hid one of two Audit Log rows, and a text told the owner that late decisions are refused when they are not. Nothing had been implemented. Shadow Genome Failure Entry #433."
+}

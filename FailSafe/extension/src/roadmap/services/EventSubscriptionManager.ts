@@ -23,6 +23,15 @@ export interface EventSubscriptionDeps {
   sealedSubstantiateCompletions: Set<string>;
 }
 
+/** B257: the checkpoint each L3 outcome leaves. Only an approval passes. */
+const L3_OUTCOME_CHECKPOINTS = new Map<unknown, { checkpointType: string; policyVerdict: string }>([
+  ["APPROVED", { checkpointType: "override.approved", policyVerdict: "PASS" }],
+  ["REJECTED", { checkpointType: "override.rejected", policyVerdict: "REJECTED" }],
+  ["EXPIRED", { checkpointType: "override.expired", policyVerdict: "EXPIRED" }],
+]);
+/** An outcome this version does not know is recorded as undecided, never as an approval. */
+const UNKNOWN_L3_OUTCOME = { checkpointType: "override.undecided", policyVerdict: "UNDECIDED" };
+
 /**
  * Wires all EventBus subscriptions for governance events, sentinel verdicts,
  * transparency logging, and agent run lifecycle broadcasts.
@@ -105,26 +114,31 @@ export class EventSubscriptionManager {
       } });
     });
 
-    eventBus.on("qorelogic.l3Decided" as never, (event: unknown) => {
-      recordCheckpoint({
-        checkpointType: "override.approved", actor: "qorelogic",
-        phase: inferPhaseKey(), status: "sealed", policyVerdict: "PASS",
-        evidenceRefs: [], payload: event,
-      });
-      broadcast({ type: "hub.refresh" });
-      const p = ((event as Record<string, unknown>)?.payload ?? event ?? {}) as Record<string, unknown>;
-      logTransparencyEvent({
-        type: "governance.l3Decided", decision: p.decision,
-        riskGrade: p.riskGrade, id: p.id, timestamp: new Date().toISOString(),
-      });
-      broadcast({ type: "transparency", payload: {
-        type: "governance.l3Decided", decision: p.decision, id: p.id,
-      } });
-    });
+    eventBus.on("qorelogic.l3Decided" as never, (event: unknown) => this.recordL3Outcome(event));
 
     eventBus.on("qorelogic.trustUpdate" as never, () =>
       this.deps.broadcast({ type: "hub.refresh" }),
     );
+  }
+
+  private recordL3Outcome(event: unknown): void {
+    const { recordCheckpoint, broadcast, logTransparencyEvent, inferPhaseKey } = this.deps;
+    const p = ((event as Record<string, unknown>)?.payload ?? event ?? {}) as Record<string, unknown>;
+    // The service sends { request, decision }: the id and grade are the request's.
+    const request = (p.request ?? p) as Record<string, unknown>;
+    recordCheckpoint({
+      ...(L3_OUTCOME_CHECKPOINTS.get(p.decision) ?? UNKNOWN_L3_OUTCOME),
+      actor: "qorelogic", phase: inferPhaseKey(), status: "sealed",
+      evidenceRefs: [], payload: event,
+    });
+    broadcast({ type: "hub.refresh" });
+    logTransparencyEvent({
+      type: "governance.l3Decided", decision: p.decision,
+      riskGrade: request.riskGrade, id: request.id, timestamp: new Date().toISOString(),
+    });
+    broadcast({ type: "transparency", payload: {
+      type: "governance.l3Decided", decision: p.decision, id: request.id,
+    } });
   }
 
   private subscribeToRunLifecycleEvents(): void {

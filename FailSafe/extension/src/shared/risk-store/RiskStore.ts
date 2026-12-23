@@ -13,7 +13,6 @@
 
 import * as fs from "fs";
 import * as path from "path";
-import { writeFileAtomicSync } from "../writeFileAtomic";
 import {
   checkRiskDir,
   classify,
@@ -220,9 +219,10 @@ export class RiskStore {
       const unchanged = current === null ? raw === null : raw !== null && current.equals(raw);
       if (!unchanged) throw conflict();
       try {
-        writeFileAtomicSync(this.risksPath, text);
+        lock.commit(text);
         return;
       } catch (error) {
+        if (error instanceof RiskStoreError) throw error; // LOCK_LOST: another process took over
         const code = errorCode(error);
         if (attempt >= WRITE_ATTEMPTS || !TRANSIENT.has(code)) throw writeFailed(code, error);
         sleepSync(100 * attempt);

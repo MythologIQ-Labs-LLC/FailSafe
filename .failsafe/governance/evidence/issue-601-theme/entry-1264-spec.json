@@ -1,0 +1,15 @@
+{
+ "number": 1264,
+ "title": "IMPLEMENT - plan-theme-601 (iteration 3); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:08Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-23T0342-c0b954`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-theme-601.md` (iteration 3, sha256 756d1319a56f715ffcb22692d6b4d08ec9d4b0224e86caa23ab3ac8a62fa5ff5), audited PASS #1263",
+  "Report": "`.failsafe/governance/evidence/issue-601-theme/IMPLEMENTATION.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0342-c0b954/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)"
+ },
+ "body": "IMPLEMENT record for 15a9f3e6: late theme answers are ignored, and setting names and texts are true (#601). 24 tests in the files it adds or edits pass on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head."
+}

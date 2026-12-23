@@ -125,4 +125,4 @@ Owner decision 2026-10-18 (#538), accepting the recommendation: **COMPLETE**. Pr
 
 The SSE observer is constructed but never subscribed and its setting is read nowhere [B266] `FailSafe/extension/package.json:595-598` (`"failsafe.integrations.openDesign.sseEnabled"`).
 The Console card queues a create_artifact L3 approval that always fails on approval (observed, not filed in this cycle; see Other findings in the portfolio) `FailSafe/extension/src/roadmap/routes/OpenDesignRoute.ts:75` (`const approvalId = await deps.queueL3Approval({`).
-B228 asks for capability conformance coverage of Open Design `docs/BACKLOG.md:584` (`Extend the #474 capability conformance suite`).
+B228 asks for capability conformance coverage of Open Design `docs/BACKLOG.md:585` (`Extend the #474 capability conformance suite`).

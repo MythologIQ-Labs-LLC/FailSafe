@@ -1,0 +1,15 @@
+{
+ "plan": ".failsafe/governance/plans/plan-risks-528-tracker-244.md",
+ "evidence": ".failsafe/governance/evidence/issue-528-lost-risk-update",
+ "iteration": 2,
+ "risk": "L3",
+ "superseded": [
+  "e4e7c5c162be7ba5ec9c3740452b200eb9ad1dbca0fde17e7e28e397f08449d8"
+ ],
+ "authorization": ".failsafe/governance/evidence/batch-20261223/OWNER-AUTHORIZATION.md",
+ "commits": [
+  "64683fbc"
+ ],
+ "tests": 68,
+ "session": "2026-12-23T0341-e74ae7"
+}

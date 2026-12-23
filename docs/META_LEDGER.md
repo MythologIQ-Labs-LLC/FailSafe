@@ -42004,3 +42004,739 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for commit 066f72d9: one step, copied unchanged from the audited plan. 142 tests pass with the same command on Linux. Windows was not run here; the hosted run on the pull request is the proof and the merge waits for it. No person reviewed this. Not sealed.
 
 ---
+
+### Entry #1228: GATE TRIBUNAL - plan-risks-528-tracker-244 (iteration 1) VETO
+
+**Timestamp**: 2026-12-23T03:41:59Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0341-e74ae7`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-risks-528-tracker-244.md` (iteration 1, sha256 e4e7c5c162be7ba5ec9c3740452b200eb9ad1dbca0fde17e7e28e397f08449d8; its text was not kept, only its hash in the report)
+**Report**: `.failsafe/governance/evidence/issue-528-lost-risk-update/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `5047295d577c3d8c1fb6872f160e8c140aeab5cd9da26f52a69027a8d515a9a8`
+**Previous Hash**: `6dc8eb2493561e897c3b80125fd5c61c93386a7b826cf459ab3d817cf1491d12`
+**Chain Hash (Merkle seal)**: `0b8bed0cae8ed1290a296bc42383ea9cb28dc4bd4d1ecb259dfccacc50b3b34f`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: one brief refusal left the lock for a whole stale time; the text on another account's lock was untrue; an owner name was used again on a retry. Nothing had been implemented. Shadow Genome Failure Entry #432.
+
+---
+
+### Entry #1229: PLAN - plan-risks-528-tracker-244 (iteration 2)
+
+**Timestamp**: 2026-12-23T03:42:00Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-23T0341-e74ae7`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-risks-528-tracker-244.md` (iteration 2, sha256 5799ea960bee5e4402dff8f7ef3232b353725754ae0e9b4c9202aab258f86128; supersedes iteration 1, sha256 e4e7c5c162be7ba5ec9c3740452b200eb9ad1dbca0fde17e7e28e397f08449d8)
+**Gate**: `.qor/gates/2026-12-23T0341-e74ae7/plan-iter1.json` (the first plan gate of this session, for iteration 2; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `5799ea960bee5e4402dff8f7ef3232b353725754ae0e9b4c9202aab258f86128`
+**Previous Hash**: `0b8bed0cae8ed1290a296bc42383ea9cb28dc4bd4d1ecb259dfccacc50b3b34f`
+**Chain Hash (Merkle seal)**: `00555f6850fc7c08bf5f5e249e94e3984efa96ac52bd966482a90e1ee4f76e95`
+
+**Decision**: Plan: no risk update that was reported as saved is lost (#528, B224). Written, and audited 2 times, before the change was made on the branch. The entries of this loop were written together after its last audit, because eight changes were prepared side by side and the ledger is one chain. No person reviewed this plan.
+
+---
+
+### Entry #1230: GATE TRIBUNAL - plan-risks-528-tracker-244 (iteration 2) PASS
+
+**Timestamp**: 2026-12-23T03:42:00Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0341-e74ae7`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-risks-528-tracker-244.md` (iteration 2, sha256 5799ea960bee5e4402dff8f7ef3232b353725754ae0e9b4c9202aab258f86128)
+**Report**: `.failsafe/governance/evidence/issue-528-lost-risk-update/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T0341-e74ae7/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/batch-20261223/OWNER-AUTHORIZATION.md`, sha256 ed9af384757e4bc2d40a45d2ab724dc732694f5f8a484335304c35c2da2b7a28)
+
+**Content Hash**: `cc3aa49e78265a987b79a582687c31d99709add90c0be9614cc9a561347ecc78`
+**Previous Hash**: `00555f6850fc7c08bf5f5e249e94e3984efa96ac52bd966482a90e1ee4f76e95`
+**Chain Hash (Merkle seal)**: `9ffc594ffb013d189eae3b525da517579ab0b0753b3b26e3383d3315723599fc`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. B224 and the Windows item of #528 stay open until the two lock suites ran on Windows.
+
+---
+
+### Entry #1231: IMPLEMENT - plan-risks-528-tracker-244 (iteration 2); not sealed
+
+**Timestamp**: 2026-12-23T03:42:00Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-23T0341-e74ae7`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-risks-528-tracker-244.md` (iteration 2, sha256 5799ea960bee5e4402dff8f7ef3232b353725754ae0e9b4c9202aab258f86128), audited PASS #1230
+**Report**: `.failsafe/governance/evidence/issue-528-lost-risk-update/IMPLEMENTATION.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T0341-e74ae7/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)
+
+**Content Hash**: `f2b0581b8953c547a279768f9e82736667beaee6ab62e34df0548b18f6cc047f`
+**Previous Hash**: `9ffc594ffb013d189eae3b525da517579ab0b0753b3b26e3383d3315723599fc`
+**Chain Hash (Merkle seal)**: `c5575eeb3770392691ca3ba0654863b36e30335b99c271dc57b3ea62b49529ea`
+
+**Decision**: IMPLEMENT record for 64683fbc: no risk update that was reported as saved is lost (#528, B224). 68 tests in the files it adds or edits pass on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head.
+
+---
+
+### Entry #1232: GATE TRIBUNAL - plan-approvals-b257 (iteration 1) VETO
+
+**Timestamp**: 2026-12-23T03:42:01Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0342-764449`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-approvals-b257.md` (iteration 1, sha256 19566eaf0c7f4a22aa1079beab608a850f3ec87a695e88cafd426ac6c28a659b; its text was not kept, only its hash in the report)
+**Report**: `.failsafe/governance/evidence/b257-approval-outcomes/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `7b0bc742493afe98130a5a8d3ab1071b229f8007afab2d53bc16bafe65615c4c`
+**Previous Hash**: `c5575eeb3770392691ca3ba0654863b36e30335b99c271dc57b3ea62b49529ea`
+**Chain Hash (Merkle seal)**: `36e40cdd5c648d8baccd89a1d8a148dfd7e9247c320c70792a42e8295343c88a`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: the new event id hid one of two Audit Log rows, and a text told the owner that late decisions are refused when they are not. Nothing had been implemented. Shadow Genome Failure Entry #433.
+
+---
+
+### Entry #1233: GATE TRIBUNAL - plan-approvals-b257 (iteration 2) VETO
+
+**Timestamp**: 2026-12-23T03:42:01Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0342-764449`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-approvals-b257.md` (iteration 2, sha256 1fe6e6cfda2176c576815d2357bcabdf5bb468e45a735fc247030a77211b4570; copy at `.failsafe/governance/evidence/b257-approval-outcomes/PLAN-iter2.md`)
+**Report**: `.failsafe/governance/evidence/b257-approval-outcomes/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `a41f260265c0bfb9df04a9692b5adf585da91d34be4c9b039b005968fe8c1780`
+**Previous Hash**: `36e40cdd5c648d8baccd89a1d8a148dfd7e9247c320c70792a42e8295343c88a`
+**Chain Hash (Merkle seal)**: `e1661ac26fe34d85bfc17a3bdf3fe0a8dd1c103eeb1085c76847b72f7cc212d3`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: decisions on FailSafe's own requests were still answered with an error, because the tests used a stand-in for the trust engine. Nothing had been implemented. Shadow Genome Failure Entry #434.
+
+---
+
+### Entry #1234: PLAN - plan-approvals-b257 (iteration 3)
+
+**Timestamp**: 2026-12-23T03:42:01Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-23T0342-764449`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-approvals-b257.md` (iteration 3, sha256 4b3ddc2f30b3c3667058def303812bf5e3782025ad9ab83ed05bffc0d67ea104; supersedes iteration 2, sha256 1fe6e6cfda2176c576815d2357bcabdf5bb468e45a735fc247030a77211b4570)
+**Gate**: `.qor/gates/2026-12-23T0342-764449/plan-iter1.json` (the first plan gate of this session, for iteration 3; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `4b3ddc2f30b3c3667058def303812bf5e3782025ad9ab83ed05bffc0d67ea104`
+**Previous Hash**: `e1661ac26fe34d85bfc17a3bdf3fe0a8dd1c103eeb1085c76847b72f7cc212d3`
+**Chain Hash (Merkle seal)**: `42ed96ca9607844b35a6c1d22f6d89ad05f4aa066c7e0c46d854e3a2ed174c7c`
+
+**Decision**: Plan: one true recorded outcome for every L3 request (B257, B404 to B406). Written, and audited 3 times, before the change was made on the branch. The entries of this loop were written together after its last audit, because eight changes were prepared side by side and the ledger is one chain. No person reviewed this plan.
+
+---
+
+### Entry #1235: GATE TRIBUNAL - plan-approvals-b257 (iteration 3) PASS
+
+**Timestamp**: 2026-12-23T03:42:01Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0342-764449`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-approvals-b257.md` (iteration 3, sha256 4b3ddc2f30b3c3667058def303812bf5e3782025ad9ab83ed05bffc0d67ea104)
+**Report**: `.failsafe/governance/evidence/b257-approval-outcomes/AUDIT-PLAN-iter3.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T0342-764449/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/batch-20261223/OWNER-AUTHORIZATION.md`, sha256 ed9af384757e4bc2d40a45d2ab724dc732694f5f8a484335304c35c2da2b7a28)
+
+**Content Hash**: `41c3702b7a720a2ee027d3dcf8d1035ecc44f7f4ad6803652457a01c8cc5d98b`
+**Previous Hash**: `42ed96ca9607844b35a6c1d22f6d89ad05f4aa066c7e0c46d854e3a2ed174c7c`
+**Chain Hash (Merkle seal)**: `2f83fa93037c7b1695198ec5e56b1bcae8fe3ef8dd976815155cfc4c379a2986`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. New effect outside FailSafe: decisions on its own requests now reach Slack or Teams, only with the switch on (default off) and a stored webhook. The plan lists it under "For the owner to confirm" and the auditor asked that the owner reads it before the merge. It was named in the report the owner answered to; the answer does not name it.
+
+---
+
+### Entry #1236: IMPLEMENT - plan-approvals-b257 (iteration 3); not sealed
+
+**Timestamp**: 2026-12-23T03:42:01Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-23T0342-764449`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-approvals-b257.md` (iteration 3, sha256 4b3ddc2f30b3c3667058def303812bf5e3782025ad9ab83ed05bffc0d67ea104), audited PASS #1235
+**Report**: `.failsafe/governance/evidence/b257-approval-outcomes/IMPLEMENTATION.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T0342-764449/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)
+
+**Content Hash**: `eda3828eaf8bcffa5f0d7c511f3bdc3fe17e486813744f0344f5dfe9b2d1b1d9`
+**Previous Hash**: `2f83fa93037c7b1695198ec5e56b1bcae8fe3ef8dd976815155cfc4c379a2986`
+**Chain Hash (Merkle seal)**: `2088cda83ae11e72fa0d46d17d705abba5fb7510dc9deaa124690f53ccfb4d9e`
+
+**Decision**: IMPLEMENT record for d3a880b6, 399f3ff7: one true recorded outcome for every L3 request (B257, B404 to B406). 45 tests in the files it adds or edits pass on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head.
+
+---
+
+### Entry #1237: GATE TRIBUNAL - plan-console-471-470 (iteration 1) VETO
+
+**Timestamp**: 2026-12-23T03:42:02Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0342-7d3680`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-console-471-470.md` (iteration 1, sha256 2ba5e3b6c60934ecca96ac34ba956d20634dfef2d994cfa8c0a2540d50af3816; copy at `.failsafe/governance/evidence/issue-471-470-console/PLAN-iter1.md`)
+**Report**: `.failsafe/governance/evidence/issue-471-470-console/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `32f01b49cdb7adbbe85d48bc038a6e0b134cfd49cd078e8746a1288af36ed5ad`
+**Previous Hash**: `2088cda83ae11e72fa0d46d17d705abba5fb7510dc9deaa124690f53ccfb4d9e`
+**Chain Hash (Merkle seal)**: `d949549e812a49eba6eee466776422d2fab8f45dabce150bc19c8bcd45bc3ac7`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: a later stop could mark another window's Console as disconnected; the trust page still said 0 with the database closed; a failed start kept a watcher. Nothing had been implemented. Shadow Genome Failure Entry #435.
+
+---
+
+### Entry #1238: PLAN - plan-console-471-470 (iteration 2)
+
+**Timestamp**: 2026-12-23T03:42:02Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-23T0342-7d3680`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-console-471-470.md` (iteration 2, sha256 9d788c97df32624c1634cca18b02e25ed78de1edacf1edbaa757c06e55902572; supersedes iteration 1, sha256 2ba5e3b6c60934ecca96ac34ba956d20634dfef2d994cfa8c0a2540d50af3816)
+**Gate**: `.qor/gates/2026-12-23T0342-7d3680/plan-iter1.json` (the first plan gate of this session, for iteration 2; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `9d788c97df32624c1634cca18b02e25ed78de1edacf1edbaa757c06e55902572`
+**Previous Hash**: `d949549e812a49eba6eee466776422d2fab8f45dabce150bc19c8bcd45bc3ac7`
+**Chain Hash (Merkle seal)**: `7a9d55a94893f5ec152bcaba412b6bb6333cdb0f38530dd1746f9cdbb5b0bde5`
+
+**Decision**: Plan: a failed Console start is undone and the trust count is real (#471, #470). Written, and audited 2 times, before the change was made on the branch. The entries of this loop were written together after its last audit, because eight changes were prepared side by side and the ledger is one chain. No person reviewed this plan.
+
+---
+
+### Entry #1239: GATE TRIBUNAL - plan-console-471-470 (iteration 2) PASS
+
+**Timestamp**: 2026-12-23T03:42:02Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0342-7d3680`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-console-471-470.md` (iteration 2, sha256 9d788c97df32624c1634cca18b02e25ed78de1edacf1edbaa757c06e55902572)
+**Report**: `.failsafe/governance/evidence/issue-471-470-console/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T0342-7d3680/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/batch-20261223/OWNER-AUTHORIZATION.md`, sha256 ed9af384757e4bc2d40a45d2ab724dc732694f5f8a484335304c35c2da2b7a28)
+
+**Content Hash**: `255195501ada6e121f080344b755e6ed6199f6e3f2dfcfa303fcb2f7ac87ed1c`
+**Previous Hash**: `7a9d55a94893f5ec152bcaba412b6bb6333cdb0f38530dd1746f9cdbb5b0bde5`
+**Chain Hash (Merkle seal)**: `04ab46c87e346a4c0e59a6f89bcc826859c0fa09042e238f0e57b321ccb80cd1`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. #471 and #470 stay open for the installed-host runs and for a rule on verified scores.
+
+---
+
+### Entry #1240: IMPLEMENT - plan-console-471-470 (iteration 2); not sealed
+
+**Timestamp**: 2026-12-23T03:42:02Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-23T0342-7d3680`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-console-471-470.md` (iteration 2, sha256 9d788c97df32624c1634cca18b02e25ed78de1edacf1edbaa757c06e55902572), audited PASS #1239
+**Report**: `.failsafe/governance/evidence/issue-471-470-console/IMPLEMENTATION.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T0342-7d3680/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)
+
+**Content Hash**: `98d5b9c9c7a7e2cbf543bf24c2a28d1c439668154decb1aa4fb3185c1ca2a696`
+**Previous Hash**: `04ab46c87e346a4c0e59a6f89bcc826859c0fa09042e238f0e57b321ccb80cd1`
+**Chain Hash (Merkle seal)**: `a3ad73eefbe4f3ed543c99f22fa8e24e17962b5a087d44b4c9ff8243670718f4`
+
+**Decision**: IMPLEMENT record for b7ca549a: a failed Console start is undone and the trust count is real (#471, #470). 56 tests in the files it adds or edits pass on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head.
+
+---
+
+### Entry #1241: GATE TRIBUNAL - plan-ledger-473 (iteration 1) VETO
+
+**Timestamp**: 2026-12-23T03:42:03Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0342-347e9b`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-ledger-473.md` (iteration 1, sha256 cd19fd72bad658b43fddc7377432cabdc8196b4cc45f2b60f7c0d799ef863f5f; its text was not kept, only its hash in the report)
+**Report**: `.failsafe/governance/evidence/issue-473-trust-values/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `da109fbec596f6bc3ae9f7711cf978ca17ca5766e4701262b21684109d3191be`
+**Previous Hash**: `a3ad73eefbe4f3ed543c99f22fa8e24e17962b5a087d44b4c9ff8243670718f4`
+**Chain Hash (Merkle seal)**: `3cdebd4dcd535272bcbb0671aeb1396083a8eee0761503fcb2f5473558669f96`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: no test would catch a measured 0 being stored as unknown, and the contract text promised more than new rows give. Nothing had been implemented. Shadow Genome Failure Entry #436.
+
+---
+
+### Entry #1242: GATE TRIBUNAL - plan-ledger-473 (iteration 2) VETO
+
+**Timestamp**: 2026-12-23T03:42:03Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0342-347e9b`
+**Risk Grade**: L3
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-ledger-473.md` (iteration 2, sha256 8532c484eb08417bb12f92b13c34912dfb2bfeba867576bdb7eb834e9ca63b59; copy at `.failsafe/governance/evidence/issue-473-trust-values/PLAN-iter2.md`)
+**Report**: `.failsafe/governance/evidence/issue-473-trust-values/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `de7d67aa09963a2ce4140769d6c9090d3af157acb199aeed5aa6b6f4c8251b60`
+**Previous Hash**: `3cdebd4dcd535272bcbb0671aeb1396083a8eee0761503fcb2f5473558669f96`
+**Chain Hash (Merkle seal)**: `32fa82b175ea0a3176b69f35a6d77bf4cc67796d043de781be1f10e5058936be`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: one sentence said that a decision gives the file watcher a trust record, which never happens. Nothing had been implemented. Shadow Genome Failure Entry #437.
+
+---
+
+### Entry #1243: PLAN - plan-ledger-473 (iteration 3)
+
+**Timestamp**: 2026-12-23T03:42:03Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-23T0342-347e9b`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-ledger-473.md` (iteration 3, sha256 5a0bfafef1197dd5f3b0a6b8def82d3720304846134df3013ebfe3598fc91d61; supersedes iteration 2, sha256 8532c484eb08417bb12f92b13c34912dfb2bfeba867576bdb7eb834e9ca63b59)
+**Gate**: `.qor/gates/2026-12-23T0342-347e9b/plan-iter1.json` (the first plan gate of this session, for iteration 3; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `5a0bfafef1197dd5f3b0a6b8def82d3720304846134df3013ebfe3598fc91d61`
+**Previous Hash**: `32fa82b175ea0a3176b69f35a6d77bf4cc67796d043de781be1f10e5058936be`
+**Chain Hash (Merkle seal)**: `9eb24a67ad627afaba0099f01d6832da3b9a0babab0548d65e332ca6fffb2e8b`
+
+**Decision**: Plan: an unknown trust value is kept apart from a trust score of 0 (#473, B298). Written, and audited 3 times, before the change was made on the branch. The entries of this loop were written together after its last audit, because eight changes were prepared side by side and the ledger is one chain. No person reviewed this plan.
+
+---
+
+### Entry #1244: GATE TRIBUNAL - plan-ledger-473 (iteration 3) PASS
+
+**Timestamp**: 2026-12-23T03:42:03Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0342-347e9b`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-ledger-473.md` (iteration 3, sha256 5a0bfafef1197dd5f3b0a6b8def82d3720304846134df3013ebfe3598fc91d61)
+**Report**: `.failsafe/governance/evidence/issue-473-trust-values/AUDIT-PLAN-iter3.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T0342-347e9b/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/batch-20261223/OWNER-AUTHORIZATION.md`, sha256 ed9af384757e4bc2d40a45d2ab724dc732694f5f8a484335304c35c2da2b7a28)
+
+**Content Hash**: `53287052ccdcd1731092060617174b90c7b9abd299aa7d34b29db87efcb8abf4`
+**Previous Hash**: `9eb24a67ad627afaba0099f01d6832da3b9a0babab0548d65e332ca6fffb2e8b`
+**Chain Hash (Merkle seal)**: `3d3b6f7cc166f54595b06ad8382b4396976069dd6f8f4a987eb56954a22fe834`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. Seals, verifier and stored rows are untouched. What to record when no score exists is an open owner decision (B414).
+
+---
+
+### Entry #1245: IMPLEMENT - plan-ledger-473 (iteration 3); not sealed
+
+**Timestamp**: 2026-12-23T03:42:03Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-23T0342-347e9b`
+**Risk Grade**: L3
+**Target**: `.failsafe/governance/plans/plan-ledger-473.md` (iteration 3, sha256 5a0bfafef1197dd5f3b0a6b8def82d3720304846134df3013ebfe3598fc91d61), audited PASS #1244
+**Report**: `.failsafe/governance/evidence/issue-473-trust-values/IMPLEMENTATION.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T0342-347e9b/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)
+
+**Content Hash**: `a1e4cb3aff980c85c6e204e903bd4f12d179dba8d3d55414782f9fd96cf5efe3`
+**Previous Hash**: `3d3b6f7cc166f54595b06ad8382b4396976069dd6f8f4a987eb56954a22fe834`
+**Chain Hash (Merkle seal)**: `fa85c7bfaa0b51b989e0cc10482d418ed562d934f6bbb02cd391805a57bc3a21`
+
+**Decision**: IMPLEMENT record for 18ca2c80: an unknown trust value is kept apart from a trust score of 0 (#473, B298). 54 tests in the files it adds or edits pass on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head.
+
+---
+
+### Entry #1246: GATE TRIBUNAL - plan-importers-478-477 (iteration 1) VETO
+
+**Timestamp**: 2026-12-23T03:42:04Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0342-9e0d91`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-importers-478-477.md` (iteration 1, sha256 f8528bb7c5c9e2dd36c92dd42be1d9503d05728449de16c79cec2d1be973d3cc; its text was not kept, only its hash in the report)
+**Report**: `.failsafe/governance/evidence/issue-478-477-importers/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `7967edfc571364ac49832198f9423ceb9c9a819bef78ca0988547d762879b832`
+**Previous Hash**: `fa85c7bfaa0b51b989e0cc10482d418ed562d934f6bbb02cd391805a57bc3a21`
+**Chain Hash (Merkle seal)**: `1174460fee5b9823536575afe89b77e6dff66bfd8b4eb6005885024a02fa10f0`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: the plan promised that no key is ever replaced silently, which does not hold when VS Code reports the key as absent; one check had no test. Nothing had been implemented. Shadow Genome Failure Entry #438.
+
+---
+
+### Entry #1247: PLAN - plan-importers-478-477 (iteration 2)
+
+**Timestamp**: 2026-12-23T03:42:04Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-23T0342-9e0d91`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-importers-478-477.md` (iteration 2, sha256 37075037cfc024649b36639f5660582be38fb0f13c4ce903e31143be42a87fe3; supersedes iteration 1, sha256 f8528bb7c5c9e2dd36c92dd42be1d9503d05728449de16c79cec2d1be973d3cc)
+**Gate**: `.qor/gates/2026-12-23T0342-9e0d91/plan-iter1.json` (the first plan gate of this session, for iteration 2; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `37075037cfc024649b36639f5660582be38fb0f13c4ce903e31143be42a87fe3`
+**Previous Hash**: `1174460fee5b9823536575afe89b77e6dff66bfd8b4eb6005885024a02fa10f0`
+**Chain Hash (Merkle seal)**: `32f43d59e8a4d82dac874f74d2a5e9928ea66da3fbfe7fe81b6c0cc06394cf2b`
+
+**Decision**: Plan: Sentry and OpenHands imports stop safely on bad data (#478, #477). Written, and audited 2 times, before the change was made on the branch. The entries of this loop were written together after its last audit, because eight changes were prepared side by side and the ledger is one chain. No person reviewed this plan.
+
+---
+
+### Entry #1248: GATE TRIBUNAL - plan-importers-478-477 (iteration 2) PASS
+
+**Timestamp**: 2026-12-23T03:42:04Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0342-9e0d91`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-importers-478-477.md` (iteration 2, sha256 37075037cfc024649b36639f5660582be38fb0f13c4ce903e31143be42a87fe3)
+**Report**: `.failsafe/governance/evidence/issue-478-477-importers/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T0342-9e0d91/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/batch-20261223/OWNER-AUTHORIZATION.md`, sha256 ed9af384757e4bc2d40a45d2ab724dc732694f5f8a484335304c35c2da2b7a28)
+
+**Content Hash**: `07ce309cf106f465cce68d8e02b8ba8275bbff8363836a9f259a7c1b6c99b3b2`
+**Previous Hash**: `32f43d59e8a4d82dac874f74d2a5e9928ea66da3fbfe7fe81b6c0cc06394cf2b`
+**Chain Hash (Merkle seal)**: `f58eeea24b873d4808dd91f05271db14eb61f8e1e71a8feeab2c36a14064af0d`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. #478 and #477 stay open for a real Sentry organization and a real OpenHands export.
+
+---
+
+### Entry #1249: IMPLEMENT - plan-importers-478-477 (iteration 2); not sealed
+
+**Timestamp**: 2026-12-23T03:42:04Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-23T0342-9e0d91`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-importers-478-477.md` (iteration 2, sha256 37075037cfc024649b36639f5660582be38fb0f13c4ce903e31143be42a87fe3), audited PASS #1248
+**Report**: `.failsafe/governance/evidence/issue-478-477-importers/IMPLEMENTATION.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T0342-9e0d91/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)
+
+**Content Hash**: `ed541febf7184029422b292c06a0210d21f461bcaafdd75341dac4044a546ee3`
+**Previous Hash**: `f58eeea24b873d4808dd91f05271db14eb61f8e1e71a8feeab2c36a14064af0d`
+**Chain Hash (Merkle seal)**: `d5092db4df7cc4373da9e3b2818fdb82b076f5af9fbe7034b5e73c1fb4a88c2e`
+
+**Decision**: IMPLEMENT record for 128d7ee2: Sentry and OpenHands imports stop safely on bad data (#478, #477). 54 tests in the files it adds or edits pass on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head.
+
+---
+
+### Entry #1250: GATE TRIBUNAL - plan-mindmap-465-464 (iteration 1) VETO
+
+**Timestamp**: 2026-12-23T03:42:05Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0342-1ce412`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-mindmap-465-464.md` (iteration 1, sha256 609d72021f7dfe261585605c9f176e54f47ca5cb4282d69e16ca37065ee3b447; copy at `.failsafe/governance/evidence/issue-465-464-mindmap/PLAN-iter1.md`)
+**Report**: `.failsafe/governance/evidence/issue-465-464-mindmap/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `5c2bb62ad479b1d8255f21fb70ebc0142e393a7de05fb00f803b3a436b5e6390`
+**Previous Hash**: `d5092db4df7cc4373da9e3b2818fdb82b076f5af9fbe7034b5e73c1fb4a88c2e`
+**Chain Hash (Merkle seal)**: `e1028bde94b6104e2b54340a475ee0a480446ecb0324828dc5b26c96a4d048e7`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: stricter checks threw away browser answers that work today, against the plan's own rule. Nothing had been implemented. Shadow Genome Failure Entry #439.
+
+---
+
+### Entry #1251: GATE TRIBUNAL - plan-mindmap-465-464 (iteration 2) VETO
+
+**Timestamp**: 2026-12-23T03:42:05Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0342-1ce412`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-mindmap-465-464.md` (iteration 2, sha256 0c4d5271e467b4d950f02b5087ba37704f25d949d9c5cf24d42eb76fa571de71; its text was not kept, only its hash in the report)
+**Report**: `.failsafe/governance/evidence/issue-465-464-mindmap/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `770e34751ccf82079cd251d29976a55409d7f0a7ec84d2436503f8a144fd6252`
+**Previous Hash**: `e1028bde94b6104e2b54340a475ee0a480446ecb0324828dc5b26c96a4d048e7`
+**Chain Hash (Merkle seal)**: `46ceda60a5ae2e9fecb8e7894ba24cc233302faf359d6b6fbbf5f06c1cf5db5b`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: the new example made models reuse ids, so a second idea vanished, and the test count of 200,000 came from a repeating random generator. Nothing had been implemented. Shadow Genome Failure Entry #440.
+
+---
+
+### Entry #1252: PLAN - plan-mindmap-465-464 (iteration 3)
+
+**Timestamp**: 2026-12-23T03:42:05Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-23T0342-1ce412`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-mindmap-465-464.md` (iteration 3, sha256 fcc65fb4a98b1ebb4d589ae5885b6242b0b936fd9f3f93d4ceb47c4482ec0952; supersedes iteration 2, sha256 0c4d5271e467b4d950f02b5087ba37704f25d949d9c5cf24d42eb76fa571de71)
+**Gate**: `.qor/gates/2026-12-23T0342-1ce412/plan-iter1.json` (the first plan gate of this session, for iteration 3; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `fcc65fb4a98b1ebb4d589ae5885b6242b0b936fd9f3f93d4ceb47c4482ec0952`
+**Previous Hash**: `46ceda60a5ae2e9fecb8e7894ba24cc233302faf359d6b6fbbf5f06c1cf5db5b`
+**Chain Hash (Merkle seal)**: `410aa3e6df705bda35669c976d0fb2d91d24ecba54930349900e22225761aaa5`
+
+**Decision**: Plan: no half-saved recordings and no invented repository nodes (#465, #464). Written, and audited 3 times, before the change was made on the branch. The entries of this loop were written together after its last audit, because eight changes were prepared side by side and the ledger is one chain. No person reviewed this plan.
+
+---
+
+### Entry #1253: GATE TRIBUNAL - plan-mindmap-465-464 (iteration 3) PASS
+
+**Timestamp**: 2026-12-23T03:42:05Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0342-1ce412`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-mindmap-465-464.md` (iteration 3, sha256 fcc65fb4a98b1ebb4d589ae5885b6242b0b936fd9f3f93d4ceb47c4482ec0952)
+**Report**: `.failsafe/governance/evidence/issue-465-464-mindmap/AUDIT-PLAN-iter3.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T0342-1ce412/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/batch-20261223/OWNER-AUTHORIZATION.md`, sha256 ed9af384757e4bc2d40a45d2ab724dc732694f5f8a484335304c35c2da2b7a28)
+
+**Content Hash**: `a784212f070f612a1db3d143c95767e2f24a84abfbe318c0f3cc96b6e7fe7768`
+**Previous Hash**: `410aa3e6df705bda35669c976d0fb2d91d24ecba54930349900e22225761aaa5`
+**Chain Hash (Merkle seal)**: `184505f9ded16bf1795f98e0129e9ec50e45cc1033af8a5b3540254d794c14d1`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. #465 and #464 stay open: recording retention is an owner decision, and the server prompt still counts ids (B416).
+
+---
+
+### Entry #1254: IMPLEMENT - plan-mindmap-465-464 (iteration 3); not sealed
+
+**Timestamp**: 2026-12-23T03:42:05Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-23T0342-1ce412`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-mindmap-465-464.md` (iteration 3, sha256 fcc65fb4a98b1ebb4d589ae5885b6242b0b936fd9f3f93d4ceb47c4482ec0952), audited PASS #1253
+**Report**: `.failsafe/governance/evidence/issue-465-464-mindmap/IMPLEMENTATION.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T0342-1ce412/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)
+
+**Content Hash**: `fa485e5c90ebf87e76a54eeabf5bd017a34a3f49782d325245e2b9b30e86e472`
+**Previous Hash**: `184505f9ded16bf1795f98e0129e9ec50e45cc1033af8a5b3540254d794c14d1`
+**Chain Hash (Merkle seal)**: `d8274a080212a534ba2143179ad514298051700a2dedd2b61959d32b90aa13dd`
+
+**Decision**: IMPLEMENT record for 8959f1f1: no half-saved recordings and no invented repository nodes (#465, #464). 62 tests in the files it adds or edits pass on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head.
+
+---
+
+### Entry #1255: GATE TRIBUNAL - plan-release-709-463 (iteration 1) VETO
+
+**Timestamp**: 2026-12-23T03:42:06Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0342-533843`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-release-709-463.md` (iteration 1, sha256 9e3b938f591f455d3e5cd009c47d216bd7de95d83b851292ba816046f867727f; copy at `.failsafe/governance/evidence/issue-709-release-check/PLAN-iter1.md`)
+**Report**: `.failsafe/governance/evidence/issue-709-release-check/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `8a5725447eb1a9d372d34b0edc9e9fbe65e7327f6f93574f46bca1f29da47102`
+**Previous Hash**: `d8274a080212a534ba2143179ad514298051700a2dedd2b61959d32b90aa13dd`
+**Chain Hash (Merkle seal)**: `88d8d12c85cc57365b392852d3080ade3b5e72142e50568501bc24a4c579967f`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: a frozen skill copy was edited, a warning in #709 went unanswered, and four changelog sentences were not true. Nothing had been implemented. Shadow Genome Failure Entry #441.
+
+---
+
+### Entry #1256: GATE TRIBUNAL - plan-release-709-463 (iteration 2) VETO
+
+**Timestamp**: 2026-12-23T03:42:06Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0342-533843`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-release-709-463.md` (iteration 2, sha256 6e39285ad49db5e42cc5ceba13a0479518d987899fb381769c4612cd38517c90; copy at `.failsafe/governance/evidence/issue-709-release-check/PLAN-iter2.md`)
+**Report**: `.failsafe/governance/evidence/issue-709-release-check/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `7113f4d4aaacaf0785bfb1a91194784b1fd664e12e9868b82b6ca08b5a71f08f`
+**Previous Hash**: `88d8d12c85cc57365b392852d3080ade3b5e72142e50568501bc24a4c579967f`
+**Chain Hash (Merkle seal)**: `4ef0ba273929de1e6a2ee6d8a2f55cac49936569fbceef04d2300aff487796cf`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: one dependency update with security fixes was listed as an ordinary one. Nothing had been implemented. Shadow Genome Failure Entry #442.
+
+---
+
+### Entry #1257: PLAN - plan-release-709-463 (iteration 3)
+
+**Timestamp**: 2026-12-23T03:42:06Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-23T0342-533843`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-release-709-463.md` (iteration 3, sha256 0266bbac7aef8a0f4d30d3fb5cc481aba4ae00f5233c828e951904e136850c95; supersedes iteration 2, sha256 6e39285ad49db5e42cc5ceba13a0479518d987899fb381769c4612cd38517c90)
+**Gate**: `.qor/gates/2026-12-23T0342-533843/plan-iter1.json` (the first plan gate of this session, for iteration 3; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `0266bbac7aef8a0f4d30d3fb5cc481aba4ae00f5233c828e951904e136850c95`
+**Previous Hash**: `4ef0ba273929de1e6a2ee6d8a2f55cac49936569fbceef04d2300aff487796cf`
+**Chain Hash (Merkle seal)**: `1bfa785eaa57c84c1dce32b4aacca72740c9414da9b302058a8396ce77a47a91`
+
+**Decision**: Plan: the local release check reads the lock file, and the changelog names merged work (#709). Written, and audited 3 times, before the change was made on the branch. The entries of this loop were written together after its last audit, because eight changes were prepared side by side and the ledger is one chain. No person reviewed this plan.
+
+---
+
+### Entry #1258: GATE TRIBUNAL - plan-release-709-463 (iteration 3) PASS
+
+**Timestamp**: 2026-12-23T03:42:06Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0342-533843`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-release-709-463.md` (iteration 3, sha256 0266bbac7aef8a0f4d30d3fb5cc481aba4ae00f5233c828e951904e136850c95)
+**Report**: `.failsafe/governance/evidence/issue-709-release-check/AUDIT-PLAN-iter3.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T0342-533843/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/batch-20261223/OWNER-AUTHORIZATION.md`, sha256 ed9af384757e4bc2d40a45d2ab724dc732694f5f8a484335304c35c2da2b7a28)
+
+**Content Hash**: `05d47fe5028b2bb935e5bd33c7950d6de00b4babf05f2b9f92302e54907aa4b0`
+**Previous Hash**: `1bfa785eaa57c84c1dce32b4aacca72740c9414da9b302058a8396ce77a47a91`
+**Chain Hash (Merkle seal)**: `f9c9335b853afea277ed2514db556e6e3f867c7826367ec1a2693059a7ffaa02`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. The release blocks are untouched. The runtime licence part left this plan. #709 stays open for the audited seal procedure.
+
+---
+
+### Entry #1259: IMPLEMENT - plan-release-709-463 (iteration 3); not sealed
+
+**Timestamp**: 2026-12-23T03:42:06Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-23T0342-533843`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-release-709-463.md` (iteration 3, sha256 0266bbac7aef8a0f4d30d3fb5cc481aba4ae00f5233c828e951904e136850c95), audited PASS #1258
+**Report**: `.failsafe/governance/evidence/issue-709-release-check/IMPLEMENTATION.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T0342-533843/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)
+
+**Content Hash**: `c27698b21f86314e72697b9e556922e28a595fdc0d6032005a1a3d1ec3b81923`
+**Previous Hash**: `f9c9335b853afea277ed2514db556e6e3f867c7826367ec1a2693059a7ffaa02`
+**Chain Hash (Merkle seal)**: `0997e9997e205a47a20779a61cf49bb55ec4c039c0a0ac75eaf7e88399e826a7`
+
+**Decision**: IMPLEMENT record for c6a8de5e: the local release check reads the lock file, and the changelog names merged work (#709). 15 tests in the files it adds or edits pass on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head.
+
+---
+
+### Entry #1260: GATE TRIBUNAL - plan-theme-601 (iteration 1) VETO
+
+**Timestamp**: 2026-12-23T03:42:07Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0342-c0b954`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-theme-601.md` (iteration 1, sha256 a22651f9e0195991af61e8fd311d1b2cf94d8dd196abf1e0e863ede97386eb94; copy at `.failsafe/governance/evidence/issue-601-theme/PLAN-iter1.md`)
+**Report**: `.failsafe/governance/evidence/issue-601-theme/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `c49bf0309b8e5f302937656d246b5d200555870788fcf7586c5ff82ab20258b3`
+**Previous Hash**: `0997e9997e205a47a20779a61cf49bb55ec4c039c0a0ac75eaf7e88399e826a7`
+**Chain Hash (Merkle seal)**: `1ec482ddfce4e632061e8a3bf334a6ad099a2c206154f37dd4c58ba1ba6c833e`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: four sentences about settings and themes were not checked against the code. Nothing had been implemented. Shadow Genome Failure Entry #443.
+
+---
+
+### Entry #1261: GATE TRIBUNAL - plan-theme-601 (iteration 2) VETO
+
+**Timestamp**: 2026-12-23T03:42:07Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0342-c0b954`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-theme-601.md` (iteration 2, sha256 be25c34591a9cc8900c594c936b95f298dc51951f7b518a3826fd3faa3e17217; copy at `.failsafe/governance/evidence/issue-601-theme/PLAN-iter2.md`)
+**Report**: `.failsafe/governance/evidence/issue-601-theme/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `b57c8a78da0070147349bd4e4db9b3116ee49899e2fa64539a5d7665d1a7fc56`
+**Previous Hash**: `1ec482ddfce4e632061e8a3bf334a6ad099a2c206154f37dd4c58ba1ba6c833e`
+**Chain Hash (Merkle seal)**: `7fe0841d509a89805b7d3e1858a744c9cf5696ff2147882b5fb01748508b1262`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: a new test failed on Windows line endings, and one wrong wiki line stayed. Nothing had been implemented. Shadow Genome Failure Entry #444.
+
+---
+
+### Entry #1262: PLAN - plan-theme-601 (iteration 3)
+
+**Timestamp**: 2026-12-23T03:42:07Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-23T0342-c0b954`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-theme-601.md` (iteration 3, sha256 756d1319a56f715ffcb22692d6b4d08ec9d4b0224e86caa23ab3ac8a62fa5ff5; supersedes iteration 2, sha256 be25c34591a9cc8900c594c936b95f298dc51951f7b518a3826fd3faa3e17217)
+**Gate**: `.qor/gates/2026-12-23T0342-c0b954/plan-iter1.json` (the first plan gate of this session, for iteration 3; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `756d1319a56f715ffcb22692d6b4d08ec9d4b0224e86caa23ab3ac8a62fa5ff5`
+**Previous Hash**: `7fe0841d509a89805b7d3e1858a744c9cf5696ff2147882b5fb01748508b1262`
+**Chain Hash (Merkle seal)**: `2ba39920ecf86e09745dccc0990397ca9d698098e79f1a9a3da9b9848ed1d0ad`
+
+**Decision**: Plan: late theme answers are ignored, and setting names and texts are true (#601). Written, and audited 3 times, before the change was made on the branch. The entries of this loop were written together after its last audit, because eight changes were prepared side by side and the ledger is one chain. No person reviewed this plan.
+
+---
+
+### Entry #1263: GATE TRIBUNAL - plan-theme-601 (iteration 3) PASS
+
+**Timestamp**: 2026-12-23T03:42:08Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0342-c0b954`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-theme-601.md` (iteration 3, sha256 756d1319a56f715ffcb22692d6b4d08ec9d4b0224e86caa23ab3ac8a62fa5ff5)
+**Report**: `.failsafe/governance/evidence/issue-601-theme/AUDIT-PLAN-iter3.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T0342-c0b954/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/batch-20261223/OWNER-AUTHORIZATION.md`, sha256 ed9af384757e4bc2d40a45d2ab724dc732694f5f8a484335304c35c2da2b7a28)
+
+**Content Hash**: `66d0b4dc3ed659d1fbc2d6f2475a6f45cc28df1c287ae409c9b689932fdec3ad`
+**Previous Hash**: `2ba39920ecf86e09745dccc0990397ca9d698098e79f1a9a3da9b9848ed1d0ad`
+**Chain Hash (Merkle seal)**: `19add431485588e5870c65357c18609e44c113c2cfed1c079a55f0211bea227f`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. #601 stays open for restart and high contrast in an installed VS Code.
+
+---
+
+### Entry #1264: IMPLEMENT - plan-theme-601 (iteration 3); not sealed
+
+**Timestamp**: 2026-12-23T03:42:08Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-23T0342-c0b954`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-theme-601.md` (iteration 3, sha256 756d1319a56f715ffcb22692d6b4d08ec9d4b0224e86caa23ab3ac8a62fa5ff5), audited PASS #1263
+**Report**: `.failsafe/governance/evidence/issue-601-theme/IMPLEMENTATION.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T0342-c0b954/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)
+
+**Content Hash**: `563c2d33c441f66cc0a4267d363e53825b4f7d5ed2ac19a082aba383c4a7f081`
+**Previous Hash**: `19add431485588e5870c65357c18609e44c113c2cfed1c079a55f0211bea227f`
+**Chain Hash (Merkle seal)**: `e1378fcd4bb4e1a53184dfacf5407c2ffa752358f981f46a8dbd2201cc22eb3f`
+
+**Decision**: IMPLEMENT record for 15a9f3e6: late theme answers are ignored, and setting names and texts are true (#601). 24 tests in the files it adds or edits pass on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head.
+
+---
+
+### Entry #1265: INTEGRATION AUDIT - eight changes of 2026-12-23 on one branch PASS
+
+**Timestamp**: 2026-12-23T03:42:08Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0342-c0b954`
+**Risk Grade**: L3
+**Verdict**: PASS
+**Target**: the combined branch `fix/610-blocker-batch` at 0672d9de (tree c9c3a7c4)
+**Report**: `.failsafe/governance/evidence/batch-20261223/AUDIT-INTEGRATION-iter1.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256)
+**Gate**: none: this audit covers no single plan
+
+**Content Hash**: `9fc89df5902629c271ed16d9ddf5a70c5c7793106f370ad24a3fe3c318890e7a`
+**Previous Hash**: `e1378fcd4bb4e1a53184dfacf5407c2ffa752358f981f46a8dbd2201cc22eb3f`
+**Chain Hash (Merkle seal)**: `f360373ab89d2b22640d9d48199e8ccfced1762e75ffcb378d564686e47de1cf`
+
+**Decision**: Independent fresh-context audit, by an AI subagent, of the eight changes put together: the source equals the audited patches, the shared lists are a true union, and the changes were run together. No binding finding. Its notes N1 to N3 are corrected in 76bc66b3; N4 is left. No person reviewed it.
+
+---

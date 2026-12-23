@@ -1,0 +1,45 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-23T0342-347e9b",
+  "plan_path": ".failsafe/governance/plans/plan-ledger-473.md",
+  "phases": [
+    "tests first",
+    "the change"
+  ],
+  "open_questions": [],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "hotfix",
+  "originating_remediation": "FailSafe 6.1.0 release readiness",
+  "boundaries": {
+    "limitations": [
+      "a NULL in a row written by v6.0.6 or earlier can be a lost 0, because those writers stored 0 as NULL; a 0 that a governance decision sealed in v6.0.7 to v6.0.13 can mean \"no trust record\"; a Sentinel row with 0.35, or an L3 row that follows from it, can be a real 0. None of these can be told apart later, and no row is corrected. A stored Infinity, which only a faulty or forged write leaves, becomes null in JSON, as today. New rows can still hold a fixed or starting number (\"Left open\" 1). Tested with real SQLite on Linux under Node, not in an installed VS Code or on another platform"
+    ],
+    "non_goals": [
+      "changing any trust score, threshold, stage, approval rule or enforcement decision; changing what the trust engine starts an agent with"
+    ],
+    "exclusions": [
+      "any change to `LedgerSeal.ts`, `LedgerVerifier.ts`, `LedgerWriter.ts`, `LedgerAnchor.ts` or `LedgerSchemaManager.ts`; any rewrite, migration or new seal of a stored row; version bump, tag or publication"
+    ]
+  },
+  "feature_inventory_touches": [],
+  "ci_commands": [
+    "`cd FailSafe/extension && npm run compile` - compile and copy the schemas",
+    "`cd FailSafe/extension && npx mocha --ui tdd --exit out/test/qorelogic/LedgerTrustValues.test.js out/test/qorelogic/LedgerManager.test.js out/test/qorelogic/LedgerVerifier.test.js out/test/qorelogic/LedgerSeal.test.js out/test/qorelogic/LedgerExtras.test.js out/test/governance/ComplianceExporter.test.js out/test/governance/LedgerRecorder.test.js out/test/sentinel/VerdictEngine.test.js \"out/test/contracts/*.test.js\"`",
+    "`cd FailSafe/extension && npx mocha --ui bdd --exit out/test/governanceAdapter.test.js`",
+    "`cd FailSafe/extension && npm run lint`"
+  ],
+  "iteration": 3,
+  "plan_sha256": "5a0bfafef1197dd5f3b0a6b8def82d3720304846134df3013ebfe3598fc91d61",
+  "supersedes_plan_sha256": "8532c484eb08417bb12f92b13c34912dfb2bfeba867576bdb7eb834e9ca63b59",
+  "ts": "2026-12-23T03:42:02Z",
+  "source_revision": "5919629877539b14acf5df4bf947a54f6903bf45",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T03:42:02Z"
+  }
+}

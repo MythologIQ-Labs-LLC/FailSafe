@@ -1,6 +1,8 @@
 // FailSafe — Brainstorm Graph Service
 // Single source of truth for voice-extracted and manual brainstorm nodes.
 
+import { checkedExtraction } from "./brainstorm-extraction";
+
 export interface BrainstormNode {
   id: string;
   label: string;
@@ -20,8 +22,8 @@ export interface BrainstormEdge {
 /** FX894 — collision-proof directed edge identity: JSON-array encoding of
  *  (source, target, label). Twin of `edgeKey` in the UI's
  *  brainstorm-edge-identity.js — keep the formulas byte-identical (#234 LD4);
- *  edge-identity-consistency.test.ts pins them together. LLM-extracted edges
- *  are cast without validation, so `label` may be absent at runtime. */
+ *  edge-identity-consistency.test.ts pins them together. The browser
+ *  also keys edges of older saved maps, where `label` may be absent. */
 export function brainstormEdgeKey(e: BrainstormEdge): string {
   return JSON.stringify([e.source, e.target, e.label ?? ""]);
 }
@@ -90,40 +92,43 @@ export class BrainstormService {
       return { rejected: { reason: "placeholder_rejected" } };
     }
     try {
-      const raw = await this.llmEvaluate(MINDMAP_EXTRACTOR_PROMPT, transcript);
-      let parsed: ExtractionResult;
-      try {
-        parsed = this.parseExtraction(raw);
-      } catch {
-        // First parse failed — retry with stricter prompt
-        console.warn(
-          "[BrainstormService] First extraction parse failed, retrying with strict prompt...",
-        );
-        const strictPrompt =
-          MINDMAP_EXTRACTOR_PROMPT +
-          "\n\nCRITICAL: Your response MUST be raw JSON only. Do NOT wrap it in markdown code fences. Do NOT include any text before or after the JSON object.";
-        const retryRaw = await this.llmEvaluate(strictPrompt, transcript);
-        parsed = this.parseExtraction(retryRaw);
-      }
-      for (const node of parsed.nodes) {
-        if (!this.nodes.has(node.id)) {
-          this.nodes.set(node.id, node);
-        }
-      }
-      // FX894: guard against duplicate edges across repeated extractions.
-      const edgeKeys = new Set(this.edges.map(brainstormEdgeKey));
-      for (const edge of parsed.edges) {
-        const key = brainstormEdgeKey(edge);
-        if (!edgeKeys.has(key)) {
-          edgeKeys.add(key);
-          this.edges.push(edge);
-        }
-      }
+      const parsed = await this.requestExtraction(transcript);
+      this.mergeExtraction(parsed);
       return { extraction: parsed };
     } catch (err) {
       console.warn("[BrainstormService] All extraction attempts failed:", err);
       const queued = this.queueTranscript(transcript);
       return { queued };
+    }
+  }
+
+  /** Ask once, and once more with a stricter prompt when the answer cannot be used. */
+  private async requestExtraction(transcript: string): Promise<ExtractionResult> {
+    const raw = await this.llmEvaluate(MINDMAP_EXTRACTOR_PROMPT, transcript);
+    try {
+      return this.parseExtraction(raw);
+    } catch {
+      console.warn(
+        "[BrainstormService] First extraction parse failed, retrying with strict prompt...",
+      );
+      const strictPrompt =
+        MINDMAP_EXTRACTOR_PROMPT +
+        "\n\nCRITICAL: Your response MUST be raw JSON only. Do NOT wrap it in markdown code fences. Do NOT include any text before or after the JSON object.";
+      return this.parseExtraction(await this.llmEvaluate(strictPrompt, transcript));
+    }
+  }
+
+  private mergeExtraction(parsed: ExtractionResult): void {
+    for (const node of parsed.nodes) {
+      if (!this.nodes.has(node.id)) this.nodes.set(node.id, node);
+    }
+    // FX894: guard against duplicate edges across repeated extractions.
+    const edgeKeys = new Set(this.edges.map(brainstormEdgeKey));
+    for (const edge of parsed.edges) {
+      const key = brainstormEdgeKey(edge);
+      if (edgeKeys.has(key)) continue;
+      edgeKeys.add(key);
+      this.edges.push(edge);
     }
   }
 
@@ -197,14 +202,6 @@ export class BrainstormService {
     } catch {
       throw new Error("LLM returned invalid JSON for brainstorm extraction");
     }
-    const obj = json as Record<string, unknown>;
-    if (!Array.isArray(obj.nodes) || !Array.isArray(obj.edges)) {
-      throw new Error("LLM response missing nodes or edges arrays");
-    }
-    return {
-      nodes: obj.nodes as BrainstormNode[],
-      edges: obj.edges as BrainstormEdge[],
-      verbalResponse: String(obj.verbalResponse || ""),
-    };
+    return checkedExtraction(json);
   }
 }

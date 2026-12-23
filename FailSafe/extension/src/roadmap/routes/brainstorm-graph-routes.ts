@@ -1,9 +1,12 @@
 import type { Application, Request, Response } from "express";
 import type { ApiRouteDeps } from "./types";
 import { NODE_LABEL_MAX, withTruncationInfo } from "./brainstorm-label-truncation";
-import { seedGraphFromGenome } from "../services/brainstorm-seed";
+import { isReservedNodeId, seedGraphFromGenome } from "../services/brainstorm-seed";
 import { reconstructGenomeFromLedger } from "../../qorlogic/genome-reconstruction";
 import { mergeGenomes } from "../../qorlogic/genome-merge";
+
+/** Room for an id made from a whole label: a cut one would come back to the browser as a new node. */
+const NODE_ID_MAX = NODE_LABEL_MAX + 100;
 
 function addNode(req: Request, res: Response, deps: ApiRouteDeps): void {
   if (deps.rejectIfRemote(req, res)) return;
@@ -11,7 +14,11 @@ function addNode(req: Request, res: Response, deps: ApiRouteDeps): void {
   const label = rawLabel.slice(0, NODE_LABEL_MAX).trim();
   if (!label) { res.status(400).json({ error: "Label required" }); return; }
   const type = String(req.body.type || "Feature").slice(0, 50);
-  const clientId = req.body.id ? String(req.body.id).slice(0, 100) : undefined;
+  const clientId = req.body.id ? String(req.body.id).slice(0, NODE_ID_MAX) : undefined;
+  if (clientId && isReservedNodeId(clientId)) {
+    res.status(400).json({ error: "Node id is reserved for repository nodes" });
+    return;
+  }
   const node = deps.brainstormService.addNode(label, type, clientId);
   deps.broadcast({ type: "brainstorm.update", payload: { nodes: [node], edges: [] } });
   res.json(withTruncationInfo(node, rawLabel));

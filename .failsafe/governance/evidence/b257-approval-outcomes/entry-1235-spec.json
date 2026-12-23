@@ -1,0 +1,16 @@
+{
+ "number": 1235,
+ "title": "GATE TRIBUNAL - plan-approvals-b257 (iteration 3) PASS",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:01Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0342-764449`",
+  "Risk Grade": "L3",
+  "Verdict": "PASS",
+  "Target": "`.failsafe/governance/plans/plan-approvals-b257.md` (iteration 3, sha256 4b3ddc2f30b3c3667058def303812bf5e3782025ad9ab83ed05bffc0d67ea104)",
+  "Report": "`.failsafe/governance/evidence/b257-approval-outcomes/AUDIT-PLAN-iter3.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0342-764449/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/batch-20261223/OWNER-AUTHORIZATION.md`, sha256 ed9af384757e4bc2d40a45d2ab724dc732694f5f8a484335304c35c2da2b7a28)"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. New effect outside FailSafe: decisions on its own requests now reach Slack or Teams, only with the switch on (default off) and a stored webhook. The plan lists it under \"For the owner to confirm\" and the auditor asked that the owner reads it before the merge. It was named in the report the owner answered to; the answer does not name it."
+}

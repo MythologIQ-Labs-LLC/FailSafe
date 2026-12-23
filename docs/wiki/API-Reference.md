@@ -24,6 +24,7 @@ The port is auto-selected at startup and propagated to the extension.
 | `GET` | `/api/v1/hub` | Full hub snapshot (governance state, trust, checkpoints, risks) |
 | `GET` | `/api/v1/governance/status` | Current governance status |
 | `GET` | `/api/v1/governance/commit-check` | Pre-commit governance check |
+| `GET` | `/api/v1/trust` | Number of checkpoints: `no_evidence` (none) or `unverified`; 503 `unavailable` when they cannot be counted. Never a score: `overall` is always `null` |
 
 ### Agent Debugging
 

@@ -128,7 +128,10 @@ Execute:
 
 ```bash
 node scripts/release-gate.cjs --bump <level>
+npm install --package-lock-only --ignore-scripts
 ```
+
+`--bump` changes only `package.json`. The second command, run in `FailSafe/extension`, sets the same version in `package-lock.json`; show the user its diff, which should be the two version lines. Pre-flight fails until both files agree.
 
 Report: `vX.Y.Z -> vA.B.C (<level> bump)`
 
@@ -165,7 +168,7 @@ Ask: "Stage and commit these changes as `[RELEASE] vA.B.C`? (y/n)"
 If confirmed:
 
 ```bash
-git add -f FailSafe/extension/package.json FailSafe/extension/CHANGELOG.md FailSafe/extension/README.md FailSafe/extension/docs/COMPONENT_HELP.md FailSafe/extension/docs/PROCESS_GUIDE.md CHANGELOG.md
+git add -f FailSafe/extension/package.json FailSafe/extension/package-lock.json FailSafe/extension/CHANGELOG.md FailSafe/extension/README.md FailSafe/extension/docs/COMPONENT_HELP.md FailSafe/extension/docs/PROCESS_GUIDE.md CHANGELOG.md
 git commit -m "[RELEASE] vA.B.C"
 ```
 

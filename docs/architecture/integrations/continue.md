@@ -145,6 +145,6 @@ Owner decision 2026-10-18 (#538), accepting the recommendation: **MAINTAIN**. Th
 
 ## Open defects
 
-`[B227]` git-safety copies `filter.lfs.*` and `safe.directory` without `--global` into the agent run's config `docs/BACKLOG.md:583` (`into the agent run's private config`).
+`[B227]` git-safety copies `filter.lfs.*` and `safe.directory` without `--global` into the agent run's config `docs/BACKLOG.md:584` (`into the agent run's private config`).
 No other open B-item is specific to Continue on main (unverified: searched `docs/BACKLOG.md` for "Continue" at c36b9ee2).
 The documentation index row is stale (still "Planned") `docs/integrations/INTEGRATION_DOCS_INDEX.md:69` (`#104 (Group B)`).

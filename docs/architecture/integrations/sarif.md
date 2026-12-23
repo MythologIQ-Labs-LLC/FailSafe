@@ -68,7 +68,7 @@ The file URI is stored as reported; it is not normalised against the workspace (
 
 ## Persisted artifacts
 
-Risk records in the workspace risk register `.failsafe/risks/risks.json` `FailSafe/extension/src/shared/risk-store/RiskStore.ts:97` (`this.risksPath = path.resolve(workspaceRoot, ".failsafe", "risks", "risks.json");`).
+Risk records in the workspace risk register `.failsafe/risks/risks.json` `FailSafe/extension/src/shared/risk-store/RiskStore.ts:96` (`this.risksPath = path.resolve(workspaceRoot, ".failsafe", "risks", "risks.json");`).
 Each record carries provenance: SARIF version, tool, tool version and ruleId `FailSafe/extension/src/integrations/sarif/sarif-to-risk.ts:19` (`provenance: { sarifVersion: '2.1.0', tool: f.tool, toolVersion: f.toolVersion, ruleId: f.ruleId },`).
 Writes go in one register update per 500 findings `FailSafe/extension/src/extension/sarif-command.ts:46-47` (`one register update per 500 findings`).
 The SARIF file itself is not copied `FailSafe/extension/src/extension/sarif-command.ts:37` (`text = fs.readFileSync(file, 'utf-8');`).

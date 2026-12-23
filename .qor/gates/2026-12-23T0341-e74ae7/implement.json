@@ -1,0 +1,46 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-23T0341-e74ae7",
+  "files_touched": [
+    "FailSafe/extension/src/governance/nonceStore.ts",
+    "FailSafe/extension/src/integrations/agent-observe/openhands-import.ts",
+    "FailSafe/extension/src/shared/fileLock/crossProcessLock.ts",
+    "FailSafe/extension/src/shared/fileLock/lockOwner.ts",
+    "FailSafe/extension/src/shared/risk-store/RiskStore.ts",
+    "FailSafe/extension/src/shared/risk-store/riskStoreLock.ts",
+    "FailSafe/extension/src/shared/writeFileAtomic.ts",
+    "FailSafe/extension/src/test/shared/fileLock/lockOwner.test.ts",
+    "FailSafe/extension/src/test/shared/fileLock/staleRecovery.test.ts",
+    "FailSafe/extension/src/test/shared/fileLock/staleRecoveryChild.ts",
+    "FailSafe/extension/src/test/shared/risk-store/RiskStore.multiprocess.test.ts",
+    "FailSafe/extension/src/test/shared/risk-store/RiskStore.test.ts",
+    "FailSafe/extension/src/test/shared/risk-store/riskStoreChild.ts",
+    "FailSafe/extension/src/test/shared/writeFileAtomic.test.ts",
+    "docs/architecture/integrations/agent-audit.md",
+    "docs/architecture/integrations/sarif.md",
+    "docs/architecture/integrations/sentry.md"
+  ],
+  "commits": [
+    "64683fbc"
+  ],
+  "plan_sha256": "5799ea960bee5e4402dff8f7ef3232b353725754ae0e9b4c9202aab258f86128",
+  "test_summary": {
+    "passed": 68,
+    "failed": 0,
+    "skipped": 0,
+    "command": "the test files this change adds or edits, on the combined branch, on Linux"
+  },
+  "report_path": ".failsafe/governance/evidence/issue-528-lost-risk-update/IMPLEMENTATION.md",
+  "report_content_hash": "f2b0581b8953c547a279768f9e82736667beaee6ab62e34df0548b18f6cc047f",
+  "delivery_status": "implemented after the audit PASS; not sealed or merged",
+  "ts": "2026-12-23T03:41:59Z",
+  "source_revision": "5919629877539b14acf5df4bf947a54f6903bf45",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T03:41:59Z"
+  }
+}

@@ -67,7 +67,7 @@ function lockIno(): string {
   return String(fs.lstatSync(`${risksPath}.lock`, { bigint: true }).ino);
 }
 
-/** The lock directory identity the store compares: ino and mtime (Linux reuses inodes). */
+/** With the inode this tells two lock directories apart (Linux reuses inodes). */
 function lockMtime(): string {
   return String(fs.lstatSync(`${risksPath}.lock`, { bigint: true }).mtimeNs);
 }

@@ -1,73 +1,85 @@
-# GATE TRIBUNAL: run the commit hook and MCP client tests on Windows, iteration 2
+# AUDIT REPORT: FailSafe batch integration, iteration 1
 
-- Tribunal Date (UTC): 2026-12-23T01:31:00Z
-- Target: .failsafe/governance/plans/plan-ci-windows-hook-and-mcp-tests.md
-- Target sha256: 6c16d73352314253daa79ecd038fbad31b1afb90e530ef02c8edecd1acfed1c7 (matches plan.json and plan-iter2.json; both payloads match their provenance hash)
-- Supersedes: 9435c4dcbfaa291fd574b72ed23175625b1b0368b659a001c3dd92f77a6f6570 (iteration 1, PASS)
-- Baseline: ef2d439c on 1aa2466f (main 8397e792 plus the #505 texts)
-- Session: 2026-12-23T0034-830bd4
-- Risk Grade: L2
-- Auditor: a fresh-context AI subagent that wrote none of the plan and not the first audit. No person reviewed the plan or this audit.
-- Human oversight: the owner's recorded answer "Help texts and Windows" allows one added test step in this workflow. Reading it as "override" of human review is the AI session's reading. This audit adds no human review.
+**Tribunal Date**: 2026-12-23T03:26Z (UTC)
+**Target**: local branch `fix/610-blocker-batch`, commit `0672d9de3849195a1e9eef3aac641da726bb96f5`, tree `c9c3a7c4351baae887ba86b5e47f79ef1e16dbf3`
+**Baseline**: `7fffd5ad` (the patches were made on `fad6546e`; between the two only governance records and one workflow file differ, none of them touched by a patch)
+**Risk Grade**: L3 (the highest grade of the eight lanes)
+**Auditor**: a fresh-context AI subagent that wrote none of the plans, patches or the integration. No person reviewed this audit.
+**Human oversight**: none in this audit. Merge and release remain the owner's.
+**Scope**: the integration. The eight changes themselves were audited before and were not audited again.
 
 ## VERDICT: PASS
 
-F1 of iteration 1 is closed: a named file that is missing now ends the step with exit code 1, before any test runs.
-The folded block is one command line, equal to the command in CI Commands. The change is still one step and nothing else.
-No finding blocks. Three small ones are listed. Nothing here was run on Windows or in PowerShell.
+## Summary
 
-## Checks run (Linux, Node 22.24.0, npm 10.9.9, mocha 11.8.0, compiled tests in the lane's out/)
+The branch holds the eight audited patches and nothing else in product code. The shared lists are a true union. The interactions tried between lanes hold. Compile, lint and tests show no fault that the base does not have. Four small text findings, none blocks.
 
-1. The step's exact command, taken from the parsed YAML: 142 passing, 0 pending, 0 failing, exit 0, 68 s on a shared machine.
-2. F1:
+## 1. Files against the audited patches (scripts batchbytes.py, cites2.py)
 
-   | case | exit |
-   | --- | --- |
-   | full list plus one missing file | 1, in under 1 s, no test run |
-   | one of the nine renamed (states to statez) | 1 |
-   | a folder in place of a file | 1 |
-   | a file that throws when loaded | 1 |
-   | a file with a failing test | 1 |
-   | an existing file with no tests, or an empty file, beside a real one | 0 |
-   | only a file with no tests | 0, "0 passing" |
+- All eight patches have the sha256 their audit reports name; all eight plan files on the branch have the sha256 the reports name.
+- Each patch was applied alone to `fad6546e`. 97 files with one owner are byte for byte equal on the branch.
+- Files of two lanes: extension README, agent-observe README and the wiki page Ledger-Checkpoints-and-Integrity equal a clean three-way merge of their two patches. `integrations/sentry.md` differs from that merge in BACKLOG line numbers only.
+- `sentry-cursor.test.ts` differs in line 9 only: the replacement text its audit allowed.
+- `INTEGRATION_PORTFOLIO.md` and `openhands.md` differ in BACKLOG line numbers, and B-NEW became B415.
+- On the branch but in no patch: the eight plans, and `acp-devin`, `aider`, `continue`, `linear` and `open-design` in `docs/architecture/integrations`, which change in BACKLOG line numbers only.
 
-   mocha's collect-files.js and run-helpers.js confirm it: each --file is resolved first, and any unmatched one leads to exit 1. Nothing there depends on the platform.
-3. YAML: the plan's block appended to the workflow parses. Everything outside steps is equal, the 6 existing steps are equal, one step is added at the end with only name, if and run. The run value has 0 newlines, no double space, 557 characters, 9 different files. It is equal to the CI Commands line.
-4. PowerShell, by reading: the runner gets one statement. npm 10.9.9's npx.ps1 takes that statement, drops the first word, joins the rest with spaces, calls node and exits with its exit code. The command has no quote, glob, dollar sign, backtick or comma. pwsh is not on this machine, so this was read and not run.
-5. File list: the five CommitGuard*.test files are all that exist. The other four are exactly the files that the plan of #760 (plan-mcp-ignore-server-schemas.md, CI Commands) runs. All nine exist in out/.
-6. Skips: two this.skip() calls in the nine files, both for win32, with the titles that the plan names. No .only. 142 less 2 is 140.
-7. Default pattern: with --file alone mocha also looks for ./test. FailSafe/extension has no tracked file or folder of that name, so it only prints a warning.
-8. Lints: iteration status, test, enumeration, grep and feature TDD report nothing.
-9. The filed copy of the first audit is byte-equal to the original. The iteration 1 gate is kept. Only the plan, that copy and gate files changed since iteration 1.
+## 2. Shared lists (script union.py)
 
-No tracked file changed during these checks.
+- Changelogs: every line each lane added is there once; the only difference is one repeated heading (Known Limitations) joined. Both `[Unreleased]` sections are equal, with one heading of each kind. Everything outside `[Unreleased]` is unchanged.
+- BACKLOG: all added and replaced lines of the lanes are there; extra are only B422 and B423 (from the theme and approvals audits). B403 to B423: 21 numbers, each defined once, no duplicate id in the file, no placeholder outside the plans. References checked by meaning: B414 in B298, B415 in openhands.md, B419 in FX041 and B420, B420 in FX037 and FX046.
+- FEATURE_INDEX: 31 rows or lines replaced, the sum of the lanes. Counted: 842 rows, 842 ids, 782 verified, 40 n/a, 16 removed, 3 partial, 1 superseded; the header says the same, 92.9 percent is right.
+- Citations: every BACKLOG citation points at the exact line. Of 1,981 quoted citations, four that were exact are now one or two lines off, inside the tolerance of the contract test (N3); seven inexact ones became exact.
+- The release-notes parser accepts both changelogs when `[Unreleased]` is renamed to 6.1.0: Added 3, Security 1, Fixed 27, Changed 2, Dependencies 1, Known Limitations 5; longest entry 837 characters (limit 1200).
 
-## Findings
+## 3. Interactions between lanes
 
-- F1, low, does not block. A file that exists but defines no test still leaves the step green. LD4 claims only the missing file, so the text is true. The count of 140 catches it on this pull request, but not on a later one. The required Linux suite has the same limit. Smallest fix: none in the step; say it in LD4 in half a sentence.
-- F2, low, does not block. "Eight hook tests make 6 to 20 commits each" is too low as a count. By the source, sixteen states tests make 16 to 20 commits each (60 s limit) and two wrapped-hook tests make 6 (30 s limit). Eight is the number most at risk in the first audit's simulation. Smallest fix: "eighteen hook tests make 6 to 20 commits each ..., eight of them most at risk".
-- F3, low, does not block. Every green run now prints `Warning: Cannot find any files matching pattern "test"`. The plan does not say so, and condition 2 of the first audit forbids such a line. A reader of the log could take it for a fault. Smallest fix: say in LD4 that this one line is expected; condition 2 below replaces the old one.
+- Approvals, console and ledger together (inter.cjs: real ConsoleServer and HTTP, LedgerManager, TrustEngine, L3ApprovalService and event bus). Watcher, `system`, architecture index and a persona: queue, two opposite decisions at once, a rejection over the Console route, an expiry.
+  - The trust count rises by exactly one per event (4 queued, then 5, 6, 8); the rejected and expired types are stored; the checkpoint chain and the ledger verify.
+  - The second opposite decision gets 409, with one ledger row and one checkpoint. A trust update row comes for the persona only.
+  - A ledger row without a trust value reads null; 0, 0.35 and 0.9 stay as written in request and decision rows.
+  - Stub ledger (keyring refuses): decisions work and leave their checkpoints in memory, without a ledger row, as B407 says; `/api/v1/trust` answers 503 with a null count throughout. After reopening the count is the stored one again.
+- Risks lock and OpenHands import (inter2.cjs, nine cases). The "Replace key" question is never asked while the lock is held, also when the damage shows only under the lock; the second save then takes the lock normally. A stale lock with an owner file is recovered in milliseconds. A blocked lock names the folder, alone and inside "the damaged signing key was replaced ... but then the save failed". No lock is left behind, except a foreign one.
+- Console 503 and the web client (read): `FailSafeClient.get` throws on every status that is not ok, so the null count never reaches a caller as a number. Nothing in the repository calls `getTrustScores` (N4). No other consumer of the route or of the summary total was found.
+- Theme texts: the L3 time limit, overseer ID, ledger path, feedback folder and RAG sentences hold with the merged approvals, ledger and console code.
+- Changelog: all entries read against the merged code; no entry of one lane is made untrue by another.
 
-Still open from iteration 1, not blocking: LD1's "only compiles, lints and runs one other test" leaves out the release-candidate workflow (old F4). MinGit without cmp (old F5) is outside this plan.
+## 4. Compile, lint, tests in the merged tree
 
-New with this iteration: a new CommitGuard test file is no longer picked up by itself. LD4 says so. It is a fair price for F1. The rest of the added text (LD3, LD4, the two limitations, the acceptance count) is true, apart from the count in F2. The 5 to 15 minutes are marked as an estimate.
+- `tsc`: clean. The esbuild bundle builds. `git diff --check`: clean.
+- `eslint`: changed .ts files 0 errors, 34 warnings. Changed browser modules: the same number of `no-undef` errors as on the base (4, 2, 11, 0); the new browser module is outside the lint project, which covers `src --ext ts`.
+- New and changed test files of all lanes: 303 and 4 pass. Lock and risk-store suites: 66 pass.
+- Neighbours: Console, checkpoints, L3, transparency, audio, Mind Map, theme 706 pass. qorelogic and governance 952 pass, 4 fail. Sentinel, contracts, Slack, Teams, Open Design, Bicameral 412 pass, 1 fails. agent-observe, Sentry, conformance 179 pass, 3 fail. All 8 failures are in base.txt with the same counts.
+- Node tests: documents 152 of 152; index, release and citation scripts 247 pass, 4 skipped; governance and ledger scripts 141 pass, 3 skipped, 3 fail (bundleDeps: two needed a built `dist`; the third, chokidar, fails the same on the base in my copies).
+- Release preflight, test runner coverage, architecture index and currency check: pass.
+- `deliveryReview.test.ts` (124 in the author's batch.txt, not in base.txt) is not from this batch: it is slow, and the same three rows fail on the base in my copy. `DeliveryRoute.test.ts`: the same one row fails on both; the count of 2 or 3 depends on load.
 
-## Authority
+## Findings: binding
 
-It is still exactly one added step in the workflow that the owner's answer names. No trigger, permission, action, secret or dependency changes. Making the check required is left to the owner.
+None.
 
-## Conditions
+## Findings: non-binding
 
-1. The committed YAML is the plan's block, unchanged. Another command needs a new plan iteration. Wording fixes for F1 to F3 alone do not change the step, but they change the plan's hash, so record it.
-2. Merge only after the hosted Windows log shows 140 passing and 2 pending, the two named skips, and no "Cannot find any files matching pattern" line except the one for "test". This replaces condition 2 of iteration 1.
-3. A failure is reported with its log. It is fixed in its own change, or this step waits. No test is skipped, retried or removed to get a green run.
-4. If main asks for the code owner's review of .github/, it is not bypassed.
-5. The ledger entries follow at integration. If the plan or the workflow changes in the rebase, compare the hashes again.
+- N1 (low, text) B423 says "Two wiki pages". There are three: `Risk-Grading-and-Policies.md:162` also says "+5% trust" for an approval. Write "Three wiki pages".
+- N2 (low, text) B422 names only the Configuration Reference; `Getting-Started.md:51` lists `failsafe.json` too. Add it.
+- N3 (low, record) Four citations are one or two lines off: `sentinel-llm.md`, ConsoleServerSupport.ts 88 to 89, 102 to 103 and 110-111 to 111-112; `INTEGRATION_SCENARIOS.md`, IntentService.ts 389 to 388.
+- N4 (low) `TrustOverview` in `failsafe-client.ts` does not mention that 503 `unavailable` arrives as a thrown error. One comment line would do.
+
+N1 to N3 may be corrected as written here without a new audit, if the line count of BACKLOG.md does not change.
+
+## Conditions for the implementation
+
+- Ledger entries, gates and index lines at integration, as in the eight reports; run the document tests again after them, because they can move cited lines.
+- The conditions of the eight reports stay in force. Above all: the owner reads "For the owner to confirm" in the approvals plan (choice 5, new Slack and Teams notices) before the merge; #528 and B224 stay open until the lock suites ran on Windows.
+- Required checks green on the final head.
 
 ## Not run
 
-Windows, PowerShell, Git for Windows, the hosted workflow, VS Code, the full suite, macOS, a fresh compile. The first audit's timing simulations were not repeated. Required-check settings were not read.
+The full suite, extension-host tests in a real VS Code, Playwright, Windows, macOS, a packaged VSIX, real Slack, Teams, Sentry or OpenHands data. The single commits were not built one by one. The web client and the theme texts were judged by reading.
+
+## Note on method
+
+The bundle script can rewrite `better-sqlite3/package.json` in the shared `node_modules`. I ran it in my copies before noticing that; the file's time stamp (2026-12-22T17:38Z) shows it was not changed. Nothing was pushed, posted or installed.
 
 ## Disposition
 
-PASS. Next: /qor-implement for this one step. The auditor made no gate, ledger entry, commit or push.
+PASS for exactly the commit and tree named above, with the corrections allowed under N1 to N3.

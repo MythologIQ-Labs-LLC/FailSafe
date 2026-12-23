@@ -1,0 +1,16 @@
+{
+ "number": 1260,
+ "title": "GATE TRIBUNAL - plan-theme-601 (iteration 1) VETO",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:07Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0342-c0b954`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-theme-601.md` (iteration 1, sha256 a22651f9e0195991af61e8fd311d1b2cf94d8dd196abf1e0e863ede97386eb94; copy at `.failsafe/governance/evidence/issue-601-theme/PLAN-iter1.md`)",
+  "Report": "`.failsafe/governance/evidence/issue-601-theme/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)",
+  "Gate": "none written: one audit gate is written per session, for the iteration that ends the loop"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: four sentences about settings and themes were not checked against the code. Nothing had been implemented. Shadow Genome Failure Entry #443."
+}

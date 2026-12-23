@@ -1,0 +1,17 @@
+{
+ "plan": ".failsafe/governance/plans/plan-approvals-b257.md",
+ "evidence": ".failsafe/governance/evidence/b257-approval-outcomes",
+ "iteration": 3,
+ "risk": "L3",
+ "superseded": [
+  "19566eaf0c7f4a22aa1079beab608a850f3ec87a695e88cafd426ac6c28a659b",
+  "1fe6e6cfda2176c576815d2357bcabdf5bb468e45a735fc247030a77211b4570"
+ ],
+ "authorization": ".failsafe/governance/evidence/batch-20261223/OWNER-AUTHORIZATION.md",
+ "commits": [
+  "d3a880b6",
+  "399f3ff7"
+ ],
+ "tests": 45,
+ "session": "2026-12-23T0342-764449"
+}

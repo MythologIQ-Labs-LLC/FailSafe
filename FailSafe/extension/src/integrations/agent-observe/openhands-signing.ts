@@ -14,9 +14,12 @@
  * Key lifecycle:
  *  - activation only reads the key (`loadKey`), into memory;
  *  - `ensureKey` (before the importer takes its lock) reads it and creates and
- *    stores one only when none exists;
+ *    stores one only when VS Code returns no value. VS Code also returns none for a
+ *    key it could not decrypt or cannot read now, so such a key is replaced too;
+ *  - a returned value that is not a key refuses the import, and `replaceDamagedKey`
+ *    is called only after the user has agreed to it;
  *  - the key that signs is the value read under the lock (`readUnderLock`),
- *    with a timeout; an empty, malformed or timed-out read refuses the import;
+ *    with a timeout; a missing, malformed or timed-out value refuses the import;
  *  - Secret Storage change events re-read the key into memory, then notify
  *    listeners (the reader clears its cache only after the new key is held).
  */
@@ -33,6 +36,14 @@ export const SECRET_STORAGE_REFUSAL = 'FailSafe cannot reach Secret Storage to s
 
 export class EvidenceKeyError extends Error {
   constructor() { super(SECRET_STORAGE_REFUSAL); }
+}
+
+export const DAMAGED_KEY_REFUSAL = 'the stored key that signs OpenHands evidence is damaged. Nothing was written and the key was not changed. '
+  + 'To continue with a new key, run the import again and choose "Replace key"';
+
+/** VS Code returned a value that is not a key. Replacing it is the user's choice. */
+export class DamagedEvidenceKeyError extends Error {
+  constructor() { super(DAMAGED_KEY_REFUSAL); }
 }
 
 export interface Disposable { dispose(): void }
@@ -77,7 +88,10 @@ export function signRecord(key: string, folder: string, record: Record<string, u
 
 export function verifyRecord(key: string | undefined, folder: string, record: Record<string, unknown>): boolean {
   if (!key || typeof record.sig !== 'string') return false;
-  const expected = Buffer.from(signRecord(key, folder, record), 'utf8');
+  let expected: Buffer;
+  // The importer writes flat records. One nested deeper than the stack allows throws here;
+  // it is unverified like any other foreign line and must not stop the lines after it.
+  try { expected = Buffer.from(signRecord(key, folder, record), 'utf8'); } catch { return false; }
   const given = Buffer.from(record.sig, 'utf8');
   return expected.length === given.length && timingSafeEqual(expected, given);
 }
@@ -126,15 +140,22 @@ export class EvidenceKeyHolder {
     return this.loading;
   }
 
-  /** Before the importer's lock: read, and create + store a key only when none exists. */
+  /** Before the importer's lock: read, and create + store a key only when VS Code returns none. */
   async ensureKey(): Promise<void> {
-    try {
-      const existing = await this.secrets.get(EVIDENCE_KEY_ID);
-      if (existing && KEY_RE.test(existing)) return;
-      await this.secrets.store(EVIDENCE_KEY_ID, randomBytes(32).toString('hex'));
-    } catch {
-      throw new EvidenceKeyError();
-    }
+    const existing = await this.readStored();
+    if (existing === undefined) return this.storeNewKey();
+    if (!KEY_RE.test(existing)) throw new DamagedEvidenceKeyError();
+  }
+
+  /**
+   * After the user agreed: read again, because another window may have repaired the key.
+   * False when the stored key is usable after all and was kept.
+   */
+  async replaceDamagedKey(): Promise<boolean> {
+    const existing = await this.readStored();
+    if (existing !== undefined && KEY_RE.test(existing)) return false;
+    await this.storeNewKey();
+    return true;
   }
 
   /** Under the lock: the stored key, read once with a timeout. That value, and only it, signs. */
@@ -145,7 +166,8 @@ export class EvidenceKeyHolder {
     } catch {
       throw new EvidenceKeyError();
     }
-    if (!v || !KEY_RE.test(v)) throw new EvidenceKeyError();
+    if (v === undefined || v === null) throw new EvidenceKeyError();
+    if (!KEY_RE.test(v)) throw new DamagedEvidenceKeyError();
     this.setKey(v);
     return v;
   }
@@ -157,6 +179,15 @@ export class EvidenceKeyHolder {
   }
 
   dispose(): void { this.subscription.dispose(); }
+
+  /** The stored value; a host that answers null has none, as with undefined. */
+  private async readStored(): Promise<string | undefined> {
+    try { return (await this.secrets.get(EVIDENCE_KEY_ID)) ?? undefined; } catch { throw new EvidenceKeyError(); }
+  }
+
+  private async storeNewKey(): Promise<void> {
+    try { await this.secrets.store(EVIDENCE_KEY_ID, randomBytes(32).toString('hex')); } catch { throw new EvidenceKeyError(); }
+  }
 
   private async reload(): Promise<void> {
     try {

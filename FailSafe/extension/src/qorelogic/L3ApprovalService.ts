@@ -11,6 +11,7 @@ import { L3ApprovalRequest, RiskGrade } from '../shared/types';
 import { LedgerManager } from './ledger/LedgerManager';
 import { TrustEngine } from './trust/TrustEngine';
 import { CortexEvent, RoutingDecision } from '../governance/EvaluationRouter';
+import { L3DecisionClaims, L3DecisionError, applyDecision, canHoldTrust } from './L3DecisionOutcome';
 import { describeOperatorAuthentication, type OperatorAuthentication } from '../shared/types/operatorAuthentication';
 
 /** B-INT-2: minimal preflight-mediator surface injected into the service.
@@ -23,6 +24,7 @@ export interface PreflightMediatorLike {
 export class L3ApprovalService {
     private readonly logger: Logger;
     private l3Queue: L3ApprovalRequest[] = [];
+    private readonly claims = new L3DecisionClaims();
     /** B-INT-2: optional bicameral preflight mediator. Absent → tier-3
      *  queueing is unchanged; set by bootstrapBicameral when wired. */
     private preflightMediator: PreflightMediatorLike | null = null;
@@ -44,12 +46,12 @@ export class L3ApprovalService {
     }
 
     /**
-     * Re-read the state store and replace the in-memory queue cache.
-     * Side-effect-bounded: no watchers, no events, no persisted writes.
-     * Called by hub snapshot consumers prior to rebuild (B192 remediation).
+     * Re-read the state store and replace the in-memory queue cache (B192). No events, no writes.
+     * A request that already has its outcome stays out, also when saving the queue failed.
      */
     refreshFromWorkspace(): void {
         this.loadQueue();
+        this.l3Queue = this.l3Queue.filter(r => !this.claims.isSettled(r.id));
     }
 
     /** Remove expired items from the L3 queue based on SLA deadline. */
@@ -62,10 +64,13 @@ export class L3ApprovalService {
 
         const expired: L3ApprovalRequest[] = [];
         this.l3Queue = this.l3Queue.filter(r => {
+            // A decision is being written for it: that decision, not the deadline, is its outcome.
+            if (this.claims.isOpen(r.id)) return true;
             const deadline = new Date(r.slaDeadline).getTime();
             if (Number.isNaN(deadline) || deadline < now) {
                 r.state = 'EXPIRED';
                 r.decidedAt = new Date().toISOString();
+                this.claims.settle(r.id);
                 expired.push(r);
                 return false;
             }
@@ -78,7 +83,7 @@ export class L3ApprovalService {
     getQueue(): L3ApprovalRequest[] {
         const expired = this.pruneExpired();
         if (expired.length > 0) {
-            void this.persistL3Queue();
+            this.persistL3Queue().catch((error) => this.logger.error('L3 queue not saved after an expiry', { error: String(error) }));
             for (const item of expired) {
                 this.eventBus.emit('qorelogic.l3Decided', {
                     request: item, decision: 'EXPIRED',
@@ -139,41 +144,38 @@ export class L3ApprovalService {
         authentication: OperatorAuthentication,
         conditions?: string[]
     ): Promise<void> {
-        const index = this.l3Queue.findIndex(r => r.id === requestId);
-        if (index === -1) {
+        const request = this.l3Queue.find(r => r.id === requestId);
+        if (!request) {
             throw new Error(`L3 request not found: ${requestId}`);
         }
+        this.claims.claim(requestId);
+        try {
+            await this.recordDecisionLedgerEntry(request, decision, this.overseerId, authentication, conditions);
+        } catch (error) {
+            this.claims.release(requestId);
+            throw error;
+        }
 
-        const request = this.l3Queue[index];
-        const overseerDid = this.overseerId;
-
-        this.applyDecisionToRequest(request, decision, overseerDid, conditions);
-
-        await this.recordDecisionLedgerEntry(request, decision, overseerDid, authentication, conditions);
-
-        await this.updateTrustForDecision(request.agentDid, decision);
-
-        this.l3Queue.splice(index, 1);
-        await this.persistL3Queue();
-
+        // The ledger holds the decision now, so it stands whatever fails below.
+        applyDecision(request, decision, this.overseerId, conditions);
+        this.claims.settle(requestId);
+        this.l3Queue = this.l3Queue.filter(r => r.id !== requestId);
+        const saves = Promise.allSettled([this.updateTrustForDecision(request.agentDid, decision), this.persistL3Queue()]);
+        // Sent before the saves end: one that fails or never ends must not hide the decision.
         this.eventBus.emit('qorelogic.l3Decided', { request, decision });
+        this.reportFailedSaves(decision, await saves);
         this.logger.info('L3 decision processed', { requestId, decision });
     }
 
-    /**
-     * B-INT-2: register the bicameral preflight mediator. Optional — when
-     * unset, tier-3 queueing proceeds without a preflight check.
-     */
+    /** B-INT-2: register the bicameral preflight mediator. Unset: tier-3 queueing runs without a preflight check. */
     setPreflightMediator(mediator: PreflightMediatorLike | null): void {
         this.preflightMediator = mediator;
     }
 
     /**
      * B-INT-2: attach bicameral preflight evidence onto a queued L3 entry.
-     * Mutates the live in-memory `l3Queue` entry in place (mirrors the
-     * `decideL3` findIndex→mutate→persist pattern) then persists. MUST NOT
-     * call loadQueue()/refreshFromWorkspace() — those reassign `l3Queue`
-     * from the store and would clobber concurrent in-memory mutations.
+     * Mutates the live entry in place, then persists. MUST NOT call loadQueue()/
+     * refreshFromWorkspace(): those replace `l3Queue` and drop concurrent changes.
      * No-op (no throw, no persist) when the id is not found. Idempotent.
      */
     async attachPreflightEvidence(
@@ -194,9 +196,7 @@ export class L3ApprovalService {
         this.logger.info('L3 preflight evidence attached', { approvalId });
     }
 
-    /**
-     * Process an evaluation routing decision.
-     */
+    /** Process an evaluation routing decision. */
     async processEvaluationDecision(
         decision: RoutingDecision,
         event: CortexEvent
@@ -241,9 +241,7 @@ export class L3ApprovalService {
         }
     }
 
-    /**
-     * Map EvaluationRouter risk grades to legacy RiskGrade format.
-     */
+    /** Map EvaluationRouter risk grades to legacy RiskGrade format. */
     mapRiskToLegacy(risk: RoutingDecision['triage']['risk']): RiskGrade {
         switch (risk) {
             case 'R0':
@@ -263,18 +261,13 @@ export class L3ApprovalService {
         await this.stateStore.update('l3Queue', this.l3Queue);
     }
 
-    private applyDecisionToRequest(
-        request: L3ApprovalRequest,
-        decision: 'APPROVED' | 'REJECTED',
-        overseerDid: string,
-        conditions?: string[]
-    ): void {
-        const hasConditions = decision === 'APPROVED' && conditions?.length;
-        request.state = hasConditions ? 'APPROVED_WITH_CONDITIONS' : decision;
-        request.decidedAt = new Date().toISOString();
-        request.overseerDid = overseerDid;
-        request.decision = decision;
-        request.conditions = conditions;
+    /** The operator is told of a failed trust or queue save, and that the decision stands. */
+    private reportFailedSaves(decision: string, [trust, queue]: PromiseSettledResult<void>[]): void {
+        const failed: string[] = [];
+        if (trust.status === 'rejected') failed.push(`trust score: ${trust.reason}`);
+        if (queue.status === 'rejected') failed.push(`queue: ${queue.reason}`);
+        if (failed.length === 0) return;
+        throw new L3DecisionError(`the decision ${decision} is recorded and stands, but this was not saved: ${failed.join('; ')}`, 500);
     }
 
     private async recordDecisionLedgerEntry(
@@ -305,6 +298,7 @@ export class L3ApprovalService {
         agentDid: string,
         decision: 'APPROVED' | 'REJECTED'
     ): Promise<void> {
+        if (!canHoldTrust(agentDid)) return;
         const outcome = decision === 'APPROVED' ? 'success' : 'failure';
         await this.trustEngine.updateTrust(agentDid, outcome);
     }

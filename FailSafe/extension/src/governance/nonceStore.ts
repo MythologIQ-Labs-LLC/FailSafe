@@ -56,7 +56,7 @@ export const NONCE_LOCK_ERRORS: LockErrors = {
     !lockPresent && (lastCode === "EPERM" || lastCode === "EACCES")
       ? `FailSafe cannot create the nonce store lock (${lastCode}); the store folder may be read-only. Replay authorization is refused until FailSafe can write there.`
       : `The nonce store is being updated by another FailSafe process (last error ${lastCode}).`),
-  blocked: (code) => new NonceStoreBusyError("LOCK_BLOCKED", `FailSafe cannot take the nonce store lock (${code}).`),
+  blocked: (code) => new NonceStoreBusyError("LOCK_BLOCKED", `FailSafe cannot take the nonce store lock (${code}). Remove the directory .failsafe/security/nonces.json.lock if no FailSafe window is using it.`),
   lost: busy("LOCK_LOST", "This nonce update took longer than the lock allows; nothing was written."),
   reentrant: busy("REENTRANT", "Nested nonce store updates are not supported."),
 };

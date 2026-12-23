@@ -247,7 +247,7 @@ suite('RiskStore (#517 FX972)', () => {
     const before = fs.readFileSync(risksFile(), 'utf8');
     let replacementIno = 0n;
     const code = codeOf(() => store({ staleMs: 5000 }).mutate((doc) => {
-      fs.rmdirSync(lockDir());
+      fs.rmSync(lockDir(), { recursive: true });
       fs.mkdirSync(lockDir());
       replacementIno = fs.lstatSync(lockDir(), { bigint: true }).ino;
       doc.risks.push({ id: 'P' });
@@ -255,7 +255,7 @@ suite('RiskStore (#517 FX972)', () => {
     assert.equal(code, 'LOCK_LOST');
     assert.equal(fs.readFileSync(risksFile(), 'utf8'), before);
     assert.equal(fs.lstatSync(lockDir(), { bigint: true }).ino, replacementIno, 'the replacement lock survives');
-    fs.rmdirSync(lockDir());
+    fs.rmSync(lockDir(), { recursive: true });
   });
 
   for (const withFile of [true, false]) {
@@ -268,7 +268,7 @@ suite('RiskStore (#517 FX972)', () => {
       else assert.equal(fs.existsSync(risksFile()), false);
       assert.ok(fs.existsSync(lockDir()), 'the no-rmdir release leaves the directory to stale recovery');
       assert.deepEqual(Object.keys(getLocks()).filter((k) => k.startsWith(path.resolve(ws))), []);
-      fs.rmdirSync(lockDir());
+      fs.rmSync(lockDir(), { recursive: true });
     });
   }
 

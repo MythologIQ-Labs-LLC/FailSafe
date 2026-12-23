@@ -40,87 +40,87 @@ function bumpVersion(version, level) {
   return `${major}.${minor}.${patch}`;
 }
 
+const readText = (file) => (fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "");
+
+const LOCK_COMMAND = "npm install --package-lock-only --ignore-scripts";
+
+/** The version in the manifest and the two in the lock; a missing or broken file throws. */
+function manifestVersions(extDir) {
+  const read = (name) => JSON.parse(fs.readFileSync(path.join(extDir, name), "utf8"));
+  const manifest = read("package.json").version;
+  const lock = read("package-lock.json");
+  const root = lock && lock.packages && lock.packages[""];
+  if (!root || !lock.version || !root.version) throw new Error("package-lock.json has no root version");
+  return { manifest, locked: [lock.version, root.version] };
+}
+
+/** #709: npm keeps the version in the manifest and twice in the lock; all must name the release. */
+function manifestVersionCheck(version, extDir) {
+  const result = (pass, message) => ({ name: "manifest-versions", pass, message });
+  let found;
+  try {
+    found = manifestVersions(extDir);
+  } catch (e) {
+    return result(false, `package.json and package-lock.json must be readable: ${e.message}. Restore the file from git`);
+  }
+  if (found.manifest !== version) return result(false, `package.json must be at ${version}; found ${found.manifest}`);
+  if (found.locked.every((v) => v === version)) {
+    return result(true, `package.json and package-lock.json (two fields) are at ${version}`);
+  }
+  return result(false, `package-lock.json must be at ${version} in both version fields; found ${found.locked.join(", ")}. ` +
+    `Run "${LOCK_COMMAND}" in FailSafe/extension, review the change and commit the lock file`);
+}
+
+/** Checks that a release document names the version. */
+function documentChecks(version, extDir, rootDir) {
+  const changelog = readText(path.join(extDir, "CHANGELOG.md"));
+  const readme = readText(path.join(extDir, "README.md"));
+  const rootChangelog = readText(path.join(rootDir, "CHANGELOG.md"));
+  const help = readText(path.join(extDir, "docs", "COMPONENT_HELP.md"));
+  const guide = readText(path.join(extDir, "docs", "PROCESS_GUIDE.md"));
+  const check = (name, text, needle, message) => ({ name, pass: text.includes(needle), message });
+  return [
+    check("changelog-entry", changelog, `## [${version}]`, `CHANGELOG.md contains ## [${version}]`),
+    check("readme-release-marker", readme, version, `README.md contains version ${version}`),
+    // SG 2026-08-20: the v6.0.1 train shipped without this heading and only CI's validate-vsix
+    // caught it; the same assertion must fail here, at the [RELEASE] commit hook, first.
+    check("readme-whats-new", readme, `## What's New in v${version}`, `README.md contains ## What's New in v${version}`),
+    check("root-changelog-entry", rootChangelog, `## [${version}]`, `Root CHANGELOG.md contains ## [${version}]`),
+    // B108
+    check("component-help-version", help, `v${version}`, `COMPONENT_HELP.md contains v${version}`),
+    check("process-guide-version", guide, `v${version}`, `PROCESS_GUIDE.md contains v${version}`),
+  ];
+}
+
+/** B139: no duplicate B-items, and a version summary that names the release. */
+function backlogChecks(version, rootDir) {
+  const backlog = readText(path.join(rootDir, "docs", "BACKLOG.md"));
+  const items = [...backlog.matchAll(/\[B(\d+)\]/g)].map((m) => m[1]);
+  const dupes = [...new Set(items.filter((n, i) => items.indexOf(n) !== i))];
+  const summary = backlog.match(/## Version Summary[\s\S]*?(?=\n---)/);
+  return [
+    {
+      name: "backlog-no-duplicates",
+      pass: dupes.length === 0,
+      message: dupes.length
+        ? `Duplicate B-items: ${dupes.map((n) => "B" + n).join(", ")}`
+        : "No duplicate B-items",
+    },
+    {
+      name: "backlog-version-summary",
+      pass: summary ? summary[0].includes(version) : false,
+      message: `BACKLOG.md version summary includes ${version}`,
+    },
+  ];
+}
+
 function preflight(version, extDir, rootDir) {
-  const checks = [];
-
-  // 1. CHANGELOG entry
-  const clPath = path.join(extDir, "CHANGELOG.md");
-  const clContent = fs.existsSync(clPath) ? fs.readFileSync(clPath, "utf8") : "";
-  checks.push({
-    name: "changelog-entry",
-    pass: clContent.includes(`## [${version}]`),
-    message: `CHANGELOG.md contains ## [${version}]`,
-  });
-
-  // 2. README release marker
-  const rmPath = path.join(extDir, "README.md");
-  const rmContent = fs.existsSync(rmPath) ? fs.readFileSync(rmPath, "utf8") : "";
-  checks.push({
-    name: "readme-release-marker",
-    pass: rmContent.includes(version),
-    message: `README.md contains version ${version}`,
-  });
-
-  // 2b. README What's-New section (SG 2026-08-20: the v6.0.1 train shipped
-  // without this heading and only CI's validate-vsix caught it; the same
-  // assertion must fail here, at the [RELEASE] commit hook, first).
-  checks.push({
-    name: "readme-whats-new",
-    pass: rmContent.includes(`## What's New in v${version}`),
-    message: `README.md contains ## What's New in v${version}`,
-  });
-
-  // 3. Root CHANGELOG entry
-  const rcPath = path.join(rootDir, "CHANGELOG.md");
-  const rcContent = fs.existsSync(rcPath) ? fs.readFileSync(rcPath, "utf8") : "";
-  checks.push({
-    name: "root-changelog-entry",
-    pass: rcContent.includes(`## [${version}]`),
-    message: `Root CHANGELOG.md contains ## [${version}]`,
-  });
-
-  // 4. COMPONENT_HELP version marker (B108)
-  const chPath = path.join(extDir, "docs", "COMPONENT_HELP.md");
-  const chContent = fs.existsSync(chPath) ? fs.readFileSync(chPath, "utf8") : "";
-  checks.push({
-    name: "component-help-version",
-    pass: chContent.includes(`v${version}`),
-    message: `COMPONENT_HELP.md contains v${version}`,
-  });
-
-  // 5. PROCESS_GUIDE version marker (B108)
-  const pgPath = path.join(extDir, "docs", "PROCESS_GUIDE.md");
-  const pgContent = fs.existsSync(pgPath) ? fs.readFileSync(pgPath, "utf8") : "";
-  checks.push({
-    name: "process-guide-version",
-    pass: pgContent.includes(`v${version}`),
-    message: `PROCESS_GUIDE.md contains v${version}`,
-  });
-
-  // 6. Backlog duplicate B-items (B139)
-  const blPath = path.join(rootDir, "docs", "BACKLOG.md");
-  const blContent = fs.existsSync(blPath) ? fs.readFileSync(blPath, "utf8") : "";
-  const bNums = [];
-  for (const m of blContent.matchAll(/\[B(\d+)\]/g)) bNums.push(m[1]);
-  const dupes = bNums.filter((n, i) => bNums.indexOf(n) !== i);
-  checks.push({
-    name: "backlog-no-duplicates",
-    pass: dupes.length === 0,
-    message: dupes.length
-      ? `Duplicate B-items: ${[...new Set(dupes)].map((n) => "B" + n).join(", ")}`
-      : "No duplicate B-items",
-  });
-
-  // 7. Backlog version summary current (B139)
-  const summarySection = blContent.match(/## Version Summary[\s\S]*?(?=\n---)/);
-  checks.push({
-    name: "backlog-version-summary",
-    pass: summarySection ? summarySection[0].includes(version) : false,
-    message: `BACKLOG.md version summary includes ${version}`,
-  });
-
-  const allPass = checks.every((c) => c.pass);
-  return { pass: allPass, checks };
+  const checks = [
+    ...documentChecks(version, extDir, rootDir),
+    ...backlogChecks(version, rootDir),
+    manifestVersionCheck(version, extDir),
+  ];
+  return { pass: checks.every((c) => c.pass), checks };
 }
 
 // ── Exports ────────────────────────────────────────────────────────
@@ -155,6 +155,8 @@ if (require.main === module) {
     pkg.version = newVersion;
     fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + "\n");
     console.log(`v${oldVersion} → v${newVersion} (${level} bump)`);
+    // #709: the lock is left alone on purpose, and said so; preflight refuses until it is raised.
+    console.log(`package-lock.json is unchanged. Run "${LOCK_COMMAND}" in FailSafe/extension and commit both files.`);
     process.exit(0);
   }
 

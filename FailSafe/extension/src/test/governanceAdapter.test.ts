@@ -150,16 +150,16 @@ describe('GovernanceAdapter trust score wiring', function () {
     }
   });
 
-  it('falls back to 0.0 trust score for unknown agent', async () => {
+  it('records no trust value for an agent without a trust record', async () => {
     const tempRoot = mkTempDir('failsafe-gov-trust0-');
     try {
       const eventBus = new EventBus();
       const transparency = new PromptTransparency(eventBus);
       const replayGuard = new SecurityReplayGuard(tempRoot);
-      let recordedTrust: number | undefined;
+      const recordedTrust: Array<number | undefined> = [];
       const ledger = {
         appendEntry: async (entry: { agentTrustAtAction?: number }) => {
-          recordedTrust = entry.agentTrustAtAction;
+          recordedTrust.push(entry.agentTrustAtAction);
           return { id: 1 };
         },
       };
@@ -189,7 +189,7 @@ describe('GovernanceAdapter trust score wiring', function () {
         artifactPath: 'README.md',
       });
 
-      assert.strictEqual(recordedTrust, 0.0);
+      assert.deepStrictEqual(recordedTrust, [undefined]);
       replayGuard.dispose();
       eventBus.dispose();
     } finally {

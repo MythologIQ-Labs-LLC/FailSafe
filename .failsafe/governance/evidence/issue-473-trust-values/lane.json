@@ -1,0 +1,16 @@
+{
+ "plan": ".failsafe/governance/plans/plan-ledger-473.md",
+ "evidence": ".failsafe/governance/evidence/issue-473-trust-values",
+ "iteration": 3,
+ "risk": "L3",
+ "superseded": [
+  "cd19fd72bad658b43fddc7377432cabdc8196b4cc45f2b60f7c0d799ef863f5f",
+  "8532c484eb08417bb12f92b13c34912dfb2bfeba867576bdb7eb834e9ca63b59"
+ ],
+ "authorization": ".failsafe/governance/evidence/batch-20261223/OWNER-AUTHORIZATION.md",
+ "commits": [
+  "18ca2c80"
+ ],
+ "tests": 54,
+ "session": "2026-12-23T0342-347e9b"
+}

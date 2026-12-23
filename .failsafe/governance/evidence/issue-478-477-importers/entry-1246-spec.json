@@ -1,0 +1,16 @@
+{
+ "number": 1246,
+ "title": "GATE TRIBUNAL - plan-importers-478-477 (iteration 1) VETO",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:04Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0342-9e0d91`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-importers-478-477.md` (iteration 1, sha256 f8528bb7c5c9e2dd36c92dd42be1d9503d05728449de16c79cec2d1be973d3cc; its text was not kept, only its hash in the report)",
+  "Report": "`.failsafe/governance/evidence/issue-478-477-importers/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)",
+  "Gate": "none written: one audit gate is written per session, for the iteration that ends the loop"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: the plan promised that no key is ever replaced silently, which does not hold when VS Code reports the key as absent; one check had no test. Nothing had been implemented. Shadow Genome Failure Entry #438."
+}

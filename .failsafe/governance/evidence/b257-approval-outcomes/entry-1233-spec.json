@@ -1,0 +1,16 @@
+{
+ "number": 1233,
+ "title": "GATE TRIBUNAL - plan-approvals-b257 (iteration 2) VETO",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:01Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0342-764449`",
+  "Risk Grade": "L3",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-approvals-b257.md` (iteration 2, sha256 1fe6e6cfda2176c576815d2357bcabdf5bb468e45a735fc247030a77211b4570; copy at `.failsafe/governance/evidence/b257-approval-outcomes/PLAN-iter2.md`)",
+  "Report": "`.failsafe/governance/evidence/b257-approval-outcomes/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)",
+  "Gate": "none written: one audit gate is written per session, for the iteration that ends the loop"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: decisions on FailSafe's own requests were still answered with an error, because the tests used a stand-in for the trust engine. Nothing had been implemented. Shadow Genome Failure Entry #434."
+}

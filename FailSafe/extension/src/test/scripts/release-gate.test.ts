@@ -54,6 +54,10 @@ suite("release-gate: preflight", function () {
       path.join(dir, "package.json"),
       JSON.stringify({ version }, null, 2),
     );
+    fs.writeFileSync(
+      path.join(dir, "package-lock.json"),
+      JSON.stringify({ version, lockfileVersion: 3, packages: { "": { version } } }, null, 2),
+    );
     const date = "2026-03-07";
     fs.writeFileSync(
       path.join(dir, "CHANGELOG.md"),

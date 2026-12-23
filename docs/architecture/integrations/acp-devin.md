@@ -116,4 +116,4 @@ Owner decision 2026-10-18 (#538), accepting the recommendation: **MAINTAIN**. Th
 ## Open defects
 
 B-INT-15: write content and terminal argv are not policy-matched `docs/BACKLOG.md:425` (`[B-INT-15]`).
-B228: ACP is not in the capability conformance suite `docs/BACKLOG.md:584` (`Extend the #474 capability conformance suite`).
+B228: ACP is not in the capability conformance suite `docs/BACKLOG.md:585` (`Extend the #474 capability conformance suite`).

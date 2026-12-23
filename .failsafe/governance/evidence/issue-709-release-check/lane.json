@@ -1,0 +1,16 @@
+{
+ "plan": ".failsafe/governance/plans/plan-release-709-463.md",
+ "evidence": ".failsafe/governance/evidence/issue-709-release-check",
+ "iteration": 3,
+ "risk": "L2",
+ "superseded": [
+  "9e3b938f591f455d3e5cd009c47d216bd7de95d83b851292ba816046f867727f",
+  "6e39285ad49db5e42cc5ceba13a0479518d987899fb381769c4612cd38517c90"
+ ],
+ "authorization": ".failsafe/governance/evidence/batch-20261223/OWNER-AUTHORIZATION.md",
+ "commits": [
+  "c6a8de5e"
+ ],
+ "tests": 15,
+ "session": "2026-12-23T0342-533843"
+}

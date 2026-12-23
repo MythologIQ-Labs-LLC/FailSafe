@@ -1,0 +1,46 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-23T0342-1ce412",
+  "plan_path": ".failsafe/governance/plans/plan-mindmap-465-464.md",
+  "phases": [
+    "recordings (#465)",
+    "model answers (#464)",
+    "texts"
+  ],
+  "open_questions": [],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "hotfix",
+  "originating_remediation": "FailSafe 6.1.0 release readiness",
+  "boundaries": {
+    "limitations": [
+      "tested on Linux with a real file system, real write refusals (file size limit) and injected faults; no full disk, Windows, macOS, installed VSIX, microphone or real model is run; a crash of the extension host in the middle of a save can still leave a partial file and the lock; checks by path name are not free of races against another process of the same user; a map that an earlier version saved in the browser is not checked, so ideas that a model marked as repository nodes before the update stay until they are removed or the map is RESET, and REPO then shows the real nodes"
+    ],
+    "non_goals": [
+      "a retention deadline or automatic deletion; consent texts; removing files that earlier versions left behind; mapping real files and imports (#464 M1 and M2); the review step before a dictated idea is added (#464 M3)"
+    ],
+    "exclusions": [
+      "any new dependency, setting or route; version bump, tag or publication"
+    ]
+  },
+  "feature_inventory_touches": [],
+  "ci_commands": [
+    "`cd FailSafe/extension && npm run compile` - compile sources and tests",
+    "`cd FailSafe/extension && npm run lint` - lint",
+    "`cd FailSafe/extension && npx mocha --ui tdd --exit \"out/test/roadmap/AudioVault*.test.js\" \"out/test/roadmap/brainstorm-extraction*.test.js\" out/test/roadmap/BrainstormService.test.js out/test/roadmap/web-llm-engine.test.js` - the changed area",
+    "`cd FailSafe/extension && node --test src/test/governance/feature-index-id-integrity.test.cjs` - feature index"
+  ],
+  "iteration": 3,
+  "plan_sha256": "fcc65fb4a98b1ebb4d589ae5885b6242b0b936fd9f3f93d4ceb47c4482ec0952",
+  "supersedes_plan_sha256": "0c4d5271e467b4d950f02b5087ba37704f25d949d9c5cf24d42eb76fa571de71",
+  "ts": "2026-12-23T03:42:04Z",
+  "source_revision": "5919629877539b14acf5df4bf947a54f6903bf45",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T03:42:04Z"
+  }
+}

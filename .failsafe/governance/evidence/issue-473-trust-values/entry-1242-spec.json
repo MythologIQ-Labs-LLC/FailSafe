@@ -1,0 +1,16 @@
+{
+ "number": 1242,
+ "title": "GATE TRIBUNAL - plan-ledger-473 (iteration 2) VETO",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:03Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0342-347e9b`",
+  "Risk Grade": "L3",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-ledger-473.md` (iteration 2, sha256 8532c484eb08417bb12f92b13c34912dfb2bfeba867576bdb7eb834e9ca63b59; copy at `.failsafe/governance/evidence/issue-473-trust-values/PLAN-iter2.md`)",
+  "Report": "`.failsafe/governance/evidence/issue-473-trust-values/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)",
+  "Gate": "none written: one audit gate is written per session, for the iteration that ends the loop"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: one sentence said that a decision gives the file watcher a trust record, which never happens. Nothing had been implemented. Shadow Genome Failure Entry #437."
+}

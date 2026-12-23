@@ -201,7 +201,7 @@ suite('Sentry pagination trust (FailSafe #478)', () => {
   test('rejects unrelated paths and repeated cursors', async () => {
     const firstUrl = 'https://sentry.io/api/0/organizations/acme/issues/?project=backend';
     assert.throws(() => nextSentryPage(makeLink('https://sentry.io/api/0/other/'), firstUrl, firstUrl), /Untrusted/);
-    const get: SentryGetFn = async (url) => ({ status: 200, body: one, headers: { link: makeLink(url) } });
+    const get: SentryGetFn = async () => ({ status: 200, body: one, headers: { link: makeLink('https://sentry.io/api/0/organizations/acme/issues/?project=backend&query=is%3Aunresolved&sort=date&limit=100&cursor=0%3A100%3A0') } });
     const r = await fetchSentryIssues(options, get, deps());
     assert.equal(r.ok, false);
     assert.match(r.error ?? '', /cursor loop/i);

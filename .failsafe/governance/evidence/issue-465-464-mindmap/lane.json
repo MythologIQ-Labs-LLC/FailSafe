@@ -1,0 +1,16 @@
+{
+ "plan": ".failsafe/governance/plans/plan-mindmap-465-464.md",
+ "evidence": ".failsafe/governance/evidence/issue-465-464-mindmap",
+ "iteration": 3,
+ "risk": "L2",
+ "superseded": [
+  "609d72021f7dfe261585605c9f176e54f47ca5cb4282d69e16ca37065ee3b447",
+  "0c4d5271e467b4d950f02b5087ba37704f25d949d9c5cf24d42eb76fa571de71"
+ ],
+ "authorization": ".failsafe/governance/evidence/batch-20261223/OWNER-AUTHORIZATION.md",
+ "commits": [
+  "8959f1f1"
+ ],
+ "tests": 62,
+ "session": "2026-12-23T0342-1ce412"
+}

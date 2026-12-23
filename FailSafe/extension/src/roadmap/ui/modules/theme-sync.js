@@ -39,17 +39,30 @@ const listeners = new Set();
 
 // The newest theme state this page has applied (see ConsoleThemeSnapshot). A response that left the
 // server before a newer change (a re-read racing a broadcast) must not undo that change.
-let seen = { epoch: null, revision: -1 };
-function isCurrent(state) {
+//
+// Revisions count within one extension host (epoch) only. Between two hosts the order on this page
+// decides: a request counts from when it was sent, a broadcast from when it arrived. So an answer
+// the old host gave before a restart cannot replace what the new host has said since.
+const NOTHING_SEEN = Object.freeze({ epoch: null, revision: -1, order: 0 });
+let seen = NOTHING_SEEN;
+let lastOrder = 0;
+function nextOrder() {
+  lastOrder += 1;
+  return lastOrder;
+}
+
+function isCurrent(state, order) {
   if (!state || typeof state.epoch !== 'string' || typeof state.revision !== 'number') return true;
-  if (state.epoch === seen.epoch && state.revision < seen.revision) return false;
-  seen = { epoch: state.epoch, revision: state.revision };
+  const sameHost = state.epoch === seen.epoch;
+  const stale = sameHost ? state.revision < seen.revision : order < seen.order;
+  if (stale) return false;
+  seen = { epoch: state.epoch, revision: state.revision, order: Math.max(order, seen.order) };
   return true;
 }
 
 /** Test hook: forget the newest applied state. */
 export function resetThemeRevision() {
-  seen = { epoch: null, revision: -1 };
+  seen = NOTHING_SEEN;
 }
 
 /** Apply a supported theme to this document. Returns false (and changes nothing) otherwise. */
@@ -78,17 +91,24 @@ export function onThemeChange(fn) {
 /** Handle a Console server WebSocket message. True when it was a theme update. */
 export function handleThemeMessage(data, doc = document) {
   if (!data || data.type !== 'ui.theme') return false;
-  if (!isTheme(data.theme) || !isCurrent(data)) return false;
+  if (!isTheme(data.theme) || !isCurrent(data, nextOrder())) return false;
   return applyTheme(data.theme, doc);
 }
 
-/** Re-read the shared theme (after a reconnect, when a change may have been missed). */
+/**
+ * Re-read the shared theme (after a reconnect, when a change may have been missed).
+ * Resolves the state read, or null when there is none to use: the read failed, or it is older than
+ * what this page has applied. The caller moves a legacy theme on this state, so it must be current.
+ */
 export async function refreshTheme(fetchImpl = fetch, doc = document) {
+  const order = nextOrder();
   try {
     const res = await fetchImpl('/api/v1/ui/theme', { cache: 'no-store' });
     if (!res.ok) return null;
     const body = await res.json();
-    if (isTheme(body?.theme) && isCurrent(body)) applyTheme(body.theme, doc);
+    if (!isTheme(body?.theme)) return body;
+    if (!isCurrent(body, order)) return null;
+    applyTheme(body.theme, doc);
     return body;
   } catch {
     return null;
@@ -121,12 +141,13 @@ export function canChangeTheme(win = window) {
 /**
  * Ask the extension host to change the shared theme. The page re-themes when the host
  * confirms, so every open Console and Monitor changes together.
- * Resolves { ok: true, theme } or { ok: false, reason }.
+ * Resolves { ok: true, theme } (the theme this page now shows) or { ok: false, reason }.
  */
 export async function requestTheme(theme, { win = window, fetchImpl = fetch, doc = document } = {}) {
   if (!isTheme(theme)) return { ok: false, reason: 'unsupported-theme' };
   const key = captureThemeKey(win);
   if (!key) return { ok: false, reason: 'theme-key' };
+  const order = nextOrder();
   try {
     const res = await fetchImpl('/api/v1/ui/theme', {
       method: 'POST',
@@ -135,8 +156,8 @@ export async function requestTheme(theme, { win = window, fetchImpl = fetch, doc
     });
     const body = await res.json().catch(() => ({}));
     if (!res.ok || !body?.ok) return refusedTheme(res, body, win);
-    if (isTheme(body.theme) && isCurrent(body)) applyTheme(body.theme, doc);
-    return { ok: true, theme: body.theme };
+    if (isTheme(body.theme) && isCurrent(body, order)) applyTheme(body.theme, doc);
+    return { ok: true, theme: currentTheme(doc) };
   } catch {
     return { ok: false, reason: 'network' };
   }

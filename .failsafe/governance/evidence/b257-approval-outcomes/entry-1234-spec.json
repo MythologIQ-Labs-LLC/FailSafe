@@ -1,0 +1,14 @@
+{
+ "number": 1234,
+ "title": "PLAN - plan-approvals-b257 (iteration 3)",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:01Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-23T0342-764449`",
+  "Risk Grade": "L3",
+  "Target": "`.failsafe/governance/plans/plan-approvals-b257.md` (iteration 3, sha256 4b3ddc2f30b3c3667058def303812bf5e3782025ad9ab83ed05bffc0d67ea104; supersedes iteration 2, sha256 1fe6e6cfda2176c576815d2357bcabdf5bb468e45a735fc247030a77211b4570)",
+  "Gate": "`.qor/gates/2026-12-23T0342-764449/plan-iter1.json` (the first plan gate of this session, for iteration 3; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "Plan: one true recorded outcome for every L3 request (B257, B404 to B406). Written, and audited 3 times, before the change was made on the branch. The entries of this loop were written together after its last audit, because eight changes were prepared side by side and the ledger is one chain. No person reviewed this plan."
+}

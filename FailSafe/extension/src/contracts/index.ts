@@ -21,7 +21,7 @@ export type {
 
 export const CONTRACT_VERSIONS: Record<string, string> = {
   evaluation_request: "1.0.0",
-  ledger_entry: "1.0.0",
+  ledger_entry: "1.3.0",
   intent: "1.0.0",
   failure_mode: "1.0.0",
   approval: "1.0.0",

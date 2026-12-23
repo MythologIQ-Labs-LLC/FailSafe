@@ -58,20 +58,21 @@ Sentinel is FailSafe's continuous enforcement system. It watches the file system
 
 | Mode | Setting | Description |
 |------|---------|-------------|
-| **Heuristic** | `failsafe.sentinel.mode: "heuristic"` | Pattern matching only (default). Sub-millisecond latency. |
-| **LLM-Assisted** | `failsafe.sentinel.mode: "llm-assisted"` | Routes flagged events to a local LLM via Ollama for deeper analysis. |
-| **Hybrid** | `failsafe.sentinel.mode: "hybrid"` | Both heuristic and LLM analysis, combined by the VerdictEngine. |
+| **Heuristic** | `failsafe.sentinel.mode: "heuristic"` | Pattern matching only. Sub-millisecond latency. |
+| **LLM-Assisted** | `failsafe.sentinel.mode: "llm-assisted"` | Pattern matching, then an LLM via Ollama for every file Sentinel checks. |
+| **Hybrid** | `failsafe.sentinel.mode: "hybrid"` | Pattern matching, then the LLM only for files with a finding above low severity. |
+
+The setting's default is `heuristic`, but the `sentinel.yaml` that FailSafe creates at activation starts with `hybrid`, and that file overrides the setting.
 
 ### LLM Configuration
 
-When using LLM-assisted or hybrid mode:
+For LLM-assisted or hybrid mode, set these in `.failsafe/config/sentinel.yaml` and reload the window:
 
-```json
-{
-  "failsafe.sentinel.mode": "llm-assisted",
-  "failsafe.sentinel.localModel": "llama3.2:1b",
-  "failsafe.sentinel.ollamaEndpoint": "http://localhost:11434"
-}
+```yaml
+sentinel:
+  mode: llm-assisted
+  localModel: "llama3.2:1b"
+  ollamaEndpoint: "http://localhost:11434"
 ```
 
 ## Heuristic Pattern Library
@@ -123,7 +124,7 @@ Sentinel persists observations to a local RAG store for low-latency retrieval:
 
 - **Primary**: SQLite at `.failsafe/rag/sentinel-rag.db`
 - **Fallback**: JSONL when SQLite is unavailable
-- **Controlled by**: `failsafe.sentinel.ragEnabled` (default: `true`)
+- **Setting**: `failsafe.sentinel.ragEnabled` has no effect; `false` does not stop the store
 
 Each observation includes `payload_json`, `metadata_json`, and retrieval text.
 

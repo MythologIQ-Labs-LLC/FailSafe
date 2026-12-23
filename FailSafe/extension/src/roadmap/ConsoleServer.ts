@@ -178,14 +178,14 @@ export class ConsoleServer {
   }
 
   // ── public API (unchanged surface) ─────────────────────────────────
-  async start(): Promise<void> { await this.lifecycle.start(); }
+  async start(): Promise<void> { try { await this.lifecycle.start(); } catch (e) { this.hub.dispose(); throw e; } } // #471: activation never gets a handle to stop it
   /** Register the SPA fallback. Bootstrap calls this AFTER all late
    *  registrations (e.g., QorlogicRoute) so they win over the catch-all. */
   finalizeRoutes(): void { this.registrar.finalizeFallback(); }
   stop(): void {
-    this.lifecycle.stop();
+    try { this.lifecycle.stop(); }
     // Relay Cycle 070 (Myth-Tech-Forge#189): dispose hub's WorkspaceMutationBus
-    // fs.watch subscription, which nothing else releases.
+    // fs.watch subscription, which nothing else releases. Runs also when a lifecycle step failed (#471).
     //
     // FailSafe#388: planManager used to be disposed here too, but it is
     // constructor-injected and shared with genesisManager and governanceRouter
@@ -201,7 +201,7 @@ export class ConsoleServer {
     // HubSnapshotService.dispose() null-guards its field and try/catches the
     // inner disposal, so it cannot throw. A catch here would only hide a
     // future real failure — which is what disposeResources exists to prevent.
-    this.hub.dispose();
+    finally { this.hub.dispose(); }
   }
   getPort(): number { return this.lifecycle.getPort(); }
   /** #601: the key a Console page needs to change the theme. Only the extension host's own

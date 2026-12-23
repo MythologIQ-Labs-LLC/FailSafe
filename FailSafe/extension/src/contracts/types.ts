@@ -31,7 +31,8 @@ export interface LedgerEntryContract {
   timestamp: string;
   eventType: LedgerEventType;
   agentDid: string;
-  agentTrustAtAction: number;
+  /** null: no trust value was recorded. A number can be a fixed or starting value, see README.md. */
+  agentTrustAtAction: number | null;
   modelVersion?: string;
   artifactPath?: string;
   artifactHash?: string;

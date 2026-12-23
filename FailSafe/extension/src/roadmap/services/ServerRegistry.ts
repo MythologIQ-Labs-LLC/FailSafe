@@ -106,9 +106,12 @@ export function unregisterServer(port: number): void {
   writeRegistryFile(registry);
 }
 
-export function markDisconnected(port: number): void {
+/** With an owner, only that owner's row is changed: a port that was given up can already
+ *  belong to the Console of another window (#471). */
+export function markDisconnected(port: number, owner?: Pick<ServerEntry, "pid" | "workspacePath">): void {
   const registry = readRegistryFile();
-  const entry = registry.servers.find((s) => s.port === port);
+  const entry = registry.servers.find((s) => s.port === port
+    && (!owner || (s.pid === owner.pid && s.workspacePath === owner.workspacePath)));
   if (entry) {
     entry.status = "disconnected";
     writeRegistryFile(registry);

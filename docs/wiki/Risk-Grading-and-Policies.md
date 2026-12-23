@@ -173,10 +173,11 @@ SENTINEL_VERDICT: L3_REQUIRED
 
 ## L3 SLA Configuration
 
-```json
-{
-  "failsafe.qorelogic.l3SLA": 120
-}
+In `.failsafe/config/sentinel.yaml`, which overrides the VS Code setting `failsafe.qorelogic.l3SLA`:
+
+```yaml
+qorelogic:
+  l3SLA: 120
 ```
 
 Default: 120 seconds for first response. The L3 approval queue auto-prunes expired items on read.

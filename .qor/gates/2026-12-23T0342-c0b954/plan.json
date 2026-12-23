@@ -1,0 +1,45 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-23T0342-c0b954",
+  "plan_path": ".failsafe/governance/plans/plan-theme-601.md",
+  "phases": [
+    "theme order (#601)",
+    "setting names and the start-up message"
+  ],
+  "open_questions": [],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "hotfix",
+  "originating_remediation": "FailSafe 6.1.0 release readiness",
+  "boundaries": {
+    "limitations": [
+      "the theme fault was reproduced by running today's page module in Node with test doubles for the document and the requests, not in an installed VS Code or a browser. Four orders of events are not fixed. (1) A read is sent, a last broadcast of the old host arrives, and the new host answers the read: that answer is refused and the earlier theme stays until the page reconnects and reads again; today's code shows the new theme at once here. (2) A broadcast of the old host that arrives after an answer from the new one is applied until the next re-read, as today. (3) Within one host, `ConsoleThemeRoute` answers a change with the requested theme and the current revision, so two changes that land together can leave a page on the wrong one, as today. (4) An old browser theme can still be moved over a choice made in another tab between the read and the request that moves it, as today; that needs a check on the host. The descriptions in `package.json` still promise an effect for the settings of LD6, because this lane does not edit that file; the new test compares names, defaults and the seeded mode and model, not descriptions. `FailSafe/extension/docs/v5/QORLOGIC_SKILL_INGESTION.md` describes the retired v5 install, `pythonPath` included, and is not rewritten here"
+    ],
+    "non_goals": [
+      "closing #601; making any setting of LD6 work; changing what the seeded `sentinel.yaml` holds; the stale theme key after a restart; the reduced-motion lead in the issue (#242)"
+    ],
+    "exclusions": [
+      "package.json, workflows, versions, any new dependency; the host side (`ConsoleThemeAuthority.ts`, `ConsoleThemeRoute.ts`)"
+    ]
+  },
+  "feature_inventory_touches": [],
+  "ci_commands": [
+    "`cd FailSafe/extension && npm run compile` - compile sources and tests",
+    "`cd FailSafe/extension && npx mocha --ui tdd --exit out/test/roadmap/theme-sync.test.js` - the theme tests",
+    "`cd FailSafe/extension && node --test src/test/docs/doc-setting-names.test.cjs src/test/docs/startup-message.test.cjs` - names, defaults and the message",
+    "`npm --prefix FailSafe/extension run test:node` - repository node guard suites"
+  ],
+  "iteration": 3,
+  "plan_sha256": "756d1319a56f715ffcb22692d6b4d08ec9d4b0224e86caa23ab3ac8a62fa5ff5",
+  "supersedes_plan_sha256": "be25c34591a9cc8900c594c936b95f298dc51951f7b518a3826fd3faa3e17217",
+  "ts": "2026-12-23T03:42:07Z",
+  "source_revision": "5919629877539b14acf5df4bf947a54f6903bf45",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T03:42:07Z"
+  }
+}

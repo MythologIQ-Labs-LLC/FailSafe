@@ -1,0 +1,39 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-23T0342-9e0d91",
+  "files_touched": [
+    "FailSafe/extension/src/extension/openhands-import-command.ts",
+    "FailSafe/extension/src/integrations/agent-observe/README.md",
+    "FailSafe/extension/src/integrations/agent-observe/openhands-signing.ts",
+    "FailSafe/extension/src/integrations/sentry/README.md",
+    "FailSafe/extension/src/integrations/sentry/sentry-client.ts",
+    "FailSafe/extension/src/test/integrations/agent-observe/openhands-damaged-key-command.test.ts",
+    "FailSafe/extension/src/test/integrations/agent-observe/openhands-evidence-damage.test.ts",
+    "FailSafe/extension/src/test/integrations/sentry/sentry-cursor.test.ts",
+    "FailSafe/extension/src/test/integrations/sentry/sentry.test.ts",
+    "docs/architecture/integrations/openhands.md"
+  ],
+  "commits": [
+    "128d7ee2"
+  ],
+  "plan_sha256": "37075037cfc024649b36639f5660582be38fb0f13c4ce903e31143be42a87fe3",
+  "test_summary": {
+    "passed": 54,
+    "failed": 0,
+    "skipped": 0,
+    "command": "the test files this change adds or edits, on the combined branch, on Linux"
+  },
+  "report_path": ".failsafe/governance/evidence/issue-478-477-importers/IMPLEMENTATION.md",
+  "report_content_hash": "ed541febf7184029422b292c06a0210d21f461bcaafdd75341dac4044a546ee3",
+  "delivery_status": "implemented after the audit PASS; not sealed or merged",
+  "ts": "2026-12-23T03:42:04Z",
+  "source_revision": "5919629877539b14acf5df4bf947a54f6903bf45",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T03:42:04Z"
+  }
+}

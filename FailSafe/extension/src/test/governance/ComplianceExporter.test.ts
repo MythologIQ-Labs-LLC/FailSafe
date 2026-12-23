@@ -215,7 +215,7 @@ suite('#538 ledger integrity in the export', function () {
       assert.match(integrity(b).weakerProperties.join(' | '), /3 v1 and 2 v2/);
       assert.match(integrity(b).reason, /^PARTIAL SEAL/);
       assert.equal(integrity(b).sealScope, 'frozen-legacy');
-      assert.equal(b.schemaVersion, 2);
+      assert.equal(b.schemaVersion, 3);
     } finally { mgr.close(); env.cleanup(); }
   });
   test('C2 a fresh, anchored, bound ledger exports intact', async () => {

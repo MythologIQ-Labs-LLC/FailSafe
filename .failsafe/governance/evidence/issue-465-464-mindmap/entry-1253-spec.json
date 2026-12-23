@@ -1,0 +1,16 @@
+{
+ "number": 1253,
+ "title": "GATE TRIBUNAL - plan-mindmap-465-464 (iteration 3) PASS",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:05Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0342-1ce412`",
+  "Risk Grade": "L2",
+  "Verdict": "PASS",
+  "Target": "`.failsafe/governance/plans/plan-mindmap-465-464.md` (iteration 3, sha256 fcc65fb4a98b1ebb4d589ae5885b6242b0b936fd9f3f93d4ceb47c4482ec0952)",
+  "Report": "`.failsafe/governance/evidence/issue-465-464-mindmap/AUDIT-PLAN-iter3.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0342-1ce412/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/batch-20261223/OWNER-AUTHORIZATION.md`, sha256 ed9af384757e4bc2d40a45d2ab724dc732694f5f8a484335304c35c2da2b7a28)"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. #465 and #464 stay open: recording retention is an owner decision, and the server prompt still counts ids (B416)."
+}
