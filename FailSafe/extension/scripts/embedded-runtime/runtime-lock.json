@@ -11,6 +11,29 @@
    "win/qor-python/__main__.py": "addd01fe57c430bd0544255b292b5e7a154ee8cb8c5d613ca1d08ad48df015c8",
    "posix/qor-logic": "7f0e7228079f2d11273aa9a55535a161887ad90a0c4a43dbfdf772d81512a533",
    "posix/qor-python": "4e0f6f4f04309f856875422378dd01b933293db5f624a1e206d753d073e6a2a3"
+  },
+  "compiledInLicenses": {
+   "Apache-2.0.txt": "e72da1dac6532c1623b86e0a341a4bc43681f4ad9afcba280aa3e6bc8ba47ffe",
+   "GCC-runtime-library-exception-3.1.txt": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+   "GPL-3.0.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+   "Unicode-3.0.txt": "f5062c9a188d81dfe66b56db4182dcf9e4b17c0d9b0d311a8e20b3a1b075c443",
+   "archery.txt": "e326b5fef9084c437878cc2184ba6dfa15503f46e5359dd67246f51761ea709f",
+   "bzip2.txt": "1f38bbc7caacafd65169276d759c0d88c991b753b643ce35d0e45ea1971dd441",
+   "cpython-incorporated-software.rst": "2b734ec5975b21b29ae8b9756a00fc3dfe701abe51687cec4c98a21c51005bca",
+   "cpython-source-notices.txt": "b96a880118907c6eb24b98eeab6f54d365c0830e19b1de592ccc335b6a451afa",
+   "expat.txt": "122f2c27000472a201d337b9b31f7eb2b52d091b02857061a8880371612d9534",
+   "libedit.txt": "29cea33c32bbc9785142386377915612a2fa786482c46843383384aded2e09b1",
+   "libffi.txt": "deaf3a42effb551a5b140fa9afefed183a27f1341c6d1bf430d106a5e6931fc0",
+   "libuuid.txt": "122ee1f7e258f2c3c0e538a75c037684f420454bf3850ddc74ce750bbf5fe86b",
+   "libyaml.txt": "c40112449f254b9753045925248313e9270efa36d226b22d82d4cc6c43c57f29",
+   "memchr.txt": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f",
+   "mpdecimal.txt": "669512af7219f58be03a398766d7c9da11a3b3df9d3f05cb74c5ceca25c8da3b",
+   "ncurses.txt": "87a4c4442337b8968ef956031c406b74f9cb7149b7ba87311bdaba534816201c",
+   "rpds.txt": "e326b5fef9084c437878cc2184ba6dfa15503f46e5359dd67246f51761ea709f",
+   "rust-compiler-builtins.txt": "ab6eec6caf0fa5775e411c7a8bc6a45c4ef2956b0980b157ab74fc5cd62a928b",
+   "sqlite.txt": "38bef3d28b24f145ea293bd3b6eb4b20396982abc8303128fb493986ea5bc719",
+   "xz-liblzma.txt": "9a4062de0a2c388a98cf35a35d348b62fa97c838a71c3c28ee1a2d7d0a565b02",
+   "zlib.txt": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
   }
  },
  "pure": [
@@ -82,6 +105,114 @@
   "sha256": "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f",
   "size": 130960
  },
+ "compiledIn": {
+  "cpython": {
+   "windows": [
+    "Unicode-3.0.txt",
+    "bzip2.txt",
+    "cpython-incorporated-software.rst",
+    "cpython-source-notices.txt",
+    "mpdecimal.txt",
+    "xz-liblzma.txt",
+    "zlib.txt"
+   ],
+   "linux-gnu": [
+    "Apache-2.0.txt",
+    "Unicode-3.0.txt",
+    "bzip2.txt",
+    "cpython-incorporated-software.rst",
+    "cpython-source-notices.txt",
+    "expat.txt",
+    "libedit.txt",
+    "libffi.txt",
+    "libuuid.txt",
+    "mpdecimal.txt",
+    "ncurses.txt",
+    "sqlite.txt",
+    "xz-liblzma.txt",
+    "zlib.txt"
+   ],
+   "linux-musl": [
+    "Apache-2.0.txt",
+    "Unicode-3.0.txt",
+    "bzip2.txt",
+    "cpython-incorporated-software.rst",
+    "cpython-source-notices.txt",
+    "expat.txt",
+    "libedit.txt",
+    "libffi.txt",
+    "libuuid.txt",
+    "mpdecimal.txt",
+    "ncurses.txt",
+    "sqlite.txt",
+    "xz-liblzma.txt",
+    "zlib.txt"
+   ],
+   "darwin": [
+    "Apache-2.0.txt",
+    "Unicode-3.0.txt",
+    "bzip2.txt",
+    "cpython-incorporated-software.rst",
+    "cpython-source-notices.txt",
+    "expat.txt",
+    "libffi.txt",
+    "libuuid.txt",
+    "mpdecimal.txt",
+    "sqlite.txt",
+    "xz-liblzma.txt"
+   ]
+  },
+  "rpds-py": {
+   "windows": [
+    "Apache-2.0.txt",
+    "Unicode-3.0.txt",
+    "archery.txt",
+    "memchr.txt",
+    "rpds.txt",
+    "rust-compiler-builtins.txt"
+   ],
+   "linux-gnu": [
+    "Apache-2.0.txt",
+    "Unicode-3.0.txt",
+    "archery.txt",
+    "memchr.txt",
+    "rpds.txt",
+    "rust-compiler-builtins.txt"
+   ],
+   "linux-musl": [
+    "Apache-2.0.txt",
+    "GCC-runtime-library-exception-3.1.txt",
+    "GPL-3.0.txt",
+    "Unicode-3.0.txt",
+    "archery.txt",
+    "memchr.txt",
+    "rpds.txt",
+    "rust-compiler-builtins.txt"
+   ],
+   "darwin": [
+    "Apache-2.0.txt",
+    "Unicode-3.0.txt",
+    "archery.txt",
+    "memchr.txt",
+    "rpds.txt",
+    "rust-compiler-builtins.txt"
+   ]
+  },
+  "PyYAML": {
+   "windows": [
+    "libyaml.txt"
+   ],
+   "linux-gnu": [
+    "libyaml.txt"
+   ],
+   "linux-musl": [
+    "libyaml.txt"
+   ],
+   "darwin": [
+    "libyaml.txt"
+   ]
+  }
+ },
  "components": {
   "cpython": {
    "version": "3.11.18",
@@ -90,7 +221,7 @@
    "properties": [
     {
      "name": "failsafe:license-file",
-     "value": "LICENSE.txt (CPython and bundled-library notices)"
+     "value": "LICENSE.txt (CPython); licenses/compiled-in/ (libraries compiled in)"
     }
    ]
   },
@@ -141,7 +272,13 @@
   "rpds-py": {
    "version": "2026.9.1",
    "license": "MIT",
-   "purl": "pkg:pypi/rpds-py@2026.9.1"
+   "purl": "pkg:pypi/rpds-py@2026.9.1",
+   "properties": [
+    {
+     "name": "failsafe:also-contains",
+     "value": "Alpine targets only: rpds_py.libs/libgcc_s (GCC 12.4.0), GPL-3.0-or-later WITH GCC-exception-3.1"
+    }
+   ]
   },
   "PyYAML": {
    "version": "6.0.3",
@@ -185,7 +322,7 @@
     }
    ],
    "yamlFromSdist": false,
-   "manifestSha256": "4b5d4b8470f2a14835eedb9df9567eac57263a642d304b79fc426871304b852c",
+   "manifestSha256": "a4bfcfdd2e5f683d5a35ec935a7364794cf85dbf1985a07fb66e2f67723f3051",
    "stub": "windows-x64"
   },
   "win32-arm64": {
@@ -206,7 +343,7 @@
     }
    ],
    "yamlFromSdist": true,
-   "manifestSha256": "4d43cc2dd4571296be868bf4b7a215944ec7cd7382a2838983ec375a6b7dc6be",
+   "manifestSha256": "8ee3c7afe95375ac8baef2d50ad6183837740d9857d883999f905d3dba42f595",
    "stub": "windows-arm64"
   },
   "linux-x64": {
@@ -234,7 +371,7 @@
     }
    ],
    "yamlFromSdist": false,
-   "manifestSha256": "773bc8821633632961f08e0d62801e5ff6e814a863197f0a06a3f124b8e810ad"
+   "manifestSha256": "1dd9d0fd427db52788ffaf8683929944f3236c73b3a6599d81a8c633dbc73fac"
   },
   "linux-arm64": {
    "family": "linux-gnu",
@@ -261,7 +398,7 @@
     }
    ],
    "yamlFromSdist": false,
-   "manifestSha256": "8c1bbbf835961a3f5c2f56e8edd4925e496c578f569d1a12c457db6a5e8039b1"
+   "manifestSha256": "3c1c206300c980ecb017a4108592abfd4b3eb05c05b440be2f82abfd152ef957"
   },
   "alpine-x64": {
    "family": "linux-musl",
@@ -288,7 +425,7 @@
     }
    ],
    "yamlFromSdist": false,
-   "manifestSha256": "da7ae3b3422c11c00146e7f765ff630c5b9a42093002fda707193840ece322cb"
+   "manifestSha256": "d0f447269218ee20ac2f42811cd40148fc65f5b4bb299c058195dcb1769a08fd"
   },
   "alpine-arm64": {
    "family": "linux-musl",
@@ -315,7 +452,7 @@
     }
    ],
    "yamlFromSdist": false,
-   "manifestSha256": "5eb5b76cdc0e15486363f9ffb4100befa3e005ffcedf7303debb7790fb4d5ae1"
+   "manifestSha256": "5b0cafd1f96cc5493605cb673c9fc993692a9db13a262fcec742be3bec6b3d53"
   },
   "darwin-x64": {
    "family": "darwin",
@@ -342,7 +479,7 @@
     }
    ],
    "yamlFromSdist": false,
-   "manifestSha256": "a402a5bc34062c38e8460206da3b0fd60b4e13654599b12f80849c9d861e1e3b"
+   "manifestSha256": "c6b85c6f637fbea79079367f9caae901041e4e26a85f12ba96b41b8f94f975ae"
   },
   "darwin-arm64": {
    "family": "darwin",
@@ -369,7 +506,7 @@
     }
    ],
    "yamlFromSdist": false,
-   "manifestSha256": "68ea057e65d295b52bb9fdeaf24dd2dee28a6a40da53ba0b3e9c547e50b0f1eb"
+   "manifestSha256": "3a53a37e1f6ed27ba72ef16b8450d83afab16a916784f8d16a3621fc6c21ccee"
   }
  }
 }

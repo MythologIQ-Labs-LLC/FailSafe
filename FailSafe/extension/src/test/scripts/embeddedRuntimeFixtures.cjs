@@ -12,6 +12,7 @@ const zlib = require("node:zlib");
 const SCRIPTS = path.resolve(__dirname, "..", "..", "..", "scripts");
 const ER = path.join(SCRIPTS, "embedded-runtime");
 const { storeZip, sourceDigests } = require(path.join(ER, "launchers.cjs"));
+const zlibText = fs.readFileSync(path.join(ER, "compiled-in-licenses", "zlib.txt"));
 const QOR_FIXTURE = path.resolve(__dirname, "..", "fixtures", "qor-logic-0.176.1");
 const DISTLIB_LICENSE = "distlib-0.4.4.dist-info/licenses/LICENSE.txt";
 const sha256 = (b) => crypto.createHash("sha256").update(b).digest("hex");
@@ -75,7 +76,8 @@ function fixtureBuild({ archive, allowlist = ALLOWLIST } = {}) {
   const apacheText = Buffer.from("Apache License 2.0 fixture\n");
   const lock = {
     python: "3.11.18", qorLogic: "0.176.1",
-    checkoutInputs: { allowlist: sha256(allowlistBytes), apacheLicense: sha256(apacheText), launchers: sourceDigests() },
+    checkoutInputs: { allowlist: sha256(allowlistBytes), apacheLicense: sha256(apacheText), launchers: sourceDigests(), compiledInLicenses: { "zlib.txt": sha256(zlibText) } },
+    compiledIn: { cpython: { windows: ["zlib.txt"] } },
     pure: [{ ...pin("qor_logic-0.176.1-py3-none-any.whl"), component: "qor-logic" }],
     distlib: { ...pin("distlib.whl"), licenseMember: DISTLIB_LICENSE, stubs: { "windows-x64": { member: "distlib/t64.exe", length: stub.length, sha256: sha256(stub) } } },
     components: { cpython: { version: "3.11.18", license: "PSF-2.0" }, "qor-logic": { version: "0.176.1", license: "Apache-2.0" }, "failsafe-launchers": { version: "0.176.1", license: "Apache-2.0" } },

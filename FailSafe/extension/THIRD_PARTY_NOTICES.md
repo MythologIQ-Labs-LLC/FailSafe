@@ -2,8 +2,9 @@
 
 FailSafe is licensed under the Apache License, Version 2.0 (`LICENSE`). Platform-targeted
 FailSafe packages built with the embedded governance runtime (`runtime/`, issue #463) also
-contain the components below. Each one's own license text ships with it. The texts of libraries
-compiled into a component mostly do not yet; see "License texts not included yet".
+contain the components below. Each one's own license text ships with it. The texts of the
+libraries that a component brings along ship in `runtime/licenses/compiled-in/`; see "Libraries
+inside the components".
 `runtime/SBOM.cdx.json` lists every runtime file and the component that contributed it.
 
 ## Qor-logic 0.176.1 (MythologIQ Labs, LLC)
@@ -56,22 +57,46 @@ win32-arm64, where PyYAML publishes no wheel, the pure-Python `yaml` package and
 - License: Python Software Foundation License (PSF-2.0). It ships as
   `runtime/licenses/distlib-LICENSE.txt`.
 
-## License texts not included yet
+## Libraries inside the components
 
-These texts are to be added before a release with this runtime (#463). The list holds what has
-been found so far in the win32-x64, win32-arm64 and Linux x64 files and is not complete. The
-files for the other five targets have not been read.
+The texts below ship in `runtime/licenses/compiled-in/` of the targets named. The list was made
+from the build description of python-build-standalone, the SBOM of the rpds-py wheels, the Rust
+standard library's own list of crates, the files in the wheels, and the names found in the binaries.
 
-- Compiled into CPython on Windows: zlib, xz/liblzma, mpdecimal.
-- Compiled into CPython on Linux x64: zlib, bzip2, xz/liblzma, libffi, expat, mpdecimal, OpenSSL,
-  SQLite, libedit, ncurses, libuuid.
-- Compiled into rpds-py: the Rust standard library and other Rust libraries. The SBOM in the
-  rpds-py wheel lists only some of them.
-- Compiled into PyYAML on win32-x64 and Linux x64: libyaml.
+| Library | Inside | Targets | License | Text |
+|---|---|---|---|---|
+| bzip2 | CPython | all | bzip2-1.0.6 | `bzip2.txt` |
+| xz (liblzma) | CPython | all | 0BSD | `xz-liblzma.txt` |
+| mpdecimal | CPython | all | BSD-2-Clause | `mpdecimal.txt` |
+| zlib | CPython | Windows, Linux | Zlib | `zlib.txt` |
+| OpenSSL | CPython | Linux, macOS | Apache-2.0 | `Apache-2.0.txt` |
+| expat | CPython | Linux, macOS | MIT | `expat.txt` |
+| libffi | CPython | Linux, macOS | MIT | `libffi.txt` |
+| libuuid | CPython | Linux, macOS | BSD-3-Clause | `libuuid.txt` |
+| SQLite | CPython | Linux, macOS | public domain | `sqlite.txt` |
+| libedit | CPython | Linux | BSD-3-Clause | `libedit.txt` |
+| ncurses | CPython | Linux | X11 | `ncurses.txt` |
+| Code that CPython's own sources incorporate | CPython | all | various | `cpython-incorporated-software.rst`, `cpython-source-notices.txt` |
+| rpds, archery | rpds-py | all | MIT | `rpds.txt`, `archery.txt` |
+| pyo3, pyo3-ffi, libc, once_cell, smallvec, triomphe | rpds-py | all | Apache-2.0 | `Apache-2.0.txt` |
+| Rust standard library, with hashbrown, rustc-demangle, addr2line, gimli, object, miniz_oxide and adler2 | rpds-py | all | Apache-2.0 | `Apache-2.0.txt` |
+| Unicode data tables | CPython, rpds-py | all | Unicode-3.0 | `Unicode-3.0.txt` |
+| compiler-builtins | rpds-py | all | MIT and Apache-2.0 WITH LLVM-exception | `rust-compiler-builtins.txt` |
+| memchr | rpds-py | all | MIT | `memchr.txt` |
+| libgcc_s of GCC 12.4.0 | rpds-py | Alpine | GPL-3.0-or-later WITH GCC-exception-3.1 | `GPL-3.0.txt`, `GCC-runtime-library-exception-3.1.txt` |
+| libyaml | PyYAML | all but win32-arm64 | MIT | `libyaml.txt` |
 
-The property `failsafe:license-file` in `runtime/SBOM.cdx.json` says that the CPython license
-file includes the notices of the bundled libraries. That is wrong, except for bzip2 on Windows,
-and not corrected yet.
+"Linux" means the four Linux targets, Alpine included. macOS uses the system's own zlib, libedit
+and ncurses. Where a Rust library offers MIT or Apache-2.0, it is used here under Apache-2.0. Not
+every Rust library named is in every binary.
+
+All of these are compiled into another file, except libgcc_s. The rpds-py wheels for Alpine carry
+it as a file of its own, `rpds_py.libs/libgcc_s-*.so.1`, which names GCC 12.4.0 as its compiler.
+The source of that version is at https://gcc.gnu.org, release tag `releases/gcc-12.4.0`.
+
+Small routines that a C compiler adds to a program are not listed. A library that leaves no name in
+a binary, and is in none of the sources above, can be missing from this list. The C sources of
+CPython were searched for notices of others; the sources of the other libraries were not.
 
 ## Qortara Logic
 
