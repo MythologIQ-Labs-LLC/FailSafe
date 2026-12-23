@@ -1,0 +1,15 @@
+{
+  "number": 1211,
+  "title": "IMPLEMENT (merge of main a5cbf1a9) - plan-759-commit-hook-original-checks (iteration 4); not sealed",
+  "fields": {
+    "Timestamp": "2026-12-22T23:39:57Z",
+    "Phase": "IMPLEMENT",
+    "Author": "Specialist",
+    "Session": "`2026-12-22T1950-9541a3`",
+    "Risk Grade": "L2",
+    "Target": "`.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (iteration 4, sha256 f820b871268daae75777ee40b60c01b59789c2e6c1e6a6675082173e79f9c13c), audited PASS #1208 (written as #1202); source now e7a13a00",
+    "Report": "`.failsafe/governance/evidence/issue-759/LEDGER-RECHAIN.md` (Content Hash = SHA256)",
+    "Gate": "none new; `.qor/gates/2026-12-22T1950-9541a3/audit.json` and `implement.json` keep naming source 6f21aa4f"
+  },
+  "body": "Merge of main a5cbf1a9 (#755) into the lane of PR #759 with git merge --no-ff; 5cc9e732 stays an ancestor. Main's META_LEDGER through #1199 is kept byte for byte and this lane's #1194-#1204 are re-chained as #1200-#1210 (+6); older text keeps the numbers of its time, mapped in the report. Conflicts were five records; no FailSafe or .github path conflicted and the audited source is unchanged, so PASS #1208 still applies. On the merged tree: tsc clean, 84 of 84 CommitGuard tests, 117 of 117 script tests, verify-ledger post-anchor clean. All hosted checks passed on 5cc9e732 before the merge. Linux only. No person reviewed this. Not sealed; the merge into main waits for the hosted checks on this head."
+}

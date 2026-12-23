@@ -1,0 +1,14 @@
+{
+ "number": 1196,
+ "title": "PLAN - plan-759-commit-hook-original-checks (iteration 2, answers VETO #1195)",
+ "fields": {
+  "Timestamp": "2026-12-22T20:11:48Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-22T1950-9541a3`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (iteration 2, sha256 e9c3ef524a13349c3bd592ac2b485f9771cdab7fa9c3f90f3e55370eaf98e831; supersedes iteration 1 3aedac3a)",
+  "Gate": "`.qor/gates/2026-12-22T1950-9541a3/plan-iter2.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "PLAN iteration 2 for PR #759, candidate 3d9e8deb. As in iteration 1, the code was written before the plan was audited. Saved hooks now keep their names (pre-commit.failsafe-original, then .1, .2, newest last), and a FailSafe hook that is called again within the same commit skips its own check and runs the next older saved hook, so the chain only goes down and always ends (F1, F2). The repair finds a released script under any name in the hooks folder. Removal keeps an edited FailSafe hook (F3). A failed rename puts the original back (N4). New file savedHooks.ts; hook detection removed because it only decided whether to look at the hook in place. New tests in CommitGuard.wrappedHook.test.ts (F4). Wiki sentence corrected (F5). 63 CommitGuard tests pass; 15 of them fail against f12e3f94. Lint 0 errors, runner coverage PASS, integration-contracts 91 pass, Section 4 within limits for all new code. Tests ran on Linux only. Plan lints rc 0. No human reviewed this plan. Next: independent /qor-audit of iteration 2, whose gate needs an owner human_oversight decision. Not sealed or merged."
+}

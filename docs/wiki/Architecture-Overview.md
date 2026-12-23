@@ -141,7 +141,7 @@ Cryptographic operations including Ed25519 signing, SHA-256 hashing, and HMAC. K
 
 ### EnforcementEngine (`src/governance/EnforcementEngine.ts`)
 
-The save-time governance gate. Evaluates file saves against policies, risk grades, and governance mode to allow, warn, or block changes.
+Evaluates file saves against policies, risk grades, and governance mode, and reports the outcome. Editor saves are observed, not prevented by FailSafe.
 
 ## Physical Isolation Model
 

@@ -1,0 +1,14 @@
+{
+ "number": 1194,
+ "title": "PLAN (RETROSPECTIVE) - plan-759-commit-hook-original-checks (iteration 1)",
+ "fields": {
+  "Timestamp": "2026-12-22T19:50:43Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-22T1950-9541a3`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (iteration 1, sha256 3aedac3ad40cb57d7e5e6d65e3b770bacfc4ae129b0de668b7bdb4d428b27ccb)",
+  "Gate": "`.qor/gates/2026-12-22T1950-9541a3/plan-iter1.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "RETROSPECTIVE PLAN for PR #759, branch fix/commit-hook-original-checks, change_class hotfix, doc_tier standard. The change and its tests were written, and the first three commits pushed, before this plan and before any /qor-audit, which breaks the AGENTS.md rule 'Never implement without a PASS verdict from /qor-audit'. An automated review of PR #759 raised it, and the owner then chose 'Audit each first' (2026-12-22), so the PR waits for this cycle; that choice is not a human_oversight decision for any gate. Precedent for a plan written after the change and audited before the merge: Entry #597. Defect: the released commit hook ends with exit 0 before the line that runs the repository's own pre-commit hook whenever the token file is missing or curl fails, which includes the 401 that every restart of VS Code causes. Change: the hook either exits 1 because FailSafe blocks or ends by running the original hook; unedited installed hooks from v4.3.0 to v6.0.13 are repaired on activation; install and remove never overwrite a hook FailSafe did not write. Candidate f12e3f94 on main ad117c35. Tests ran on Linux only. plan_iteration_status_lint, plan_test_lint, plan_enumeration_lint, plan_grep_lint (3 citations truth-checked), plan_text_consistency_lint, plan_feature_tdd_lint, plan_signature_widening_caller_lint and plan_data_round_trip_lint: rc 0. No human reviewed this plan. Next: independent /qor-audit, whose gate needs an owner human_oversight decision. Not audited, sealed or merged."
+}

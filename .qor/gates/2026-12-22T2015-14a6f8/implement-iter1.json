@@ -1,0 +1,41 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-22T2015-14a6f8",
+  "ts": "2026-12-22T22:30:07Z",
+  "files_touched": [
+    "CHANGELOG.md",
+    "FailSafe/extension/CHANGELOG.md",
+    "FailSafe/extension/src/integrations/bicameral/parsers.ts",
+    "FailSafe/extension/src/integrations/mcp/McpClientHost.ts",
+    "FailSafe/extension/src/integrations/mcp/mcpClient.ts",
+    "FailSafe/extension/src/test/integrations/bicameral/parsers.malformedLists.test.ts",
+    "FailSafe/extension/src/test/integrations/mcp/McpClientHost.sdkStdio.test.ts",
+    "FailSafe/extension/src/test/integrations/mcp/admission-mcp-server.ts",
+    "docs/FEATURE_INDEX.md"
+  ],
+  "commits": [
+    "0b388156",
+    "11465fa4",
+    "9fe58f14"
+  ],
+  "test_summary": {
+    "passed": 58,
+    "failed": 0,
+    "skipped": 0,
+    "command": "npx mocha --ui tdd --exit (the four suites in the plan) (FailSafe/extension)"
+  },
+  "source_revision": "49390c2502dae36fb6973a88938758a2e7e41381",
+  "audited_source_revision": "0b388156736ba17a43d2b9c7a78c196f12531bc4",
+  "plan_sha256": "da735e2e84d4491950f768b0c06863ed3fd79c1bc2200da5ce1693cce8996776",
+  "report_path": ".failsafe/governance/evidence/mcp-server-schemas/IMPLEMENTATION.md",
+  "report_content_hash": "77ef0326dc7f4dbeea5dd67eca46457d0eff147e2f4939949fbce8e1c122259a",
+  "delivery_status": "implemented before the audit; not sealed or merged",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-22T22:30:07Z"
+  }
+}

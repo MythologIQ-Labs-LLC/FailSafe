@@ -1,0 +1,31 @@
+{
+  "phase": "audit",
+  "session_id": "2026-12-22T1950-9541a3",
+  "ts": "2026-12-22T22:27:26Z",
+  "target": ".failsafe/governance/plans/plan-759-commit-hook-original-checks.md",
+  "verdict": "PASS",
+  "report_path": ".agent/staging/AUDIT_REPORT.md",
+  "risk_grade": "L2",
+  "findings_categories": [],
+  "target_content_hash": "f820b871268daae75777ee40b60c01b59789c2e6c1e6a6675082173e79f9c13c",
+  "reviews_remediate_gate": ".qor/gates/2026-12-22T1950-9541a3/remediate.json",
+  "evidence_report": {
+    "path": ".failsafe/governance/evidence/issue-759/AUDIT-PLAN-iter4.md",
+    "sha256": "0ca3c950d1397cbcd18ddc219007d60b309cfecdff260e745724f16128ee234b"
+  },
+  "human_oversight_authorization": {
+    "path": ".failsafe/governance/evidence/issue-759/OWNER-AUTHORIZATION-AI-AUDITS.md",
+    "sha256": "369952967e7cd0207b83e515ae1a153939048d7073b76b105e27c114e68e36cf"
+  },
+  "auditor": "fresh-context independent AI Judge",
+  "human_oversight_note": "the value is the repository owner's decision, recorded word for word in the authorization file; the verdict is the independent AI Judge's; the PASS authorizes nothing beyond this gate and the value sets aside no finding, VETO, test or evidence",
+  "source_revision": "6a6e3f6156d71d3f97d62984410a01fe10f88685",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "override",
+    "ts": "2026-12-22T22:27:26Z"
+  }
+}
