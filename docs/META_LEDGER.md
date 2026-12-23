@@ -43242,3 +43242,100 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for 85bc8406: the Windows runtimes carry the licence texts of PyYAML and distlib, and the build refuses a component without one (#463). The ten test files that use the runtime fixtures pass 76 tests on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head.
 
 ---
+
+### Entry #1292: GATE TRIBUNAL - plan-compiled-in-licences-463 (iteration 1) VETO
+
+**Timestamp**: 2026-12-23T19:49:22Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T1949-a0e9d3`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-compiled-in-licences-463.md` (iteration 1, sha256 dc6ede9f2a52358b2f70cc25f7941b005347d2771565136b8fe85d6b0d87e9ae; copy at `.failsafe/governance/evidence/compiled-in-licences-463/PLAN-iter1.md`)
+**Report**: `.failsafe/governance/evidence/compiled-in-licences-463/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `c46dd257eaa3e0c96518cc3578541547d30a0ee03b69ce6ec9db115006f6c86a`
+**Previous Hash**: `7afca377e9c107ba6a710084abeb6da88b761df280c320e39261335f1f8261bd`
+**Chain Hash (Merkle seal)**: `4fefe2f397fe262e93c125dec3140d98ad664b292f8bc53c1f76b2fdb89662ae`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: the list of libraries left out GCC libgcc_s, a GPL file of its own in the Alpine rpds-py wheels, and the Unicode tables in the Rust core library, and the change removed the sentence that called the list incomplete; loader, lock and builds were accepted. Nothing had been implemented. Shadow Genome Failure Entry #452.
+
+---
+
+### Entry #1293: GATE TRIBUNAL - plan-compiled-in-licences-463 (iteration 2) VETO
+
+**Timestamp**: 2026-12-23T19:49:22Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T1949-a0e9d3`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-compiled-in-licences-463.md` (iteration 2, sha256 2fddc7362d967d87294bf7123b5489adcc5ab8f294476666a0577237a30b9e20; copy at `.failsafe/governance/evidence/compiled-in-licences-463/PLAN-iter2.md`)
+**Report**: `.failsafe/governance/evidence/compiled-in-licences-463/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `e5e8815fd60f5d955cafbb2e952d8be8da7d8353dc4e9943ea1b6401fe618ccb`
+**Previous Hash**: `4fefe2f397fe262e93c125dec3140d98ad664b292f8bc53c1f76b2fdb89662ae`
+**Chain Hash (Merkle seal)**: `69ec28a95c9eff23df667b2226b0c392b3cb0cdbe054ff3a55e7bb7763f5e569`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: the notices of CPython named one document for all code of others in its sources, and that document leaves out tiny_sha3 and three smaller notices; loader, lock and builds were accepted again. Nothing had been implemented. Shadow Genome Failure Entry #453.
+
+---
+
+### Entry #1294: PLAN - plan-compiled-in-licences-463 (iteration 3)
+
+**Timestamp**: 2026-12-23T19:49:23Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-23T1949-a0e9d3`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-compiled-in-licences-463.md` (iteration 3, sha256 b97a373dc93d9d40291c4ce90be15329d192c8d3c4f599a1c7e7a80d51bdb721; supersedes iteration 2, sha256 2fddc7362d967d87294bf7123b5489adcc5ab8f294476666a0577237a30b9e20)
+**Gate**: `.qor/gates/2026-12-23T1949-a0e9d3/plan-iter1.json` (the first plan gate of this session, for iteration 3; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `b97a373dc93d9d40291c4ce90be15329d192c8d3c4f599a1c7e7a80d51bdb721`
+**Previous Hash**: `69ec28a95c9eff23df667b2226b0c392b3cb0cdbe054ff3a55e7bb7763f5e569`
+**Chain Hash (Merkle seal)**: `3249cc68b91de47d259e3328f4795bd4309c50ae1dcefd1be5f7e54be20a1f69`
+
+**Decision**: Plan: every library found inside the runtime ships its licence text (#463). Written, and audited in iterations 1 to 3, before the change was committed. The entries of this loop were written together after its last audit. No person reviewed this plan.
+
+---
+
+### Entry #1295: GATE TRIBUNAL - plan-compiled-in-licences-463 (iteration 3) PASS
+
+**Timestamp**: 2026-12-23T19:49:23Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T1949-a0e9d3`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-compiled-in-licences-463.md` (iteration 3, sha256 b97a373dc93d9d40291c4ce90be15329d192c8d3c4f599a1c7e7a80d51bdb721)
+**Report**: `.failsafe/governance/evidence/compiled-in-licences-463/AUDIT-PLAN-iter3.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T1949-a0e9d3/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/compiled-in-licences-463/OWNER-AUTHORIZATION.md`, sha256 cca33661cfca648ec29634f00464db4f60f26fda81d11be116d7d703a2523620)
+
+**Content Hash**: `853fd39a2414f0849cae96ccf3ae7fe0162de738c4dfdc9efde6f8b3ecf7694e`
+**Previous Hash**: `3249cc68b91de47d259e3328f4795bd4309c50ae1dcefd1be5f7e54be20a1f69`
+**Chain Hash (Merkle seal)**: `e23186af4469082e71b87153cf25f6d9b6a58ea79a10eb254f8837bf5348af0a`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. A GPL file (libgcc_s) ships on Alpine; whether the public source is enough for its licence is the decision of the owner before a release. The sources of OpenSSL, SQLite and the other libraries were not searched for borrowed code. The new runtimes have not been probed.
+
+---
+
+### Entry #1296: IMPLEMENT - plan-compiled-in-licences-463 (iteration 3); not sealed
+
+**Timestamp**: 2026-12-23T19:49:23Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-23T1949-a0e9d3`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-compiled-in-licences-463.md` (iteration 3, sha256 b97a373dc93d9d40291c4ce90be15329d192c8d3c4f599a1c7e7a80d51bdb721), audited PASS #1295
+**Report**: `.failsafe/governance/evidence/compiled-in-licences-463/IMPLEMENTATION.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T1949-a0e9d3/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)
+
+**Content Hash**: `833b88d77eaf76bca9cea8ac260e336961c7a1690ae2a3393f4a3639248dcf88`
+**Previous Hash**: `e23186af4469082e71b87153cf25f6d9b6a58ea79a10eb254f8837bf5348af0a`
+**Chain Hash (Merkle seal)**: `6c12a6bee8a8917c2755292327f06c0170976d9af1985e138acc496b76f629ac`
+
+**Decision**: IMPLEMENT record for bad94e77: every library found inside the runtime ships its licence text (#463). The test files that use the runtime fixtures pass 84 tests on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head.
+
+---

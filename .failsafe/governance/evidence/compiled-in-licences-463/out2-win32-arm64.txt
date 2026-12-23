@@ -1,0 +1,12 @@
+win32-arm64: today 4d43cc2dd4571296be868bf4b7a215944ec7cd7382a2838983ec375a6b7dc6be = pin; candidate c57e59bc1945e7a2a90898fc868b9e470b1731ca6e35e05e48d378471d9c86bc new
+  changed SBOM.cdx.json c74795635e174c31de85386aecef2f923f3a8f280bd58478042e52b1e7fdbec5
+  added licenses/compiled-in/Apache-2.0.txt e72da1dac6532c1623b86e0a341a4bc43681f4ad9afcba280aa3e6bc8ba47ffe
+  added licenses/compiled-in/archery.txt e326b5fef9084c437878cc2184ba6dfa15503f46e5359dd67246f51761ea709f
+  added licenses/compiled-in/bzip2.txt 1f38bbc7caacafd65169276d759c0d88c991b753b643ce35d0e45ea1971dd441
+  added licenses/compiled-in/cpython-incorporated-software.rst 2b734ec5975b21b29ae8b9756a00fc3dfe701abe51687cec4c98a21c51005bca
+  added licenses/compiled-in/memchr.txt 0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f
+  added licenses/compiled-in/mpdecimal.txt 669512af7219f58be03a398766d7c9da11a3b3df9d3f05cb74c5ceca25c8da3b
+  added licenses/compiled-in/rpds.txt e326b5fef9084c437878cc2184ba6dfa15503f46e5359dd67246f51761ea709f
+  added licenses/compiled-in/rust-compiler-builtins.txt ab6eec6caf0fa5775e411c7a8bc6a45c4ef2956b0980b157ab74fc5cd62a928b
+  added licenses/compiled-in/xz-liblzma.txt 9a4062de0a2c388a98cf35a35d348b62fa97c838a71c3c28ee1a2d7d0a565b02
+  added licenses/compiled-in/zlib.txt e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2

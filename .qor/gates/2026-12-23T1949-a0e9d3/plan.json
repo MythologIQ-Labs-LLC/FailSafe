@@ -1,0 +1,42 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-23T1949-a0e9d3",
+  "plan_path": ".failsafe/governance/plans/plan-compiled-in-licences-463.md",
+  "phases": [
+    "texts, loader and notices"
+  ],
+  "open_questions": [],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "hotfix",
+  "originating_remediation": "FailSafe 6.1.0 release readiness",
+  "boundaries": {
+    "limitations": [
+      "all eight runtimes built and compared on Linux with Node 22; not run: any Windows or macOS program, the 13 probe steps, a VSIX build, an installed host; no lawyer has read the texts or the list"
+    ],
+    "non_goals": [
+      "signing; the release block of the runtime; 6.1.0; a scanner that finds new libraries in a binary"
+    ],
+    "exclusions": [
+      "no workflow, `package.json`, dependency, pinned archive or wheel, or launcher is changed"
+    ]
+  },
+  "feature_inventory_touches": [],
+  "ci_commands": [
+    "node --test src/test/scripts/embeddedRuntimeCompiledIn.test.cjs",
+    "node --test src/test/scripts/embeddedRuntimeBuild.test.cjs"
+  ],
+  "iteration": 3,
+  "plan_sha256": "b97a373dc93d9d40291c4ce90be15329d192c8d3c4f599a1c7e7a80d51bdb721",
+  "supersedes_plan_sha256": "2fddc7362d967d87294bf7123b5489adcc5ab8f294476666a0577237a30b9e20",
+  "ts": "2026-12-23T19:49:21Z",
+  "source_revision": "bad94e77dce98fe3628709ac7f838fd8f448f53c",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T19:49:21Z"
+  }
+}
