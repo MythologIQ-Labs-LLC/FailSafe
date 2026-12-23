@@ -74,6 +74,15 @@ Prerequisite:
 }
 ```
 
+A model answer, from the server's model or the browser's, is checked before the graph changes (#464):
+
+- **Refused as a whole**: no list of nodes, a node that is not an object, or a node with neither a label nor an id. The server asks once more and then queues the transcript; the browser uses keyword extraction.
+- **Repaired**: numbers as ids become text. A node without a type is a `Feature`, one without a label shows its id, one without an id gets `id-of-<label>`. A repeated node is kept once, as it came first; that includes two nodes without an id that have the same label. A different idea under an id already used in the answer also gets `id-of-<label>`; the first idea keeps the id and all edges that name it. Missing `edges` count as none, and an edge is left out unless the answer gave both of its ids to a node.
+- **Ids that start with `id-`** are made here. A model's own `id-1` becomes `id-id-1`, in nodes and edges alike, so it never meets a made id.
+- **`confidence`** is a number from 0 to 100, also when written as text. Anything else becomes `-1`, which the map shows as not rated, in the color of the type.
+- **`source` and ids that start with `cb-`** belong to nodes seeded from the repository. A model's `source` is dropped, its `cb-1` becomes `id-cb-1`, and `POST /api/v1/brainstorm/node` answers 400 to such an id.
+- **Known ids**: the map takes a known id for a known idea. The browser prompts therefore ask for ids made of words; the server prompt still asks for `n1`, `n2` (see `docs/BACKLOG.md`).
+
 ## 6. Forward Scope (Planned)
 
 - optional raw-audio ingestion endpoint (`POST /api/v1/brainstorm/voice`) for server-side STT

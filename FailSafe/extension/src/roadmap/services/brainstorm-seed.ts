@@ -24,6 +24,11 @@ const TYPE_MAP: Record<string, string> = {
 
 const SEED_PREFIX = "cb-";
 
+/** Ids of seeded nodes. The map merges by id, so another node with one would hide the seeded node. */
+export function isReservedNodeId(id: string): boolean {
+  return id.startsWith(SEED_PREFIX);
+}
+
 /**
  * Project a governance/genome graph into a Brainstorm seed graph. Every node is
  * prefixed (`cb-<id>`) + tagged `source:"codebase"`; edges are re-pointed to the
