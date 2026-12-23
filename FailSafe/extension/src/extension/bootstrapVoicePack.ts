@@ -10,7 +10,7 @@
 // Substrate code stays in the extension; only the binaries live in the pack.
 
 import * as vscode from "vscode";
-import { probeVoicePackState } from "../voice-pack";
+import { probeVoicePackState, type VoicePackProbeResult } from "../voice-pack";
 
 interface ConsoleServerSurface {
   setVoicePackPath(p: string | null): void;
@@ -37,15 +37,17 @@ export async function wireVoicePack(
 /**
  * Public helper used by install/uninstall command handlers to refresh the
  * ConsoleServer's voicePackPath state after operator action. Keeps the
- * voice-pack-detector probe call sites consistent.
+ * voice-pack-detector probe call sites consistent. A caller that has just
+ * probed (the status route) passes its result, so the pack is hashed once.
  */
 export async function reprobeAndSet(
   consoleServer: ConsoleServerSurface,
   globalStoragePath: string,
   requiredMinVersion: string,
+  known?: VoicePackProbeResult,
 ): Promise<void> {
   try {
-    const probe = await probeVoicePackState(globalStoragePath, requiredMinVersion);
+    const probe = known ?? await probeVoicePackState(globalStoragePath, requiredMinVersion);
     // Only set the path when fully installed. stale / corrupt / absent all
     // resolve to null so the /vendor route falls through to the default
     // uiDir mount; UI surfaces the appropriate affordance via the status

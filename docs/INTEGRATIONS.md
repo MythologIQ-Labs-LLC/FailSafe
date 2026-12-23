@@ -129,7 +129,7 @@ Two operator-explicit paths:
 1. **Command palette** — run `FailSafe: Install Voice Pack` (`failsafe.installVoicePack`). Companion `FailSafe: Uninstall Voice Pack` (`failsafe.uninstallVoicePack`).
 2. **Settings tab → Voice Pack card** — Install / Update / Uninstall buttons; live progress per phase (download → verify → extract → manifest-verify); explicit Dismiss + Retry on error.
 
-The pack lives at `context.globalStorageUri.fsPath/voice-pack/` (OS-correct VS Code per-user storage). When installed, the ConsoleServer mounts `/vendor` from that directory at first route registration; existing voice substrate code reaches `../vendor/piper/piper.min.js` and `../vendor/whisper/transformers.min.js` without source-edits.
+The pack lives at `context.globalStorageUri.fsPath/voice-pack/` (OS-correct VS Code per-user storage). The Console serves `/vendor` from that directory when the last check found a verified pack. The check runs at activation, after every install and uninstall in that window (failed ones included) and whenever the status is read, and takes effect without a restart (B418). A file changed between two checks is served as it is. A Console page that is already open may have to be reloaded before it loads an engine it could not load before. Existing voice substrate code reaches `../vendor/piper/piper.min.js` and `../vendor/whisper/transformers.min.js` without source-edits.
 
 ### Graceful degradation
 

@@ -214,40 +214,18 @@ suite('ConsoleRouteRegistrar (Phase 60 §0)', () => {
     }
   });
 
-  // FX494 — voice-pack /vendor static mount (Phase 2 of voice-substrate-extraction)
-  test('setupAllRoutes — voice-pack /vendor mount registered when getVoicePackPath returns existing dir', () => {
-    const fs = require('fs');
-    const os = require('os');
-    const path = require('path');
-    const tmpPackDir = fs.mkdtempSync(path.join(os.tmpdir(), 'failsafe-voice-pack-mount-test-'));
-    try {
+  // FX494 / B418: the path is read on each request, so the mount is always there and comes before the
+  // default static files. What it serves, and when, is tested over HTTP in VoicePackServing.test.ts.
+  test('setupAllRoutes — /vendor is mounted before the default static files, whatever the pack path is then', () => {
+    for (const packPath of [null, '/tmp/__failsafe_voice_pack_does_not_exist__']) {
       const { app, uses } = makeFakeApp() as any;
       const host = makeHost(app, makeFakeHub());
-      (host as any).getVoicePackPath = () => tmpPackDir;
+      (host as any).getVoicePackPath = () => packPath;
       new ConsoleRouteRegistrar(host).setupAllRoutes();
-      const vendorMount = uses.find((u: any) => u.path === '/vendor');
-      assert.ok(vendorMount, 'expected /vendor mount when voice-pack path exists');
-    } finally {
-      fs.rmSync(tmpPackDir, { recursive: true, force: true });
+      const vendor = uses.findIndex((u: any) => u.path === '/vendor');
+      assert.ok(vendor >= 0, `no /vendor mount with ${packPath}`);
+      assert.equal(uses[vendor + 1].path, null, 'the default static files are the next mount, so the pack wins');
     }
-  });
-
-  test('setupAllRoutes — no /vendor mount when getVoicePackPath returns null', () => {
-    const { app, uses } = makeFakeApp() as any;
-    const host = makeHost(app, makeFakeHub());
-    // Default makeHost: getVoicePackPath: () => null
-    new ConsoleRouteRegistrar(host).setupAllRoutes();
-    const vendorMount = uses.find((u: any) => u.path === '/vendor');
-    assert.strictEqual(vendorMount, undefined, 'no /vendor mount when path is null');
-  });
-
-  test('setupAllRoutes — no /vendor mount when getVoicePackPath returns a non-existent dir', () => {
-    const { app, uses } = makeFakeApp() as any;
-    const host = makeHost(app, makeFakeHub());
-    (host as any).getVoicePackPath = () => '/tmp/__failsafe_voice_pack_does_not_exist__';
-    new ConsoleRouteRegistrar(host).setupAllRoutes();
-    const vendorMount = uses.find((u: any) => u.path === '/vendor');
-    assert.strictEqual(vendorMount, undefined, 'no /vendor mount when path does not exist');
   });
 
   // #514 (FX960): the operator confirmer reaches both route dep bags lazily

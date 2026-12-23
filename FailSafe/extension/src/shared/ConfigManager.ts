@@ -62,6 +62,8 @@ export class ConfigManager implements IConfigProvider {
                 localModel: sentinelYaml?.sentinel?.localModel ?? config.get<string>('sentinel.localModel', 'phi3:mini'),
                 ollamaEndpoint: endpoint.value,
                 ollamaEndpointSource: endpoint.source,
+                // B419: the first real boolean counts, so `no` or "false" in the file cannot switch storing on over a user's `false`.
+                ragEnabled: [sentinelYaml?.sentinel?.ragEnabled, config.get<boolean>('sentinel.ragEnabled')].find((v) => typeof v === 'boolean') ?? true,
             },
             evaluation: sentinelYaml?.evaluation,
             qorelogic: {
@@ -151,8 +153,6 @@ export class ConfigManager implements IConfigProvider {
         }
         return path.join(this.workspaceRoot, config.feedback.outputDir);
     }
-
-
 
     /**
      * Ensure the .failsafe directory structure exists and populate default configs
