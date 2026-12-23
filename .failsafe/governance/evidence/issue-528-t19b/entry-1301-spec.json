@@ -1,0 +1,15 @@
+{
+ "number": 1301,
+ "title": "IMPLEMENT - plan-528-t19b-dangling-symlink (iteration 2); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-23T23:33:21Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-23T2214-6ed85b`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-528-t19b-dangling-symlink.md` (iteration 2, sha256 2ac6e3e5961dbac9713e453bd8876dadfdd579c4c0152179b4bc8d5bb1aa0787), audited PASS #1300",
+  "Report": "`.failsafe/governance/evidence/issue-528-t19b/IMPLEMENTATION.md` (Content Hash = SHA256, line endings normalized to LF)",
+  "Gate": "`.qor/gates/2026-12-23T2214-6ed85b/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)"
+ },
+ "body": "IMPLEMENT record for c2fae477 (red tests), 796c8ad5 (fix) and a47339ea (FEATURE_INDEX FX972 and CHANGELOG): on Windows, writeFresh now refuses a backup name at which any entry exists before the exclusive create, so a planted dangling symlink or directory junction no longer gets its target created (#528, RiskStore T19 (b)). Red at the baseline on this Windows host exactly as D4 declares: U1, U3, U4, U7 and T19 (b) fail, U2, U5, U6 pass. After the fix U1 to U7 pass (7) and RiskStore.test.js passes (35, T19 (a) to (d)). test:node 1667 pass, 0 fail, 12 skipped; npm test 6596 passing, 0 failing, 33 pending, plus 21 passing in the architecture-index configuration. riskDocument.ts is 250 lines. No version change. No person reviewed this. Not sealed, pushed or merged."
+}

@@ -43419,3 +43419,22 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Independent fresh-context GATE TRIBUNAL by an AI Judge that wrote none of the plan, probes or prior audit; human_oversight override means no human reviewed this gate, and it overrides no technical finding, test, evidence requirement, release control or merge authorization. All three grounds of VETO #1298 are resolved. The Judge's own prototype of U1 to U7 on this Windows host matches D4 exactly: at 0debfad1 U1, U3, U4 and U7 fail and U2, U5 and U6 pass; with the one-line lstat check all seven pass, and U5 is shown to plant the link after the new lstat and before the open. T19 (b) fails at the baseline (34 passing, 1 failing) and the whole RiskStore suite passes with the fix (35 passing). All 30 citations hold at 0debfad1; riskDocument.ts goes from 249 to 250 lines, at the Razor limit. Nothing was implemented. Next: /qor-implement.
 
 ---
+
+### Entry #1301: IMPLEMENT - plan-528-t19b-dangling-symlink (iteration 2); not sealed
+
+**Timestamp**: 2026-12-23T23:33:21Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-23T2214-6ed85b`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-528-t19b-dangling-symlink.md` (iteration 2, sha256 2ac6e3e5961dbac9713e453bd8876dadfdd579c4c0152179b4bc8d5bb1aa0787), audited PASS #1300
+**Report**: `.failsafe/governance/evidence/issue-528-t19b/IMPLEMENTATION.md` (Content Hash = SHA256, line endings normalized to LF)
+**Gate**: `.qor/gates/2026-12-23T2214-6ed85b/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)
+
+**Content Hash**: `dd6631abd43735c4405f3c8ec46406d126a11a90ec4edf3465b888991e584a7a`
+**Previous Hash**: `3b4600328876a0580155235b1fe1852b171e2d75331ad3d675f0a98deac7768f`
+**Chain Hash (Merkle seal)**: `931c5b8077c0d3d935e6475a7670c7e6502bdeb4ad95cb006a60f8dddc68d95f`
+
+**Decision**: IMPLEMENT record for c2fae477 (red tests), 796c8ad5 (fix) and a47339ea (FEATURE_INDEX FX972 and CHANGELOG): on Windows, writeFresh now refuses a backup name at which any entry exists before the exclusive create, so a planted dangling symlink or directory junction no longer gets its target created (#528, RiskStore T19 (b)). Red at the baseline on this Windows host exactly as D4 declares: U1, U3, U4, U7 and T19 (b) fail, U2, U5, U6 pass. After the fix U1 to U7 pass (7) and RiskStore.test.js passes (35, T19 (a) to (d)). test:node 1667 pass, 0 fail, 12 skipped; npm test 6596 passing, 0 failing, 33 pending, plus 21 passing in the architecture-index configuration. riskDocument.ts is 250 lines. No version change. No person reviewed this. Not sealed, pushed or merged.
+
+---
