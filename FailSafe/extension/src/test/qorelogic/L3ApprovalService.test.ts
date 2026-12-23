@@ -39,7 +39,7 @@ function makeStubs(opts: { l3SLA?: number; queue?: any[]; ledgerThrows?: boolean
 }
 
 const REQ = {
-  agentDid: 'did:t:agent-1',
+  agentDid: 'did:myth:scrivener:a1', // a persona: only such an actor has a trust score
   agentTrust: 0.8,
   filePath: 'src/foo.ts',
   riskGrade: 'L3' as const,

@@ -30,6 +30,7 @@ export const CHECKPOINT_TYPE_REGISTRY = new Set<string>([
   "snapshot.created", "phase.entered", "phase.exited",
   "skill.recommended", "skill.invoked", "policy.checked",
   "override.requested", "override.approved",
+  "override.rejected", "override.expired", "override.undecided",
   "attempt.committed", "attempt.rolled_back", "export.generated",
   "monitoring.resumed", "monitoring.stopped", "event.stream", "governance.revert",
 ]);

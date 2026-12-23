@@ -9,6 +9,9 @@ export function eventId(entry) {
 }
 
 export function eventKey(entry) {
+  const { type, decision } = entry?.payload || {};
+  // The entries of an L3 request and of its decision carry the same id: both must show.
+  if (/^governance\.l3/.test(type) && eventId(entry)) return [type, decision, eventId(entry)].join('|');
   return eventId(entry) || [entry?.type, eventTimestamp(entry), entry?.summary].filter(Boolean).join('|');
 }
 
@@ -16,8 +19,8 @@ export function recordLevel(entry) {
   const value = String(
     entry?.payload?.decision || entry?.payload?.verdict || entry?.payload?.policyVerdict || '',
   ).toUpperCase();
-  if (['BLOCK', 'ESCALATE', 'QUARANTINE', 'VETO', 'FAIL'].includes(value)) return 'violation';
-  if (value === 'WARN' || value === 'WARNING') return 'warn';
+  if (['BLOCK', 'ESCALATE', 'QUARANTINE', 'VETO', 'FAIL', 'REJECTED'].includes(value)) return 'violation';
+  if (['WARN', 'WARNING', 'EXPIRED'].includes(value)) return 'warn';
   return 'pass';
 }
 

@@ -3,6 +3,7 @@ import { rateLimit } from "express-rate-limit";
 import type { L3ApprovalRequest } from "../../shared/types/l3-approval";
 import type { ApiRouteDeps } from "./types";
 import { consoleRequestGuard } from "./consoleRequestGuard";
+import { L3DecisionError } from "../../qorelogic/L3DecisionOutcome";
 import {
   authorizeOperatorAction, authorizationFields, newInstallLimiter, resolveScaffoldOperation, thaw,
   type InstallOperation,
@@ -12,8 +13,7 @@ import {
   confirmationFailure,
   isConfirmationOpen,
   type ConfirmOperatorAction,
-  l3DecisionRequest,
-  l3BatchRequest,
+  l3DecisionRequest, l3BatchRequest,
   panicStopRequest,
 } from "../../extension/operatorConfirmation";
 
@@ -205,7 +205,7 @@ export function setupActionsRoutes(
           method: "vscode-modal-confirmation", channel: "console:/api/actions/decide-l3",
         });
       } catch (e: unknown) {
-        res.status(404).json({ ok: false, error: e instanceof Error ? e.message : String(e) });
+        res.status(e instanceof L3DecisionError ? e.httpStatus : 404).json({ ok: false, error: e instanceof Error ? e.message : String(e) });
         return;
       }
       deps.broadcast({ type: "l3.decided", payload: { id, decision } });
