@@ -43145,3 +43145,100 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for 6d8efe03: the Windows skill tests can delete their temp folder, and B224 is ticked (#528, B417). The four skill test commands pass 114 tests on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head.
 
 ---
+
+### Entry #1287: GATE TRIBUNAL - plan-licences-463 (iteration 1) VETO
+
+**Timestamp**: 2026-12-23T18:50:01Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T1850-b25c1d`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-licences-463.md` (iteration 1, sha256 d21800b8bec0ac5c58a7ff93c7dbe8e71cd673eceec97426b3f33f6099cdb3c4; copy at `.failsafe/governance/evidence/licences-463/PLAN-iter1.md`)
+**Report**: `.failsafe/governance/evidence/licences-463/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `078ff8fe7be38d0ef720509aaaa6201b873741c00fabe02a2d993a18fee45ed8`
+**Previous Hash**: `f2172f44e29f6db21a00f39ecc5fd6bd8a82ec41fc86360bc62159b34959bb89`
+**Chain Hash (Merkle seal)**: `89315616254f29a4f74e2366a844081b0fbeaf609d8be15bbadb42a8d5fcc528`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: the notices left ncurses out of the libraries built into the Linux interpreter, and did not say that the SBOM repeats the claim they correct; code, digests and tests were accepted. Nothing had been implemented. Shadow Genome Failure Entry #450.
+
+---
+
+### Entry #1288: GATE TRIBUNAL - plan-licences-463 (iteration 2) VETO
+
+**Timestamp**: 2026-12-23T18:50:01Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T1850-b25c1d`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-licences-463.md` (iteration 2, sha256 8e22da0bf79952678ade3b30d36e6fffc414f712884841f058ccc9cb287ef790; copy at `.failsafe/governance/evidence/licences-463/PLAN-iter2.md`)
+**Report**: `.failsafe/governance/evidence/licences-463/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `f74067e7643f771dde840986496e80383390b4f600fc83ac11f296935eb5413b`
+**Previous Hash**: `89315616254f29a4f74e2366a844081b0fbeaf609d8be15bbadb42a8d5fcc528`
+**Chain Hash (Merkle seal)**: `70b7b8b99887be189a4ddbc01e7702f09a06a64b65a738c5658c296c2bb6d32c`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: the notices sent the reader to the SBOM of the rpds-py wheel for its Rust libraries, and that SBOM leaves out the Rust standard library; code, digests and tests were accepted again. Nothing had been implemented. Shadow Genome Failure Entry #451.
+
+---
+
+### Entry #1289: PLAN - plan-licences-463 (iteration 3)
+
+**Timestamp**: 2026-12-23T18:50:01Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-23T1850-b25c1d`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-licences-463.md` (iteration 3, sha256 edb624a914b279c365de0e82dc6bd12e10bfbe1857cf31d74188759c117a019e; supersedes iteration 2, sha256 8e22da0bf79952678ade3b30d36e6fffc414f712884841f058ccc9cb287ef790)
+**Gate**: `.qor/gates/2026-12-23T1850-b25c1d/plan-iter1.json` (the first plan gate of this session, for iteration 3; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `edb624a914b279c365de0e82dc6bd12e10bfbe1857cf31d74188759c117a019e`
+**Previous Hash**: `70b7b8b99887be189a4ddbc01e7702f09a06a64b65a738c5658c296c2bb6d32c`
+**Chain Hash (Merkle seal)**: `84f7b89a3f3a44368dc59a9399c8e331a595857cda0da05a66175779d5280920`
+
+**Decision**: Plan: the Windows runtimes carry the licence texts of PyYAML and distlib, and the build refuses a component without one (#463). Written, and audited in iterations 1 to 3, before the change was committed. The entries of this loop were written together after its last audit. No person reviewed this plan.
+
+---
+
+### Entry #1290: GATE TRIBUNAL - plan-licences-463 (iteration 3) PASS
+
+**Timestamp**: 2026-12-23T18:50:02Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T1850-b25c1d`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-licences-463.md` (iteration 3, sha256 edb624a914b279c365de0e82dc6bd12e10bfbe1857cf31d74188759c117a019e)
+**Report**: `.failsafe/governance/evidence/licences-463/AUDIT-PLAN-iter3.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T1850-b25c1d/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/licences-463/OWNER-AUTHORIZATION.md`, sha256 f1e05854ab9f85bb1b34929262066c2a7b688278dbb9b01787c136a92d788f0a)
+
+**Content Hash**: `1ef7fa89ab9475804b7a094a92644274a8848bfbaae7f11e69866a562d2e82a3`
+**Previous Hash**: `84f7b89a3f3a44368dc59a9399c8e331a595857cda0da05a66175779d5280920`
+**Chain Hash (Merkle seal)**: `f97d46aeb5dbcb83354494c9f9c5f4ea340efdd0b175f5ed768eed32f3fa2d6f`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. The texts of libraries compiled into CPython, rpds-py and PyYAML are still missing and are needed before a release with this runtime. The new Windows runtimes have not been probed.
+
+---
+
+### Entry #1291: IMPLEMENT - plan-licences-463 (iteration 3); not sealed
+
+**Timestamp**: 2026-12-23T18:50:02Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-23T1850-b25c1d`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-licences-463.md` (iteration 3, sha256 edb624a914b279c365de0e82dc6bd12e10bfbe1857cf31d74188759c117a019e), audited PASS #1290
+**Report**: `.failsafe/governance/evidence/licences-463/IMPLEMENTATION.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T1850-b25c1d/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)
+
+**Content Hash**: `c04d8512a7755396b2b6d450dc1b80bd7ce86e8fb9ddfe74aca57b5c47951ed8`
+**Previous Hash**: `f97d46aeb5dbcb83354494c9f9c5f4ea340efdd0b175f5ed768eed32f3fa2d6f`
+**Chain Hash (Merkle seal)**: `7afca377e9c107ba6a710084abeb6da88b761df280c320e39261335f1f8261bd`
+
+**Decision**: IMPLEMENT record for 85bc8406: the Windows runtimes carry the licence texts of PyYAML and distlib, and the build refuses a component without one (#463). The ten test files that use the runtime fixtures pass 76 tests on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head.
+
+---

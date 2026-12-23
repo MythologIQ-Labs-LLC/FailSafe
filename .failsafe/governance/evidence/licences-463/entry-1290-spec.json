@@ -1,0 +1,16 @@
+{
+ "number": 1290,
+ "title": "GATE TRIBUNAL - plan-licences-463 (iteration 3) PASS",
+ "fields": {
+  "Timestamp": "2026-12-23T18:50:02Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T1850-b25c1d`",
+  "Risk Grade": "L2",
+  "Verdict": "PASS",
+  "Target": "`.failsafe/governance/plans/plan-licences-463.md` (iteration 3, sha256 edb624a914b279c365de0e82dc6bd12e10bfbe1857cf31d74188759c117a019e)",
+  "Report": "`.failsafe/governance/evidence/licences-463/AUDIT-PLAN-iter3.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T1850-b25c1d/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/licences-463/OWNER-AUTHORIZATION.md`, sha256 f1e05854ab9f85bb1b34929262066c2a7b688278dbb9b01787c136a92d788f0a)"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. The texts of libraries compiled into CPython, rpds-py and PyYAML are still missing and are needed before a release with this runtime. The new Windows runtimes have not been probed."
+}

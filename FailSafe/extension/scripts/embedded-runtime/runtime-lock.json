@@ -62,6 +62,7 @@
   "url": "https://files.pythonhosted.org/packages/c1/2b/238f02a4927fa2e27aa995371d240a468b52e42eae44a678434aff736b38/distlib-0.4.4-py2.py3-none-any.whl",
   "sha256": "cf09d55b1e85a89576b036aeb71550bfd68320f3f21761ca329eadadad918638",
   "size": 472099,
+  "licenseMember": "distlib-0.4.4.dist-info/licenses/LICENSE.txt",
   "stubs": {
    "windows-x64": {
     "member": "distlib/t64.exe",
@@ -184,7 +185,7 @@
     }
    ],
    "yamlFromSdist": false,
-   "manifestSha256": "dda0dcc4577afed6b75f08c23b17047bfe2b98626d8182d1b9d3c9378eef7cad",
+   "manifestSha256": "4b5d4b8470f2a14835eedb9df9567eac57263a642d304b79fc426871304b852c",
    "stub": "windows-x64"
   },
   "win32-arm64": {
@@ -205,7 +206,7 @@
     }
    ],
    "yamlFromSdist": true,
-   "manifestSha256": "98ecea0e42a89cf5c0a4db55a79d9ad80287105329e48a2fed788d09caee458e",
+   "manifestSha256": "4d43cc2dd4571296be868bf4b7a215944ec7cd7382a2838983ec375a6b7dc6be",
    "stub": "windows-arm64"
   },
   "linux-x64": {

@@ -5618,3 +5618,37 @@ The plan was refused before any code was changed: one sentence said that rmSync 
 None by the Judge. Iteration 4 answers it.
 
 ---
+
+## Failure Entry #450
+
+**Date**: 2026-12-23T18:50:01Z
+**Verdict ID**: GATE TRIBUNAL plan-licences-463 iteration 1 VETO (session 2026-12-23T1850-b25c1d; report .failsafe/governance/evidence/licences-463/AUDIT-PLAN-iter1.md; ledger Entry #1287)
+**Failure Mode**: incomplete-disclosure
+
+### What Failed
+The plan was refused before any code was changed: the notices left ncurses out of the libraries built into the Linux interpreter, and did not say that the SBOM repeats the claim they correct; code, digests and tests were accepted.
+
+### Pattern to Avoid
+- When a wrong claim is corrected, search every other place that makes it. A list made by hand is not complete because it is long.
+
+### Remediation Attempted
+None by the Judge. Iteration 2 answers it.
+
+---
+
+## Failure Entry #451
+
+**Date**: 2026-12-23T18:50:01Z
+**Verdict ID**: GATE TRIBUNAL plan-licences-463 iteration 2 VETO (session 2026-12-23T1850-b25c1d; report .failsafe/governance/evidence/licences-463/AUDIT-PLAN-iter2.md; ledger Entry #1288)
+**Failure Mode**: incomplete-disclosure
+
+### What Failed
+The plan was refused before any code was changed: the notices sent the reader to the SBOM of the rpds-py wheel for its Rust libraries, and that SBOM leaves out the Rust standard library; code, digests and tests were accepted again.
+
+### Pattern to Avoid
+- Do not name another list as the full one without comparing it with the binary. Say that a list is what was found so far.
+
+### Remediation Attempted
+None by the Judge. Iteration 3 answers it.
+
+---

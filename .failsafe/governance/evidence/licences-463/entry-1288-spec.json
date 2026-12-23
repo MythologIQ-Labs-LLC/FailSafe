@@ -1,0 +1,16 @@
+{
+ "number": 1288,
+ "title": "GATE TRIBUNAL - plan-licences-463 (iteration 2) VETO",
+ "fields": {
+  "Timestamp": "2026-12-23T18:50:01Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T1850-b25c1d`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-licences-463.md` (iteration 2, sha256 8e22da0bf79952678ade3b30d36e6fffc414f712884841f058ccc9cb287ef790; copy at `.failsafe/governance/evidence/licences-463/PLAN-iter2.md`)",
+  "Report": "`.failsafe/governance/evidence/licences-463/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)",
+  "Gate": "none written: one audit gate is written per session, for the iteration that ends the loop"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: the notices sent the reader to the SBOM of the rpds-py wheel for its Rust libraries, and that SBOM leaves out the Rust standard library; code, digests and tests were accepted again. Nothing had been implemented. Shadow Genome Failure Entry #451."
+}
