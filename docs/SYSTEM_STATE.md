@@ -13,6 +13,13 @@
 
 ---
 
+## 2026-12-23 - #528 B224 simultaneous stale-lock recovery after the merge of main a5cbf1a9 (SESSION SEAL #1210; branch-local, not pushed)
+
+- Independent AI Judge seal (override, owner authorization 11; no human reviewed the gate) on pre-seal head de98b6b3: PASS. Ledger #1210 chain 73a4d805. Judge runs: plan mocha command 30/30; regression set 131 pass, 1 fail (RiskStore T19 (b)); test:node 1634 tests, 1622 pass, 0 fail; npm test 6360 passing, 29 pending, 3 failing (T19 (b) and two #707 tar tests that pass with Windows tar), none from this lane. BACKLOG B224 checked off, scoped per LD11.
+- Open: hosted Linux job and owner Linux re-run (Q1); exact-head CI; RiskStore T19 (b) (#528); the #528 comment. Record: `.failsafe/governance/evidence/issue-528-b224/SUBSTANTIATE-merge-a5cbf1a9.md`.
+
+---
+
 ## 2026-12-22 - #528 B224 simultaneous stale-lock recovery after the merge of main a5cbf1a9 (IMPLEMENT #1209; branch-local, not sealed or pushed)
 
 - Qualification rerun on merge 537c921a (Node v24.19.0): plan mocha command 30/30; regression set 131 pass, 1 pending, 1 fail (RiskStore T19 (b)); P10 model rc 0; lint 0 errors; test:node 1634 tests, 1622 pass, 0 fail. npm test ran once: 6362 passing, 29 pending, 1 failing (RiskStore T19 (b), the open #528 item, also failing on main); architecture-index 21 passing.
