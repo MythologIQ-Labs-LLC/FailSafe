@@ -1,0 +1,16 @@
+{
+ "plan": ".failsafe/governance/plans/plan-theme-601.md",
+ "evidence": ".failsafe/governance/evidence/issue-601-theme",
+ "iteration": 3,
+ "risk": "L2",
+ "superseded": [
+  "a22651f9e0195991af61e8fd311d1b2cf94d8dd196abf1e0e863ede97386eb94",
+  "be25c34591a9cc8900c594c936b95f298dc51951f7b518a3826fd3faa3e17217"
+ ],
+ "authorization": ".failsafe/governance/evidence/batch-20261223/OWNER-AUTHORIZATION.md",
+ "commits": [
+  "15a9f3e6"
+ ],
+ "tests": 24,
+ "session": "2026-12-23T0342-c0b954"
+}

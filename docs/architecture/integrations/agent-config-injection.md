@@ -76,7 +76,7 @@ A multi-select picker of detected, ungoverned agents, then a count message `Fail
 
 ## Governance policy and enforceability limits
 
-Advisory: the block tells every agent "All writes are subject to EnforcementEngine (FailSafe Extension)", which overstates what FailSafe enforces; filed as [B256] `FailSafe/extension/src/qorelogic/AgentConfigInjector.ts:63` (`All writes are subject to EnforcementEngine (FailSafe Extension).`).
+Advisory: the block tells every agent that FailSafe audits changes to the file types it watches after they are made and does not prevent a write that passes none of its gates (corrected from an overstatement, [B256]) `FailSafe/extension/src/qorelogic/AgentConfigInjector.ts:63` (`audits changes to the file types it watches after they are made`).
 Advisory: an agent may ignore its instruction file; nothing checks that the agent read the block (unverified beyond the owned file).
 Observed: the write follows any existing file at the target path without a symlink check (unverified as a risk; the owned file uses plain `fs.promises.writeFile`) `FailSafe/extension/src/qorelogic/AgentConfigInjector.ts:93` (`await fs.promises.writeFile(filePath, merged, 'utf-8');`).
 
@@ -96,9 +96,9 @@ Installed-extension test: no test runs the command in VS Code (unverified).
 
 ## Recommended disposition
 
-Owner decision 2026-10-18 (#538), accepting the recommendation: **COMPLETE**. The injector is small and tested, but its text overclaims enforcement (B256), its removal path has no command, and the bulk path is unreachable. Correct the text, wire or delete removal and the bulk path, then maintain.
+Owner decision 2026-10-18 (#538), accepting the recommendation: **COMPLETE**. The injector is small and tested, but its text overclaimed enforcement (B256, since corrected), its removal path has no command, and the bulk path is unreachable. Correct the text, wire or delete removal and the bulk path, then maintain.
 
 ## Open defects
 
-[B256] the injected text overstates enforcement `FailSafe/extension/src/qorelogic/AgentConfigInjector.ts:63` (`All writes are subject to EnforcementEngine`).
+An agent file written by an earlier release keeps the old text until the agent is governed again (observed, not filed) `FailSafe/extension/src/qorelogic/AgentConfigInjector.ts:63` (`audits changes to the file types it watches after they are made`).
 Removal has no reachable command (observed, not filed) `FailSafe/extension/src/governance/GovernanceCeremony.ts:43` (`async removeGovernance(): Promise<void> {`).

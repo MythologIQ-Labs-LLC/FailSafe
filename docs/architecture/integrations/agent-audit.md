@@ -69,7 +69,7 @@ Duplicate ids within one config are dropped `FailSafe/extension/src/integrations
 ## Persisted artifacts
 
 Risk records with source `mcp-policy` and id `mcp-policy:<agent>:<server>:<flag>`, upserted so a re-scan does not duplicate `FailSafe/extension/src/integrations/agent-observe/mcp-policy-audit.ts:89-90` (`source: 'mcp-policy', status: 'open'`).
-The register file is `.failsafe/risks/risks.json` in the workspace `FailSafe/extension/src/shared/risk-store/RiskStore.ts:97` (`".failsafe", "risks", "risks.json"`).
+The register file is `.failsafe/risks/risks.json` in the workspace `FailSafe/extension/src/shared/risk-store/RiskStore.ts:96` (`".failsafe", "risks", "risks.json"`).
 A re-scan keeps the status the operator set `FailSafe/extension/src/extension/agent-observe-command.ts:87` (`a re-scan never resets the status the operator triaged`).
 Writes go in chunks of 500 findings `FailSafe/extension/src/extension/agent-observe-command.ts:88` (`one register update per 500 findings`).
 Health evidence of the last scan in VS Code workspace state `FailSafe/extension/src/integrations/catalog/integration-health.ts:51` (`export const HEALTH_STATE_KEY = 'failsafe.integrationHealth.v1';`).

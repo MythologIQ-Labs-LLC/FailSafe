@@ -1,0 +1,35 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-23T1850-b25c1d",
+  "files_touched": [
+    "FailSafe/extension/THIRD_PARTY_NOTICES.md",
+    "FailSafe/extension/scripts/embedded-runtime/build-runtime.cjs",
+    "FailSafe/extension/scripts/embedded-runtime/runtime-lock.json",
+    "FailSafe/extension/src/test/scripts/embeddedRuntimeFixtures.cjs",
+    "FailSafe/extension/src/test/scripts/embeddedRuntimeLicenses.test.cjs",
+    "docs/FEATURE_INDEX.md"
+  ],
+  "commits": [
+    "85bc8406"
+  ],
+  "plan_sha256": "edb624a914b279c365de0e82dc6bd12e10bfbe1857cf31d74188759c117a019e",
+  "test_summary": {
+    "passed": 76,
+    "failed": 0,
+    "skipped": 1,
+    "command": "the ten test files that use the runtime fixtures, on Linux"
+  },
+  "report_path": ".failsafe/governance/evidence/licences-463/IMPLEMENTATION.md",
+  "report_content_hash": "c04d8512a7755396b2b6d450dc1b80bd7ce86e8fb9ddfe74aca57b5c47951ed8",
+  "delivery_status": "implemented after the audit PASS; not sealed or merged",
+  "ts": "2026-12-23T18:50:01Z",
+  "source_revision": "85bc8406aad2b1258dfdc6d2630b58d8e9548d81",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T18:50:01Z"
+  }
+}

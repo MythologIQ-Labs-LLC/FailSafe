@@ -21,7 +21,7 @@ For details and limitations, read the [versioned v6.0.13 release-notes PDF](http
 **Released 2026-11-10.** One theme for the whole app: the theme you pick in the Console now also applies to the Monitor sidebar and the SRE view, stays the same in the browser Console and in VS Code, and is kept across reloads and restarts in the VS Code setting `failsafe.console.theme` (#601). Includes the dependency updates merged after v6.0.11.
 
 - **Continue and Aider no longer start from FailSafe.** FailSafe cannot yet contain them at the operating-system level, and a git worktree is not a sandbox, so both commands refuse before any process, prompt or credential read, and the catalog shows them disabled (#475). This is a temporary restriction.
-- **Qor-logic is pinned to the frozen 0.176.1 release.** FailSafe runs it only through the verified Python runtime bundled with the extension (no user Python, pip or PyPI), backs up existing skill files before installing, and reports a skill install as successful only when the CLI's file count matches a hash-verified install receipt. Selected-skill and global installs, the install preview and the skill list are unavailable with this release (#463). See the changelog for known limitations.
+- **Qor-logic is pinned to the frozen 0.176.1 release.** FailSafe runs it only through the verified Python runtime bundled with the extension (no user Python, pip or PyPI), backs up every skill file the install replaces, and reports a skill install as successful only when the CLI's file count matches a hash-verified install receipt. Selected-skill and global installs, the install preview and the skill list are unavailable with this release (#463). See the changelog for known limitations.
 
 
 **Understand agent activity, check risky changes, and keep evidence of what happened.**
@@ -171,13 +171,13 @@ Under the hood this is a governance-integrity release. Five checks were found re
 - **Repository-scoped first-run.** Each repository gets its own governance-mode decision; an explicitly configured mode anywhere suppresses re-prompting.
 - **Accessible Mind Map.** The graph carries an accessible name and a LIST VIEW toggle renders real node/edge tables: same pattern as the Shadow Genome table view.
 - **Integration hardening + a 69% smaller package.** MCP installs can no longer destroy an unparseable `.mcp.json`; SARIF/Sentry imports are malformed-proof and never silently drop findings; the PR-linkage check paginates (no more false findings); build intermediates and governance scan outputs can never ship in the VSIX.
-- **Enforce is now the default governance mode.** New and never-configured installs gate writes out of the box (intent-gated saves, L3 approvals). Observe and Assist are unchanged and one command away (`FailSafe: Set Governance Mode`); a one-time notice on upgrade offers the mode picker. Unresolvable mode values and a missing ACP mode mirror now fail closed to enforce.
-- **Enforcement works on every tier.** The editor enforcement path no longer consults any feature gate.
-- **Enforce-mode Create Intent flow.** Creating an intent in enforce mode first selects the plan it serves, with an explicit switch-mode escape; the writes-blocked dialog offers `Set Governance Mode`.
+- **Enforce is now the default governance mode.** New and never-configured installs use Enforce policy checks by default, including L3 approvals on supported paths. Editor saves are observed, not prevented by FailSafe. Observe and Assist are unchanged and one command away (`FailSafe: Set Governance Mode`); a one-time notice on upgrade offers the mode picker. Unresolvable mode values and a missing ACP mode mirror now fail closed to enforce.
+- **Enforcement works on every tier.** Editor-save policy evaluation no longer consults any feature gate; it does not prevent the save.
+- **Enforce-mode Create Intent flow.** Creating an intent in enforce mode first selects the plan it serves, with an explicit switch-mode escape; with no active intent, the FailSafe menu also offers `Set Governance Mode`.
 - **Cleaner product surface.** The observe-mode advisory banner and settings hint are removed, and `/api/v1/status` now reports the true governance mode.
 - **Agent Skills marketplace category.** Install the MIT-licensed [mattpocock/skills](https://github.com/mattpocock/skills) packs (Wayfinder decision-ticket planning + engineering/productivity companions) as governed, risk-scored marketplace entries.
 - **Mind Map view prefs survive reload on any machine.** Fixed a view-preferences identity race caught by the release gate.
-- **More fail-closed hardening + accessibility.** GovernanceRouter verdict faults now block instead of silently allowing; malformed verdict payloads escalate instead of silently PASSing; a malformed META_LEDGER reads as damaged, not idle; L3 escalation-queue failures fail visibly; ACP mirror-write and fs no-client paths fail closed; real ARIA tab semantics on the Command Center nav and sub-view pills; Space push-to-talk guarded against focused controls.
+- **More fail-closed hardening + accessibility.** GovernanceRouter verdict faults are now reported as a denial instead of being allowed silently (for an editor save, observed and not prevented); malformed verdict payloads escalate instead of silently PASSing; a malformed META_LEDGER reads as damaged, not idle; L3 escalation-queue failures fail visibly; ACP mirror-write and fs no-client paths fail closed; real ARIA tab semantics on the Command Center nav and sub-view pills; Space push-to-talk guarded against focused controls.
 
 ## What's New in v5.9.0
 
@@ -212,7 +212,7 @@ The full release-by-release history (v5.x and earlier) lives in [CHANGELOG.md](.
 
 ## QorLogic: The Governance Layer
 
-QorLogic is the deterministic governance engine that enforces safety policies at the editor boundary. It operates on a fundamental principle: **governance decisions are made by code, not by asking an LLM to follow rules.**
+QorLogic is the deterministic governance engine that decides safety policy and applies it where FailSafe controls the action. Editor saves are observed, not prevented by FailSafe. It operates on a fundamental principle: **governance decisions are made by code, not by asking an LLM to follow rules.**
 
 ### Prompt Guidelines vs. Deterministic Governance
 
@@ -234,10 +234,10 @@ QorLogic is the deterministic governance engine that enforces safety policies at
 2. **Policy Evaluation**: Each risk grade has deterministic requirements:
    - **L1**: Heuristic check, 10% sampling, auto-approve
    - **L2**: Full Sentinel pass, no auto-approve
-   - **L3**: Formal verification + human approval required
+   - **L3**: Formal verification + human approval required (queued for a human; a saved file is not held back)
 
 3. **Ledger Recording**: Every governance decision is recorded to an append-only SOA ledger with:
-   - Agent identity and trust score
+   - Agent identity, and its trust score if FailSafe has a trust record for it (it has none for the editor user)
    - Artifact path and risk grade
    - Timestamp and decision rationale
 
@@ -276,7 +276,7 @@ FailSafe now supports three governance modes to match your workflow needs:
 
 | Mode        | Behavior                                                           | Best For                         |
 | ----------- | ------------------------------------------------------------------ | -------------------------------- |
-| **Enforce** | Default. Full control, intent-checked saves (denials reported, not prevented), L3 approvals. | Governed development, compliance |
+| **Enforce** | Default. Policy checks and L3 approvals on supported paths. Editor saves are observed, not prevented by FailSafe. | Governed development, compliance |
 | **Assist**  | Smart defaults, auto-intent creation, gentle prompts.              | Lighter-touch workflows          |
 | **Observe** | No blocking, just visibility and logging. Zero friction.           | Exploration, learning            |
 
@@ -285,7 +285,7 @@ Switch modes via:
 - Command: `FailSafe: Set Governance Mode`
 - Settings: `failsafe.governance.mode`
 
-### 2. Save-Time Governance Gate
+### 2. Save-Time Policy Check
 
 FailSafe evaluates save operations against the active Intent and reports a policy denial when no active Intent exists or when a file is out of scope. VS Code does not let an extension cancel an editor save, so the denial is observed, not prevented: the file may still be written.
 
@@ -358,7 +358,8 @@ Re-execute past governance decisions for audit verification via `FailSafe: Repla
 
 - `FailSafe: Install Commit Hook` writes a thin hook client and per-session token into `.git/`.
 - The hook calls `GET /api/v1/governance/commit-check` and only enforces the server's `allow` decision.
-- If the local API is unreachable or no token is present, the hook fails open by design. This is an operator guardrail, not a hard security boundary.
+- If the local API is unreachable or no token is present, FailSafe's own check fails open by design, and the pre-commit hook the repository already had still runs. This is an operator guardrail, not a hard security boundary.
+- If a commit never returns, another tool's hook is calling FailSafe's again with an emptied environment. Stop the commit and run `FailSafe: Remove Commit Hook`, or commit once with `git commit --no-verify`, which skips every pre-commit hook.
 
 ### 14. AI Provenance Tracking (v4.3.0)
 
@@ -415,26 +416,26 @@ Open Settings and search for `FailSafe`:
 | Setting                                           | Default                          | Description                                                        |
 | ------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------ |
 | `failsafe.governance.mode`                        | `enforce`                        | Governance mode: observe, assist, or enforce                       |
-| `failsafe.genesis.livingGraph`                    | `true`                           | Enable Living Graph visualization                                  |
-| `failsafe.genesis.cortexOmnibar`                  | `true`                           | Enable Cortex Omnibar                                              |
-| `failsafe.genesis.theme`                          | `starry-night`                   | Genesis UI theme                                                   |
-| `failsafe.sentinel.enabled`                       | `true`                           | Enable Sentinel monitoring                                         |
+| `failsafe.genesis.livingGraph`                    | `true`                           | Has no effect                                                      |
+| `failsafe.genesis.cortexOmnibar`                  | `true`                           | Has no effect                                                      |
+| `failsafe.genesis.theme`                          | `starry-night`                   | Has no effect                                                      |
+| `failsafe.sentinel.enabled`                       | `true`                           | Does not turn Sentinel off: it starts either way                   |
 | `failsafe.sentinel.mode`                          | `heuristic`                      | Sentinel operating mode                                            |
-| `failsafe.sentinel.localModel`                    | `phi3:mini`                      | Ollama model for LLM-assisted mode                                 |
-| `failsafe.sentinel.ollamaEndpoint`                | `http://localhost:11434`         | Ollama API endpoint, user settings only. A workspace may name only a local endpoint; another host is used after you allow it (**FailSafe: Forget Sentinel LLM Approvals** clears that) |
-| `failsafe.sentinel.ragEnabled`                    | `true`                           | Persist Sentinel observations to local RAG store                   |
+| `failsafe.sentinel.localModel`                    | `llama3.2:1b`                    | Ollama model for the LLM modes and Brainstorm                      |
+| `failsafe.sentinel.ollamaEndpoint`                | `http://localhost:11434`         | Ollama API endpoint, user settings only. `sentinel.yaml` may name only a local endpoint; for another host, remove its `ollamaEndpoint` line, set the host here and allow it when asked (**FailSafe: Forget Sentinel LLM Approvals** clears that) |
+| `failsafe.sentinel.ragEnabled`                    | `true`                           | Store observed events, with file excerpts, in `.failsafe/rag`; read when Sentinel starts. `false` does not stop the governance ledger, which records each verdict with the file path and, when the file was read, its hash |
 | `failsafe.qorelogic.ledgerPath`                   | `.failsafe/ledger/soa_ledger.db` | Ledger database path                                               |
-| `failsafe.qorelogic.strictMode`                   | `false`                          | Block on all warnings                                              |
-| `failsafe.qorelogic.l3SLA`                        | `120`                            | L3 response SLA (seconds)                                          |
+| `failsafe.qorelogic.strictMode`                   | `false`                          | Reserved: no check reads it yet, so it changes nothing             |
+| `failsafe.qorelogic.l3SLA`                        | `120`                            | Seconds an L3 request waits before it expires                      |
 | `failsafe.qorelogic.externalRuntime.enabled`      | `false`                          | Deprecated: has no effect. Remove this setting.                    |
 | `failsafe.qorelogic.externalRuntime.baseUrl`      | `http://127.0.0.1:7777`          | Deprecated: has no effect. Remove this setting.                    |
 | `failsafe.qorelogic.externalRuntime.apiKey`       | ``                               | Deprecated: not used by FailSafe. Remove any plain-text value.     |
-| `failsafe.qorelogic.externalRuntime.apiKeyEnvVar` | `QORE_API_KEY`                   | Deprecated: has no effect. Remove this setting.                    |
+| `failsafe.qorelogic.externalRuntime.apiKeyEnvVar` | `QOR_API_KEY`                    | Deprecated: has no effect. Remove this setting.                    |
 | `failsafe.qorelogic.externalRuntime.timeoutMs`    | `4000`                           | Deprecated: has no effect. Remove this setting.                    |
 | `failsafe.bootstrap.autoInstallGit`               | `false`                          | Install Git system-wide if missing (asks before `git init`)         |
-| `failsafe.feedback.outputDir`                     | `.failsafe/feedback`             | Feedback output directory                                          |
+| `failsafe.feedback.outputDir`                     | `.failsafe/feedback`             | Does not move feedback; it is saved in `.failsafe/feedback`        |
 
-If `.failsafe/config/sentinel.yaml` exists, it overrides settings. The initializer seeds it with `mode: hybrid` unless you change it.
+FailSafe creates `.failsafe/config/sentinel.yaml` at activation if it is missing. It sets the Sentinel mode (`hybrid`), model (`phi3:mini`) and endpoint, the ledger path and the L3 time limit, and its values override the settings above. Change them in the file, or remove a line there to use the setting instead.
 
 Commit-time governance is available through the local FailSafe API on `http://127.0.0.1:7777` when the optional git hook is installed.
 
@@ -453,7 +454,7 @@ FailSafe seeds a `.failsafe/` directory in your workspace for configuration, led
 ## Requirements
 
 - VS Code 1.101.0 or later (the native SQLite module needs the Node 22 runtime VS Code ships from 1.101)
-- Node.js 18+ (for development)
+- Node.js 22 (for development; see `.nvmrc`)
 - `curl` (required only if you install the commit hook)
 - Ollama (optional, for LLM-assisted mode)
 
@@ -501,7 +502,7 @@ FailSafe tracks more than Git state. It records governance checkpoints as signed
 2. Governance events are checkpointed into `failsafe_checkpoints` with run/phase/status context and deterministic hashes.
 3. Each checkpoint carries `git_hash`, `payload_hash`, `entry_hash`, and `prev_hash` so chain integrity can be recomputed.
 4. Hub and API surfaces expose both summary and recent checkpoint records for operational visibility.
-5. Sentinel writes local memory records to `.failsafe/rag/sentinel-rag.db` (or JSONL fallback), including `payload_json`, `metadata_json`, and retrieval text.
+5. Unless `failsafe.sentinel.ragEnabled` is `false`, Sentinel writes local memory records to `.failsafe/rag/sentinel-rag.db` (or JSONL fallback), including `payload_json`, `metadata_json`, and retrieval text.
 
 ### Technical Advantages
 
@@ -525,7 +526,7 @@ FailSafe tracks more than Git state. It records governance checkpoints as signed
 | Hub snapshot includes `checkpointSummary` and `recentCheckpoints`.                          | implemented | `FailSafe/extension/src/roadmap/RoadmapServer.ts:742-743`                                                                                                        |
 | Sentinel local RAG persists observation payload + metadata + retrieval text.                | implemented | `FailSafe/extension/src/sentinel/SentinelRagStore.ts:60-81`                                                                                                      |
 | Sentinel RAG can fall back to JSONL when SQLite is unavailable.                             | implemented | `FailSafe/extension/src/sentinel/SentinelRagStore.ts:85-91`                                                                                                      |
-| RAG writes are controlled by `failsafe.sentinel.ragEnabled` (default `true`).               | implemented | `FailSafe/extension/src/sentinel/SentinelDaemon.ts:339-341`                                                                                                      |
-| Checkpoint and Sentinel RAG tables are independent (no foreign-key link).                   | **false**   | Confirmed: `failsafe_checkpoints` (ledger DB) and `sentinel_observations` (RAG DB) are in separate databases with no shared keys. `evidenceRefs` is always `[]`. |
+| RAG writes are controlled by `failsafe.sentinel.ragEnabled` (default `true`).               | implemented | `FailSafe/extension/src/shared/ConfigManager.ts:66`, `FailSafe/extension/src/sentinel/SentinelDaemon.ts:223-238` |
+| Checkpoint and Sentinel RAG tables are independent (no foreign-key link).                   | implemented | `failsafe_checkpoints` (ledger DB) and `sentinel_observations` (RAG DB) are in separate databases. The `evidenceRefs` of a checkpoint can hold the ids of up to 10 observations of the last minute (`FailSafe/extension/src/roadmap/services/HubSnapshotService.ts:144-147`); no database constraint ties them. |
 
 <!-- CHECKPOINT-DEEP-DIVE:END -->

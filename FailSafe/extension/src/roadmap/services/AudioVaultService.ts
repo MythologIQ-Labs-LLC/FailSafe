@@ -1,7 +1,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
-import { openCaptureLock, rollbackCapture } from "./audioVaultIo";
+import { openCaptureLock, readRecording, writeNewFile } from "./audioVaultIo";
 
 const AUDIO_ID = /^[0-9a-f]{64}$/;
 const MAX_CAPTURE_BYTES = 50 * 1024 * 1024;
@@ -134,27 +134,11 @@ export class AudioVaultService {
     return this.captureExclusive(root, async () => {
       await this.trustedVault();
       await this.assertWithinQuota(root, audioData.length + Buffer.byteLength(json, "utf8"));
-      // Exclusive creation refuses collisions and planted symlinks.
-      await fs.promises.writeFile(webmPath, audioData, { flag: "wx", mode: 0o600 });
-      await this.writeSidecarOrRollback(sidecarPath, webmPath, json);
+      await writeNewFile(webmPath, audioData);
+      // A partly written sidecar must never remain as apparent evidence, nor audio without one.
+      await writeNewFile(sidecarPath, json, [webmPath]);
       return hash;
     });
-  }
-
-  /** A partially written sidecar must never remain as apparent evidence. */
-  private async writeSidecarOrRollback(sidecar: string, audio: string, contents: string): Promise<void> {
-    let file: fs.promises.FileHandle | undefined;
-    let created = false;
-    try {
-      file = await fs.promises.open(sidecar, "wx", 0o600);
-      created = true;
-      await file.writeFile(contents, "utf8");
-      await file.close();
-      file = undefined;
-    } catch (failure) {
-      // Never unlink a pre-existing sidecar on EEXIST; we did not create it.
-      await rollbackCapture(failure, file, created ? sidecar : undefined, audio);
-    }
   }
 
   /**
@@ -224,17 +208,7 @@ export class AudioVaultService {
     if (!isCanonicalAudioId(hash)) return null;
     try {
       const root = await this.trustedVault();
-      const audioPath = path.join(root, `${hash}.webm`);
-      const before = await fs.promises.lstat(audioPath);
-      if (!before.isFile() || before.isSymbolicLink() || before.size > MAX_CAPTURE_BYTES) return null;
-      const fd = await fs.promises.open(audioPath, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0));
-      try {
-        const opened = await fd.stat();
-        if (!opened.isFile() || opened.dev !== before.dev || opened.ino !== before.ino) return null;
-        return await fd.readFile();
-      } finally {
-        await fd.close();
-      }
+      return await readRecording(path.join(root, `${hash}.webm`), MAX_CAPTURE_BYTES);
     } catch {
       return null;
     }

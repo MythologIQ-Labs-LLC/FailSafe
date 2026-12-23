@@ -1,0 +1,43 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-23T0513-7980c3",
+  "plan_path": ".failsafe/governance/plans/plan-seal-709.md",
+  "phases": [
+    "check and document"
+  ],
+  "open_questions": [],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "hotfix",
+  "originating_remediation": "FailSafe 6.1.0 release readiness",
+  "boundaries": {
+    "limitations": [
+      "rehearsed on Linux in a throwaway clone, from commit 9736a2cc; not run: the G4 checkpoint and its release verification (needs the owner's key), hosted CI and the rule suite, all PowerShell scripts, a build of the packages, the gate files of a real session, the full test suite, Windows"
+    ],
+    "non_goals": [
+      "sealing, raising, tagging or releasing 6.1.0; the no-bump, no-tag seal of #705; the embedded-runtime block (#463); the Voice Pack key (#732); the scope of 6.1.0 (#679)"
+    ],
+    "exclusions": [
+      "no workflow, `package.json`, lock file, ledger, gate or frozen skill copy is touched; no new dependency; nothing in the installed extension changes"
+    ]
+  },
+  "feature_inventory_touches": [],
+  "ci_commands": [
+    "`cd FailSafe/extension && node --test src/test/scripts/releaseSeal.test.cjs src/test/scripts/releaseGate.test.cjs src/test/scripts/releaseGateVersions.test.cjs` - release check",
+    "`cd FailSafe/extension && npx tsc -p ./ && npx mocha --ui tdd --exit out/test/scripts/release-gate.test.js` - release check, TypeScript suite",
+    "`cd FailSafe/extension && node --test src/test/docs/*.test.cjs src/test/governance/*.test.cjs` - documentation and governance checks"
+  ],
+  "iteration": 2,
+  "plan_sha256": "e714c9b602f0f4d1e921b023c227819acadd7c792fb34827d1869e8948f24cfd",
+  "supersedes_plan_sha256": "50a72db926fb5d03d9f0a72254ba884e631cfd800754730edeadd221ca27a04e",
+  "ts": "2026-12-23T05:13:05Z",
+  "source_revision": "1ef2e9a7752d9c844fc64b5998ad4c31bb49c937",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T05:13:05Z"
+  }
+}

@@ -11,7 +11,7 @@ import * as path from 'path';
 import * as vscode from 'vscode';
 import { observeOpenHandsRun } from '../integrations/agent-observe/openhands-observer';
 import { persistOpenHandsObservations, runIdentityOf, type OpenHandsImportResult } from '../integrations/agent-observe/openhands-import';
-import { getOpenHandsEvidenceKeys, type EvidenceKeyHolder } from '../integrations/agent-observe/openhands-signing';
+import { DamagedEvidenceKeyError, getOpenHandsEvidenceKeys, type EvidenceKeyHolder } from '../integrations/agent-observe/openhands-signing';
 import { healthFromOpenHandsImport, type OpenHandsImportHealth } from '../integrations/agent-observe/agent-observe-health';
 import { recordIntegrationHealth } from '../integrations/catalog/integration-health';
 
@@ -31,7 +31,7 @@ export interface ExportFs {
 
 export interface OpenHandsImportUi {
   pickFile(): Promise<string | undefined>;
-  confirm(message: string, detail: string): Promise<boolean>;
+  confirm(message: string, detail: string, action?: string): Promise<boolean>;
   info(message: string): void;
   warn(message: string): void;
   error(message: string): void;
@@ -139,7 +139,7 @@ export async function runOpenHandsImport(deps: OpenHandsImportDeps): Promise<Ope
 
   let result: OpenHandsImportResult;
   try {
-    result = await persistOpenHandsObservations(deps.workspaceRoot, file, bytes, observed.records, { keys: deps.keys, now: deps.now, runId: runIdentityOf(env) });
+    result = await saveOrAskForNewKey(ui, deps.keys, (keys) => persistOpenHandsObservations(deps.workspaceRoot, file, bytes, observed.records, { keys, now: deps.now, runId: runIdentityOf(env) }));
   } catch (error) {
     ui.error(`OpenHands import NOT saved: ${error instanceof Error ? error.message : String(error)}`);
     return finish({ kind: 'storage' }, { kind: 'storage' });
@@ -153,13 +153,12 @@ export async function runOpenHandsImport(deps: OpenHandsImportDeps): Promise<Ope
 }
 
 function vscodeOpenHandsUi(): OpenHandsImportUi {
-  const IMPORT = 'Import';
   return {
     pickFile: async () => {
       const picked = await vscode.window.showOpenDialog({ canSelectMany: false, openLabel: 'Import OpenHands run', filters: { 'OpenHands run (JSON)': ['json'] } });
       return picked?.[0]?.fsPath;
     },
-    confirm: async (message, detail) => (await vscode.window.showWarningMessage(message, { modal: true, detail }, IMPORT)) === IMPORT,
+    confirm: async (message, detail, action = 'Import') => (await vscode.window.showWarningMessage(message, { modal: true, detail }, action)) === action,
     info: (m) => { void vscode.window.showInformationMessage(m); },
     warn: (m) => { void vscode.window.showWarningMessage(m); },
     error: (m) => { void vscode.window.showErrorMessage(m); },
@@ -176,4 +175,28 @@ export function openHandsImportFromVscode(workspaceRoot: string): Promise<OpenHa
     ui: vscodeOpenHandsUi(),
     keys: getOpenHandsEvidenceKeys(),
   });
+}
+
+/** Save; when VS Code returns a signing key that is damaged, only the user's own choice replaces it. */
+async function saveOrAskForNewKey(
+  ui: OpenHandsImportUi, keys: EvidenceKeyHolder, save: (keys: EvidenceKeyHolder) => Promise<OpenHandsImportResult>,
+): Promise<OpenHandsImportResult> {
+  try { return await save(keys); } catch (error) {
+    if (!(error instanceof DamagedEvidenceKeyError)) throw error;
+    const replace = await ui.confirm(
+      'The key that signs OpenHands evidence is damaged. Replace it with a new key?',
+      'Nothing has been written. This VS Code installation uses one key for all workspaces. While it is damaged, the records '
+        + 'signed with it cannot be verified and the timelines do not show them. A new key makes that permanent; keeping the damaged '
+        + 'one helps only if you can restore it. The old records stay in their files, and importing the same exports again adds them '
+        + 'under the new key. If you close this message, the key stays as it is.',
+      'Replace key',
+    );
+    if (!replace) throw error;
+    const replaced = await keys.replaceDamagedKey();
+    try { return await save(keys); } catch (failure) {
+      if (!replaced) throw failure;
+      const reason = failure instanceof Error ? failure.message : String(failure);
+      throw new Error(`the damaged signing key was replaced with a new one, but then the save failed: ${reason}`);
+    }
+  }
 }

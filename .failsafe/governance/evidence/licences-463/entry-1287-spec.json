@@ -1,0 +1,16 @@
+{
+ "number": 1287,
+ "title": "GATE TRIBUNAL - plan-licences-463 (iteration 1) VETO",
+ "fields": {
+  "Timestamp": "2026-12-23T18:50:01Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T1850-b25c1d`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-licences-463.md` (iteration 1, sha256 d21800b8bec0ac5c58a7ff93c7dbe8e71cd673eceec97426b3f33f6099cdb3c4; copy at `.failsafe/governance/evidence/licences-463/PLAN-iter1.md`)",
+  "Report": "`.failsafe/governance/evidence/licences-463/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)",
+  "Gate": "none written: one audit gate is written per session, for the iteration that ends the loop"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: the notices left ncurses out of the libraries built into the Linux interpreter, and did not say that the SBOM repeats the claim they correct; code, digests and tests were accepted. Nothing had been implemented. Shadow Genome Failure Entry #450."
+}

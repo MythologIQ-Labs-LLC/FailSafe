@@ -54,6 +54,32 @@ suite('IntentService provenance (#480 T10)', () => {
     assert.deepEqual(await s.findCreatedByExternalRef('jira:PROJ-1'), { integrity: 'invalid' });
   });
 
+  test('a line added after the chain check is not returned as checked', async () => {
+    const s = svc();
+    await s.createIntent(params());
+    const log = (s as unknown as { history: IntentHistoryLog }).history;
+    const read = log.loadAllEntries.bind(log);
+    const forged = { intentId: 'forged', event: 'CREATED', timestamp: 't', actor: 'x', details: { provenance: { externalRef: 'jira:PROJ-1' } } };
+    // Another writer adds a line right after the first read, which is the one the check sees.
+    const arm = (): void => {
+      log.loadAllEntries = async () => {
+        log.loadAllEntries = read;
+        const entries = await read();
+        fs.appendFileSync(historyPath, JSON.stringify(forged) + '\n');
+        return entries;
+      };
+    };
+    const original = fs.readFileSync(historyPath);
+    for (const [name, call] of [
+      ['external reference', () => s.findCreatedByExternalRef('jira:PROJ-1')], ['whole history', () => s.readHistory()],
+      ['one intent', () => s.getIntentRecord('forged')], ['edges', () => s.getEdges('forged')],
+    ] as const) {
+      fs.writeFileSync(historyPath, original); arm();
+      assert.doesNotMatch(JSON.stringify(await call()), /forged/, name);
+    }
+    assert.deepEqual(await s.findCreatedByExternalRef('jira:PROJ-1'), { integrity: 'invalid' }, 'the next read refuses');
+  });
+
   test('a torn last history line makes the lookup report invalid without throwing', async () => {
     const s = svc();
     await s.createIntent(params({ provenance: { externalRef: 'jira:PROJ-1' } }));

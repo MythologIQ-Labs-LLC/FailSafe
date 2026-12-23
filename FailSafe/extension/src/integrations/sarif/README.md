@@ -12,7 +12,11 @@
 Parses a SARIF 2.1.0 result file produced by Semgrep CE or any 2.1.0 producer — fully offline, no account, no network — and normalizes each result into a `SarifFinding`. Findings are mapped onto FailSafe risk records and upserted into the risk register keyed by a stable dedup key, so re-importing the same scan updates rather than duplicates. All imported risks land as `status: 'open'` (WARN-only) — the import is a governance signal for operator triage, never an automated gate or write to code.
 
 ## Configuration
-This integration has no settings. It runs only when the operator explicitly invokes the import command and picks a file; nothing reads, watches, or networks otherwise.
+| Setting | Default | Secret | Purpose |
+|---|---|---|---|
+| `failsafe.integrations.sarif.enabled` | `false` | no | Master switch; the import command stops with a message unless `true`. |
+
+The import runs only when the operator invokes the command and picks a file.
 
 ## Security
 No auth and no secrets — the source is a local file the operator selects, read once via `fs.readFileSync` in the command layer. The pure logic (`sarif-parser.ts`, `sarif-to-risk.ts`) performs no fs, network, or process work, so it is deterministically fixture-tested. Malformed JSON, a non-2.1.0 version, or a missing `runs[]` array returns structured `errors` rather than throwing; individual malformed results are skipped, not fatal. Imported risks are read-only WARN records (`status: 'open'`); FailSafe writes nothing back to the scanned code.

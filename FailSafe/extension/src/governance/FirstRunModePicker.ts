@@ -47,7 +47,7 @@ export class FirstRunModePicker {
     const picks: ModePick[] = [
       {
         label: "$(shield) Enforce",
-        description: "Default — block risky actions; require approval",
+        description: "Default. Approval gates on supported paths; editor saves are observational.",
         detail: modeLesson,
         mode: "enforce",
       },

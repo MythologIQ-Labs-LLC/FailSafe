@@ -1,0 +1,14 @@
+{
+ "number": 1257,
+ "title": "PLAN - plan-release-709-463 (iteration 3)",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:06Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-23T0342-533843`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-release-709-463.md` (iteration 3, sha256 0266bbac7aef8a0f4d30d3fb5cc481aba4ae00f5233c828e951904e136850c95; supersedes iteration 2, sha256 6e39285ad49db5e42cc5ceba13a0479518d987899fb381769c4612cd38517c90)",
+  "Gate": "`.qor/gates/2026-12-23T0342-533843/plan-iter1.json` (the first plan gate of this session, for iteration 3; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "Plan: the local release check reads the lock file, and the changelog names merged work (#709). Written, and audited 3 times, before the change was made on the branch. The entries of this loop were written together after its last audit, because eight changes were prepared side by side and the ledger is one chain. No person reviewed this plan."
+}

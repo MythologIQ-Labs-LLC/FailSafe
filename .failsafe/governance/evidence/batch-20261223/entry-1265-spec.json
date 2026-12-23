@@ -1,0 +1,16 @@
+{
+ "number": 1265,
+ "title": "INTEGRATION AUDIT - eight changes of 2026-12-23 on one branch PASS",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:08Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0342-c0b954`",
+  "Risk Grade": "L3",
+  "Verdict": "PASS",
+  "Target": "the combined branch `fix/610-blocker-batch` at 0672d9de (tree c9c3a7c4)",
+  "Report": "`.failsafe/governance/evidence/batch-20261223/AUDIT-INTEGRATION-iter1.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256)",
+  "Gate": "none: this audit covers no single plan"
+ },
+ "body": "Independent fresh-context audit, by an AI subagent, of the eight changes put together: the source equals the audited patches, the shared lists are a true union, and the changes were run together. No binding finding. Its notes N1 to N3 are corrected in 76bc66b3; N4 is left. No person reviewed it."
+}

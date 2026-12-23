@@ -1,0 +1,32 @@
+# #695 ws plan iteration 3: relevant Console/WebSocket test set derivation (run from FailSafe/extension at cd67d7d8)
+
+## Rule A: tests that load ws or WebSocketManager directly
+$ git grep -lE "from ['\"]ws['\"]|require\(['\"]ws['\"]\)|WebSocketManager|WebSocketServer|new WebSocket\(" -- src/test
+src/test/docs/integration-contracts.test.cjs
+src/test/roadmap/IdeActivityTracker.test.ts
+src/test/roadmap/WebSocketDuplicateHost.test.ts
+src/test/roadmap/WebSocketManager.test.ts
+src/test/roadmap/WebSocketOriginPolicy.test.ts
+src/test/scripts/serveConsoleServerUI.test.ts
+src/test/ui/helpers/serveCompactUI.ts
+src/test/ui/helpers/serveConsoleServerUI.ts
+src/test/ui/websocket-origin.spec.ts
+
+## Rule B: mocha suites that boot the real Console server through the UI harness (serveConsoleServerUI calls WebSocketManager.setup)
+$ git grep -lE "serveConsoleServerUI['\"]" -- 'src/test/*.test.ts' 'src/test/**/*.test.ts'
+src/test/roadmap/ConsoleHostGuard.test.ts
+src/test/scripts/serveConsoleServerUI.test.ts
+src/test/ui/helpers/serveConsoleServerUI-hub-override.test.ts
+
+## Rule C: Playwright specs named for the WebSocket
+$ git ls-files 'src/test/ui/*.spec.ts' | grep -iE 'websocket|/ws-'
+src/test/ui/websocket-origin.spec.ts
+src/test/ui/ws-broadcasts.spec.ts
+
+## Check: suites that construct ConsoleServer never call setup() or start()
+$ git grep -nE "\.setup\(|\.start\(\)" -- src/test/consoleServer.test.ts src/test/roadmap/CommitCheckRoute.test.ts src/test/securityHardening.test.ts
+(no output, exit 1)
+
+## Count: Playwright specs
+$ git ls-files 'src/test/ui/*.spec.ts' | wc -l
+61

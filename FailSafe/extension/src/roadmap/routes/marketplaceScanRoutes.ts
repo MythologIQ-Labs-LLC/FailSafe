@@ -35,7 +35,7 @@ export function registerMarketplaceScanRoutes(
         return;
       }
 
-      const success = await deps.marketplaceInstaller.uninstall(item);
+      const { success, error } = await deps.marketplaceInstaller.uninstall(item);
 
       if (success) {
         deps.marketplaceCatalog.updateItemStatus(item.id, {
@@ -61,7 +61,7 @@ export function registerMarketplaceScanRoutes(
         return;
       }
 
-      res.json({ success, itemId: item.id });
+      res.status(500).json({ success, itemId: item.id, error });
     },
   );
 }

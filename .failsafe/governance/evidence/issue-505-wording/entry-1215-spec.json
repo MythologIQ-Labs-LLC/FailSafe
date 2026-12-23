@@ -1,0 +1,14 @@
+{
+ "number": 1215,
+ "title": "PLAN (RETROSPECTIVE, AFTER THE MERGE) - plan-757-editor-save-wording (iteration 1)",
+ "fields": {
+  "Timestamp": "2026-12-22T23:49:28Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-22T2349-85362c`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-757-editor-save-wording.md` (iteration 1, sha256 75b99aca7f3df23597c6a2ea760e03f895eafdd4181b38ceb3ccc676084edc4f, copy at `.failsafe/governance/evidence/issue-505-wording/PLAN-iter1.md`)",
+  "Gate": "`.qor/gates/2026-12-22T2349-85362c/plan-iter1.json` (ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "Retrospective plan for PR #757, which was merged as ad117c35 on 2026-12-22 with no plan and no /qor-audit, against the AGENTS.md rule. Written so that the merged change can be audited before the next release. Recorded after its audit, because the ledger chain had to follow PR #759 and the MCP schema fix; the audited text is the same. No person reviewed this plan."
+}

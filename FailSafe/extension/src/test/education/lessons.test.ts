@@ -179,6 +179,23 @@ suite("Education lessons registry (FX591)", () => {
     }
   });
 
+  test("#505 governance-mode lessons disclose the editor-save boundary", () => {
+    for (const level of PROFICIENCY_LEVELS) {
+      const raw = LESSONS["governance-mode"].body[level];
+      assert.equal(typeof raw, "string");
+      assert.equal(getLesson("governance-mode", level), raw);
+      assert.match(raw as string, /Editor saves are observed, not prevented by FailSafe\./);
+    }
+  });
+
+  test("#505 every level of the terms about blocking and approval discloses the editor-save boundary", () => {
+    for (const anchor of ["glossary.enforcement-engine", "glossary.risk-tiers", "glossary.governance-interceptor"]) {
+      for (const level of PROFICIENCY_LEVELS) {
+        assert.match(String(getLesson(anchor, level)), /Editor saves are observed, not prevented by FailSafe\./, `${anchor} ${level}`);
+      }
+    }
+  });
+
   test("FX591 getLesson falls back when the requested level is absent", () => {
     // Synthetic lesson with only an intermediate body — exercises the
     // documented fallback chain without depending on registry gaps.

@@ -6,7 +6,7 @@ import { LedgerRecorder } from '../../governance/adapters/LedgerRecorder';
 interface CapturedAppend {
   eventType: string;
   agentDid: string;
-  agentTrustAtAction: number;
+  agentTrustAtAction?: number;
   artifactPath?: string;
   artifactHash?: string;
   riskGrade?: string;
@@ -115,11 +115,12 @@ suite('LedgerRecorder (FX303)', () => {
     assert.equal(appended[0].agentTrustAtAction, 0.42);
   });
 
-  test('FX303 record — null trustScore falls back to 0.0', async () => {
+  test('FX303 record — an agent without a trust record gives no trust value', async () => {
     const { ledger, policyEngine, trustEngine, appended } = makeStubs({ trustScore: null });
     const r = new LedgerRecorder(ledger, policyEngine, trustEngine, { enableLedger: true });
     await r.record(REQ as never, POLICY_PASS as never, 'nonce-6');
-    assert.equal(appended[0].agentTrustAtAction, 0.0);
+    assert.equal(appended.length, 1);
+    assert.equal(appended[0].agentTrustAtAction, undefined);
   });
 
   test('FX303 record — missing getPolicyHash leaves payload.policyHash undefined', async () => {

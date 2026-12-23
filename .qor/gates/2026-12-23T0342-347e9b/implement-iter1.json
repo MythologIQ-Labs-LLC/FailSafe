@@ -1,0 +1,46 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-23T0342-347e9b",
+  "files_touched": [
+    "FailSafe/extension/README.md",
+    "FailSafe/extension/src/contracts/README.md",
+    "FailSafe/extension/src/contracts/index.ts",
+    "FailSafe/extension/src/contracts/ledger_entry.json",
+    "FailSafe/extension/src/contracts/types.ts",
+    "FailSafe/extension/src/governance/ComplianceExporter.ts",
+    "FailSafe/extension/src/governance/adapters/LedgerRecorder.ts",
+    "FailSafe/extension/src/qorelogic/ledger/LedgerManager.ts",
+    "FailSafe/extension/src/sentinel/engines/VerdictEngine.ts",
+    "FailSafe/extension/src/shared/types/ledger.ts",
+    "FailSafe/extension/src/test/contracts/fixtures.match.test.ts",
+    "FailSafe/extension/src/test/governance/ComplianceExporter.test.ts",
+    "FailSafe/extension/src/test/governance/LedgerRecorder.test.ts",
+    "FailSafe/extension/src/test/governanceAdapter.test.ts",
+    "FailSafe/extension/src/test/qorelogic/LedgerTrustValues.test.ts",
+    "docs/wiki/Ledger-Checkpoints-and-Integrity.md",
+    "docs/wiki/QoreLogic-Governance-Layer.md"
+  ],
+  "commits": [
+    "18ca2c80"
+  ],
+  "plan_sha256": "5a0bfafef1197dd5f3b0a6b8def82d3720304846134df3013ebfe3598fc91d61",
+  "test_summary": {
+    "passed": 54,
+    "failed": 0,
+    "skipped": 0,
+    "command": "the test files this change adds or edits, on the combined branch, on Linux"
+  },
+  "report_path": ".failsafe/governance/evidence/issue-473-trust-values/IMPLEMENTATION.md",
+  "report_content_hash": "a1e4cb3aff980c85c6e204e903bd4f12d179dba8d3d55414782f9fd96cf5efe3",
+  "delivery_status": "implemented after the audit PASS; not sealed or merged",
+  "ts": "2026-12-23T03:42:03Z",
+  "source_revision": "5919629877539b14acf5df4bf947a54f6903bf45",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T03:42:03Z"
+  }
+}

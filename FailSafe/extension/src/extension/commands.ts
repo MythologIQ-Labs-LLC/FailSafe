@@ -539,7 +539,7 @@ export function registerGovernanceCommands(
         {
           label: "$(lock) Enforce",
           description:
-            "Default — full governance: intent-gated saves, L3 approvals.",
+            "Default. Policy checks and L3 approvals on supported paths. Editor saves are observed, not prevented by FailSafe.",
           value: "enforce",
         },
         {
@@ -636,7 +636,7 @@ export function registerGovernanceCommands(
       const active = await intentService.getEnforcedActiveIntent();
       if (!active) {
         const choice = await vscode.window.showInformationMessage(
-          "FailSafe: No Active Intent. Writes are BLOCKED.",
+          "FailSafe: No Active Intent. Policy may deny actions on supported paths. Editor saves are observed, not prevented by FailSafe.",
           "Create Intent",
           "Set Governance Mode",
         );

@@ -29,7 +29,16 @@ export class IntentHistoryLog {
 
   // D3: Verify chain integrity (tamper detection)
   async verifyChainIntegrity(): Promise<{ valid: boolean; brokenAt?: number; error?: string }> {
+    return this.checkChain(await this.loadAllEntries());
+  }
+
+  /** The entries together with the check of those same entries: one read, so no line escapes it. */
+  async readChecked(): Promise<{ entries: IntentHistoryEntry[]; valid: boolean }> {
     const entries = await this.loadAllEntries();
+    return { entries, valid: this.checkChain(entries).valid };
+  }
+
+  private checkChain(entries: IntentHistoryEntry[]): { valid: boolean; brokenAt?: number; error?: string } {
     if (entries.length === 0) return { valid: true };
 
     let expectedPrevHash = GENESIS_HASH;

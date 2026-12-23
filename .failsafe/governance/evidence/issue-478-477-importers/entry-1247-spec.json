@@ -1,0 +1,14 @@
+{
+ "number": 1247,
+ "title": "PLAN - plan-importers-478-477 (iteration 2)",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:04Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-23T0342-9e0d91`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-importers-478-477.md` (iteration 2, sha256 37075037cfc024649b36639f5660582be38fb0f13c4ce903e31143be42a87fe3; supersedes iteration 1, sha256 f8528bb7c5c9e2dd36c92dd42be1d9503d05728449de16c79cec2d1be973d3cc)",
+  "Gate": "`.qor/gates/2026-12-23T0342-9e0d91/plan-iter1.json` (the first plan gate of this session, for iteration 2; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "Plan: Sentry and OpenHands imports stop safely on bad data (#478, #477). Written, and audited 2 times, before the change was made on the branch. The entries of this loop were written together after its last audit, because eight changes were prepared side by side and the ledger is one chain. No person reviewed this plan."
+}

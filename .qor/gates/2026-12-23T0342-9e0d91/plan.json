@@ -1,0 +1,47 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-23T0342-9e0d91",
+  "plan_path": ".failsafe/governance/plans/plan-importers-478-477.md",
+  "phases": [
+    "Sentry cursor (#478)",
+    "OpenHands evidence and key refusal (#477)",
+    "the user's choice to replace a damaged key (#477)"
+  ],
+  "open_questions": [],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "hotfix",
+  "originating_remediation": "FailSafe 6.1.0 release readiness",
+  "boundaries": {
+    "limitations": [
+      "no real Sentry account, no real OpenHands export and no real VS Code Secret Storage is used; the tests use an injected transport and an injected secret store with real files and real HMACs; the damaged stored key is a made-up value, no user report of one is known; a key for which VS Code returns no value is still replaced without a question (LD4)"
+    ],
+    "non_goals": [
+      "closing #478 or #477; protecting a key that VS Code itself reports as absent; a retention rule for the evidence file; the real export layout (B230); a wider reading of the `Link` header; a size limit for one evidence line; a notice when the key is damaged and the user only looks at the timeline"
+    ],
+    "exclusions": [
+      "the HMAC, the record format, the lock, the file writes and `openhands-evidence-file.ts`; package.json, settings, commands, workflows, versions"
+    ]
+  },
+  "feature_inventory_touches": [],
+  "ci_commands": [
+    "`cd FailSafe/extension && npm run compile` - compile sources and tests",
+    "`cd FailSafe/extension && npm run lint` - lint",
+    "`cd FailSafe/extension && npm test` - the TypeScript suites in the extension host, with the three new files",
+    "`cd FailSafe/extension && node --test src/test/docs/integration-contracts.test.cjs src/test/docs/integration-claims.test.cjs` - contracts, citations and claims",
+    "`cd FailSafe/extension && npm run test:runner-coverage` - every new test file has a runner"
+  ],
+  "iteration": 2,
+  "plan_sha256": "37075037cfc024649b36639f5660582be38fb0f13c4ce903e31143be42a87fe3",
+  "supersedes_plan_sha256": "f8528bb7c5c9e2dd36c92dd42be1d9503d05728449de16c79cec2d1be973d3cc",
+  "ts": "2026-12-23T03:42:03Z",
+  "source_revision": "5919629877539b14acf5df4bf947a54f6903bf45",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T03:42:03Z"
+  }
+}

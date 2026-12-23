@@ -64,7 +64,7 @@ Each phase produces specific artifacts and has entry/exit criteria. Skipping a p
 
 **Actions**:
 - Implement changes per the audited plan
-- Enforce Section 4 Razor at save-time via EnforcementEngine
+- Keep Section 4 Razor limits; review and `/qor-audit` check them, and FailSafe does not when a file is saved
 - Record each change to the SOA Ledger
 - Mark blockers complete as they are resolved
 - Implementation staging
@@ -119,10 +119,10 @@ The SHIELD lifecycle is tracked through:
 
 | Rule | Enforcement |
 |------|-------------|
-| Never implement without a PASS verdict | EnforcementEngine blocks saves |
+| Never implement without a PASS verdict | Policy evaluates compliance; editor-save denials do not prevent disk writes |
 | Never release without a session seal | Release pipeline gate |
-| All L3 changes require mandatory audit | L3ApprovalService enforces SLA |
-| Section 4 Razor applied at save-time | EnforcementEngine checks complexity |
+| All L3 changes require mandatory audit | Review; L3ApprovalService queues requests and tracks their deadline, and a saved file is not held back |
+| Section 4 Razor limits hold | Review and `/qor-audit`; not checked when a file is saved |
 | Branch-first, PR-first development | Branch policy validation |
 
 ## Event Types

@@ -51,7 +51,8 @@ suite('AgentConfigInjector Test Suite', () => {
     assert.ok(content.includes(GOVERNANCE_MARKER_START), 'Should contain start marker');
     assert.ok(content.includes(GOVERNANCE_MARKER_END), 'Should contain end marker');
     assert.ok(content.includes('FailSafe Governance (Claude Code)'), 'Should contain system name');
-    assert.ok(content.includes('EnforcementEngine'), 'Should contain governance rules');
+    assert.match(content, /Writes by editors, agents and other tools are observed, not prevented/, 'Should not claim to stop a write (#505, B256)');
+    assert.doesNotMatch(content, /All writes are subject to/);
   });
 
   test('inject() is idempotent (inject twice produces same result)', async () => {

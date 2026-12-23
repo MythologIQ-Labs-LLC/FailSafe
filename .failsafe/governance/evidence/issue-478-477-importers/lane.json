@@ -1,0 +1,15 @@
+{
+ "plan": ".failsafe/governance/plans/plan-importers-478-477.md",
+ "evidence": ".failsafe/governance/evidence/issue-478-477-importers",
+ "iteration": 2,
+ "risk": "L2",
+ "superseded": [
+  "f8528bb7c5c9e2dd36c92dd42be1d9503d05728449de16c79cec2d1be973d3cc"
+ ],
+ "authorization": ".failsafe/governance/evidence/batch-20261223/OWNER-AUTHORIZATION.md",
+ "commits": [
+  "128d7ee2"
+ ],
+ "tests": 54,
+ "session": "2026-12-23T0342-9e0d91"
+}

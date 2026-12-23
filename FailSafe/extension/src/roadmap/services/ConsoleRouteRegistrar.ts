@@ -23,7 +23,7 @@ import { readMetaLedgerArtifact } from "../../qorlogic/consumer/consumer-adapter
 import { ConfigurationProfile } from "../../genesis/ConfigurationProfile";
 import { setupBrainstormRoutes } from "../routes/BrainstormRoute";
 import { setupTrackerConfigRoutes } from "../routes/TrackerConfigRoute";
-import { setupCheckpointRoutes } from "../routes/CheckpointRoute";
+import { setupCheckpointRoutes, trustOverview } from "../routes/CheckpointRoute";
 import { setupActionsRoutes } from "../routes/ActionsRoute";
 import { setupBicameralRoutes } from "../routes/BicameralRoute";
 import { setupOpenDesignRoutes } from "../routes/OpenDesignRoute";
@@ -127,9 +127,9 @@ export interface ConsoleRouteHost {
    *  route deps so the drift/ratify handlers can emit `bicameral.verdict`. */
   eventBus: import("../../shared/EventBus").EventBus;
   /** Returns absolute path to the operator-installed voice-pack directory,
-   *  or null when no pack is installed. When non-null and the directory
-   *  exists, setupAllRoutes mounts it at /vendor (takes priority over the
-   *  default uiDir-served vendor assets). Phase 2 of voice-substrate-extraction. */
+   *  or null when no verified pack is installed. Read on each /vendor request
+   *  (B418); a pack file takes priority over the default uiDir-served vendor
+   *  assets. Phase 2 of voice-substrate-extraction. */
   getVoicePackPath: () => string | null;
   /** #514: modal operator confirmer set by ConsoleServer.setOperatorConfirmer.
    *  Optional so older route-host fixtures stay valid; absent/null -> gated
@@ -168,10 +168,10 @@ export class ConsoleRouteRegistrar {
     // default uiDir mount falls through (which post-extraction holds only the
     // small assets like 3d-force-graph; piper/whisper paths simply 404 and the
     // voice engines emit error:piper_not_vendored — graceful degradation).
-    const voicePackPath = this.host.getVoicePackPath();
-    if (voicePackPath && fs.existsSync(voicePackPath)) {
-      app.use("/vendor", express.static(voicePackPath, { dotfiles: "allow" }));
-    }
+    app.use("/vendor", (req, res, next) => {
+      const pack = this.host.getVoicePackPath(); // B418: per request; the path is set after this runs, and by an install
+      return pack ? express.static(pack, { dotfiles: "allow" })(req, res, next) : next();
+    });
     app.use(express.static(this.host.uiDir, { index: false, dotfiles: "allow" }));
     // Educational Component (v5.2.0): the webview micro-lesson affordance
     // (`roadmap/ui/modules/education-lesson.js`) imports the lesson registry
@@ -420,23 +420,23 @@ export class ConsoleRouteRegistrar {
       const limit = Math.min(Number(_req.query.limit) || 20, 100);
       res.json(hub.getRecentVerdicts(limit));
     });
-    app.get("/api/v1/trust", async (_req, res) => {
-      const snap = await hub.buildHubSnapshot();
-      const cps = Object.values((snap.checkpoints as Record<string, unknown>) || {});
-      // A missing/unknown verdict is not affirmative trust evidence (#470).
-      // Until the route can verify provenance/recency, never advertise a green trust score.
-      // Candidate verdicts cannot be credited as verified PASS merely for
-      // containing nonempty references. A verified provenance and freshness
-      // contract must be introduced before reporting any passCount > 0.
-      const verifiedPassCount = 0;
-      res.json({
-        // A numeric score is unavailable until policy evidence can be verified
-        // for provenance, freshness and governing scope.
-        overall: null,
-        status: cps.length === 0 ? "no_evidence" : "unverified",
-        checkpointCount: cps.length,
-        passCount: verifiedPassCount,
-      });
+    app.get("/api/v1/trust", (_req, res) => {
+      // The count comes from the hub's checkpoint summary. The hub snapshot has no
+      // "checkpoints" field; reading that one made every workspace look as if it had
+      // no checkpoints (#470).
+      // Only the count is needed, so no snapshot is built.
+      const overview = trustOverview(hub.getCheckpointSummary().total);
+      // A missing/unknown verdict is not affirmative trust evidence, and candidate
+      // verdicts cannot be credited as verified PASS merely for containing nonempty
+      // references. trustOverview therefore never reports a score or a passed
+      // checkpoint. A verified provenance and freshness contract must be introduced
+      // before that changes.
+      //
+      // "unavailable" means the stored checkpoints could not be counted: the query
+      // failed or the database did not open. It is an error status, so a client that
+      // checks only the status does not read it as "nothing recorded".
+      const code = overview.status === "unavailable" ? 503 : 200;
+      res.status(code).json(overview);
     });
   }
 

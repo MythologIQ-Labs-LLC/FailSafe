@@ -11,7 +11,7 @@
 ## What it does
 On demand, FailSafe lists a Sentry project's issues and maps each one to a risk record keyed `sentry:<id>`, so a re-import updates rather than duplicates. The stages run in a fixed order, and nothing is written unless every list page arrived and the import was not cancelled:
 
-1. **List.** `GET {base}/api/0/organizations/{org}/issues/?project=<slug>&query=<query>&sort=date&limit=100[&environment=<env>]`, following `Link` pagination only to `rel="next"; results="true"` on the same HTTPS origin and path (10 pages by default, 20 at most). The project-issues endpoint is deprecated. `sort=date` (Last Seen) is pinned because Sentry documents no default order.
+1. **List.** `GET {base}/api/0/organizations/{org}/issues/?project=<slug>&query=<query>&sort=date&limit=100[&environment=<env>]`, following `Link` pagination only to `rel="next"; results="true"` on the same HTTPS origin and path, with the same filters and exactly one usable `cursor` (10 pages by default, 20 at most). The project-issues endpoint is deprecated. `sort=date` (Last Seen) is pinned because Sentry documents no default order.
 2. **Parse and dedupe.** Items that are not objects or have no `id` are skipped (with reasons). Repeated ids count as duplicates; the first wins.
 3. **Release lookups.** List responses carry no release fields, so each issue's first and last release come from `GET {base}/api/0/organizations/{org}/issues/{id}/`.
    - At most `maxReleaseLookups` issues are looked up per import, in list order, so the most recently seen first.
@@ -64,7 +64,7 @@ Sentry documents the rate-limit headers but neither the limited status code nor 
 | `failsafe.integrations.sentry.maxReleaseLookups` | `50` | no | Issue-detail lookups per import, 0-200; 0 turns release lookups off. |
 
 ## Security
-The token is kept in Secure Storage (never read from settings since v6.0.7). If `apiBaseUrl` comes from workspace settings, only a Workspace-scope token is sent there; a User-scope token is refused. The token is placed only in the outbound `Authorization` header and is never returned in an outcome, a message or a log. Before any request, the transport refuses a URL that is not HTTPS, carries credentials, or does not lie under the configured base (host case and default port normalized). Pagination links that leave the origin or path are refused, and the import fails closed. The org must be a slug and issue ids must be numeric before they enter a path.
+The token is kept in Secure Storage (never read from settings since v6.0.7). If `apiBaseUrl` comes from workspace settings, only a Workspace-scope token is sent there; a User-scope token is refused. The token is placed only in the outbound `Authorization` header and is never returned in an outcome, a message or a log. Before any request, the transport refuses a URL that is not HTTPS, carries credentials, or does not lie under the configured base (host case and default port normalized). Pagination links that leave the origin or path, change the filters, or carry no cursor, a blank one, more than one or one with a control character are refused before the token is sent again, and so is a cursor that was already used, however the link is written. The import then fails closed. The cursor value itself is opaque: FailSafe assumes no format. The org must be a slug and issue ids must be numeric before they enter a path.
 
 ## Limitations
 - Live-provider acceptance is pending; the suites drive deterministic fixtures through the injected transport, clock and sleep.
@@ -85,7 +85,7 @@ The token is kept in Secure Storage (never read from settings since v6.0.7). If 
 - `sentry-settings.ts` — settings with defaults and bounds
 - `sentry-to-risk.ts` — pure mapping of canonical issue fields to the Sentry-owned record fields
 - command: `src/extension/sentry-command.ts`
-- tests: `src/test/integrations/sentry/sentry.test.ts`, `sentry-transport.test.ts`, `sentry-import.test.ts`, `sentry-releases.test.ts`; `src/test/roadmap/RiskRegisterManager.outcome.test.ts`
+- tests: `src/test/integrations/sentry/sentry.test.ts`, `sentry-cursor.test.ts`, `sentry-transport.test.ts`, `sentry-import.test.ts`, `sentry-releases.test.ts`; `src/test/roadmap/RiskRegisterManager.outcome.test.ts`
 
 ## Verified surface
 Re-verified on docs.sentry.io on 2026-10-15 UTC:

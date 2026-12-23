@@ -1,0 +1,16 @@
+{
+ "number": 1279,
+ "title": "GATE TRIBUNAL - plan-ci-windows-lock-and-backup-tests (iteration 1) VETO",
+ "fields": {
+  "Timestamp": "2026-12-23T06:33:06Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0633-658713`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-ci-windows-lock-and-backup-tests.md` (iteration 1, sha256 c65b28dfbd6fac1c3bca4df452170ead94e2dffe2bb6dd2ada54caf0b0776820; copy at `.failsafe/governance/evidence/ci-windows-tests-2/PLAN-iter1.md`)",
+  "Report": "`.failsafe/governance/evidence/ci-windows-tests-2/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)",
+  "Gate": "none written: one audit gate is written per session, for the iteration that ends the loop"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: two test files of the new step stop the whole test process on Windows under Node 22, as earlier records say, and the plan expected no failure. Nothing had been implemented. Shadow Genome Failure Entry #448."
+}

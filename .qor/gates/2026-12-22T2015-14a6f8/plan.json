@@ -1,0 +1,72 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-22T2015-14a6f8",
+  "ts": "2026-12-22T20:15:38Z",
+  "plan_path": ".failsafe/governance/plans/plan-mcp-ignore-server-schemas.md",
+  "phases": [
+    "the client and the parsers"
+  ],
+  "open_questions": [],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "hotfix",
+  "originating_remediation": "FailSafe review of 2026-12-22 (editor freeze from a server schema)",
+  "boundaries": {
+    "limitations": [
+      "tests ran on Linux only (Node 22.24.0)",
+      "a very large result can still hold up the extension host, because the SDK buffers up to 10 MB and parses it before FailSafe sees it",
+      "a Bicameral list that holds entries which are not objects drops those entries without a message, as it did before for a server that declares no schema",
+      "a text answer that is not JSON still reads as an empty result, as before",
+      "the servers are local programs that already run with the user's rights, so this is a reliability fix more than a new security boundary"
+    ],
+    "non_goals": [
+      "a size limit for the shared host",
+      "checking every field of a Bicameral or Open Design result",
+      "changing any runtime guard"
+    ],
+    "exclusions": [
+      "any new dependency",
+      "any change to the SDK",
+      "any change under `.github/`",
+      "version bump, tag or publication"
+    ]
+  },
+  "feature_inventory_touches": [
+    {
+      "entry_id": "FX800",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/integrations/mcp/McpClientHost.sdkStdio.test.ts",
+      "test_descriptor": "a call to a tool whose result breaks its own schema returns the content instead of a validation error"
+    },
+    {
+      "entry_id": "FX1024",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/integrations/mcp/McpClientHost.sdkStdio.test.ts",
+      "test_descriptor": "a server whose schema does not compile keeps its tool list"
+    },
+    {
+      "entry_id": "FX527",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/integrations/bicameral/parsers.malformedLists.test.ts",
+      "test_descriptor": "a drifted field that is an object is refused instead of read as no drift"
+    }
+  ],
+  "ci_commands": [
+    "`cd FailSafe/extension && npm run compile` - compile sources and tests",
+    "`cd FailSafe/extension && npm run lint` - ESLint",
+    "`cd FailSafe/extension && npx mocha --ui tdd --exit out/test/integrations/bicameral/parsers.malformedLists.test.js out/test/integrations/mcp/McpClientHost.sdkStdio.test.js out/test/integrations/mcp/McpClientHost.test.js out/test/integrations/mcp/McpClientHost.admission.test.js` - focused run",
+    "`npm --prefix FailSafe/extension run test:node` - repository node guard suites",
+    "`node .failsafe/governance/evidence/issue-736/razor736.cjs FailSafe/extension src/integrations/mcp/McpClientHost.ts src/integrations/mcp/mcpClient.ts src/integrations/bicameral/parsers.ts` - Section 4 measurement"
+  ],
+  "iteration": 1,
+  "source_revision": "c3ad6394434e1cd489d778132f22ad945bc1ae73",
+  "plan_sha256": "da735e2e84d4491950f768b0c06863ed3fd79c1bc2200da5ce1693cce8996776",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-22T20:15:38Z"
+  }
+}

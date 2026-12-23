@@ -51,7 +51,11 @@ export interface LedgerEntry {
   timestamp: string;
   eventType: LedgerEventType;
   agentDid: string;
-  agentTrustAtAction: number;
+  /**
+   * The trust value the writer recorded; null when none was recorded (unknown).
+   * A number is not always a measured score: see "Reading agentTrustAtAction" in contracts/README.md.
+   */
+  agentTrustAtAction: number | null;
   modelVersion?: string;
   artifactPath?: string;
   artifactHash?: string;

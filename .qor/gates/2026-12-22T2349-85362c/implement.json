@@ -1,0 +1,62 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-22T2349-85362c",
+  "ts": "2026-12-23T00:31:29Z",
+  "files_touched": [
+    "CHANGELOG.md",
+    "FailSafe/extension/CHANGELOG.md",
+    "FailSafe/extension/README.md",
+    "FailSafe/extension/docs/PROCESS_GUIDE.md",
+    "FailSafe/extension/package.json",
+    "FailSafe/extension/src/education/glossary-content-2.ts",
+    "FailSafe/extension/src/education/glossary-content.ts",
+    "FailSafe/extension/src/qorelogic/AgentConfigInjector.ts",
+    "FailSafe/extension/src/shared/components/InfoHint.ts",
+    "FailSafe/extension/src/test/education/lessons.test.ts",
+    "FailSafe/extension/src/test/qorelogic/AgentConfigInjector.test.ts",
+    "docs/BACKLOG.md",
+    "docs/FEATURE_INDEX.md",
+    "docs/GOVERNANCE_INDEX.md",
+    "docs/VS_CODE_AGENTS_WINDOW.md",
+    "docs/architecture/INTEGRATION_PORTFOLIO.md",
+    "docs/architecture/integrations/agent-config-injection.md",
+    "docs/governance-mode-transitions.md",
+    "docs/wiki/Configuration-Reference.md",
+    "docs/wiki/Governance-Modes.md",
+    "docs/wiki/Home.md",
+    "docs/wiki/QoreLogic-Governance-Layer.md",
+    "docs/wiki/Risk-Grading-and-Policies.md",
+    "docs/wiki/SHIELD-Lifecycle-Workflow.md",
+    "docs/wiki/Security-Model.md",
+    "docs/wiki/Sentinel-Enforcement-Engine.md",
+    "docs/wiki/Troubleshooting-and-FAQ.md",
+    "docs/wiki/Trust-Engine-and-Agents.md"
+  ],
+  "commits": [
+    "6615d23e",
+    "98de0b62",
+    "667dcee7",
+    "970d5022",
+    "c9d07a2f"
+  ],
+  "test_summary": {
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "command": "npx mocha --ui tdd --exit (lessons and AgentConfigInjector suites, with a stand-in for the vscode module) (FailSafe/extension)"
+  },
+  "source_revision": "ef47a4eae577e819e1b307ba1d0ebcb146488f9c",
+  "audited_source_revision": "6615d23ea0875d60424fcab340652d807b032199",
+  "plan_sha256": "59687a1a37ccba05822fb908fc4067883ea3015b39414d78177cb567ce0639ce",
+  "report_path": ".failsafe/governance/evidence/issue-505-wording/IMPLEMENTATION.md",
+  "report_content_hash": "14467ac98014cc9c7b5ad416042c84de25daae4c7810e94c49f895e9a98d9943",
+  "delivery_status": "implemented before the audit; not sealed or merged",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T00:31:29Z"
+  }
+}

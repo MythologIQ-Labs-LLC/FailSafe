@@ -4,11 +4,10 @@
  * register lock so the replay-nonce store can use it too; each store passes
  * its own typed errors.
  *
- * The lock is proper-lockfile's mkdir lock at `<file>.lock`. The caller, not
- * the library, decides what counts as contention, and the caller, not the
- * library, removes the lock directory: only while the directory is still the
- * one this holder created and the lock budget has not run out, so a holder
- * that stalled never deletes a lock another process has since taken.
+ * The lock is proper-lockfile's mkdir lock at `<file>.lock`, with one file in
+ * it that names its holder (lockOwner.ts). This module, not the library,
+ * decides what counts as contention, clears a stale lock and removes the lock
+ * directory, so no process deletes a lock that another one has since taken.
  *
  * Waiters queue first-come, first-served (lockQueue.ts, #528): a writer
  * making back-to-back updates queues behind a waiter that arrived earlier.
@@ -19,6 +18,7 @@ import * as fs from "fs";
 import * as path from "path";
 import * as lockfile from "proper-lockfile";
 import { Logger } from "../Logger";
+import { clearStaleLock, LockOwner, removeEmptyLockDir } from "./lockOwner";
 import { LockQueue, QueueSeams } from "./lockQueue";
 
 /** The store-specific failures; each store words them for its own file. */
@@ -47,16 +47,14 @@ export interface FileLockOptions {
 export interface FileLock {
   /** Throws the store's "lost" error unless this holder still owns the lock. */
   assertHeld(): void;
+  /** Replaces the locked file, or throws "lost" with nothing written once another process took over. */
+  commit(data: string): void;
   /** Never throws. */
   release(): void;
 }
 
-interface LockIdentity { dev: bigint; ino: bigint; mtimeNs: bigint; birthtimeNs: bigint }
-
 const CONTENTION = new Set(["ELOCKED", "EPERM", "EACCES", "EBUSY"]);
 const TRANSIENT = new Set(["EPERM", "EACCES", "EBUSY"]);
-const RELEASE_ATTEMPTS = 3;
-const RELEASE_RETRY_MS = 20;
 const LOCK_MARGIN_MS = 1000;
 const HEAD_POLL_MS = 5;
 const held = new Set<string>();
@@ -83,24 +81,6 @@ export function reentryKey(file: string): string {
     : resolved;
 }
 
-function readIdentity(lockDir: string): LockIdentity | null {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      const st = fs.lstatSync(lockDir, { bigint: true });
-      if (!st.isDirectory() || st.isSymbolicLink()) return null;
-      return { dev: st.dev, ino: st.ino, mtimeNs: st.mtimeNs, birthtimeNs: st.birthtimeNs };
-    } catch (error) {
-      if (attempt >= 3 || !TRANSIENT.has(errorCode(error))) return null;
-      sleepSync(10);
-    }
-  }
-}
-
-function sameIdentity(a: LockIdentity | null, b: LockIdentity | null): boolean {
-  return !!a && !!b && a.dev === b.dev && a.ino === b.ino &&
-    a.mtimeNs === b.mtimeNs && a.birthtimeNs === b.birthtimeNs;
-}
-
 /** Is a failed acquire waiting on a real lock, or blocked for good? */
 function isContention(lockDir: string): boolean {
   try {
@@ -121,20 +101,31 @@ function lockPresent(lockDir: string): boolean {
   }
 }
 
-function tryLock(file: string, opts: FileLockOptions): (() => void) | string {
+/**
+ * One attempt. proper-lockfile never judges the lock stale here (stale:
+ * Infinity): it would remove the directory by path alone. clearStaleLock does.
+ */
+function tryLock(file: string, opts: FileLockOptions, owner: LockOwner): (() => void) | string {
+  const attempt = (): (() => void) => lockfile.lockSync(file, {
+    realpath: false,
+    stale: Infinity,
+    update: opts.staleMs / 2,
+    fs: { ...fs, mkdirSync: () => owner.take(), rmdirSync: () => owner.drop() },
+    onCompromised: (err) => logger.warn(`${opts.label} lock compromised`, err),
+  });
   try {
-    return lockfile.lockSync(file, {
-      realpath: false,
-      stale: opts.staleMs,
-      fs,
-      onCompromised: (err) => logger.warn(`${opts.label} lock compromised`, err),
-    });
+    return attempt();
   } catch (error) {
-    return errorCode(error);
+    if (errorCode(error) !== "ELOCKED") return errorCode(error);
+  }
+  try {
+    return clearStaleLock(`${file}.lock`, opts.staleMs) ? attempt() : "ELOCKED";
+  } catch (error) {
+    return errorCode(error) === "ENOENT" ? "ELOCKED" : errorCode(error);
   }
 }
 
-function waitForLock(file: string, opts: FileLockOptions, now: () => number): void {
+function waitForLock(file: string, opts: FileLockOptions, now: () => number, owner: LockOwner): void {
   const lockDir = `${file}.lock`;
   const startedAt = now();
   const deadline = startedAt + opts.timeoutMs;
@@ -147,7 +138,7 @@ function waitForLock(file: string, opts: FileLockOptions, now: () => number): vo
     queue.arrive();
     for (;;) {
       if (queue.mayAttempt(now() >= patientAt)) {
-        const outcome = tryLock(file, opts);
+        const outcome = tryLock(file, opts, owner);
         if (typeof outcome === "function") return;
         if (outcome === "ENOENT" && !parentRetried && opts.ensureParent) {
           parentRetried = true;
@@ -178,21 +169,34 @@ export function acquireFileLock(target: string, opts: FileLockOptions): FileLock
   if (held.has(key)) throw opts.errors.reentrant();
   const now = opts.now ?? (() => performance.now());
   const lockDir = `${file}.lock`;
-  waitForLock(file, opts, now);
+  const owner = new LockOwner(lockDir);
+  waitForLock(file, opts, now, owner);
   const acquiredAt = now();
-  const identity = readIdentity(lockDir);
+  let committed = false;
   held.add(key);
   const budgetLeft = (): boolean => now() - acquiredAt < opts.staleMs - LOCK_MARGIN_MS;
-  const stillOurs = (): boolean => budgetLeft() && sameIdentity(identity, readIdentity(lockDir));
+  const stillOurs = (): boolean => budgetLeft() && (committed || owner.holds());
+  const assertHeld = (): void => { if (!stillOurs()) throw opts.errors.lost(); };
   return {
-    assertHeld(): void {
-      if (!stillOurs()) throw opts.errors.lost();
+    assertHeld,
+    commit(data: string): void {
+      try {
+        owner.commit(file, data);
+        committed = true;
+      } catch (error) {
+        throw errorCode(error) === "ENOENT" ? opts.errors.lost() : error;
+      }
     },
     release(): void {
       held.delete(key);
       try {
         clearLibraryState(file, opts.label);
-        removeOwnLockDir(lockDir, stillOurs);
+        if (stillOurs()) {
+          owner.forget();
+          removeEmptyLockDir(lockDir, budgetLeft);
+        } else {
+          logger.warn(`Left ${lockDir} in place: it may now belong to another process`);
+        }
       } catch (error) {
         logger.warn(`${opts.label} lock release failed`, error);
       }
@@ -206,27 +210,5 @@ function clearLibraryState(file: string, label: string): void {
     lockfile.unlockSync(file, { realpath: false, fs: { ...fs, rmdirSync: () => undefined } });
   } catch (error) {
     logger.warn(`Could not clear the ${label} lock state`, error);
-  }
-}
-
-/** Guarded lock removal: the full release condition before every rmdir. */
-function removeOwnLockDir(lockDir: string, stillOurs: () => boolean): void {
-  for (let attempt = 1; attempt <= RELEASE_ATTEMPTS; attempt++) {
-    if (!stillOurs()) {
-      logger.warn(`Left ${lockDir} in place: it may now belong to another process`);
-      return;
-    }
-    try {
-      fs.rmdirSync(lockDir);
-      return;
-    } catch (error) {
-      const code = errorCode(error);
-      if (code === "ENOENT") return;
-      if (!TRANSIENT.has(code) || attempt === RELEASE_ATTEMPTS) {
-        logger.warn(`Could not remove ${lockDir} (${code}); stale recovery will clear it`);
-        return;
-      }
-      sleepSync(RELEASE_RETRY_MS);
-    }
   }
 }

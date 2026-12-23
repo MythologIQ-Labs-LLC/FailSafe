@@ -19,7 +19,7 @@ import { ComplianceExporter } from "../governance/ComplianceExporter";
 import { PolicySandbox } from "../governance/PolicySandbox";
 import { RBACManager } from "../governance/RBACManager";
 import { ArtifactHasher } from "../governance/ArtifactHasher";
-import { CommitGuard } from "../governance/CommitGuard";
+import { CommitGuard, startCommitGuard } from "../governance/CommitGuard";
 import { ProvenanceTracker } from "../governance/ProvenanceTracker";
 import { SystemRegistry } from "../qorelogic/SystemRegistry";
 import { CoreSubstrate } from "./bootstrapCore";
@@ -183,8 +183,10 @@ export async function bootstrapGovernance(
   // bootstrapServers repoints at the live ConsoleServer port. 7777 remains
   // only the no-server-yet fallback (hook heals on next install).
   const commitGuardPortSource = { current: () => 7777 };
-  const commitGuard = new CommitGuard(core.workspaceRoot, () =>
-    commitGuardPortSource.current(),
+  const commitGuard = startCommitGuard(
+    core.workspaceRoot,
+    () => commitGuardPortSource.current(),
+    (err) => logger.warn("Commit hook repair failed", err),
   );
   const provenanceRegistry = new SystemRegistry(core.workspaceRoot);
   const provenanceTracker = new ProvenanceTracker(

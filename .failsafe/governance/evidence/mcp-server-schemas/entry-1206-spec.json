@@ -1,0 +1,15 @@
+{
+ "number": 1206,
+ "title": "IMPLEMENT - plan-mcp-ignore-server-schemas (iteration 1); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-22T22:30:07Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-22T2015-14a6f8`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-mcp-ignore-server-schemas.md` (iteration 1, sha256 da735e2e84d4491950f768b0c06863ed3fd79c1bc2200da5ce1693cce8996776), audited PASS #1205",
+  "Report": "`.failsafe/governance/evidence/mcp-server-schemas/IMPLEMENTATION.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-22T2015-14a6f8/implement-iter1.json` (singleton implement.json is identical; ai_provenance implement / claude; human_oversight absent)"
+ },
+ "body": "IMPLEMENT record. Source 0b388156 is the audited source on top of #759. 58 focused tests pass; lint 0 errors; test:node has one failure, T8, which needs PowerShell. Linux only; no real Bicameral or Open Design server was run. Known gaps N1 to N6 are in the report. No person reviewed this. Not sealed; the merge waits for the hosted Full Test Suite on the final head."
+}

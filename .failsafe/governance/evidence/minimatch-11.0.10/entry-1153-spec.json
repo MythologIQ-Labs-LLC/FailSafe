@@ -1,0 +1,16 @@
+{
+ "number": 1153,
+ "title": "PLAN - plan-minimatch-11-0-10-lockfile (iteration 1)",
+ "fields": {
+  "Timestamp": "2026-12-22T01:27:30Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-22T0127-bae2c3`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-minimatch-11-0-10-lockfile.md` (iteration 1, sha256 8b54fe920ae84678cda62aa251e363ee040444bff273a8e6bd1f996a7a4bdeae)",
+  "Candidate": "branch fix/minimatch-11.0.8-lockfile at 2910872b7359a2895c09e41e99abaa4a5f7faab2 (lock-only minimatch 11.0.5 -> 11.0.8); baseline main d06c666b10ce622ed25868aa3f9b84aa025233fc; owner authorization 8 (sha256 0142f98e422f5d8d47ac61fc68849ac42462eea8e1daf71632c5b2fcfedad855)",
+  "Evidence": "`.failsafe/governance/evidence/minimatch-11.0.10/PLAN-EVIDENCE.md`",
+  "Gate": "`.qor/gates/2026-12-22T0127-bae2c3/plan-iter1.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "PLAN iteration 1 for the bounded minimatch update by the Governor (AI); no human reviewed it. Owner authorization 8 directs minimatch 11.0.10, lockfile-only, no unrelated dependency change and no incompatible override. Main d06c666b locks ten minimatch copies: production node_modules/minimatch 11.0.5 (glob 14.0.6 ^11.0.5); dev 9.0.9 under typescript-estree, test-cli and mocha; dev 10.2.5 under vsce; dev 3.1.5 under five tools. Alerts read with gh api: #193 GHSA-cf2h (high, 11.0.0-11.0.6), #192 GHSA-hqmv (11.0.3-11.0.7), #196 GHSA-c859 (7.4.0-11.0.7), #183 GHSA-g3hv (7.0.0-<11.0.1, dev); GHSA-3924 (low, 11.0.6-11.0.9) covers this branch's 11.0.8. minimatch 11.0.10 (engines 20 || >=22, same dependencies, integrity checked by npm pack) is outside all five, so it clears #193, #192, the production part of #196 and GHSA-3924; the dev 9.x/10.x copies stay because no 9.x or 10.x release is patched and an override across majors is incompatible, so #183 and the dev part of #196 remain. Prototype on Node v24.19.0 / npm 11.17.0: git merge-tree of 2910872b and d06c666b is conflict-free; setmm.cjs rewrites only version, resolved and integrity; the lock differs from main in one entry (lock blob c3deba54); npm install --package-lock-only and npm ci leave it unchanged; npm audit --omit=dev drops the minimatch record (2 -> 1, ws remains). Finding: glob 14.0.6 inlines minimatch 11.0.5 source into the index.min.js the extension bundles, so shipped JavaScript is byte-identical (main.js sha256 2908666c) and its exposure is unchanged; glob 14.0.8 inlines 11.0.10 (owner question Q1, not planned). No floor test added (Q2). Plan: merge main by merge commit, lock 11.0.10, then npm ci, compile, lint, dependency floors, test:node, audit before and after, one host VSIX with validate-vsix and bundle equality. A three-way merge with #750's lock is conflict-free; the second to land re-merges (Q3). plan_iteration_status_lint rc 0; plan_text_consistency_lint rc 0; plan_grep_lint 4 citations rc 0. Next: independent /qor-audit. No implementation, push or merge."
+}

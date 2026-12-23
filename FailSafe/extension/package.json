@@ -703,7 +703,7 @@
         "failsafe.qorelogic.strictMode": {
           "type": "boolean",
           "default": false,
-          "description": "Enable strict governance (block on all warnings)"
+          "description": "Reserved for a strict mode. No check reads it yet, so it changes nothing."
         },
         "failsafe.governance.mode": {
           "type": "string",
@@ -715,7 +715,7 @@
           "enumDescriptions": [
             "Observe only - No blocking, just visibility and logging. Zero friction.",
             "Assist - Smart defaults, auto-intent creation, gentle prompts.",
-            "Enforce - Default. Full control, intent-checked saves (a denied editor save is reported, not prevented), L3 approvals."
+            "Enforce - Default. Policy checks and L3 approvals on supported governance paths. Editor saves are observed, not prevented by FailSafe."
           ],
           "default": "enforce",
           "description": "Governance mode determines how FailSafe interacts with your workflow. Enforce is the default; switch to 'assist' or 'observe' for lighter-touch governance."

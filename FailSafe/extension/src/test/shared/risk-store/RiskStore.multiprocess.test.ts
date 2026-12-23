@@ -159,8 +159,8 @@ suite('RiskStore across processes (#517 FX972)', function () {
       }));
       assert.equal(code, 'LOCK_LOST');
       assert.ok(fs.existsSync(lockDir), 'the thief\'s lock directory must survive the release');
-      // The store's own identity is dev, ino, mtime and birthtime; Linux reuses a freed inode at once,
-      // so the thief's directory is told apart by (ino, mtime), as the store tells it apart.
+      // Linux reuses a freed inode at once, so the thief's directory is told apart by (ino, mtime);
+      // the store itself tells holders apart by their owner file (B224).
       const now = fs.lstatSync(lockDir, { bigint: true });
       assert.equal(`${now.ino}:${now.mtimeNs}`, `${stolen.ino}:${stolen.mtimeNs}`);
       assert.notEqual(`${stolen.ino}:${stolen.mtimeNs}`, parentId);

@@ -1,0 +1,15 @@
+{
+ "plan": ".failsafe/governance/plans/plan-voice-b418-rag-b419.md",
+ "evidence": ".failsafe/governance/evidence/b418-b419-voice-rag",
+ "iteration": 2,
+ "risk": "L2",
+ "superseded": [
+  "78759ead99e7d914a28c6617fc0a421ffe9d48fd02db80995951a71523655652"
+ ],
+ "authorization": ".failsafe/governance/evidence/batch-20261223-2/OWNER-AUTHORIZATION.md",
+ "commits": [
+  "c1ba1b2e"
+ ],
+ "tests": 29,
+ "session": "2026-12-23T0513-42678c"
+}

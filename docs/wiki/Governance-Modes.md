@@ -7,8 +7,8 @@ FailSafe supports three governance modes to match your workflow needs. Mode dete
 | Mode | Blocking | Friction | Best For |
 |------|----------|----------|----------|
 | **Observe** | Never | Zero | New users, exploration, learning |
-| **Assist** | On warnings | Low | Most development workflows (recommended) |
-| **Enforce** | On all L2+ | High | Compliance, regulated industries |
+| **Assist** | Never; warns | Low | Most development workflows (recommended) |
+| **Enforce** | Policy gates on supported paths; editor saves are observational | High | Governed development |
 
 ## Switching Modes
 
@@ -46,7 +46,7 @@ FailSafe: Set Governance Mode
 - L3 queue operates in notification-only mode
 - Break-glass protocol is available but not required
 
-**Default for**: New installations
+**Default for**: Explicit Observe selection
 
 **When to use**:
 - Evaluating FailSafe for the first time
@@ -59,7 +59,7 @@ FailSafe: Set Governance Mode
 **Behavior**: Smart defaults, auto-intent creation, gentle prompts.
 
 - Sentinel audits run and may prompt for risky changes
-- Auto-intent creation when missing (saves proceed with auto-generated intent)
+- Auto-intent creation when missing, for saves the policy check allows
 - L2 changes generate warning prompts but proceed
 - L3 changes are queued for approval with SLA tracking
 - Risk-aware suggestions and guidance
@@ -74,16 +74,16 @@ FailSafe: Set Governance Mode
 
 ### Enforce Mode
 
-**Behavior**: Full control, intent-gated saves, L3 approvals required.
+**Behavior**: Policy checks and L3 approvals on supported paths. Editor saves are observed, not prevented by FailSafe.
 
-- **Intent-gated saves**: Every save requires a declared intent
-- **L3 mandatory approval**: Human must approve all L3 changes
+- **Editor-save policy checks**: A denial is reported; VS Code may still persist the edit
+- **L3 approval**: Findings that need a person, and some proposals, wait in the approval queue. An L3 file saved in the editor is not held back
 - **No auto-approve**: Even L1 changes are logged with full context
 - **Break-glass available**: Emergency override with time limit and audit trail
-- **Commit hooks enforced**: Pre-commit guard validates governance state
+- **Optional commit check**: `FailSafe: Install Commit Hook` adds a pre-commit check that needs an active intent. It lets the commit through when VS Code is closed
 - **SLA enforcement**: L3 queue auto-prunes expired items
 
-**Default for**: Never (opt-in only)
+**Default for**: New and never-configured installations; explicit settings are retained
 
 **When to use**:
 - Regulated industries (healthcare, finance, government)

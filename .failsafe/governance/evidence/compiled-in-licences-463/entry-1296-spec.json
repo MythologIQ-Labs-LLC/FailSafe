@@ -1,0 +1,15 @@
+{
+ "number": 1296,
+ "title": "IMPLEMENT - plan-compiled-in-licences-463 (iteration 3); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-23T19:49:23Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-23T1949-a0e9d3`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-compiled-in-licences-463.md` (iteration 3, sha256 b97a373dc93d9d40291c4ce90be15329d192c8d3c4f599a1c7e7a80d51bdb721), audited PASS #1295",
+  "Report": "`.failsafe/governance/evidence/compiled-in-licences-463/IMPLEMENTATION.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T1949-a0e9d3/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)"
+ },
+ "body": "IMPLEMENT record for bad94e77: every library found inside the runtime ships its licence text (#463). The test files that use the runtime fixtures pass 84 tests on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head."
+}

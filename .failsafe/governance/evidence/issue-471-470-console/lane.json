@@ -1,0 +1,15 @@
+{
+ "plan": ".failsafe/governance/plans/plan-console-471-470.md",
+ "evidence": ".failsafe/governance/evidence/issue-471-470-console",
+ "iteration": 2,
+ "risk": "L2",
+ "superseded": [
+  "2ba5e3b6c60934ecca96ac34ba956d20634dfef2d994cfa8c0a2540d50af3816"
+ ],
+ "authorization": ".failsafe/governance/evidence/batch-20261223/OWNER-AUTHORIZATION.md",
+ "commits": [
+  "b7ca549a"
+ ],
+ "tests": 56,
+ "session": "2026-12-23T0342-7d3680"
+}

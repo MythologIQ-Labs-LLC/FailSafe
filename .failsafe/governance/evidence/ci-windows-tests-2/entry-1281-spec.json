@@ -1,0 +1,16 @@
+{
+ "number": 1281,
+ "title": "GATE TRIBUNAL - plan-ci-windows-lock-and-backup-tests (iteration 2) PASS",
+ "fields": {
+  "Timestamp": "2026-12-23T06:33:07Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0633-658713`",
+  "Risk Grade": "L2",
+  "Verdict": "PASS",
+  "Target": "`.failsafe/governance/plans/plan-ci-windows-lock-and-backup-tests.md` (iteration 2, sha256 8e526b8a339b9d484acc464627b19dd7448ceec7a27cf5b0bc3bc4b990120805)",
+  "Report": "`.failsafe/governance/evidence/ci-windows-tests-2/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0633-658713/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/ci-windows-tests-2/OWNER-AUTHORIZATION.md`, sha256 5c3edef50bc61f320bef7a488ea6973ef423b39f717be243fe55e3cef96995f5)"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. The hosted Windows run on the pull request is the proof, and the merge waits for it: the seven files must pass there, and the (j), (j spelled) and (o) rows must run. B224 is ticked in the next change, with the run named. Audit note N1 (npx without a local mocha) is left."
+}

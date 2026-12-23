@@ -14,14 +14,13 @@ FailSafe uses targeted activation events (not startup-wide). Trigger activation 
 
 #### "Node.js version mismatch / native module errors"
 
-FailSafe requires Node.js 18+. The extension uses `better-sqlite3` which requires matching Node ABI versions:
+FailSafe development requires Node.js 22 or later. The extension uses `better-sqlite3`, which requires matching Node ABI versions:
 
 ```bash
 # Check your Node version
 node --version
 
-# Required: v18+
-# Recommended: v20.18.1 (see .nvmrc)
+# Required: v22 (see .nvmrc)
 ```
 
 If using VS Code with a different Node version, the extension will attempt to download pre-built binaries automatically.
@@ -71,22 +70,21 @@ Fixed in v4.6.2/v4.6.3. If you're on an older version, update. The fix adds `dot
 
 ### Governance
 
-#### "Saves blocked unexpectedly in Enforce mode"
+#### "Editor-save policy denial"
 
-In Enforce mode, all L2+ changes require explicit intent:
+Policy can deny an editor save, for example when no intent is active, when the intent is not approved, or when the file is outside its scope. Editor saves are observed, not prevented by FailSafe. The file may still reach disk:
 
-1. Check your governance mode: `FailSafe: Set Governance Mode`
-2. If testing, switch to `observe` or `assist` mode
-3. For L3 blocks, check the L3 approval queue in the Command Center
+1. Make sure an active intent covers the file. Create one with the button on the message. In Enforce mode, then approve it with `FailSafe: Approve or Veto the Active Intent`
+2. Check your governance mode: `FailSafe: Set Governance Mode`. Observe and Assist mode still show this message for a medium-risk or high-risk file with no active intent
+3. For actions waiting on an L3 approval, check the L3 approval queue in the Command Center
 
 #### "L3 approval queue not processing"
 
-The L3 queue auto-prunes expired items based on the SLA setting:
+The L3 queue auto-prunes expired items based on the SLA in `.failsafe/config/sentinel.yaml`, which overrides the VS Code setting `failsafe.qorelogic.l3SLA`:
 
-```json
-{
-  "failsafe.qorelogic.l3SLA": 120
-}
+```yaml
+qorelogic:
+  l3SLA: 120
 ```
 
 Check if the SLA is too aggressive for your workflow.
@@ -104,7 +102,6 @@ Trust recovery is intentionally asymmetric (hard to earn, easy to lose):
 #### "Sentinel not detecting changes"
 
 Verify:
-- `failsafe.sentinel.enabled` is `true`
 - The workspace root has a `.failsafe/` directory
 - The file is in a watched directory
 
@@ -124,7 +121,7 @@ Heuristic patterns have configurable false positive rates. You can:
 A: No. FailSafe is local-first. All governance decisions are made locally. Internet is only needed for extension installation and qor-logic skill ingestion.
 
 **Q: Does FailSafe slow down my editor?**
-A: Minimal impact. Heuristic checks are sub-millisecond. The Sentinel daemon runs asynchronously. LLM-assisted mode adds latency only for flagged events.
+A: Minimal impact. Heuristic checks are sub-millisecond. The Sentinel daemon runs asynchronously. LLM-assisted mode asks the model about every file Sentinel checks; hybrid mode only for files with a finding above low severity.
 
 **Q: Can I use FailSafe with multiple AI agents simultaneously?**
 A: Yes. FailSafe's Multi-Agent Governance Fabric detects and governs Claude, Copilot, Codex, and other agents concurrently via terminal correlation.
@@ -132,7 +129,7 @@ A: Yes. FailSafe's Multi-Agent Governance Fabric detects and governs Claude, Cop
 ### Governance
 
 **Q: What happens if I skip the SHIELD lifecycle?**
-A: In `observe` mode, nothing blocks you. In `assist` and `enforce` modes, the EnforcementEngine will warn or block saves that don't comply with governance requirements.
+A: In `observe` mode, nothing blocks you. In `assist` and `enforce` modes, policy evaluation can warn or deny noncompliant actions. Editor-save denials do not prevent disk writes.
 
 **Q: Can I disable governance entirely?**
 A: You can set governance mode to `observe` for zero-friction visibility, or uninstall the extension. The `observe` mode gives you logging without any blocking.

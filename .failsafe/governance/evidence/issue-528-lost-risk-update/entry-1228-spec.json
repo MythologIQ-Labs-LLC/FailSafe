@@ -1,0 +1,16 @@
+{
+ "number": 1228,
+ "title": "GATE TRIBUNAL - plan-risks-528-tracker-244 (iteration 1) VETO",
+ "fields": {
+  "Timestamp": "2026-12-23T03:41:59Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0341-e74ae7`",
+  "Risk Grade": "L3",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-risks-528-tracker-244.md` (iteration 1, sha256 e4e7c5c162be7ba5ec9c3740452b200eb9ad1dbca0fde17e7e28e397f08449d8; its text was not kept, only its hash in the report)",
+  "Report": "`.failsafe/governance/evidence/issue-528-lost-risk-update/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)",
+  "Gate": "none written: one audit gate is written per session, for the iteration that ends the loop"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: one brief refusal left the lock for a whole stale time; the text on another account's lock was untrue; an owner name was used again on a retry. Nothing had been implemented. Shadow Genome Failure Entry #432."
+}

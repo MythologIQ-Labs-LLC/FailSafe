@@ -237,7 +237,7 @@ export class LedgerManager {
                 timestamp: new Date().toISOString(),
                 eventType: request.eventType,
                 agentDid: request.agentDid,
-                agentTrustAtAction: request.agentTrustAtAction || 0,
+                agentTrustAtAction: Number.isNaN(request.agentTrustAtAction) ? null : request.agentTrustAtAction ?? null, // as SQLite stores it
                 gdprTrigger: request.gdprTrigger || false,
                 payload: request.payload || {},
                 entryHash: 'STUB_DISABLED',
@@ -276,7 +276,7 @@ export class LedgerManager {
             timestamp: row.timestamp,
             eventType: request.eventType,
             agentDid: request.agentDid,
-            agentTrustAtAction: request.agentTrustAtAction || 0,
+            agentTrustAtAction: row.agent_trust_at_action,
             entryHash: row.entry_hash,
             prevHash: row.prev_hash,
             signature: row.signature,
@@ -381,7 +381,7 @@ export class LedgerManager {
             timestamp: row.timestamp,
             eventType: row.event_type as LedgerEventType,
             agentDid: row.agent_did,
-            agentTrustAtAction: row.agent_trust_at_action ?? 0,
+            agentTrustAtAction: row.agent_trust_at_action, // null: no trust value was recorded
             modelVersion: row.model_version ?? undefined,
             artifactPath: row.artifact_path ?? undefined,
             artifactHash: row.artifact_hash ?? undefined,

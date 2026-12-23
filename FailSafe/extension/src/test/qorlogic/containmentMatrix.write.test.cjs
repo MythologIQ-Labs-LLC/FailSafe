@@ -119,7 +119,7 @@ for (const [label, suffix] of [['S1 timestamp dir', /-\d{3}Z$/], ['S1 intermedia
 // (j spelled) at S2 source for K, A, O (RC12), (k)-(m) at S2 source (RC14), (n) at S2 source (RC12).
 const listed = (paths) => (f) => { fs.writeFileSync(F.join(f.ws, RP), JSON.stringify({ files: paths(f).map((p) => ({ path: p, sha256: F.sha(Buffer.from(`old ${D1}`)) })) })); return F.join(f.ws, '.unused'); };
 for (const ch of [F.K, F.A, F.O]) {
-  cell(`S2 source (j spelled ${ch}) RC12`, { fx: 'R', anc: `des${FOLD[ch]}`, v: 'dir', prep: ensure('.unused'), where: listed((f) => { const sib = F.sibling(f, ch); fs.cpSync(f.ws, sib, { recursive: true }); return [F.join(sib, D1)]; }), code: `${BK}outside-host-root`, win: true });
+  cell(`S2 source (j spelled ${ch}) RC12`, { fx: 'R', anc: `des${FOLD[ch]}`, v: 'dir', prep: ensure('.unused'), where: listed((f) => { const sib = F.sibling(f, ch); F.copyDir(f.ws, sib); return [F.join(sib, D1)]; }), code: `${BK}outside-host-root`, win: true });
 }
 for (const [name, vec] of Object.entries(F.UNSAFE)) {
   cell(`S2 source (${vec}) "${name}" RC14`, { fx: 'R', v: 'dir', prep: ensure('.unused'), where: listed((f) => [`${path.join(f.ws, '.claude', 'skills', name)}${path.sep}SKILL.md`]), code: /^skill-backup-refused:unsafe-name:/, win: true });
@@ -139,6 +139,6 @@ function post(id, o) {
 post('S4-post (f) RC50', { after: (f) => fs.linkSync(F.join(f.ws, RP), path.join(f.out, 'receipt-alias.json')), code: `skill-install-hardlinked-write:${RP}` });
 for (const ch of [F.K, F.A, F.O]) {
   const sp = (f) => F.join(F.sibling(f, ch), D1);
-  post(`S3-post (j spelled ${ch}) RC51`, { anc: `des${FOLD[ch]}`, win: true, list: (f, files) => { fs.cpSync(f.ws, F.sibling(f, ch), { recursive: true }); return [{ path: sp(f), sha256: files[0].sha256 }, files[1]]; }, code: (f) => `skill-install-redirected-write:${sp(f).replace(/\\/g, '/')}` });
+  post(`S3-post (j spelled ${ch}) RC51`, { anc: `des${FOLD[ch]}`, win: true, list: (f, files) => { F.copyDir(f.ws, F.sibling(f, ch)); return [{ path: sp(f), sha256: files[0].sha256 }, files[1]]; }, code: (f) => `skill-install-redirected-write:${sp(f).replace(/\\/g, '/')}` });
 }
 

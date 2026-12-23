@@ -1,0 +1,15 @@
+{
+ "number": 1245,
+ "title": "IMPLEMENT - plan-ledger-473 (iteration 3); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:03Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-23T0342-347e9b`",
+  "Risk Grade": "L3",
+  "Target": "`.failsafe/governance/plans/plan-ledger-473.md` (iteration 3, sha256 5a0bfafef1197dd5f3b0a6b8def82d3720304846134df3013ebfe3598fc91d61), audited PASS #1244",
+  "Report": "`.failsafe/governance/evidence/issue-473-trust-values/IMPLEMENTATION.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0342-347e9b/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)"
+ },
+ "body": "IMPLEMENT record for 18ca2c80: an unknown trust value is kept apart from a trust score of 0 (#473, B298). 54 tests in the files it adds or edits pass on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head."
+}

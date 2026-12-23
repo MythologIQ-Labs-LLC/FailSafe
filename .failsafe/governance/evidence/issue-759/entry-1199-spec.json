@@ -1,0 +1,16 @@
+{
+ "number": 1199,
+ "title": "GATE TRIBUNAL - plan-759-commit-hook-original-checks (iteration 3) VETO",
+ "fields": {
+  "Timestamp": "2026-12-22T20:56:19Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-22T1950-9541a3`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (iteration 3, sha256 54b897db0295a101e946de1932bceacd8cf088d187ce63a64738872261377829, copy at `.failsafe/governance/evidence/issue-759/PLAN-iter3.md`; candidate 7a0fd513)",
+  "Report": "`.failsafe/governance/evidence/issue-759/AUDIT-PLAN-iter3.md` (copy at `.agent/staging/AUDIT_REPORT.md` when recorded; Content Hash = SHA256)",
+  "Gate": "none written: frozen qor-logic 0.176.1 refuses human_oversight absent for the audit phase, and the owner has not decided a value"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL of plan-759 iteration 3 by an AI subagent that wrote none of the change, plan or records; no human reviewed this audit. B1 of VETO #1197 is resolved and B2 is accepted as a stated limitation. One binding finding, C1 (medium: high harm, low likelihood): a FailSafe hook edited in its first two lines is taken for the repository's own hook, so Remove puts it back and reports success, and the repository's own hook can stay switched off. It came from the answer to a note in the audit before. N1 to N6 are in the report. Shadow Genome Failure Entry #428. PR #759 must not merge at 7a0fd513. The Judge points to /qor-remediate, because this is the third specification-drift VETO in a row."
+}

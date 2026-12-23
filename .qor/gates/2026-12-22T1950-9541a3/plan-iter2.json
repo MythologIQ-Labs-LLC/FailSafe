@@ -1,0 +1,80 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-22T1950-9541a3",
+  "ts": "2026-12-22T20:11:48Z",
+  "plan_path": ".failsafe/governance/plans/plan-759-commit-hook-original-checks.md",
+  "phases": [
+    "the hook script and its guard",
+    "documents"
+  ],
+  "open_questions": [],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "hotfix",
+  "originating_remediation": "FailSafe PR #759",
+  "boundaries": {
+    "limitations": [
+      "tests ran on Linux only (dash as `sh`, Node 22.24.0), so the script is not proven under Git for Windows",
+      "the pre-commit framework is represented by a stand-in script, not the real package",
+      "two VS Code windows that install or uninstall at the same moment can still race, because the re-read before the rename narrows that window but does not close it",
+      "the original hook sees its own name as `pre-commit.failsafe-original`, as it did before",
+      "a tool that wraps hooks is represented by a stand-in script",
+      "if a repository replaced FailSafe's hook without calling it, the older saved hook stays on disk unused, and it runs again if that replacement is later deleted by hand and FailSafe installed once more",
+      "a FailSafe hook that somebody edited stops running when FailSafe is installed again, and is kept as `pre-commit.failsafe-edited`",
+      "a crash between the two renames of an install leaves the original under its saved name until the next install",
+      "pre-commit hooks in `core.hooksPath` (Husky, for example) are outside `.git/hooks`, so FailSafe's check does not run there, as before"
+    ],
+    "non_goals": [
+      "making FailSafe's own check fail closed when FailSafe is unreachable (documented as fail-open by design, extension README section 13)",
+      "keeping the hook token across VS Code restarts",
+      "supporting `core.hooksPath`",
+      "protecting against `git commit --no-verify`",
+      "changing the commit-check route"
+    ],
+    "exclusions": [
+      "any new dependency",
+      "any change under `.github/`",
+      "version bump, tag or publication"
+    ]
+  },
+  "feature_inventory_touches": [
+    {
+      "entry_id": "FX284",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/governance/CommitGuard.hookRepair.test.ts",
+      "test_descriptor": "after the repair, a commit that a failing original hook should stop is stopped"
+    },
+    {
+      "entry_id": "FX285",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/governance/CommitGuard.originalHook.test.ts",
+      "test_descriptor": "with nothing listening on the port, FailSafe lets the commit past its own check and the original hook still decides"
+    },
+    {
+      "entry_id": "FX285",
+      "operation": "MODIFIED",
+      "test_path": "FailSafe/extension/src/test/governance/CommitGuard.wrappedHook.test.ts",
+      "test_descriptor": "after FailSafe is installed again over a tool that wraps its hook, a failing original hook still stops the commit"
+    }
+  ],
+  "ci_commands": [
+    "`cd FailSafe/extension && npm run compile` - compile sources and tests",
+    "`cd FailSafe/extension && npm run lint` - ESLint",
+    "`cd FailSafe/extension && npx mocha --ui bdd out/test/governance/CommitGuard.test.js out/test/governance/CommitGuard.originalHook.test.js out/test/governance/CommitGuard.hookRepair.test.js out/test/governance/CommitGuard.wrappedHook.test.js` - focused run; none of the four loads the `vscode` module",
+    "`npm --prefix FailSafe/extension run test:node` - repository node guard suites",
+    "`npm --prefix FailSafe/extension run test:runner-coverage` - every test file is claimed by a runner",
+    "`node .failsafe/governance/evidence/issue-736/razor736.cjs FailSafe/extension src/governance/CommitGuard.ts src/governance/commitHookScript.ts src/governance/savedHooks.ts src/extension/bootstrapGovernance.ts` - Section 4 measurement"
+  ],
+  "iteration": 2,
+  "source_revision": "3d9e8deb9ff78ab8b5dfb78e6389981c5d9663d2",
+  "plan_sha256": "e9c3ef524a13349c3bd592ac2b485f9771cdab7fa9c3f90f3e55370eaf98e831",
+  "supersedes_plan_sha256": "3aedac3ad40cb57d7e5e6d65e3b770bacfc4ae129b0de668b7bdb4d428b27ccb",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-22T20:11:48Z"
+  }
+}

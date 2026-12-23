@@ -243,7 +243,7 @@ export async function bootstrapServers(
 
   // Voice Pack wiring — Phase 3 of voice-substrate-extraction.
   // Probe globalStorageUri/voice-pack/ BEFORE consoleServer.start() so the
-  // /vendor static mount picks up the pack on first route registration. The
+  // first page can load the pack; /vendor reads the path on each request. The
   // probe is fs-only; no spawn, no network. Stale / corrupt / absent all
   // resolve to null voicePackPath so the existing dist mount falls through.
   const extensionVersion = readExtensionVersion();
@@ -349,9 +349,9 @@ export async function bootstrapServers(
   // Voice Pack routes — Phase 3 of voice-substrate-extraction. Same
   // post-start pattern as qorlogic routes above so the SPA fallback is
   // registered AFTER these /api/* routes are wired.
-  const reprobeVoicePackOnChange = async () => {
+  const reprobeVoicePackOnChange = async (probe?: import("../voice-pack").VoicePackProbeResult) => {
     const gs = context.globalStorageUri?.fsPath;
-    if (gs) await reprobeAndSet(consoleServer, gs, extensionVersion);
+    if (gs) await reprobeAndSet(consoleServer, gs, extensionVersion, probe);
   };
   setupVoicePackRoutes(consoleServer.getExpressApp(), {
     rejectIfRemote: (req, res) => {
@@ -381,8 +381,8 @@ export async function bootstrapServers(
             type: evt.status === "error" ? "voicePack.install.error" : "voicePack.install.progress",
             invocation: evt,
           }),
-        });
-        await reprobeVoicePackOnChange();
+          // B418: also after a failed install, which can leave another folder in place.
+        }).finally(() => reprobeVoicePackOnChange());
         consoleServer.broadcastEvent({ type: "voicePack.install.complete", report });
         void vscode.window.showInformationMessage(`Voice Pack installed (v${report.version}).`);
       } catch (err) {
@@ -395,8 +395,8 @@ export async function bootstrapServers(
       const gs = context.globalStorageUri?.fsPath;
       if (!gs) return;
       const { uninstallVoicePack } = await import("../voice-pack");
-      uninstallVoicePack(gs);
-      await reprobeVoicePackOnChange();
+      // B418: also after a refused or half-done removal; what is left has to pass the check again.
+      try { uninstallVoicePack(gs); } finally { await reprobeVoicePackOnChange(); }
       consoleServer.broadcastEvent({ type: "voicePack.uninstalled" });
       void vscode.window.showInformationMessage("Voice Pack uninstalled.");
     }),

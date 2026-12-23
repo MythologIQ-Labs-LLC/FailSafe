@@ -1,0 +1,15 @@
+{
+ "number": 1203,
+ "title": "IMPLEMENT - plan-759-commit-hook-original-checks (iteration 4); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-22T22:28:02Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-22T1950-9541a3`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-759-commit-hook-original-checks.md` (iteration 4, sha256 f820b871268daae75777ee40b60c01b59789c2e6c1e6a6675082173e79f9c13c), audited PASS #1202",
+  "Report": "`.failsafe/governance/evidence/issue-759/IMPLEMENTATION.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-22T1950-9541a3/implement-iter1.json` (singleton implement.json is identical; ai_provenance implement / claude; human_oversight absent)"
+ },
+ "body": "IMPLEMENT record for PR #759. The code was written before its audit, as the plan states. Source 6f21aa4f is unchanged since PASS #1202. 84 CommitGuard tests pass; 450 stress commits clean; lint 0 errors; runner coverage PASS; integration-contracts 91 pass; test:node has one failure, T8, which needs PowerShell. Linux only: Windows, macOS and the real pre-commit framework were not run. Known gaps N1 to N9 are in the report, N2 first. No person reviewed this. Not sealed; the merge waits for the hosted Full Test Suite on the final head."
+}

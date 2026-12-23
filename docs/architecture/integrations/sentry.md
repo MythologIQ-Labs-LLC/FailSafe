@@ -31,11 +31,11 @@ Release versions come from the issue-detail endpoint `FailSafe/extension/src/int
 
 ## Privileges and scopes
 
-Credential: a Sentry auth token in VS Code Secret Storage, sent as a Bearer header `FailSafe/extension/src/integrations/sentry/sentry-client.ts:132` (`Authorization: `).
+Credential: a Sentry auth token in VS Code Secret Storage, sent as a Bearer header `FailSafe/extension/src/integrations/sentry/sentry-client.ts:142` (`Authorization: `).
 The setting text asks for an org-level or internal-integration token with project:read and event:read `FailSafe/extension/package.json:501-505` (`project:read`).
 The token and API base URL come together from the credential gate, so a user token is never sent to a workspace-chosen base `FailSafe/extension/src/integrations/sentry/sentry-settings.ts:4-6` (`token is never sent to a workspace-chosen endpoint`).
 The base must be HTTPS and every request must lie under it `FailSafe/extension/src/integrations/sentry/sentry-transport.ts:96-100` (`if (u.protocol !== 'https:'`).
-Pagination links are followed only on the same origin and path `FailSafe/extension/src/integrations/sentry/sentry-client.ts:78-80` (`Untrusted Sentry pagination destination`).
+Pagination links are followed only on the same origin and path, with the same filters and exactly one usable cursor `FailSafe/extension/src/integrations/sentry/sentry-client.ts:87-89` (`Untrusted Sentry pagination destination`).
 Release automation, commit correlation or alert webhooks would need further scopes and are marked requires separate approval (unverified: none is implemented).
 
 ## Feature state
@@ -58,10 +58,10 @@ An item without an id is skipped and counted `FailSafe/extension/src/integration
 ## Outbound fields and egress
 
 Repository content: no; requests carry the org, project, query, environment and issue ids only `FailSafe/extension/src/integrations/sentry/sentry-client.ts:58-64` (`params.set('project', project);`).
-Metadata: yes, the org and project slugs, the search query (default is:unresolved) and the Bearer token, gated by the enable setting and a stored token `FailSafe/extension/src/integrations/sentry/sentry-client.ts:106` (`token, org, and project must all be configured`).
+Metadata: yes, the org and project slugs, the search query (default is:unresolved) and the Bearer token, gated by the enable setting and a stored token `FailSafe/extension/src/integrations/sentry/sentry-client.ts:116` (`token, org, and project must all be configured`).
 Graph relationships: no (unverified beyond the absence of any write call in the owned files).
 Governance evidence: no; every request is a GET `FailSafe/extension/src/integrations/sentry/sentry-transport.ts:165` (`method: 'GET'`).
-Destination: sentry.io or the configured self-hosted HTTPS base `FailSafe/extension/src/integrations/sentry/sentry-client.ts:110` (`Sentry API URL must use HTTPS.`).
+Destination: sentry.io or the configured self-hosted HTTPS base `FailSafe/extension/src/integrations/sentry/sentry-client.ts:120` (`Sentry API URL must use HTTPS.`).
 
 ## Transformations
 
@@ -74,7 +74,7 @@ Duplicate list items are counted and dropped `FailSafe/extension/src/integration
 
 ## Persisted artifacts
 
-Risk records in the workspace risk register `.failsafe/risks/risks.json` `FailSafe/extension/src/shared/risk-store/RiskStore.ts:97` (`this.risksPath = path.resolve(workspaceRoot, ".failsafe", "risks", "risks.json");`).
+Risk records in the workspace risk register `.failsafe/risks/risks.json` `FailSafe/extension/src/shared/risk-store/RiskStore.ts:96` (`this.risksPath = path.resolve(workspaceRoot, ".failsafe", "risks", "risks.json");`).
 Writes go in one register update per 500 issues `FailSafe/extension/src/extension/sentry-command.ts:42-43` (`one register update per 500 issues`).
 Each record carries provenance: tool, project, environment, shortId, status, first and last seen, and the release block when verified `FailSafe/extension/src/integrations/sentry/sentry-to-risk.ts:80-86` (`const provenance: Record<string, unknown> = { tool: 'sentry' };`).
 Nothing is written when the listing fails or the import is cancelled `FailSafe/extension/src/integrations/sentry/sentry-import.ts:8-9` (`Nothing is written when`).
@@ -98,18 +98,19 @@ Status: a Console Integrations catalog card `FailSafe/extension/src/roadmap/ui/m
 
 Advisory: an imported risk is a warn-level signal for the operator to triage; it blocks nothing `FailSafe/extension/src/integrations/sentry/sentry-to-risk.ts:6-7` (`WARN-only governance signal; the operator triages`).
 Enforced: the token is never sent outside the configured HTTPS base `FailSafe/extension/src/integrations/sentry/sentry-transport.ts:4-5` (`refuses before sending unless the URL is HTTPS and lies`).
-Enforced: an org value that is not a slug sends nothing `FailSafe/extension/src/integrations/sentry/sentry-client.ts:107` (`Sentry org must be an organization slug; nothing was requested.`).
+Enforced: an org value that is not a slug sends nothing `FailSafe/extension/src/integrations/sentry/sentry-client.ts:117` (`Sentry org must be an organization slug; nothing was requested.`).
 Enforced: triage status is never overwritten by a re-import `FailSafe/extension/src/integrations/sentry/sentry-import.ts:6-8` (`keeps its status and`).
 
 ## Failure, offline, stale and permission semantics
 
-Disabled or incomplete settings: a local-only outcome with no request `FailSafe/extension/src/integrations/sentry/sentry-client.ts:104` (`integration disabled`).
-401 or 403 is an auth failure and 404 means the org or project was not found `FailSafe/extension/src/integrations/sentry/sentry-client.ts:122` (`Sentry auth failed — check token/project scope; no risks imported.`).
+Disabled or incomplete settings: a local-only outcome with no request `FailSafe/extension/src/integrations/sentry/sentry-client.ts:114` (`integration disabled`).
+401 or 403 is an auth failure and 404 means the org or project was not found `FailSafe/extension/src/integrations/sentry/sentry-client.ts:132` (`Sentry auth failed — check token/project scope; no risks imported.`).
 429, timeouts and 5xx are retried at most three times with 1, 2 and 4 second backoff, every wait capped at 60 seconds `FailSafe/extension/src/integrations/sentry/sentry-transport.ts:52-54` (`export const MAX_RETRIES = 3;`).
 Release lookups stop at a rate limit, a cancellation or three consecutive failures `FailSafe/extension/src/integrations/sentry/sentry-releases.ts:5-7` (`stop at a rate limit, a cancellation, or three consecutive`).
-More than 10 pages of issues stops the import with nothing written; no setting raises the page cap `FailSafe/extension/src/integrations/sentry/sentry-client.ts:161` (`Sentry pagination limit reached; no partial risks imported.`).
+A next link without exactly one usable cursor ends the import before the token is sent again `FailSafe/extension/src/integrations/sentry/sentry-client.ts:73` (`Malformed Sentry pagination cursor`).
+More than 10 pages of issues stops the import with nothing written; no setting raises the page cap `FailSafe/extension/src/integrations/sentry/sentry-client.ts:172` (`Sentry pagination limit reached; no partial risks imported.`).
 Stale: a risk is updated only by the next import; there is no schedule (unverified beyond the command being the only caller of `importSentryRisks` in the owned files).
-Offline: a transport error ends the listing with nothing imported `FailSafe/extension/src/integrations/sentry/sentry-client.ts:120` (`Sentry transport failed; no risks imported.`).
+Offline: a transport error ends the listing with nothing imported `FailSafe/extension/src/integrations/sentry/sentry-client.ts:130` (`Sentry transport failed; no risks imported.`).
 
 ## End-to-end scenario and measurable acceptance
 
@@ -117,7 +118,7 @@ Scenario: enable the integration, store a token, set org and project, run the co
 Metric: a re-run over the same issues produces the same ids (idempotent ingest) and a throwing sink is counted failed (threshold: exact) `FailSafe/extension/src/test/integrations/conformance/contracts.ts:67-71` (`a re-run produced different ids (not idempotent)`).
 Existing tests: `FailSafe/extension/src/test/integrations/sentry/sentry-import.test.ts` and `FailSafe/extension/src/test/integrations/sentry/sentry-releases.test.ts` drive `importSentryRisks` against an in-memory server `FailSafe/extension/src/test/integrations/sentry/sentry-releases.test.ts:20` (`const run = (s: Server, opts = OPTS, ctx = context()) => importSentryRisks(opts, s.get, sink, ctx);`) (unit).
 Installed-extension test: none runs the command in VS Code against a recorded Sentry service (unverified).
-Live-service test: none; live validation is open as B230 `docs/BACKLOG.md:586` (`Validate Jira, Linear, Sentry and OpenHands against live disposable accounts`).
+Live-service test: none; live validation is open as B230 `docs/BACKLOG.md:587` (`Validate Jira, Linear, Sentry and OpenHands against live disposable accounts`).
 
 ## Recommended disposition
 
@@ -125,5 +126,5 @@ Owner decision 2026-10-18 (#538), accepting the recommendation: **COMPLETE**. Th
 
 ## Open defects
 
-Live-account validation is open as `[B230]` `docs/BACKLOG.md:586` (`Validate Jira, Linear, Sentry and OpenHands against live disposable accounts`).
+Live-account validation is open as `[B230]` `docs/BACKLOG.md:587` (`Validate Jira, Linear, Sentry and OpenHands against live disposable accounts`).
 The documentation index still lists Sentry as planned `docs/integrations/INTEGRATION_DOCS_INDEX.md:68` (`**Sentry** (#102)`).

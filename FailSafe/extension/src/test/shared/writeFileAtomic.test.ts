@@ -7,7 +7,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { RiskManager } from '../../qorelogic/risk/RiskManager';
 import { RiskRegisterManager } from '../../roadmap/services/RiskRegisterManager';
-import { writeFileAtomicSync } from '../../shared/writeFileAtomic';
+import { commitStagedFileSync, writeFileAtomicSync } from '../../shared/writeFileAtomic';
 
 type Patchable = Record<string, unknown>;
 
@@ -146,5 +146,28 @@ suite('writeFileAtomic (FX963)', () => {
     assert.equal(calls, 1);
     assert.equal(fs.readFileSync(target, 'utf8'), 'old');
     assert.deepEqual(leftoverTemps(dir), []);
+  });
+
+  test('B224 a staged file that is gone throws ENOENT, creates nothing and keeps the original bytes', () => {
+    const target = path.join(dir, 'risks.json');
+    fs.writeFileSync(target, 'old');
+    assert.throws(() => commitStagedFileSync(path.join(dir, 'owner'), target, 'new'), /ENOENT/);
+    assert.equal(fs.readFileSync(target, 'utf8'), 'old');
+    assert.deepEqual(fs.readdirSync(dir), ['risks.json']);
+  });
+
+  test('B224 a staged file that held longer contents leaves no tail, and a refused rename keeps it for its owner', () => {
+    const target = path.join(dir, 'risks.json');
+    const staged = path.join(dir, 'owner');
+    fs.writeFileSync(target, 'old');
+    fs.writeFileSync(staged, 'a much longer earlier attempt');
+    assert.throws(() => withPatched('renameSync', () => {
+      throw Object.assign(new Error('EBUSY: resource busy'), { code: 'EBUSY' });
+    }, () => commitStagedFileSync(staged, target, 'new')), /EBUSY/);
+    assert.equal(fs.readFileSync(target, 'utf8'), 'old');
+    assert.equal(fs.existsSync(staged), true);
+    commitStagedFileSync(staged, target, 'new');
+    assert.equal(fs.readFileSync(target, 'utf8'), 'new');
+    assert.deepEqual(fs.readdirSync(dir), ['risks.json']);
   });
 });

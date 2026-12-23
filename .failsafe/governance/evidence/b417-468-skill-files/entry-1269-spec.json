@@ -1,0 +1,15 @@
+{
+ "number": 1269,
+ "title": "IMPLEMENT - plan-skills-b417-468 (iteration 2); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-23T05:13:03Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-23T0513-f3044c`",
+  "Risk Grade": "L3",
+  "Target": "`.failsafe/governance/plans/plan-skills-b417-468.md` (iteration 2, sha256 ea7a07a86bb33dfa7d948386d865fecc4c1bd8dd9850698aa4d08558b7f548ec), audited PASS #1268",
+  "Report": "`.failsafe/governance/evidence/b417-468-skill-files/IMPLEMENTATION.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0513-f3044c/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)"
+ },
+ "body": "IMPLEMENT record for 96128dd0: a skill install backs up every file it replaces, and uninstall deletes only its own folder (B417, #468). 78 tests in the files it adds or edits pass on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head."
+}

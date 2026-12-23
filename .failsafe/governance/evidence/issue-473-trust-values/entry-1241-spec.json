@@ -1,0 +1,16 @@
+{
+ "number": 1241,
+ "title": "GATE TRIBUNAL - plan-ledger-473 (iteration 1) VETO",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:03Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0342-347e9b`",
+  "Risk Grade": "L3",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-ledger-473.md` (iteration 1, sha256 cd19fd72bad658b43fddc7377432cabdc8196b4cc45f2b60f7c0d799ef863f5f; its text was not kept, only its hash in the report)",
+  "Report": "`.failsafe/governance/evidence/issue-473-trust-values/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)",
+  "Gate": "none written: one audit gate is written per session, for the iteration that ends the loop"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: no test would catch a measured 0 being stored as unknown, and the contract text promised more than new rows give. Nothing had been implemented. Shadow Genome Failure Entry #436."
+}

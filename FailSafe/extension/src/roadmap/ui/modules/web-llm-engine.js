@@ -5,6 +5,7 @@
 // The manual queue should NEVER trigger if this module is loaded.
 
 import { heuristicExtract } from './heuristic-extractor.js';
+import { ANSWER_FORMAT, checkedExtraction } from './brainstorm-extraction.js';
 
 const LLM_MODULE = '../vendor/whisper/transformers.min.js'; // Re-use vendored transformers
 
@@ -195,7 +196,7 @@ export class WebLlmEngine {
         // ── Tier B: WASM Pipeline (Transformers.js) ──
         if (this.pipeline) {
             try {
-                const prompt = `System: You are a MindMap Extractor. Extract nodes and edges from the transcript.
+                const prompt = `System: You are a MindMap Extractor. Extract nodes and edges from the transcript. ${ANSWER_FORMAT}
 Type must be: Feature, Architecture, Risk, Question, Database, Integration.
 Transcript: ${transcript}
 JSON Output:`;
@@ -225,7 +226,7 @@ JSON Output:`;
         const factory = this._nativeLmFactory || globalThis.ai?.languageModel;
         if (!factory) throw new Error('No native AI factory available');
         this.nativeModel = await factory.create({
-            systemPrompt: "You are a MindMap Extractor. Return ONLY valid JSON with 'nodes' and 'edges'. Types: Feature, Architecture, Risk, Question, Database, Integration."
+            systemPrompt: `You are a MindMap Extractor. Return ONLY valid JSON with 'nodes' and 'edges'. ${ANSWER_FORMAT} Types: Feature, Architecture, Risk, Question, Database, Integration.`
         });
 
         const prompt = `Extract nodes and edges from this architectural brainstorm transcript: "${transcript}"`;
@@ -252,11 +253,10 @@ JSON Output:`;
         }
         try {
             const cleanup = text.replace(/```json/g, '').replace(/```/g, '').replace(/^[^{]*/, '').replace(/[^}]*$/, '').trim();
-            const data = JSON.parse(cleanup);
+            const data = checkedExtraction(JSON.parse(cleanup));
             return {
                 status: 'browser-extracted',
-                nodes: data.nodes || [],
-                edges: data.edges || [],
+                nodes: data.nodes, edges: data.edges,
                 verbalResponse: data.verbalResponse || 'Extracted via local browser brain.'
             };
         } catch {

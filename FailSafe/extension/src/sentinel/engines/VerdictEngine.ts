@@ -100,7 +100,7 @@ export class VerdictEngine {
             heuristicResults,
             llmEvaluation,
             agentDid,
-            agentTrustAtVerdict: trustScore?.score || 0.35,
+            agentTrustAtVerdict: trustScore?.score ?? 0.35,
             artifactPath: filePath,
             artifactHash,
             summary,

@@ -16,6 +16,7 @@ const { prohibitedMatches, vsixForm } = require("./guardrail-paths.cjs");
 const { reconcile } = require("./license-reconcile.cjs");
 const { launcherEntries, sourceDigests } = require("./launchers.cjs");
 const { createSbom, SBOM_NAME } = require("./sbom.cjs");
+const { compiledInEntries } = require("./bundled-licenses.cjs");
 
 const sha256 = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
 const OMIT = Object.freeze(["qor/scripts/configure_pypi_environment.py"]);
@@ -102,11 +103,27 @@ function wheelEntries(name, bytes, fam, component) {
     .map((e) => ({ path: `${fam.sitePackages}/${e.name}`, data: e.data, mode: 0o644, component }));
 }
 
-/** Pure-Python yaml package from the PyYAML sdist (win32-arm64, no wheel exists). */
+/** Pure-Python yaml package and its licence from the PyYAML sdist (win32-arm64, no wheel exists). */
 function sdistYamlEntries(gz, fam) {
+  const wanted = /^pyyaml-6\.0\.3\/(lib\/yaml\/[^/]+\.py|LICENSE)$/;
   return readTarGz(gz)
-    .filter((m) => /^pyyaml-6\.0\.3\/lib\/yaml\/[^/]+\.py$/.test(m.name) && (m.type === "0" || m.type === "\0"))
+    .filter((m) => wanted.test(m.name) && (m.type === "0" || m.type === "\0"))
     .map((m) => ({ path: `${fam.sitePackages}/yaml/${m.name.split("/").pop()}`, data: Buffer.from(m.data), mode: 0o644, component: "PyYAML" }));
+}
+
+/** The licence of the distlib stub that the Windows launchers begin with. */
+function distlibLicenseEntry(wheel, member) {
+  const data = readEntry(wheel, member);
+  if (!data) refuse("embedded-runtime-license-missing", member);
+  return { path: "licenses/distlib-LICENSE.txt", data, mode: 0o644, component: "failsafe-launchers" };
+}
+
+/** Every bundled third-party part ships its licence text. POSIX launchers are FailSafe's own scripts. */
+function requireLicenses(entries, family) {
+  const parts = new Set(entries.map((e) => e.component));
+  if (family !== "windows") parts.delete("failsafe-launchers");
+  for (const e of entries) if (e.data.length && /(^|[/-])(LICEN[CS]E|COPYING)[^/]*$/.test(e.path)) parts.delete(e.component);
+  if (parts.size) refuse("embedded-runtime-license-missing", [...parts].join(","));
 }
 
 function applyLicense(entries, fam, apacheText) {
@@ -165,8 +182,10 @@ async function gatherEntries(target, t, fam, lock, allowlist, cacheDir, offline)
   let stub;
   if (fam.name === "windows") {
     const pin = lock.distlib.stubs[t.stub];
-    stub = readEntry(await fetchInput(lock.distlib, cacheDir, offline), pin.member);
+    const wheel = await fetchInput(lock.distlib, cacheDir, offline);
+    stub = readEntry(wheel, pin.member);
     if (!stub || stub.length !== pin.length || sha256(stub) !== pin.sha256) refuse("embedded-runtime-input-digest", pin.member);
+    entries.push(distlibLicenseEntry(wheel, lock.distlib.licenseMember));
   }
   const launchers = launcherEntries(fam.name, stub).map((e) => ({ ...e, component: "failsafe-launchers" }));
   shas["failsafe-launchers"] = sha256(Buffer.concat(launchers.map((e) => e.data)));
@@ -192,6 +211,9 @@ async function buildRuntime({ target, lock, allowlistBytes, apacheText, cacheDir
   }
   const gathered = await gatherEntries(target, t, fam, lock, allowlist, cacheDir, offline);
   let entries = applyLicense(gathered.entries, fam, apacheText);
+  requireLicenses(entries, fam.name);
+  // After the rule above, so that a library's text never counts as the component's own licence.
+  entries = [...entries, ...compiledInEntries(lock, target)];
   const bad = entries.filter((e) => prohibitedMatches(vsixForm(e.path)).length);
   if (bad.length) refuse("embedded-runtime-prohibited-path", bad.map((e) => e.path).join(","));
   const sbom = createSbom(target, sbomComponents(entries, lock, gathered.shas));

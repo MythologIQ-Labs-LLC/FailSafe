@@ -6,7 +6,7 @@
 
 ## Welcome
 
-FailSafe is an open-source VS Code and Cursor extension that provides deterministic governance, stability monitoring, and audit trails for AI-assisted development. It adds intent-gated saves, Sentinel audits, and a ledgered audit trail so risky changes are surfaced and controlled.
+FailSafe is an open-source VS Code and Cursor extension that provides deterministic governance, stability monitoring, and audit trails for AI-assisted development. It adds editor-save policy observations, Sentinel audits and a ledgered audit trail. Editor saves are observed, not prevented by FailSafe. Intervention depends on the supported control path.
 
 This wiki is the comprehensive reference for FailSafe's architecture, configuration, and workflows.
 
@@ -27,7 +27,7 @@ This wiki is the comprehensive reference for FailSafe's architecture, configurat
 | [[Ledger & Checkpoints]] | SOA Ledger, hash chains, and checkpoint integrity |
 | [[MCP Server & CLI]] | Model Context Protocol server and headless integration |
 | [[SRE Dashboard]] | SLO monitoring, fleet health, and error budgets |
-| [[Configuration Reference]] | Complete settings and configuration file reference |
+| [[Configuration Reference]] | Settings and configuration file reference |
 | [[API Reference]] | REST API endpoints for the ConsoleServer |
 | [[Security Model]] | Cryptographic operations, attack surface, and hardening |
 | [[Troubleshooting & FAQ]] | Common issues and frequently asked questions |
@@ -41,7 +41,7 @@ FailSafe separates **prompt-based safety** from **kernel-style safety**:
 | Approach | How It Works | Risk |
 |----------|-------------|------|
 | **Prompt-based** | Asks the LLM to follow rules | LLM decides whether to comply |
-| **Kernel-style** (FailSafe) | Evaluates actions at the editor boundary using deterministic policies | Code cannot be persuaded |
+| **Kernel-style** (FailSafe) | Evaluates actions with deterministic policies and applies them where FailSafe controls the action | Code cannot be persuaded |
 
 Governance decisions in FailSafe are made by deterministic TypeScript code, not by asking an LLM. A file containing `api_key` will always trigger L3 classification — no prompt can persuade the code to ignore this trigger.
 

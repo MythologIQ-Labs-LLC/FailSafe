@@ -1,0 +1,16 @@
+{
+ "number": 1165,
+ "title": "IMPLEMENT (merge of main 12666aee) - plan-748-setup-node-7-2-0 (iteration 1); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-22T03:12:31Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-22T0026-e7c5e0`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-748-setup-node-7-2-0.md` (iteration 1, sha256 37394f33d5d19d43f44a2f8b75293eb7c901e861726eb8f019340e552d7fd638; GATE TRIBUNAL PASS #1162)",
+  "Merge": "bac6ec53db5dad84dda3e5e9ff27e75ad343ae49 (first parent 17dd9e47; main 12666aee1b56a3500bb7e522634a91546420b132 = new pinned base; merge base d06c666b)",
+  "Report": "`.failsafe/governance/evidence/issue-748/IMPLEMENTATION-merge-12666aee.md` (Content Hash = SHA256, LF-normalized)",
+  "Gate": "`.qor/gates/2026-12-22T0026-e7c5e0/implement-iter2.json` (singleton implement.json is identical; ai_provenance implement / claude / absent)"
+ },
+ "body": "IMPLEMENT record for the second main merge into PR #748, by an AI Specialist subagent; no human reviewed this record. Main 12666aee (#753, #502 unit A) merged with --no-ff as bac6ec53, no rebase; declared as a further deviation from the plan non_goals (merging onto current main), recorded as UNPLANNED like 345ba640, to be re-checked by the re-seal. Conflicts were governance records only (AUDIT_REPORT.md, session pointer, GOVERNANCE_INDEX, META_LEDGER, PROCESS_SHADOW_GENOME, SYSTEM_STATE); no .github or FailSafe conflict. AUDIT_REPORT.md and .qor/session/current keep the lane bytes per #723 round 4 and #699; intent lock for the session VERIFIED (plan 37394f33 and audit b03d0dd2 LF hashes match, bfe342d6 ancestor), not re-captured. Lane #1153-#1156 re-chained as #1161-#1164 (LEDGER-RECHAIN.md); verify-ledger --post-anchor --boundary 382 clean. git diff origin/main HEAD -- .github sha256 45161557 (7 files +10/-10), equal to 9c70ad92..d1662749; HEAD:FailSafe = origin/main:FailSafe = 226a9168. governance-health 8/8; check_prior_artifact valid; verdict_reconcile 0 findings. test:node on the merged tree: 1627 tests, 1613 pass, 2 fail, 12 skipped, a FAIL not a pass: safeGitTimeout.test.cjs T9 (d) precondition and live check assume git exits within 1500 ms; the file alone 7/7 pass. Load-timing failure in main's unchanged FailSafe tree, unrelated to this lane, disclosed. The #1164 seal does not carry over. No exact-head CI; not sealed, pushed or merged."
+}

@@ -1,0 +1,16 @@
+{
+ "number": 1226,
+ "title": "GATE TRIBUNAL - plan-ci-windows-hook-and-mcp-tests (iteration 2) PASS",
+ "fields": {
+  "Timestamp": "2026-12-23T02:51:48Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0034-830bd4`",
+  "Risk Grade": "L2",
+  "Verdict": "PASS",
+  "Target": "`.failsafe/governance/plans/plan-ci-windows-hook-and-mcp-tests.md` (iteration 2, sha256 6c16d73352314253daa79ecd038fbad31b1afb90e530ef02c8edecd1acfed1c7)",
+  "Report": "`.failsafe/governance/evidence/ci-windows-tests/AUDIT-PLAN-iter2.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256); iteration 1: `.failsafe/governance/evidence/ci-windows-tests/AUDIT-PLAN-iter1.md`",
+  "Gate": "`.qor/gates/2026-12-23T0034-830bd4/audit-iter1.json` (the first audit gate of this session; singleton audit.json is identical; ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/ci-windows-tests/OWNER-AUTHORIZATION-TEXTS-AND-WINDOWS.md`, sha256 9d09de922e1c4b9c571f58b1e8847cd73cadff1c062da1ad4e6bc09f31868fae)"
+ },
+ "body": "Independent fresh-context GATE TRIBUNALs of both iterations by two AI subagents that wrote none of it; no person reviewed them. The owner chose 'Help texts and Windows', which covers this one step and no other workflow change. No binding finding. Conditions before merge: the hosted Windows log shows 140 passing and the two named skips, and no missing file; a failure is reported with its log and nothing is skipped, retried or removed to get green."
+}

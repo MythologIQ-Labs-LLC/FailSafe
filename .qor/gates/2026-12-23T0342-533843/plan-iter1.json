@@ -1,0 +1,45 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-23T0342-533843",
+  "plan_path": ".failsafe/governance/plans/plan-release-709-463.md",
+  "phases": [
+    "release check (#709)",
+    "changelogs and backlog"
+  ],
+  "open_questions": [],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "hotfix",
+  "originating_remediation": "FailSafe 6.1.0 release readiness",
+  "boundaries": {
+    "limitations": [
+      "the check reads the working folder, not the commit: whoever raises the lock but commits only `package.json` still passes the commit hook and `--tag`; only the npm version on the planning machine (10.9.9) was tried; no VSIX is packaged and no installed host is run"
+    ],
+    "non_goals": [
+      "the audited release seal of #709 (who tags, which version, the carry-forward proof); a governed bump; the missing licence texts in the runtime (#463); signing; a Voice Pack publisher key; writing the `[6.1.0]` section"
+    ],
+    "exclusions": [
+      "no version bump, tag or publication now; `package.json`, `package-lock.json`, `runtime-lock.json`, `build-runtime.cjs`, `THIRD_PARTY_NOTICES.md` and all workflows are not touched; no frozen skill copy is touched; no download; no new dependency"
+    ]
+  },
+  "feature_inventory_touches": [],
+  "ci_commands": [
+    "`cd FailSafe/extension && npx tsc -p ./` - compile",
+    "`cd FailSafe/extension && node --test src/test/scripts/releaseGateVersions.test.cjs src/test/scripts/releaseGate.test.cjs src/test/scripts/releasePdf.test.cjs` - release check and release notes",
+    "`cd FailSafe/extension && npx mocha --ui tdd --exit out/test/scripts/release-gate.test.js` - release check, TypeScript suite",
+    "`cd FailSafe/extension && node --test src/test/docs/*.test.cjs` - documentation checks"
+  ],
+  "iteration": 3,
+  "plan_sha256": "0266bbac7aef8a0f4d30d3fb5cc481aba4ae00f5233c828e951904e136850c95",
+  "supersedes_plan_sha256": "6e39285ad49db5e42cc5ceba13a0479518d987899fb381769c4612cd38517c90",
+  "ts": "2026-12-23T03:42:06Z",
+  "source_revision": "5919629877539b14acf5df4bf947a54f6903bf45",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T03:42:06Z"
+  }
+}

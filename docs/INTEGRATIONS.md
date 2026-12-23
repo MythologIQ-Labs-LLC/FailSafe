@@ -129,7 +129,7 @@ Two operator-explicit paths:
 1. **Command palette** — run `FailSafe: Install Voice Pack` (`failsafe.installVoicePack`). Companion `FailSafe: Uninstall Voice Pack` (`failsafe.uninstallVoicePack`).
 2. **Settings tab → Voice Pack card** — Install / Update / Uninstall buttons; live progress per phase (download → verify → extract → manifest-verify); explicit Dismiss + Retry on error.
 
-The pack lives at `context.globalStorageUri.fsPath/voice-pack/` (OS-correct VS Code per-user storage). When installed, the ConsoleServer mounts `/vendor` from that directory at first route registration; existing voice substrate code reaches `../vendor/piper/piper.min.js` and `../vendor/whisper/transformers.min.js` without source-edits.
+The pack lives at `context.globalStorageUri.fsPath/voice-pack/` (OS-correct VS Code per-user storage). The Console serves `/vendor` from that directory when the last check found a verified pack. The check runs at activation, after every install and uninstall in that window (failed ones included) and whenever the status is read, and takes effect without a restart (B418). A file changed between two checks is served as it is. A Console page that is already open may have to be reloaded before it loads an engine it could not load before. Existing voice substrate code reaches `../vendor/piper/piper.min.js` and `../vendor/whisper/transformers.min.js` without source-edits.
 
 ### Graceful degradation
 
@@ -278,7 +278,7 @@ The `FailSafe: Register Open Design MCP Connection` command palette entry (`fail
 ### Settings (all default `false`)
 
 - `failsafe.integrations.openDesign.mcpEnabled` — pre-construct the MCP client at activation (vs. lazy construction on first wizard invocation). The daemon is NOT auto-probed at activation; the wizard runs the probe.
-- `failsafe.integrations.openDesign.sseEnabled` — forward setting for per-run SSE subscribe UX (v1.1 wires the client; per-run subscribe lands in v1.2).
+- `failsafe.integrations.openDesign.sseEnabled` — has no effect: the SSE client is constructed but nothing subscribes it to a run (B266).
 
 ### v1.1 limitations
 

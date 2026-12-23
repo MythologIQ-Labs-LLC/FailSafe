@@ -1,0 +1,16 @@
+{
+ "plan": ".failsafe/governance/plans/plan-licences-463.md",
+ "evidence": ".failsafe/governance/evidence/licences-463",
+ "iteration": 3,
+ "risk": "L2",
+ "superseded": [
+  "d21800b8bec0ac5c58a7ff93c7dbe8e71cd673eceec97426b3f33f6099cdb3c4",
+  "8e22da0bf79952678ade3b30d36e6fffc414f712884841f058ccc9cb287ef790"
+ ],
+ "authorization": ".failsafe/governance/evidence/licences-463/OWNER-AUTHORIZATION.md",
+ "commits": [
+  "85bc8406"
+ ],
+ "tests": 76,
+ "session": "2026-12-23T1850-b25c1d"
+}

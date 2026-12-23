@@ -1,0 +1,14 @@
+{
+ "number": 1262,
+ "title": "PLAN - plan-theme-601 (iteration 3)",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:07Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-23T0342-c0b954`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-theme-601.md` (iteration 3, sha256 756d1319a56f715ffcb22692d6b4d08ec9d4b0224e86caa23ab3ac8a62fa5ff5; supersedes iteration 2, sha256 be25c34591a9cc8900c594c936b95f298dc51951f7b518a3826fd3faa3e17217)",
+  "Gate": "`.qor/gates/2026-12-23T0342-c0b954/plan-iter1.json` (the first plan gate of this session, for iteration 3; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "Plan: late theme answers are ignored, and setting names and texts are true (#601). Written, and audited 3 times, before the change was made on the branch. The entries of this loop were written together after its last audit, because eight changes were prepared side by side and the ledger is one chain. No person reviewed this plan."
+}

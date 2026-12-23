@@ -1,0 +1,14 @@
+{
+ "number": 1222,
+ "title": "PLAN - plan-757-editor-save-wording (iteration 4, answers VETO #1220)",
+ "fields": {
+  "Timestamp": "2026-12-23T00:15:04Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-22T2349-85362c`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-757-editor-save-wording.md` (iteration 4, sha256 59687a1a37ccba05822fb908fc4067883ea3015b39414d78177cb567ce0639ce; supersedes iteration 3)",
+  "Gate": "`.qor/gates/2026-12-22T2349-85362c/plan-iter4.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "Iteration 4, candidate 6615d23e, not pushed. It removes the false sentence at both levels, names the file type limit in the agent block and on the security page, takes out one 'only', and adds to four older lines that a high-risk file is not held back. LD6 lists each changed line with its code. No person reviewed this plan. Next: an independent /qor-audit of iteration 4."
+}

@@ -65,6 +65,15 @@ export function buildIssuesPath(org: string, project: string, opts: { environmen
   return `/api/0/organizations/${encodeURIComponent(org)}/issues/?${params.toString()}`;
 }
 
+/** A next link without exactly one usable cursor names no page, so it must stop the
+ * import before the token is sent again. The value itself stays opaque. */
+function requireOneCursor(next: URL): void {
+  const cursors = next.searchParams.getAll('cursor');
+  if (cursors.length !== 1 || !cursors[0].trim() || /\p{Cc}/u.test(cursors[0])) {
+    throw new Error('Malformed Sentry pagination cursor');
+  }
+}
+
 /** Returns the next page only when Sentry explicitly marks next results true.
  * Never follow arbitrary off-origin or unrelated-path Link destinations with a Bearer token. */
 export function nextSentryPage(link: string | undefined, currentUrl: string, firstUrl: string): string | null {
@@ -90,6 +99,7 @@ export function nextSentryPage(link: string | undefined, currentUrl: string, fir
     if (scope(next) !== scope(first)) {
       throw new Error('Sentry pagination changed the approved issue filters');
     }
+    requireOneCursor(next);
     return next.toString();
   }
   return null;
@@ -146,14 +156,15 @@ export async function fetchSentryIssues(opts: SentryOptions, get: SentryGetFn, d
   const prep = prepare(opts, deps);
   if (!('firstUrl' in prep)) return prep;
   const maxPages = Math.max(1, Math.min(20, Number.isSafeInteger(opts.maxPages) ? (opts.maxPages as number) : 10));
-  const visited = new Set<string>();
+  // Only the cursor may differ between pages, so its value names the page however the link is written.
+  const visited = new Set<string | undefined>();
   const items: unknown[] = [];
   let url: string | null = prep.firstUrl;
   let pagesFetched = 0;
   while (url) {
     const stop = (extra: Partial<ListResult>): ListResult => empty({ pagesFetched, nextCursor: cursorOf(url as string), ...extra });
-    if (visited.has(url)) return stop({ error: 'Sentry pagination cursor loop; no risks imported.' });
-    visited.add(url);
+    if (visited.has(cursorOf(url))) return stop({ error: 'Sentry pagination cursor loop; no risks imported.' });
+    visited.add(cursorOf(url));
     const page = await fetchIssuePage(url, prep.firstUrl, opts.token?.trim() ?? '', get, prep.ctx);
     if ('fail' in page) return stop(page.fail);
     items.push(...page.items);

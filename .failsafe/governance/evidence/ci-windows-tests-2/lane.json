@@ -1,0 +1,15 @@
+{
+ "plan": ".failsafe/governance/plans/plan-ci-windows-lock-and-backup-tests.md",
+ "evidence": ".failsafe/governance/evidence/ci-windows-tests-2",
+ "iteration": 2,
+ "risk": "L2",
+ "superseded": [
+  "c65b28dfbd6fac1c3bca4df452170ead94e2dffe2bb6dd2ada54caf0b0776820"
+ ],
+ "authorization": ".failsafe/governance/evidence/ci-windows-tests-2/OWNER-AUTHORIZATION.md",
+ "commits": [
+  "942801ae"
+ ],
+ "tests": 139,
+ "session": "2026-12-23T0633-658713"
+}

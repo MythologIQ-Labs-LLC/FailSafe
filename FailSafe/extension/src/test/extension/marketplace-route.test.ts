@@ -65,7 +65,7 @@ function makeDeps(items: MarketplaceItem[], overrides: Partial<MarketplaceRouteD
       installCalls.push({ item, opts });
       return { success: true, installPath: '/tmp/test-install/' + item.id };
     },
-    uninstall: async () => true,
+    uninstall: async () => ({ success: true }),
   };
   const scanner = {
     checkAvailability: async () => SCANNER_AVAIL,

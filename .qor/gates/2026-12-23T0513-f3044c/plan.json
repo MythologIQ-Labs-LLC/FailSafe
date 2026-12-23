@@ -1,0 +1,45 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-23T0513-f3044c",
+  "plan_path": ".failsafe/governance/plans/plan-skills-b417-468.md",
+  "phases": [
+    "skill backup (B417)",
+    "marketplace uninstall (#468)"
+  ],
+  "open_questions": [],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "hotfix",
+  "originating_remediation": "FailSafe 6.1.0 release readiness",
+  "boundaries": {
+    "limitations": [
+      "tests run on Linux with real files and real symlinks, not in an installed VS Code and not on Windows or macOS (the tests create junctions on Windows, but no Windows run was made); the skill tests use the suite's stand-in for the bundled installer, and the frozen `qor/install.py` was only read: it writes the manifest files and the receipt and deletes nothing; the full-disk case was also run on a real, nearly full ext4 volume"
+    ],
+    "non_goals": [
+      "isolation, scanning or staged install for the marketplace; a server-side confirmation for uninstall; pruning old backups; naming each replaced file in the install dialog"
+    ],
+    "exclusions": [
+      "any new dependency; any change to `MARKETPLACE_INSTALLS_ENABLED`, to what the enforcement engine allows, to the backup format or to the steps of Restore (it shares the corrected write function); version bump, tag or publication"
+    ]
+  },
+  "feature_inventory_touches": [],
+  "ci_commands": [
+    "`cd FailSafe/extension && npx tsc -p ./` - compile sources and tests",
+    "`cd FailSafe/extension && node --test src/test/qorlogic/skillBackupUnlisted.test.cjs src/test/qorlogic/skillInstallAuthorization.test.cjs src/test/qorlogic/skillBackupAuthorization.test.cjs src/test/qorlogic/skillBackupRestore.test.cjs src/test/qorlogic/legacyInstallClassify.test.cjs src/test/qorlogic/containmentMatrix.read.test.cjs src/test/qorlogic/containmentMatrix.write.test.cjs src/test/qorlogic/writeAuthorization.test.cjs` - phase 1 and its neighbours",
+    "`cd FailSafe/extension && npx mocha --ui tdd --timeout 20000 --exit out/test/roadmap/marketplaceUninstallFolder.test.js out/test/roadmap/MarketplaceInstaller.test.js out/test/roadmap/MarketplaceInstallCompletion.test.js out/test/roadmap/MarketplaceCatalog.test.js out/test/roadmap/MarketplaceTypes.test.js out/test/roadmap/marketplace-release-gate.test.js out/test/extension/marketplace-route.test.js` - phase 2 and its neighbours",
+    "`cd FailSafe/extension && node --test src/test/docs/integration-contracts.test.cjs src/test/docs/architecture-index.test.cjs src/test/docs/backlog-version-status.test.cjs src/test/governance/feature-index-id-integrity.test.cjs` - cited lines and the indexes"
+  ],
+  "iteration": 2,
+  "plan_sha256": "ea7a07a86bb33dfa7d948386d865fecc4c1bd8dd9850698aa4d08558b7f548ec",
+  "supersedes_plan_sha256": "0a6d9898112fb0383ccf05515fe31666403ce17b3f5fe9daba3a8fb3b2d1d91b",
+  "ts": "2026-12-23T05:13:02Z",
+  "source_revision": "1ef2e9a7752d9c844fc64b5998ad4c31bb49c937",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T05:13:02Z"
+  }
+}

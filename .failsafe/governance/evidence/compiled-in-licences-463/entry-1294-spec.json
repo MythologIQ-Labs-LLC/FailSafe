@@ -1,0 +1,14 @@
+{
+ "number": 1294,
+ "title": "PLAN - plan-compiled-in-licences-463 (iteration 3)",
+ "fields": {
+  "Timestamp": "2026-12-23T19:49:23Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-23T1949-a0e9d3`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-compiled-in-licences-463.md` (iteration 3, sha256 b97a373dc93d9d40291c4ce90be15329d192c8d3c4f599a1c7e7a80d51bdb721; supersedes iteration 2, sha256 2fddc7362d967d87294bf7123b5489adcc5ab8f294476666a0577237a30b9e20)",
+  "Gate": "`.qor/gates/2026-12-23T1949-a0e9d3/plan-iter1.json` (the first plan gate of this session, for iteration 3; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "Plan: every library found inside the runtime ships its licence text (#463). Written, and audited in iterations 1 to 3, before the change was committed. The entries of this loop were written together after its last audit. No person reviewed this plan."
+}

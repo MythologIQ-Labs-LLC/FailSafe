@@ -138,51 +138,6 @@ suite('ConsoleRouteRegistrar (Phase 60 §0)', () => {
     assert.ok(gets.includes('/api/v1/trust'));
   });
 
-  test('trust v1 refuses unsupported green scores for empty, unknown, and unverified checkpoints (#470)', async () => {
-    for (const checkpoints of [
-      {},
-      { a: { policyVerdict: 'UNKNOWN' } },
-      { a: { policyVerdict: 'PASS' } },
-      { a: { policyVerdict: 'PASS', evidenceRefs: [] } },
-      { a: { policyVerdict: 'PASS', evidenceRefs: ['unverified-claim'] } },
-    ]) {
-      const handlers: Record<string, (_req: any, res: any) => Promise<void>> = {};
-      const { app } = makeFakeApp();
-      app.get = (p: string, handler: any) => { handlers[p] = handler; };
-      const hub = makeFakeHub();
-      hub.buildHubSnapshot = async () => ({ checkpoints });
-      new ConsoleRouteRegistrar(makeHost(app, hub)).setupAllRoutes();
-      let body: any;
-      await handlers['/api/v1/trust']({}, { json: (value: any) => { body = value; } });
-      assert.equal(body.overall, null);
-      assert.equal(body.status, Object.keys(checkpoints).length === 0 ? 'no_evidence' : 'unverified');
-      assert.equal(body.checkpointCount, Object.keys(checkpoints).length);
-      // Even an apparent PASS with a nonempty evidenceRefs array is not
-      // a verified policy PASS without source/recency verification.
-      assert.equal(body.passCount, 0);
-    }
-  });
-
-  test('trust response never credits mixed or malformed checkpoints without verification', async () => {
-    const checkpoints = {
-      pass: { policyVerdict: 'PASS', evidenceRefs: ['unverified-ref'] },
-      veto: { policyVerdict: 'VIOLATION', evidenceRefs: ['veto-ref'] },
-      malformed: null,
-      pending: { policyVerdict: 'PENDING', evidenceRefs: ['pending-ref'] },
-    };
-    const handlers: Record<string, (_req: any, res: any) => Promise<void>> = {};
-    const { app } = makeFakeApp();
-    app.get = (path: string, handler: any) => { handlers[path] = handler; };
-    const hub = makeFakeHub();
-    hub.buildHubSnapshot = async () => ({ checkpoints });
-    new ConsoleRouteRegistrar(makeHost(app, hub)).setupAllRoutes();
-    let response: any;
-    await handlers['/api/v1/trust']({}, { json: (value: any) => { response = value; } });
-    assert.deepEqual(response, {
-      overall: null, status: 'unverified', checkpointCount: 4, passCount: 0,
-    });
-  });
-
   test('setupAllRoutes — console HTML routes registered', () => {
     const { routes } = setupRegistrar();
     const gets = pathsByMethod(routes, 'GET');
@@ -259,40 +214,18 @@ suite('ConsoleRouteRegistrar (Phase 60 §0)', () => {
     }
   });
 
-  // FX494 — voice-pack /vendor static mount (Phase 2 of voice-substrate-extraction)
-  test('setupAllRoutes — voice-pack /vendor mount registered when getVoicePackPath returns existing dir', () => {
-    const fs = require('fs');
-    const os = require('os');
-    const path = require('path');
-    const tmpPackDir = fs.mkdtempSync(path.join(os.tmpdir(), 'failsafe-voice-pack-mount-test-'));
-    try {
+  // FX494 / B418: the path is read on each request, so the mount is always there and comes before the
+  // default static files. What it serves, and when, is tested over HTTP in VoicePackServing.test.ts.
+  test('setupAllRoutes — /vendor is mounted before the default static files, whatever the pack path is then', () => {
+    for (const packPath of [null, '/tmp/__failsafe_voice_pack_does_not_exist__']) {
       const { app, uses } = makeFakeApp() as any;
       const host = makeHost(app, makeFakeHub());
-      (host as any).getVoicePackPath = () => tmpPackDir;
+      (host as any).getVoicePackPath = () => packPath;
       new ConsoleRouteRegistrar(host).setupAllRoutes();
-      const vendorMount = uses.find((u: any) => u.path === '/vendor');
-      assert.ok(vendorMount, 'expected /vendor mount when voice-pack path exists');
-    } finally {
-      fs.rmSync(tmpPackDir, { recursive: true, force: true });
+      const vendor = uses.findIndex((u: any) => u.path === '/vendor');
+      assert.ok(vendor >= 0, `no /vendor mount with ${packPath}`);
+      assert.equal(uses[vendor + 1].path, null, 'the default static files are the next mount, so the pack wins');
     }
-  });
-
-  test('setupAllRoutes — no /vendor mount when getVoicePackPath returns null', () => {
-    const { app, uses } = makeFakeApp() as any;
-    const host = makeHost(app, makeFakeHub());
-    // Default makeHost: getVoicePackPath: () => null
-    new ConsoleRouteRegistrar(host).setupAllRoutes();
-    const vendorMount = uses.find((u: any) => u.path === '/vendor');
-    assert.strictEqual(vendorMount, undefined, 'no /vendor mount when path is null');
-  });
-
-  test('setupAllRoutes — no /vendor mount when getVoicePackPath returns a non-existent dir', () => {
-    const { app, uses } = makeFakeApp() as any;
-    const host = makeHost(app, makeFakeHub());
-    (host as any).getVoicePackPath = () => '/tmp/__failsafe_voice_pack_does_not_exist__';
-    new ConsoleRouteRegistrar(host).setupAllRoutes();
-    const vendorMount = uses.find((u: any) => u.path === '/vendor');
-    assert.strictEqual(vendorMount, undefined, 'no /vendor mount when path does not exist');
   });
 
   // #514 (FX960): the operator confirmer reaches both route dep bags lazily

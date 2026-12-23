@@ -146,7 +146,8 @@ export class OverviewRenderer {
 
     let html = `<div style="display: flex; flex-direction: column; gap: 8px;">`;
     for (const c of items) {
-      const verdictColors = { VIOLATION: 'var(--accent-red)', WARN: 'var(--accent-gold)' };
+      const [red, gold] = ['var(--accent-red)', 'var(--accent-gold)'];
+      const verdictColors = { VIOLATION: red, REJECTED: red, WARN: gold, EXPIRED: gold, UNDECIDED: gold };
       const color = verdictColors[c.policyVerdict] || 'var(--accent-green)';
       
       html += `

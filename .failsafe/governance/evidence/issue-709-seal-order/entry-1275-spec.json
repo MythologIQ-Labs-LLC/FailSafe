@@ -1,0 +1,14 @@
+{
+ "number": 1275,
+ "title": "PLAN - plan-seal-709 (iteration 2)",
+ "fields": {
+  "Timestamp": "2026-12-23T05:13:05Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-23T0513-7980c3`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-seal-709.md` (iteration 2, sha256 e714c9b602f0f4d1e921b023c227819acadd7c792fb34827d1869e8948f24cfd; supersedes iteration 1, sha256 50a72db926fb5d03d9f0a72254ba884e631cfd800754730edeadd221ca27a04e)",
+  "Gate": "`.qor/gates/2026-12-23T0513-7980c3/plan-iter1.json` (the first plan gate of this session, for iteration 2; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "Plan: one step order for a release seal, and a check that refuses to tag anything else (#709). Written, and audited 2 times, before the change was made on the branch. The entries of this loop were written together after its last audit, because three changes were prepared side by side and the ledger is one chain. No person reviewed this plan."
+}

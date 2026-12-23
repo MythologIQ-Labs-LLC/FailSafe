@@ -1,0 +1,14 @@
+{
+ "number": 1217,
+ "title": "PLAN - plan-757-editor-save-wording (iteration 2, answers VETO #1216)",
+ "fields": {
+  "Timestamp": "2026-12-22T23:49:28Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-22T2349-85362c`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-757-editor-save-wording.md` (iteration 2, sha256 57032b50d384171f18a0707ab5937d228e54b8d7e87773158917f22487135f27; supersedes iteration 1)",
+  "Gate": "`.qor/gates/2026-12-22T2349-85362c/plan-iter2.json` (singleton plan.json is identical; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "Iteration 2 adds the corrective change c9d07a2f, which is not pushed, and corrects the plan. It rewrites the texts the first audit listed: the block written into agent files (B256), two glossary entries, the strict mode description, the README, the process guide and eight wiki pages among them. Two tests are new or changed and fail on the texts before. The correction was written before this plan was audited, as the plan says. No person reviewed this plan. Next: an independent /qor-audit of iteration 2."
+}

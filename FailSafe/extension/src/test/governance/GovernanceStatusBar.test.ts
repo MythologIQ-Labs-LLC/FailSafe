@@ -10,7 +10,8 @@ suite('GovernanceStatusBar (FX299)', () => {
     sb.update(null);
     const item = (sb as any).item as vscode.StatusBarItem;
     assert.match(String(item.text), /Idle/);
-    assert.match(String(item.tooltip), /BLOCKED/);
+    assert.match(String(item.tooltip), /Editor saves are observed, not prevented by FailSafe\./);
+    assert.doesNotMatch(String(item.tooltip), /Writes will be BLOCKED/i);
     sb.dispose();
   });
 

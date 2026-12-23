@@ -15,7 +15,7 @@
 - **G4 release witness:** v6.0.13 has the recorded `g4-000001` checkpoint, owner-held trust anchor and RFC 3161 timestamp. This does not erase historical ledger gaps or qualify failure-atomic future rotation/recovery ([G4 operations](releases/G4_WITNESS_OPERATIONS.md), [#660](https://github.com/MythologIQ-Labs-LLC/FailSafe/issues/660)).
 - **Integration claims:** Statewright ships as an operator-initiated browser handoff to the provider's Run History, not a connected workflow reader or enforcement adapter. Bicameral's legacy integration is frozen pending native current-upstream qualification ([integration portfolio](architecture/INTEGRATION_PORTFOLIO.md)).
 - **Not yet shipped:** Voice Pack publisher authentication, real release-backed Piper/Whisper installation and optional-vendor isolation changes are v6.1.0 draft work ([#707](https://github.com/MythologIQ-Labs-LLC/FailSafe/issues/707), [#710](https://github.com/MythologIQ-Labs-LLC/FailSafe/issues/710), [#732](https://github.com/MythologIQ-Labs-LLC/FailSafe/issues/732)). Passing candidate CI is not installed-user proof.
-- **Toolchain:** Release and PR CI use Node 22; both repository `.nvmrc` files still pin Node 20.18.1, an unresolved local-toolchain policy mismatch ([#592](https://github.com/MythologIQ-Labs-LLC/FailSafe/issues/592)).
+- **Toolchain:** CI, release packaging and both `.nvmrc` files use Node 22 ([#592](https://github.com/MythologIQ-Labs-LLC/FailSafe/issues/592)); `package-target.cjs` refuses an older Node.
 
 The sections below retain established runtime seams and historical stabilization design. For current feature claims, consult [Feature Index](FEATURE_INDEX.md) and the independently qualified evidence linked above.
 

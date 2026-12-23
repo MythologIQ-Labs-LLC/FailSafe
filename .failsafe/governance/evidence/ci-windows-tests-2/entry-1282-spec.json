@@ -1,0 +1,15 @@
+{
+ "number": 1282,
+ "title": "IMPLEMENT - plan-ci-windows-lock-and-backup-tests (iteration 2); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-23T06:33:07Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-23T0633-658713`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-ci-windows-lock-and-backup-tests.md` (iteration 2, sha256 8e526b8a339b9d484acc464627b19dd7448ceec7a27cf5b0bc3bc4b990120805), audited PASS #1281",
+  "Report": "`.failsafe/governance/evidence/ci-windows-tests-2/IMPLEMENTATION.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0633-658713/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)"
+ },
+ "body": "IMPLEMENT record for 942801ae: the risk lock and skill backup tests run on Windows (#528, B417). The five commands pass 139 tests on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head."
+}

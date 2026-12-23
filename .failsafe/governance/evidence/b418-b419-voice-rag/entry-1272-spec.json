@@ -1,0 +1,16 @@
+{
+ "number": 1272,
+ "title": "GATE TRIBUNAL - plan-voice-b418-rag-b419 (iteration 2) PASS",
+ "fields": {
+  "Timestamp": "2026-12-23T05:13:04Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0513-42678c`",
+  "Risk Grade": "L2",
+  "Verdict": "PASS",
+  "Target": "`.failsafe/governance/plans/plan-voice-b418-rag-b419.md` (iteration 2, sha256 a5de829183b0eda72a37b4c38411609cbce1cfb53a41b0fd18aa37ecd04dab57)",
+  "Report": "`.failsafe/governance/evidence/b418-b419-voice-rag/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0513-42678c/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/batch-20261223-2/OWNER-AUTHORIZATION.md`, sha256 91accad218e19f134383abf3545cca5bfa05e6ce37867dd8c85f2bf39cda6ed2)"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. #732 stays open for the publisher key and an installed host. New backlog item B425 (B-NEW in the plan): a cloned repository can turn the store on over a user's false; owner decision."
+}

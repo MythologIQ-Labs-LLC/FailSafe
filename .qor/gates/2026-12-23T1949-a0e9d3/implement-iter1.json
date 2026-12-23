@@ -1,0 +1,58 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-23T1949-a0e9d3",
+  "files_touched": [
+    ".gitattributes",
+    "FailSafe/extension/THIRD_PARTY_NOTICES.md",
+    "FailSafe/extension/scripts/embedded-runtime/build-runtime.cjs",
+    "FailSafe/extension/scripts/embedded-runtime/bundled-licenses.cjs",
+    "FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/Apache-2.0.txt",
+    "FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/GCC-runtime-library-exception-3.1.txt",
+    "FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/GPL-3.0.txt",
+    "FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/Unicode-3.0.txt",
+    "FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/archery.txt",
+    "FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/bzip2.txt",
+    "FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/cpython-incorporated-software.rst",
+    "FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/cpython-source-notices.txt",
+    "FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/expat.txt",
+    "FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/libedit.txt",
+    "FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/libffi.txt",
+    "FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/libuuid.txt",
+    "FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/libyaml.txt",
+    "FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/memchr.txt",
+    "FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/mpdecimal.txt",
+    "FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/ncurses.txt",
+    "FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/rpds.txt",
+    "FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/rust-compiler-builtins.txt",
+    "FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/sqlite.txt",
+    "FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/xz-liblzma.txt",
+    "FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/zlib.txt",
+    "FailSafe/extension/scripts/embedded-runtime/runtime-lock.json",
+    "FailSafe/extension/src/test/scripts/embeddedRuntimeCompiledIn.test.cjs",
+    "FailSafe/extension/src/test/scripts/embeddedRuntimeFixtures.cjs",
+    "docs/FEATURE_INDEX.md"
+  ],
+  "commits": [
+    "bad94e77"
+  ],
+  "plan_sha256": "b97a373dc93d9d40291c4ce90be15329d192c8d3c4f599a1c7e7a80d51bdb721",
+  "test_summary": {
+    "passed": 84,
+    "failed": 0,
+    "skipped": 1,
+    "command": "the test files that use the runtime fixtures and the feature index check, on Linux"
+  },
+  "report_path": ".failsafe/governance/evidence/compiled-in-licences-463/IMPLEMENTATION.md",
+  "report_content_hash": "833b88d77eaf76bca9cea8ac260e336961c7a1690ae2a3393f4a3639248dcf88",
+  "delivery_status": "implemented after the audit PASS; not sealed or merged",
+  "ts": "2026-12-23T19:49:22Z",
+  "source_revision": "bad94e77dce98fe3628709ac7f838fd8f448f53c",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T19:49:22Z"
+  }
+}

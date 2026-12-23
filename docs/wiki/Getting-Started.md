@@ -38,7 +38,7 @@ Press `F5` in VS Code to launch the Extension Development Host with FailSafe loa
 
 When FailSafe activates for the first time:
 
-1. **Governance Mode** defaults to `observe` (zero-friction — no blocking, just visibility and logging)
+1. **Governance Mode** defaults to `enforce` for never-configured installations (policy checks on supported paths)
 2. **Sentinel** starts in `heuristic` mode, monitoring file changes
 3. **SOA Ledger** initializes at `.failsafe/ledger/soa_ledger.db`
 4. **ConsoleServer** starts on a dynamic port and serves the Command Center UI
@@ -134,9 +134,9 @@ FailSafe: Set Governance Mode
 |------|----------|----------|
 | **Observe** | No blocking, just visibility and logging | New users, exploration |
 | **Assist** | Smart defaults, auto-intent, gentle prompts | Most development workflows |
-| **Enforce** | Full control, intent-gated saves, L3 approvals | Compliance, regulated industries |
+| **Enforce** | Policy checks and L3 approvals on supported paths. Editor saves are observed, not prevented by FailSafe. | Compliance, regulated industries |
 
-New installations default to `observe`. See [[Governance Modes]] for detailed mode documentation.
+New and never-configured installations default to `enforce`; explicit settings are retained. See [[Governance Modes]] for detailed mode documentation.
 
 ## Key Commands
 

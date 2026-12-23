@@ -2,9 +2,9 @@
  * riskStoreLock - the cross-process lock around risks.json (#517 LD2, LD3
  * steps 1, 8a and 9).
  *
- * Since v6.0.8 the lock itself is the shared crossProcessLock (LD-3): the
- * same proper-lockfile mkdir lock at risks.json.lock, the same store-decided
- * contention, identity-guarded release and lock budget. This module only
+ * Since v6.0.8 the lock itself is the shared crossProcessLock (LD-3): a lock
+ * directory at risks.json.lock, held by the one process whose owner file is in
+ * it (B224), with store-decided contention and a lock budget. This module only
  * supplies the risk register's typed errors.
  *
  * Waiters are queued first-come, first-served (#528): an import's next

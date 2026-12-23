@@ -1,0 +1,16 @@
+{
+ "number": 1223,
+ "title": "GATE TRIBUNAL - plan-757-editor-save-wording (iteration 4) PASS",
+ "fields": {
+  "Timestamp": "2026-12-23T00:31:29Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-22T2349-85362c`",
+  "Risk Grade": "L2",
+  "Verdict": "PASS",
+  "Target": "`.failsafe/governance/plans/plan-757-editor-save-wording.md` (iteration 4, sha256 59687a1a37ccba05822fb908fc4067883ea3015b39414d78177cb567ce0639ce; candidate 6615d23e)",
+  "Report": "`.failsafe/governance/evidence/issue-505-wording/AUDIT-PLAN-iter4.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-22T2349-85362c/audit-iter1.json` (the first audit gate of this session; singleton audit.json is identical; ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/issue-505-wording/OWNER-AUTHORIZATION-TEXTS-AND-WINDOWS.md`, sha256 9d09de922e1c4b9c571f58b1e8847cd73cadff1c062da1ad4e6bc09f31868fae)"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL of iteration 4 after REMEDIATE #1221, by an AI subagent that wrote none of it. No person reviewed this change or this audit; the owner chose 'Help texts and Windows'. W1 is answered at both levels, each changed sentence holds against its code, and no behaviour changed. No binding finding. Notes N1 to N6 are in IMPLEMENTATION.md; N1 corrects ledger #1222: two lines that quote the agent block changed too and LD6 does not list them. With this the late audit of PR #757 (#1216) has no open finding once the correction merges. Process shadow event 29f508a7 is closed as remediated. Conditions before merge: the hosted Full Test Suite green on the final head. The session seal is separate and must exist before any release."
+}

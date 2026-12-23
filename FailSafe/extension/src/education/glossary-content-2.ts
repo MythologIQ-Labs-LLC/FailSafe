@@ -114,15 +114,17 @@ export const GLOSSARY_LESSONS_B: Lesson[] = [
       beginner:
         "The Enforcement Engine is the part of FailSafe that actually acts " +
         "on a decision. Once a verdict says \"block\", the Enforcement " +
-        "Engine is what makes the block real.",
+        "Engine is what applies it wherever FailSafe controls the action. " +
+        "Editor saves are observed, not prevented by FailSafe.",
       intermediate:
         "The Enforcement Engine carries a verdict into effect — it is where " +
         "a block stops being advice and starts being a barrier. In Observe " +
         "mode it only records; in Enforce mode it applies the verdict and " +
-        "halts the action.",
+        "halts the action on supported paths. " +
+        "Editor saves are observed, not prevented by FailSafe.",
       advanced:
-        "Enforcement Engine = applies the verdict. Advice->barrier; " +
-        "mode-gated effect.",
+        "Enforcement Engine = applies the verdict on supported paths. Advice->barrier; " +
+        "mode-gated effect. Editor saves are observed, not prevented by FailSafe.",
     },
   },
   {

@@ -29,6 +29,8 @@ export interface ConsoleLifecycleDeps {
 export class ConsoleLifecycleService {
   private server: HttpServer | null = null;
   private actualPort: number;
+  /** The port this Console wrote to the shared registry, until it is marked disconnected. */
+  private registeredPort: number | null = null;
   private ledgerWatcher: fs.FSWatcher | null = null;
   private ledgerDebounceTimer: ReturnType<typeof setTimeout> | null = null;
   private ledgerWatcherDisposable: MutationDisposable | null = null;
@@ -54,7 +56,9 @@ export class ConsoleLifecycleService {
   }
 
   private async startBound(generation: number): Promise<void> {
-    this.actualPort = await this.findAvailablePort(this.deps.port);
+    // Local until this attempt has bound: a cancelled older probe must not
+    // overwrite the port of the start that replaced it (#471).
+    const probedPort = await this.findAvailablePort(this.deps.port);
     if (generation !== this.startGeneration) {
       throw new Error("Roadmap server startup cancelled");
     }
@@ -62,7 +66,7 @@ export class ConsoleLifecycleService {
     // EADDRINUSE can occur between probing and binding. Do not begin the
     // WebSocket service, ledger watcher, registry, or readiness checkpoint
     // until the HTTP server has emitted the actual listening event (#471).
-    const server = await listenOnce(this.deps.app, this.actualPort, this.deps.host);
+    const server = await listenOnce(this.deps.app, probedPort, this.deps.host);
     // stop() may have been called while the asynchronous bind was pending.
     // Never register a listener or claim readiness after that cancellation.
     if (generation !== this.startGeneration) {
@@ -70,14 +74,27 @@ export class ConsoleLifecycleService {
       throw new Error("Roadmap server startup cancelled");
     }
     this.server = server;
+    this.actualPort = probedPort;
     const address = server.address();
     let boundHost = this.deps.host;
     if (address && typeof address !== "string") {
       this.actualPort = address.port;
       boundHost = address.address;
     }
+    try {
+      this.announceListening(boundHost);
+    } catch (error) {
+      this.undoStart();
+      throw error;
+    }
     console.log(`Roadmap server: http://localhost:${this.actualPort}`);
-    this.announceListening(boundHost);
+  }
+
+  /** A bound server whose services did not start must not keep answering, and the next
+   *  start() must not take it for a finished one. The caller gets the start error; a
+   *  cleanup error is only logged, so it cannot replace the cause (#471). */
+  private undoStart(): void {
+    try { this.stop(); } catch (error) { console.error("Console start was undone with errors:", error); }
   }
 
   /** Start the services that need a bound listener, then record transport readiness. */
@@ -91,6 +108,7 @@ export class ConsoleLifecycleService {
       pid: process.pid,
       startedAt: new Date().toISOString(),
     });
+    this.registeredPort = this.actualPort;
     // A successful bind is transport readiness, NOT a passing policy audit:
     // nothing was validated, so the record is "proposed" with an UNKNOWN
     // verdict, and it names the listener that is actually bound (v6.0.8, #471).
@@ -105,18 +123,33 @@ export class ConsoleLifecycleService {
   stop(): void {
     ++this.startGeneration; // invalidate an unfinished probe/listen
     this.starting = null; // permit a fresh start without joining a cancelled attempt
-    if (this.server) markDisconnected(this.actualPort);
-    this.ledgerWatcher?.close();
+    const errors: Error[] = [];
+    // Each step runs even when an earlier one failed: an unwritable registry
+    // must not leave the server listening (#471). The failures are thrown at the end.
+    const attempt = (step: string, run: () => void) => {
+      try { run(); } catch (e) { errors.push(new Error(`${step}: ${e instanceof Error ? e.message : String(e)}`)); }
+    };
+    attempt("server registry", () => this.leaveRegistry());
+    attempt("ledger watcher", () => this.ledgerWatcher?.close());
     this.ledgerWatcher = null;
-    if (this.ledgerWatcherDisposable) {
-      try { this.ledgerWatcherDisposable.dispose(); } catch { /* already gone */ }
-      this.ledgerWatcherDisposable = null;
-    }
+    attempt("shared ledger watcher", () => this.ledgerWatcherDisposable?.dispose());
+    this.ledgerWatcherDisposable = null;
     if (this.ledgerDebounceTimer) clearTimeout(this.ledgerDebounceTimer);
     this.ledgerDebounceTimer = null;
-    this.deps.wsManager.close();
-    this.server?.close();
+    attempt("WebSocket", () => this.deps.wsManager.close());
+    attempt("HTTP server", () => this.server?.close());
     this.server = null;
+    if (errors.length > 0) {
+      throw new AggregateError(errors, `Console cleanup failed: ${errors.map((e) => e.message).join("; ")}`);
+    }
+  }
+
+  /** The port is kept for a later stop() when the registry could not be written. By then another
+   *  window can have taken it, so only this Console's own row is marked. */
+  private leaveRegistry(): void {
+    if (this.registeredPort === null) return;
+    markDisconnected(this.registeredPort, { pid: process.pid, workspacePath: this.deps.workspaceRoot });
+    this.registeredPort = null;
   }
 
   private setupWebSocket(): void {

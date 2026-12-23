@@ -6,7 +6,7 @@ Thank you for contributing to FailSafe! This guide covers the development setup,
 
 ### Prerequisites
 
-- Node.js 18+ (v20.18.1 recommended, see `.nvmrc`)
+- Node.js 22 (see `.nvmrc`; the native SQLite dependency needs Node 22 or later)
 - VS Code 1.90.0+
 - Git
 - Python 3.8+ (for qor-logic development)
@@ -88,7 +88,7 @@ All contributions must follow the Section 4 Razor:
 - **250 lines** maximum per file
 - **3 levels** maximum nesting depth
 
-When a module exceeds these limits, decompose it into smaller modules. This is enforced by the EnforcementEngine at save-time in governance modes.
+When a module exceeds these limits, decompose it into smaller modules. The limits are checked in review and by `/qor-audit`. FailSafe does not check them when a file is saved.
 
 ## SHIELD Workflow for Contributors
 

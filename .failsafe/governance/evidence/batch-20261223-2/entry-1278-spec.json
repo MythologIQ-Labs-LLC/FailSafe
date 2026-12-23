@@ -1,0 +1,16 @@
+{
+ "number": 1278,
+ "title": "INTEGRATION AUDIT - three changes of 2026-12-23 on one branch PASS",
+ "fields": {
+  "Timestamp": "2026-12-23T05:13:06Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0513-7980c3`",
+  "Risk Grade": "L3",
+  "Verdict": "PASS",
+  "Target": "the combined branch `fix/skill-backup-voice-pack-seal` at 92a94ad8 (tree 8a27f5d7)",
+  "Report": "`.failsafe/governance/evidence/batch-20261223-2/AUDIT-INTEGRATION-iter1.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256)",
+  "Gate": "none: this audit covers no single plan"
+ },
+ "body": "Independent fresh-context audit, by an AI subagent, of the three changes put together: the source equals the audited patches, the shared lists are a true union, and the changes were run together. No binding finding. Its notes N2 and N4 are corrected in 1ef2e9a7, which only changes line numbers and wording as it allowed; N3 and N5 are answered in the implementation records; N1 is left for the version step. No person reviewed it."
+}

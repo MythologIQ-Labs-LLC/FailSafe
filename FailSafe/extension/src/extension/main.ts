@@ -465,7 +465,7 @@ export async function activate(
     });
 
     vscode.window.showInformationMessage(
-      "FailSafe is now protecting your workspace",
+      "FailSafe has started",
     );
 
     // #482: plain-text credentials are offered for the move once FailSafe is up.

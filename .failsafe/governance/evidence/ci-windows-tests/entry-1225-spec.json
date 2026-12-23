@@ -1,0 +1,14 @@
+{
+ "number": 1225,
+ "title": "PLAN - plan-ci-windows-hook-and-mcp-tests (iteration 2)",
+ "fields": {
+  "Timestamp": "2026-12-23T02:51:48Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-23T0034-830bd4`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-ci-windows-hook-and-mcp-tests.md` (iteration 2, sha256 6c16d73352314253daa79ecd038fbad31b1afb90e530ef02c8edecd1acfed1c7; supersedes iteration 1, sha256 9435c4dcbfaa291fd574b72ed23175625b1b0368b659a001c3dd92f77a6f6570)",
+  "Gate": "`.qor/gates/2026-12-23T0034-830bd4/plan-iter1.json` and `.qor/gates/2026-12-23T0034-830bd4/plan-iter2.json` (singleton plan.json is identical to the second; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "One added step in the workflow that already compiles on Windows runs the commit hook tests of PR #759 and the MCP client tests of PR #760 there. Written and audited before the workflow was changed. Iteration 1 was audited PASS with one finding: the step could stay green with a test file missing. Iteration 2 names every file so that a missing one fails the step. The entry follows its audits because the ledger chain had to wait for PR #761. No person reviewed this plan."
+}

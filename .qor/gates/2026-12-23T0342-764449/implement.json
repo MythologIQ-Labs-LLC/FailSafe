@@ -1,0 +1,47 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-23T0342-764449",
+  "files_touched": [
+    "FailSafe/extension/src/governance/IntentHistoryLog.ts",
+    "FailSafe/extension/src/governance/IntentService.ts",
+    "FailSafe/extension/src/qorelogic/L3ApprovalService.ts",
+    "FailSafe/extension/src/qorelogic/L3DecisionOutcome.ts",
+    "FailSafe/extension/src/roadmap/routes/ActionsRoute.ts",
+    "FailSafe/extension/src/roadmap/services/ConsoleServerSupport.ts",
+    "FailSafe/extension/src/roadmap/services/EventSubscriptionManager.ts",
+    "FailSafe/extension/src/roadmap/ui/modules/overview.js",
+    "FailSafe/extension/src/roadmap/ui/modules/transparency-records.js",
+    "FailSafe/extension/src/test/governance/IntentService.provenance.test.ts",
+    "FailSafe/extension/src/test/qorelogic/L3ApprovalService.oneOutcome.test.ts",
+    "FailSafe/extension/src/test/qorelogic/L3ApprovalService.test.ts",
+    "FailSafe/extension/src/test/roadmap/l3OutcomeCheckpoints.test.ts",
+    "docs/architecture/INTEGRATION_PORTFOLIO.md",
+    "docs/architecture/MANAGED_ARCHITECTURE_INDEX.md",
+    "docs/architecture/integrations/slack.md",
+    "docs/architecture/integrations/teams.md"
+  ],
+  "commits": [
+    "d3a880b6",
+    "399f3ff7"
+  ],
+  "plan_sha256": "4b3ddc2f30b3c3667058def303812bf5e3782025ad9ab83ed05bffc0d67ea104",
+  "test_summary": {
+    "passed": 45,
+    "failed": 0,
+    "skipped": 0,
+    "command": "the test files this change adds or edits, on the combined branch, on Linux"
+  },
+  "report_path": ".failsafe/governance/evidence/b257-approval-outcomes/IMPLEMENTATION.md",
+  "report_content_hash": "eda3828eaf8bcffa5f0d7c511f3bdc3fe17e486813744f0344f5dfe9b2d1b1d9",
+  "delivery_status": "implemented after the audit PASS; not sealed or merged",
+  "ts": "2026-12-23T03:42:00Z",
+  "source_revision": "5919629877539b14acf5df4bf947a54f6903bf45",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T03:42:00Z"
+  }
+}

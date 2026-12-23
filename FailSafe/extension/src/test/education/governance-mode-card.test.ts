@@ -75,6 +75,8 @@ suite("governance-mode-card extraction + lesson mount (FX594)", () => {
     doc.getElementById("root")!.innerHTML = html;
     const card = doc.getElementById("cc-governance-mode");
     assert.ok(card, "card still renders (only the lesson is gated)");
+    assert.match(card!.querySelector("[data-editor-save-boundary]")?.textContent ?? "",
+      /Editor saves are observed, not prevented by FailSafe\./);
     assert.equal(
       card!.querySelector("details.cc-edu-lesson"),
       null,

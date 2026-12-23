@@ -48,7 +48,7 @@ const LOCK_STALE_MS = 30_000;
 const locked = () => new Error('OPENHANDS_IMPORT_LOCKED: import lock is held or cannot be safely recovered');
 const LOCK_ERRORS: LockErrors = {
   timeout: () => locked(),
-  blocked: (code) => new Error('OPENHANDS_IMPORT_LOCKED: cannot acquire evidence lock (' + code + ')'),
+  blocked: (code) => new Error('OPENHANDS_IMPORT_LOCKED: cannot acquire evidence lock (' + code + '). Remove .failsafe/logs/openhands-imports.jsonl.lock if no import is running.'),
   lost: () => new Error('OPENHANDS_IMPORT_LOCK_LOST: lock ownership expired; import not acknowledged'),
   reentrant: () => locked(),
 };
