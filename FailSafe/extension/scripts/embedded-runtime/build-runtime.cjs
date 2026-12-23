@@ -16,6 +16,7 @@ const { prohibitedMatches, vsixForm } = require("./guardrail-paths.cjs");
 const { reconcile } = require("./license-reconcile.cjs");
 const { launcherEntries, sourceDigests } = require("./launchers.cjs");
 const { createSbom, SBOM_NAME } = require("./sbom.cjs");
+const { compiledInEntries } = require("./bundled-licenses.cjs");
 
 const sha256 = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
 const OMIT = Object.freeze(["qor/scripts/configure_pypi_environment.py"]);
@@ -211,6 +212,8 @@ async function buildRuntime({ target, lock, allowlistBytes, apacheText, cacheDir
   const gathered = await gatherEntries(target, t, fam, lock, allowlist, cacheDir, offline);
   let entries = applyLicense(gathered.entries, fam, apacheText);
   requireLicenses(entries, fam.name);
+  // After the rule above, so that a library's text never counts as the component's own licence.
+  entries = [...entries, ...compiledInEntries(lock, target)];
   const bad = entries.filter((e) => prohibitedMatches(vsixForm(e.path)).length);
   if (bad.length) refuse("embedded-runtime-prohibited-path", bad.map((e) => e.path).join(","));
   const sbom = createSbom(target, sbomComponents(entries, lock, gathered.shas));

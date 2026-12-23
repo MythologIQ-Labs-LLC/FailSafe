@@ -1,0 +1,16 @@
+{
+ "number": 1292,
+ "title": "GATE TRIBUNAL - plan-compiled-in-licences-463 (iteration 1) VETO",
+ "fields": {
+  "Timestamp": "2026-12-23T19:49:22Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T1949-a0e9d3`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-compiled-in-licences-463.md` (iteration 1, sha256 dc6ede9f2a52358b2f70cc25f7941b005347d2771565136b8fe85d6b0d87e9ae; copy at `.failsafe/governance/evidence/compiled-in-licences-463/PLAN-iter1.md`)",
+  "Report": "`.failsafe/governance/evidence/compiled-in-licences-463/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)",
+  "Gate": "none written: one audit gate is written per session, for the iteration that ends the loop"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: the list of libraries left out GCC libgcc_s, a GPL file of its own in the Alpine rpds-py wheels, and the Unicode tables in the Rust core library, and the change removed the sentence that called the list incomplete; loader, lock and builds were accepted. Nothing had been implemented. Shadow Genome Failure Entry #452."
+}

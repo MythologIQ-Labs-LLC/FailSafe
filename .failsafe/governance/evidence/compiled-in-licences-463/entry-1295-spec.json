@@ -1,0 +1,16 @@
+{
+ "number": 1295,
+ "title": "GATE TRIBUNAL - plan-compiled-in-licences-463 (iteration 3) PASS",
+ "fields": {
+  "Timestamp": "2026-12-23T19:49:23Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T1949-a0e9d3`",
+  "Risk Grade": "L2",
+  "Verdict": "PASS",
+  "Target": "`.failsafe/governance/plans/plan-compiled-in-licences-463.md` (iteration 3, sha256 b97a373dc93d9d40291c4ce90be15329d192c8d3c4f599a1c7e7a80d51bdb721)",
+  "Report": "`.failsafe/governance/evidence/compiled-in-licences-463/AUDIT-PLAN-iter3.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T1949-a0e9d3/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/compiled-in-licences-463/OWNER-AUTHORIZATION.md`, sha256 cca33661cfca648ec29634f00464db4f60f26fda81d11be116d7d703a2523620)"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. A GPL file (libgcc_s) ships on Alpine; whether the public source is enough for its licence is the decision of the owner before a release. The sources of OpenSSL, SQLite and the other libraries were not searched for borrowed code. The new runtimes have not been probed."
+}

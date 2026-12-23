@@ -1,0 +1,16 @@
+{
+ "number": 1293,
+ "title": "GATE TRIBUNAL - plan-compiled-in-licences-463 (iteration 2) VETO",
+ "fields": {
+  "Timestamp": "2026-12-23T19:49:22Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T1949-a0e9d3`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-compiled-in-licences-463.md` (iteration 2, sha256 2fddc7362d967d87294bf7123b5489adcc5ab8f294476666a0577237a30b9e20; copy at `.failsafe/governance/evidence/compiled-in-licences-463/PLAN-iter2.md`)",
+  "Report": "`.failsafe/governance/evidence/compiled-in-licences-463/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)",
+  "Gate": "none written: one audit gate is written per session, for the iteration that ends the loop"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: the notices of CPython named one document for all code of others in its sources, and that document leaves out tiny_sha3 and three smaller notices; loader, lock and builds were accepted again. Nothing had been implemented. Shadow Genome Failure Entry #453."
+}

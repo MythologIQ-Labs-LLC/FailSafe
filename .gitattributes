@@ -20,3 +20,4 @@ FailSafe/extension/src/test/fixtures/qor-logic-0.176.1/** binary
 FailSafe/extension/scripts/embedded-runtime/fixtures/** binary
 FailSafe/extension/scripts/embedded-runtime/*.json text eol=lf
 FailSafe/extension/scripts/embedded-runtime/LICENSE-Apache-2.0.txt text eol=lf
+FailSafe/extension/scripts/embedded-runtime/compiled-in-licenses/** text eol=lf

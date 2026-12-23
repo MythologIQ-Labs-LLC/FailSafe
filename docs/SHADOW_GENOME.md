@@ -5652,3 +5652,37 @@ The plan was refused before any code was changed: the notices sent the reader to
 None by the Judge. Iteration 3 answers it.
 
 ---
+
+## Failure Entry #452
+
+**Date**: 2026-12-23T19:49:22Z
+**Verdict ID**: GATE TRIBUNAL plan-compiled-in-licences-463 iteration 1 VETO (session 2026-12-23T1949-a0e9d3; report .failsafe/governance/evidence/compiled-in-licences-463/AUDIT-PLAN-iter1.md; ledger Entry #1292)
+**Failure Mode**: incomplete-disclosure
+
+### What Failed
+The plan was refused before any code was changed: the list of libraries left out GCC libgcc_s, a GPL file of its own in the Alpine rpds-py wheels, and the Unicode tables in the Rust core library, and the change removed the sentence that called the list incomplete; loader, lock and builds were accepted.
+
+### Pattern to Avoid
+- Search every file of an archive, not only its main module, before saying what is inside. Keep the sentence that names the limit.
+
+### Remediation Attempted
+None by the Judge. Iteration 2 answers it.
+
+---
+
+## Failure Entry #453
+
+**Date**: 2026-12-23T19:49:23Z
+**Verdict ID**: GATE TRIBUNAL plan-compiled-in-licences-463 iteration 2 VETO (session 2026-12-23T1949-a0e9d3; report .failsafe/governance/evidence/compiled-in-licences-463/AUDIT-PLAN-iter2.md; ledger Entry #1293)
+**Failure Mode**: incomplete-disclosure
+
+### What Failed
+The plan was refused before any code was changed: the notices of CPython named one document for all code of others in its sources, and that document leaves out tiny_sha3 and three smaller notices; loader, lock and builds were accepted again.
+
+### Pattern to Avoid
+- Do not trust a project document as its full list of notices. Search the source files that are compiled in.
+
+### Remediation Attempted
+None by the Judge. Iteration 3 answers it.
+
+---
