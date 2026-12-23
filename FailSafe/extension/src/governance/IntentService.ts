@@ -190,8 +190,7 @@ export class IntentService {
   /** B340: every history entry and whether the chain verified (an unreadable history is empty and invalid). */
   async readHistory(): Promise<{ entries: IntentHistoryEntry[]; valid: boolean }> {
     try {
-      const chain = await this.history.verifyChainIntegrity();
-      return { entries: await this.history.loadAllEntries(), valid: chain.valid };
+      return await this.history.readChecked();
     } catch {
       return { entries: [], valid: false };
     }
@@ -284,9 +283,9 @@ export class IntentService {
    */
   async findCreatedByExternalRef(externalRef: string): Promise<ExternalRefLookup> {
     try {
-      const chain = await this.history.verifyChainIntegrity();
-      if (!chain.valid) return { integrity: 'invalid' };
-      const entries = (await this.history.loadAllEntries()).flatMap((e): ExternalRefImport[] => {
+      const history = await this.history.readChecked();
+      if (!history.valid) return { integrity: 'invalid' };
+      const entries = history.entries.flatMap((e): ExternalRefImport[] => {
         const provenance = e.details && typeof e.details === 'object' ? (e.details as Record<string, unknown>).provenance : undefined;
         if (e.event !== 'CREATED' || !provenance || typeof provenance !== 'object') return [];
         const p = provenance as Record<string, unknown>;
@@ -301,8 +300,8 @@ export class IntentService {
   /** #532: every history entry, or null when the chain fails its check or cannot be read. */
   private async verifiedEntries(): Promise<IntentHistoryEntry[] | null> {
     try {
-      const chain = await this.history.verifyChainIntegrity();
-      return chain.valid ? await this.history.loadAllEntries() : null;
+      const history = await this.history.readChecked();
+      return history.valid ? history.entries : null;
     } catch {
       return null;
     }
