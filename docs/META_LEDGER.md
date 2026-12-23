@@ -41908,3 +41908,42 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: Iteration 4, candidate 6615d23e, not pushed. It removes the false sentence at both levels, names the file type limit in the agent block and on the security page, takes out one 'only', and adds to four older lines that a high-risk file is not held back. LD6 lists each changed line with its code. No person reviewed this plan. Next: an independent /qor-audit of iteration 4.
 
 ---
+
+### Entry #1223: GATE TRIBUNAL - plan-757-editor-save-wording (iteration 4) PASS
+
+**Timestamp**: 2026-12-23T00:31:29Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-22T2349-85362c`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-757-editor-save-wording.md` (iteration 4, sha256 59687a1a37ccba05822fb908fc4067883ea3015b39414d78177cb567ce0639ce; candidate 6615d23e)
+**Report**: `.failsafe/governance/evidence/issue-505-wording/AUDIT-PLAN-iter4.md` (copy at `.agent/staging/AUDIT_REPORT.md`; Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-22T2349-85362c/audit-iter1.json` (the first audit gate of this session; singleton audit.json is identical; ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/issue-505-wording/OWNER-AUTHORIZATION-TEXTS-AND-WINDOWS.md`, sha256 9d09de922e1c4b9c571f58b1e8847cd73cadff1c062da1ad4e6bc09f31868fae)
+
+**Content Hash**: `c5d907ce1e4de85b9d75c1bdf131b625685297b6f5bf0d79210ec75dc3f6907e`
+**Previous Hash**: `d6feebd9c3caee254fe2f809de5ec63a525f2eee8379b8f1321440844f0cbb83`
+**Chain Hash (Merkle seal)**: `4b764507346890b676331854f4ef8f6642b365454b2933af0f6a9dcd5e6f20e1`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL of iteration 4 after REMEDIATE #1221, by an AI subagent that wrote none of it. No person reviewed this change or this audit; the owner chose 'Help texts and Windows'. W1 is answered at both levels, each changed sentence holds against its code, and no behaviour changed. No binding finding. Notes N1 to N6 are in IMPLEMENTATION.md; N1 corrects ledger #1222: two lines that quote the agent block changed too and LD6 does not list them. With this the late audit of PR #757 (#1216) has no open finding once the correction merges. Process shadow event 29f508a7 is closed as remediated. Conditions before merge: the hosted Full Test Suite green on the final head. The session seal is separate and must exist before any release.
+
+---
+
+### Entry #1224: IMPLEMENT - plan-757-editor-save-wording (iteration 4); not sealed
+
+**Timestamp**: 2026-12-23T00:31:29Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-22T2349-85362c`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-757-editor-save-wording.md` (iteration 4, sha256 59687a1a37ccba05822fb908fc4067883ea3015b39414d78177cb567ce0639ce), audited PASS #1223
+**Report**: `.failsafe/governance/evidence/issue-505-wording/IMPLEMENTATION.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-22T2349-85362c/implement-iter1.json` (singleton implement.json is identical; ai_provenance implement / claude; human_oversight absent)
+
+**Content Hash**: `14467ac98014cc9c7b5ad416042c84de25daae4c7810e94c49f895e9a98d9943`
+**Previous Hash**: `4b764507346890b676331854f4ef8f6642b365454b2933af0f6a9dcd5e6f20e1`
+**Chain Hash (Merkle seal)**: `99292d366c4c5fbcfd8bd42d910fbb8e78413d7f9add62e1bc1e5ea5c5f35a12`
+
+**Decision**: IMPLEMENT record for the correction of PR #757's texts, source 6615d23e on 527fb159, whose tree is main 8397e792. The texts were written before their audits, as the plan states. Two tests are new or changed and fail on the texts before; no behaviour changed. Linux only. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head.
+
+---
