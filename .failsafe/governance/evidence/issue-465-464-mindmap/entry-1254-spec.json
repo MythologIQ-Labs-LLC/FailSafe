@@ -1,0 +1,15 @@
+{
+ "number": 1254,
+ "title": "IMPLEMENT - plan-mindmap-465-464 (iteration 3); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:05Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-23T0342-1ce412`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-mindmap-465-464.md` (iteration 3, sha256 fcc65fb4a98b1ebb4d589ae5885b6242b0b936fd9f3f93d4ceb47c4482ec0952), audited PASS #1253",
+  "Report": "`.failsafe/governance/evidence/issue-465-464-mindmap/IMPLEMENTATION.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0342-1ce412/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)"
+ },
+ "body": "IMPLEMENT record for 8959f1f1: no half-saved recordings and no invented repository nodes (#465, #464). 62 tests in the files it adds or edits pass on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head."
+}

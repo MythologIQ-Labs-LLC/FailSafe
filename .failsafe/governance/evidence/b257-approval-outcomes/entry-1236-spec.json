@@ -1,0 +1,15 @@
+{
+ "number": 1236,
+ "title": "IMPLEMENT - plan-approvals-b257 (iteration 3); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:01Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-23T0342-764449`",
+  "Risk Grade": "L3",
+  "Target": "`.failsafe/governance/plans/plan-approvals-b257.md` (iteration 3, sha256 4b3ddc2f30b3c3667058def303812bf5e3782025ad9ab83ed05bffc0d67ea104), audited PASS #1235",
+  "Report": "`.failsafe/governance/evidence/b257-approval-outcomes/IMPLEMENTATION.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0342-764449/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)"
+ },
+ "body": "IMPLEMENT record for d3a880b6, 399f3ff7: one true recorded outcome for every L3 request (B257, B404 to B406). 45 tests in the files it adds or edits pass on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head."
+}

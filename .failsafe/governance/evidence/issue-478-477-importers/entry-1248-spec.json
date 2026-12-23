@@ -1,0 +1,16 @@
+{
+ "number": 1248,
+ "title": "GATE TRIBUNAL - plan-importers-478-477 (iteration 2) PASS",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:04Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0342-9e0d91`",
+  "Risk Grade": "L2",
+  "Verdict": "PASS",
+  "Target": "`.failsafe/governance/plans/plan-importers-478-477.md` (iteration 2, sha256 37075037cfc024649b36639f5660582be38fb0f13c4ce903e31143be42a87fe3)",
+  "Report": "`.failsafe/governance/evidence/issue-478-477-importers/AUDIT-PLAN-iter2.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0342-9e0d91/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/batch-20261223/OWNER-AUTHORIZATION.md`, sha256 ed9af384757e4bc2d40a45d2ab724dc732694f5f8a484335304c35c2da2b7a28)"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. #478 and #477 stay open for a real Sentry organization and a real OpenHands export."
+}

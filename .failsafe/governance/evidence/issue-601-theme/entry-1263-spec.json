@@ -1,0 +1,16 @@
+{
+ "number": 1263,
+ "title": "GATE TRIBUNAL - plan-theme-601 (iteration 3) PASS",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:08Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0342-c0b954`",
+  "Risk Grade": "L2",
+  "Verdict": "PASS",
+  "Target": "`.failsafe/governance/plans/plan-theme-601.md` (iteration 3, sha256 756d1319a56f715ffcb22692d6b4d08ec9d4b0224e86caa23ab3ac8a62fa5ff5)",
+  "Report": "`.failsafe/governance/evidence/issue-601-theme/AUDIT-PLAN-iter3.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0342-c0b954/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/batch-20261223/OWNER-AUTHORIZATION.md`, sha256 ed9af384757e4bc2d40a45d2ab724dc732694f5f8a484335304c35c2da2b7a28)"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. #601 stays open for restart and high contrast in an installed VS Code."
+}

@@ -1,0 +1,41 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-23T0342-7d3680",
+  "files_touched": [
+    "FailSafe/extension/src/roadmap/ConsoleServer.ts",
+    "FailSafe/extension/src/roadmap/routes/CheckpointRoute.ts",
+    "FailSafe/extension/src/roadmap/services/CheckpointStore.ts",
+    "FailSafe/extension/src/roadmap/services/CheckpointUtils.ts",
+    "FailSafe/extension/src/roadmap/services/ConsoleLifecycleService.ts",
+    "FailSafe/extension/src/roadmap/services/ConsoleRouteRegistrar.ts",
+    "FailSafe/extension/src/roadmap/services/ServerRegistry.ts",
+    "FailSafe/extension/src/test/roadmap/CheckpointStore.test.ts",
+    "FailSafe/extension/src/test/roadmap/ConsoleLifecycleRollback.test.ts",
+    "FailSafe/extension/src/test/roadmap/ConsoleRouteRegistrar.test.ts",
+    "FailSafe/extension/src/test/roadmap/TrustRoute.test.ts",
+    "docs/wiki/API-Reference.md"
+  ],
+  "commits": [
+    "b7ca549a"
+  ],
+  "plan_sha256": "9d788c97df32624c1634cca18b02e25ed78de1edacf1edbaa757c06e55902572",
+  "test_summary": {
+    "passed": 56,
+    "failed": 0,
+    "skipped": 0,
+    "command": "the test files this change adds or edits, on the combined branch, on Linux"
+  },
+  "report_path": ".failsafe/governance/evidence/issue-471-470-console/IMPLEMENTATION.md",
+  "report_content_hash": "98d5b9c9c7a7e2cbf543bf24c2a28d1c439668154decb1aa4fb3185c1ca2a696",
+  "delivery_status": "implemented after the audit PASS; not sealed or merged",
+  "ts": "2026-12-23T03:42:02Z",
+  "source_revision": "5919629877539b14acf5df4bf947a54f6903bf45",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T03:42:02Z"
+  }
+}

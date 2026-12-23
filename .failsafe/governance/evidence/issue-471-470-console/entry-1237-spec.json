@@ -1,0 +1,16 @@
+{
+ "number": 1237,
+ "title": "GATE TRIBUNAL - plan-console-471-470 (iteration 1) VETO",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:02Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0342-7d3680`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-console-471-470.md` (iteration 1, sha256 2ba5e3b6c60934ecca96ac34ba956d20634dfef2d994cfa8c0a2540d50af3816; copy at `.failsafe/governance/evidence/issue-471-470-console/PLAN-iter1.md`)",
+  "Report": "`.failsafe/governance/evidence/issue-471-470-console/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)",
+  "Gate": "none written: one audit gate is written per session, for the iteration that ends the loop"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: a later stop could mark another window's Console as disconnected; the trust page still said 0 with the database closed; a failed start kept a watcher. Nothing had been implemented. Shadow Genome Failure Entry #435."
+}

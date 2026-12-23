@@ -1,0 +1,16 @@
+{
+ "number": 1255,
+ "title": "GATE TRIBUNAL - plan-release-709-463 (iteration 1) VETO",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:06Z",
+  "Phase": "GATE",
+  "Author": "Judge",
+  "Session": "`2026-12-23T0342-533843`",
+  "Risk Grade": "L2",
+  "Verdict": "VETO",
+  "Target": "`.failsafe/governance/plans/plan-release-709-463.md` (iteration 1, sha256 9e3b938f591f455d3e5cd009c47d216bd7de95d83b851292ba816046f867727f; copy at `.failsafe/governance/evidence/issue-709-release-check/PLAN-iter1.md`)",
+  "Report": "`.failsafe/governance/evidence/issue-709-release-check/AUDIT-PLAN-iter1.md` (Content Hash = SHA256)",
+  "Gate": "none written: one audit gate is written per session, for the iteration that ends the loop"
+ },
+ "body": "Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: a frozen skill copy was edited, a warning in #709 went unanswered, and four changelog sentences were not true. Nothing had been implemented. Shadow Genome Failure Entry #441."
+}

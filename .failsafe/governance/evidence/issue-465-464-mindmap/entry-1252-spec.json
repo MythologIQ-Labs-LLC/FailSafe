@@ -1,0 +1,14 @@
+{
+ "number": 1252,
+ "title": "PLAN - plan-mindmap-465-464 (iteration 3)",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:05Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-23T0342-1ce412`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-mindmap-465-464.md` (iteration 3, sha256 fcc65fb4a98b1ebb4d589ae5885b6242b0b936fd9f3f93d4ceb47c4482ec0952; supersedes iteration 2, sha256 0c4d5271e467b4d950f02b5087ba37704f25d949d9c5cf24d42eb76fa571de71)",
+  "Gate": "`.qor/gates/2026-12-23T0342-1ce412/plan-iter1.json` (the first plan gate of this session, for iteration 3; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "Plan: no half-saved recordings and no invented repository nodes (#465, #464). Written, and audited 3 times, before the change was made on the branch. The entries of this loop were written together after its last audit, because eight changes were prepared side by side and the ledger is one chain. No person reviewed this plan."
+}

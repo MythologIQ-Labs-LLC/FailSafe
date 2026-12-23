@@ -1,0 +1,14 @@
+{
+ "number": 1229,
+ "title": "PLAN - plan-risks-528-tracker-244 (iteration 2)",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:00Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-23T0341-e74ae7`",
+  "Risk Grade": "L3",
+  "Target": "`.failsafe/governance/plans/plan-risks-528-tracker-244.md` (iteration 2, sha256 5799ea960bee5e4402dff8f7ef3232b353725754ae0e9b4c9202aab258f86128; supersedes iteration 1, sha256 e4e7c5c162be7ba5ec9c3740452b200eb9ad1dbca0fde17e7e28e397f08449d8)",
+  "Gate": "`.qor/gates/2026-12-23T0341-e74ae7/plan-iter1.json` (the first plan gate of this session, for iteration 2; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "Plan: no risk update that was reported as saved is lost (#528, B224). Written, and audited 2 times, before the change was made on the branch. The entries of this loop were written together after its last audit, because eight changes were prepared side by side and the ledger is one chain. No person reviewed this plan."
+}

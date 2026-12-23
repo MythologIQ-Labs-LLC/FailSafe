@@ -1,0 +1,14 @@
+{
+ "number": 1238,
+ "title": "PLAN - plan-console-471-470 (iteration 2)",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:02Z",
+  "Phase": "PLAN",
+  "Author": "Governor",
+  "Session": "`2026-12-23T0342-7d3680`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-console-471-470.md` (iteration 2, sha256 9d788c97df32624c1634cca18b02e25ed78de1edacf1edbaa757c06e55902572; supersedes iteration 1, sha256 2ba5e3b6c60934ecca96ac34ba956d20634dfef2d994cfa8c0a2540d50af3816)",
+  "Gate": "`.qor/gates/2026-12-23T0342-7d3680/plan-iter1.json` (the first plan gate of this session, for iteration 2; ai_provenance plan / claude; human_oversight absent)"
+ },
+ "body": "Plan: a failed Console start is undone and the trust count is real (#471, #470). Written, and audited 2 times, before the change was made on the branch. The entries of this loop were written together after its last audit, because eight changes were prepared side by side and the ledger is one chain. No person reviewed this plan."
+}

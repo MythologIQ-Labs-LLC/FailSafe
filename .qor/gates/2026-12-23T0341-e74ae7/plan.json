@@ -1,0 +1,45 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-23T0341-e74ae7",
+  "plan_path": ".failsafe/governance/plans/plan-risks-528-tracker-244.md",
+  "phases": [
+    "the owner file",
+    "the records that describe it"
+  ],
+  "open_questions": [],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "hotfix",
+  "originating_remediation": "FailSafe 6.1.0 release readiness",
+  "boundaries": {
+    "limitations": [
+      "local file systems, on Linux with Node 22 so far; Windows and macOS are shown only by the hosted and native runs; no installed VSIX is run; the guarantee needs every process to run this version (LD7); a program that writes `risks.json` without the lock is still found only by the byte compare that exists today"
+    ],
+    "non_goals": [
+      "the batching guard of #528 (`riskImportBatch.ts`) and the tracker request cost of #244, which get their own lanes; the linked `.failsafe` policy and the R1 test's way of counting (#528); a stronger commit for the nonce store or the OpenHands import"
+    ],
+    "exclusions": [
+      "any change to `proper-lockfile` or its version; the wait time, the stale time and the lock budget; the waiter queue; version bump, tag or publication"
+    ]
+  },
+  "feature_inventory_touches": [],
+  "ci_commands": [
+    "`cd FailSafe/extension && npm run compile` - compile sources and tests",
+    "`cd FailSafe/extension && npx mocha --ui tdd --exit out/test/shared/fileLock/staleRecovery.test.js out/test/shared/fileLock/lockOwner.test.js out/test/shared/fileLock/lockQueue.test.js out/test/shared/writeFileAtomic.test.js` - the lock",
+    "`cd FailSafe/extension && npx mocha --ui tdd --exit out/test/shared/risk-store/RiskStore.test.js out/test/shared/risk-store/RiskStore.multiprocess.test.js` - the risk store",
+    "`cd FailSafe/extension && npx mocha --ui tdd --exit out/test/governance/SecurityReplayGuard.multiprocess.test.js out/test/integrations/agent-observe/openhands-import.test.js` - the other users of the lock"
+  ],
+  "iteration": 2,
+  "plan_sha256": "5799ea960bee5e4402dff8f7ef3232b353725754ae0e9b4c9202aab258f86128",
+  "supersedes_plan_sha256": "e4e7c5c162be7ba5ec9c3740452b200eb9ad1dbca0fde17e7e28e397f08449d8",
+  "ts": "2026-12-23T03:41:58Z",
+  "source_revision": "5919629877539b14acf5df4bf947a54f6903bf45",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T03:41:58Z"
+  }
+}

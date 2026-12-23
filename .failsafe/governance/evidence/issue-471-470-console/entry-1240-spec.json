@@ -1,0 +1,15 @@
+{
+ "number": 1240,
+ "title": "IMPLEMENT - plan-console-471-470 (iteration 2); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:02Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-23T0342-7d3680`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-console-471-470.md` (iteration 2, sha256 9d788c97df32624c1634cca18b02e25ed78de1edacf1edbaa757c06e55902572), audited PASS #1239",
+  "Report": "`.failsafe/governance/evidence/issue-471-470-console/IMPLEMENTATION.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0342-7d3680/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)"
+ },
+ "body": "IMPLEMENT record for b7ca549a: a failed Console start is undone and the trust count is real (#471, #470). 56 tests in the files it adds or edits pass on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head."
+}

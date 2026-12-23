@@ -1,0 +1,43 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-23T0342-c0b954",
+  "files_touched": [
+    "FailSafe/extension/src/extension/main.ts",
+    "FailSafe/extension/src/integrations/agent-cli/README.md",
+    "FailSafe/extension/src/integrations/open-design/README.md",
+    "FailSafe/extension/src/integrations/sarif/README.md",
+    "FailSafe/extension/src/roadmap/ui/modules/theme-sync.js",
+    "FailSafe/extension/src/test/docs/doc-setting-names.test.cjs",
+    "FailSafe/extension/src/test/docs/startup-message.test.cjs",
+    "FailSafe/extension/src/test/roadmap/theme-sync.test.ts",
+    "docs/INTEGRATIONS.md",
+    "docs/wiki/Configuration-Reference.md",
+    "docs/wiki/Home.md",
+    "docs/wiki/Risk-Grading-and-Policies.md",
+    "docs/wiki/Sentinel-Enforcement-Engine.md",
+    "docs/wiki/Troubleshooting-and-FAQ.md"
+  ],
+  "commits": [
+    "15a9f3e6"
+  ],
+  "plan_sha256": "756d1319a56f715ffcb22692d6b4d08ec9d4b0224e86caa23ab3ac8a62fa5ff5",
+  "test_summary": {
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "command": "the test files this change adds or edits, on the combined branch, on Linux"
+  },
+  "report_path": ".failsafe/governance/evidence/issue-601-theme/IMPLEMENTATION.md",
+  "report_content_hash": "563c2d33c441f66cc0a4267d363e53825b4f7d5ed2ac19a082aba383c4a7f081",
+  "delivery_status": "implemented after the audit PASS; not sealed or merged",
+  "ts": "2026-12-23T03:42:07Z",
+  "source_revision": "5919629877539b14acf5df4bf947a54f6903bf45",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T03:42:07Z"
+  }
+}

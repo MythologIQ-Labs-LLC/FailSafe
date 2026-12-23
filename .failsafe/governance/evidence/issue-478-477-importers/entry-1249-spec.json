@@ -1,0 +1,15 @@
+{
+ "number": 1249,
+ "title": "IMPLEMENT - plan-importers-478-477 (iteration 2); not sealed",
+ "fields": {
+  "Timestamp": "2026-12-23T03:42:04Z",
+  "Phase": "IMPLEMENT",
+  "Author": "Specialist",
+  "Session": "`2026-12-23T0342-9e0d91`",
+  "Risk Grade": "L2",
+  "Target": "`.failsafe/governance/plans/plan-importers-478-477.md` (iteration 2, sha256 37075037cfc024649b36639f5660582be38fb0f13c4ce903e31143be42a87fe3), audited PASS #1248",
+  "Report": "`.failsafe/governance/evidence/issue-478-477-importers/IMPLEMENTATION.md` (Content Hash = SHA256)",
+  "Gate": "`.qor/gates/2026-12-23T0342-9e0d91/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)"
+ },
+ "body": "IMPLEMENT record for 128d7ee2: Sentry and OpenHands imports stop safely on bad data (#478, #477). 54 tests in the files it adds or edits pass on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head."
+}
