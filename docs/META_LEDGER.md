@@ -43068,3 +43068,80 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for 942801ae: the risk lock and skill backup tests run on Windows (#528, B417). The five commands pass 139 tests on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head.
 
 ---
+
+### Entry #1283: GATE TRIBUNAL - plan-ci-windows-lock-and-backup-tests (iteration 3) VETO
+
+**Timestamp**: 2026-12-23T06:50:48Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0650-1007ff`
+**Risk Grade**: L2
+**Verdict**: VETO
+**Target**: `.failsafe/governance/plans/plan-ci-windows-lock-and-backup-tests.md` (iteration 3, sha256 71c33a475eb17101b7830951f6dd783dcbb91675ceb452e104e6aac9cbd83225; copy at `.failsafe/governance/evidence/ci-windows-tests-2-cleanup/PLAN-iter3.md`)
+**Report**: `.failsafe/governance/evidence/ci-windows-tests-2-cleanup/AUDIT-PLAN-iter3.md` (Content Hash = SHA256)
+**Gate**: none written: one audit gate is written per session, for the iteration that ends the loop
+
+**Content Hash**: `3b75935f2c01a36f011e177b33dc4d884eaf47874da293e99a658a1ef568af2f`
+**Previous Hash**: `b09bd9350e793741a8f0a708c06c4dfc87ab86e9e58fbd5270889cf889056230`
+**Chain Hash (Merkle seal)**: `4e483975f05e9da4d21683a930416e882b9adf47151aac0fc4f87b03764d0261`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. Refused: one sentence said that rmSync tries to delete the link, while Node takes it as already gone and never tries; the change itself was accepted. Nothing had been implemented. Shadow Genome Failure Entry #449.
+
+---
+
+### Entry #1284: PLAN - plan-ci-windows-lock-and-backup-tests (iteration 4)
+
+**Timestamp**: 2026-12-23T06:50:48Z
+**Phase**: PLAN
+**Author**: Governor
+**Session**: `2026-12-23T0650-1007ff`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-ci-windows-lock-and-backup-tests.md` (iteration 4, sha256 aee1f9dcb2fb471372e3810ad9eb42d6d0b502b75374d9c4a6b3d8016340f53c; supersedes iteration 3, sha256 71c33a475eb17101b7830951f6dd783dcbb91675ceb452e104e6aac9cbd83225)
+**Gate**: `.qor/gates/2026-12-23T0650-1007ff/plan-iter1.json` (the first plan gate of this session, for iteration 4; ai_provenance plan / claude; human_oversight absent)
+
+**Content Hash**: `aee1f9dcb2fb471372e3810ad9eb42d6d0b502b75374d9c4a6b3d8016340f53c`
+**Previous Hash**: `4e483975f05e9da4d21683a930416e882b9adf47151aac0fc4f87b03764d0261`
+**Chain Hash (Merkle seal)**: `5c0da605e8e92220e260f4d7c58297d7aeb4cde04d015032c6b7f5aab5c17621`
+
+**Decision**: Plan: the Windows skill tests can delete their temp folder, and B224 is ticked (#528, B417). Written, and audited in iterations 3 and 4, before the change was made on the branch. The entries of this loop were written together after its last audit. No person reviewed this plan.
+
+---
+
+### Entry #1285: GATE TRIBUNAL - plan-ci-windows-lock-and-backup-tests (iteration 4) PASS
+
+**Timestamp**: 2026-12-23T06:50:48Z
+**Phase**: GATE
+**Author**: Judge
+**Session**: `2026-12-23T0650-1007ff`
+**Risk Grade**: L2
+**Verdict**: PASS
+**Target**: `.failsafe/governance/plans/plan-ci-windows-lock-and-backup-tests.md` (iteration 4, sha256 aee1f9dcb2fb471372e3810ad9eb42d6d0b502b75374d9c4a6b3d8016340f53c)
+**Report**: `.failsafe/governance/evidence/ci-windows-tests-2-cleanup/AUDIT-PLAN-iter4.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T0650-1007ff/audit-iter1.json` (ai_provenance audit / claude / override; owner authorization `.failsafe/governance/evidence/ci-windows-tests-2/OWNER-AUTHORIZATION.md`, sha256 5c3edef50bc61f320bef7a488ea6973ef423b39f717be243fe55e3cef96995f5)
+
+**Content Hash**: `2a545268f8566b260d7ba5b2e8924e77617cb175f41068d596f7811f19818869`
+**Previous Hash**: `5c0da605e8e92220e260f4d7c58297d7aeb4cde04d015032c6b7f5aab5c17621`
+**Chain Hash (Merkle seal)**: `bfb95f44dc9b2e0b9c6df741c39f41d8a2dbe32ce6549ac86314754c5f156280`
+
+**Decision**: Independent fresh-context GATE TRIBUNAL by an AI subagent that wrote none of it; no person reviewed it. No binding finding. The second hosted Windows run is the proof, and the merge waits for it: the same counts and no failed step. B224-7 skips itself on Windows.
+
+---
+
+### Entry #1286: IMPLEMENT - plan-ci-windows-lock-and-backup-tests (iteration 4); not sealed
+
+**Timestamp**: 2026-12-23T06:50:49Z
+**Phase**: IMPLEMENT
+**Author**: Specialist
+**Session**: `2026-12-23T0650-1007ff`
+**Risk Grade**: L2
+**Target**: `.failsafe/governance/plans/plan-ci-windows-lock-and-backup-tests.md` (iteration 4, sha256 aee1f9dcb2fb471372e3810ad9eb42d6d0b502b75374d9c4a6b3d8016340f53c), audited PASS #1285
+**Report**: `.failsafe/governance/evidence/ci-windows-tests-2-cleanup/IMPLEMENTATION.md` (Content Hash = SHA256)
+**Gate**: `.qor/gates/2026-12-23T0650-1007ff/implement-iter1.json` (ai_provenance implement / claude; human_oversight absent)
+
+**Content Hash**: `0c11f8f5b218ab72dc3d14501c9c3bf12df6ef5df171e269abf5ab8527a9d194`
+**Previous Hash**: `bfb95f44dc9b2e0b9c6df741c39f41d8a2dbe32ce6549ac86314754c5f156280`
+**Chain Hash (Merkle seal)**: `f2172f44e29f6db21a00f39ecc5fd6bd8a82ec41fc86360bc62159b34959bb89`
+
+**Decision**: IMPLEMENT record for 6d8efe03: the Windows skill tests can delete their temp folder, and B224 is ticked (#528, B417). The four skill test commands pass 114 tests on Linux. No person reviewed this. Not sealed; the merge waits for the hosted checks on the final head.
+
+---

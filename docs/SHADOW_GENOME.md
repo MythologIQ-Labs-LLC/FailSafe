@@ -5601,3 +5601,20 @@ The plan was refused before any code was changed: two test files of the new step
 None by the Judge. Iteration 2 answers it.
 
 ---
+
+## Failure Entry #449
+
+**Date**: 2026-12-23T06:50:48Z
+**Verdict ID**: GATE TRIBUNAL plan-ci-windows-lock-and-backup-tests iteration 3 VETO (session 2026-12-23T0650-1007ff; report .failsafe/governance/evidence/ci-windows-tests-2-cleanup/AUDIT-PLAN-iter3.md; ledger Entry #1283)
+**Failure Mode**: infrastructure-mismatch
+
+### What Failed
+The plan was refused before any code was changed: one sentence said that rmSync tries to delete the link, while Node takes it as already gone and never tries; the change itself was accepted.
+
+### Pattern to Avoid
+- Read the source of the library before explaining why it failed. A right fix does not prove a right explanation.
+
+### Remediation Attempted
+None by the Judge. Iteration 4 answers it.
+
+---
