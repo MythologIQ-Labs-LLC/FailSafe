@@ -6,7 +6,7 @@ import type { SentryGetFn } from '../../../integrations/sentry/sentry-transport'
 
 const OPTIONS = { enabled: true, token: 'private-token', org: 'acme', project: 'backend' };
 const PAGE = 'https://sentry.io/api/0/organizations/acme/issues/?project=backend&query=is%3Aunresolved&sort=date&limit=100';
-// The same filters in another order: the loop check compares text, so it does not catch this one.
+// The same filters in another order; without a cursor it names no page.
 const REORDERED = 'https://sentry.io/api/0/organizations/acme/issues/?limit=100&sort=date&query=is%3Aunresolved&project=backend';
 const deps = (): ListDeps => ({
   policy: { now: () => 0, sleep: async () => undefined },
