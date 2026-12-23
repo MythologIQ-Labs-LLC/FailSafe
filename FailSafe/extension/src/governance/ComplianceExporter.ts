@@ -98,12 +98,15 @@ export class ComplianceExporter {
    * partial-seal, failed or unavailable (`ledgerIntegrity`); the boolean
    * `chainVerification` is gone, so an old reader sees it missing, not true.
    * Entries are read first and capped at 10000; the integrity covers every row.
+   * #473: in version 3 `agentTrustAtAction` is what the row holds, so null means
+   * no trust value was recorded; in version 2 a 0 could mean that too. A number
+   * can be a fixed or starting value, see `contracts/README.md`.
    */
   async exportBundle(framework: ComplianceFramework, outputDir: string): Promise<string> {
     const read = await this.readLedgerEntries();
     const ledgerIntegrity = await summarizeLedgerIntegrity(this.ledgerManager);
     const bundle = {
-      schemaVersion: 2,
+      schemaVersion: 3,
       framework,
       exportedAt: new Date().toISOString(),
       ledger: this.redact(read.entries),

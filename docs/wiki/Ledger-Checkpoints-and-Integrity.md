@@ -30,7 +30,7 @@ CREATE TABLE soa_ledger (
 
     -- Actor
     agent_did TEXT NOT NULL,
-    agent_trust_at_action REAL,
+    agent_trust_at_action REAL,  -- NULL: no trust value recorded; a number can be a fixed or starting value
     model_version TEXT,
 
     -- Artifact
@@ -144,13 +144,7 @@ Each observation includes:
 
 ### Configuration
 
-```json
-{
-  "failsafe.sentinel.ragEnabled": true
-}
-```
-
-Default: `true`. When disabled, observations are not persisted.
+`failsafe.sentinel.ragEnabled` has no effect: `false` does not stop observations from being stored.
 
 ## Shadow Genome
 

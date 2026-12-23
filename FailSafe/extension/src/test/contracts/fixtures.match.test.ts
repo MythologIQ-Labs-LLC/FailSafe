@@ -62,13 +62,13 @@ suite('Governance contract schemas — fixture validation (FX546)', () => {
     };
     assert.equal(validate(fixture), true, JSON.stringify((validate as unknown as { errors?: unknown }).errors));
     const schema = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'ledger_entry.json'), 'utf8'));
-    assert.ok(['1.1', '1.2'].includes(schema['$schema-version']));
+    assert.ok(['1.1', '1.2', '1.3'].includes(schema['$schema-version']));
     const readme = fs.readFileSync(path.resolve(__dirname, '..', '..', '..', 'src', 'contracts', 'README.md'), 'utf8');
     assert.match(readme, /\| `ledger_entry\.json` \| 1\.0 \| 1\.1 \| `eventType` adds `DELIVERY_REVIEWED`/);
     assert.equal(validate({ ...fixture, eventType: 'DELIVERY_REVIEWED_TYPO' }), false, 'the enum is still closed');
   });
 
-  test('B340: an INTENT_DECIDED entry validates; the schema declares $schema-version 1.2 and the README lists the migration', () => {
+  test('B340: an INTENT_DECIDED entry validates; the schema declares $schema-version 1.2 or later and the README lists the migration', () => {
     const validate = compileSchema('ledger_entry');
     const fixture = {
       id: 9,
@@ -84,7 +84,7 @@ suite('Governance contract schemas — fixture validation (FX546)', () => {
     } as unknown as LedgerEntryContract;
     assert.equal(validate(fixture), true, JSON.stringify((validate as unknown as { errors?: unknown }).errors));
     const schema = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'ledger_entry.json'), 'utf8'));
-    assert.equal(schema['$schema-version'], '1.2');
+    assert.ok(['1.2', '1.3'].includes(schema['$schema-version']));
     const readme = fs.readFileSync(path.resolve(__dirname, '..', '..', '..', 'src', 'contracts', 'README.md'), 'utf8');
     assert.match(readme, /\| `ledger_entry\.json` \| 1\.1 \| 1\.2 \| `eventType` adds `INTENT_DECIDED`/);
     assert.equal(validate({ ...fixture, eventType: 'INTENT_DECIDED_TYPO' }), false, 'the enum is still closed');

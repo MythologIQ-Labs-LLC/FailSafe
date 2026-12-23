@@ -36,7 +36,7 @@ Each risk grade has deterministic requirements:
 
 Every governance decision is recorded to the append-only SOA ledger with:
 
-- Agent identity and trust score at time of action
+- Agent identity, and its trust score at that time if FailSafe has a trust record for it (it has none for the editor user)
 - Artifact path and risk grade
 - Timestamp and decision rationale
 - Cryptographic hash chain linkage

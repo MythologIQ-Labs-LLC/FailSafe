@@ -51,7 +51,7 @@ export class LedgerRecorder {
           : "GOVERNANCE_PAUSED",
         agentDid: request.agentDid,
         agentTrustAtAction:
-          this.trustEngine.getTrustScore(request.agentDid)?.score ?? 0.0,
+          this.trustEngine.getTrustScore(request.agentDid)?.score, // no trust record: stored as unknown
         artifactPath: request.artifactPath,
         artifactHash: request.artifactHash,
         riskGrade: policyResult.riskGrade,

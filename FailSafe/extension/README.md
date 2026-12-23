@@ -237,7 +237,7 @@ QorLogic is the deterministic governance engine that decides safety policy and a
    - **L3**: Formal verification + human approval required (queued for a human; a saved file is not held back)
 
 3. **Ledger Recording**: Every governance decision is recorded to an append-only SOA ledger with:
-   - Agent identity and trust score
+   - Agent identity, and its trust score if FailSafe has a trust record for it (it has none for the editor user)
    - Artifact path and risk grade
    - Timestamp and decision rationale
 
@@ -416,26 +416,26 @@ Open Settings and search for `FailSafe`:
 | Setting                                           | Default                          | Description                                                        |
 | ------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------ |
 | `failsafe.governance.mode`                        | `enforce`                        | Governance mode: observe, assist, or enforce                       |
-| `failsafe.genesis.livingGraph`                    | `true`                           | Enable Living Graph visualization                                  |
-| `failsafe.genesis.cortexOmnibar`                  | `true`                           | Enable Cortex Omnibar                                              |
-| `failsafe.genesis.theme`                          | `starry-night`                   | Genesis UI theme                                                   |
-| `failsafe.sentinel.enabled`                       | `true`                           | Enable Sentinel monitoring                                         |
+| `failsafe.genesis.livingGraph`                    | `true`                           | Has no effect                                                      |
+| `failsafe.genesis.cortexOmnibar`                  | `true`                           | Has no effect                                                      |
+| `failsafe.genesis.theme`                          | `starry-night`                   | Has no effect                                                      |
+| `failsafe.sentinel.enabled`                       | `true`                           | Does not turn Sentinel off: it starts either way                   |
 | `failsafe.sentinel.mode`                          | `heuristic`                      | Sentinel operating mode                                            |
-| `failsafe.sentinel.localModel`                    | `phi3:mini`                      | Ollama model for LLM-assisted mode                                 |
-| `failsafe.sentinel.ollamaEndpoint`                | `http://localhost:11434`         | Ollama API endpoint, user settings only. A workspace may name only a local endpoint; another host is used after you allow it (**FailSafe: Forget Sentinel LLM Approvals** clears that) |
-| `failsafe.sentinel.ragEnabled`                    | `true`                           | Persist Sentinel observations to local RAG store                   |
+| `failsafe.sentinel.localModel`                    | `llama3.2:1b`                    | Ollama model for the LLM modes and Brainstorm                      |
+| `failsafe.sentinel.ollamaEndpoint`                | `http://localhost:11434`         | Ollama API endpoint, user settings only. `sentinel.yaml` may name only a local endpoint; for another host, remove its `ollamaEndpoint` line, set the host here and allow it when asked (**FailSafe: Forget Sentinel LLM Approvals** clears that) |
+| `failsafe.sentinel.ragEnabled`                    | `true`                           | Has no effect: `false` does not stop the RAG store                 |
 | `failsafe.qorelogic.ledgerPath`                   | `.failsafe/ledger/soa_ledger.db` | Ledger database path                                               |
 | `failsafe.qorelogic.strictMode`                   | `false`                          | Reserved: no check reads it yet, so it changes nothing             |
-| `failsafe.qorelogic.l3SLA`                        | `120`                            | L3 response SLA (seconds)                                          |
+| `failsafe.qorelogic.l3SLA`                        | `120`                            | Seconds an L3 request waits before it expires                      |
 | `failsafe.qorelogic.externalRuntime.enabled`      | `false`                          | Deprecated: has no effect. Remove this setting.                    |
 | `failsafe.qorelogic.externalRuntime.baseUrl`      | `http://127.0.0.1:7777`          | Deprecated: has no effect. Remove this setting.                    |
 | `failsafe.qorelogic.externalRuntime.apiKey`       | ``                               | Deprecated: not used by FailSafe. Remove any plain-text value.     |
-| `failsafe.qorelogic.externalRuntime.apiKeyEnvVar` | `QORE_API_KEY`                   | Deprecated: has no effect. Remove this setting.                    |
+| `failsafe.qorelogic.externalRuntime.apiKeyEnvVar` | `QOR_API_KEY`                    | Deprecated: has no effect. Remove this setting.                    |
 | `failsafe.qorelogic.externalRuntime.timeoutMs`    | `4000`                           | Deprecated: has no effect. Remove this setting.                    |
 | `failsafe.bootstrap.autoInstallGit`               | `false`                          | Install Git system-wide if missing (asks before `git init`)         |
-| `failsafe.feedback.outputDir`                     | `.failsafe/feedback`             | Feedback output directory                                          |
+| `failsafe.feedback.outputDir`                     | `.failsafe/feedback`             | Does not move feedback; it is saved in `.failsafe/feedback`        |
 
-If `.failsafe/config/sentinel.yaml` exists, it overrides settings. The initializer seeds it with `mode: hybrid` unless you change it.
+FailSafe creates `.failsafe/config/sentinel.yaml` at activation if it is missing. It sets the Sentinel mode (`hybrid`), model (`phi3:mini`) and endpoint, the ledger path and the L3 time limit, and its values override the settings above. Change them in the file, or remove a line there to use the setting instead.
 
 Commit-time governance is available through the local FailSafe API on `http://127.0.0.1:7777` when the optional git hook is installed.
 
@@ -526,7 +526,7 @@ FailSafe tracks more than Git state. It records governance checkpoints as signed
 | Hub snapshot includes `checkpointSummary` and `recentCheckpoints`.                          | implemented | `FailSafe/extension/src/roadmap/RoadmapServer.ts:742-743`                                                                                                        |
 | Sentinel local RAG persists observation payload + metadata + retrieval text.                | implemented | `FailSafe/extension/src/sentinel/SentinelRagStore.ts:60-81`                                                                                                      |
 | Sentinel RAG can fall back to JSONL when SQLite is unavailable.                             | implemented | `FailSafe/extension/src/sentinel/SentinelRagStore.ts:85-91`                                                                                                      |
-| RAG writes are controlled by `failsafe.sentinel.ragEnabled` (default `true`).               | implemented | `FailSafe/extension/src/sentinel/SentinelDaemon.ts:339-341`                                                                                                      |
+| RAG writes are controlled by `failsafe.sentinel.ragEnabled` (default `true`).               | **false**   | Confirmed: `ConfigManager.getConfig` does not pass the setting to `SentinelDaemon.initializeRagStore`, so `false` does not turn the store off. |
 | Checkpoint and Sentinel RAG tables are independent (no foreign-key link).                   | **false**   | Confirmed: `failsafe_checkpoints` (ledger DB) and `sentinel_observations` (RAG DB) are in separate databases with no shared keys. `evidenceRefs` is always `[]`. |
 
 <!-- CHECKPOINT-DEEP-DIVE:END -->
