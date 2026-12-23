@@ -209,7 +209,7 @@ suite('CheckpointStore (FX319)', () => {
   });
 
   test('FX319 getCheckpointSummary — empty → total 0, chainValid true', () => {
-    const s = getCheckpointSummary(null, [], true, null);
+    const s = getCheckpointSummary(makeDb() as any, [], true, null);
     assert.equal(s.total, 0);
     assert.equal(s.chainValid, true);
     assert.equal(s.latestType, null);
@@ -219,7 +219,7 @@ suite('CheckpointStore (FX319)', () => {
     const memory: CheckpointRecord[] = [];
     persistCheckpoint(build({ type: 'audit.completed', policyVerdict: 'PASS' }, null, memory), null, memory);
     const s = getCheckpointSummary(null, memory, true, '2026-05-07T00:00:00Z');
-    assert.equal(s.total, 1);
+    assert.equal(s.total, null, 'without a database the stored checkpoints are not counted (#470)');
     assert.equal(s.latestType, 'audit.completed');
     assert.equal(s.latestVerdict, 'PASS');
     assert.equal(s.chainValidAt, '2026-05-07T00:00:00Z');

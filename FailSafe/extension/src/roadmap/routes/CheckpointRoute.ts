@@ -103,3 +103,15 @@ export function setupCheckpointRoutes(
     },
   );
 }
+
+/**
+ * The /api/v1/trust answer for a checkpoint count. No score and no passed checkpoint is ever
+ * reported: a checkpoint can carry any verdict and any reference, and nothing verifies where
+ * they came from, how recent they are or what they cover (#470).
+ */
+export function trustOverview(count: unknown): {
+  overall: null; status: "no_evidence" | "unverified" | "unavailable"; checkpointCount: number | null; passCount: 0;
+} {
+  if (typeof count !== "number") return { overall: null, status: "unavailable", checkpointCount: null, passCount: 0 };
+  return { overall: null, status: count === 0 ? "no_evidence" : "unverified", checkpointCount: count, passCount: 0 };
+}

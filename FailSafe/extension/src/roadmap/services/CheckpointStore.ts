@@ -5,10 +5,10 @@
 import * as crypto from "crypto";
 import {
   stableStringify, hash,
-  mapCheckpointRow, inferPhaseKeyFromPlan,
+  mapCheckpointRow, inferPhaseKeyFromPlan, countCheckpoints,
 } from "./CheckpointUtils";
 
-export { stableStringify, hash, mapCheckpointRow, inferPhaseKeyFromPlan } from "./CheckpointUtils";
+export { stableStringify, hash, mapCheckpointRow, inferPhaseKeyFromPlan, countCheckpoints } from "./CheckpointUtils";
 
 export type CheckpointStatus = "proposed" | "validated" | "sealed" | "superseded";
 
@@ -157,17 +157,8 @@ export function getCheckpointSummary(
   const recent = getRecentCheckpoints(db, memory, 1)[0];
   const latestValid = verifyLatestCheckpoint(db, memory);
   const chainValid = cachedChainValid && latestValid;
-  const total = db
-    ? (() => {
-        try {
-          const row = db.prepare("SELECT count(*) as c FROM failsafe_checkpoints")
-            .get() as { c: number };
-          return Number(row?.c || 0);
-        } catch { return memory.length; }
-      })()
-    : memory.length;
   return {
-    total, chainValid, chainValidAt,
+    total: countCheckpoints(db, memory), chainValid, chainValidAt,
     latestType: recent?.checkpointType || null,
     latestAt: recent?.timestamp || null,
     latestVerdict: recent?.policyVerdict || null,

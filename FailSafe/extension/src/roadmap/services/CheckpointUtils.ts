@@ -3,6 +3,7 @@
  * row mapping, and phase inference. Extracted from CheckpointStore.ts.
  */
 import * as crypto from "crypto";
+import type { CheckpointDb } from "../../shared/types/database";
 import type { CheckpointRecord, CheckpointStatus } from "./CheckpointStore";
 
 export function stableStringify(value: unknown): string {
@@ -65,4 +66,23 @@ export function inferPhaseKeyFromPlan(plan: unknown): string {
   if (title.includes("implement") || title.includes("build") || title.includes("develop")) return "implement";
   if (title.includes("audit") || title.includes("review") || title.includes("verify")) return "audit";
   return "plan";
+}
+
+/**
+ * How many checkpoints the Console holds, or null when the stored ones cannot be counted.
+ * A failed query is not an empty store, and neither is a database that did not open: its file
+ * can hold any number of them (#470). A checkpoint whose write failed is only in memory, so
+ * those are added.
+ */
+export function countCheckpoints(db: CheckpointDb, memory: CheckpointRecord[]): number | null {
+  if (!db) return null;
+  try {
+    const row = db.prepare("SELECT count(*) as c FROM failsafe_checkpoints").get() as { c?: unknown } | undefined;
+    const stored = row?.c;
+    if (typeof stored !== "number" || !Number.isSafeInteger(stored) || stored < 0) return null;
+    return stored + memory.length;
+  } catch (err) {
+    console.warn("[CheckpointStore] checkpoint count failed:", err);
+    return null;
+  }
 }
