@@ -13,6 +13,13 @@
 
 ---
 
+## 2026-12-24 - #528 RiskStore T19 (b) after the merge of main 93b1ee9b (IMPLEMENT #1309; branch-local, not sealed or pushed)
+
+- Qualification rerun on merge 26895604 (Node v24.19.0, npm ci with glob 15.0.7): riskDocument.copy and RiskStore 42 passing, 0 failing (T19 (b) passes); lint 0 errors; test:node 1692 tests, 1680 pass, 0 fail. npm test ran once: 6593 passing, 33 pending, 3 failing (B257 L3 outcome checkpoints audit-stream rows: fail alone while local date and UTC date differ, pass with TZ=UTC; files unchanged since 0debfad1); architecture-index 21 passing.
+- Open: independent SESSION SEAL pinned to main 93b1ee9b (#1310); B257 time-zone dependence for follow-up; outgoing-history privacy scan before any push. Record: `.failsafe/governance/evidence/issue-528-t19b/IMPLEMENTATION-merge-93b1ee9b.md`.
+
+---
+
 ## 2026-12-23 - #528 RiskStore T19 (b): merge of main 93b1ee9b and ledger re-chain (branch-local, not sealed or pushed)
 
 - origin/main 93b1ee9b (PR #770, #695 glob 15.0.7) merged with `git merge --no-ff` (no rebase; 98743db1 stays an ancestor). Main's META_LEDGER through #1302 and SHADOW_GENOME through #454 are byte prefixes; lane entries #1297-#1302 re-chained as #1303-#1308 (+6, head chain 4880445a), Failure Entry #454 as #455 (+1). The SESSION SEAL #1302 (now #1308) does not carry over to the merged tree; the lane's section below keeps the numbers of its time. Record: `.failsafe/governance/evidence/issue-528-t19b/LEDGER-RECHAIN-merge-93b1ee9b.md`.
