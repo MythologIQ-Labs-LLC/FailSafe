@@ -1,0 +1,34 @@
+[33mWarning: Cannot find any files matching pattern "test"[39m
+
+
+  RiskStore (#517 FX972)
+    T19 no predictable copy target
+      [pass] (a) planted hard links at the predictable names are never written (205ms)
+(node:53704) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+      1) (b) planted symlinks (dangling and live) are never followed
+      [pass] (c) a random draw that hits a planted name moves on to the next draw (192ms)
+      [pass] (d) a copy handle that is not the named file gets no bytes (178ms)
+
+
+  3 passing (793ms)
+  1 failing
+
+  1) RiskStore (#517 FX972)
+       T19 no predictable copy target
+         (b) planted symlinks (dangling and live) are never followed:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\shared\risk-store\RiskStore.test.js:345:29)
+      at process.processImmediate (node:internal/timers:534:21)
+
+
+

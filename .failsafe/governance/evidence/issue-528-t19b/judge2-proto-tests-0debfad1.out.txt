@@ -1,0 +1,9 @@
+base U1 dangling d1 FAIL: target created true !== false 
+base U2 live d1 PASS
+base U3 dangling x3 FAIL: target created true !== false 
+base U4 lstat EACCES FAIL: d1 opened true !== false 
+   base U5 lstat-of-d1-before-plant: false target exists: true size 0
+base U5 open seam PASS
+base U6 empty PASS
+base U7 junction FAIL: junction target created true !== false 
+base U4 supplementary (inline node probe, same seam): returns draw 2; draw-1 entry left behind: true, size 0

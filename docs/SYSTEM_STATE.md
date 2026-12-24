@@ -13,6 +13,37 @@
 
 ---
 
+## 2026-12-24 - #528 RiskStore T19 (b) after the merge of main 93b1ee9b (SESSION SEAL #1310; branch-local, not pushed)
+
+- Independent AI Judge seal at ledger #1310 (chain f1579f9e, previous #1309 4cb3214d) on pre-seal head b84b9e54 (merge 26895604, base main 93b1ee9b); report `.failsafe/governance/evidence/issue-528-t19b/SUBSTANTIATE-merge-93b1ee9b.md`, gate `.qor/gates/2026-12-23T2214-6ed85b/substantiate-iter2.json` (override, owner override authorization 18; no human reviewed it). Supersedes #1308 for this tree.
+- Judge runs: re-chain #1302-#1309 recomputed, main's ledgers are byte prefixes; red at c2fae477 (U1, U3, U4, U7, T19 (b) fail), green at HEAD 42/42; lint 0 errors; test:node 1680/1692 pass, 0 fail, 12 skipped; npm test 6593 passing, 33 pending, 3 failing.
+- The 3 npm test failures (B257 L3 outcome checkpoints, audit-stream rows) are pre-existing on main 93b1ee9b: they fail whenever the local date differs from the UTC date and pass when the dates agree, reproduced on a clean worktree of main; not from this lane. Open for owner follow-up on main.
+- Open: POSIX, a host without symlink privilege and hosted CI not run. Not pushed, merged, released or tagged.
+
+---
+
+## 2026-12-24 - #528 RiskStore T19 (b) after the merge of main 93b1ee9b (IMPLEMENT #1309; branch-local, not sealed or pushed)
+
+- Qualification rerun on merge 26895604 (Node v24.19.0, npm ci with glob 15.0.7): riskDocument.copy and RiskStore 42 passing, 0 failing (T19 (b) passes); lint 0 errors; test:node 1692 tests, 1680 pass, 0 fail. npm test ran once: 6593 passing, 33 pending, 3 failing (B257 L3 outcome checkpoints audit-stream rows: fail alone while local date and UTC date differ, pass with TZ=UTC; files unchanged since 0debfad1); architecture-index 21 passing.
+- Open: independent SESSION SEAL pinned to main 93b1ee9b (#1310); B257 time-zone dependence for follow-up; outgoing-history privacy scan before any push. Record: `.failsafe/governance/evidence/issue-528-t19b/IMPLEMENTATION-merge-93b1ee9b.md`.
+
+---
+
+## 2026-12-23 - #528 RiskStore T19 (b): merge of main 93b1ee9b and ledger re-chain (branch-local, not sealed or pushed)
+
+- origin/main 93b1ee9b (PR #770, #695 glob 15.0.7) merged with `git merge --no-ff` (no rebase; 98743db1 stays an ancestor). Main's META_LEDGER through #1302 and SHADOW_GENOME through #454 are byte prefixes; lane entries #1297-#1302 re-chained as #1303-#1308 (+6, head chain 4880445a), Failure Entry #454 as #455 (+1). The SESSION SEAL #1302 (now #1308) does not carry over to the merged tree; the lane's section below keeps the numbers of its time. Record: `.failsafe/governance/evidence/issue-528-t19b/LEDGER-RECHAIN-merge-93b1ee9b.md`.
+
+---
+
+## 2026-12-23 - #528 RiskStore T19 (b): no backup create through a planted link on Windows (SESSION SEAL #1302; branch-local, not pushed)
+
+- Independent AI Judge seal at ledger #1302 (chain 55fcacf2, previous #1301 931c5b80) on pre-seal head 24361ff4, base main 0debfad1; report `.failsafe/governance/evidence/issue-528-t19b/SUBSTANTIATE.md`, gate `.qor/gates/2026-12-23T2214-6ed85b/substantiate.json` (override, owner override authorization 18; no human reviewed it).
+- Fix: `writeFresh` in `riskDocument.ts` refuses a backup name at which any entry exists before the exclusive create, so a dangling symlink or directory junction planted at the drawn name no longer gets its target created (plan iteration 2, LD2). The LD3 window between the check and the open stays open on Windows by design (U5).
+- Judge runs: red at c2fae477 (U1, U3, U4, U7, T19 (b) fail), green at HEAD (7/7, RiskStore 35/35); test:node 1667/1679 pass, 0 fail, 12 skipped; npm test 6596 passing, 33 pending, 0 failing, architecture-index 21 passing.
+- Open: POSIX, a host without symlink privilege and hosted CI not run; Windows CI does not run these tests (owner approval needed); sibling creation sites stay under #528. Not pushed, merged, released or tagged.
+
+---
+
 ## 2026-12-23 - #695 glob lane: SESSION SEAL #1302 (branch-local, not pushed)
 
 - Independent AI Judge seal (human_oversight override, owner authorization 13; no human reviewed the gate) of `plan-695-glob-bundled-minimatch` iteration 2 at pre-seal head 1aa584bd (IMPLEMENT #1301), pinned base main 0debfad1 (origin/main unchanged at seal time). Report: `.failsafe/governance/evidence/issue-695/glob/SUBSTANTIATE.md`.

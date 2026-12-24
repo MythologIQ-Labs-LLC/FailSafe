@@ -5712,3 +5712,21 @@ None by the Judge. Iteration 3 answers it.
 None by the Judge, who may not edit plans. Required: complete ADVISORIES with a stated selection rule and a G6 probe on a global advisory; correct the exposure records; record authorization 13 in Q1/Q2; fix Phase 2 at no earlier than 2026-12-31T17:46:31Z with no override path; move the LD5 bundle assertions into a bundleDeps-style test; note that Q3 is active (#756 merged as main 63bbd5cf). Then re-run /qor-audit as iteration 2.
 
 ---
+
+## Failure Entry #455
+
+**Date**: 2026-12-23T22:30:13Z
+**Verdict ID**: GATE TRIBUNAL plan-528-t19b-dangling-symlink iteration 1 VETO (session 2026-12-23T2214-6ed85b; report .failsafe/governance/evidence/issue-528-t19b/AUDIT-PLAN-iter1.md; ledger Entry #1304)
+**Failure Mode**: specification-drift, coverage-gap
+
+### What Failed
+The plan was refused before any code was changed. U5 was declared green at the baseline, but as specified (the lstat seam plants the link) it fails there, because no lstat runs before the open at the baseline. No test planted a directory junction, which any user can create without symlink privilege and which the Windows exclusive open follows the same way.
+
+### Pattern to Avoid
+- Do not declare a test green at the baseline when its seam hooks a call that the fix introduces. Run the test against the baseline before declaring it green.
+- On Windows, a planted link can be a junction, which needs no privilege. Cover it with its own test, not only with symlink tests that skip without privilege.
+
+### Remediation Attempted
+None by the Judge. Iteration 2 answers it.
+
+---

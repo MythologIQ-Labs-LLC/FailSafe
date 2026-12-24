@@ -168,8 +168,9 @@ function findExistingCopy(dir: string, prefix: string, bytes: Buffer): string | 
   return null;
 }
 
-/** Write bytes into a brand-new file only if handle and name agree. */
+/** Write bytes into a brand-new file: no entry may hold the name, and handle and name must agree. */
 function writeFresh(full: string, bytes: Buffer): boolean {
+  if (exists(full)) return false;
   let fd: number;
   try {
     fd = fs.openSync(full, CREATE_FLAGS, 0o600);

@@ -1,0 +1,8 @@
+fixed U1 PASS
+fixed U2 PASS
+fixed U3 PASS
+fixed U4 PASS
+   U5 target exists: true
+fixed U5 PASS
+fixed U6 PASS
+fixed J1-junction PASS

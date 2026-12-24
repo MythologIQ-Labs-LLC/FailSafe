@@ -1,0 +1,8 @@
+fixed U1 dangling d1 PASS
+fixed U2 live d1 PASS
+fixed U3 dangling x3 PASS
+fixed U4 lstat EACCES PASS
+   fixed U5 lstat-of-d1-before-plant: true target exists: true size 0
+fixed U5 open seam PASS
+fixed U6 empty PASS
+fixed U7 junction PASS

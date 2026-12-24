@@ -1,0 +1,11 @@
+platform win32 node v24.19.0 O_NOFOLLOW undefined
+RAW dangling open SUCCEEDED; fstat isFile true
+raw-absent.txt exists after: true
+RAW live open error EEXIST
+openSync risks.json.corrupt-5cf99b275f84-000000000000.bak flags 1281 -> ERR EEXIST
+openSync risks.json.corrupt-5cf99b275f84-111111111111.bak flags 1281 -> fd 3
+openSync risks.json.corrupt-5cf99b275f84-cccccccccccc.bak flags 1281 -> fd 3
+saveCorruptCopy returned risks.json.corrupt-5cf99b275f84-cccccccccccc.bak
+target.txt: "OUTSIDE"
+absent.txt exists: true size=0
+outside dir: [ 'absent.txt', 'live.txt', 'raw-absent.txt', 'target.txt' ]

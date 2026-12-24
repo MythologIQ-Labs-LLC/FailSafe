@@ -1,0 +1,12 @@
+# Judge iter-2: RiskStore.test.js at 0debfad1 (fresh tsc), Windows 11, Node v24.19.0
+(node:14372) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+    T19 no predictable copy target
+      ✔ (a) planted hard links at the predictable names are never written (186ms)
+      1) (b) planted symlinks (dangling and live) are never followed
+      ✔ (c) a random draw that hits a planted name moves on to the next draw (183ms)
+      ✔ (d) a copy handle that is not the named file gets no bytes (185ms)
+  34 passing (8s)
+  1 failing
+  1) RiskStore (#517 FX972)
+       T19 no predictable copy target
+true !== false

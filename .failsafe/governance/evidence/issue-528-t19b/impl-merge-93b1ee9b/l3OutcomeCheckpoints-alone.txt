@@ -1,0 +1,118 @@
+# 2026-12-24T02:59:31Z host TZ America/New_York (local date 2026-12-23, UTC date 2026-12-24)
+$ npx mocha --ui tdd --exit out/test/roadmap/l3OutcomeCheckpoints.test.js
+(node:36600) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <WT>/FailSafe/extension/out/roadmap/ui/modules/latest-audit.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\<WT>\FailSafe\extension\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+  B257 L3 outcome checkpoints (FX448)
+    ✔ APPROVED is recorded once as override.approved PASS, a type the store keeps
+    ✔ REJECTED is recorded once as override.rejected REJECTED, a type the store keeps
+    ✔ EXPIRED is recorded once as override.expired EXPIRED, a type the store keeps
+    ✔ DEFERRED is recorded once as override.undecided UNDECIDED, a type the store keeps
+    ✔ an old row that calls a rejection approved stays as it is, and the chain goes on after it
+    1) the audit stream shows the request and its REJECTED decision as two rows, live and from history
+    2) the audit stream shows the request and its EXPIRED decision as two rows, live and from history
+    3) the audit stream shows the request and its APPROVED decision as two rows, live and from history
+    ✔ the Overview stream shows only an approval green
+
+
+  6 passing (134ms)
+  3 failing
+
+  1) B257 L3 outcome checkpoints (FX448)
+       the audit stream shows the request and its REJECTED decision as two rows, live and from history:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   'violation l3Decided',
+-   'pass l3Queued'
+- ]
+
+      + expected - actual
+
+      -[]
+      +[
+      +  "violation l3Decided"
+      +  "pass l3Queued"
+      +]
+      
+      at Context.<anonymous> (out\test\roadmap\l3OutcomeCheckpoints.test.js:80:29)
+      at process.processImmediate (node:internal/timers:534:21)
+
+  2) B257 L3 outcome checkpoints (FX448)
+       the audit stream shows the request and its EXPIRED decision as two rows, live and from history:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   'warn l3Decided',
+-   'pass l3Queued'
+- ]
+
+      + expected - actual
+
+      -[]
+      +[
+      +  "warn l3Decided"
+      +  "pass l3Queued"
+      +]
+      
+      at Context.<anonymous> (out\test\roadmap\l3OutcomeCheckpoints.test.js:80:29)
+      at process.processImmediate (node:internal/timers:534:21)
+
+  3) B257 L3 outcome checkpoints (FX448)
+       the audit stream shows the request and its APPROVED decision as two rows, live and from history:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   'pass l3Decided',
+-   'pass l3Queued'
+- ]
+
+      + expected - actual
+
+      -[]
+      +[
+      +  "pass l3Decided"
+      +  "pass l3Queued"
+      +]
+      
+      at Context.<anonymous> (out\test\roadmap\l3OutcomeCheckpoints.test.js:80:29)
+      at process.processImmediate (node:internal/timers:534:21)
+
+
+
+rc=3
+
+$ TZ=UTC npx mocha --ui tdd --exit out/test/roadmap/l3OutcomeCheckpoints.test.js
+(node:26460) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <WT>/FailSafe/extension/out/roadmap/ui/modules/latest-audit.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\<WT>\FailSafe\extension\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+  B257 L3 outcome checkpoints (FX448)
+    ✔ APPROVED is recorded once as override.approved PASS, a type the store keeps
+    ✔ REJECTED is recorded once as override.rejected REJECTED, a type the store keeps
+    ✔ EXPIRED is recorded once as override.expired EXPIRED, a type the store keeps
+    ✔ DEFERRED is recorded once as override.undecided UNDECIDED, a type the store keeps
+    ✔ an old row that calls a rejection approved stays as it is, and the chain goes on after it
+    ✔ the audit stream shows the request and its REJECTED decision as two rows, live and from history (151ms)
+    ✔ the audit stream shows the request and its EXPIRED decision as two rows, live and from history (48ms)
+    ✔ the audit stream shows the request and its APPROVED decision as two rows, live and from history (40ms)
+    ✔ the Overview stream shows only an approval green
+
+
+  9 passing (248ms)
+
+rc=0

@@ -1,0 +1,54 @@
+{
+  "phase": "plan",
+  "session_id": "2026-12-23T2214-6ed85b",
+  "plan_path": ".failsafe/governance/plans/plan-528-t19b-dangling-symlink.md",
+  "phases": [
+    "tests first (red at the baseline)",
+    "refuse an occupied name before the exclusive open",
+    "records"
+  ],
+  "open_questions": [],
+  "doc_tier": "standard",
+  "terms": [],
+  "change_class": "hotfix",
+  "originating_remediation": "#528 RiskStore T19 (b) fails on Windows",
+  "boundaries": {
+    "limitations": [
+      "proved on Windows 11 with Node 24.19.0 and Developer Mode on (symlinks allowed); no POSIX host was run here, POSIX behaviour is taken from the open(2) contract and from the ubuntu `test:all` job that already runs T19; without symlink privilege the symlink tests skip, and say so; a link planted in the window between the new check and the open is not closed on Windows (LD3)"
+    ],
+    "non_goals": [
+      "the sibling file-creation sites that share the Windows gap (skillBackupFs.ts, nonceMarkers.ts, nonceStore.ts, trackerConfigWrite.ts, audioVaultIo.ts, lockOwner.ts:86, ArchitectureIndexBootstrap.ts, workspace-evidence-source.ts, openhands-evidence-file.ts) and the risk store's own atomic write through `shared/fileLock`; they are reviewed separately under #528; a shared creation helper; running T19 (b) on Windows CI"
+    ],
+    "exclusions": [
+      "no `.github/workflows` change (a Windows CI step for `RiskStore.test.js` needs separate owner approval); no version bump, tag, release or publication; no change to T19 (a) to (d) or any existing test; no dependency change"
+    ]
+  },
+  "feature_inventory_touches": [
+    {
+      "entry_id": "FX972",
+      "operation": "MODIFIED",
+      "test_path": "src/test/shared/risk-store/riskDocument.copy.test.ts",
+      "test_descriptor": "a dangling link at the drawn backup name leaves its target uncreated and the copy lands at the next draw"
+    }
+  ],
+  "ci_commands": [
+    "npm run build:package",
+    "npx eslint src/shared/risk-store src/test/shared/risk-store --ext ts",
+    "npx mocha --ui tdd --exit --file out/test/shared/risk-store/riskDocument.copy.test.js",
+    "npx mocha --ui tdd --exit --file out/test/shared/risk-store/RiskStore.test.js",
+    "npm run test:runner-coverage",
+    "npm run test:node"
+  ],
+  "iteration": 1,
+  "plan_sha256": "50a0cf7856a3706d0d39df31c7193503c6f2d79817af66182c1d5b2f67cf7337",
+  "ts": "2026-12-23T22:15:10Z",
+  "source_revision": "0debfad1ed09ce88f1a4d0a4382cddf5126223a8",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-23T22:15:10Z"
+  }
+}

@@ -1,0 +1,77 @@
+# Green run at c2fae477 + LD2 line in riskDocument.ts (Phase 2)
+# host: Windows 11, node v24.19.0, Developer Mode on (symlinks allowed); fresh npx tsc -p ./
+# cmd: npx mocha --ui tdd --exit --file out/test/shared/risk-store/riskDocument.copy.test.js  (exit 0)
+Warning: Cannot find any files matching pattern "test"
+
+
+  riskDocument saveCorruptCopy never creates through a planted link (#528 T19 (b))
+    ✔ U1 a dangling link at draw 1 is skipped and its target is never created
+    ✔ U2 a live link at draw 1 is skipped and its target keeps its bytes
+    ✔ U3 dangling links at all three draws give no copy and create nothing outside
+    ✔ U4 a name whose lstat fails is never opened and the copy moves on
+    ✔ U5 residual (LD3): a link planted at the open itself gets no bytes
+    ✔ U6 an empty folder takes the copy at draw 1
+    ✔ U7 a directory junction at draw 1 is skipped and its target is never created
+
+
+  7 passing (44ms)
+
+
+# cmd: npx mocha --ui tdd --exit --file out/test/shared/risk-store/RiskStore.test.js  (exit 0)
+Warning: Cannot find any files matching pattern "test"
+
+
+  RiskStore (#517 FX972)
+    ✔ T3 a torn register is refused, kept in place, and copied exactly once (378ms)
+(node:36324) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+    ✔ T4 wrong shape is refused; an empty or whitespace-only file is an empty register (383ms)
+    ✔ T5 a torn read that heals within the re-read window is not a refusal (62ms)
+    ✔ T6 a non-cooperating write during the mutation is a CONFLICT and wins
+    ✔ T7 nested and async mutations are refused at once and leave nothing behind
+    ✔ T8 no-op mutations write nothing; unknown fields survive; read() caches by file identity (43ms)
+    ✔ T10 orphan temps older than staleMs are swept; fresh ones are kept
+[2026-12-23T22:58:28.959Z] [WARN ] [CrossProcessLock] Left <TEMP>\risk-store-ks3qow\.failsafe\risks\risks.json.lock in place: it may now belong to another process
+    ✔ T18 (iii) a lock directory replaced under the holder is LOCK_LOST and left alone
+[2026-12-23T22:58:30.476Z] [WARN ] [CrossProcessLock] Left <TEMP>\risk-store-oVnKCs\.failsafe\risks\risks.json.lock in place: it may now belong to another process
+    ✔ T18 (iv) a holder past its budget is LOCK_LOST and leaves the lock (1517ms)
+[2026-12-23T22:58:31.998Z] [WARN ] [CrossProcessLock] Left <TEMP>\risk-store-22pxdw\.failsafe\risks\risks.json.lock in place: it may now belong to another process
+    ✔ T18 (iv) a holder past its budget is LOCK_LOST and leaves the lock (no risks.json) (1516ms)
+    T9 Windows rename failures
+      ✔ (a) EPERM five times, then success: the outer retry persists the write (372ms)
+      ✔ (b) EPERM always, at the default staleMs: WRITE_FAILED, bytes unchanged, no temp left (1651ms)
+      ✔ (c) an external write between outer attempts is a CONFLICT and survives (231ms)
+    T19 no predictable copy target
+      ✔ (a) planted hard links at the predictable names are never written (189ms)
+      ✔ (b) planted symlinks (dangling and live) are never followed (183ms)
+      ✔ (c) a random draw that hits a planted name moves on to the next draw (185ms)
+      ✔ (d) a copy handle that is not the named file gets no bytes (183ms)
+    T20 a linked or non-regular register
+      ✔ a directory at risks.json is NOT_REGULAR_FILE and nothing is created
+      ✔ a symlinked risks.json is never read or copied
+    T21 lock errors
+      ✔ (a) a stale lock directory holding a file is LOCK_BLOCKED
+      ✔ (b) EPERM from mkdir and lstat on the lock path is contention (46ms)
+      ✔ (c) a fresh workspace: mutate creates the directories; read() creates nothing
+      ✔ (d) a link or a file at the lock path is LOCK_BLOCKED at once
+      (e) guarded lock removal
+        ✔ (i) one EPERM: the retry removes the lock and the next acquire is immediate
+[2026-12-23T22:58:35.158Z] [WARN ] [LockOwner] Left <TEMP>\risk-store-O9ix5Q\.failsafe\risks\risks.json.lock in place: it may now belong to another process
+        ✔ (ii) the retry never removes a lock directory that is not this holder's (39ms)
+[2026-12-23T22:58:35.188Z] [WARN ] [LockOwner] Left <TEMP>\risk-store-0XQF58\.failsafe\risks\risks.json.lock in place: it may now belong to another process
+        ✔ (iii) the retry stops once the lock budget has run out
+    T23 a linked risks directory
+      ✔ .failsafe/risks linked outside the workspace is UNSAFE_PATH and nothing lands outside
+      ✔ .failsafe itself linked outside is UNSAFE_PATH
+      ✔ a link planted between two mutations is caught by the second
+      ✔ .failsafe linked to a directory with no risks/ creates nothing outside
+    review fixes (#517)
+      ✔ R1 any read error degrades read() to unreadable with the error code only (229ms)
+      ✔ R3 a read error during mutate is a typed refusal without the absolute path (231ms)
+      ✔ R3 a read error at the byte compare is WRITE_FAILED without the absolute path (233ms)
+      ✔ R4 file bytes never reach a refusal reason, a read reason or a log line (188ms)
+      ✔ R4 a hard-linked risks.json is refused before parsing and never copied
+
+
+  35 passing (8s)
+

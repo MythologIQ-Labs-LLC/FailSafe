@@ -1,0 +1,31 @@
+# Judge reproduction of the B257 L3 outcome checkpoints (FX448) failures on main 93b1ee9b, not on the lane
+# host: Windows 11, node v24.19.0, host time zone America/New_York; run 2026-12-24T03:04Z to 03:05Z
+# (local date 2026-12-23, UTC date 2026-12-24)
+# tree: a clean detached git worktree of main 93b1ee9b9f9c7594832cb42ccf082894bd39b9af in <TEMP>
+#       (node_modules linked from the lane, which holds main's lock), `npm run compile` rc 0; removed afterwards
+# cmd (PowerShell, $env:TZ set per row): npx mocha --ui tdd --exit out/test/roadmap/l3OutcomeCheckpoints.test.js
+#
+# TZ                   local time at run                  UTC                        result
+# (unset, host)        Wed Dec 23 2026 22:05:08 -0500     2026-12-24T03:05:08Z       6 passing, 3 failing
+# UTC                  Thu Dec 24 2026 03:05:09 +0000     2026-12-24T03:05:09Z       9 passing
+# America/Los_Angeles  Wed Dec 23 2026 19:05:11 -0800     2026-12-24T03:05:11Z       6 passing, 3 failing
+# Asia/Tokyo           Thu Dec 24 2026 12:05:12 +0900     2026-12-24T03:05:12Z       9 passing
+# Europe/London        Thu Dec 24 2026 03:05:13 +0000     2026-12-24T03:05:13Z       9 passing
+# Pacific/Honolulu     Wed Dec 23 2026 17:05:15 -1000     2026-12-24T03:05:15Z       6 passing, 3 failing
+#
+# Failing tests (identical names on main and in the lane's npm test run):
+#   1) the audit stream shows the request and its REJECTED decision as two rows, live and from history
+#   2) the audit stream shows the request and its EXPIRED decision as two rows, live and from history
+#   3) the audit stream shows the request and its APPROVED decision as two rows, live and from history
+# First assertion: shown(live) is [] where [`<level> l3Decided`, 'pass l3Queued'] is expected.
+#
+# Result: the failure follows the local date differing from the UTC date (fails in three zones whose local date is
+# 2026-12-23, passes in three zones whose local date is 2026-12-24), on main's own tree.
+# Likely mechanism (read, not changed): TransparencyRenderer.onEvent gives a live event with no time the time
+# now.toISOString().slice(0, 16), a UTC wall-clock string without an offset, which Date.parse reads as local time;
+# bindDateFilters defaults the range to the local day, so when the UTC date is past the local date the live rows fall
+# after the range and are filtered out.
+#
+# Lane independence: `git diff --stat 93b1ee9b HEAD -- FailSafe` at b84b9e54 lists only CHANGELOG.md, riskDocument.ts and
+# riskDocument.copy.test.ts, so l3OutcomeCheckpoints.test.ts and src/roadmap/ui/modules/transparency.js are byte-identical
+# to main 93b1ee9b.

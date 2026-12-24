@@ -1,112 +1,95 @@
-# AUDIT REPORT - plan-695-glob-bundled-minimatch, iteration 2
+# AUDIT REPORT: the corrupt-copy backup never creates a file through a planted link on Windows (#528, RiskStore T19 (b)), iteration 2
 
-**Date**: 2026-12-22T17:56:33Z
-**Phase**: GATE (native /qor-audit, frozen qor-logic 0.176.1)
-**Target**: `.failsafe/governance/plans/plan-695-glob-bundled-minimatch.md` (iteration 2, sha256 `3657bb424a981e02c0c3d9edc215dc74cd39c6b4ae9972f4ed805aca201eab0d`, verified)
-**Session**: `2026-12-22T1444-1f6723` (plan gate `plan-iter2.json`)
-**Branch / head**: `fix/695-glob-bundled-minimatch` at `ab7effb1` (isolated worktree `failsafe-695-glob`; FailSafe/ identical to main `ca910543`); `origin/main` is `63bbd5cf` (`git ls-remote`, re-checked)
-**Risk Grade**: L3
-**Judge**: fresh-context independent AI Judge (Claude). The Judge did not write this plan and did not perform the iteration 1 audit. No human reviewed this audit.
-**Human oversight**: `override` under owner authorization 13 (`.failsafe/governance/evidence/issue-695/glob/OWNER-OVERRIDE-AUTHORIZATION-13.md`, recorded file sha256 `caa8a4d6...cdf`; source `<TEMP>/OWNER-AUTHORIZATION-13.md` sha256 `94ae39ea1113ce98fc551700b83df034f98830a2b66b483a460cfaf920c527a4`, re-verified). Override means that no human reviewed this gate. The verdict below is purely technical; a VETO would have stood regardless of the override.
-**Host**: Windows 11 Pro, Node v24.19.0, npm 11.17.0, esbuild 0.28.1, gh 2.101.0, qor-logic 0.176.1. Paths: `<WT>` = the worktree, `<TEMP>` = the session scratch directory.
+**Tribunal Date**: 2026-12-23 (UTC)
+**Target**: `.failsafe/governance/plans/plan-528-t19b-dangling-symlink.md`, iteration 2, sha256 2ac6e3e5961dbac9713e453bd8876dadfdd579c4c0152179b4bc8d5bb1aa0787 (verified; supersedes iteration 1, sha256 50a0cf7856a3706d0d39df31c7193503c6f2d79817af66182c1d5b2f67cf7337, kept at `plan-iter1.md` in this folder, digest verified)
+**Baseline**: `0debfad1` (main); branch `fix/528-t19b-dangling-symlink` at `02a54c71`. `git diff 0debfad1 02a54c71 -- FailSafe/` is empty: records only, no product or test code.
+**Session**: `2026-12-23T2214-6ed85b`; plan gate `.qor/gates/2026-12-23T2214-6ed85b/plan-iter2.json` (found, valid; `plan_sha256` and `supersedes_plan_sha256` match)
+**Risk Grade**: L2
+**Auditor**: a fresh-context AI Judge (subagent) that wrote none of the plan, the probes or the iteration-1 audit. Mode: solo with respect to Codex (`should_run_adversarial_mode()` false). `audit_risk_score` again requires Option B (flag `high-citation-surface`). This audit is that independent review.
+**Human oversight**: `override`, under owner override authorization 18 (`OWNER-OVERRIDE-AUTHORIZATION-18.md` in this folder, sha256 5160f3132ecb80710113f1d08c8c17abe711fd1dd86a4d37d8b2674a48066450; the scratchpad original has the same digest). Override means that no human reviewed this gate. It overrides no technical finding, test, evidence requirement, release control or merge authorization.
 
-## Verdict: PASS
+## VERDICT: PASS
 
-All three iteration 1 grounds are closed, and every load-bearing claim reproduced when the Judge re-ran it. V1: the ADVISORIES table is the full union of the global database and the maintainer repositories for every inlined package. Its range math agrees with `semver` on all 474 published versions, with 0 mismatches. V2: the plan has no cooling-exception path, and Phase 2 is fixed at 2026-12-31T17:46:32Z. V3: the shipped-bundle assertions are `node:test` cases that `test:node` discovers and that CI runs after `npm test` builds the bundle. Nothing is claimed remediated before the Phase 3 built-bundle verification. Three non-material citation observations are listed below. They are not grounds.
+## Summary
 
-## Step 0 / preflight
+All three grounds of VETO #1298 are resolved, and the Judge's own re-run on this host matches every baseline and fixed outcome that D4 declares. The Judge wrote its own prototype of U1 to U7 from the iteration-2 text and ran it against the compiled baseline (fresh `tsc` at `0debfad1`) and against a scratch copy that adds only LD2's line. At the baseline U1, U3, U4 and U7 fail, and U2, U5 and U6 pass. With LD2 all seven pass. T19 (b) fails at the baseline (34 passing, 1 failing). With LD2 the whole `RiskStore.test.js` passes (35 passing, T19 (a) to (d) green). All 30 citations hold at `0debfad1`. The Razor holds with no margin (249 to 250 lines). No pass found a violation.
 
-| Check | Result |
+## Reproduction (this host: Windows 11, Node v24.19.0, Developer Mode on and unchanged, no elevation)
+
+Baseline = `FailSafe/extension/out/` compiled fresh with `npx tsc -p ./` from a tree identical to `0debfad1`. Fixed = a scratch copy of the compiled `riskDocument.js` with `if (exists(full)) return false;` as the first statement of `writeFresh` (diff: +2 compiled lines, nothing else). No product file in the worktree was changed.
+
+| Test | Plan D4 baseline | Judge baseline | Plan after Phase 2 | Judge with LD2 |
+|---|---|---|---|---|
+| U1 dangling link at draw 1 | fail | FAIL (`target created true !== false`) | pass | PASS |
+| U2 live link at draw 1 | pass | PASS | pass | PASS |
+| U3 dangling links at all three draws | fail | FAIL (`target created`) | pass | PASS |
+| U4 lstat EACCES at draw 1 | fail | FAIL (`d1 opened`); an empty draw-1 file is left behind (size 0), as the plan says | pass | PASS |
+| U5 open seam plants the link at draw 1 | pass | PASS; target on Windows exists, size 0 | pass | PASS; target exists, size 0 |
+| U6 empty folder | pass | PASS | pass | PASS |
+| U7 junction at draw 1 to an absent folder | fail | FAIL (`junction target created true !== false`) | pass | PASS; draw 1 still reports `isSymbolicLink()` |
+| T19 (b), `RiskStore.test.js` unchanged | fail | FAIL at the `absent.txt` assertion (34 passing, 1 failing) | pass | PASS (35 passing, 0 failing; (a), (c), (d) green, bearing out LD6) |
+
+**U5 pins the LD3 window.** The Judge's prototype also wraps `fs.lstatSync` and records whether `lstat(draw 1)` ran before the seam planted the link. Baseline: `false` (no pre-open lstat exists, so the open seam is the only point both versions reach). With LD2: `true`. The plant therefore lands after the new check and immediately before the open, which is exactly the residual window. In both versions the post-open identity check refuses the handle, the copy moves to draw 2 with the input bytes, and draw 1 stays a symlink. U5 also guards the identity check: if it were removed, the bytes would go to the planted target and the call would return draw 1, so U5 would fail.
+
+Evidence: `judge2-proto-tests.cjs` (argument: a folder holding `riskDocument.js` and `riskStoreError.js`), `judge2-proto-tests-0debfad1.out.txt`, `judge2-proto-tests-with-LD2.out.txt`, `judge2-riskstore-0debfad1.out.txt`, `judge2-riskstore-with-LD2.out.txt`, `judge2-redirect.cjs` (a `--require` hook that resolves the compiled `riskDocument.js` to the scratch copy). The Governor's `governor-proto-iter2.out.txt` and the iteration-1 Judge's `judge-proto-tests-*.out.txt` agree with these.
+
+## POSIX reasoning (not run; checked for soundness)
+
+- open(2): with `O_CREAT|O_EXCL`, a symbolic link at the name counts as existing, whatever it points to, so the open fails with EEXIST. LD2's lstat therefore changes no outcome on POSIX and adds one lstat per draw. Sound.
+- U7 on POSIX: Node documents the `type` argument of `fs.symlinkSync` as Windows-only and ignored elsewhere, so `'junction'` makes a plain symlink to an absolute directory path. The exclusive open gives EEXIST, the target is not created, and `lstat` reports a link. U7 passes at the baseline and after Phase 2 on POSIX. The plan says it is red at the baseline "on Windows" only. Sound.
+- U5 on POSIX: the seam-planted link makes the open fail with EEXIST, so the target does not exist. The assertion "does not exist (POSIX) or has size 0 (Windows)" covers both. Sound.
+- Junctions need no privilege on Windows: libuv creates them with `FSCTL_SET_REPARSE_POINT` rather than `CreateSymbolicLinkW`. The plan states that this is documented behaviour that was not shown on this host. The Judge also did not turn Developer Mode off. The claim is disclosed, not asserted as observed.
+
+## Prior findings (VETO #1298)
+
+| # | Finding | Resolution in iteration 2 | Judge check |
+|---|---|---|---|
+| B1 | specification-drift: U5 declared green at the baseline but red there (lstat seam) | U5 now plants from an `fs.openSync` seam. D4 lists every test's baseline outcome | Resolved. Reproduced green at the baseline and with LD2, and shown to plant after the new lstat when LD2 is present |
+| B2 | coverage-gap: no junction test | U7 added: a junction at draw 1, runs without symlink privilege. F1, limitations, D1 and the CHANGELOG line name junctions | Resolved. U7 is red at the baseline and green with LD2 on this host. The limitations line and D4 list U7 among the tests that run without privilege |
+| B3 | LD3 rationale wrong ("can already create that file itself") | The grounds are now: an unpredictable name not on disk before the open, three draws, and an empty file as the only outcome | Resolved. The rationale matches the code: a 48-bit suffix drawn per attempt, and the identity check before any write (lines 180 to 188) |
+
+## Audit passes
+
+| Pass | Result |
 |---|---|
-| Plan sha256 | `3657bb42...ab0d`, equal to the recorded value and to ledger #1173's Content Hash |
-| Ledger #1173 | tail entry; Previous `8e1c45d1...` (#1172), Chain `432b670c089df9aecb251f63eaf97df9b879abe2551d93ed40dcb6ab1db9665f` |
-| `qor-logic verify-ledger --ledger docs/META_LEDGER.md --post-anchor --boundary 382` | post-anchor clean (pre-anchor residuals #232-#236, #340, #382 disclosed) |
-| `governance_health --profile skill-entry` | 8/8 OK |
-| `plan_iteration_status_lint`, `plan_test_lint`, `plan_feature_tdd_lint`, `plan_enumeration_lint`, `plan_text_consistency_lint --check` | rc 0, no findings |
-| `plan_grep_lint` | 1 citation truth-checked, rc 0 |
-| Owner authorizations | 12 source sha256 `e1766174...0be8` and 13 source sha256 `94ae39ea...7a4` both re-verified |
-| Worktree | clean at `ab7effb1` before this audit |
+| Governance health preflight (`governance-health --profile skill-entry`) | all OK |
+| Step 0 prior artifact | `plan-iter2.json` found and valid; no override needed |
+| Step 0.3 readiness lint | exit 0 |
+| Step 0.4 unchanged plan | `should_skip=False`: the hash differs from audit-iter1's `target_content_hash` |
+| Step 0.5 cycle count | `check` and `check_session_total` both None: one VETO, no streak |
+| Step 0.6 lints | `plan_test_lint` exit 0. `plan_text_consistency_lint`, `plan_feature_tdd_lint`, `plan_enumeration_lint`, `delivery_branch_lint`, `plan_signature_widening_caller_lint`, `plan_data_round_trip_lint`: no output. `plan_grep_lint`: 28 citations truth-checked, none failed. `runtime_contract_walk`: 0 findings. `gate_schema_freeze_lint`: 0. `ci_coverage_lint`: one WARN (oss-sast semgrep install, outside this lane). `workspace_fragility_check`, `plan_live_progress_lint` (51, all in unrelated UI files), `publication_boundary_lint` (844, repository-wide): repository-wide signals, none in this plan's files. `sg_closure_lint` could not run (the frozen runtime looks for a `qor/references/...` path that is not in this repository). All WARN-only |
+| Step 0.7 spec delta | the plan declares no spec deltas |
+| Prompt injection | exit 0. Four WARN hits are `<script` in code spans of older META_LEDGER entries, not in the plan |
+| Version applicability | `change_class: hotfix`; no version change |
+| Security L3 / OWASP | no auth, secrets, subprocess or deserialization. A04: fails closed (UNSAFE_PATH from `exists()` is caught by the loop at line 221, giving no copy, and the UNREADABLE refusal stands). No violation |
+| Ghost UI / live progress | not applicable (no UI) |
+| Section 4 Razor | `riskDocument.ts` 249 lines at `0debfad1` (`grep -c ''`), 250 after (limit 250, ARCHITECTURE_PLAN line 107). `writeFresh` is lines 172 to 196 (25 lines), 26 after (limit 40). Nesting is unchanged. No nested ternary. The new test file is capped at 250 lines and 40 per test body. OK |
+| Self-application (`originating_remediation` set) | the plan introduces no new discipline; nothing to apply |
+| Test functionality | U1 to U7 each call `saveCorruptCopy` and assert its return value, the copy's bytes, the state of the link at draw 1 and the outside target. U4 and U5 also assert seam behaviour (open never called for draw 1; seam fired). None is presence-only. Each would fail if the unit were silently broken (shown by the baseline reds) |
+| Dependency | none added |
+| Macro architecture | one line inside an existing module; one new test file beside the existing one |
+| Feature Test Coverage | FX972 (present in FEATURE_INDEX at `0debfad1`) names a new test path and a behavioural descriptor |
+| Infrastructure alignment | 30 of 30 citations re-walked by the Judge's own parser against `git show 0debfad1:...` (the 28 grep-n lines, the `grep -c` line count and `RiskStore.ts:206`). `exists()` throws at line 44. `writeFresh` has one caller (line 220). `saveCorruptCopy` has one production caller (`RiskStore.ts:206`). Patching `fs` on the module object reaches `riskDocument` through `__importStar` getters, and the Judge's seams worked against the compiled file. CHANGELOG has `[Unreleased]` / `### Fixed` |
+| Filter-stage ordering | reuse scan, then draw, then lstat (new), then exclusive open, then fstat/lstat identity, then write. Each stage runs after its precondition |
+| Orphan | the new `src/test/shared/risk-store/riskDocument.copy.test.ts` is claimed by `test-file-discovery.cjs` `runnerFor` (`.test.ts` gives vscode-test) and picked up by the `**/*.test.js` glob in `test/suite/index.ts:20`. It therefore runs in ubuntu `test:all`. Connected |
+| Workflows | no `.github/workflows` change (exclusions, LD8) |
+| Definition of Done / CI Commands | D1 to D4 are concrete and checkable. D4's baseline split matches the Judge's run exactly. The six CI commands exist (`build:package`, `test:runner-coverage` and `test:node` in package.json). The label of the third command reads "U1 to U6", but the command runs the whole new file, U7 included, so nothing that runs or is asserted changes |
+| Scope | product change limited to `riskDocument.ts`. New test file. Records: FEATURE_INDEX, CHANGELOG, ledger and index. No version, tag or dependency change |
 
-## Reproduction (independent)
+## Ledger and gates
 
-1. **Advisories, global database**: `gh api -X GET advisories -f ecosystem=npm -f affects=<pkg> -f per_page=100 --paginate` for glob, minimatch, @isaacs/nonrecursive-glob-match, brace-expansion, balanced-match, path-scurry, lru-cache and minipass. The results equal `advisories-iter2-output.txt` record for record: glob 4 records; minimatch 10; brace-expansion 10; none for the other five. The Judge also queried `@isaacs/brace-expansion`, which has one record, GHSA-7h2j (<= 5.0.0), and `@isaacs/balanced-match`, which has none. Neither package is inlined by glob 14.0.6 or 15.0.7: every `node_modules` source in the four source maps resolves to `brace-expansion` and `balanced-match` (see item 4), so GHSA-7h2j does not apply.
-2. **Advisories, repositories**: `gh api repos/<repo>/security-advisories?per_page=100 --paginate` for isaacs/node-glob (7), isaacs/minimatch (11), isaacs/nonrecursive-glob-match (1), juliangruber/brace-expansion (9), isaacs/path-scurry (1), juliangruber/balanced-match, isaacs/node-lru-cache and isaacs/minipass (0 each). `npm view <pkg> repository.url` confirms the mapping. The results are identical to the evidence. All nine repository-only ids return 404 from `gh api advisories/<id>`.
-3. **Range math**: the plan's prototype table (`tools/advisory-ranges.cjs`, 33 rows) was compared with an independent `semver.satisfies` evaluation of the raw global ranges together with the hand-transcribed repository ranges, for every published non-prerelease version of glob, minimatch, brace-expansion, path-scurry and @isaacs/nonrecursive-glob-match (474 versions). The id sets are equal (no missing or extra advisory) and there are **0 mismatches**. Specific results:
-   - **g3hv boundary**: the global range is `>= 7.0.0, < 11.0.1`, and the repository field reads only `10.2.6`. Version 11.0.0 maps to exactly {g3hv, cf2h, c859} and 11.0.1 to exactly {cf2h, c859}, so 11.0.5 is outside g3hv.
-   - **cf2h severity**: high in the global database and medium in the repository. The table carries high.
-   - **Shipped and target versions**: minimatch 11.0.5 maps to exactly {cf2h, c859, hqmv, 49wm}, and 11.0.10 to {2mvf, 49wm, x3pc}. glob 14.0.6 maps to {ph72, c2rc, hp5p} and brace-expansion 5.0.12 to {6jwq}. brace-expansion 5.1.6, glob 15.0.7 and minimatch 11.0.15 map to none.
-   - The G6 probes are therefore correct as written.
-4. **Registry and pins**: the publish time of glob 15.0.7 is `2026-12-17T17:46:31.444Z`, and glob 15.0.7 declares `minimatch ^11.0.15`, `path-scurry ^4.1.2` and engines `20 || >=22`. Its `exports["."].import.default` is `./dist/esm/index.min.js`, which B1 relies on. Freshly packed tarballs give sha256 `e3493811...b3a8` for 15.0.7 esm, `2a860ac1...6305` for 15.0.7 commonjs and `a5989630...0ee4` for 14.0.6 esm, matching LD3 and F1.
-5. **Census**: the Judge packed every 11.x minimatch, 5.x brace-expansion, 3.x/4.x path-scurry, every nonrecursive-glob-match and 4.x balanced-match release, 67 tarballs in all, each into its own directory. Running `tools/inline-census.cjs` on them gives:
-   - **glob 14.0.6**, esm and commonjs: minimatch EQUAL ["11.0.5"], nonrecursive ["1.1.0"], brace-expansion ["5.0.12"], path-scurry ["3.0.0"], plus lru-cache and minipass.
-   - **glob 15.0.7**, esm and commonjs: minimatch EQUAL ["11.0.14","11.0.15","11.0.16"], nonrecursive ["1.1.4"], brace-expansion ["5.1.2"], path-scurry ["4.1.2"], and no lru-cache or minipass.
-   - Every inlined source sits under `node_modules/<pkg>/src/`, and there are no non-`src` node_modules sources, so G4's prefix rule captures the whole inlined set.
-6. **Cooling arithmetic**: `Math.floor((t - 2026-12-17T17:46:31.444Z) / 86400000)` evaluates as follows.
+- Chain #1296 to #1299 recomputed as SHA256(content|previous): #1297 f211062d, #1298 acf3d4de, #1299 1277c0e8. All match. #1298's content hash equals `content_hash(AUDIT-PLAN-iter1.md)` (8650fdd7).
+- Gates present: plan-iter1, audit-iter1 (VETO, override), plan-iter2 (human_oversight absent); `audit_history.jsonl` holds the one VETO.
 
-   | Time | Age (days) | Effect |
-   |---|---|---|
-   | 2026-12-24T17:46:31Z | 6 | |
-   | 2026-12-24T17:46:32Z | 7 | R-7 met |
-   | 2026-12-31T17:46:31Z | 13 | |
-   | 2026-12-31T17:46:32Z | 14 | R-14 `clean` |
+## Documentation Drift
 
-   The cited source lines hold: `dependency-admission-core.ts` line 61 `concreteVersion` (the caret form is accepted), line 101 `diffDeps`, line 156 `Math.floor`, line 172 `DEFAULT_THRESHOLD_DAYS = 14`; `DependencyAdmissionLintModule.ts` line 211 (the override remedy); `substrate-command.ts` lines 134-135 (the seal auto-hook); `SUPPLY_CHAIN_BASELINE.md` line 25 (>= 7 days). The plan's 17:46:32Z is the first whole second at which the lint is `clean`. Iteration 1's 17:46:31Z is 0.444 s early at whole-second precision. The plan's date is the conservative one.
-7. **Bundle path and CI order**:
-   - `bundle.cjs` line 100 is the entry `src/extension/main.ts`, built as esbuild `cjs`/`node20` with externals `vscode` and `better-sqlite3`.
-   - `pr-full-test.yml` runs on `pull_request` to `main` (ubuntu-24.04). Line 48 runs `npm run test:all`.
-   - `package.json` line 833 defines `test:all` as `... && npm test && npm run test:node && ...`. `pretest` (line 828) runs `build:package` (line 823: `compile && bundle && package:voice-pack`), and `test:node` (line 848) is `run-node-tests.cjs`, which runs every `src/test/**/*.test.cjs`.
-   - `test-file-discovery.cjs` line 30 maps `.test.cjs` to `test:node`.
-   - The Judge rebuilt the bundle at `ab7effb1` with `npm run bundle` (rc 0). `dist/extension/main.js` is sha256 `5fc773b2eba0b8dab4ec99ad2302fd2a520f35b130d24a5f9ee52885e3c9d511` and `dist/acp-proxy.js` is `af22740b...7e30`, byte-identical to F1.
-   - A B1-B4 prototype run on this build gives: B1 PASS (exactly one glob marker, `node_modules/glob/dist/esm/index.min.js`, equal to the `exports` path), B2 PASS (no separate minimatch, path-scurry, brace-expansion, balanced-match, nonrecursive, minipass or lru-cache marker at any depth), B3 PASS (no glob in acp-proxy), and B4 FAIL as planned (installed 14.0.6 `a5989630` has no row). This matches the plan's red and green split.
-8. **Phase 2 lock delta against origin/main 63bbd5cf**:
-   - Running LD2 on copies of `63bbd5cf`'s `package.json` and `package-lock.json` (npm 11.17.0) gives rc 0. `package.json` changes only at line 884 (`"glob": "^15.0.7"`).
-   - `lockdiff.cjs` reports exactly the 8 Q3 entries: root, nonrecursive 1.1.0 -> 1.1.4, glob 14.0.6 -> 15.0.7, minimatch 11.0.10 -> 11.0.15, nested brace-expansion 5.0.12 -> 5.1.6, minipass -> dev, path-scurry 3.0.0 -> 4.1.2, and nested lru-cache removed.
-   - ws stays 8.23.4. `npm audit --package-lock-only --omit=dev` is 0 before and after.
-   - `git diff ca910543 63bbd5cf -- FailSafe/` touches only `package-lock.json`, so no test arriving with the Q3 merge pins glob or minimatch.
-9. **G5 simulation**: `affectedBy` was applied to every non-dev lock entry whose name is in QUERIED.
-   - On `63bbd5cf` the red set is exactly the plan's list: glob -> ph72, c2rc, hp5p; minimatch 11.0.10 -> 2mvf, 49wm, x3pc; nonrecursive 1.1.0 -> 5r2g; nested brace-expansion 5.0.12 -> 6jwq; path-scurry 3.0.0 -> 86h8.
-   - On the Q3 lock, every production entry maps to none. There are no `devOptional` or `optional` entries for these names.
-   - `dependencyFloor.test.cjs` has no glob or minimatch floor.
+None (`render_drift_section` returned empty).
 
-## Findings
+## Process Pattern Advisory
 
-### V1 (iteration 1) closed: advisory coverage
+<!-- qor:veto-pattern-advisory -->
+No repeated-VETO pattern detected in the last 2 sealed phases.
 
-LD4 now states a selection rule that covers both sources, every severity and every major line, for glob and for each package inlined by the shipped glob or by any VERIFIED_GLOB row. The table equals the live union (items 1-3). `originating_remediation`, F3, F7, Q5 and D1 name the 10 records that cover the shipped code, including GHSA-cf2h (high) and the global c859 and hqmv. G6(c) probes global advisories with exact result sets, and G6(b) forces any newly inlined package into QUERIED.
+## Next action
 
-### V2 (iteration 1) closed: cooling
-
-Q1 and Q2 are recorded as DECIDED by authorization 13. R-14 is named as binding, and Phase 2 is gated on 2026-12-31T17:46:32Z with "there is no override path". The plan writes no `**Dependency admission override**` line for any package; the exclusions, Q1, the Phase 2 preconditions and D3 all say so. At the seal, the lint must report glob@15.0.7 `clean`. A search of the plan for `override`, `exception`, `waive`, `unless` and `December 24` finds no admission path other than waiting. December 24 appears only as the owner's quoted target, which Q1 rules unavailable.
-
-### V3 (iteration 1) closed: shipped bundle in CI
-
-LD5 moves B1-B4 into `globBundle.test.cjs`, a `bundleDeps.test.cjs`-style test that fails rather than skips when `dist/` is missing. F9's corrected premise reproduces (item 7).
-
-### Tests invoke real behaviour and fail when they should
-
-- G1-G5 read the real manifest, lock, installed package and source maps.
-- G3 hashes the installed minified bundles, and B4 ties the bundled marker to a hash-pinned installed file, which CI builds in the same job.
-- G5 and G6 run the real range function over real lock data and over probe rows with exact sets.
-- The predicted red and green states reproduce for G5 (item 9) and for B1-B4 (item 7). G1-G4 are red on main by construction, since 14.0.6 has no row and `^14.0.6` is below the floor.
-- No assertion merely checks that something exists.
-
-### Claim boundary
-
-LD7, D1-D4 and the boundaries claim nothing remediated until Phase 3 has rebuilt the bundle on the exact head and G1-G6 and B1-B4 pass there, and they never claim it for a released or published copy. The word "remediated" appears only in negations (lines 12, 18, 52) and in the `originating_remediation` field name.
-
-### Section 4 Razor
-
-- Three new files, each bounded under 250 lines (targets about 130 and about 120). Functions are under 40 lines and nesting is 3 or less, with no nested ternaries. `affectedBy` and `bundleMarkers` are pure.
-- `bundle.cjs` (300 lines) is excluded and unchanged.
-- The prototype of the 33-row table and its range function is 94 lines, so the 130-line target is realistic.
-- No hallucinated dependency: every cited package, version, hash and date exists, and no new package or `overrides` entry is introduced.
-
-### Observations (not grounds; correct at implement)
-
-- O1: the Phase 2 table row for `package-lock.json` cites `d06c666b` as "main 63bbd5cf's file after the Q3 merge". The command result is true at HEAD, but `d06c666b` is the branch's current (ca910543-based) lock commit. `63bbd5cf`'s lock was last changed at `240c9e43` (#756). The expected delta itself is stated correctly against 63bbd5cf in Q3 and LD2.
-- O2: the Phase 3 citation `git log -1 -- docs/META_LEDGER.md -> 8e2836d5` was true when written. It is now `ab7effb1`, the plan commit itself.
-- O3: glob 15.0.7's inlined balanced-match file is byte-equal to 4.0.2, 4.0.3 and 4.0.4, not only to 4.0.4. No advisory exists for balanced-match in either source, so this has no effect. The VERIFIED_GLOB row should record all equal versions, as it does for minimatch 11.0.14-11.0.16, so that G6(a) covers them if an advisory appears later.
-
-## Disposition
-
-PASS. Phase 1 (red tests: `globVerified.cjs`, `globInlinedMatcher.test.cjs`, `globBundle.test.cjs`) may start. **Phase 2 may not start before 2026-12-31T17:46:32Z** and only after its other preconditions are met: the Q3 merge of main with the re-chain, and fresh LD4 queries with no new advisory covering a census or locked version. There is no cooling exception. Nothing has been implemented, pushed or merged. `package.json` and `package-lock.json` are unchanged.
+`/qor-implement` on this plan, iteration 2: tests first (U1 to U7, red as tabulated above at the baseline), then the one-line LD2 change, then records. Implementation evidence must keep both runs (D4).

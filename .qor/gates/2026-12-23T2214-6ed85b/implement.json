@@ -1,0 +1,53 @@
+{
+  "phase": "implement",
+  "session_id": "2026-12-23T2214-6ed85b",
+  "ts": "2026-12-24T03:00:01Z",
+  "target": ".failsafe/governance/plans/plan-528-t19b-dangling-symlink.md",
+  "plan_sha256": "2ac6e3e5961dbac9713e453bd8876dadfdd579c4c0152179b4bc8d5bb1aa0787",
+  "audit_report": {
+    "path": ".agent/staging/AUDIT_REPORT.md",
+    "sha256": "1ca90de9715cb749b7e1d84c9c67b3d1933e55efbf7b11bdb5cc51bbb4b2c5bd"
+  },
+  "files_touched": [
+    "FailSafe/extension/CHANGELOG.md",
+    "FailSafe/extension/src/shared/risk-store/riskDocument.ts",
+    "FailSafe/extension/src/test/shared/risk-store/riskDocument.copy.test.ts"
+  ],
+  "commits": [
+    "c2fae477",
+    "796c8ad5",
+    "a47339ea",
+    "26895604"
+  ],
+  "test_summary": {
+    "command": "mocha riskDocument.copy.test.js (U1-U7, 7) and RiskStore.test.js (35) on the merged tree; lint, test:node, npm test",
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "full_gate": "merged tree 26895604 on Node v24.19.0 / npm 11.17.0: npm ci (glob 15.0.7 lock from main) and build:package rc 0; lint 0 errors 145 warnings; riskDocument.copy (U1-U7) and RiskStore suites 42 passing, 0 failing, T19 (b) passes; test:node 1692 tests, 1680 pass, 0 fail, 12 skipped; npm test ran once: 6593 passing, 33 pending, 3 failing (B257 L3 outcome checkpoints audit-stream rows, fail alone with local date != UTC date and pass with TZ=UTC; files unchanged since 0debfad1), T19 (b) passes, architecture-index 21 passing; overall rc 1"
+  },
+  "green_evidence": {
+    "path": ".failsafe/governance/evidence/issue-528-t19b/impl-merge-93b1ee9b/green-riskDocument-copy-RiskStore.txt",
+    "sha256": "a589167eda4af6aa9b36a109809d37655df32b41e71a634cb867a7314a624ae9"
+  },
+  "toolchain": {
+    "node": "v24.19.0",
+    "npm": "11.17.0",
+    "os": "Windows 11 Pro 10.0.26300"
+  },
+  "source_revision": "26895604692ba89232c0b120a5eaed5a0435bcc6",
+  "merged_main": "93b1ee9b9f9c7594832cb42ccf082894bd39b9af",
+  "pre_merge_head": "98743db18b58cd79e469cee29822ceb233f78ffc",
+  "report_path": ".failsafe/governance/evidence/issue-528-t19b/IMPLEMENTATION-merge-93b1ee9b.md",
+  "report_content_hash": "512db1092bc51eeb04441351d29afdfb666d32dcd344171ae6babad2c94924dc",
+  "deviations": "none new: merge of main 93b1ee9b (PR #770, #695 glob 15.0.7) with --no-ff; lane ledger #1297-#1302 re-chained as #1303-#1308 and Shadow Genome #454 as #455; seal #1302 (now #1308) does not carry over; lane source, test and CHANGELOG files byte-identical to 98743db1",
+  "delivery_status": "implemented (merge and qualification rerun); not sealed, pushed or merged",
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "absent",
+    "ts": "2026-12-24T03:00:01Z"
+  }
+}

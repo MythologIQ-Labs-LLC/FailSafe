@@ -1,0 +1,159 @@
+# Red run at 0c4c0761 + riskDocument.copy.test.ts (no product change)
+# host: Windows 11, node v24.19.0, Developer Mode on (symlinks allowed); fresh npx tsc -p ./
+# cmd: npx mocha --ui tdd --exit --file out/test/shared/risk-store/riskDocument.copy.test.js  (exit 4)
+Warning: Cannot find any files matching pattern "test"
+
+
+  riskDocument saveCorruptCopy never creates through a planted link (#528 T19 (b))
+    1) U1 a dangling link at draw 1 is skipped and its target is never created
+    ✔ U2 a live link at draw 1 is skipped and its target keeps its bytes
+    2) U3 dangling links at all three draws give no copy and create nothing outside
+    3) U4 a name whose lstat fails is never opened and the copy moves on
+    ✔ U5 residual (LD3): a link planted at the open itself gets no bytes
+    ✔ U6 an empty folder takes the copy at draw 1
+    4) U7 a directory junction at draw 1 is skipped and its target is never created
+
+
+  3 passing (52ms)
+  4 failing
+
+  1) riskDocument saveCorruptCopy never creates through a planted link (#528 T19 (b))
+       U1 a dangling link at draw 1 is skipped and its target is never created:
+
+      AssertionError [ERR_ASSERTION]: the link target outside was created
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\shared\risk-store\riskDocument.copy.test.js:110:25)
+      at process.processImmediate (node:internal/timers:534:21)
+
+  2) riskDocument saveCorruptCopy never creates through a planted link (#528 T19 (b))
+       U3 dangling links at all three draws give no copy and create nothing outside:
+
+      AssertionError [ERR_ASSERTION]: created aaaaaaaaaaaa.txt
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\shared\risk-store\riskDocument.copy.test.js:126:29)
+      at process.processImmediate (node:internal/timers:534:21)
+
+  3) riskDocument saveCorruptCopy never creates through a planted link (#528 T19 (b))
+       U4 a name whose lstat fails is never opened and the copy moves on:
+
+      AssertionError [ERR_ASSERTION]: draw 1 was opened
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\shared\risk-store\riskDocument.copy.test.js:147:25)
+      at process.processImmediate (node:internal/timers:534:21)
+
+  4) riskDocument saveCorruptCopy never creates through a planted link (#528 T19 (b))
+       U7 a directory junction at draw 1 is skipped and its target is never created:
+
+      AssertionError [ERR_ASSERTION]: the junction target outside was created
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\shared\risk-store\riskDocument.copy.test.js:185:25)
+      at process.processImmediate (node:internal/timers:534:21)
+
+
+
+
+# cmd: npx mocha --ui tdd --exit --file out/test/shared/risk-store/RiskStore.test.js  (exit 1)
+Warning: Cannot find any files matching pattern "test"
+
+
+  RiskStore (#517 FX972)
+    ✔ T3 a torn register is refused, kept in place, and copied exactly once (377ms)
+(node:40236) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+    ✔ T4 wrong shape is refused; an empty or whitespace-only file is an empty register (384ms)
+    ✔ T5 a torn read that heals within the re-read window is not a refusal (62ms)
+    ✔ T6 a non-cooperating write during the mutation is a CONFLICT and wins
+    ✔ T7 nested and async mutations are refused at once and leave nothing behind
+    ✔ T8 no-op mutations write nothing; unknown fields survive; read() caches by file identity (39ms)
+    ✔ T10 orphan temps older than staleMs are swept; fresh ones are kept
+[2026-12-23T22:57:07.321Z] [WARN ] [CrossProcessLock] Left <TEMP>\risk-store-x1QZNK\.failsafe\risks\risks.json.lock in place: it may now belong to another process
+    ✔ T18 (iii) a lock directory replaced under the holder is LOCK_LOST and left alone
+[2026-12-23T22:57:08.838Z] [WARN ] [CrossProcessLock] Left <TEMP>\risk-store-p5BO1X\.failsafe\risks\risks.json.lock in place: it may now belong to another process
+    ✔ T18 (iv) a holder past its budget is LOCK_LOST and leaves the lock (1518ms)
+[2026-12-23T22:57:10.367Z] [WARN ] [CrossProcessLock] Left <TEMP>\risk-store-10Ti3B\.failsafe\risks\risks.json.lock in place: it may now belong to another process
+    ✔ T18 (iv) a holder past its budget is LOCK_LOST and leaves the lock (no risks.json) (1522ms)
+    T9 Windows rename failures
+      ✔ (a) EPERM five times, then success: the outer retry persists the write (359ms)
+      ✔ (b) EPERM always, at the default staleMs: WRITE_FAILED, bytes unchanged, no temp left (1668ms)
+      ✔ (c) an external write between outer attempts is a CONFLICT and survives (236ms)
+    T19 no predictable copy target
+      ✔ (a) planted hard links at the predictable names are never written (252ms)
+      1) (b) planted symlinks (dangling and live) are never followed
+      ✔ (c) a random draw that hits a planted name moves on to the next draw (195ms)
+      ✔ (d) a copy handle that is not the named file gets no bytes (187ms)
+    T20 a linked or non-regular register
+      ✔ a directory at risks.json is NOT_REGULAR_FILE and nothing is created
+      ✔ a symlinked risks.json is never read or copied
+    T21 lock errors
+      ✔ (a) a stale lock directory holding a file is LOCK_BLOCKED
+      ✔ (b) EPERM from mkdir and lstat on the lock path is contention (49ms)
+      ✔ (c) a fresh workspace: mutate creates the directories; read() creates nothing
+      ✔ (d) a link or a file at the lock path is LOCK_BLOCKED at once
+      (e) guarded lock removal
+        ✔ (i) one EPERM: the retry removes the lock and the next acquire is immediate (40ms)
+[2026-12-23T22:57:13.669Z] [WARN ] [LockOwner] Left <TEMP>\risk-store-En3uQI\.failsafe\risks\risks.json.lock in place: it may now belong to another process
+        ✔ (ii) the retry never removes a lock directory that is not this holder's (40ms)
+[2026-12-23T22:57:13.700Z] [WARN ] [LockOwner] Left <TEMP>\risk-store-7Sm5tf\.failsafe\risks\risks.json.lock in place: it may now belong to another process
+        ✔ (iii) the retry stops once the lock budget has run out
+    T23 a linked risks directory
+      ✔ .failsafe/risks linked outside the workspace is UNSAFE_PATH and nothing lands outside
+      ✔ .failsafe itself linked outside is UNSAFE_PATH
+      ✔ a link planted between two mutations is caught by the second
+      ✔ .failsafe linked to a directory with no risks/ creates nothing outside
+    review fixes (#517)
+      ✔ R1 any read error degrades read() to unreadable with the error code only (230ms)
+      ✔ R3 a read error during mutate is a typed refusal without the absolute path (242ms)
+      ✔ R3 a read error at the byte compare is WRITE_FAILED without the absolute path (232ms)
+      ✔ R4 file bytes never reach a refusal reason, a read reason or a log line (200ms)
+      ✔ R4 a hard-linked risks.json is refused before parsing and never copied
+
+
+  34 passing (8s)
+  1 failing
+
+  1) RiskStore (#517 FX972)
+       T19 no predictable copy target
+         (b) planted symlinks (dangling and live) are never followed:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at Context.<anonymous> (out\test\shared\risk-store\RiskStore.test.js:345:29)
+      at process.processImmediate (node:internal/timers:534:21)
+
+
+
