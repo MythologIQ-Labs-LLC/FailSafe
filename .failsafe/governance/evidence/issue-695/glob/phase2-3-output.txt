@@ -1,0 +1,596 @@
+# #695 glob lane: Phase 2 and Phase 3 outputs (2026-12-23), Windows 11 Pro, Node v24.19.0, npm 11.17.0, gh 2.101.0
+# Paths: <WT> = the worktree, <TEMP> = the session scratch directory, <HOME> = the user profile. Long outputs are cut to the lines that carry a result.
+# Spec-reporter marks are ASCII here: PASS/FAIL/INFO.
+
+## 1. Supply-chain due diligence for glob 15.0.7 (run 2026-12-23T20:32Z-20:35Z, before the LD2 command)
+
+$ npm view glob@15.0.7 (selected fields)
+{
+ "name": "glob",
+ "version": "15.0.7",
+ "publisher": "GitHub Actions",
+ "approver": "isaacs",
+ "trustedPublisher": "github",
+ "maintainers": [
+  "isaacs"
+ ],
+ "integrity": "sha512-djkF0WtMMPdjqFuckggCMKQ+xPHwiEbJ2K6hx9HkhRvE3DVdnBHXTfacKmsvpr5g26+vviJYDysrU8WeDwygmw==",
+ "shasum": "b09716fc965de652e6f8ad94051f9902a61297a8",
+ "provenance": {
+  "predicateType": "https://slsa.dev/provenance/v1"
+ },
+ "gitHead": "2ab1d0e26b1dd3580c2da491256c0f9d68b3c326",
+ "dependencies": {
+  "minimatch": "^11.0.15",
+  "path-scurry": "^4.1.2"
+ },
+ "engines": {
+  "node": "20 || >=22"
+ },
+ "installLifecycleScripts": [],
+ "prepare": "tshy && bash scripts/build.sh"
+}
+
+$ npm view glob time (15.0.5-15.0.9)
+  "15.0.5": "2026-12-14T16:33:49.299Z",
+  "15.0.6": "2026-12-17T17:34:28.911Z",
+  "15.0.7": "2026-12-17T17:46:31.444Z",
+  "15.0.8": "2026-12-17T23:23:28.621Z",
+  "15.0.9": "2026-12-19T05:39:19.897Z",
+
+## 2. Published tarball 15.0.7 against 15.0.6 (npm pack, each extracted into its own directory)
+
+$ sha256sum / sha512 of the packed tarballs
+82691c91528f28193ec66203b676272b66a1e2f63b4067eecb9f0f11e516da58   t7/glob-15.0.7.tgz
+3c65d54de70e517b874bf46c59d46b292a8b6ba525a4aa9b44eabd5adac46a48   t6/glob-15.0.6.tgz
+sha512(glob-15.0.7.tgz) base64 = djkF0WtMMPdjqFuckggCMKQ+xPHwiEbJ2K6hx9HkhRvE3DVdnBHXTfacKmsvpr5g26+vviJYDysrU8WeDwygmw== (equals dist.integrity)
+
+$ diff of file lists (72 files each)
+identical file lists (72 files)
+
+$ diff -rq 15.0.6 15.0.7
+Files package/dist/commonjs/index.min.js and package/dist/commonjs/index.min.js differ
+Files package/dist/commonjs/index.min.js.map and package/dist/commonjs/index.min.js.map differ
+Files package/dist/esm/index.min.js and package/dist/esm/index.min.js differ
+Files package/dist/esm/index.min.js.map and package/dist/esm/index.min.js.map differ
+Files package/package.json and package/package.json differ
+
+$ diff package.json
+5c5
+<   "version": "15.0.6",
+---
+>   "version": "15.0.7",
+83c83
+<     "minimatch": "^11.0.14",
+---
+>     "minimatch": "^11.0.15",
+
+$ source-map comparison (mapdiff.cjs: sourcesContent per source, esm and commonjs)
+== esm
+CHANGED ../../node_modules/@isaacs/nonrecursive-glob-match/src/index.ts 28771 -> 29595
+sources 17 17
+== commonjs
+CHANGED ../../node_modules/@isaacs/nonrecursive-glob-match/src/index.ts 28771 -> 29595
+sources 17 17
+
+$ diff of the one changed source, node_modules/@isaacs/nonrecursive-glob-match/src/index.ts (1.1.3 -> 1.1.4 as inlined)
+335a336,350
+> // The steps of the simulation in one test() call, and the most that
+> // it may take. Nested negations can make the number of distinct runs
+> // grow very fast, so without a limit, a short pattern could take
+> // minutes and GBs for one short string. Normal patterns take about 1
+> // step for each char and node.
+> let work = 0
+> let maxWork = 0
+> const WORK_PER_CHAR_NODE = 16
+> const MAX_WORK = 1 << 22
+> const tick = (n = 1) => {
+>   if ((work += n) > maxWork) {
+>     throw new RangeError('pattern is too complex to match')
+>   }
+> }
+> 
+337a353
+>   tick()
+381a398
+>     tick(state.threads.length + 1)
+411a429
+>     tick()
+497a516,518
+>   // runs can share a nested state, so the key can be much longer than
+>   // the steps that made the state
+>   tick(state.ids.length + 1)
+923a945,949
+>     work = 0
+>     maxWork = Math.min(
+>       WORK_PER_CHAR_NODE * (chars.length + 1) * this.#size,
+>       MAX_WORK,
+>     )
+
+$ token counts in index.min.js, 15.0.6 vs 15.0.7 (esm | commonjs)
+child_process: 0 0 | 0 0
+require(: 0 0 | 6 6
+import(: 0 0 | 0 0
+eval: 0 0 | 0 0
+new Function: 0 0 | 0 0
+fetch: 0 0 | 0 0
+http: 0 0 | 0 0
+process.env: 1 1 | 1 1
+Buffer.from: 0 0 | 0 0
+atob: 0 0 | 0 0
+
+$ gh api repos/isaacs/node-glob/git/ref/tags/v15.0.7 -> tag object -> commit
+tag v15.0.7 -> 2ab1d0e26b1dd3580c2da491256c0f9d68b3c326
+commit 2ab1d0e26b1dd3580c2da491256c0f9d68b3c326 message=15.0.7 signature_verified=true
+
+## 3. Install, registry signatures and provenance (scratch project, npm install glob@15.0.7 --ignore-scripts --before=2026-12-17T17:47:00Z)
+
+$ npm ls --all
+`-- glob@15.0.7
+  +-- minimatch@11.0.15
+  | +-- @isaacs/nonrecursive-glob-match@1.1.4
+  | `-- brace-expansion@5.1.6
+  |   `-- balanced-match@4.0.4
+  `-- path-scurry@4.1.2
+
+
+$ npm audit signatures
+audited 6 packages in 0s
+6 packages have verified registry signatures
+5 packages have verified attestations
+(use --json --include-attestations to view attestation details)
+
+$ SLSA provenance statements (npm audit signatures --json --include-attestations; DSSE payload decoded)
+invalid 0 missing 0
+glob@15.0.7 subject pkg:npm/glob@15.0.7 sha512 763905d16b4c30f7... source https://github.com/isaacs/node-glob .github/workflows/release.yml refs/tags/v15.0.7 commit 2ab1d0e26b1dd3580c2da491256c0f9d68b3c326
+minimatch@11.0.15 subject pkg:npm/minimatch@11.0.15 sha512 2ff5c01c276dd282... source https://github.com/isaacs/minimatch .github/workflows/release.yml refs/tags/v11.0.15 commit 3b3f989c497a3caef5739bf96b9f4baf677936cf
+@isaacs/nonrecursive-glob-match@1.1.4 subject pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.4 sha512 bb3029889ba61549... source https://github.com/isaacs/nonrecursive-glob-match .github/workflows/release.yml refs/tags/v1.1.4 commit c5d67a541b524f941a3c91a69dfdab025d3a8af8
+brace-expansion@5.1.6 subject pkg:npm/brace-expansion@5.1.6 sha512 e6510543e974c9cc... source https://github.com/juliangruber/brace-expansion .github/workflows/publish.yml refs/tags/v5.1.6 commit 40cafd25f50fadaeaa32350692b69fc2bebb521b
+path-scurry@4.1.2 subject pkg:npm/path-scurry@4.1.2 sha512 a2ae1ef6734476a6... source https://github.com/isaacs/path-scurry .github/workflows/release.yml refs/tags/v4.1.2 commit 8ee1e47cdbf347e515101bc90e737127d1459e16
+
+$ install lifecycle scripts in the closure
+glob@15.0.7: none publisher=GitHub Actions
+minimatch@11.0.15: none publisher=GitHub Actions
+@isaacs/nonrecursive-glob-match@1.1.4: none publisher=GitHub Actions
+brace-expansion@5.1.6: none publisher=GitHub Actions
+balanced-match@4.0.4: none publisher=juliangruber
+path-scurry@4.1.2: none publisher=GitHub Actions
+(installed tree: no package declares preinstall/install/postinstall)
+
+$ npm audit (scratch closure)
+found 0 vulnerabilities
+
+## 4. Fresh LD4 advisory queries (Q7; before the LD2 command), and the advisory closure
+
+# gh 2.101.0; queried 2026-12-23T20:34:01Z; selection rule: plan iteration 2 LD4
+# global DB: gh api -X GET advisories -f ecosystem=npm -f affects=<pkg> -f per_page=100 --paginate
+# repository: gh api repos/<owner>/<repo>/security-advisories?per_page=100
+
+## global affects=glob
+GHSA-c6wh-w8c3-cv3g	reviewed	medium	2026-12-04T21:47:55Z	>= 14.0.0, < 14.0.6 patched=14.0.6
+GHSA-qxr8-q827-836c	reviewed	medium	2026-12-01T01:39:39Z	>= 13.0.5, <= 14.0.5 patched=14.0.6
+GHSA-3g3m-2fjr-6pw4	reviewed	medium	2026-10-30T23:09:11Z	>= 14.0.0, <= 14.0.1 patched=14.0.2 | >= 9.0.0, < 13.0.7 patched=13.0.7
+GHSA-5j98-mcp5-4vw2	reviewed	high	2025-11-17T17:38:56Z	>= 11.0.0, < 11.1.0 patched=11.1.0 | >= 10.2.0, < 10.5.0 patched=10.5.0
+
+## global affects=minimatch
+GHSA-3924-r96c-gp9w	reviewed	low	2026-12-04T21:52:16Z	>= 11.0.6, <= 11.0.9 patched=11.0.10
+GHSA-c859-jr93-m5j4	reviewed	medium	2026-12-01T18:06:47Z	>= 7.4.0, <= 11.0.7 patched=11.0.8
+GHSA-hqmv-qgp3-jx75	reviewed	medium	2026-12-01T18:05:29Z	>= 11.0.3, <= 11.0.7 patched=11.0.8
+GHSA-cf2h-pxjq-68xw	reviewed	high	2026-12-01T18:00:15Z	>= 11.0.0, <= 11.0.6 patched=11.0.7
+GHSA-g3hv-75wg-m249	reviewed	medium	2026-10-30T23:09:55Z	>= 7.0.0, < 11.0.1 patched=11.0.1
+GHSA-7r86-cg39-jmmj	reviewed	high	2026-02-26T22:10:18Z	>= 10.0.0, < 10.2.3 patched=10.2.3 | >= 9.0.0, < 9.0.7 patched=9.0.7 | >= 8.0.0, < 8.0.6 patched=8.0.6 | >= 7.0.0, < 7.4.8 patched=7.4.8 | >= 6.0.0, < 6.2.2 patched=6.2.2 | >= 5.0.0, < 5.1.8 patched=5.1.8 | >= 4.0.0, < 4.2.5 patched=4.2.5 | < 3.1.3 patched=3.1.3
+GHSA-23c5-xmqv-rm74	reviewed	high	2026-02-26T22:07:15Z	>= 10.0.0, < 10.2.3 patched=10.2.3 | >= 9.0.0, < 9.0.7 patched=9.0.7 | >= 8.0.0, < 8.0.6 patched=8.0.6 | >= 7.0.0, < 7.4.8 patched=7.4.8 | >= 6.0.0, < 6.2.2 patched=6.2.2 | >= 5.0.0, < 5.1.8 patched=5.1.8 | >= 4.0.0, < 4.2.5 patched=4.2.5 | < 3.1.4 patched=3.1.4
+GHSA-3ppc-4f35-3m26	reviewed	high	2026-02-18T22:38:11Z	>= 10.0.0, < 10.2.1 patched=10.2.1 | >= 9.0.0, < 9.0.6 patched=9.0.6 | >= 8.0.0, < 8.0.5 patched=8.0.5 | >= 7.0.0, < 7.4.7 patched=7.4.7 | >= 6.0.0, < 6.2.1 patched=6.2.1 | >= 5.0.0, < 5.1.7 patched=5.1.7 | >= 4.0.0, < 4.2.4 patched=4.2.4 | < 3.1.3 patched=3.1.3
+GHSA-f8q6-p94x-37v3	reviewed	high	2022-10-18T12:00:32Z	< 3.0.5 patched=3.0.5
+GHSA-hxm2-r34f-qmc5	reviewed	high	2018-10-09T00:40:41Z	< 3.0.2 patched=3.0.2
+
+## global affects=@isaacs/nonrecursive-glob-match
+
+## global affects=brace-expansion
+GHSA-q2hr-2g5m-vwhr	reviewed	medium	2026-09-29T23:45:39Z	>= 4.0.0, < 5.0.12 patched=5.0.12 | >= 3.0.0, < 3.0.9 patched=3.0.9 | >= 2.0.0, < 2.1.7 patched=2.1.7 | < 1.1.21 patched=1.1.21
+GHSA-qhr7-859c-m2p7	reviewed	high	2026-09-29T23:45:17Z	>= 4.0.0, < 5.0.11 patched=5.0.11 | >= 3.0.0, < 3.0.8 patched=3.0.8 | >= 2.0.0, < 2.1.6 patched=2.1.6 | < 1.1.20 patched=1.1.20
+GHSA-6j4f-fj2g-mc7p	reviewed	high	2026-09-29T23:44:58Z	>= 4.0.0, < 5.0.10 patched=5.0.10 | >= 3.0.0, < 3.0.7 patched=3.0.7 | >= 2.0.0, < 2.1.5 patched=2.1.5 | < 1.1.19 patched=1.1.19
+GHSA-rgw5-rvv9-x895	reviewed	high	2026-08-03T16:35:32Z	< 1.1.18 patched=1.1.18 | >= 2.0.0, < 2.1.4 patched=2.1.4 | >= 3.0.0, < 3.0.6 patched=3.0.6 | >= 4.0.0, < 5.0.9 patched=5.0.9
+GHSA-mh99-v99m-4gvg	reviewed	high	2026-07-24T21:53:14Z	>= 4.0.0, < 5.0.8 patched=5.0.8 | >= 3.0.0, < 3.0.3 patched=3.0.3 | >= 2.0.0, < 2.1.3 patched=2.1.3 | < 1.1.17 patched=1.1.17
+GHSA-3jxr-9vmj-r5cp	reviewed	high	2026-07-20T20:51:09Z	>= 3.0.0, < 5.0.7 patched=5.0.7 | < 1.1.16 patched=1.1.16 | >= 2.0.0, < 2.1.2 patched=2.1.2
+GHSA-jxxr-4gwj-5jf2	reviewed	medium	2026-05-18T16:22:01Z	>= 5.0.0, < 5.0.6 patched=5.0.6
+GHSA-f886-m6hf-6m8v	reviewed	medium	2026-03-26T18:29:42Z	>= 4.0.0, < 5.0.5 patched=5.0.5 | >= 3.0.0, < 3.0.2 patched=3.0.2 | >= 2.0.0, < 2.0.3 patched=2.0.3 | < 1.1.13 patched=1.1.13
+GHSA-v6h2-p8h4-qcjw	reviewed	low	2025-06-09T21:30:51Z	>= 2.0.0, <= 2.0.1 patched=2.0.2 | >= 1.0.0, <= 1.1.11 patched=1.1.12 | = 3.0.0 patched=3.0.1 | = 4.0.0 patched=4.0.1
+GHSA-832h-xg76-4gv6	reviewed	high	2018-01-29T15:50:46Z	< 1.1.7 patched=1.1.7
+
+## global affects=balanced-match
+
+## global affects=path-scurry
+
+## global affects=lru-cache
+
+## global affects=minipass
+
+## repository isaacs/node-glob
+GHSA-ph72-6qx5-m2gq	published	low	2026-12-14T16:34:06Z	glob >= 10.4.0, <= 15.0.4 patched=15.0.5
+GHSA-c2rc-mfgr-7g6v	published	low	2026-12-08T18:26:09Z	glob >= 14.0.0, < 14.0.9 patched=14.0.9 | glob >= 15.0.0, < 15.0.3 patched=15.0.3
+GHSA-hp5p-9wvv-f553	published	low	2026-12-06T21:43:01Z	glob >= 14.0.6, < 14.0.8 patched=14.0.8 | glob >= 15.0.0, < 15.0.1 patched=15.0.1
+GHSA-c6wh-w8c3-cv3g	published	low	2026-11-30T04:08:30Z	glob <= 14.0.5 patched=14.0.6
+GHSA-qxr8-q827-836c	published	low	2026-11-12T12:04:05Z	glob >=13.0.5, <=14.0.5 patched=14.0.6
+GHSA-3g3m-2fjr-6pw4	published	medium	2026-10-27T22:08:53Z	glob >= 9.0.0, <= 14.0.1 patched=>=14.0.2
+GHSA-5j98-mcp5-4vw2	published	high	2025-11-17T17:03:46Z	glob >=10.2.0 <10.5.0 || 11.0.x patched=10.5.0, 11.1.0, 12.0.0
+
+## repository isaacs/minimatch
+GHSA-x3pc-7mcg-p4r2	published	medium	2026-12-17T17:27:26Z	minimatch >= 11.0.8, < 11.0.14 patched=11.0.14
+GHSA-49wm-jrhm-7jr8	published	low	2026-12-08T18:11:53Z	minimatch >= 11.0.3, <= 11.0.11 patched=11.0.12
+GHSA-2mvf-44v5-7m6v	published	low	2026-12-07T18:05:52Z	minimatch >= 11.0.6, <= 11.0.10 patched=11.0.11
+GHSA-3924-r96c-gp9w	published	low	2026-11-30T19:39:25Z	minimatch >= 11.0.6, <= 11.0.9 patched=11.0.10
+GHSA-cf2h-pxjq-68xw	published	medium	2026-11-10T23:05:21Z	minimatch >= 11.0.0, <= 11.0.6 patched=11.0.7
+GHSA-c859-jr93-m5j4	published	medium	2026-11-11T09:51:30Z	minimatch >= 7.4.0, <= 11.0.7 patched=11.0.8
+GHSA-hqmv-qgp3-jx75	published	medium	2026-11-11T09:50:24Z	minimatch >= 11.0.3, <= 11.0.7 patched=11.0.8
+GHSA-g3hv-75wg-m249	published	medium	2026-10-27T22:23:27Z	 10.2.6 patched=11.0.1
+GHSA-23c5-xmqv-rm74	published	high	2026-02-25T00:18:57Z	minimatch >=10.0.0, < 10.2.3 patched=10.2.3 | minimatch >=9.0.0, <9.0.7 patched=9.0.7 | minimatch >=8.0.0, <8.0.6 patched=8.0.6 | minimatch >=7.0.0, <7.4.8 patched=7.4.8 | minimatch >=6.0.0, <6.2.2 patched=6.2.2 | minimatch >=5.0.0, <5.1.8 patched=5.1.8 | minimatch >=4.0.0, <4.2.5 patched=4.2.5 | minimatch >=0.0.0, <=3.1.3 patched=3.1.4
+GHSA-7r86-cg39-jmmj	published	high	2026-02-25T00:19:00Z	minimatch >=10.0.0, < 10.2.3 patched=10.2.3 | minimatch >=9.0.0, <9.0.7 patched=9.0.7 | minimatch >=8.0.0, <8.0.6 patched=8.0.6 | minimatch >=7.0.0, <7.4.8 patched=7.4.8 | minimatch >=6.0.0, <6.2.2 patched=6.2.2 | minimatch >=5.0.0, <5.1.8 patched=5.1.8 | minimatch >=4.0.0, <4.2.5 patched=4.2.5 | minimatch >=0.0.0, <3.1.3 patched=3.1.3
+GHSA-3ppc-4f35-3m26	published	high	2026-02-17T04:32:34Z	minimatch 10 <10.2.1 || 3 <3.1.3 || 4 <4.2.4 || 5 <5.1.7 || 6 <6.2.1 || 7 <7.4.7 || 8 <8.0.5 || 9 <9.0.6 patched=10.2.1 || 3.1.3 || 4.2.4 || 5.1.7 || 6.2.1 || 7.4.7 || 8.0.5 || 9.0.6
+
+## repository isaacs/nonrecursive-glob-match
+GHSA-5r2g-5pfx-4x5m	published	medium	2026-12-17T17:46:38Z	@isaacs/nonrecursive-glob-match < 1.1.4 patched=1.1.4
+
+## repository juliangruber/brace-expansion
+GHSA-6jwq-xf8q-xcwh	published	high	2026-11-11T12:33:35Z	brace-expansion < 1.1.22, >= 2.0.0 < 2.1.8, >= 3.0.0 < 3.0.10, >= 4.0.0 < 5.0.13 patched=5.0.13, 3.0.10, 2.1.8, 1.1.22
+GHSA-q2hr-2g5m-vwhr	published	medium	2026-09-14T21:58:37Z	brace-expansion < 1.1.21, >= 2.0.0 < 2.1.7, >= 3.0.0 < 3.0.9, >= 4.0.0 < 5.0.12 patched=5.0.12, 3.0.9, 2.1.7, 1.1.21
+GHSA-qhr7-859c-m2p7	published	high	2026-09-14T21:50:30Z	brace-expansion < 1.1.20, >= 2.0.0 < 2.1.6, >= 3.0.0 < 3.0.8, >= 4.0.0 < 5.0.11 patched=5.0.11, 3.0.8, 2.1.6, 1.1.20
+GHSA-6j4f-fj2g-mc7p	published	high	2026-09-14T21:40:51Z	brace-expansion < 1.1.19, >= 2.0.0 < 2.1.5, >= 3.0.0 < 3.0.7, >= 4.0.0 < 5.0.10 patched=5.0.10, 3.0.7, 2.1.5, 1.1.19
+GHSA-rgw5-rvv9-x895	published	high	2026-07-30T10:17:39Z	brace-expansion < 1.1.18, >= 2.0.0 < 2.1.4, >= 3.0.0 < 3.0.6, >= 4.0.0 < 5.0.9 patched=5.0.9, 3.0.6, 2.1.4, 1.1.18
+GHSA-mh99-v99m-4gvg	published	high	2026-07-23T11:39:59Z	brace-expansion <1.1.17, >= 2.0.0 < 2.1.3, >= 3.0.0 < 3.0.3, 4.0.0 - 5.0.7 patched=5.0.8, 3.0.3, 2.1.3, 1.1.17
+GHSA-3jxr-9vmj-r5cp	published	medium	2026-06-29T03:47:21Z	brace-expansion >= 3.0.0, < 5.0.7, >= 2.0.0, < 2.1.2, < 1.1.16 patched=5.0.7, 1.1.16, 2.1.2
+GHSA-jxxr-4gwj-5jf2	published	medium	2026-05-12T05:36:36Z	brace-expansion >=5.0.0 <5.0.6 patched=5.0.6
+GHSA-f886-m6hf-6m8v	published	medium	2026-03-24T17:59:34Z	brace-expansion >=5.0.0 <5.0.5, >=3.0.0 < 3.0.2, >=2.0.0 <2.0.3, >=0.0.0 <1.1.13 patched=5.0.5, 3.0.2, 2.0.3, 1.1.13
+
+## repository juliangruber/balanced-match
+
+## repository isaacs/path-scurry
+GHSA-86h8-372j-hxmj	published	low	2026-11-29T04:18:41Z	path-scurry <= 3.0.1 patched=3.0.2
+
+## repository isaacs/node-lru-cache
+
+## repository isaacs/minipass
+
+$ diff against advisories-iter2-output.txt lines 4-89 (record bodies)
+identical (only a trailing blank line differs)
+
+$ gh api graphql securityVulnerabilities(ecosystem: NPM, package: <pkg>)
+glob total=6 GHSA-c6wh-w8c3-cv3g[>= 14.0.0, < 14.0.6] GHSA-qxr8-q827-836c[>= 13.0.5, <= 14.0.5] GHSA-3g3m-2fjr-6pw4[>= 9.0.0, < 13.0.7] GHSA-3g3m-2fjr-6pw4[>= 14.0.0, <= 14.0.1] GHSA-5j98-mcp5-4vw2[>= 10.2.0, < 10.5.0] GHSA-5j98-mcp5-4vw2[>= 11.0.0, < 11.1.0]
+minimatch total=31 GHSA-3924-r96c-gp9w[>= 11.0.6, <= 11.0.9] GHSA-c859-jr93-m5j4[>= 7.4.0, <= 11.0.7] GHSA-hqmv-qgp3-jx75[>= 11.0.3, <= 11.0.7] GHSA-cf2h-pxjq-68xw[>= 11.0.0, <= 11.0.6] GHSA-g3hv-75wg-m249[>= 7.0.0, < 11.0.1] GHSA-7r86-cg39-jmmj[< 3.1.3] GHSA-7r86-cg39-jmmj[>= 4.0.0, < 4.2.5] GHSA-7r86-cg39-jmmj[>= 5.0.0, < 5.1.8] GHSA-7r86-cg39-jmmj[>= 6.0.0, < 6.2.2] GHSA-7r86-cg39-jmmj[>= 7.0.0, < 7.4.8] GHSA-7r86-cg39-jmmj[>= 8.0.0, < 8.0.6] GHSA-7r86-cg39-jmmj[>= 9.0.0, < 9.0.7] GHSA-7r86-cg39-jmmj[>= 10.0.0, < 10.2.3] GHSA-23c5-xmqv-rm74[< 3.1.4] GHSA-23c5-xmqv-rm74[>= 4.0.0, < 4.2.5] GHSA-23c5-xmqv-rm74[>= 5.0.0, < 5.1.8] GHSA-23c5-xmqv-rm74[>= 6.0.0, < 6.2.2] GHSA-23c5-xmqv-rm74[>= 7.0.0, < 7.4.8] GHSA-23c5-xmqv-rm74[>= 8.0.0, < 8.0.6] GHSA-23c5-xmqv-rm74[>= 9.0.0, < 9.0.7] GHSA-23c5-xmqv-rm74[>= 10.0.0, < 10.2.3] GHSA-3ppc-4f35-3m26[< 3.1.3] GHSA-3ppc-4f35-3m26[>= 4.0.0, < 4.2.4] GHSA-3ppc-4f35-3m26[>= 5.0.0, < 5.1.7] GHSA-3ppc-4f35-3m26[>= 6.0.0, < 6.2.1] GHSA-3ppc-4f35-3m26[>= 7.0.0, < 7.4.7] GHSA-3ppc-4f35-3m26[>= 8.0.0, < 8.0.5] GHSA-3ppc-4f35-3m26[>= 9.0.0, < 9.0.6] GHSA-3ppc-4f35-3m26[>= 10.0.0, < 10.2.1] GHSA-f8q6-p94x-37v3[< 3.0.5] GHSA-hxm2-r34f-qmc5[< 3.0.2]
+@isaacs/nonrecursive-glob-match total=0 
+brace-expansion total=33 GHSA-q2hr-2g5m-vwhr[< 1.1.21] GHSA-q2hr-2g5m-vwhr[>= 2.0.0, < 2.1.7] GHSA-q2hr-2g5m-vwhr[>= 3.0.0, < 3.0.9] GHSA-q2hr-2g5m-vwhr[>= 4.0.0, < 5.0.12] GHSA-qhr7-859c-m2p7[< 1.1.20] GHSA-qhr7-859c-m2p7[>= 2.0.0, < 2.1.6] GHSA-qhr7-859c-m2p7[>= 3.0.0, < 3.0.8] GHSA-qhr7-859c-m2p7[>= 4.0.0, < 5.0.11] GHSA-6j4f-fj2g-mc7p[< 1.1.19] GHSA-6j4f-fj2g-mc7p[>= 2.0.0, < 2.1.5] GHSA-6j4f-fj2g-mc7p[>= 3.0.0, < 3.0.7] GHSA-6j4f-fj2g-mc7p[>= 4.0.0, < 5.0.10] GHSA-rgw5-rvv9-x895[>= 4.0.0, < 5.0.9] GHSA-rgw5-rvv9-x895[>= 3.0.0, < 3.0.6] GHSA-rgw5-rvv9-x895[>= 2.0.0, < 2.1.4] GHSA-rgw5-rvv9-x895[< 1.1.18] GHSA-mh99-v99m-4gvg[< 1.1.17] GHSA-mh99-v99m-4gvg[>= 2.0.0, < 2.1.3] GHSA-mh99-v99m-4gvg[>= 3.0.0, < 3.0.3] GHSA-mh99-v99m-4gvg[>= 4.0.0, < 5.0.8] GHSA-3jxr-9vmj-r5cp[>= 2.0.0, < 2.1.2] GHSA-3jxr-9vmj-r5cp[< 1.1.16] GHSA-3jxr-9vmj-r5cp[>= 3.0.0, < 5.0.7] GHSA-jxxr-4gwj-5jf2[>= 5.0.0, < 5.0.6] GHSA-f886-m6hf-6m8v[< 1.1.13] GHSA-f886-m6hf-6m8v[>= 2.0.0, < 2.0.3] GHSA-f886-m6hf-6m8v[>= 3.0.0, < 3.0.2] GHSA-f886-m6hf-6m8v[>= 4.0.0, < 5.0.5] GHSA-v6h2-p8h4-qcjw[= 4.0.0] GHSA-v6h2-p8h4-qcjw[= 3.0.0] GHSA-v6h2-p8h4-qcjw[>= 1.0.0, <= 1.1.11] GHSA-v6h2-p8h4-qcjw[>= 2.0.0, <= 2.0.1] GHSA-832h-xg76-4gv6[< 1.1.7]
+balanced-match total=0 
+path-scurry total=0 
+
+$ npm audit --package-lock-only --omit=dev on the merged lock (before LD2; equal to main 63bbd5cf/0debfad1)
+1 low severity vulnerability: hono <4.13.26 (GHSA-fchq-xxfc-3c5m). No glob, minimatch, path-scurry or brace-expansion record.
+
+## 5. Starting state on the merged tree 71690759 (before Phase 2): npm ci, compile, bundle rc 0
+
+main.js 772e3209343ce1115f78c6f5ca6086d241c81305250a6c5929fde3de56c2f7db; acp-proxy.js af22740bfb757f264d1e1b41b68cd8d28429c8250adf70ae79f91a6aa45f7e30
+installed glob 14.0.6, dist/esm/index.min.js a5989630a475688aeb4aa6c015e953f6694215ef5d403760ed931f0a24a00ee4 (packed 14.0.6; census: inlines minimatch 11.0.5)
+bundle markers matching glob/minimatch/path-scurry/brace/balanced/@isaacs: 90729:// node_modules/glob/dist/esm/index.min.js (only)
+
+$ node --test globInlinedMatcher.test.cjs globBundle.test.cjs (merged tree, red)
+  PASS B1 main.js inlines exactly one glob module, the installed import entry (21.766ms)
+  PASS B2 main.js bundles no separate copy of a package glob inlines, at any depth (18.5269ms)
+  PASS B3 acp-proxy.js bundles no glob (3.5635ms)
+  FAIL B4 the inlined glob file is the census-verified esm build of the installed version (15.7805ms)
+FAIL #695 glob: shipped bundle (B1-B4) (60.7561ms)
+  FAIL G1 package.json declares glob as a caret range with a floor >= 15.0.7 (1.637ms)
+  FAIL G2 the locked glob has a VERIFIED_GLOB row and no nested glob lock entry (2.6387ms)
+  FAIL G3 the installed glob equals the locked version and its row's esm and commonjs sha256 (3.1021ms)
+FAIL #695 glob: declared, locked and installed glob (G1-G3) (8.3412ms)
+  FAIL G4 the packages inlined by the installed esm and commonjs builds equal the row's set (2.4451ms)
+  FAIL G5a the locked minimatch is >= 11.0.15 (1.9332ms)
+  FAIL G5b no production lock entry of a queried package is inside an advisory (4.2306ms)
+FAIL #695 glob: inlined set and locked advisories (G4-G5) (8.8069ms)
+  PASS G6a every verified glob and every census version is outside every advisory (0.7383ms)
+  PASS G6b glob and every inlined package of every row were queried (0.1752ms)
+  PASS G6c known vulnerable versions map to exactly their advisories (0.6142ms)
+PASS #695 glob: VERIFIED_GLOB and ADVISORIES data guard (G6) (1.8151ms)
+INFO tests 13
+INFO pass 6
+INFO fail 7
+INFO skipped 0
+FAIL failing tests:
+FAIL B4 the inlined glob file is the census-verified esm build of the installed version (15.7805ms)
+  AssertionError [ERR_ASSERTION]: installed glob 14.0.6 (node_modules/glob/dist/esm/index.min.js sha256 a5989630a475688aeb4aa6c015e953f6694215ef5d403760ed931f0a24a00ee4) has no VERIFIED_GLOB row
+FAIL G1 package.json declares glob as a caret range with a floor >= 15.0.7 (1.637ms)
+  AssertionError [ERR_ASSERTION]: glob floor 14.0.6 is below 15.0.7
+FAIL G2 the locked glob has a VERIFIED_GLOB row and no nested glob lock entry (2.6387ms)
+  AssertionError [ERR_ASSERTION]: locked glob 14.0.6 has no VERIFIED_GLOB row
+FAIL G3 the installed glob equals the locked version and its row's esm and commonjs sha256 (3.1021ms)
+  AssertionError [ERR_ASSERTION]: installed glob 14.0.6 (esm a5989630a475688aeb4aa6c015e953f6694215ef5d403760ed931f0a24a00ee4, commonjs af628972a0c7868f99d08fe9ca05ebe84680044b2d92baea7e9c6c174d7d2640) has no VERIFIED_GLOB row
+FAIL G4 the packages inlined by the installed esm and commonjs builds equal the row's set (2.4451ms)
+  AssertionError [ERR_ASSERTION]: installed glob 14.0.6 has no VERIFIED_GLOB row; esm inlines @isaacs/nonrecursive-glob-match, balanced-match, brace-expansion, lru-cache, minimatch, minipass, path-scurry
+FAIL G5a the locked minimatch is >= 11.0.15 (1.9332ms)
+  AssertionError [ERR_ASSERTION]: locked minimatch 11.0.10 is below 11.0.15
+FAIL G5b no production lock entry of a queried package is inside an advisory (4.2306ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+
+## 6. Phase 2: the LD2 command, once (2026-12-23T20:37:33Z, npm 11.17.0), commit 8a235a70
+
+$ (FailSafe/extension) npm install glob@15.0.7 --package-lock-only --ignore-scripts --before=2026-12-17T17:47:00Z
+rc 0
+
+$ git diff 71690759 8a235a70 -- FailSafe/extension/package.json
+@@ -881,7 +881,7 @@
+     "d3": "^7.8.5",
+     "express": "^5.2.1",
+     "express-rate-limit": "^8.2.1",
+-    "glob": "^14.0.6",
++    "glob": "^15.0.7",
+     "js-yaml": "^4.3.2",
+     "proper-lockfile": "^4.1.2",
+     "ws": "^8.21.0",
+
+$ git diff --stat 71690759 8a235a70
+ FailSafe/extension/package-lock.json | 57 ++++++++++++++----------------------
+ FailSafe/extension/package.json      |  2 +-
+ 2 files changed, 23 insertions(+), 36 deletions(-)
+
+$ node tools/lockdiff.cjs <63bbd5cf lock> FailSafe/extension/package-lock.json
+~  6.0.13 -> 6.0.13 {"@agentclientprotocol/sdk":"^0.24.0","@modelcontextprotocol/sdk":"^1.32.0","chokidar":"^4.0.3","d3":"^7.8.5","express":"^5.2.1","express-rate-limit":"^8.2.1","glob":"^15.0.7","js-yaml":"^4.3.2","proper-lockfile":"^4.1.2","ws":"^8.21.0","zod":"^4.6.7"}
+~ node_modules/@isaacs/nonrecursive-glob-match 1.1.0 -> 1.1.4 {}
+~ node_modules/glob 14.0.6 -> 15.0.7 {"minimatch":"^11.0.15","path-scurry":"^4.1.2"}
+~ node_modules/minimatch 11.0.10 -> 11.0.15 {"@isaacs/nonrecursive-glob-match":"^1.1.4","brace-expansion":"^5.0.12"}
+~ node_modules/minimatch/node_modules/brace-expansion 5.0.12 -> 5.1.6 {"balanced-match":"^4.0.2"}
+~ node_modules/minipass 7.1.3 -> 7.1.3 dev {}
+~ node_modules/path-scurry 3.0.0 -> 4.1.2 {}
+- node_modules/path-scurry/node_modules/lru-cache 11.5.3
+8 entries differ
+
+$ git diff 63bbd5cf 0debfad1 -- FailSafe/extension/package-lock.json | wc -c
+0
+
+$ idempotence: npm install --package-lock-only --ignore-scripts on copies of the two committed files
+npm 11.17.0: rc 0, lock byte-identical
+npm 10.9.11 (npx -y npm@10.9): rc 0, lock and package.json byte-identical
+
+$ lock integrity of the admitted entries equals the due-diligence install (section 3)
+node_modules/glob 15.0.7 sha512-djkF0WtMMPdjqFuckggCMKQ+xPHwiEbJ2K6hx9HkhRvE3DVdnBHXTfacKmsvpr5g26+vviJYDysrU8WeDwygmw==
+node_modules/minimatch 11.0.15 sha512-L/XAHCdt0oIB4bHqDAg6NpWGNYJ31chVkNcTWl22hmYikJGieeRpGIYQzQ4a59mI+T7++Zyb325wA3dhB4mhAQ==
+node_modules/@isaacs/nonrecursive-glob-match 1.1.4 sha512-uzApiJumFUl2ealpVFR+2rT69BuL0SXGLJk6IXVuLhMeBJL6ueUD21fMFnXnU5BqUlkWy4zVfQsxlIzTidyNEg==
+node_modules/minimatch/node_modules/brace-expansion 5.1.6 sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==
+node_modules/path-scurry 4.1.2 sha512-oq4e9nNEdqaaFQVKfx2agcXj8kQbUq0R3dHXYuI5vOUfDKgCamsNKqvpeEaCTJa2MkYSvsfH9s2RH0CSIzoBug==
+
+## 7. Head 8a235a70: npm ci, compile, bundle rc 0; G1-G6 and B1-B4
+
+8bfd35139eb0def7e8b91faefce8de704d7cb440512da745830f9052268d7c42   dist/extension/main.js
+af22740bfb757f264d1e1b41b68cd8d28429c8250adf70ae79f91a6aa45f7e30   dist/acp-proxy.js
+e3493811b65b96a31dc2157523b1252beca477f5b4388d25cc54639cce29b3a8   node_modules/glob/dist/esm/index.min.js
+2a860ac14b89f9646edae7dedb0b73f1a171ca485cb09c12534491017c486305   node_modules/glob/dist/commonjs/index.min.js
+installed glob 15.0.7, installed node_modules/minimatch 11.0.15 (lock entry; never bundled)
+$ bundle markers in main.js for glob and the packages it inlines
+90729:// node_modules/glob/dist/esm/index.min.js
+
+$ node --test src/test/scripts/globInlinedMatcher.test.cjs src/test/scripts/globBundle.test.cjs
+  PASS B1 main.js inlines exactly one glob module, the installed import entry (22.0756ms)
+  PASS B2 main.js bundles no separate copy of a package glob inlines, at any depth (18.2847ms)
+  PASS B3 acp-proxy.js bundles no glob (3.9803ms)
+  PASS B4 the inlined glob file is the census-verified esm build of the installed version (14.486ms)
+PASS #695 glob: shipped bundle (B1-B4) (59.9219ms)
+  PASS G1 package.json declares glob as a caret range with a floor >= 15.0.7 (1.2488ms)
+  PASS G2 the locked glob has a VERIFIED_GLOB row and no nested glob lock entry (5.4681ms)
+  PASS G3 the installed glob equals the locked version and its row's esm and commonjs sha256 (2.8809ms)
+PASS #695 glob: declared, locked and installed glob (G1-G3) (10.5208ms)
+  PASS G4 the packages inlined by the installed esm and commonjs builds equal the row's set (4.6548ms)
+  PASS G5a the locked minimatch is >= 11.0.15 (1.8567ms)
+  PASS G5b no production lock entry of a queried package is inside an advisory (2.3857ms)
+PASS #695 glob: inlined set and locked advisories (G4-G5) (9.1244ms)
+  PASS G6a every verified glob and every census version is outside every advisory (0.5927ms)
+  PASS G6b glob and every inlined package of every row were queried (0.158ms)
+  PASS G6c known vulnerable versions map to exactly their advisories (0.668ms)
+PASS #695 glob: VERIFIED_GLOB and ADVISORIES data guard (G6) (1.6432ms)
+INFO tests 13
+INFO pass 13
+INFO fail 0
+INFO skipped 0
+
+## 8. Phase 3 verification on head 8a235a70
+
+$ node tools/inline-census.cjs <TEMP>/census (70 freshly packed tarballs: every minimatch 11.x, brace-expansion 5.x, path-scurry 3.x-4.x, balanced-match 4.x, @isaacs/nonrecursive-glob-match release, glob 14.0.6 and 15.0.7; each extracted into its own directory; sha256 list below)
+glob-14.0.6 esm:
+  balanced-match: 1 file(s) EQUAL to ["4.0.2","4.0.3","4.0.4"]
+  brace-expansion: 1 file(s) EQUAL to ["5.0.12"]
+  @isaacs/nonrecursive-glob-match: 3 file(s) EQUAL to ["1.1.0"]
+  minimatch: 4 file(s) EQUAL to ["11.0.5"]
+  lru-cache: 3 file(s) EQUAL to []
+  path-scurry: 1 file(s) EQUAL to ["3.0.0"]
+  minipass: 1 file(s) EQUAL to []
+glob-14.0.6 commonjs:
+  balanced-match: 1 file(s) EQUAL to ["4.0.2","4.0.3","4.0.4"]
+  brace-expansion: 1 file(s) EQUAL to ["5.0.12"]
+  @isaacs/nonrecursive-glob-match: 3 file(s) EQUAL to ["1.1.0"]
+  minimatch: 4 file(s) EQUAL to ["11.0.5"]
+  lru-cache: 3 file(s) EQUAL to []
+  minipass: 1 file(s) EQUAL to []
+  path-scurry: 1 file(s) EQUAL to ["3.0.0"]
+glob-15.0.7 esm:
+  balanced-match: 1 file(s) EQUAL to ["4.0.2","4.0.3","4.0.4"]
+  brace-expansion: 1 file(s) EQUAL to ["5.1.2"]
+  @isaacs/nonrecursive-glob-match: 3 file(s) EQUAL to ["1.1.4"]
+  minimatch: 4 file(s) EQUAL to ["11.0.14","11.0.15","11.0.16"]
+  path-scurry: 1 file(s) EQUAL to ["4.1.2"]
+glob-15.0.7 commonjs:
+  balanced-match: 1 file(s) EQUAL to ["4.0.2","4.0.3","4.0.4"]
+  brace-expansion: 1 file(s) EQUAL to ["5.1.2"]
+  @isaacs/nonrecursive-glob-match: 3 file(s) EQUAL to ["1.1.4"]
+  minimatch: 4 file(s) EQUAL to ["11.0.14","11.0.15","11.0.16"]
+  path-scurry: 1 file(s) EQUAL to ["4.1.2"]
+
+packed glob 15.0.7 dist/esm/index.min.js e3493811b65b96a31dc2157523b1252beca477f5b4388d25cc54639cce29b3a8, dist/commonjs/index.min.js 2a860ac14b89f9646edae7dedb0b73f1a171ca485cb09c12534491017c486305 (equal to the installed files and to VERIFIED_GLOB)
+
+$ node tools/section-diff.cjs <base>/dist/extension/main.js FailSafe/extension/dist/extension/main.js --normalize
+(base = the merged tree 71690759 built with the same commands before the LD2 command; its FailSafe/ equals main 0debfad1 except the three new test files, which are not bundled)
+base sections 1174, head sections 1174, differing 2
+  node_modules/glob/dist/esm/index.min.js#1 base=132164 head=108430
+  src/sentinel/engines/ArchitectureEngine.ts#2 base=5353 head=5353
+acp-proxy.js: byte-identical to the base build (af22740b)
+
+$ node tools/glob-parity.cjs <glob-14.0.6>/dist/commonjs/index.min.js <glob-15.0.7>/dist/commonjs/index.min.js <WT>/FailSafe/extension
+globSync **/*.{ts,js,py,rs,go,java,cpp,cs} ["**/node_modules/**","**/dist/**","**/.git/**"] maxDepth=3: A=724 B=724 EQUAL 68898dc83dcc480d 68898dc83dcc480d
+globSync **/{package.json,Cargo.toml,go.mod,requirements.txt,pom.xml} ["**/node_modules/**","**/.agent/**"] maxDepth=-: A=1 B=1 EQUAL 7ae45ad102eab3b6 7ae45ad102eab3b6
+globSync **/*.{ts,js,py,rs,go} ["**/node_modules/**","**/dist/**","**/*.min.js"] maxDepth=-: A=4456 B=4456 EQUAL 8e31bf186250b323 8e31bf186250b323
+globSync **/package.json "**/node_modules/**" maxDepth=-: A=1 B=1 EQUAL 7ae45ad102eab3b6 7ae45ad102eab3b6
+glob **/*.test.js: A=653 B=653 EQUAL
+PARITY
+
+$ npm audit --omit=dev (head)
+1 low severity vulnerability: hono <4.13.26 (GHSA-fchq-xxfc-3c5m), unchanged from main; no glob, minimatch, path-scurry or brace-expansion record
+
+$ npm audit --package-lock-only --json, head lock vs pre-LD2 lock (record by record: name, GHSA, range, nodes)
+main {"info":0,"low":1,"moderate":12,"high":11,"critical":0,"total":24}
+head {"info":0,"low":1,"moderate":12,"high":11,"critical":0,"total":24}
+records added: 0; records removed: 0. glob/minimatch records on the head are on dev-only nested copies only:
+glob GHSA-3g3m-2fjr-6pw4, GHSA-qxr8-q827-836c: node_modules/@vscode/test-cli/node_modules/glob, node_modules/@vscode/vsce/node_modules/glob, node_modules/mocha/node_modules/glob
+minimatch GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4: node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch, node_modules/@vscode/test-cli/node_modules/minimatch, node_modules/@vscode/vsce/node_modules/minimatch, node_modules/mocha/node_modules/minimatch
+
+$ node node_modules/mocha/bin/mocha.js --ui tdd out/test/sentinel/ArchitectureEngine.test.js (FX344, Q8)
+  11 passing (87ms)
+
+$ npm run package (host VSIX; vscode:prepublish rebuilds compile + bundle + voice pack)
+rc 0; mythologiq-failsafe-win32-x64-6.0.13.vsix (196 files, 7.51 MB) sha256 9c7f5c72f3415ff1cb9be610d88866a6b45780c9c1a94cf9e0c15ea006f49301 (local, gitignored, not published)
+dist/extension/main.js after packaging: 8bfd35139eb0def7e8b91faefce8de704d7cb440512da745830f9052268d7c42 (unchanged)
+VSIX extension/dist/extension/main.js: 8bfd35139eb0def7e8b91faefce8de704d7cb440512da745830f9052268d7c42 (equal to the bundle the tests checked); VSIX extension/package.json line 884 "glob": "^15.0.7"
+$ node scripts/validate-vsix.cjs <vsix>
+[PASS] Source release metadata validated: v6.0.13 (2026-11-13)
+[PASS] Native SQLite binary matches target win32-x64
+[PASS] Packaged hygiene: no .failsafe/, *.findings.json, or build-intermediate entries
+[PASS] VSIX validated: <WT>\FailSafe\extension\mythologiq-failsafe-win32-x64-6.0.13.vsix
+
+census tarball sha256:
+9331d58c8dc47863d40cb4c84e635f09c44077014f17e25270c508889b434695   balanced-match-4.0.2.tgz
+6bda8d20de69ef87bae13b73839c9feabaecd56e595cda8e9d9624313f8ea939   balanced-match-4.0.3.tgz
+9025508d9125eee531bbc49ce3ae560183975ad595f058c378bd56af4152fb16   balanced-match-4.0.4.tgz
+027359ccd55a690d3ea26c58ac8d41e70d6d9bfa3b4434099a5a9bc059e0cb42   brace-expansion-5.0.10.tgz
+67bb5a1b4d4a8ff497d845a0b891ffe6b7233aea2202641315cec88d0fff15eb   brace-expansion-5.0.11.tgz
+ef8448ec78f20b692f04fa6d01f39b5ab34c66404bea3429f5a39c6c9e0be8b4   brace-expansion-5.0.12.tgz
+015c8761629e59fc31f3a6e472a940f6d759fc8227e67882c399dfb9a703ae6e   brace-expansion-5.0.13.tgz
+3bb99ab8f78f432f3d83f82112683859d0f84c1f1a83f32bef8535d1663ecb4d   brace-expansion-5.0.2.tgz
+9a68b6c86ac8ed8868bd4ae4284b3918c44d6866a65dd9877190cad813268f4f   brace-expansion-5.0.3.tgz
+b600ebf035952912c2a2f342a15e44764b111251c83598d970ccf3b28e427725   brace-expansion-5.0.4.tgz
+e919c0ac902f05c2b3bbd31fd71af6c8ddfd74fadc85321231184d39ca990f31   brace-expansion-5.0.5.tgz
+fca5c7f55b6c26ad332b915fa9f77e69df50d711ca22d9033d13a58fb0480600   brace-expansion-5.0.6.tgz
+e6f29666db5a9503146d8fd93a2a492a64694bc819ce158b18c584610f240fba   brace-expansion-5.0.7.tgz
+a03b06e66d862d0278b1ff45b66427f245f99c665800dc9bd790c0c13d2247fe   brace-expansion-5.0.8.tgz
+5d06001fddd25cbee90c96db4dc5b7b57711b984c3141e28d10f143deb52dbaf   brace-expansion-5.0.9.tgz
+2d1000870fffb3c831b0fbf353a4da3d46f1648619e8ab412b966a85432bb749   brace-expansion-5.1.0.tgz
+a775ce62b932e08897d20bee20065603ce91ebbf8dc7c63c2d70f5462d7aa8b4   brace-expansion-5.1.1.tgz
+ff92146deceaa4210d1a01f5a50438b99c218fb01eaf66950d81b237d75390b4   brace-expansion-5.1.2.tgz
+0cbbdf0c59b7ae59b427ca4c7b5de02b2876606f2511207cddc91976b20427c7   brace-expansion-5.1.3.tgz
+6f6cf999c98328b9da171ea8606e11b48bf59e0d46e8a3a86084fa4dfdf25e61   brace-expansion-5.1.4.tgz
+98db3775bae5c97e06e2cbfd62495fcfa207ae56b57f67980e2227132ab8efb9   brace-expansion-5.1.5.tgz
+b48af9ac230f8fc465a12e6d71dc825fad1816d006e8bddbb324d96b80ec85d5   brace-expansion-5.1.6.tgz
+25783530017d408140b709492053f419379b272ecd6ec36b09e23b65bc2e7467   glob-14.0.6.tgz
+82691c91528f28193ec66203b676272b66a1e2f63b4067eecb9f0f11e516da58   glob-15.0.7.tgz
+50d1dea900e91cb1478f2baf91fb77e04c31472739de86fe2b084bfd138c5cf9   isaacs-nonrecursive-glob-match-0.0.0-stage.tgz
+a02336d582f5c17bcc01435a3ca13e9209f834b66052286f31c58db35d2cb7e0   isaacs-nonrecursive-glob-match-1.0.0.tgz
+62343840e147592f9b385fe324690a99255b05b9a2a1816061f26af2769aedaa   isaacs-nonrecursive-glob-match-1.0.1.tgz
+ed3c8153e1b3ebc1295170a307d075216650e2a994a9d82a9881eeb758ae79b0   isaacs-nonrecursive-glob-match-1.0.2.tgz
+9c67e29b5fea7f3736c427cf061c81fa0546f3587f397fa303e46c8dbf8e9998   isaacs-nonrecursive-glob-match-1.0.3.tgz
+d8eab172188bcaa83b950160fcd7c0b9dc68f44f7c470660e5d7f4c8a437d658   isaacs-nonrecursive-glob-match-1.1.0.tgz
+66377aafd124c8e67d677b32086025af2d38eda9527cbb34641e25eb1bb44442   isaacs-nonrecursive-glob-match-1.1.10.tgz
+853cf89a7c04c01a475c9857603c16e0634835bb425a17addb34fa83761006a1   isaacs-nonrecursive-glob-match-1.1.3.tgz
+d8518a2e37be7bfef49913a9240d287541fb96287efba7942cf86c785ae1d308   isaacs-nonrecursive-glob-match-1.1.4.tgz
+5f5ad9d3883f9a1175feb6edc5e03789a7e0ee2571d8c5f7712e46c3148a6968   isaacs-nonrecursive-glob-match-1.1.7.tgz
+9fac8531f2334ebb019e205884d09774d9a5ebb494b7f0b4356c72dfa311153d   isaacs-nonrecursive-glob-match-1.1.8.tgz
+9edeb838c700c321c3531a493d0307a35c4e9ddf894d17be2e14858ad062f970   isaacs-nonrecursive-glob-match-1.1.9.tgz
+1d0c4c6445d86f34e45b9b61674eecd78d4d1ef9fc86124b15bb2bf3890ff65a   minimatch-11.0.0.tgz
+8e6e370e8cc4d4d0d9e6b041f5ef888dbd9a15b5bdb1957794fe8eef6d60ac62   minimatch-11.0.1.tgz
+d40cebf4cdc8685dc7d4dad80e9da37e37d40a182d23232a9468062a46304258   minimatch-11.0.10.tgz
+eb4f4df01fdcdd75a824108c696098c2820dcfa3bbfbbab23ba50274debee209   minimatch-11.0.11.tgz
+f71e452f231d8f2530f6198aa88622753d3a34fbcac49a22a74d09275f80645a   minimatch-11.0.12.tgz
+6c24296e1466adafd2c788925673b5f87e2b18b54483a6af2331a0dd031cf942   minimatch-11.0.13.tgz
+2edc98b8139292429868c7d5292aecd68412c54011bcd8b9efe2400f2d86f2d2   minimatch-11.0.14.tgz
+a28b86f14ac293e8296fbc09134257208ea2ffc4901a49c89860cf11ecbefcd9   minimatch-11.0.15.tgz
+c63a25d069dc92cbd4c5f0c870885d480edc1f51664ab85c6ebaae148503f534   minimatch-11.0.16.tgz
+b387bcae78657bdc11bf19d6b93d34eddef4d19770dea4f5eb3574e35eab8c32   minimatch-11.0.17.tgz
+7909d3df2f65752c24285282a94498c8621349892826b0a92793eb850e14f11c   minimatch-11.0.18.tgz
+f36729e1b269fee6ca7285b4a6cf0486d48025e5e319641b74414bb3d7257890   minimatch-11.0.19.tgz
+e118e9d9150e71820608ecf8e1f8681cd4414b1e9d123e9320c88b2af4371548   minimatch-11.0.2.tgz
+1f06f911f6d1c08e29ff4d13dbb0f67de2bd0dd60c18b8152fabcba4b3a8f862   minimatch-11.0.20.tgz
+e38b3a7c641d94813c5afd19b48bfac737773dd69efe74224a5b84ff3d6e45a4   minimatch-11.0.21.tgz
+e74d382b180c4c7af4d1664f113c152c551af1e60274d573808508610001c80c   minimatch-11.0.22.tgz
+175b2fd9c9d3611e06980341c1be226c7af72b1f414eefb424dca1be9cd9e8ae   minimatch-11.0.3.tgz
+b97c503756b43cf21478a99901ff3e4670274aaeb93b5a432de7c93c1a059b88   minimatch-11.0.4.tgz
+13395bc4de3506f27bd162bf37213bb4b44b5c8dd0bd5d360652a8fb0a82febf   minimatch-11.0.5.tgz
+4eee3215b4860d0e9f2a780c62da050fb8b307eebb2fbb36521df6c2acec72f1   minimatch-11.0.6.tgz
+877674f16f528abb6f7b365bb0551727488f492b9f7c957d18a5caa0bbcded6c   minimatch-11.0.7.tgz
+1dc838a033c6105308d3d49c1881f9304b2b6821683dfe4815c37f8e19e7956a   minimatch-11.0.8.tgz
+fc8a4ba8a9ad37a4c8163fc170336bb22514597d247663d148d5435dda60c661   minimatch-11.0.9.tgz
+28d5862f70595973f00d63bb219083d6ed7a28488685a73a1c3340ba55688675   path-scurry-3.0.0.tgz
+bd8bf75bfff20e248ca05a4d54e00bcc018522f87de614ab06d6e091f61405da   path-scurry-3.0.1.tgz
+16a7ede4611bb6491bb9044ff65e1ee2a502f2ca446840022981dccd5e4e50a2   path-scurry-3.0.2.tgz
+04c716229f6826ef24c96592d30a2433f0956bb8df9575ea06b3c8a3c5404157   path-scurry-3.0.3.tgz
+378376b132b01574b4beee3649c4f5186a1461c546565621444d9e30e8ccd72f   path-scurry-4.0.0.tgz
+f95af9989022a381c5929fdc31899fb93701971c60f1939cd5b41f0061755bd0   path-scurry-4.1.0.tgz
+fa0e6821e2d66d6ded4334b5b10e397090f2c3198fd1f596b227fc60ab2faf6f   path-scurry-4.1.1.tgz
+83faed4b04d57f494134351dc0d3e7df5c4743b14fc8ebe1a6805b379270009e   path-scurry-4.1.2.tgz
+a1f6efae438ee28bdef5bf042ff302e1ca8a7c5032b89d1ec2d2bfc1fa26196a   path-scurry-4.1.3.tgz
+1b699b3cdf492e0e6497485ee90882ac8838781348ff25eb0875631e8ce11ab6   path-scurry-4.1.4.tgz
+d704672d63f96970ed2f58bf36c599c0f9bff7b2b2dcd764e050da481956cbaf   path-scurry-4.1.5.tgz
+
+## 9. Suites on head 8a235a70
+
+$ npm run lint
+x 145 problems (0 errors, 145 warnings)  [eslint summary; rc 0]
+
+$ npm run test:runner-coverage
+[test-runner-coverage] PASS -- 842 test files, all claimed: 153 node --test (test:node), 622 vscode-test, 6 vscode-test (architecture-index configuration), 61 playwright.
+
+$ npm run test:node (PowerShell)
+INFO tests 1692
+INFO suites 116
+INFO pass 1674
+INFO fail 6
+INFO cancelled 0
+INFO skipped 12
+INFO todo 0
+FAIL failing tests:
+test at src\test\scripts\verifyVoiceReleaseCandidate.test.cjs:53:1
+FAIL real six-asset tar and exact named SHA-256 are independently admitted (54.6877ms)
+test at src\test\scripts\verifyVoiceReleaseCandidate.test.cjs:98:1
+FAIL wrong manifest hash and wrong manifest version both fail closed (69.0009ms)
+test at src\test\scripts\verifyVoiceReleaseCandidate.test.cjs:109:1
+FAIL empty manifest inventory is not treated as a valid pack (56.9704ms)
+test at src\test\scripts\verifyVoiceReleaseCandidate.test.cjs:172:1
+FAIL candidate source binding passes for the exact six committed Git blobs (417.9867ms)
+test at src\test\scripts\verifyVoiceReleaseCandidate.test.cjs:179:1
+FAIL self-consistent substituted archive cannot be authenticated as reviewed Git source (523.6111ms)
+test at src\test\scripts\verifyVoiceReleaseCandidate.test.cjs:191:1
+FAIL source binding rejects mismatched Git SHA and version before signing (880.3428ms)
+(first assertion: candidate has unexpected archive members; actual names end in \r under Windows tar)
+
+$ node --test src/test/scripts/verifyVoiceReleaseCandidate.test.cjs (bash, GNU tar first on PATH)
+INFO tests 15
+INFO pass 14
+INFO fail 0
+INFO skipped 1
+
+$ npm test (PowerShell, once; VS Code extension host)
+  6587 passing (22m)
+  33 pending
+  2 failing
+census[default]: executed 622/622 (missing 0)
+Exit code:   1
+  21 passing (18s)
+census[architecture-index]: executed 6/6 (missing 0)
+Exit code:   0
+  1) RiskStore (#517 FX972)
+       T19 no predictable copy target
+         (b) planted symlinks (dangling and live) are never followed:
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+true !== false
+      + expected - actual
+      -true
+      +false
+  2) #532 B320 delivery review (plan-b320 LD12)
+       currency: a new linked commit, an unlink, new evidence and a replaced tree each make the PASS stale:
+     Error: Timeout of 15000ms exceeded. For async tests and hooks, ensure "done()" is called; if returning a Promise, ensure it resolves. (<WT>\FailSafe\extension\out\test\governance\delivery\deliveryReview.test.js)
+
+$ node node_modules/mocha/bin/mocha.js --ui tdd out/test/shared/risk-store/RiskStore.test.js --grep T19
+1 failing: T19 (b) (true !== false), as in npm test
+
+$ deliveryReview.test.js alone under plain mocha: not runnable (MODULE_NOT_FOUND: vscode, via SessionManager.js); not re-run

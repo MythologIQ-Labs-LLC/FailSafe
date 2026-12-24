@@ -1,0 +1,17 @@
+# node v24.19.0; glob A = packed glob@14.0.6 dist/commonjs/index.min.js, B = packed glob@15.0.7 dist/commonjs/index.min.js
+# $ node tools/glob-parity.cjs <A> <B> <repo>/FailSafe/extension   (worktree at main ca910543, no node_modules)
+globSync **/*.{ts,js,py,rs,go,java,cpp,cs} ["**/node_modules/**","**/dist/**","**/.git/**"] maxDepth=3: A=241 B=241 EQUAL 61f1e0c46a3e784a 61f1e0c46a3e784a
+globSync **/{package.json,Cargo.toml,go.mod,requirements.txt,pom.xml} ["**/node_modules/**","**/.agent/**"] maxDepth=-: A=1 B=1 EQUAL 7ae45ad102eab3b6 7ae45ad102eab3b6
+globSync **/*.{ts,js,py,rs,go} ["**/node_modules/**","**/dist/**","**/*.min.js"] maxDepth=-: A=1496 B=1496 EQUAL 25160e8be00d6aac 25160e8be00d6aac
+globSync **/package.json "**/node_modules/**" maxDepth=-: A=1 B=1 EQUAL 7ae45ad102eab3b6 7ae45ad102eab3b6
+glob **/*.test.js: A=0 B=0 EQUAL
+PARITY
+rc=0
+# $ node tools/glob-parity.cjs <A> <B> <main-checkout>   (repository root of the primary checkout, with FailSafe/extension/node_modules and out/)
+globSync **/*.{ts,js,py,rs,go,java,cpp,cs} ["**/node_modules/**","**/dist/**","**/.git/**"] maxDepth=3: A=6 B=6 EQUAL 8d31011d37082d91 8d31011d37082d91
+globSync **/{package.json,Cargo.toml,go.mod,requirements.txt,pom.xml} ["**/node_modules/**","**/.agent/**"] maxDepth=-: A=2 B=2 EQUAL 8da1d55d89522cf5 8da1d55d89522cf5
+globSync **/*.{ts,js,py,rs,go} ["**/node_modules/**","**/dist/**","**/*.min.js"] maxDepth=-: A=3762 B=3762 EQUAL 6268952b076b23d4 6268952b076b23d4
+globSync **/package.json "**/node_modules/**" maxDepth=-: A=2 B=2 EQUAL 8da1d55d89522cf5 8da1d55d89522cf5
+glob **/*.test.js: A=362 B=362 EQUAL
+PARITY
+rc=0

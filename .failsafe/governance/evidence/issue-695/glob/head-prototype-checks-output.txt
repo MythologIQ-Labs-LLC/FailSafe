@@ -1,0 +1,29 @@
+# head prototype tree (<scratch>/build-main/FailSafe/extension: git archive ca910543 + prototype A package.json/lock, npm ci --ignore-scripts); node v24.19.0, npm 11.17.0, typescript 5.9.3, mocha 11.8.0; installed glob 15.0.7
+## $ npx tsc -p ./ --noEmit
+rc=0
+## $ npx tsc -p ./ && npx mocha --ui tdd out/test/sentinel/ArchitectureEngine.test.js
+
+
+  ArchitectureEngine (FX344)
+    ✔ FX344 analyzeWorkspace — empty workspace → score 100, no smells
+    ✔ FX344 analyzeWorkspace — clean ts-only project → no Polyglot Chaos
+    ✔ FX344 analyzeWorkspace — >3 languages → ARCH001 medium "Polyglot Chaos"
+    ✔ FX344 analyzeWorkspace — service bloat with low contributor count → ARCH002 high
+    ✔ FX344 analyzeWorkspace — service-to-contributor ratio ≤ 5 → no Service Bloat
+    ✔ FX344 analyzeWorkspace — Framework Soup (React + Vue) → ARCH005 critical
+    ✔ FX344 analyzeWorkspace — single framework → no Framework Soup
+    ✔ FX344 analyzeWorkspace — malformed package.json silently skipped
+    ✔ FX344 analyzeWorkspace — God Module flagged for >2000 lines
+    ✔ FX344 analyzeWorkspace — score deducts per smell severity
+    ✔ FX344 analyzeWorkspace — score floors at 0
+
+
+  11 passing (80ms)
+
+rc=0
+## $ node --test src/test/censusCore.test.cjs src/test/scripts/dependencyFloor.test.cjs
+ℹ tests 11
+ℹ pass 11
+ℹ fail 0
+ℹ skipped 0
+rc=0

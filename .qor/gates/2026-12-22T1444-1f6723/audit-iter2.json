@@ -1,0 +1,40 @@
+{
+  "phase": "audit",
+  "session_id": "2026-12-22T1444-1f6723",
+  "ts": "2026-12-22T17:57:50Z",
+  "target": ".failsafe/governance/plans/plan-695-glob-bundled-minimatch.md",
+  "verdict": "PASS",
+  "report_path": ".failsafe/governance/evidence/issue-695/glob/AUDIT-PLAN-iter2.md",
+  "report_sha256": "a7eff66941daf86958755954dda3716e76d00ea3ec3387cbb9c377ad0a4c2a6e",
+  "risk_grade": "L3",
+  "findings_categories": [],
+  "violations": [],
+  "closes": [
+    "V1 coverage-gap",
+    "V2 specification-drift",
+    "V3 coverage-gap"
+  ],
+  "observations": [
+    "O1 Phase 2 lock row labels d06c666b as 63bbd5cf's file; 63bbd5cf's lock was last changed at 240c9e43",
+    "O2 Phase 3 META_LEDGER citation 8e2836d5 is now ab7effb1 (the plan commit)",
+    "O3 inlined balanced-match equals 4.0.2-4.0.4; record all equal versions in the VERIFIED_GLOB row"
+  ],
+  "phase2_not_before": "2026-12-31T17:46:32Z",
+  "target_content_hash": "3657bb424a981e02c0c3d9edc215dc74cd39c6b4ae9972f4ed805aca201eab0d",
+  "iteration": 2,
+  "source_revision": "ab7effb17756d51436ab02e682901bfeeb33a4ad",
+  "reviewer": "fresh-context independent AI Judge (Claude); did not author the plan or the iteration 1 audit",
+  "human_oversight_note": "independent AI adversarial Judge review; no human reviewed this gate. human_oversight value 'override' supplied by the caller, authorized by the repository owner (authorization 13) for the independent audit and seal gates of the #695 glob upgrade where repository governance permits; it preserves independent technical review and all vetoes; this PASS is a purely technical verdict",
+  "owner_authorization": {
+    "path": ".failsafe/governance/evidence/issue-695/glob/OWNER-OVERRIDE-AUTHORIZATION-13.md",
+    "sha256": "caa8a4d67fe1aaaf61e803be2dd2e772974592714b6805ac67d89ae4345f8cdf"
+  },
+  "ai_provenance": {
+    "system": "Qor-logic",
+    "version": "0.176.1",
+    "host": "claude-code",
+    "model_family": "claude",
+    "human_oversight": "override",
+    "ts": "2026-12-22T17:57:50Z"
+  }
+}
