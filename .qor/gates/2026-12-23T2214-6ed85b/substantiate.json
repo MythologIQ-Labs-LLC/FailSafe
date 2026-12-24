@@ -1,29 +1,32 @@
 {
   "phase": "substantiate",
   "session_id": "2026-12-23T2214-6ed85b",
-  "ts": "2026-12-23T23:59:50Z",
+  "ts": "2026-12-24T03:29:44Z",
   "verdict": "PASS",
-  "merkle_seal": "55fcacf2b5f171b3f4b138d417642eb35bfe5a07e986d5af6afc82c9fe51eb35",
-  "content_hash": "20e527fee1be6affd1e86915b048a940cb52e824245f50aabf147d91986e88a0",
-  "previous_hash": "931c5b8077c0d3d935e6475a7670c7e6502bdeb4ad95cb006a60f8dddc68d95f",
-  "ledger_entry": 1302,
-  "entry_id": "ff9be4213d1c",
+  "merkle_seal": "f1579f9e7d1dcd168f472f1ef265e6de15f3090e2514267357b35f91987b4811",
+  "content_hash": "0858911cb8287764944144cd96db0669eb041f400f6cad380b977307a3e1315a",
+  "previous_hash": "4cb3214d092e0854ef3723d909d7ca7c54ea774001137cab9966901bb31e29fc",
+  "ledger_entry": 1310,
+  "entry_id": "245c6c94d5c0",
   "reality_check": {
     "missing": [],
     "unplanned": [],
-    "matches": 5
+    "matches": 4
   },
   "intent_lock_state": "verified",
   "boundary_scope": "structural",
-  "report_path": ".failsafe/governance/evidence/issue-528-t19b/SUBSTANTIATE.md",
-  "source_revision": "24361ff428682ce9ccc72b5e0187817cae94da2c",
-  "base": "0debfad1ed09ce88f1a4d0a4382cddf5126223a8",
+  "report_path": ".failsafe/governance/evidence/issue-528-t19b/SUBSTANTIATE-merge-93b1ee9b.md",
+  "source_revision": "b84b9e54ac2b4f2d6135c525bc1c8c5154b096bc",
+  "base": "93b1ee9b9f9c7594832cb42ccf082894bd39b9af",
+  "merge": "26895604692ba89232c0b120a5eaed5a0435bcc6",
+  "supersedes_seal_for_this_tree": 1308,
   "implementation_commits": [
     "c2fae477",
     "796c8ad5",
     "a47339ea"
   ],
   "plan_sha256": "2ac6e3e5961dbac9713e453bd8876dadfdd579c4c0152179b4bc8d5bb1aa0787",
+  "npm_test": "6593 passing, 33 pending, 3 failing: B257 L3 audit-stream rows, pre-existing on main 93b1ee9b when the local date differs from the UTC date (judge-l3-tz-main-93b1ee9b.txt); not from this lane; not claimed as passing",
   "ssdf_practices": "PS.2.1, RV.2.1",
   "version_bump": "not performed (hotfix; plan exclusions forbid bump, tag and release)",
   "tag": "none",
@@ -40,6 +43,6 @@
     "host": "claude-code",
     "model_family": "claude",
     "human_oversight": "override",
-    "ts": "2026-12-24T00:00:57Z"
+    "ts": "2026-12-24T03:30:27Z"
   }
 }

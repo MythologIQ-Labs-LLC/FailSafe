@@ -13,6 +13,15 @@
 
 ---
 
+## 2026-12-24 - #528 RiskStore T19 (b) after the merge of main 93b1ee9b (SESSION SEAL #1310; branch-local, not pushed)
+
+- Independent AI Judge seal at ledger #1310 (chain f1579f9e, previous #1309 4cb3214d) on pre-seal head b84b9e54 (merge 26895604, base main 93b1ee9b); report `.failsafe/governance/evidence/issue-528-t19b/SUBSTANTIATE-merge-93b1ee9b.md`, gate `.qor/gates/2026-12-23T2214-6ed85b/substantiate-iter2.json` (override, owner override authorization 18; no human reviewed it). Supersedes #1308 for this tree.
+- Judge runs: re-chain #1302-#1309 recomputed, main's ledgers are byte prefixes; red at c2fae477 (U1, U3, U4, U7, T19 (b) fail), green at HEAD 42/42; lint 0 errors; test:node 1680/1692 pass, 0 fail, 12 skipped; npm test 6593 passing, 33 pending, 3 failing.
+- The 3 npm test failures (B257 L3 outcome checkpoints, audit-stream rows) are pre-existing on main 93b1ee9b: they fail whenever the local date differs from the UTC date and pass when the dates agree, reproduced on a clean worktree of main; not from this lane. Open for owner follow-up on main.
+- Open: POSIX, a host without symlink privilege and hosted CI not run. Not pushed, merged, released or tagged.
+
+---
+
 ## 2026-12-24 - #528 RiskStore T19 (b) after the merge of main 93b1ee9b (IMPLEMENT #1309; branch-local, not sealed or pushed)
 
 - Qualification rerun on merge 26895604 (Node v24.19.0, npm ci with glob 15.0.7): riskDocument.copy and RiskStore 42 passing, 0 failing (T19 (b) passes); lint 0 errors; test:node 1692 tests, 1680 pass, 0 fail. npm test ran once: 6593 passing, 33 pending, 3 failing (B257 L3 outcome checkpoints audit-stream rows: fail alone while local date and UTC date differ, pass with TZ=UTC; files unchanged since 0debfad1); architecture-index 21 passing.
