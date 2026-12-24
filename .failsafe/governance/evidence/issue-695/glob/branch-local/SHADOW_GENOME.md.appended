@@ -1,0 +1,26 @@
+
+## Failure Entry #425
+
+**Date**: 2026-12-22T17:50:00Z
+**Verdict ID**: GATE TRIBUNAL plan-695-glob-bundled-minimatch iteration 1 VETO (session 2026-12-22T1444-1f6723; report .failsafe/governance/evidence/issue-695/glob/AUDIT-PLAN-iter1.md; ledger Entry #1172, branch-local; this failure entry number is branch-local and collides with main's #425 until the serialized re-chain renumbers it)
+**Failure Mode**: coverage-gap (a security guard scoped by the wrong selection criterion; a shipped-artifact assertion kept out of CI on a false premise) and specification-drift (a plan gate kept an exception path after the owner excluded it)
+
+### What Failed
+- V1: the plan replaces npm audit with an ADVISORIES table for code that glob inlines into the shipped bundle, but selects only the nine advisories missing from the global database. npm audit reads the lockfile, so it cannot see any advisory against inlined code. The shipped minimatch 11.0.5 is also inside the global GHSA-cf2h (high), GHSA-c859 and GHSA-hqmv; the table, its G5/G6 guard and the exposure records omit them.
+- V2: Q1 and the Phase 2 gate still accepted an owner-authorized cooling override, and Q1/Q2 stayed open, after owner authorization 13 said "No cooling exception" and granted override oversight. The plan left the choice between the 7-day documented baseline and the 14-day admission lint to the owner, who returned it as "the applicable cooling requirements".
+- V3: LD5 kept the shipped-bundle assertion as a one-time evidence tool because "test:node does not build dist/", but bundleDeps.test.cjs already asserts bundle markers inside test:node and CI's test:all builds the bundle first. As planned, CI would never re-check the shipped glob/minimatch bundle.
+
+### Why It Failed
+- The table's purpose (cover what npm audit cannot see) was conflated with one cause of invisibility (maintainer-only publication). The real cause is that the code is inlined.
+- Owner decisions arriving after the plan was sealed were not folded back into the plan's gates.
+- The existing in-suite precedent for bundle assertions was not searched for before choosing a one-time tool.
+
+### Pattern to Avoid
+- For vendored or inlined third-party code, take the advisory set from every source for each inlined package (repository advisories and the global database), not only the ones a lockfile scanner misses.
+- Before calling a shipped-artifact check "outside the test suite", grep the suite for tests that already read the built artifact, and follow that precedent so the check reruns in CI.
+- When an owner decision closes an option, remove that option from every executable gate in the plan, and state which repository rule binds instead of deferring the choice.
+
+### Remediation Attempted
+None by the Judge, who may not edit plans. Required: complete ADVISORIES with a stated selection rule and a G6 probe on a global advisory; correct the exposure records; record authorization 13 in Q1/Q2; fix Phase 2 at no earlier than 2026-12-31T17:46:31Z with no override path; move the LD5 bundle assertions into a bundleDeps-style test; note that Q3 is active (#756 merged as main 63bbd5cf). Then re-run /qor-audit as iteration 2.
+
+---

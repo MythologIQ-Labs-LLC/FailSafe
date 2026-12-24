@@ -1,0 +1,143 @@
+# node v24.19.0, npm 11.17.0; 2026-12-22
+# Prototype A: copies of main ca910543 FailSafe/extension/package.json (blob 58dbcd37) and package-lock.json (blob 1a4727fc) in <scratch>/proto-main
+# Prototype B: copies of #756 head 84ebab54 package.json and package-lock.json in <scratch>/proto-756
+# In each: $ npm install glob@15.0.7 --package-lock-only --ignore-scripts --before=2026-12-17T17:47:00Z
+
+## lockdiff main -> prototype A
+~  6.0.13 -> 6.0.13 {"@agentclientprotocol/sdk":"^0.24.0","@modelcontextprotocol/sdk":"^1.32.0","chokidar":"^4.0.3","d3":"^7.8.5","express":"^5.2.1","express-rate-limit":"^8.2.1","glob":"^15.0.7","js-yaml":"^4.3.2","proper-lockfile":"^4.1.2","ws":"^8.21.0","zod":"^4.6.7"}
+~ node_modules/@isaacs/nonrecursive-glob-match 1.1.0 -> 1.1.4 {}
+~ node_modules/glob 14.0.6 -> 15.0.7 {"minimatch":"^11.0.15","path-scurry":"^4.1.2"}
+~ node_modules/minimatch 11.0.5 -> 11.0.15 {"@isaacs/nonrecursive-glob-match":"^1.1.4","brace-expansion":"^5.0.12"}
+~ node_modules/minimatch/node_modules/brace-expansion 5.0.12 -> 5.1.6 {"balanced-match":"^4.0.2"}
+~ node_modules/minipass 7.1.3 -> 7.1.3 dev {}
+~ node_modules/path-scurry 3.0.0 -> 4.1.2 {}
+- node_modules/path-scurry/node_modules/lru-cache 11.5.3
+8 entries differ
+
+## lockdiff #756 head -> prototype B
+~  6.0.13 -> 6.0.13 {"@agentclientprotocol/sdk":"^0.24.0","@modelcontextprotocol/sdk":"^1.32.0","chokidar":"^4.0.3","d3":"^7.8.5","express":"^5.2.1","express-rate-limit":"^8.2.1","glob":"^15.0.7","js-yaml":"^4.3.2","proper-lockfile":"^4.1.2","ws":"^8.21.0","zod":"^4.6.7"}
+~ node_modules/@isaacs/nonrecursive-glob-match 1.1.0 -> 1.1.4 {}
+~ node_modules/glob 14.0.6 -> 15.0.7 {"minimatch":"^11.0.15","path-scurry":"^4.1.2"}
+~ node_modules/minimatch 11.0.10 -> 11.0.15 {"@isaacs/nonrecursive-glob-match":"^1.1.4","brace-expansion":"^5.0.12"}
+~ node_modules/minimatch/node_modules/brace-expansion 5.0.12 -> 5.1.6 {"balanced-match":"^4.0.2"}
+~ node_modules/minipass 7.1.3 -> 7.1.3 dev {}
+~ node_modules/path-scurry 3.0.0 -> 4.1.2 {}
+- node_modules/path-scurry/node_modules/lru-cache 11.5.3
+8 entries differ
+
+## lockdiff prototype A -> prototype B (what remains of #756 after this change)
+~ node_modules/ws 8.21.0 -> 8.23.4 {}
+1 entry differ
+
+## package.json diff (CR stripped), main -> prototype A
+884c884
+<     "glob": "^14.0.6",
+---
+>     "glob": "^15.0.7",
+
+## npm audit --package-lock-only (GitHub global advisory database via the npm registry)
+### main-ca910543 npm audit --package-lock-only 
+  metadata {"info":0,"low":0,"moderate":13,"high":9,"critical":0,"total":22}
+   @azure/identity high 4.13.1 - 4.14.0 || 4.15.0-beta.1 @azure/msal-node
+   @azure/msal-node high 5.0.0-beta.0 - 7.0.2 GHSA-xcx6-jx8p-x3h5
+   @types/jsdom high 20.0.0 - 28.0.1 parse5
+   @typescript-eslint/eslint-plugin moderate 6.16.0 - 8.72.2 @typescript-eslint/type-utils,@typescript-eslint/utils
+   @typescript-eslint/parser moderate 6.16.0 - 8.72.2 @typescript-eslint/typescript-estree
+   @typescript-eslint/type-utils moderate 6.16.0 - 8.72.2 @typescript-eslint/typescript-estree,@typescript-eslint/utils
+   @typescript-eslint/typescript-estree moderate 6.16.0 - 8.72.2 minimatch
+   @typescript-eslint/utils moderate 6.16.0 - 8.72.2 @typescript-eslint/typescript-estree
+   @vscode/test-cli moderate * glob,minimatch
+   @vscode/vsce moderate 3.9.2-0 - 4.1.1 minimatch
+   cheerio high >=1.0.0-rc.1 cheerio-select,parse5,parse5-htmlparser2-tree-adapter,parse5-parser-stream
+   cheerio-select moderate >=1.0.0 css-select,css-what
+   css-select moderate 2.1.0 - 6.0.0 css-what
+   css-what moderate 2.0.0 - 8.0.0 GHSA-4x64-245j-54h4,GHSA-2xp8-p559-r942,GHSA-9j36-46c5-8qff
+   glob moderate 9.0.0 - 14.0.5 GHSA-3g3m-2fjr-6pw4,GHSA-qxr8-q827-836c,minimatch
+   minimatch high 7.0.0 - 11.0.7 GHSA-g3hv-75wg-m249,GHSA-cf2h-pxjq-68xw,GHSA-c859-jr93-m5j4,GHSA-hqmv-qgp3-jx75
+   mocha moderate 11.0.0-beta || >=11.0.1 glob,minimatch
+   parse5 high 7.0.0 - 8.1.0 GHSA-wp8c-jm64-5g84
+   parse5-htmlparser2-tree-adapter high 7.0.0 - 7.1.0 parse5
+   parse5-parser-stream high 7.0.0 - 7.1.2 parse5
+   semver moderate >=7.0.0 <7.8.6 || <5.7.3 GHSA-rfgr-cjwv-66j6,GHSA-rfgr-cjwv-66j6
+   ws high 8.0.0 - 8.22.2 GHSA-37g9-w4hg-h9qr
+### main-ca910543 npm audit --package-lock-only --omit=dev
+  metadata {"info":0,"low":0,"moderate":0,"high":2,"critical":0,"total":2}
+   minimatch high 7.4.0 - 11.0.7 GHSA-cf2h-pxjq-68xw,GHSA-c859-jr93-m5j4,GHSA-hqmv-qgp3-jx75
+   ws high 8.0.0 - 8.22.2 GHSA-37g9-w4hg-h9qr
+### prototype-A npm audit --package-lock-only 
+  metadata {"info":0,"low":0,"moderate":14,"high":8,"critical":0,"total":22}
+   @azure/identity high 4.13.1 - 4.14.0 || 4.15.0-beta.1 @azure/msal-node
+   @azure/msal-node high 5.0.0-beta.0 - 7.0.2 GHSA-xcx6-jx8p-x3h5
+   @types/jsdom high 20.0.0 - 28.0.1 parse5
+   @typescript-eslint/eslint-plugin moderate 6.16.0 - 8.72.2 @typescript-eslint/type-utils,@typescript-eslint/utils
+   @typescript-eslint/parser moderate 6.16.0 - 8.72.2 @typescript-eslint/typescript-estree
+   @typescript-eslint/type-utils moderate 6.16.0 - 8.72.2 @typescript-eslint/typescript-estree,@typescript-eslint/utils
+   @typescript-eslint/typescript-estree moderate 6.16.0 - 8.72.2 minimatch
+   @typescript-eslint/utils moderate 6.16.0 - 8.72.2 @typescript-eslint/typescript-estree
+   @vscode/test-cli moderate * glob,minimatch
+   @vscode/vsce moderate 3.9.2-0 - 4.1.1 minimatch
+   cheerio high >=1.0.0-rc.1 cheerio-select,parse5,parse5-htmlparser2-tree-adapter,parse5-parser-stream
+   cheerio-select moderate >=1.0.0 css-select,css-what
+   css-select moderate 2.1.0 - 6.0.0 css-what
+   css-what moderate 2.0.0 - 8.0.0 GHSA-4x64-245j-54h4,GHSA-2xp8-p559-r942,GHSA-9j36-46c5-8qff
+   glob moderate 9.0.0 - 14.0.5 GHSA-3g3m-2fjr-6pw4,GHSA-qxr8-q827-836c,minimatch
+   minimatch moderate 7.0.0 - 11.0.7 GHSA-g3hv-75wg-m249,GHSA-c859-jr93-m5j4
+   mocha moderate 11.0.0-beta || >=11.0.1 glob,minimatch
+   parse5 high 7.0.0 - 8.1.0 GHSA-wp8c-jm64-5g84
+   parse5-htmlparser2-tree-adapter high 7.0.0 - 7.1.0 parse5
+   parse5-parser-stream high 7.0.0 - 7.1.2 parse5
+   semver moderate >=7.0.0 <7.8.6 || <5.7.3 GHSA-rfgr-cjwv-66j6,GHSA-rfgr-cjwv-66j6
+   ws high 8.0.0 - 8.22.2 GHSA-37g9-w4hg-h9qr
+### prototype-A npm audit --package-lock-only --omit=dev
+  metadata {"info":0,"low":0,"moderate":0,"high":1,"critical":0,"total":1}
+   ws high 8.0.0 - 8.22.2 GHSA-37g9-w4hg-h9qr
+### 756-head-84ebab54 npm audit --package-lock-only 
+  metadata {"info":0,"low":0,"moderate":14,"high":7,"critical":0,"total":21}
+   @azure/identity high 4.13.1 - 4.14.0 || 4.15.0-beta.1 @azure/msal-node
+   @azure/msal-node high 5.0.0-beta.0 - 7.0.2 GHSA-xcx6-jx8p-x3h5
+   @types/jsdom high 20.0.0 - 28.0.1 parse5
+   @typescript-eslint/eslint-plugin moderate 6.16.0 - 8.72.2 @typescript-eslint/type-utils,@typescript-eslint/utils
+   @typescript-eslint/parser moderate 6.16.0 - 8.72.2 @typescript-eslint/typescript-estree
+   @typescript-eslint/type-utils moderate 6.16.0 - 8.72.2 @typescript-eslint/typescript-estree,@typescript-eslint/utils
+   @typescript-eslint/typescript-estree moderate 6.16.0 - 8.72.2 minimatch
+   @typescript-eslint/utils moderate 6.16.0 - 8.72.2 @typescript-eslint/typescript-estree
+   @vscode/test-cli moderate * glob,minimatch
+   @vscode/vsce moderate 3.9.2-0 - 4.1.1 minimatch
+   cheerio high >=1.0.0-rc.1 cheerio-select,parse5,parse5-htmlparser2-tree-adapter,parse5-parser-stream
+   cheerio-select moderate >=1.0.0 css-select,css-what
+   css-select moderate 2.1.0 - 6.0.0 css-what
+   css-what moderate 2.0.0 - 8.0.0 GHSA-4x64-245j-54h4,GHSA-2xp8-p559-r942,GHSA-9j36-46c5-8qff
+   glob moderate 9.0.0 - 14.0.5 GHSA-3g3m-2fjr-6pw4,GHSA-qxr8-q827-836c,minimatch
+   minimatch moderate 7.0.0 - 11.0.7 GHSA-g3hv-75wg-m249,GHSA-c859-jr93-m5j4
+   mocha moderate 11.0.0-beta || >=11.0.1 glob,minimatch
+   parse5 high 7.0.0 - 8.1.0 GHSA-wp8c-jm64-5g84
+   parse5-htmlparser2-tree-adapter high 7.0.0 - 7.1.0 parse5
+   parse5-parser-stream high 7.0.0 - 7.1.2 parse5
+   semver moderate >=7.0.0 <7.8.6 || <5.7.3 GHSA-rfgr-cjwv-66j6,GHSA-rfgr-cjwv-66j6
+### 756-head-84ebab54 npm audit --package-lock-only --omit=dev
+  metadata {"info":0,"low":0,"moderate":0,"high":0,"critical":0,"total":0}
+### prototype-B npm audit --package-lock-only 
+  metadata {"info":0,"low":0,"moderate":14,"high":7,"critical":0,"total":21}
+   @azure/identity high 4.13.1 - 4.14.0 || 4.15.0-beta.1 @azure/msal-node
+   @azure/msal-node high 5.0.0-beta.0 - 7.0.2 GHSA-xcx6-jx8p-x3h5
+   @types/jsdom high 20.0.0 - 28.0.1 parse5
+   @typescript-eslint/eslint-plugin moderate 6.16.0 - 8.72.2 @typescript-eslint/type-utils,@typescript-eslint/utils
+   @typescript-eslint/parser moderate 6.16.0 - 8.72.2 @typescript-eslint/typescript-estree
+   @typescript-eslint/type-utils moderate 6.16.0 - 8.72.2 @typescript-eslint/typescript-estree,@typescript-eslint/utils
+   @typescript-eslint/typescript-estree moderate 6.16.0 - 8.72.2 minimatch
+   @typescript-eslint/utils moderate 6.16.0 - 8.72.2 @typescript-eslint/typescript-estree
+   @vscode/test-cli moderate * glob,minimatch
+   @vscode/vsce moderate 3.9.2-0 - 4.1.1 minimatch
+   cheerio high >=1.0.0-rc.1 cheerio-select,parse5,parse5-htmlparser2-tree-adapter,parse5-parser-stream
+   cheerio-select moderate >=1.0.0 css-select,css-what
+   css-select moderate 2.1.0 - 6.0.0 css-what
+   css-what moderate 2.0.0 - 8.0.0 GHSA-4x64-245j-54h4,GHSA-2xp8-p559-r942,GHSA-9j36-46c5-8qff
+   glob moderate 9.0.0 - 14.0.5 GHSA-3g3m-2fjr-6pw4,GHSA-qxr8-q827-836c,minimatch
+   minimatch moderate 7.0.0 - 11.0.7 GHSA-g3hv-75wg-m249,GHSA-c859-jr93-m5j4
+   mocha moderate 11.0.0-beta || >=11.0.1 glob,minimatch
+   parse5 high 7.0.0 - 8.1.0 GHSA-wp8c-jm64-5g84
+   parse5-htmlparser2-tree-adapter high 7.0.0 - 7.1.0 parse5
+   parse5-parser-stream high 7.0.0 - 7.1.2 parse5
+   semver moderate >=7.0.0 <7.8.6 || <5.7.3 GHSA-rfgr-cjwv-66j6,GHSA-rfgr-cjwv-66j6
+### prototype-B npm audit --package-lock-only --omit=dev
+  metadata {"info":0,"low":0,"moderate":0,"high":0,"critical":0,"total":0}

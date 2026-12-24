@@ -1,0 +1,359 @@
+# #695 glob lane, Phase 1 red tests: outputs (plan-695-glob-bundled-minimatch iteration 2, sha256 3657bb424a981e02c0c3d9edc215dc74cd39c6b4ae9972f4ed805aca201eab0d)
+# Spec-reporter marks are ASCII here: PASS/FAIL/SKIP/SUITE/INFO.
+# Placeholders: <WT> = the isolated worktree, <TEMP> = the session scratch directory, <HOME> = the user profile directory. Stack-trace 'at' lines removed.
+# Host: Windows 11 Pro, Node v24.19.0, npm 11.17.0. Session 2026-12-22T1444-1f6723. Worktree head before the Phase 1 commit: eeb92ee41b4e557721a5de57822c1ee6918c62c2
+
+## 1. Worktree tree (FailSafe/ identical to main ca910543: glob 14.0.6, minimatch 11.0.5 lock)
+$ npm ci   (rc 0)
+$ npm run bundle   (rc 0)
+$ sha256sum dist/extension/main.js dist/acp-proxy.js node_modules/glob/dist/esm/index.min.js node_modules/glob/dist/commonjs/index.min.js
+5fc773b2eba0b8dab4ec99ad2302fd2a520f35b130d24a5f9ee52885e3c9d511 *dist/extension/main.js
+af22740bfb757f264d1e1b41b68cd8d28429c8250adf70ae79f91a6aa45f7e30 *dist/acp-proxy.js
+a5989630a475688aeb4aa6c015e953f6694215ef5d403760ed931f0a24a00ee4 *node_modules/glob/dist/esm/index.min.js
+af628972a0c7868f99d08fe9ca05ebe84680044b2d92baea7e9c6c174d7d2640 *node_modules/glob/dist/commonjs/index.min.js
+$ node --test --test-reporter=spec src/test/scripts/globInlinedMatcher.test.cjs src/test/scripts/globBundle.test.cjs   (rc 1)
+SUITE #695 glob: shipped bundle (B1-B4)
+  PASS B1 main.js inlines exactly one glob module, the installed import entry (31.3384ms)
+  PASS B2 main.js bundles no separate copy of a package glob inlines, at any depth (29.6747ms)
+  PASS B3 acp-proxy.js bundles no glob (5.7204ms)
+  FAIL B4 the inlined glob file is the census-verified esm build of the installed version (28.164ms)
+FAIL #695 glob: shipped bundle (B1-B4) (96.1431ms)
+SUITE #695 glob: declared, locked and installed glob (G1-G3)
+  FAIL G1 package.json declares glob as a caret range with a floor >= 15.0.7 (1.8819ms)
+  FAIL G2 the locked glob has a VERIFIED_GLOB row and no nested glob lock entry (3.5766ms)
+  FAIL G3 the installed glob equals the locked version and its row's esm and commonjs sha256 (3.4077ms)
+FAIL #695 glob: declared, locked and installed glob (G1-G3) (10.0027ms)
+SUITE #695 glob: inlined set and locked advisories (G4-G5)
+  FAIL G4 the packages inlined by the installed esm and commonjs builds equal the row's set (4.0928ms)
+  FAIL G5a the locked minimatch is >= 11.0.15 (3.0439ms)
+  FAIL G5b no production lock entry of a queried package is inside an advisory (3.9567ms)
+FAIL #695 glob: inlined set and locked advisories (G4-G5) (11.3166ms)
+SUITE #695 glob: VERIFIED_GLOB and ADVISORIES data guard (G6)
+  PASS G6a every verified glob and every census version is outside every advisory (0.7606ms)
+  PASS G6b glob and every inlined package of every row were queried (0.1915ms)
+  PASS G6c known vulnerable versions map to exactly their advisories (0.6843ms)
+PASS #695 glob: VERIFIED_GLOB and ADVISORIES data guard (G6) (2.0303ms)
+INFO tests 13
+INFO suites 4
+INFO pass 6
+INFO fail 7
+INFO cancelled 0
+INFO skipped 0
+INFO todo 0
+INFO duration_ms 199.4973
+
+FAIL failing tests:
+
+test at src\test\scripts\globBundle.test.cjs:66:3
+FAIL B4 the inlined glob file is the census-verified esm build of the installed version (28.164ms)
+  AssertionError [ERR_ASSERTION]: installed glob 14.0.6 (node_modules/glob/dist/esm/index.min.js sha256 a5989630a475688aeb4aa6c015e953f6694215ef5d403760ed931f0a24a00ee4) has no VERIFIED_GLOB row
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\globInlinedMatcher.test.cjs:62:3
+FAIL G1 package.json declares glob as a caret range with a floor >= 15.0.7 (1.8819ms)
+  AssertionError [ERR_ASSERTION]: glob floor 14.0.6 is below 15.0.7
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\globInlinedMatcher.test.cjs:69:3
+FAIL G2 the locked glob has a VERIFIED_GLOB row and no nested glob lock entry (3.5766ms)
+  AssertionError [ERR_ASSERTION]: locked glob 14.0.6 has no VERIFIED_GLOB row
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\globInlinedMatcher.test.cjs:76:3
+FAIL G3 the installed glob equals the locked version and its row's esm and commonjs sha256 (3.4077ms)
+  AssertionError [ERR_ASSERTION]: installed glob 14.0.6 (esm a5989630a475688aeb4aa6c015e953f6694215ef5d403760ed931f0a24a00ee4, commonjs af628972a0c7868f99d08fe9ca05ebe84680044b2d92baea7e9c6c174d7d2640) has no VERIFIED_GLOB row
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\globInlinedMatcher.test.cjs:90:3
+FAIL G4 the packages inlined by the installed esm and commonjs builds equal the row's set (4.0928ms)
+  AssertionError [ERR_ASSERTION]: installed glob 14.0.6 has no VERIFIED_GLOB row; esm inlines @isaacs/nonrecursive-glob-match, balanced-match, brace-expansion, lru-cache, minimatch, minipass, path-scurry
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\globInlinedMatcher.test.cjs:100:3
+FAIL G5a the locked minimatch is >= 11.0.15 (3.0439ms)
+  AssertionError [ERR_ASSERTION]: locked minimatch 11.0.5 is below 11.0.15
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\globInlinedMatcher.test.cjs:105:3
+FAIL G5b no production lock entry of a queried package is inside an advisory (3.9567ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'node_modules/@isaacs/nonrecursive-glob-match@1.1.0: GHSA-5r2g-5pfx-4x5m',
+  +   'node_modules/glob@14.0.6: GHSA-ph72-6qx5-m2gq, GHSA-c2rc-mfgr-7g6v, GHSA-hp5p-9wvv-f553',
+  +   'node_modules/minimatch@11.0.5: GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75, GHSA-49wm-jrhm-7jr8',
+  +   'node_modules/minimatch/node_modules/brace-expansion@5.0.12: GHSA-6jwq-xf8q-xcwh',
+  +   'node_modules/path-scurry@3.0.0: GHSA-86h8-372j-hxmj'
+  + ]
+  - []
+  
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'node_modules/@isaacs/nonrecursive-glob-match@1.1.0: GHSA-5r2g-5pfx-4x5m', 'node_modules/glob@14.0.6: GHSA-ph72-6qx5-m2gq, GHSA-c2rc-mfgr-7g6v, GHSA-hp5p-9wvv-f553', 'node_modules/minimatch@11.0.5: GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75, GHSA-49wm-jrhm-7jr8', 'node_modules/minimatch/node_modules/brace-expansion@5.0.12: GHSA-6jwq-xf8q-xcwh', 'node_modules/path-scurry@3.0.0: GHSA-86h8-372j-hxmj' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+## 2. main 63bbd5cf lock probe: the three Phase 1 files, 63bbd5cf's package.json and package-lock.json (git show), and the installed glob 14.0.6 copied into <TEMP>/695p1/main
+$ node --test --test-reporter=spec src/test/scripts/globInlinedMatcher.test.cjs   (rc 1)
+SUITE #695 glob: declared, locked and installed glob (G1-G5)
+  FAIL G1 package.json declares glob as a caret range with a floor >= 15.0.7 (2.5229ms)
+  FAIL G2 the locked glob has a VERIFIED_GLOB row and no nested glob lock entry (3.0277ms)
+  FAIL G3 the installed glob equals the locked version and its row's esm and commonjs sha256 (3.192ms)
+  FAIL G4 the packages inlined by the installed esm and commonjs builds equal the row's set (3.2173ms)
+  FAIL G5a the locked minimatch is >= 11.0.15 (6.9143ms)
+  FAIL G5b no production lock entry of a queried package is inside an advisory (5.4035ms)
+FAIL #695 glob: declared, locked and installed glob (G1-G5) (25.8214ms)
+SUITE #695 glob: VERIFIED_GLOB and ADVISORIES data guard (G6)
+  PASS G6a every verified glob and every census version is outside every advisory (2.9367ms)
+  PASS G6b glob and every inlined package of every row were queried (0.246ms)
+  PASS G6c known vulnerable versions map to exactly their advisories (12.1368ms)
+PASS #695 glob: VERIFIED_GLOB and ADVISORIES data guard (G6) (16.2849ms)
+INFO tests 9
+INFO suites 2
+INFO pass 3
+INFO fail 6
+INFO cancelled 0
+INFO skipped 0
+INFO todo 0
+INFO duration_ms 197.3926
+
+FAIL failing tests:
+
+test at src\test\scripts\globInlinedMatcher.test.cjs:62:3
+FAIL G1 package.json declares glob as a caret range with a floor >= 15.0.7 (2.5229ms)
+  AssertionError [ERR_ASSERTION]: glob floor 14.0.6 is below 15.0.7
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\globInlinedMatcher.test.cjs:69:3
+FAIL G2 the locked glob has a VERIFIED_GLOB row and no nested glob lock entry (3.0277ms)
+  AssertionError [ERR_ASSERTION]: locked glob 14.0.6 has no VERIFIED_GLOB row
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\globInlinedMatcher.test.cjs:76:3
+FAIL G3 the installed glob equals the locked version and its row's esm and commonjs sha256 (3.192ms)
+  AssertionError [ERR_ASSERTION]: installed glob 14.0.6 (esm a5989630a475688aeb4aa6c015e953f6694215ef5d403760ed931f0a24a00ee4, commonjs af628972a0c7868f99d08fe9ca05ebe84680044b2d92baea7e9c6c174d7d2640) has no VERIFIED_GLOB row
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\globInlinedMatcher.test.cjs:88:3
+FAIL G4 the packages inlined by the installed esm and commonjs builds equal the row's set (3.2173ms)
+  AssertionError [ERR_ASSERTION]: installed glob 14.0.6 has no VERIFIED_GLOB row; esm inlines @isaacs/nonrecursive-glob-match, balanced-match, brace-expansion, lru-cache, minimatch, minipass, path-scurry
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\globInlinedMatcher.test.cjs:98:3
+FAIL G5a the locked minimatch is >= 11.0.15 (6.9143ms)
+  AssertionError [ERR_ASSERTION]: locked minimatch 11.0.10 is below 11.0.15
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\globInlinedMatcher.test.cjs:103:3
+FAIL G5b no production lock entry of a queried package is inside an advisory (5.4035ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'node_modules/@isaacs/nonrecursive-glob-match@1.1.0: GHSA-5r2g-5pfx-4x5m',
+  +   'node_modules/glob@14.0.6: GHSA-ph72-6qx5-m2gq, GHSA-c2rc-mfgr-7g6v, GHSA-hp5p-9wvv-f553',
+  +   'node_modules/minimatch@11.0.10: GHSA-49wm-jrhm-7jr8, GHSA-2mvf-44v5-7m6v, GHSA-x3pc-7mcg-p4r2',
+  +   'node_modules/minimatch/node_modules/brace-expansion@5.0.12: GHSA-6jwq-xf8q-xcwh',
+  +   'node_modules/path-scurry@3.0.0: GHSA-86h8-372j-hxmj'
+  + ]
+  - []
+  
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'node_modules/@isaacs/nonrecursive-glob-match@1.1.0: GHSA-5r2g-5pfx-4x5m', 'node_modules/glob@14.0.6: GHSA-ph72-6qx5-m2gq, GHSA-c2rc-mfgr-7g6v, GHSA-hp5p-9wvv-f553', 'node_modules/minimatch@11.0.10: GHSA-49wm-jrhm-7jr8, GHSA-2mvf-44v5-7m6v, GHSA-x3pc-7mcg-p4r2', 'node_modules/minimatch/node_modules/brace-expansion@5.0.12: GHSA-6jwq-xf8q-xcwh', 'node_modules/path-scurry@3.0.0: GHSA-86h8-372j-hxmj' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+## 3. Missing-bundle probe: the three files and the worktree package files in <TEMP>/695p1/nodist, no dist/
+$ node --test --test-reporter=spec src/test/scripts/globBundle.test.cjs   (rc 1; fails, skipped 0)
+SUITE #695 glob: shipped bundle (B1-B4)
+  FAIL B1 main.js inlines exactly one glob module, the installed import entry (1.2404ms)
+  FAIL B2 main.js bundles no separate copy of a package glob inlines, at any depth (0.242ms)
+  FAIL B3 acp-proxy.js bundles no glob (0.2096ms)
+  FAIL B4 the inlined glob file is the census-verified esm build of the installed version (0.2224ms)
+FAIL #695 glob: shipped bundle (B1-B4) (2.979ms)
+INFO tests 4
+INFO suites 1
+INFO pass 0
+INFO fail 4
+INFO cancelled 0
+INFO skipped 0
+INFO todo 0
+INFO duration_ms 217.7454
+
+FAIL failing tests:
+
+test at src\test\scripts\globBundle.test.cjs:51:3
+FAIL B1 main.js inlines exactly one glob module, the installed import entry (1.2404ms)
+  AssertionError [ERR_ASSERTION]: no bundle at <TEMP>\695p1\nodist\dist\extension\main.js: run npm run bundle first
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\globBundle.test.cjs:56:3
+FAIL B2 main.js bundles no separate copy of a package glob inlines, at any depth (0.242ms)
+  AssertionError [ERR_ASSERTION]: no bundle at <TEMP>\695p1\nodist\dist\extension\main.js: run npm run bundle first
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\globBundle.test.cjs:61:3
+FAIL B3 acp-proxy.js bundles no glob (0.2096ms)
+  AssertionError [ERR_ASSERTION]: no bundle at <TEMP>\695p1\nodist\dist\acp-proxy.js: run npm run bundle first
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src\test\scripts\globBundle.test.cjs:66:3
+FAIL B4 the inlined glob file is the census-verified esm build of the installed version (0.2224ms)
+  AssertionError [ERR_ASSERTION]: no bundle at <TEMP>\695p1\nodist\dist\extension\main.js: run npm run bundle first
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+## 4. Green probe (not a Phase 2 action; scratch only, the repository's package files are unchanged): 63bbd5cf's package files in <TEMP>/695p1/green after the LD2 command, and a freshly packed glob 15.0.7 as node_modules/glob
+$ npm install glob@15.0.7 --package-lock-only --ignore-scripts --before=2026-12-17T17:47:00Z   (rc 0)
+$ npm pack glob@15.0.7 --ignore-scripts; tar xzf glob-15.0.7.tgz
+$ node --test --test-reporter=spec src/test/scripts/globInlinedMatcher.test.cjs   (rc 0)
+SUITE #695 glob: declared, locked and installed glob (G1-G5)
+  PASS G1 package.json declares glob as a caret range with a floor >= 15.0.7 (1.4648ms)
+  PASS G2 the locked glob has a VERIFIED_GLOB row and no nested glob lock entry (6.7048ms)
+  PASS G3 the installed glob equals the locked version and its row's esm and commonjs sha256 (3.8389ms)
+  PASS G4 the packages inlined by the installed esm and commonjs builds equal the row's set (6.0523ms)
+  PASS G5a the locked minimatch is >= 11.0.15 (2.1989ms)
+  PASS G5b no production lock entry of a queried package is inside an advisory (2.9448ms)
+PASS #695 glob: declared, locked and installed glob (G1-G5) (24.5339ms)
+SUITE #695 glob: VERIFIED_GLOB and ADVISORIES data guard (G6)
+  PASS G6a every verified glob and every census version is outside every advisory (0.6571ms)
+  PASS G6b glob and every inlined package of every row were queried (0.2161ms)
+  PASS G6c known vulnerable versions map to exactly their advisories (0.9477ms)
+PASS #695 glob: VERIFIED_GLOB and ADVISORIES data guard (G6) (2.08ms)
+INFO tests 9
+INFO suites 2
+INFO pass 9
+INFO fail 0
+INFO cancelled 0
+INFO skipped 0
+INFO todo 0
+INFO duration_ms 194.5778
+
+## 5. Full Node suite on the worktree (run before the cosmetic split of the G1-G5 describe block into G1-G3 and G4-G5; test bodies unchanged)
+$ npm run test:runner-coverage
+> node ./scripts/check-test-runner-coverage.cjs
+[test-runner-coverage] PASS - 811 test files, all claimed: 144 node --test (test:node), 600 vscode-test, 6 vscode-test (architecture-index configuration), 61 playwright.
+$ npm run test:node   (rc 1: the 7 planned red tests only)
+INFO tests 1640
+INFO suites 113
+INFO pass 1621
+INFO fail 7
+INFO cancelled 0
+INFO skipped 12
+INFO todo 0
+failing tests:
+FAIL B4 the inlined glob file is the census-verified esm build of the installed version (26.3071ms)
+FAIL G1 package.json declares glob as a caret range with a floor >= 15.0.7 (2.015ms)
+FAIL G2 the locked glob has a VERIFIED_GLOB row and no nested glob lock entry (25.5352ms)
+FAIL G3 the installed glob equals the locked version and its row's esm and commonjs sha256 (3.5348ms)
+FAIL G4 the packages inlined by the installed esm and commonjs builds equal the row's set (10.7863ms)
+FAIL G5a the locked minimatch is >= 11.0.15 (2.8062ms)
+FAIL G5b no production lock entry of a queried package is inside an advisory (20.3067ms)
+skipped tests (all pre-existing platform skips):
+SKIP T13 POSIX positive control # POSIX PATH plant
+SKIP T13 POSIX attacker-writable PATH folder # POSIX modes
+  SKIP POSIX rows P1-P13 # POSIX rows do not run on win32
+SKIP linked candidate archive is refused before tar or hashing # SKIP
+SKIP a symlinked public key is refused even if it points to valid bytes # SKIP
+SKIP T17 (b) POSIX: a venv-style python link keeps its venv folder; a retargeted link is refused on the next call # POSIX CI row
+SKIP T17 (b) POSIX: the folder check alone refuses a folder that resolves into a workspace # needs a file symlink: EPERM without Developer Mode on win32
+SKIP T17 (b) POSIX: on a cache hit the spawn folder alone is checked against the call cwd # needs a file symlink: EPERM without Developer Mode on win32
+SKIP LD23 (iii) POSIX: an other-writable folder is refused, also on a cache hit, and a lexical Python link into one is refused # POSIX modes
+SKIP b9: a hinted git without the execute bit is rejected by S6 alone (POSIX) # POSIX only
+SKIP b16s: home is compared realpath to realpath (POSIX symlinked home) # POSIX only
+SKIP p5 (POSIX): a sleeping plant times out through the full defaultGitProbe # POSIX only
