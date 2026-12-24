@@ -43438,3 +43438,28 @@ History is kept byte-for-byte. Nothing above or below the boundary was edited, r
 **Decision**: IMPLEMENT record for c2fae477 (red tests), 796c8ad5 (fix) and a47339ea (FEATURE_INDEX FX972 and CHANGELOG): on Windows, writeFresh now refuses a backup name at which any entry exists before the exclusive create, so a planted dangling symlink or directory junction no longer gets its target created (#528, RiskStore T19 (b)). Red at the baseline on this Windows host exactly as D4 declares: U1, U3, U4, U7 and T19 (b) fail, U2, U5, U6 pass. After the fix U1 to U7 pass (7) and RiskStore.test.js passes (35, T19 (a) to (d)). test:node 1667 pass, 0 fail, 12 skipped; npm test 6596 passing, 0 failing, 33 pending, plus 21 passing in the architecture-index configuration. riskDocument.ts is 250 lines. No version change. No person reviewed this. Not sealed, pushed or merged.
 
 ---
+
+### Entry #1302: SESSION SEAL - plan-528-t19b-dangling-symlink (iteration 2); sealed head 24361ff4
+
+**Timestamp**: 2026-12-23T23:59:50Z
+**Phase**: SUBSTANTIATE
+**Author**: Judge
+**Session**: `2026-12-23T2214-6ed85b`
+**Risk Grade**: L2
+**Verdict**: PASS (Reality = Promise; red and green reproduced by the Judge; test:node and npm test pass)
+**Entry ID**: `ff9be4213d1c`
+**Target**: `.failsafe/governance/plans/plan-528-t19b-dangling-symlink.md` (iteration 2, sha256 2ac6e3e5961dbac9713e453bd8876dadfdd579c4c0152179b4bc8d5bb1aa0787; GATE TRIBUNAL PASS #1300; IMPLEMENT #1301)
+**Sealed head**: 24361ff428682ce9ccc72b5e0187817cae94da2c (pre-seal head; base main 0debfad1ed09ce88f1a4d0a4382cddf5126223a8, unmoved at seal time)
+**Report**: `.failsafe/governance/evidence/issue-528-t19b/SUBSTANTIATE.md` (Content Hash = SHA256, line endings normalized to LF)
+**Gate**: `.qor/gates/2026-12-23T2214-6ed85b/substantiate.json` (ai_provenance substantiate / claude / override; owner override authorization 18, `.failsafe/governance/evidence/issue-528-t19b/OWNER-OVERRIDE-AUTHORIZATION-18.md`; no human reviewed this gate)
+**SSDF Practices**: PS.2.1, RV.2.1
+**Spec Corpus Hash**: none (no spec deltas declared)
+**Feature Inventory**: Total: 823 / verified: 783 / unverified: 0 / n/a: 40
+
+**Content Hash**: `20e527fee1be6affd1e86915b048a940cb52e824245f50aabf147d91986e88a0`
+**Previous Hash**: `931c5b8077c0d3d935e6475a7670c7e6502bdeb4ad95cb006a60f8dddc68d95f`
+**Chain Hash (Merkle seal)**: `55fcacf2b5f171b3f4b138d417642eb35bfe5a07e986d5af6afc82c9fe51eb35`
+
+**Decision**: SESSION SEAL of the #528 RiskStore T19 (b) lane by a fresh-context independent AI Judge that wrote none of the plan, audits, tests, fix or records; no human reviewed it. Reality = Promise: the only product change is LD2 in riskDocument.ts (writeFresh refuses an occupied name with the no-follow exists() check before the exclusive create; docstring reworded), 250 lines, writeFresh 26 lines, nesting unchanged; the new riskDocument.copy.test.ts (160 lines) holds U1 to U7 as planned; FEATURE_INDEX FX972 and the CHANGELOG line as planned; no workflow, version, tag or dependency change. Red reproduced from c2fae477 in a temporary worktree: U1, U3, U4, U7 and T19 (b) fail, U2, U5, U6 and the other 34 RiskStore tests pass. Green at HEAD: 7/7 and 35/35. build:package rc 0; lint 0 errors (145 warnings, none in touched folders); runner coverage 841/841; test:node 1679 tests, 1667 pass, 0 fail, 12 skipped; npm test once from PowerShell exit 0, 6596 passing, 33 pending, 0 failing, census 623/623, architecture-index 21 passing, 6/6. Ledger: #1295 to #1301 recompute as SHA256(content|previous) and link; content hashes of both plan iterations, both audits and IMPLEMENTATION.md recomputed from the files; verify-ledger --post-anchor --boundary 382 clean (pre-anchor BREAK #340 and #382 disclosed; plain verify-ledger marks later entries TAINTED through them, expected). Gates: governance-health 8/8; intent lock VERIFIED; check_prior_artifact valid; skill_admission ADMITTED; gate_skill_matrix 0 broken; session_id_lint, procedural_fidelity, dod_check rc 0; secret_scanner rc 0; merge_velocity strained rc 0; skill_size WARN only; data_api_acl SKIP; install_drift OK; strict doc_integrity PASS; feature_index rc 0, surface lint FX922 WARN event fbfbd044 appended to PROCESS_SHADOW_GENOME; check-governance-currency 0 errors. verdict_reconcile: one finding, report-unreadable no Target line, ruled a format mismatch (a comma after the closing backtick that TARGET_RE does not accept, as in issue-463 IMPLEMENTATION-PR2-iter23-C1); a scratch copy without that comma gives 0 findings, so verdict, target and digest agree; the hash-bound report is unedited. Frozen quirks: substantiate_gates crashes in this layout (rows run one by one); seal_entry_check rc 1 no parseable latest entry, substituted by the direct chain recompute; gate_chain_completeness rc 0 with 0 sessions inspected (completeness unverified; plan, audit, implement and substantiate gates present for this session). Open: POSIX, no-privilege host and hosted CI not run here; Windows CI does not run these tests (needs owner approval); LD3 residual window accepted and pinned by U5; sibling sites stay under #528. human_oversight override per owner override authorization 18 (sha256 5160f3132ecb80710113f1d08c8c17abe711fd1dd86a4d37d8b2674a48066450): no human reviewed this gate, and it overrides no technical finding, test, evidence requirement, release control or merge authorization. Not pushed, merged, released or tagged; no version bump.
+
+---

@@ -13,6 +13,15 @@
 
 ---
 
+## 2026-12-23 - #528 RiskStore T19 (b): no backup create through a planted link on Windows (SESSION SEAL #1302; branch-local, not pushed)
+
+- Independent AI Judge seal at ledger #1302 (chain 55fcacf2, previous #1301 931c5b80) on pre-seal head 24361ff4, base main 0debfad1; report `.failsafe/governance/evidence/issue-528-t19b/SUBSTANTIATE.md`, gate `.qor/gates/2026-12-23T2214-6ed85b/substantiate.json` (override, owner override authorization 18; no human reviewed it).
+- Fix: `writeFresh` in `riskDocument.ts` refuses a backup name at which any entry exists before the exclusive create, so a dangling symlink or directory junction planted at the drawn name no longer gets its target created (plan iteration 2, LD2). The LD3 window between the check and the open stays open on Windows by design (U5).
+- Judge runs: red at c2fae477 (U1, U3, U4, U7, T19 (b) fail), green at HEAD (7/7, RiskStore 35/35); test:node 1667/1679 pass, 0 fail, 12 skipped; npm test 6596 passing, 33 pending, 0 failing, architecture-index 21 passing.
+- Open: POSIX, a host without symlink privilege and hosted CI not run; Windows CI does not run these tests (owner approval needed); sibling creation sites stay under #528. Not pushed, merged, released or tagged.
+
+---
+
 ## 2026-12-22 - #592 Node 22 toolchain parity after the merge of main 63bbd5cf (SESSION SEAL #1199; branch-local, not pushed)
 
 - Independent AI Judge seal at ledger #1199 (chain d4bb966f, previous #1198 5b10eaf6) on pre-seal head 0ced2263 (merge 99a03710, pinned base main 63bbd5cf); report `.failsafe/governance/evidence/issue-592/SUBSTANTIATE-merge-63bbd5cf.md`, gate `.qor/gates/2026-12-22T0110-5220fd/substantiate-iter2.json` (override, owner authorization 8; no human reviewed it). Supersedes #1197 for this tree.
